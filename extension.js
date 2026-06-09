@@ -15,13 +15,23 @@ const SETTINGS_TRANSLATION_MODULE = 'vs/workbench/contrib/antigravityStatusBarSe
 // 路径配置
 // ═══════════════════════════════════════════════════════════════
 function getAppBase() {
-    // Antigravity.app 的 Resources/app 路径
-    const candidates = [
-        '/Applications/Antigravity IDE.app/Contents/Resources/app',
-        '/Applications/Antigravity.app/Contents/Resources/app',
-        path.join(process.env.HOME || '', 'Applications/Antigravity IDE.app/Contents/Resources/app'),
-        path.join(process.env.HOME || '', 'Applications/Antigravity.app/Contents/Resources/app'),
-    ];
+    const candidates = [];
+    if (process.platform === 'win32') {
+        candidates.push(
+            path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Antigravity IDE', 'resources', 'app'),
+            path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Antigravity', 'resources', 'app'),
+            path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Antigravity IDE', 'resources', 'app'),
+            path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Antigravity', 'resources', 'app'),
+            path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Antigravity IDE', 'resources', 'app')
+        );
+    } else {
+        candidates.push(
+            '/Applications/Antigravity IDE.app/Contents/Resources/app',
+            '/Applications/Antigravity.app/Contents/Resources/app',
+            path.join(process.env.HOME || '', 'Applications/Antigravity IDE.app/Contents/Resources/app'),
+            path.join(process.env.HOME || '', 'Applications/Antigravity.app/Contents/Resources/app')
+        );
+    }
     for (const c of candidates) {
         if (fs.existsSync(c)) return c;
     }
@@ -44,13 +54,21 @@ function getNlsMessagesPath(base) {
 }
 
 function getLanguagePacksPath() {
-    return path.join(
-        process.env.HOME || '',
-        'Library',
-        'Application Support',
-        'Antigravity IDE',
-        'languagepacks.json'
-    );
+    if (process.platform === 'win32') {
+        return path.join(
+            process.env.APPDATA || '',
+            'Antigravity IDE',
+            'languagepacks.json'
+        );
+    } else {
+        return path.join(
+            process.env.HOME || '',
+            'Library',
+            'Application Support',
+            'Antigravity IDE',
+            'languagepacks.json'
+        );
+    }
 }
 
 // ═══════════════════════════════════════════════════════════════

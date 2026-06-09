@@ -19,17 +19,47 @@ import hashlib
 import base64
 import re
 
-BASE = '/Applications/Antigravity IDE.app/Contents/Resources/app'
+def get_app_base():
+    if sys.platform == 'win32':
+        candidates = [
+            os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'Antigravity IDE', 'resources', 'app'),
+            os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'Antigravity', 'resources', 'app'),
+            os.path.join(os.environ.get('ProgramFiles', 'C:\\Program Files'), 'Antigravity IDE', 'resources', 'app'),
+            os.path.join(os.environ.get('ProgramFiles', 'C:\\Program Files'), 'Antigravity', 'resources', 'app'),
+            os.path.join(os.environ.get('ProgramFiles(x86)', 'C:\\Program Files (x86)'), 'Antigravity IDE', 'resources', 'app'),
+        ]
+    else:
+        candidates = [
+            '/Applications/Antigravity IDE.app/Contents/Resources/app',
+            '/Applications/Antigravity.app/Contents/Resources/app',
+            os.path.expanduser('~/Applications/Antigravity IDE.app/Contents/Resources/app'),
+            os.path.expanduser('~/Applications/Antigravity.app/Contents/Resources/app'),
+        ]
+    for c in candidates:
+        if os.path.exists(c):
+            return c
+    return None
+
+BASE = get_app_base()
+if not BASE:
+    print("❌ 未找到 Antigravity IDE 的安装目录，请确认是否已安装该 IDE。")
+    sys.exit(1)
+
 TARGETS = {
-    'out_main': f'{BASE}/out/main.js',
-    'jetski_main': f'{BASE}/out/jetskiAgent/main.js',
-    'workbench': f'{BASE}/out/vs/workbench/workbench.desktop.main.js',
+    'out_main': os.path.join(BASE, 'out', 'main.js'),
+    'jetski_main': os.path.join(BASE, 'out', 'jetskiAgent', 'main.js'),
+    'workbench': os.path.join(BASE, 'out', 'vs', 'workbench', 'workbench.desktop.main.js'),
 }
-PRODUCT_JSON = f'{BASE}/product.json'
-NLS_MESSAGES = f'{BASE}/out/nls.messages.json'
-LANGUAGE_PACKS_JSON = os.path.expanduser(
-    '~/Library/Application Support/Antigravity IDE/languagepacks.json'
-)
+PRODUCT_JSON = os.path.join(BASE, 'product.json')
+NLS_MESSAGES = os.path.join(BASE, 'out', 'nls.messages.json')
+
+def get_language_packs_json():
+    if sys.platform == 'win32':
+        return os.path.join(os.environ.get('APPDATA', ''), 'Antigravity IDE', 'languagepacks.json')
+    else:
+        return os.path.expanduser('~/Library/Application Support/Antigravity IDE/languagepacks.json')
+
+LANGUAGE_PACKS_JSON = get_language_packs_json()
 ACTIVE_TRANSLATION_BACKUP_SUFFIX = '.antigravity-zh.bak'
 SETTINGS_TRANSLATION_MODULE = (
     'vs/workbench/contrib/antigravityStatusBarSettings/browser/'
@@ -239,7 +269,8 @@ def apply_patch():
     patch_active_vscode_translation()
 
     print(f'\n🎉 全部完成！共替换 {total} 处')
-    print('📌 请完全退出 Antigravity (Cmd+Q) 后重新打开即可生效')
+    shortcut = 'Alt+F4 或关闭窗口' if sys.platform == 'win32' else 'Cmd+Q'
+    print(f'📌 请完全退出 Antigravity ({shortcut}) 后重新打开即可生效')
 
 def revert_patch():
     """恢复所有原文件"""
@@ -265,7 +296,8 @@ def revert_patch():
     if revert_active_vscode_translation():
         print('  ✅ 已恢复: 当前 VS Code 中文语言包主翻译')
 
-    print('📌 请完全退出 Antigravity (Cmd+Q) 后重新打开即可生效')
+    shortcut = 'Alt+F4 或关闭窗口' if sys.platform == 'win32' else 'Cmd+Q'
+    print(f'📌 请完全退出 Antigravity ({shortcut}) 后重新打开即可生效')
 
 if __name__ == '__main__':
     if '--revert' in sys.argv:

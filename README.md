@@ -10,8 +10,7 @@
 
 - 扩展版本：`1.41.7`
 - 补丁版本：`2.0.4.7`
-- 正式支持：macOS
-- Windows：VSIX 可以安装，但硬编码补丁、路径和恢复流程尚未完成实机适配
+- 正式支持：macOS、Windows (已完成实机适配，包括硬编码补丁、路径和备份恢复流程)
 
 ## 功能
 
@@ -53,10 +52,12 @@ cd Antigravity-IDE-cn
 npx -y @vscode/vsce package --no-dependencies --no-rewrite-relative-links
 ```
 
-### macOS 手动应用补丁
+### 手动应用补丁
+
+在项目根目录下运行补丁脚本即可应用补丁：
 
 ```bash
-python3 patch_zh.py
+python patch_zh.py
 ```
 
 恢复原始文件：
@@ -90,7 +91,6 @@ jq empty package.json translations/main.i18n.json translations/patch_rules.json
 
 ## 已知限制
 
-- 当前补丁路径和真实运行验证以 macOS 为准。
 - Antigravity IDE 更新后，压缩代码中的原始字符串可能变化，需要同步更新规则。
 - 应用补丁和恢复补丁后均需完全重启 IDE。
 
