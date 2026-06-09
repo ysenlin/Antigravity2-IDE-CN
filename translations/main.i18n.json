@@ -8,6 +8,8 @@
     ],
     "version": "1.0.0",
     "contents": {
-        "bundle": {}
+        "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution": {
+            "openAntigravitySettings": "打开 {0} 用户设置"
+        }
     }
 }

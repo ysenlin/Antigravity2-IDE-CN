@@ -2,3 +2,5 @@
 .DS_Store
 patch_zh.py
 *.vsix
+scratch/
+docs/
