@@ -4,3 +4,7 @@ patch_zh.py
 *.vsix
 scratch/
 docs/
+.agents/
+AGENTS.md
+tests/
+.gitignore

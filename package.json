@@ -6,7 +6,7 @@
 	"publisher": "editorss",
 	"repository": {
 		"type": "git",
-		"url": "http://172.16.254.253:3000/tykjcn/Antigravity-IDEChinesePack.git"
+		"url": "http://172.16.254.253:3000/tykjcn/Antigravity-IDE-cn.git"
 	},
 	"license": "MIT",
 	"engines": {

@@ -1,88 +1,98 @@
-# Chinese (Simplified) Language Pack for Antigravity
+# Antigravity IDE 简体中文语言包
 
-简体中文语言包，专为 **Antigravity IDE** 的专属功能提供中文翻译。
+面向 **Antigravity IDE** 专属界面与 Agent 功能的简体中文语言包。
 
-> ⚠️ 本语言包仅覆盖 Antigravity 独有的 UI 元素。VS Code 基础 UI 的中文翻译请配合安装微软官方的 [Chinese (Simplified) Language Pack](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-zh-hans)。
+项目地址：<http://172.16.254.253:3000/tykjcn/Antigravity-IDE-cn>
 
-## ✨ 功能特性
+> 本项目翻译 Antigravity 专属功能。VS Code 基础界面仍建议安装微软官方 Chinese (Simplified) Language Pack。
 
-- **NLS 翻译** — 通过标准本地化机制翻译扩展 UI 字符串
-- **硬编码补丁引擎** — 自动替换源码中的硬编码英文字符串为中文（Settings / Chat / Workbench 三大模块，1000+ 处翻译）
-- **屏蔽自动更新** — 可选关闭 Antigravity 的自动更新检测，防止当前版本被覆盖
-- **状态栏指示** — 右下角盾牌图标实时显示更新屏蔽状态，点击即可切换
+## 当前版本
 
-## 覆盖范围
+- 扩展版本：`1.41.7`
+- 补丁版本：`2.0.4.7`
+- 正式支持：macOS
+- Windows：VSIX 可以安装，但硬编码补丁、路径和恢复流程尚未完成实机适配
 
-### NLS 翻译
+## 功能
 
-| 扩展 | 说明 | 翻译条目 |
-|------|------|---------| 
-| Antigravity 核心 | AI 功能、登录、导入设置等 | 25+ |
-| Browser Launcher | 内置浏览器 | 3 |
-| Code Executor | 代码执行器 | 1 |
-| Dev Containers | 开发容器 | 8 |
-| Remote - SSH | 远程 SSH 连接 | 19 |
-| Remote - WSL | WSL 连接 | 17 |
+- 通过 NLS 翻译 Antigravity 内置扩展界面。
+- 自动汉化 Settings、Agent、Chat 和 Workbench 中的硬编码英文。
+- 汉化 Agent 安全模式、权限下拉框、终端命令列表和设置入口。
+- 精准合并 `打开 Antigravity IDE 用户设置` 翻译，不覆盖微软基础中文语言包。
+- 自动备份被修改文件，支持恢复英文原始文件。
+- 通过 JSON 精准更新 `product.json` 校验值，避免 IDE 报告安装损坏。
+- 可选屏蔽 Antigravity 自动更新。
 
-### 硬编码补丁
+## 补丁目标
 
-| 模块 | 目标文件 | 翻译条目 |
-|------|----------|---------|
-| Settings | `out/jetskiAgent/main.js` | 150+ |
-| Chat | `extensions/antigravity/out/media/chat.js` | 800+ |
-| Workbench | `out/vs/workbench/workbench.desktop.main.js` | 120+ |
+| 模块 | 目标文件 |
+|---|---|
+| Settings | `out/main.js` |
+| Agent 与快速设置 | `out/jetskiAgent/main.js` |
+| Chat 与 Workbench | `out/vs/workbench/workbench.desktop.main.js` |
+| Workbench NLS | `out/nls.messages.json` |
+| 当前中文语言包 | `languagepacks.json` 指向的 `translations/main.i18n.json` |
 
-## 安装方式
+硬编码翻译规则统一维护在 `translations/patch_rules.json`，由扩展和独立补丁脚本共同使用。
 
-### 方式一：从 Release 下载
+## 安装
 
-1. 前往 [Releases](https://github.com/editorss/AntigravityChinesePack/releases) 下载最新 `.vsix` 文件
-2. 在 Antigravity 中打开命令面板 (`Cmd+Shift+P`)
-3. 搜索 **"Extensions: Install from VSIX..."**
-4. 选择下载的 `.vsix` 文件
-5. 重启 IDE
+### 安装 VSIX
 
-### 方式二：从源码打包
+1. 下载最新的 `antigravity-language-pack-zh-hans-*.vsix`。
+2. 在 Antigravity IDE 中打开命令面板。
+3. 执行 `Extensions: Install from VSIX...`。
+4. 选择 VSIX 文件并安装。
+5. 完全退出 Antigravity IDE 后重新打开。
+
+### 从源码打包
 
 ```bash
-git clone https://github.com/editorss/AntigravityChinesePack.git
-cd AntigravityChinesePack
-npx -y @vscode/vsce package --no-dependencies
-# 安装生成的 .vsix 文件
+git clone http://172.16.254.253:3000/tykjcn/Antigravity-IDE-cn.git
+cd Antigravity-IDE-cn
+npx -y @vscode/vsce package --no-dependencies --no-rewrite-relative-links
 ```
 
-## 使用方式
+### macOS 手动应用补丁
 
-安装后，使用命令面板设置显示语言：
+```bash
+python3 patch_zh.py
+```
 
-1. `Cmd+Shift+P` 打开命令面板
-2. 输入 **"Configure Display Language"**
-3. 选择 **中文(简体)**
-4. 重启 IDE
+恢复原始文件：
+
+```bash
+python3 patch_zh.py --revert
+```
 
 ## 可用命令
 
-通过 `Cmd+Shift+P` 打开命令面板，搜索 **"Antigravity 中文"** 即可看到所有命令：
+在命令面板中搜索 `Antigravity 中文`：
 
 | 命令 | 说明 |
-|------|------|
-| `应用中文汉化补丁` | 将硬编码字符串替换为中文（自动在启动时执行） |
-| `恢复英文原始文件` | 恢复所有被补丁修改的文件为英文原始版本 |
-| `切换屏蔽 Antigravity 自动更新` | 开启/关闭自动更新检测屏蔽 |
+|---|---|
+| `应用中文汉化补丁` | 立即应用当前汉化补丁 |
+| `恢复英文原始文件` | 从备份恢复被修改文件 |
+| `切换屏蔽 Antigravity 自动更新` | 开启或关闭自动更新检测 |
 
-### 屏蔽自动更新
+扩展安装后会在 IDE 启动时自动检查并应用当前补丁。补丁生效通常需要完全退出并重新启动 IDE。
 
-开启后，Antigravity 将不再检查和下载新版本。适用于希望锁定当前版本的用户。
+## 开发与验证
 
-- **命令面板**：搜索"切换屏蔽 Antigravity 自动更新"
-- **状态栏**：点击右下角 `🛡 更新正常` / `更新已屏蔽` 图标
-- **设置面板**：Settings → 搜索 `blockAutoUpdate`
+```bash
+python3 -m unittest discover -s tests -v
+node --check extension.js
+PYTHONPYCACHEPREFIX=/tmp/antigravity-pycache python3 -m py_compile patch_zh.py
+jq empty package.json translations/main.i18n.json translations/patch_rules.json
+```
 
-> ⚠️ 屏蔽更新后将无法收到安全补丁和新版本通知，请谨慎使用。
+项目要求对硬编码字符串使用精准匹配，并保持 `extension.js` 与 `patch_zh.py` 的补丁行为一致。
 
-## 贡献
+## 已知限制
 
-欢迎提交 Pull Request 改进翻译质量！
+- 当前补丁路径和真实运行验证以 macOS 为准。
+- Antigravity IDE 更新后，压缩代码中的原始字符串可能变化，需要同步更新规则。
+- 应用补丁和恢复补丁后均需完全重启 IDE。
 
 ## License
 
