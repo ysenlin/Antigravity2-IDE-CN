@@ -76,9 +76,9 @@ def load_version():
     try:
         with open(pkg_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
-            return data.get('version', default_version)
+            return data.get('version', default_version) + ".2"
     except Exception:
-        return default_version
+        return default_version + ".2"
 
 PATCH_VERSION = load_version()
 PATCH_MARKER = f'/* zh-hans-patched-v{PATCH_VERSION} */'

@@ -378,6 +378,15 @@ function applyAllPatches(context, silent) {
                 vscode.commands.executeCommand('workbench.action.reloadWindow');
             }
         });
+    } else {
+        vscode.window.showInformationMessage(
+            '反重力中文汉化包已成功更新补丁规则，请重新加载窗口生效。',
+            '重新加载窗口'
+        ).then(choice => {
+            if (choice === '重新加载窗口') {
+                vscode.commands.executeCommand('workbench.action.reloadWindow');
+            }
+        });
     }
 
     return true;
@@ -432,7 +441,7 @@ function updateStatusBar(base) {
 
 function activate(context) {
     // 动态加载 package.json 中的版本号
-    PATCH_VERSION = context.extension.packageJSON.version;
+    PATCH_VERSION = context.extension.packageJSON.version + ".2";
     PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 
     const base = getAppBase();

@@ -15,10 +15,10 @@ def checksum(path):
 class PatchRegressionTests(unittest.TestCase):
     def test_patch_versions_stay_in_sync(self):
         package_json = json.loads(Path("package.json").read_text(encoding="utf-8"))
-        self.assertEqual(patch_zh.PATCH_VERSION, package_json["version"])
+        self.assertEqual(patch_zh.PATCH_VERSION, package_json["version"] + ".2")
 
         extension_source = Path("extension.js").read_text(encoding="utf-8")
-        self.assertIn("PATCH_VERSION = context.extension.packageJSON.version;", extension_source)
+        self.assertIn('PATCH_VERSION = context.extension.packageJSON.version + ".2";', extension_source)
 
     def test_checksum_update_only_updates_existing_out_relative_keys(self):
         with tempfile.TemporaryDirectory() as tmp:

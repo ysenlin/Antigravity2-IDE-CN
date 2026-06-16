@@ -1355,6 +1355,22 @@
         [
             "\"Open Editor Settings\"",
             "\"打开编辑器设置\""
+        ],
+        [
+            "children:[\"Plugins are packaged collections of skills and MCPs to help the Agent\",\" \",a?`in ${a} `:\"\",\"work with Google developer products. You can always change your choices in Settings.\"]",
+            "children:[\"插件是技能和 MCP 的打包集合，用于帮助智能体\",\" \",a?`在 ${a} 中 `:\"\",\"协同 Google 开发者产品工作。您随时可以在设置中更改您的选择。\"]"
+        ],
+        [
+            "children:\"No plugins available.\"",
+            "children:\"暂无可用插件。\""
+        ],
+        [
+            "label:v(\"span\",{className:\"font-medium text-sm\",children:x.name})",
+            "label:v(\"span\",{className:\"font-medium text-sm\",children:({\"Modern Web Guidance\":\"现代 Web 指南\",\"Google Antigravity SDK\":\"Google 反重力 SDK\",\"Scientific Research\":\"科学研究\",\"Chrome Developer Tools\":\"Chrome 开发者工具\"}[x.name]||x.name)})"
+        ],
+        [
+            "className:\"max-w-[250px] text-xs leading-normal\",children:x.description",
+            "className:\"max-w-[250px] text-xs leading-normal\",children:({\"Core tools and knowledge required to develop for Android\":\"开发 Android 所需的核心工具和知识\",\"Keep your coding agent up to date with the latest web best practices.\":\"让您的编程智能体随时掌握最新的 Web 最佳实践。\",\"Using the Antigravity Python SDK to build AI agents\":\"使用反重力 Python SDK 构建 AI 智能体\",\"Curated collection of agent skills for science.\":\"专为科学研究精选的智能体技能集合。\",\"Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.\":\"利用 Firebase 的后端、AI 和运营基础设施，原型设计、构建和运行用户喜爱的现代应用。\",\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\":\"使用 Chrome DevTools and Puppeteer 在 Chrome 中实现可靠的自动化、深度调试和性能分析\"}[x.description]||x.description)"
         ]
     ],
     "jetski_main": [
@@ -3545,6 +3561,46 @@
         [
             "\"An error occurred while submitting your feedback. Please try again.\"",
             "\"提交您的反馈时发生错误。请重试。\""
+        ],
+        [
+            "title:`Build with ${e} Plugins`",
+            "title:`基于 ${e} 插件构建`"
+        ],
+        [
+            "children:[\"There are currently no Build with \",e,\" plugins available.\"]",
+            "children:[\"当前没有可用的基于 \",e,\" 插件。\"]"
+        ],
+        [
+            "children:[\"Plugins are packaged collections of skills and MCPs to help the Agent\",\" \",a?`in ${a} `:\"\",\"work with Google developer products. You can always change your choices in Settings.\"]",
+            "children:[\"插件是技能和 MCP 的打包集合，用于帮助智能体\",\" \",a?`在 ${a} 中 `:\"\",\"协同 Google 开发者产品工作。您随时可以在设置中更改您的选择。\"]"
+        ],
+        [
+            "children:[\"Plugins are packaged collections of skills and MCPs to help the Agent in \",e,\" work with Google developer products. You can always change your choices in Settings.\"]",
+            "children:[\"插件是技能和 MCP 的打包集合，用于帮助 \",e,\" 中的智能体协同 Google 开发者产品工作。您随时可以在设置中更改您的选择。\"]"
+        ],
+        [
+            "children:\"No plugins available.\"",
+            "children:\"暂无可用插件。\""
+        ],
+        [
+            "title:\"Plugin Operation Error:\"",
+            "title:\"插件运行错误：\""
+        ],
+        [
+            "children:w?\"Deleting...\":\"Delete\"",
+            "children:w?\"正在删除...\":\"删除\""
+        ],
+        [
+            "children:w?\"Downloading...\":\"Download\"",
+            "children:w?\"正在下载...\":\"下载\""
+        ],
+        [
+            "children:x.plugin?.description||\"No description available.\"",
+            "children:x.plugin?.description||\"暂无描述。\""
+        ],
+        [
+            "p(\"span\",{className:\"text-sm font-medium\",children:x.plugin?.name||D}),p(\"span\",{className:\"text-xs text-muted-foreground mt-0.5 line-clamp-2\",children:x.plugin?.description||\"No description available.\"})",
+            "p(\"span\",{className:\"text-sm font-medium\",children:({\"Modern Web Guidance\":\"现代 Web 指南\",\"Google Antigravity SDK\":\"Google 反重力 SDK\",\"Scientific Research\":\"科学研究\",\"Chrome Developer Tools\":\"Chrome 开发者工具\"}[x.plugin?.name]||x.plugin?.name||D)}),p(\"span\",{className:\"text-xs text-muted-foreground mt-0.5 line-clamp-2\",children:({\"Core tools and knowledge required to develop for Android\":\"开发 Android 所需的核心工具和知识\",\"Keep your coding agent up to date with the latest web best practices.\":\"让您的编程智能体随时掌握最新的 Web 最佳实践。\",\"Using the Antigravity Python SDK to build AI agents\":\"使用反重力 Python SDK 构建 AI 智能体\",\"Curated collection of agent skills for science.\":\"专为科学研究精选的智能体技能集合。\",\"Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.\":\"利用 Firebase 的后端、AI 和运营基础设施，原型设计、构建和运行用户喜爱的现代应用。\",\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\":\"使用 Chrome DevTools and Puppeteer 在 Chrome 中实现可靠的自动化、深度调试和性能分析\"}[x.plugin?.description]||x.plugin?.description||\"暂无描述。\")})"
         ]
     ],
     "workbench": [
