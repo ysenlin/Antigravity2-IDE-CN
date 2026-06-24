@@ -15,10 +15,10 @@ def checksum(path):
 class PatchRegressionTests(unittest.TestCase):
     def test_patch_versions_stay_in_sync(self):
         package_json = json.loads(Path("package.json").read_text(encoding="utf-8"))
-        self.assertEqual(patch_zh.PATCH_VERSION, package_json["version"] + ".2")
+        self.assertEqual(patch_zh.PATCH_VERSION, package_json["version"] + ".4")
 
         extension_source = Path("extension.js").read_text(encoding="utf-8")
-        self.assertIn('PATCH_VERSION = context.extension.packageJSON.version + ".2";', extension_source)
+        self.assertIn('PATCH_VERSION = context.extension.packageJSON.version + ".4";', extension_source)
 
     def test_checksum_update_only_updates_existing_out_relative_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -79,14 +79,20 @@ class PatchRegressionTests(unittest.TestCase):
             if "settings-nav-item-${e}" in old
         ]
 
-        self.assertEqual(len(matching), 1)
-        module, old, new = matching[0]
-        self.assertEqual(module, "jetski_main")
-        self.assertIn('"Google Drive":"Google 云端硬盘"', new)
-        self.assertIn('"Permissions":"操作权限"', new)
-        self.assertIn('"Customizations":"个性化与技能"', new)
-        self.assertIn('"Editor":"编辑器"', new)
-        self.assertNotEqual(old, new)
+        self.assertEqual(len(matching), 2)
+        self.assertEqual({module for module, _, _ in matching}, {"jetski_main"})
+        for _, old, new in matching:
+            self.assertIn('"Google Drive":"Google 云端硬盘"', new)
+            self.assertIn('"Permissions":"操作权限"', new)
+            self.assertIn('"Editor":"编辑器"', new)
+            self.assertNotEqual(old, new)
+
+        self.assertTrue(
+            any('"Customizations":"个性化与技能"' in new for _, _, new in matching)
+        )
+        self.assertTrue(
+            any('"Customizations":"个性化定制"' in new for _, _, new in matching)
+        )
 
     def test_image2_settings_rules_target_the_rendering_bundles(self):
         rules = patch_zh.load_rules()
@@ -105,8 +111,108 @@ class PatchRegressionTests(unittest.TestCase):
 
         self.assertTrue(required_jetski_rules <= jetski_sources)
         self.assertIn(
+            '"Permissions":"操作权限"',
+            dict(rules["jetski_main"])['children:["Settings - ",e]'],
+        )
+        self.assertIn(
             '"Open {0} User Settings"',
             {old for old, _ in rules["workbench"]},
+        )
+
+    def test_antigravity_211_settings_rules_cover_changed_jetski_bundle(self):
+        rules = dict(patch_zh.load_rules()["jetski_main"])
+
+        ai_credit_description = (
+            "description:`When toggled on, ${o} will use your AI credits to fulfill "
+            "model requests once you're out of model quota. ${o} will always use your "
+            "model quota first before using AI credits.`"
+        )
+        self.assertIn("${o} 将使用您的 AI 额度", rules[ai_credit_description])
+        self.assertEqual(
+            rules['label:`Available AI Credits: ${k??"0"}`'],
+            'label:`可用 AI 额度: ${k??"0"}`',
+        )
+
+        nav_rule = next(old for old in rules if old.startswith('v6=({text:e,onClick:t'))
+        self.assertIn('"Customizations":"个性化定制"', rules[nav_rule])
+        self.assertIn('"Permissions":"操作权限"', rules[nav_rule])
+
+        self.assertEqual(
+            rules['children:"Open MCP Config"'],
+            'children:"打开 MCP 配置"',
+        )
+        self.assertIn(
+            'children:[o?"正在刷新...":"刷新"',
+            rules['children:[o?"Refreshing...":"Refresh",m(Pe,{name:"cached",size:14,className:o?"animate-spin":""})]'],
+        )
+
+        terminal_rule = next(old for old in rules if old.startswith('m(YX,{label:"Terminal Command Auto Execution"'))
+        self.assertIn('label:"终端命令自动执行"', rules[terminal_rule])
+        self.assertIn('"请求审查"', rules[terminal_rule])
+
+    def test_antigravity_211_remaining_screenshot_rules_are_covered(self):
+        all_rules = patch_zh.load_rules()
+        out_main = dict(all_rules["out_main"])
+        jetski = dict(all_rules["jetski_main"])
+        workbench = dict(all_rules["workbench"])
+
+        self.assertIn(
+            "children:[\"请选择\",t?\"两个\":\"三个\"",
+            jetski[
+                'children:["Select one of the ",t?"two":"three"," options. Agent settings and permissions can be further customized below."'
+            ],
+        )
+        self.assertIn(
+            "Tab 智能补全",
+            jetski[
+                'var y8i=()=>m(Pd,{title:"Tab",description:"Configure tab completion, suggestions, and navigation behavior.",children:m(Vht,{screen:"Tab"})})'
+            ],
+        )
+        self.assertIn(
+            'case lG.FAST:return"快速"',
+            jetski[
+                'resolveOptionToString:t=>{switch(t){case lG.FAST:return"Fast";case lG.SLOW:return"Slow";default:return"Fast"}}'
+            ],
+        )
+        self.assertIn(
+            "_agZhModelText",
+            jetski[
+                'function OTi(e){return{remainingFraction:e.remaining.case==="remainingFraction"?e.remaining.value:void 0,refreshText:e.description||"",disabled:e.disabled??!1}}'
+            ],
+        )
+        self.assertIn(
+            "_agZhModelText(r.userTier.upgradeButtonText",
+            jetski['children:r.userTier.upgradeButtonText||"Upgrade"'],
+        )
+        self.assertEqual(
+            jetski['Ue=i||"Ask anything, @ to mention"+(xe?", / for actions":"")'],
+            'Ue=i||"输入消息，@ 提及上下文"+(xe?"，/ 调用操作":"")',
+        )
+        self.assertIn(
+            "个后台进程运行中",
+            jetski['Jki=()=>{let e=Pki(),t=e.length,r=`${t} Background Process${t===1?"":"es"} Running`'],
+        )
+        self.assertIn(
+            "个文件有变更",
+            jetski['f=`${s.length} File${s.length===1?"":"s"} With Changes`'],
+        )
+        self.assertIn(
+            'case uH.FAST:return"快速"',
+            out_main[
+                'resolveOptionToString:t=>{switch(t){case uH.FAST:return"Fast";case uH.SLOW:return"Slow";default:return"Fast"}}'
+            ],
+        )
+        self.assertIn(
+            'case tOe.FAST:return"快速"',
+            workbench[
+                'resolveOptionToString:e=>{switch(e){case tOe.FAST:return"Fast";case tOe.SLOW:return"Slow";default:return"Fast"}}'
+            ],
+        )
+        self.assertEqual(workbench['children:"Past Conversations"'], 'children:"历史对话"')
+        self.assertEqual(workbench['label:"Download Diagnostics"'], 'label:"下载诊断信息"')
+        self.assertEqual(
+            workbench['description:"Google Data Cloud for your intelligent IDE."'],
+            'description:"适用于智能 IDE 的 Google Data Cloud。"',
         )
 
     def test_security_mode_descriptions_keep_distinct_meanings(self):
@@ -143,11 +249,23 @@ class PatchRegressionTests(unittest.TestCase):
         source = 'children:[p("span",{className:"capitalize",children:e}),p(qe,{name:"keyboard_arrow_down"'
         self.assertIn("children:r(e)", rules[source])
 
-    def test_nls_settings_entry_is_patched_as_json(self):
+    def test_nls_messages_are_patched_as_json(self):
         with tempfile.TemporaryDirectory() as tmp:
             nls_messages = Path(tmp) / "nls.messages.json"
             nls_messages.write_text(
-                json.dumps(["before", "Open {0} User Settings", "after"]),
+                json.dumps([
+                    "before",
+                    "Open {0} User Settings",
+                    "Provide Feedback",
+                    "Download Diagnostics",
+                    "Open Folder...",
+                    "Clone Repository",
+                    "Workspaces",
+                    "Show More...",
+                    "Google Extensions",
+                    "Download",
+                    "after",
+                ]),
                 encoding="utf-8",
             )
             original = patch_zh.NLS_MESSAGES
@@ -159,6 +277,14 @@ class PatchRegressionTests(unittest.TestCase):
 
             messages = json.loads(nls_messages.read_text(encoding="utf-8"))
             self.assertEqual(messages[1], "打开 {0} 用户设置")
+            self.assertIn("提供反馈", messages)
+            self.assertIn("下载诊断信息", messages)
+            self.assertIn("打开文件夹...", messages)
+            self.assertIn("克隆仓库", messages)
+            self.assertIn("工作区列表", messages)
+            self.assertIn("显示更多...", messages)
+            self.assertIn("Google 扩展", messages)
+            self.assertIn("下载", messages)
             self.assertEqual(
                 json.loads((Path(str(nls_messages) + ".bak")).read_text(encoding="utf-8"))[1],
                 "Open {0} User Settings",
@@ -218,6 +344,12 @@ class PatchRegressionTests(unittest.TestCase):
         translations = package["contributes"]["localizations"][0]["translations"]
         vscode = [entry for entry in translations if entry["id"] == "vscode"]
         self.assertEqual(vscode, [])
+
+        git = [entry for entry in translations if entry["id"] == "vscode.git"]
+        self.assertEqual(
+            git,
+            [{"id": "vscode.git", "path": "./translations/extensions/vscode.git.i18n.json"}],
+        )
 
 
 if __name__ == "__main__":

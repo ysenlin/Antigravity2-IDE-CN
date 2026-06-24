@@ -146,15 +146,32 @@ function patchNlsMessages(base) {
         fs.copyFileSync(filepath, backup);
     }
 
+    const replacements = new Map([
+        ['Open {0} User Settings', '打开 {0} 用户设置'],
+        ['Provide Feedback', '提供反馈'],
+        ['Download Diagnostics', '下载诊断信息'],
+        ['Open Folder', '打开文件夹'],
+        ['Open Folder...', '打开文件夹...'],
+        ['Clone Repository', '克隆仓库'],
+        ['Workspaces', '工作区列表'],
+        ['Show More...', '显示更多...'],
+        ['Google Extensions', 'Google 扩展'],
+        ['Download', '下载'],
+    ]);
+    const targets = new Set(replacements.values());
     const messages = JSON.parse(fs.readFileSync(filepath, 'utf-8'));
-    const source = 'Open {0} User Settings';
-    const target = '打开 {0} 用户设置';
-    const index = messages.indexOf(source);
-    if (index >= 0) {
-        messages[index] = target;
+    let changed = false;
+    for (let i = 0; i < messages.length; i++) {
+        const target = replacements.get(messages[i]);
+        if (target) {
+            messages[i] = target;
+            changed = true;
+        }
+    }
+    if (changed) {
         fs.writeFileSync(filepath, JSON.stringify(messages), 'utf-8');
     }
-    return index >= 0 || messages.includes(target);
+    return messages.some(message => targets.has(message));
 }
 
 function getActiveVscodeTranslationPath() {
@@ -441,7 +458,7 @@ function updateStatusBar(base) {
 
 function activate(context) {
     // 动态加载 package.json 中的版本号
-    PATCH_VERSION = context.extension.packageJSON.version + ".2";
+    PATCH_VERSION = context.extension.packageJSON.version + ".4";
     PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 
     const base = getAppBase();
