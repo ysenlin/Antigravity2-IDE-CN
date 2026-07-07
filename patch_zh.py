@@ -68,7 +68,7 @@ SETTINGS_TRANSLATION_MODULE = (
 
 def load_version():
     """动态读取同级目录 package.json 的 version 字段，带有硬编码兜底"""
-    default_version = '2.0.4.7'
+    default_version = '2.1.1'
     script_dir = os.path.dirname(os.path.abspath(__file__))
     pkg_path = os.path.join(script_dir, 'package.json')
     if not os.path.exists(pkg_path):
@@ -76,9 +76,9 @@ def load_version():
     try:
         with open(pkg_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
-            return data.get('version', default_version)
+            return data.get('version', default_version) + ".4"
     except Exception:
-        return default_version
+        return default_version + ".4"
 
 PATCH_VERSION = load_version()
 PATCH_MARKER = f'/* zh-hans-patched-v{PATCH_VERSION} */'
@@ -157,7 +157,7 @@ def re_clean_old_marker(content):
     return re.sub(r'/\* zh-hans-patched[^*]*\*/\n?', '', content)
 
 def patch_nls_messages():
-    """通过 JSON 解析修复 Workbench 的 Antigravity 设置入口。"""
+    """通过 JSON 解析修复 Workbench 和欢迎页中未走 bundle 规则的文本。"""
     if not os.path.exists(NLS_MESSAGES):
         return False
 
@@ -168,13 +168,38 @@ def patch_nls_messages():
     with open(NLS_MESSAGES, 'r', encoding='utf-8') as f:
         messages = json.load(f)
 
-    source = 'Open {0} User Settings'
-    target = '打开 {0} 用户设置'
-    if source in messages:
-        messages[messages.index(source)] = target
+    replacements = {
+        'Open {0} User Settings': '打开 {0} 用户设置',
+        'Provide Feedback': '提供反馈',
+        'Download Diagnostics': '下载诊断信息',
+        'Open Folder': '打开文件夹',
+        'Open Folder...': '打开文件夹...',
+        'Clone Repository': '克隆仓库',
+        'Workspaces': '工作区列表',
+        'Show More...': '显示更多...',
+        'Google Extensions': 'Google 扩展',
+        'Download': '下载',
+        'Choose your theme': '选择您的主题',
+        'Copy Path': '复制路径',
+        'Running tests...': '正在运行测试...',
+        'Click to expand': '点击展开',
+        'Collapse All': '全部折叠',
+        'Expand All': '全部展开',
+        'Contact Support': '联系支持',
+        'Mark as Unread': '标记为未读',
+        'Mark as Read': '标记为已读',
+        'Working...': '正在运行...',
+    }
+    changed = False
+    for index, message in enumerate(messages):
+        if message in replacements:
+            messages[index] = replacements[message]
+            changed = True
+
+    if changed:
         with open(NLS_MESSAGES, 'w', encoding='utf-8') as f:
             json.dump(messages, f, ensure_ascii=False, separators=(',', ':'))
-    return target in messages
+    return any(target in messages for target in replacements.values())
 
 def get_active_vscode_translation_path():
     """返回当前 zh-cn 语言包实际使用的 VS Code 主翻译文件。"""

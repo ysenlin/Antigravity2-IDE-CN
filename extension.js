@@ -146,15 +146,42 @@ function patchNlsMessages(base) {
         fs.copyFileSync(filepath, backup);
     }
 
+    const replacements = new Map([
+        ['Open {0} User Settings', '打开 {0} 用户设置'],
+        ['Provide Feedback', '提供反馈'],
+        ['Download Diagnostics', '下载诊断信息'],
+        ['Open Folder', '打开文件夹'],
+        ['Open Folder...', '打开文件夹...'],
+        ['Clone Repository', '克隆仓库'],
+        ['Workspaces', '工作区列表'],
+        ['Show More...', '显示更多...'],
+        ['Google Extensions', 'Google 扩展'],
+        ['Download', '下载'],
+        ['Choose your theme', '选择您的主题'],
+        ['Copy Path', '复制路径'],
+        ['Running tests...', '正在运行测试...'],
+        ['Click to expand', '点击展开'],
+        ['Collapse All', '全部折叠'],
+        ['Expand All', '全部展开'],
+        ['Contact Support', '联系支持'],
+        ['Mark as Unread', '标记为未读'],
+        ['Mark as Read', '标记为已读'],
+        ['Working...', '正在运行...'],
+    ]);
+    const targets = new Set(replacements.values());
     const messages = JSON.parse(fs.readFileSync(filepath, 'utf-8'));
-    const source = 'Open {0} User Settings';
-    const target = '打开 {0} 用户设置';
-    const index = messages.indexOf(source);
-    if (index >= 0) {
-        messages[index] = target;
+    let changed = false;
+    for (let i = 0; i < messages.length; i++) {
+        const target = replacements.get(messages[i]);
+        if (target) {
+            messages[i] = target;
+            changed = true;
+        }
+    }
+    if (changed) {
         fs.writeFileSync(filepath, JSON.stringify(messages), 'utf-8');
     }
-    return index >= 0 || messages.includes(target);
+    return messages.some(message => targets.has(message));
 }
 
 function getActiveVscodeTranslationPath() {
@@ -378,6 +405,15 @@ function applyAllPatches(context, silent) {
                 vscode.commands.executeCommand('workbench.action.reloadWindow');
             }
         });
+    } else {
+        vscode.window.showInformationMessage(
+            '反重力中文汉化包已成功更新补丁规则，请重新加载窗口生效。',
+            '重新加载窗口'
+        ).then(choice => {
+            if (choice === '重新加载窗口') {
+                vscode.commands.executeCommand('workbench.action.reloadWindow');
+            }
+        });
     }
 
     return true;
@@ -432,7 +468,7 @@ function updateStatusBar(base) {
 
 function activate(context) {
     // 动态加载 package.json 中的版本号
-    PATCH_VERSION = context.extension.packageJSON.version;
+    PATCH_VERSION = context.extension.packageJSON.version + ".4";
     PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 
     const base = getAppBase();
