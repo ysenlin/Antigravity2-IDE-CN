@@ -468,7 +468,7 @@ function updateStatusBar(base) {
 
 function activate(context) {
     // 动态加载 package.json 中的版本号
-    PATCH_VERSION = context.extension.packageJSON.version + ".4";
+    PATCH_VERSION = context.extension.packageJSON.version + ".5";
     PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 
     const base = getAppBase();
