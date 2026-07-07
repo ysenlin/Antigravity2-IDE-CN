@@ -1415,6 +1415,330 @@
         [
             "className:\"max-w-[250px] text-xs leading-normal\",children:x.description",
             "className:\"max-w-[250px] text-xs leading-normal\",children:({\"Core tools and knowledge required to develop for Android\":\"开发 Android 所需的核心工具和知识\",\"Keep your coding agent up to date with the latest web best practices.\":\"让您的编程智能体随时掌握最新的 Web 最佳实践。\",\"Using the Antigravity Python SDK to build AI agents\":\"使用反重力 Python SDK 构建 AI 智能体\",\"Curated collection of agent skills for science.\":\"专为科学研究精选的智能体技能集合。\",\"Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.\":\"利用 Firebase 的后端、AI 和运营基础设施，原型设计、构建和运行用户喜爱的现代应用。\",\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\":\"使用 Chrome DevTools and Puppeteer 在 Chrome 中实现可靠的自动化、深度调试和性能分析\"}[x.description]||x.description)"
+        ],
+        [
+            "\"Automatic Check for Updates\"",
+            "\"自动检查更新\""
+        ],
+        [
+            "\"When enabled, you will be automatically prompted to restart the app when there is a new update available. When disabled, you can check for updates manually from the app menu.\"",
+            "\"启用后，如有新版本可用，系统会自动提示您重启应用。禁用后，您仍可从应用菜单手动检查更新。\""
+        ],
+        [
+            "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
+            "\"需要对工作区文件夹外的所有终端命令和文件访问进行人工审查。\""
+        ],
+        [
+            "\"All terminal commands require review. The agent can read or write to any file in the machine.\"",
+            "\"所有终端命令均需审查。智能体可以读写机器上的任意文件。\""
+        ],
+        [
+            "\"Disables all safety barriers for maximal iteration velocity.\"",
+            "\"禁用所有安全屏障以获得最大迭代速度。\""
+        ],
+        [
+            "\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+            "\"适用于以安全为重点的典型开发。它通过要求对项目目录外的所有终端命令和文件进行人工批准，将安全性置于速度之上。\""
+        ],
+        [
+            "\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+            "\"适用于需要访问整机文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有拟执行的终端命令在运行前均需人工审查和批准。\""
+        ],
+        [
+            "\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+            "\"一种禁用所有安全屏障的高风险模式。智能体在拥有完全系统访问权限下运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+        ],
+        [
+            "\"Model must be available on the Gemini API and use the gemini-api scheme.\"",
+            "\"模型必须在 Gemini API 上可用，且使用 gemini-api 方案。\""
+        ],
+        [
+            "\"Select a model using the model selector in the input box\"",
+            "\"请使用输入框中的模型选择器来选择模型\""
+        ],
+        [
+            "\"Your quota for this model is running low.\"",
+            "\"您此模型的配额已不多。\""
+        ],
+        [
+            "\"Experimental model. Click to provide feedback or opt out.\"",
+            "\"实验性模型。点击以提供反馈或选择退出。\""
+        ],
+        [
+            "\"Confirm the command is safe to run outside of the sandbox with full network and disk access.\"",
+            "\"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。\""
+        ],
+        [
+            "\"To use browser tools, you need to enable remote debugging:\"",
+            "\"要使用浏览器工具，您需要启用远程调试：\""
+        ],
+        [
+            "\"This skill is installed in your workspace\"",
+            "\"此技能已安装在您的工作区\""
+        ],
+        [
+            "\"Would you like to grant the agent access to google drive?\"",
+            "\"您是否想授予智能体访问 Google 云端硬盘的权限？\""
+        ],
+        [
+            "\"No agent client available to start conversation\"",
+            "\"没有可用的智能体客户端来启动对话\""
+        ],
+        [
+            "\"A new workspace will be created for you when you start a conversation\"",
+            "\"当您开始对话时，将为您创建一个新的工作区\""
+        ],
+        [
+            "\"Create or select a CitC workspace to use in this conversation\"",
+            "\"创建或选择一个要在当前对话中使用的 CitC 工作区\""
+        ],
+        [
+            "\"This workspace no longer exists. You cannot send messages.\"",
+            "\"此工作区已不存在。您无法发送消息。\""
+        ],
+        [
+            "\"Clone current workspace into a new independent workspace\"",
+            "\"克隆当前工作区为一个新的独立工作区\""
+        ],
+        [
+            "\"Workspaces are not available for this project\"",
+            "\"该项目无可用工作区\""
+        ],
+        [
+            "\"Overwrites changes in the target workspace.\"",
+            "\"覆盖目标工作区中的更改。\""
+        ],
+        [
+            "\"Undo changes up to this point\"",
+            "\"撤销到此处之前的更改\""
+        ],
+        [
+            "\"MCP Error\"",
+            "\"MCP 错误\""
+        ],
+        [
+            "\"Are you sure you want to delete this conversation? This action cannot be undone.\"",
+            "\"确定要删除此对话吗？此操作无法撤销。\""
+        ],
+        [
+            "\"Your model does not support this media. Please select a different model to send this message, or remove the media.\"",
+            "\"您的模型不支持此媒体类型。请选择其他模型发送此消息，或移除该媒体文件。\""
+        ],
+        [
+            "\"Cancel the current battle mode session and return to the main conversation without applying any changes.\"",
+            "\"取消当前对战模式会话，返回主对话且不应用任何更改。\""
+        ],
+        [
+            "\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\"",
+            "\"不支持此 Google Cloud 项目。请输入其他项目或使用其他账号登录。\""
+        ],
+        [
+            "\"DevTools port is still closed. Please make sure Chrome is running with remote debugging enabled.\"",
+            "\"DevTools 端口仍未打开。请确保 Chrome 已启动并开启了远程调试。\""
+        ],
+        [
+            "\"When debug mode is on, you can see additional information about each steps in the conversation.\"",
+            "\"当调试模式开启时，您可以查看对话中每个步骤的附加信息。\""
+        ],
+        [
+            "\"Copy Path\"",
+            "\"复制路径\""
+        ],
+        [
+            "\"Copy Conversation Name\"",
+            "\"复制会话名称\""
+        ],
+        [
+            "\"Copy Conversation ID\"",
+            "\"复制会话 ID\""
+        ],
+        [
+            "\"Copy Workspace Name\"",
+            "\"复制工作区名称\""
+        ],
+        [
+            "\"Copy Project Name\"",
+            "\"复制项目名称\""
+        ],
+        [
+            "\"No background tasks\"",
+            "\"没有后台任务\""
+        ],
+        [
+            "\"Ran command\"",
+            "\"已运行命令\""
+        ],
+        [
+            "\"Authenticating...\"",
+            "\"正在验证...\""
+        ],
+        [
+            "\"Open IDE\"",
+            "\"打开 IDE\""
+        ],
+        [
+            "\"New Conversation in Project\"",
+            "\"在此项目中新建对话\""
+        ],
+        [
+            "\"Archive Conversation\"",
+            "\"归档会话\""
+        ],
+        [
+            "\"Create project with existing folder(s).\"",
+            "\"从现有文件夹创建项目。\""
+        ],
+        [
+            "\"Instantly create a new project and folder to start building.\"",
+            "\"立即创建新项目和文件夹以开始构建。\""
+        ],
+        [
+            "\"New standalone conversation, outside of projects.\"",
+            "\"新建独立对话，不属于任何项目。\""
+        ],
+        [
+            "\"Finalizing...\"",
+            "\"正在收尾...\""
+        ],
+        [
+            "\"Record Audio\"",
+            "\"录制语音\""
+        ],
+        [
+            "\"Record voice memo\"",
+            "\"录制语音备忘\""
+        ],
+        [
+            "\"See less\"",
+            "\"收起\""
+        ],
+        [
+            "\"Install Antigravity IDE to run and edit your workspace scripts.\"",
+            "\"安装 Antigravity IDE 以运行和编辑您的工作区脚本。\""
+        ],
+        [
+            "\"No model specified for Battle Mode, falling back to use current selected model\"",
+            "\"未为对战模式指定模型，正在回退到当前选定的模型\""
+        ],
+        [
+            "\"The conversation was compacted to fit within the context window.\"",
+            "\"对话已进行压缩以适应上下文窗口。\""
+        ],
+        [
+            "\"The conversation was compacted while generating this response.\"",
+            "\"在生成此响应时，对话已被压缩。\""
+        ],
+        [
+            "\"You can prompt the model to try again or start a new conversation if the error persists.\"",
+            "\"如果错误持续存在，您可以提示模型重试，或开始新的对话。\""
+        ],
+        [
+            "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
+            "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "\"No internet. Agent features may not work.\"",
+            "\"无网络连接。智能体功能可能无法正常工作。\""
+        ],
+        [
+            "\"Copy Content\"",
+            "\"复制内容\""
+        ],
+        [
+            "\"Next match (Enter)\"",
+            "\"下一个匹配项 (Enter)\""
+        ],
+        [
+            "\"Previous match (Shift+Enter)\"",
+            "\"上一个匹配项 (Shift+Enter)\""
+        ],
+        [
+            "\"Collapse All\"",
+            "\"全部折叠\""
+        ],
+        [
+            "\"Expand All\"",
+            "\"全部展开\""
+        ],
+        [
+            "\"View Split Diff\"",
+            "\"查看分栏对比\""
+        ],
+        [
+            "\"View Diff\"",
+            "\"查看差异\""
+        ],
+        [
+            "\"Select Environment\"",
+            "\"选择环境\""
+        ],
+        [
+            "\"Message input\"",
+            "\"消息输入框\""
+        ],
+        [
+            "\"Untitled Conversation\"",
+            "\"未命名对话\""
+        ],
+        [
+            "\"Enter scheduled task name...\"",
+            "\"输入计划任务名称...\""
+        ],
+        [
+            "\"Enter a prompt for the agent to run...\"",
+            "\"输入智能体要执行的提示词...\""
+        ],
+        [
+            "\"All scheduled tasks run as Flash.\"",
+            "\"所有计划任务均以 Flash 模型运行。\""
+        ],
+        [
+            "\"Restore Conversation\"",
+            "\"恢复会话\""
+        ],
+        [
+            "\"Conversation archived\"",
+            "\"会话已归档\""
+        ],
+        [
+            "\"No artifacts generated\"",
+            "\"未生成交付件\""
+        ],
+        [
+            "\"Ask a quick question without interrupting the main conversation.\"",
+            "\"在不中断主对话的情况下快速提问。\""
+        ],
+        [
+            "\"Sign in with a different account\"",
+            "\"使用其他账号登录\""
+        ],
+        [
+            "\"Mark as Unread\"",
+            "\"标记为未读\""
+        ],
+        [
+            "\"Mark as Read\"",
+            "\"标记为已读\""
+        ],
+        [
+            "\"Good response\"",
+            "\"回答有帮助\""
+        ],
+        [
+            "\"Bad response\"",
+            "\"回答无帮助\""
+        ],
+        [
+            "\"Submit (Enter)\"",
+            "\"提交 (Enter)\""
+        ],
+        [
+            "\"Working...\"",
+            "\"正在运行...\""
+        ],
+        [
+            "\"Cancel (Ctrl+D)\"",
+            "\"取消 (Ctrl+D)\""
         ]
     ],
     "jetski_main": [
@@ -3797,6 +4121,350 @@
         [
             "p(\"span\",{className:\"text-sm font-medium\",children:x.plugin?.name||D}),p(\"span\",{className:\"text-xs text-muted-foreground mt-0.5 line-clamp-2\",children:x.plugin?.description||\"No description available.\"})",
             "p(\"span\",{className:\"text-sm font-medium\",children:({\"Modern Web Guidance\":\"现代 Web 指南\",\"Google Antigravity SDK\":\"Google 反重力 SDK\",\"Scientific Research\":\"科学研究\",\"Chrome Developer Tools\":\"Chrome 开发者工具\"}[x.plugin?.name]||x.plugin?.name||D)}),p(\"span\",{className:\"text-xs text-muted-foreground mt-0.5 line-clamp-2\",children:({\"Core tools and knowledge required to develop for Android\":\"开发 Android 所需的核心工具和知识\",\"Keep your coding agent up to date with the latest web best practices.\":\"让您的编程智能体随时掌握最新的 Web 最佳实践。\",\"Using the Antigravity Python SDK to build AI agents\":\"使用反重力 Python SDK 构建 AI 智能体\",\"Curated collection of agent skills for science.\":\"专为科学研究精选的智能体技能集合。\",\"Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.\":\"利用 Firebase 的后端、AI 和运营基础设施，原型设计、构建和运行用户喜爱的现代应用。\",\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\":\"使用 Chrome DevTools and Puppeteer 在 Chrome 中实现可靠的自动化、深度调试和性能分析\"}[x.plugin?.description]||x.plugin?.description||\"暂无描述。\")})"
+        ],
+        [
+            "\"Get notified when the agent needs your attention or completes a task.\"",
+            "\"当智能体需要您的注意或完成任务时获得通知。\""
+        ],
+        [
+            "\"Automatic Check for Updates\"",
+            "\"自动检查更新\""
+        ],
+        [
+            "\"When enabled, you will be automatically prompted to restart the app when there is a new update available. When disabled, you can check for updates manually from the app menu.\"",
+            "\"启用后，如有新版本可用，系统会自动提示您重启应用。禁用后，您仍可从应用菜单手动检查更新。\""
+        ],
+        [
+            "\"The browser subagent can be invoked by typing /browser in the conversation input box.\"",
+            "\"您可以通过在对话输入框中输入 /browser 来调用浏览器子智能体。\""
+        ],
+        [
+            "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
+            "\"需要对工作区文件夹外的所有终端命令和文件访问进行人工审查。\""
+        ],
+        [
+            "\"All terminal commands require review. The agent can read or write to any file in the machine.\"",
+            "\"所有终端命令均需审查。智能体可以读写机器上的任意文件。\""
+        ],
+        [
+            "\"Disables all safety barriers for maximal iteration velocity.\"",
+            "\"禁用所有安全屏障以获得最大迭代速度。\""
+        ],
+        [
+            "\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+            "\"适用于以安全为重点的典型开发。它通过要求对项目目录外的所有终端命令和文件进行人工批准，将安全性置于速度之上。\""
+        ],
+        [
+            "\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+            "\"适用于需要访问整机文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有拟执行的终端命令在运行前均需人工审查和批准。\""
+        ],
+        [
+            "\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+            "\"一种禁用所有安全屏障的高风险模式。智能体在拥有完全系统访问权限下运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+        ],
+        [
+            "\"Model must be available on the Gemini API and use the gemini-api scheme.\"",
+            "\"模型必须在 Gemini API 上可用，且使用 gemini-api 方案。\""
+        ],
+        [
+            "\"Select a model using the model selector in the input box\"",
+            "\"请使用输入框中的模型选择器来选择模型\""
+        ],
+        [
+            "\"Your quota for this model is running low.\"",
+            "\"您此模型的配额已不多。\""
+        ],
+        [
+            "\"Experimental model. Click to provide feedback or opt out.\"",
+            "\"实验性模型。点击以提供反馈或选择退出。\""
+        ],
+        [
+            "\"Confirm the command is safe to run outside of the sandbox with full network and disk access.\"",
+            "\"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。\""
+        ],
+        [
+            "\"To use browser tools, you need to enable remote debugging:\"",
+            "\"要使用浏览器工具，您需要启用远程调试：\""
+        ],
+        [
+            "\"Installing...\"",
+            "\"正在安装...\""
+        ],
+        [
+            "\"This skill is installed in your workspace\"",
+            "\"此技能已安装在您的工作区\""
+        ],
+        [
+            "\"Would you like to grant the agent access to google drive?\"",
+            "\"您是否想授予智能体访问 Google 云端硬盘的权限？\""
+        ],
+        [
+            "\"No agent client available to start conversation\"",
+            "\"没有可用的智能体客户端来启动对话\""
+        ],
+        [
+            "\"A new workspace will be created for you when you start a conversation\"",
+            "\"当您开始对话时，将为您创建一个新的工作区\""
+        ],
+        [
+            "\"Create or select a CitC workspace to use in this conversation\"",
+            "\"创建或选择一个要在当前对话中使用的 CitC 工作区\""
+        ],
+        [
+            "\"This workspace no longer exists. You cannot send messages.\"",
+            "\"此工作区已不存在。您无法发送消息。\""
+        ],
+        [
+            "\"Clone current workspace into a new independent workspace\"",
+            "\"克隆当前工作区为一个新的独立工作区\""
+        ],
+        [
+            "\"Workspaces are not available for this project\"",
+            "\"该项目无可用工作区\""
+        ],
+        [
+            "\"Overwrites changes in the target workspace.\"",
+            "\"覆盖目标工作区中的更改。\""
+        ],
+        [
+            "\"Undo changes up to this point\"",
+            "\"撤销到此处之前的更改\""
+        ],
+        [
+            "\"MCP Error\"",
+            "\"MCP 错误\""
+        ],
+        [
+            "\"Are you sure you want to delete this conversation? This action cannot be undone.\"",
+            "\"确定要删除此对话吗？此操作无法撤销。\""
+        ],
+        [
+            "\"Your model does not support this media. Please select a different model to send this message, or remove the media.\"",
+            "\"您的模型不支持此媒体类型。请选择其他模型发送此消息，或移除该媒体文件。\""
+        ],
+        [
+            "\"Cancel the current battle mode session and return to the main conversation without applying any changes.\"",
+            "\"取消当前对战模式会话，返回主对话且不应用任何更改。\""
+        ],
+        [
+            "\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\"",
+            "\"不支持此 Google Cloud 项目。请输入其他项目或使用其他账号登录。\""
+        ],
+        [
+            "\"DevTools port is still closed. Please make sure Chrome is running with remote debugging enabled.\"",
+            "\"DevTools 端口仍未打开。请确保 Chrome 已启动并开启了远程调试。\""
+        ],
+        [
+            "\"When debug mode is on, you can see additional information about each steps in the conversation.\"",
+            "\"当调试模式开启时，您可以查看对话中每个步骤的附加信息。\""
+        ],
+        [
+            "\"Copy Path\"",
+            "\"复制路径\""
+        ],
+        [
+            "\"Copy Conversation Name\"",
+            "\"复制会话名称\""
+        ],
+        [
+            "\"Copy Conversation ID\"",
+            "\"复制会话 ID\""
+        ],
+        [
+            "\"Copy Workspace Name\"",
+            "\"复制工作区名称\""
+        ],
+        [
+            "\"Copy Project Name\"",
+            "\"复制项目名称\""
+        ],
+        [
+            "\"No background tasks\"",
+            "\"没有后台任务\""
+        ],
+        [
+            "\"Ran command\"",
+            "\"已运行命令\""
+        ],
+        [
+            "\"Authenticating...\"",
+            "\"正在验证...\""
+        ],
+        [
+            "\"Hide breakdown\"",
+            "\"隐藏分解项\""
+        ],
+        [
+            "\"Hide tools\"",
+            "\"隐藏工具\""
+        ],
+        [
+            "\"Open IDE\"",
+            "\"打开 IDE\""
+        ],
+        [
+            "\"New Conversation in Project\"",
+            "\"在此项目中新建对话\""
+        ],
+        [
+            "\"Archive Conversation\"",
+            "\"归档会话\""
+        ],
+        [
+            "\"Create project with existing folder(s).\"",
+            "\"从现有文件夹创建项目。\""
+        ],
+        [
+            "\"Instantly create a new project and folder to start building.\"",
+            "\"立即创建新项目和文件夹以开始构建。\""
+        ],
+        [
+            "\"New standalone conversation, outside of projects.\"",
+            "\"新建独立对话，不属于任何项目。\""
+        ],
+        [
+            "\"Finalizing...\"",
+            "\"正在收尾...\""
+        ],
+        [
+            "\"Record Audio\"",
+            "\"录制语音\""
+        ],
+        [
+            "\"Record voice memo\"",
+            "\"录制语音备忘\""
+        ],
+        [
+            "\"See less\"",
+            "\"收起\""
+        ],
+        [
+            "\"Install Antigravity IDE to run and edit your workspace scripts.\"",
+            "\"安装 Antigravity IDE 以运行和编辑您的工作区脚本。\""
+        ],
+        [
+            "\"No model specified for Battle Mode, falling back to use current selected model\"",
+            "\"未为对战模式指定模型，正在回退到当前选定的模型\""
+        ],
+        [
+            "\"The conversation was compacted to fit within the context window.\"",
+            "\"对话已进行压缩以适应上下文窗口。\""
+        ],
+        [
+            "\"The conversation was compacted while generating this response.\"",
+            "\"在生成此响应时，对话已被压缩。\""
+        ],
+        [
+            "\"You can prompt the model to try again or start a new conversation if the error persists.\"",
+            "\"如果错误持续存在，您可以提示模型重试，或开始新的对话。\""
+        ],
+        [
+            "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
+            "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "\"No internet. Agent features may not work.\"",
+            "\"无网络连接。智能体功能可能无法正常工作。\""
+        ],
+        [
+            "\"Copy Content\"",
+            "\"复制内容\""
+        ],
+        [
+            "\"Next match (Enter)\"",
+            "\"下一个匹配项 (Enter)\""
+        ],
+        [
+            "\"Previous match (Shift+Enter)\"",
+            "\"上一个匹配项 (Shift+Enter)\""
+        ],
+        [
+            "\"Collapse All\"",
+            "\"全部折叠\""
+        ],
+        [
+            "\"Expand All\"",
+            "\"全部展开\""
+        ],
+        [
+            "\"View Split Diff\"",
+            "\"查看分栏对比\""
+        ],
+        [
+            "\"View Diff\"",
+            "\"查看差异\""
+        ],
+        [
+            "\"Select Environment\"",
+            "\"选择环境\""
+        ],
+        [
+            "\"Message input\"",
+            "\"消息输入框\""
+        ],
+        [
+            "\"Untitled Conversation\"",
+            "\"未命名对话\""
+        ],
+        [
+            "\"Enter scheduled task name...\"",
+            "\"输入计划任务名称...\""
+        ],
+        [
+            "\"Enter a prompt for the agent to run...\"",
+            "\"输入智能体要执行的提示词...\""
+        ],
+        [
+            "\"All scheduled tasks run as Flash.\"",
+            "\"所有计划任务均以 Flash 模型运行。\""
+        ],
+        [
+            "\"Restore Conversation\"",
+            "\"恢复会话\""
+        ],
+        [
+            "\"Conversation archived\"",
+            "\"会话已归档\""
+        ],
+        [
+            "\"No artifacts generated\"",
+            "\"未生成交付件\""
+        ],
+        [
+            "\"Ask a quick question without interrupting the main conversation.\"",
+            "\"在不中断主对话的情况下快速提问。\""
+        ],
+        [
+            "\"Sign in with a different account\"",
+            "\"使用其他账号登录\""
+        ],
+        [
+            "\"Mark as Unread\"",
+            "\"标记为未读\""
+        ],
+        [
+            "\"Mark as Read\"",
+            "\"标记为已读\""
+        ],
+        [
+            "\"Good response\"",
+            "\"回答有帮助\""
+        ],
+        [
+            "\"Bad response\"",
+            "\"回答无帮助\""
+        ],
+        [
+            "\"Submit (Enter)\"",
+            "\"提交 (Enter)\""
+        ],
+        [
+            "\"Working...\"",
+            "\"正在运行...\""
+        ],
+        [
+            "\"Cancel (Ctrl+D)\"",
+            "\"取消 (Ctrl+D)\""
         ]
     ],
     "workbench": [
@@ -5439,6 +6107,354 @@
         [
             "\"Open Editor Settings\"",
             "\"打开编辑器设置\""
+        ],
+        [
+            "\"AI Shortcuts\"",
+            "\"AI 快捷键\""
+        ],
+        [
+            "\"Automatic Check for Updates\"",
+            "\"自动检查更新\""
+        ],
+        [
+            "\"When enabled, you will be automatically prompted to restart the app when there is a new update available. When disabled, you can check for updates manually from the app menu.\"",
+            "\"启用后，如有新版本可用，系统会自动提示您重启应用。禁用后，您仍可从应用菜单手动检查更新。\""
+        ],
+        [
+            "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
+            "\"需要对工作区文件夹外的所有终端命令和文件访问进行人工审查。\""
+        ],
+        [
+            "\"All terminal commands require review. The agent can read or write to any file in the machine.\"",
+            "\"所有终端命令均需审查。智能体可以读写机器上的任意文件。\""
+        ],
+        [
+            "\"Disables all safety barriers for maximal iteration velocity.\"",
+            "\"禁用所有安全屏障以获得最大迭代速度。\""
+        ],
+        [
+            "\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+            "\"适用于以安全为重点的典型开发。它通过要求对项目目录外的所有终端命令和文件进行人工批准，将安全性置于速度之上。\""
+        ],
+        [
+            "\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+            "\"适用于需要访问整机文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有拟执行的终端命令在运行前均需人工审查和批准。\""
+        ],
+        [
+            "\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+            "\"一种禁用所有安全屏障的高风险模式。智能体在拥有完全系统访问权限下运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+        ],
+        [
+            "\"Model must be available on the Gemini API and use the gemini-api scheme.\"",
+            "\"模型必须在 Gemini API 上可用，且使用 gemini-api 方案。\""
+        ],
+        [
+            "\"Select a model using the model selector in the input box\"",
+            "\"请使用输入框中的模型选择器来选择模型\""
+        ],
+        [
+            "\"Your quota for this model is running low.\"",
+            "\"您此模型的配额已不多。\""
+        ],
+        [
+            "\"Experimental model. Click to provide feedback or opt out.\"",
+            "\"实验性模型。点击以提供反馈或选择退出。\""
+        ],
+        [
+            "\"Confirm the command is safe to run outside of the sandbox with full network and disk access.\"",
+            "\"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。\""
+        ],
+        [
+            "\"To use browser tools, you need to enable remote debugging:\"",
+            "\"要使用浏览器工具，您需要启用远程调试：\""
+        ],
+        [
+            "\"Installing...\"",
+            "\"正在安装...\""
+        ],
+        [
+            "\"This skill is installed in your workspace\"",
+            "\"此技能已安装在您的工作区\""
+        ],
+        [
+            "\"Would you like to grant the agent access to google drive?\"",
+            "\"您是否想授予智能体访问 Google 云端硬盘的权限？\""
+        ],
+        [
+            "\"No agent client available to start conversation\"",
+            "\"没有可用的智能体客户端来启动对话\""
+        ],
+        [
+            "\"A new workspace will be created for you when you start a conversation\"",
+            "\"当您开始对话时，将为您创建一个新的工作区\""
+        ],
+        [
+            "\"Create or select a CitC workspace to use in this conversation\"",
+            "\"创建或选择一个要在当前对话中使用的 CitC 工作区\""
+        ],
+        [
+            "\"This workspace no longer exists. You cannot send messages.\"",
+            "\"此工作区已不存在。您无法发送消息。\""
+        ],
+        [
+            "\"Clone current workspace into a new independent workspace\"",
+            "\"克隆当前工作区为一个新的独立工作区\""
+        ],
+        [
+            "\"Workspaces are not available for this project\"",
+            "\"该项目无可用工作区\""
+        ],
+        [
+            "\"Overwrites changes in the target workspace.\"",
+            "\"覆盖目标工作区中的更改。\""
+        ],
+        [
+            "\"Undo changes up to this point\"",
+            "\"撤销到此处之前的更改\""
+        ],
+        [
+            "\"MCP Error\"",
+            "\"MCP 错误\""
+        ],
+        [
+            "\"Are you sure you want to delete this conversation? This action cannot be undone.\"",
+            "\"确定要删除此对话吗？此操作无法撤销。\""
+        ],
+        [
+            "\"Your model does not support this media. Please select a different model to send this message, or remove the media.\"",
+            "\"您的模型不支持此媒体类型。请选择其他模型发送此消息，或移除该媒体文件。\""
+        ],
+        [
+            "\"Cancel the current battle mode session and return to the main conversation without applying any changes.\"",
+            "\"取消当前对战模式会话，返回主对话且不应用任何更改。\""
+        ],
+        [
+            "\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\"",
+            "\"不支持此 Google Cloud 项目。请输入其他项目或使用其他账号登录。\""
+        ],
+        [
+            "\"DevTools port is still closed. Please make sure Chrome is running with remote debugging enabled.\"",
+            "\"DevTools 端口仍未打开。请确保 Chrome 已启动并开启了远程调试。\""
+        ],
+        [
+            "\"When debug mode is on, you can see additional information about each steps in the conversation.\"",
+            "\"当调试模式开启时，您可以查看对话中每个步骤的附加信息。\""
+        ],
+        [
+            "\"Copy Path\"",
+            "\"复制路径\""
+        ],
+        [
+            "\"Copy Conversation Name\"",
+            "\"复制会话名称\""
+        ],
+        [
+            "\"Copy Conversation ID\"",
+            "\"复制会话 ID\""
+        ],
+        [
+            "\"Copy Workspace Name\"",
+            "\"复制工作区名称\""
+        ],
+        [
+            "\"Copy Project Name\"",
+            "\"复制项目名称\""
+        ],
+        [
+            "\"Implementation Plan\"",
+            "\"实施计划\""
+        ],
+        [
+            "\"No background tasks\"",
+            "\"没有后台任务\""
+        ],
+        [
+            "\"Ran command\"",
+            "\"已运行命令\""
+        ],
+        [
+            "\"Authenticating...\"",
+            "\"正在验证...\""
+        ],
+        [
+            "\"Hide breakdown\"",
+            "\"隐藏分解项\""
+        ],
+        [
+            "\"Hide tools\"",
+            "\"隐藏工具\""
+        ],
+        [
+            "\"Open IDE\"",
+            "\"打开 IDE\""
+        ],
+        [
+            "\"New Conversation in Project\"",
+            "\"在此项目中新建对话\""
+        ],
+        [
+            "\"Archive Conversation\"",
+            "\"归档会话\""
+        ],
+        [
+            "\"Create project with existing folder(s).\"",
+            "\"从现有文件夹创建项目。\""
+        ],
+        [
+            "\"Instantly create a new project and folder to start building.\"",
+            "\"立即创建新项目和文件夹以开始构建。\""
+        ],
+        [
+            "\"New standalone conversation, outside of projects.\"",
+            "\"新建独立对话，不属于任何项目。\""
+        ],
+        [
+            "\"Finalizing...\"",
+            "\"正在收尾...\""
+        ],
+        [
+            "\"Record Audio\"",
+            "\"录制语音\""
+        ],
+        [
+            "\"Record voice memo\"",
+            "\"录制语音备忘\""
+        ],
+        [
+            "\"See less\"",
+            "\"收起\""
+        ],
+        [
+            "\"Install Antigravity IDE to run and edit your workspace scripts.\"",
+            "\"安装 Antigravity IDE 以运行和编辑您的工作区脚本。\""
+        ],
+        [
+            "\"No model specified for Battle Mode, falling back to use current selected model\"",
+            "\"未为对战模式指定模型，正在回退到当前选定的模型\""
+        ],
+        [
+            "\"The conversation was compacted to fit within the context window.\"",
+            "\"对话已进行压缩以适应上下文窗口。\""
+        ],
+        [
+            "\"The conversation was compacted while generating this response.\"",
+            "\"在生成此响应时，对话已被压缩。\""
+        ],
+        [
+            "\"You can prompt the model to try again or start a new conversation if the error persists.\"",
+            "\"如果错误持续存在，您可以提示模型重试，或开始新的对话。\""
+        ],
+        [
+            "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
+            "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "\"No internet. Agent features may not work.\"",
+            "\"无网络连接。智能体功能可能无法正常工作。\""
+        ],
+        [
+            "\"For turn\"",
+            "\"针对轮次\""
+        ],
+        [
+            "\"Copy Content\"",
+            "\"复制内容\""
+        ],
+        [
+            "\"Next match (Enter)\"",
+            "\"下一个匹配项 (Enter)\""
+        ],
+        [
+            "\"Previous match (Shift+Enter)\"",
+            "\"上一个匹配项 (Shift+Enter)\""
+        ],
+        [
+            "\"Collapse All\"",
+            "\"全部折叠\""
+        ],
+        [
+            "\"Expand All\"",
+            "\"全部展开\""
+        ],
+        [
+            "\"View Split Diff\"",
+            "\"查看分栏对比\""
+        ],
+        [
+            "\"View Diff\"",
+            "\"查看差异\""
+        ],
+        [
+            "\"Select Environment\"",
+            "\"选择环境\""
+        ],
+        [
+            "\"Message input\"",
+            "\"消息输入框\""
+        ],
+        [
+            "\"Untitled Conversation\"",
+            "\"未命名对话\""
+        ],
+        [
+            "\"Enter scheduled task name...\"",
+            "\"输入计划任务名称...\""
+        ],
+        [
+            "\"Enter a prompt for the agent to run...\"",
+            "\"输入智能体要执行的提示词...\""
+        ],
+        [
+            "\"All scheduled tasks run as Flash.\"",
+            "\"所有计划任务均以 Flash 模型运行。\""
+        ],
+        [
+            "\"Restore Conversation\"",
+            "\"恢复会话\""
+        ],
+        [
+            "\"Conversation archived\"",
+            "\"会话已归档\""
+        ],
+        [
+            "\"No artifacts generated\"",
+            "\"未生成交付件\""
+        ],
+        [
+            "\"Ask a quick question without interrupting the main conversation.\"",
+            "\"在不中断主对话的情况下快速提问。\""
+        ],
+        [
+            "\"Sign in with a different account\"",
+            "\"使用其他账号登录\""
+        ],
+        [
+            "\"Mark as Unread\"",
+            "\"标记为未读\""
+        ],
+        [
+            "\"Mark as Read\"",
+            "\"标记为已读\""
+        ],
+        [
+            "\"Good response\"",
+            "\"回答有帮助\""
+        ],
+        [
+            "\"Bad response\"",
+            "\"回答无帮助\""
+        ],
+        [
+            "\"Submit (Enter)\"",
+            "\"提交 (Enter)\""
+        ],
+        [
+            "\"Working...\"",
+            "\"正在运行...\""
+        ],
+        [
+            "\"Cancel (Ctrl+D)\"",
+            "\"取消 (Ctrl+D)\""
         ]
     ]
 }

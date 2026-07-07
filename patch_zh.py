@@ -179,6 +179,16 @@ def patch_nls_messages():
         'Show More...': '显示更多...',
         'Google Extensions': 'Google 扩展',
         'Download': '下载',
+        'Choose your theme': '选择您的主题',
+        'Copy Path': '复制路径',
+        'Running tests...': '正在运行测试...',
+        'Click to expand': '点击展开',
+        'Collapse All': '全部折叠',
+        'Expand All': '全部展开',
+        'Contact Support': '联系支持',
+        'Mark as Unread': '标记为未读',
+        'Mark as Read': '标记为已读',
+        'Working...': '正在运行...',
     }
     changed = False
     for index, message in enumerate(messages):

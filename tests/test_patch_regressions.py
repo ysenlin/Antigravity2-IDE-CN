@@ -215,6 +215,39 @@ class PatchRegressionTests(unittest.TestCase):
             'description:"适用于智能 IDE 的 Google Data Cloud。"',
         )
 
+    def test_antigravity_211_absorbed_reference_rules_are_covered(self):
+        all_rules = patch_zh.load_rules()
+        out_main = dict(all_rules["out_main"])
+        jetski = dict(all_rules["jetski_main"])
+        workbench = dict(all_rules["workbench"])
+
+        expected_common = {
+            '"Model must be available on the Gemini API and use the gemini-api scheme."':
+                '"模型必须在 Gemini API 上可用，且使用 gemini-api 方案。"',
+            '"Your quota for this model is running low."':
+                '"您此模型的配额已不多。"',
+            '"Confirm the command is safe to run outside of the sandbox with full network and disk access."':
+                '"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。"',
+            '"A new workspace will be created for you when you start a conversation"':
+                '"当您开始对话时，将为您创建一个新的工作区"',
+            '"No internet. Agent features may not work."':
+                '"无网络连接。智能体功能可能无法正常工作。"',
+            '"Open IDE"':
+                '"打开 IDE"',
+        }
+
+        for source, target in expected_common.items():
+            self.assertEqual(out_main[source], target)
+            self.assertEqual(jetski[source], target)
+            self.assertEqual(workbench[source], target)
+
+        self.assertEqual(workbench['"AI Shortcuts"'], '"AI 快捷键"')
+        self.assertEqual(jetski['"Installing..."'], '"正在安装..."')
+        self.assertEqual(
+            jetski['"The browser subagent can be invoked by typing /browser in the conversation input box."'],
+            '"您可以通过在对话输入框中输入 /browser 来调用浏览器子智能体。"',
+        )
+
     def test_security_mode_descriptions_keep_distinct_meanings(self):
         rules = dict(patch_zh.load_rules()["jetski_main"])
         expected = {
@@ -264,6 +297,16 @@ class PatchRegressionTests(unittest.TestCase):
                     "Show More...",
                     "Google Extensions",
                     "Download",
+                    "Choose your theme",
+                    "Copy Path",
+                    "Running tests...",
+                    "Click to expand",
+                    "Collapse All",
+                    "Expand All",
+                    "Contact Support",
+                    "Mark as Unread",
+                    "Mark as Read",
+                    "Working...",
                     "after",
                 ]),
                 encoding="utf-8",
@@ -285,6 +328,16 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn("显示更多...", messages)
             self.assertIn("Google 扩展", messages)
             self.assertIn("下载", messages)
+            self.assertIn("选择您的主题", messages)
+            self.assertIn("复制路径", messages)
+            self.assertIn("正在运行测试...", messages)
+            self.assertIn("点击展开", messages)
+            self.assertIn("全部折叠", messages)
+            self.assertIn("全部展开", messages)
+            self.assertIn("联系支持", messages)
+            self.assertIn("标记为未读", messages)
+            self.assertIn("标记为已读", messages)
+            self.assertIn("正在运行...", messages)
             self.assertEqual(
                 json.loads((Path(str(nls_messages) + ".bak")).read_text(encoding="utf-8"))[1],
                 "Open {0} User Settings",
