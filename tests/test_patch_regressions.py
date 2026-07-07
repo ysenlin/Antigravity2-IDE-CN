@@ -15,10 +15,10 @@ def checksum(path):
 class PatchRegressionTests(unittest.TestCase):
     def test_patch_versions_stay_in_sync(self):
         package_json = json.loads(Path("package.json").read_text(encoding="utf-8"))
-        self.assertEqual(patch_zh.PATCH_VERSION, package_json["version"] + ".4")
+        self.assertEqual(patch_zh.PATCH_VERSION, package_json["version"] + ".5")
 
         extension_source = Path("extension.js").read_text(encoding="utf-8")
-        self.assertIn('PATCH_VERSION = context.extension.packageJSON.version + ".4";', extension_source)
+        self.assertIn('PATCH_VERSION = context.extension.packageJSON.version + ".5";', extension_source)
 
     def test_checksum_update_only_updates_existing_out_relative_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -214,6 +214,89 @@ class PatchRegressionTests(unittest.TestCase):
             workbench['description:"Google Data Cloud for your intelligent IDE."'],
             'description:"适用于智能 IDE 的 Google Data Cloud。"',
         )
+
+    def test_agent_activity_dynamic_status_rules_are_covered(self):
+        all_rules = patch_zh.load_rules()
+        out_main = dict(all_rules["out_main"])
+        jetski = dict(all_rules["jetski_main"])
+        workbench = dict(all_rules["workbench"])
+
+        expected = {
+            "out_main": (
+                out_main,
+                {
+                    't>=0?A($t,{children:["Thinking for ",Math.max(1,t),"s"]}):A($t,{children:["Thinking",A(nK,{})]})':
+                        "思考中",
+                    'case 4:return"Running";case 3:return"Waiting";case 5:return"Agent is analyzing videos";case 2:return"Thinking";default:{let n=wDa(r);return n?`Executing task: ${n}`:"Working"}}else return"Agent Stopped"':
+                        "正在分析视频",
+                    'prefix:qa(e)?"Searching":"Searched",content:A($t,{children:[o,A("span",{className:"text-secondary-foreground mx-1",children:"for"}),A("span",{children:[\'"\',t.query,\'"\']})]})':
+                        "关键词",
+                    'content:qa(t)?"Reading Browser Page in Browser":"Read Browser Page in Browser"':
+                        "正在读取浏览器页面",
+                    'prefix:e===Gn.ERROR?"Failed to read":s?"Reading":"Read"':
+                        "读取失败",
+                    'r?"Creating":n?"Canceled creation of":"Created"':
+                        "已取消创建",
+                    'oe=T?A($t,{children:["Stop Recording ",A("span",{className:"opacity-50",children:ne})]}):"Recording"':
+                        "停止录音",
+                    'n=KQ("  Tools",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[KQ("Input",t.input),KQ("Cache",t.cacheRead),KQ("Output",t.output),KQ("  Thinking",t.thinking,1),KQ("  Response",t.response,1),n,t.generationCount>0?{label:"Generations"':
+                        "生成次数",
+                    'i+=" To continue using this model now, enable AI Credit overages."':
+                        "AI 额度超限使用",
+                },
+            ),
+            "jetski_main": (
+                jetski,
+                {
+                    't>=0?m(Ot,{children:["Thinking for ",Math.max(1,t),"s"]}):m(Ot,{children:["Thinking",m(hq,{})]})':
+                        "思考中",
+                    'case 4:return"Running";case 3:return"Waiting";case 5:return"Agent is analyzing videos";case 2:return"Thinking";default:{let n=e9i(r);return n?`Executing task: ${n}`:"Working"}}else return"Agent Stopped"':
+                        "正在分析视频",
+                    'prefix:Za(e)?"Searching":"Searched",content:m(Ot,{children:[o,m("span",{className:"text-secondary-foreground mx-1",children:"for"}),m("span",{children:[\'"\',t.query,\'"\']})]})':
+                        "关键词",
+                    'content:Za(t)?"Reading Browser Page in Browser":"Read Browser Page in Browser"':
+                        "正在读取浏览器页面",
+                    'prefix:e===Tn.ERROR?"Failed to read":s?"Reading":"Read"':
+                        "读取失败",
+                    'I=N?"Creating":V?"Canceled creation of":"Created"':
+                        "已取消创建",
+                    'ae=x?m(Ot,{children:["Stop Recording ",m("span",{className:"opacity-50",children:re})]}):"Recording"':
+                        "停止录音",
+                    'n=XX("  Tools",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[XX("Input",t.input),XX("Cache",t.cacheRead),XX("Output",t.output),XX("  Thinking",t.thinking,1),XX("  Response",t.response,1),n,t.generationCount>0?{label:"Generations"':
+                        "生成次数",
+                    'i+=" To continue using this model now, enable AI Credit overages."':
+                        "AI 额度超限使用",
+                },
+            ),
+            "workbench": (
+                workbench,
+                {
+                    'e>=0?C(Ui,{children:["Thinking for ",Math.max(1,e),"s"]}):C(Ui,{children:["Thinking",C(tct,{})]})':
+                        "思考中",
+                    'case 4:return"Running";case 3:return"Waiting";case 5:return"Agent is analyzing videos";case 2:return"Thinking";default:{let n=ySu(i);return n?`Executing task: ${n}`:"Working"}}else return"Agent Stopped"':
+                        "正在分析视频",
+                    'prefix:el(t)?"Searching":"Searched",content:C(Ui,{children:[a,C("span",{className:"text-secondary-foreground mx-1",children:"for"}),C("span",{children:[\'"\',e.query,\'"\']})]})':
+                        "关键词",
+                    'content:el(e)?"Reading Browser Page in Browser":"Read Browser Page in Browser"':
+                        "正在读取浏览器页面",
+                    'prefix:t===js.ERROR?"Failed to read":o?"Reading":"Read"':
+                        "读取失败",
+                    'A=E?"Creating":S?"Canceled creation of":"Created"':
+                        "已取消创建",
+                    'ge=x?C(Ui,{children:["Stop Recording ",C("span",{className:"opacity-50",children:ce})]}):"Recording"':
+                        "停止录音",
+                    'n=V4e("  Tools",e.tools,1);n&&i&&i.length>0&&(n.subRows=i);let r=[V4e("Input",e.input),V4e("Cache",e.cacheRead),V4e("Output",e.output),V4e("  Thinking",e.thinking,1),V4e("  Response",e.response,1),n,e.generationCount>0?{label:"Generations"':
+                        "生成次数",
+                    's+=" To continue using this model now, enable AI Credit overages."':
+                        "AI 额度超限使用",
+                },
+            ),
+        }
+
+        for module, (rules, module_expected) in expected.items():
+            with self.subTest(module=module):
+                for source, target_fragment in module_expected.items():
+                    self.assertIn(target_fragment, rules[source])
 
     def test_antigravity_211_absorbed_reference_rules_are_covered(self):
         all_rules = patch_zh.load_rules()

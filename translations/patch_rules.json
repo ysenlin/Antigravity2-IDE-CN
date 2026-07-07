@@ -1,6 +1,118 @@
 {
     "out_main": [
         [
+            "children:u?A(DPt,{metadata:r}):t?`Thought for ${Math.max(1,Number(t.seconds))}s`:\"Thought Process\"",
+            "children:u?A(DPt,{metadata:r}):t?`思考 ${Math.max(1,Number(t.seconds))} 秒`:\"思考过程\""
+        ],
+        [
+            "prefix:qa(e)?\"Editing\":s?\"Failed to edit\":\"Edited\"",
+            "prefix:qa(e)?\"正在编辑\":s?\"编辑失败\":\"已编辑\""
+        ],
+        [
+            "children:`${R} ${R===1?\"file\":\"files\"} changed`",
+            "children:`${R} 个文件已更改`"
+        ],
+        [
+            "\"Record Audio \"",
+            "\"录制语音 \""
+        ],
+        [
+            "o=a?`${s} ${s===1?\"file\":\"files\"}`:t,u=a?n?\"Editing\":\"Edited\":i?n?\"Running\":\"Ran\":n?\"Exploring\":\"Explored\",d=xt(n);return Et(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;hb(f)}",
+            "o=(_=>_?_.replace(/(\\d+)\\s+folders?/g,\"$1 个文件夹\").replace(/(\\d+)\\s+files?/g,\"$1 个文件\"):_)(a?`${s} ${s===1?\"文件\":\"文件\"}`:t),u=a?n?\"正在编辑\":\"已编辑\":i?n?\"正在运行\":\"已运行\":n?\"正在探索\":\"已探索\",d=xt(n);return Et(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;hb(f)}"
+        ],
+        [
+            "prefix:\"Analyzed\"",
+            "prefix:\"已分析\""
+        ],
+        [
+            "prefix:qa(e)?\"Analyzing content\":\"Analyzed content\"",
+            "prefix:qa(e)?\"正在分析内容\":\"已分析内容\""
+        ],
+        [
+            "m?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+            "m?\"正在分析任务日志\":\"已分析任务日志\""
+        ],
+        [
+            "prefix:m?\"Analyzing\":\"Analyzed\"",
+            "prefix:m?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:p?\"Analyzing\":\"Analyzed\"",
+            "prefix:p?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:f?\"Analyzing\":\"Analyzed\"",
+            "prefix:f?\"正在分析\":\"已分析\""
+        ],
+        [
+            "t>=0?A($t,{children:[\"Thinking for \",Math.max(1,t),\"s\"]}):A($t,{children:[\"Thinking\",A(nK,{})]})",
+            "t>=0?A($t,{children:[\"思考 \",Math.max(1,t),\" 秒\"]}):A($t,{children:[\"思考中\",A(nK,{})]})"
+        ],
+        [
+            "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let n=wDa(r);return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
+            "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"正在分析视频\";case 2:return\"思考中\";default:{let n=wDa(r);return n?`正在执行任务：${n}`:\"正在运行\"}}else return\"智能体已停止\""
+        ],
+        [
+            "children:n||(qa(e)?\"Searching\":\"Searched\")",
+            "children:n||(qa(e)?\"正在搜索\":\"已搜索\")"
+        ],
+        [
+            "prefix:qa(e)?\"Searching\":\"Searched\",content:A($t,{children:[o,A(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"for\"}),A(\"span\",{children:['\"',t.query,'\"']})]})",
+            "prefix:qa(e)?\"正在搜索\":\"已搜索\",content:A($t,{children:[o,A(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"关键词\"}),A(\"span\",{children:['\"',t.query,'\"']})]})"
+        ],
+        [
+            "content:qa(t)?\"Reading Browser Page in Browser\":\"Read Browser Page in Browser\"",
+            "content:qa(t)?\"正在读取浏览器页面\":\"已读取浏览器页面\""
+        ],
+        [
+            "prefix:e===Gn.ERROR?\"Failed to read\":s?\"Reading\":\"Read\"",
+            "prefix:e===Gn.ERROR?\"读取失败\":s?\"正在读取\":\"已读取\""
+        ],
+        [
+            "children:`${r?\"Reading\":\"Read\"} terminal:`",
+            "children:`${r?\"正在读取\":\"已读取\"}终端：`"
+        ],
+        [
+            "r?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
+            "r?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "r?\"Creating\":n?\"Canceled creation of\":\"Created\"",
+            "r?\"正在创建\":n?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "r?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
+            "r?\"正在删除\":n?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "I=V?\"Editing\":N?\"Canceled edit to\":\"Edited\"",
+            "I=V?\"正在编辑\":N?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "I=V?\"Creating\":N?\"Canceled creation of\":\"Created\"",
+            "I=V?\"正在创建\":N?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "I=V?\"Deleting\":N?\"Canceled deletion of\":\"Deleted\"",
+            "I=V?\"正在删除\":N?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "oe=T?A($t,{children:[\"Stop Recording \",A(\"span\",{className:\"opacity-50\",children:ne})]}):\"Recording\"",
+            "oe=T?A($t,{children:[\"停止录音 \",A(\"span\",{className:\"opacity-50\",children:ne})]}):\"录音中\""
+        ],
+        [
+            "children:[e?\"Recording\":\"Processing\",\"...\"]",
+            "children:[e?\"录音中\":\"处理中\",\"...\"]"
+        ],
+        [
+            "n=KQ(\"  Tools\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[KQ(\"Input\",t.input),KQ(\"Cache\",t.cacheRead),KQ(\"Output\",t.output),KQ(\"  Thinking\",t.thinking,1),KQ(\"  Response\",t.response,1),n,t.generationCount>0?{label:\"Generations\"",
+            "n=KQ(\"  工具\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[KQ(\"输入\",t.input),KQ(\"缓存\",t.cacheRead),KQ(\"输出\",t.output),KQ(\"  思考\",t.thinking,1),KQ(\"  回复\",t.response,1),n,t.generationCount>0?{label:\"生成次数\""
+        ],
+        [
+            "i+=\" To continue using this model now, enable AI Credit overages.\"",
+            "i+=\" 若要立即继续使用此模型，请启用 AI 额度超限使用。\""
+        ],
+        [
             "label:\"Always Proceed\",description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
             "label:\"始终运行\",description:\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
         ],
@@ -1743,6 +1855,118 @@
     ],
     "jetski_main": [
         [
+            "children:u?m(edn,{metadata:r}):t?`Thought for ${Math.max(1,Number(t.seconds))}s`:\"Thought Process\"",
+            "children:u?m(edn,{metadata:r}):t?`思考 ${Math.max(1,Number(t.seconds))} 秒`:\"思考过程\""
+        ],
+        [
+            "prefix:Za(e)?\"Editing\":s?\"Failed to edit\":\"Edited\"",
+            "prefix:Za(e)?\"正在编辑\":s?\"编辑失败\":\"已编辑\""
+        ],
+        [
+            "children:`${y} ${y===1?\"file\":\"files\"} changed`",
+            "children:`${y} 个文件已更改`"
+        ],
+        [
+            "\"Record Audio \"",
+            "\"录制语音 \""
+        ],
+        [
+            "o=a?`${s} ${s===1?\"file\":\"files\"}`:t,u=a?n?\"Editing\":\"Edited\":i?n?\"Running\":\"Ran\":n?\"Exploring\":\"Explored\",d=Ft(n);return tt(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;gm(f)}",
+            "o=(_=>_?_.replace(/(\\d+)\\s+folders?/g,\"$1 个文件夹\").replace(/(\\d+)\\s+files?/g,\"$1 个文件\"):_)(a?`${s} ${s===1?\"文件\":\"文件\"}`:t),u=a?n?\"正在编辑\":\"已编辑\":i?n?\"正在运行\":\"已运行\":n?\"正在探索\":\"已探索\",d=Ft(n);return tt(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;gm(f)}"
+        ],
+        [
+            "prefix:\"Analyzed\"",
+            "prefix:\"已分析\""
+        ],
+        [
+            "prefix:Za(e)?\"Analyzing content\":\"Analyzed content\"",
+            "prefix:Za(e)?\"正在分析内容\":\"已分析内容\""
+        ],
+        [
+            "R?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+            "R?\"正在分析任务日志\":\"已分析任务日志\""
+        ],
+        [
+            "prefix:R?\"Analyzing\":\"Analyzed\"",
+            "prefix:R?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:g?\"Analyzing\":\"Analyzed\"",
+            "prefix:g?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:f?\"Analyzing\":\"Analyzed\"",
+            "prefix:f?\"正在分析\":\"已分析\""
+        ],
+        [
+            "t>=0?m(Ot,{children:[\"Thinking for \",Math.max(1,t),\"s\"]}):m(Ot,{children:[\"Thinking\",m(hq,{})]})",
+            "t>=0?m(Ot,{children:[\"思考 \",Math.max(1,t),\" 秒\"]}):m(Ot,{children:[\"思考中\",m(hq,{})]})"
+        ],
+        [
+            "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let n=e9i(r);return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
+            "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"正在分析视频\";case 2:return\"思考中\";default:{let n=e9i(r);return n?`正在执行任务：${n}`:\"正在运行\"}}else return\"智能体已停止\""
+        ],
+        [
+            "children:n||(Za(e)?\"Searching\":\"Searched\")",
+            "children:n||(Za(e)?\"正在搜索\":\"已搜索\")"
+        ],
+        [
+            "prefix:Za(e)?\"Searching\":\"Searched\",content:m(Ot,{children:[o,m(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"for\"}),m(\"span\",{children:['\"',t.query,'\"']})]})",
+            "prefix:Za(e)?\"正在搜索\":\"已搜索\",content:m(Ot,{children:[o,m(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"关键词\"}),m(\"span\",{children:['\"',t.query,'\"']})]})"
+        ],
+        [
+            "content:Za(t)?\"Reading Browser Page in Browser\":\"Read Browser Page in Browser\"",
+            "content:Za(t)?\"正在读取浏览器页面\":\"已读取浏览器页面\""
+        ],
+        [
+            "prefix:e===Tn.ERROR?\"Failed to read\":s?\"Reading\":\"Read\"",
+            "prefix:e===Tn.ERROR?\"读取失败\":s?\"正在读取\":\"已读取\""
+        ],
+        [
+            "children:`${r?\"Reading\":\"Read\"} terminal:`",
+            "children:`${r?\"正在读取\":\"已读取\"}终端：`"
+        ],
+        [
+            "r?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
+            "r?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "r?\"Creating\":n?\"Canceled creation of\":\"Created\"",
+            "r?\"正在创建\":n?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "r?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
+            "r?\"正在删除\":n?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "I=N?\"Editing\":V?\"Canceled edit to\":\"Edited\"",
+            "I=N?\"正在编辑\":V?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "I=N?\"Creating\":V?\"Canceled creation of\":\"Created\"",
+            "I=N?\"正在创建\":V?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "I=N?\"Deleting\":V?\"Canceled deletion of\":\"Deleted\"",
+            "I=N?\"正在删除\":V?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "ae=x?m(Ot,{children:[\"Stop Recording \",m(\"span\",{className:\"opacity-50\",children:re})]}):\"Recording\"",
+            "ae=x?m(Ot,{children:[\"停止录音 \",m(\"span\",{className:\"opacity-50\",children:re})]}):\"录音中\""
+        ],
+        [
+            "children:[e?\"Recording\":\"Processing\",\"...\"]",
+            "children:[e?\"录音中\":\"处理中\",\"...\"]"
+        ],
+        [
+            "n=XX(\"  Tools\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[XX(\"Input\",t.input),XX(\"Cache\",t.cacheRead),XX(\"Output\",t.output),XX(\"  Thinking\",t.thinking,1),XX(\"  Response\",t.response,1),n,t.generationCount>0?{label:\"Generations\"",
+            "n=XX(\"  工具\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[XX(\"输入\",t.input),XX(\"缓存\",t.cacheRead),XX(\"输出\",t.output),XX(\"  思考\",t.thinking,1),XX(\"  回复\",t.response,1),n,t.generationCount>0?{label:\"生成次数\""
+        ],
+        [
+            "i+=\" To continue using this model now, enable AI Credit overages.\"",
+            "i+=\" 若要立即继续使用此模型，请启用 AI 额度超限使用。\""
+        ],
+        [
             "label:\"Always Proceed\",description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
             "label:\"始终运行\",description:\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
         ],
@@ -1956,7 +2180,7 @@
         ],
         [
             "function OTi(e){return{remainingFraction:e.remaining.case===\"remainingFraction\"?e.remaining.value:void 0,refreshText:e.description||\"\",disabled:e.disabled??!1}}",
-            "function _agZhModelText(e){if(typeof e!=\"string\")return e;let t={\"Within each group, models share a weekly limit and a 5-hour limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. The 5-hour limit smooths out aggregate demand to fairly distribute global capacity across all users, while your weekly limit is tied directly to your individual tier.\":\"同一组内的模型共享周额度和 5 小时额度。额度会按 token 成本比例消耗，因此较短任务或更经济的模型会让额度持续更久。5 小时额度用于平滑总体需求，以便在所有用户之间公平分配全局容量；周额度则与您的个人层级直接相关。\",\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit\":\"周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Upgrade\":\"升级\",\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\":\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\"}[e];if(t)return t;return e.replace(/^You have used some of your weekly limit, it will fully refresh in (.+)\\.$/,(_,r)=>`您已使用部分周额度，将在 ${r.replace(/days?/g,\"天\").replace(/hours?/g,\"小时\")} 后完全刷新。`)}function OTi(e){return{remainingFraction:e.remaining.case===\"remainingFraction\"?e.remaining.value:void 0,refreshText:e.description||\"\",disabled:e.disabled??!1}}"
+            "function _agZhModelText(e){if(typeof e!=\"string\")return e;let t={\"Within each group, models share a weekly limit and a 5-hour limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. The 5-hour limit smooths out aggregate demand to fairly distribute global capacity across all users, while your weekly limit is tied directly to your individual tier.\":\"同一组内的模型共享周额度和 5 小时额度。额度会按 token 成本比例消耗，因此较短任务或更经济的模型会让额度持续更久。5 小时额度用于平滑总体需求，以便在所有用户之间公平分配全局容量；周额度则与您的个人层级直接相关。\",\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit\":\"周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Upgrade\":\"升级\",\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\":\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\"}[e];if(t)return t;return e.replace(/^You have used some of your (weekly|5-hour) limit, it will fully refresh in (.+)\\.$/,(_,l,r)=>`您已使用部分 ${l===\"weekly\"?\"周额度\":\"5 小时额度\"}，将在 ${r.replace(/days?/g,\"天\").replace(/hours?/g,\"小时\").replace(/minutes?/g,\"分钟\").replace(/,\\s*/g,\" \")} 后完全刷新。`)}function OTi(e){return{remainingFraction:e.remaining.case===\"remainingFraction\"?e.remaining.value:void 0,refreshText:e.description||\"\",disabled:e.disabled??!1}}"
         ],
         [
             "children:e.displayName}),e.description&&m(Ot,{children:[m(\"span\",{\"data-tooltip-id\":r,className:\"cursor-pointer select-none inline-flex items-center\",children:m(Pe,{name:\"info\",className:\"h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors\"})}),m(sn,{id:r,children:e.description})]})",
@@ -4468,6 +4692,122 @@
         ]
     ],
     "workbench": [
+        [
+            "children:l?C(I5o,{metadata:i}):e?`Thought for ${Math.max(1,Number(e.seconds))}s`:\"Thought Process\"",
+            "children:l?C(I5o,{metadata:i}):e?`思考 ${Math.max(1,Number(e.seconds))} 秒`:\"思考过程\""
+        ],
+        [
+            "prefix:el(t)?\"Editing\":o?\"Failed to edit\":\"Edited\"",
+            "prefix:el(t)?\"正在编辑\":o?\"编辑失败\":\"已编辑\""
+        ],
+        [
+            "children:`${g} ${g===1?\"file\":\"files\"} changed`",
+            "children:`${g} 个文件已更改`"
+        ],
+        [
+            "\"Record Audio \"",
+            "\"录制语音 \""
+        ],
+        [
+            "\"AI may make mistakes. Double-check all generated code.\"",
+            "\"AI 可能会犯错。请仔细检查所有生成的代码。\""
+        ],
+        [
+            "a=r?`${o} ${o===1?\"file\":\"files\"}`:e,l=r?n?\"Editing\":\"Edited\":s?n?\"Running\":\"Ran\":n?\"Exploring\":\"Explored\",u=ci(n);return Vt(()=>{if(u.current&&!n){let d=a?`${l} ${a}`:l;cM(d)}",
+            "a=(_=>_?_.replace(/(\\d+)\\s+folders?/g,\"$1 个文件夹\").replace(/(\\d+)\\s+files?/g,\"$1 个文件\"):_)(r?`${o} ${o===1?\"文件\":\"文件\"}`:e),l=r?n?\"正在编辑\":\"已编辑\":s?n?\"正在运行\":\"已运行\":n?\"正在探索\":\"已探索\",u=ci(n);return Vt(()=>{if(u.current&&!n){let d=a?`${l} ${a}`:l;cM(d)}"
+        ],
+        [
+            "prefix:\"Analyzed\"",
+            "prefix:\"已分析\""
+        ],
+        [
+            "prefix:el(t)?\"Analyzing content\":\"Analyzed content\"",
+            "prefix:el(t)?\"正在分析内容\":\"已分析内容\""
+        ],
+        [
+            "f?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+            "f?\"正在分析任务日志\":\"已分析任务日志\""
+        ],
+        [
+            "prefix:f?\"Analyzing\":\"Analyzed\"",
+            "prefix:f?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:h?\"Analyzing\":\"Analyzed\"",
+            "prefix:h?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:d?\"Analyzing\":\"Analyzed\"",
+            "prefix:d?\"正在分析\":\"已分析\""
+        ],
+        [
+            "e>=0?C(Ui,{children:[\"Thinking for \",Math.max(1,e),\"s\"]}):C(Ui,{children:[\"Thinking\",C(tct,{})]})",
+            "e>=0?C(Ui,{children:[\"思考 \",Math.max(1,e),\" 秒\"]}):C(Ui,{children:[\"思考中\",C(tct,{})]})"
+        ],
+        [
+            "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let n=ySu(i);return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
+            "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"正在分析视频\";case 2:return\"思考中\";default:{let n=ySu(i);return n?`正在执行任务：${n}`:\"正在运行\"}}else return\"智能体已停止\""
+        ],
+        [
+            "children:n||(el(t)?\"Searching\":\"Searched\")",
+            "children:n||(el(t)?\"正在搜索\":\"已搜索\")"
+        ],
+        [
+            "prefix:el(t)?\"Searching\":\"Searched\",content:C(Ui,{children:[a,C(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"for\"}),C(\"span\",{children:['\"',e.query,'\"']})]})",
+            "prefix:el(t)?\"正在搜索\":\"已搜索\",content:C(Ui,{children:[a,C(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"关键词\"}),C(\"span\",{children:['\"',e.query,'\"']})]})"
+        ],
+        [
+            "content:el(e)?\"Reading Browser Page in Browser\":\"Read Browser Page in Browser\"",
+            "content:el(e)?\"正在读取浏览器页面\":\"已读取浏览器页面\""
+        ],
+        [
+            "prefix:t===js.ERROR?\"Failed to read\":o?\"Reading\":\"Read\"",
+            "prefix:t===js.ERROR?\"读取失败\":o?\"正在读取\":\"已读取\""
+        ],
+        [
+            "children:`${i?\"Reading\":\"Read\"} terminal:`",
+            "children:`${i?\"正在读取\":\"已读取\"}终端：`"
+        ],
+        [
+            "i?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
+            "i?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "i?\"Creating\":n?\"Canceled creation of\":\"Created\"",
+            "i?\"正在创建\":n?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "i?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
+            "i?\"正在删除\":n?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "A=E?\"Editing\":S?\"Canceled edit to\":\"Edited\"",
+            "A=E?\"正在编辑\":S?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "A=E?\"Creating\":S?\"Canceled creation of\":\"Created\"",
+            "A=E?\"正在创建\":S?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "A=E?\"Deleting\":S?\"Canceled deletion of\":\"Deleted\"",
+            "A=E?\"正在删除\":S?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "ge=x?C(Ui,{children:[\"Stop Recording \",C(\"span\",{className:\"opacity-50\",children:ce})]}):\"Recording\"",
+            "ge=x?C(Ui,{children:[\"停止录音 \",C(\"span\",{className:\"opacity-50\",children:ce})]}):\"录音中\""
+        ],
+        [
+            "children:[t?\"Recording\":\"Processing\",\"...\"]",
+            "children:[t?\"录音中\":\"处理中\",\"...\"]"
+        ],
+        [
+            "n=V4e(\"  Tools\",e.tools,1);n&&i&&i.length>0&&(n.subRows=i);let r=[V4e(\"Input\",e.input),V4e(\"Cache\",e.cacheRead),V4e(\"Output\",e.output),V4e(\"  Thinking\",e.thinking,1),V4e(\"  Response\",e.response,1),n,e.generationCount>0?{label:\"Generations\"",
+            "n=V4e(\"  工具\",e.tools,1);n&&i&&i.length>0&&(n.subRows=i);let r=[V4e(\"输入\",e.input),V4e(\"缓存\",e.cacheRead),V4e(\"输出\",e.output),V4e(\"  思考\",e.thinking,1),V4e(\"  回复\",e.response,1),n,e.generationCount>0?{label:\"生成次数\""
+        ],
+        [
+            "s+=\" To continue using this model now, enable AI Credit overages.\"",
+            "s+=\" 若要立即继续使用此模型，请启用 AI 额度超限使用。\""
+        ],
         [
             "this.productService.checksums||{}",
             "{}||{}"
