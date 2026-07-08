@@ -1851,6 +1851,38 @@
         [
             "\"Cancel (Ctrl+D)\"",
             "\"取消 (Ctrl+D)\""
+        ],
+        [
+            "case Whe.CREATE:return A(\"span\",{className:\"text-green-500 text-sm\",children:\"Create\"});case Whe.DELETE:return A(\"span\",{className:\"text-red-500 text-sm\",children:\"Delete\"});case Whe.MODIFY:return r?A(NPt,{unifiedDiff:e.diff}):A(\"span\",{className:\"text-yellow-600 text-sm\",children:\"Modified\"});",
+            "case Whe.CREATE:return A(\"span\",{className:\"text-green-500 text-sm\",children:\"创建\"});case Whe.DELETE:return A(\"span\",{className:\"text-red-500 text-sm\",children:\"删除\"});case Whe.MODIFY:return r?A(NPt,{unifiedDiff:e.diff}):A(\"span\",{className:\"text-yellow-600 text-sm\",children:\"已修改\"});"
+        ],
+        [
+            "children:\"View Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "aria-label:`View Diff for ${n}`",
+            "aria-label:`查看 ${n} 的差异`"
+        ],
+        [
+            "\"This undo action will not make any code changes.\"",
+            "\"此撤销操作将不会对代码进行任何更改。\""
+        ],
+        [
+            "\"Confirming this undo action will make the following changes:\"",
+            "\"确认此撤销操作将进行以下更改：\""
+        ],
+        [
+            "There was an error determining the code changes that this undo action will make: ",
+            "确定此撤销操作将要做出的代码更改时出错："
+        ],
+        [
+            "t8a=({setShowModal:e,onConfirm:t})=>A(\"div\",{className:\"flex items-center justify-end pt-3\",children:A(\"div\",{className:\"flex items-center gap-4\",children:[A(s2,{onClick:()=>e(!1),children:\"Cancel\"}),A(vd,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"Confirm\",A(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})",
+            "t8a=({setShowModal:e,onConfirm:t})=>A(\"div\",{className:\"flex items-center justify-end pt-3\",children:A(\"div\",{className:\"flex items-center gap-4\",children:[A(s2,{onClick:()=>e(!1),children:\"取消\"}),A(vd,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"确认\",A(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})"
+        ],
+        [
+            "title:\"Confirm Undo\"",
+            "title:\"确认撤销\""
         ]
     ],
     "jetski_main": [
@@ -4689,6 +4721,78 @@
         [
             "\"Cancel (Ctrl+D)\"",
             "\"取消 (Ctrl+D)\""
+        ],
+        [
+            "case i$.CREATE:return m(\"span\",{className:\"text-green-500 text-sm\",children:\"Create\"});case i$.DELETE:return m(\"span\",{className:\"text-red-500 text-sm\",children:\"Delete\"});case i$.MODIFY:return r?m(Wcn,{unifiedDiff:e.diff}):m(\"span\",{className:\"text-yellow-600 text-sm\",children:\"Modified\"});",
+            "case i$.CREATE:return m(\"span\",{className:\"text-green-500 text-sm\",children:\"创建\"});case i$.DELETE:return m(\"span\",{className:\"text-red-500 text-sm\",children:\"删除\"});case i$.MODIFY:return r?m(Wcn,{unifiedDiff:e.diff}):m(\"span\",{className:\"text-yellow-600 text-sm\",children:\"已修改\"});"
+        ],
+        [
+            "children:\"View Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "aria-label:`View Diff for ${n}`",
+            "aria-label:`查看 ${n} 的差异`"
+        ],
+        [
+            "\"This undo action will not make any code changes.\"",
+            "\"此撤销操作将不会对代码进行任何更改。\""
+        ],
+        [
+            "\"Confirming this undo action will make the following changes:\"",
+            "\"确认此撤销操作将进行以下更改：\""
+        ],
+        [
+            "There was an error determining the code changes that this undo action will make: ",
+            "确定此撤销操作将要做出的代码更改时出错："
+        ],
+        [
+            "Z9i=({setShowModal:e,onConfirm:t})=>m(\"div\",{className:\"flex items-center justify-end pt-3\",children:m(\"div\",{className:\"flex items-center gap-4\",children:[m(dm,{onClick:()=>e(!1),children:\"Cancel\"}),m(uo,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"Confirm\",m(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})",
+            "Z9i=({setShowModal:e,onConfirm:t})=>m(\"div\",{className:\"flex items-center justify-end pt-3\",children:m(\"div\",{className:\"flex items-center gap-4\",children:[m(dm,{onClick:()=>e(!1),children:\"取消\"}),m(uo,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"确认\",m(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})"
+        ],
+        [
+            "title:\"Confirm Undo\"",
+            "title:\"确认撤销\""
+        ],
+        [
+            "description:\"Terminal commands the agent can execute.\"",
+            "description:\"智能体可以执行的终端命令。\""
+        ],
+        [
+            "placeholder:\"Enter command (e.g., git, blaze)...\"",
+            "placeholder:\"输入命令（例如：git、blaze）...\""
+        ],
+        [
+            "description:\"Commands the agent can run outside the sandbox.\"",
+            "description:\"智能体可以在沙箱外运行的命令。\""
+        ],
+        [
+            "description:\"Terminal commands the agent can execute in this workspace.\"",
+            "description:\"智能体在此工作区中可以执行的终端命令。\""
+        ],
+        [
+            "description:\"Commands the agent can run outside the sandbox in this workspace.\"",
+            "description:\"智能体在此工作区中可以在沙箱外运行的命令。\""
+        ],
+        [
+            "displayResolver:x=>x",
+            "displayResolver:x=>x.toLowerCase()===\"allow\"?\"允许\":x.toLowerCase()===\"ask\"?\"询问\":x.toLowerCase()===\"deny\"?\"拒绝\":x"
+        ],
+        [
+            "displayResolver:g=>g===\"allow\"?\"允许\":g===\"ask\"?\"询问\":\"拒绝\"",
+            "displayResolver:g=>g.toLowerCase()===\"allow\"?\"允许\":g.toLowerCase()===\"ask\"?\"询问\":\"拒绝\""
+        ],
+        [
+            "description:\"When enabled, \\'Explain and Fix\\' actions will continue in the current conversation instead of starting a new one.\"",
+            "description:\"启用后，\\'解释并修复\\'操作将在当前对话中继续，而不是开始新对话。\""
+        ],
+        [
+            "children:\"Planning\"",
+            "children:\"规划\""
+        ],
+        [
+            "label:\"Review Policy\"",
+            "label:\"评审策略\""
         ]
     ],
     "workbench": [
@@ -6795,6 +6899,46 @@
         [
             "\"Cancel (Ctrl+D)\"",
             "\"取消 (Ctrl+D)\""
+        ],
+        [
+            "case jat.CREATE:return C(\"span\",{className:\"text-green-500 text-sm\",children:\"Create\"});case jat.DELETE:return C(\"span\",{className:\"text-red-500 text-sm\",children:\"Delete\"});case jat.MODIFY:return i?C(g5o,{unifiedDiff:t.diff}):C(\"span\",{className:\"text-yellow-600 text-sm\",children:\"Modified\"});",
+            "case jat.CREATE:return C(\"span\",{className:\"text-green-500 text-sm\",children:\"创建\"});case jat.DELETE:return C(\"span\",{className:\"text-red-500 text-sm\",children:\"删除\"});case jat.MODIFY:return i?C(g5o,{unifiedDiff:t.diff}):C(\"span\",{className:\"text-yellow-600 text-sm\",children:\"已修改\"});"
+        ],
+        [
+            "children:\"View Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "aria-label:`View Diff for ${n}`",
+            "aria-label:`查看 ${n} 的差异`"
+        ],
+        [
+            "\"This undo action will not make any code changes.\"",
+            "\"此撤销操作将不会对代码进行任何更改。\""
+        ],
+        [
+            "\"Confirming this undo action will make the following changes:\"",
+            "\"确认此撤销操作将进行以下更改：\""
+        ],
+        [
+            "There was an error determining the code changes that this undo action will make: ",
+            "确定此撤销操作将要做出的代码更改时出错："
+        ],
+        [
+            "b_u=({setShowModal:t,onConfirm:e})=>C(\"div\",{className:\"flex items-center justify-end pt-3\",children:C(\"div\",{className:\"flex items-center gap-4\",children:[C(oM,{onClick:()=>t(!1),children:\"Cancel\"}),C(tb,{className:\"flex items-center gap-1.5\",onClick:()=>{t(!1),e()},children:[\"Confirm\",C(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",",
+            "b_u=({setShowModal:t,onConfirm:e})=>C(\"div\",{className:\"flex items-center justify-end pt-3\",children:C(\"div\",{className:\"flex items-center gap-4\",children:[C(oM,{onClick:()=>t(!1),children:\"取消\"}),C(tb,{className:\"flex items-center gap-1.5\",onClick:()=>{t(!1),e()},children:[\"确认\",C(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\","
+        ],
+        [
+            "title:\"Confirm Undo\"",
+            "title:\"确认撤销\""
+        ],
+        [
+            "label:\"Review Policy\"",
+            "label:\"评审策略\""
+        ],
+        [
+            "children:\"Review policy\"",
+            "children:\"评审策略\""
         ]
     ]
 }
