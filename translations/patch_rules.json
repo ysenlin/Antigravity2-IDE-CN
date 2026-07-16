@@ -621,6 +621,26 @@
             "children:\"设置您的账号时遇到了意外问题。\""
         ],
         [
+            "Error(\"There was an unexpected issue creating your account, or you do not have access to Antigravity on this project\")",
+            "Error(\"创建账号时出现意外问题，或者您没有此项目的 Antigravity 访问权限。\")"
+        ],
+        [
+            "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+            "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+        ],
+        [
+            "children:n?o:\"Verify\"",
+            "children:n?o:\"验证\""
+        ],
+        [
+            "children:n?\"Continue with different account\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
+        ],
+        [
+            "children:n?\"使用其他账号继续\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
+        ],
+        [
             "children:\"Continue with different account\"",
             "children:\"使用其他账号继续\""
         ],
@@ -1685,6 +1705,22 @@
             "\"正在验证...\""
         ],
         [
+            "\"There was an error with your authentication. To log in, click \"",
+            "\"身份验证出现错误。如需登录，请点击 \""
+        ],
+        [
+            "action:{label:\"here\",onClick:t}",
+            "action:{label:\"这里\",onClick:t}"
+        ],
+        [
+            "\"To use the agent, please login \"",
+            "\"要使用智能体，请登录 \""
+        ],
+        [
+            "\"Log in to use the agent\"",
+            "\"登录后使用智能体\""
+        ],
+        [
             "\"Open IDE\"",
             "\"打开 IDE\""
         ],
@@ -1747,6 +1783,10 @@
         [
             "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
             "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "children:[\"Error ID: \",S]",
+            "children:[\"错误 ID：\",S]"
         ],
         [
             "\"No internet. Agent features may not work.\"",
@@ -1883,6 +1923,358 @@
         [
             "title:\"Confirm Undo\"",
             "title:\"确认撤销\""
+        ],
+        [
+            "children:[\"Submit comment\",n.length<=1?\"\":\"s\"]",
+            "children:\"提交评论\""
+        ],
+        [
+            "children:[\"Review \",n.length,\" comment\",n.length===1?\"\":\"s\"]",
+            "children:[\"评论 \",n.length,\" 条\"]"
+        ],
+        [
+            "children:\"Select text in the artifact to add a comment\"",
+            "children:\"选择交付件中的文本以添加评论\""
+        ],
+        [
+            "children:[\"Proceed\",n.length>0&&",
+            "children:[\"继续\",n.length>0&&"
+        ],
+        [
+            "content:\"Copy to clipboard\"",
+            "content:\"复制到剪贴板\""
+        ],
+        [
+            "content:\"Export artifact\"",
+            "content:\"导出交付件\""
+        ],
+        [
+            "content:\"View conversation\"",
+            "content:\"查看对话\""
+        ],
+        [
+            "children:\"Error loading Browser recording\"",
+            "children:\"加载浏览器录制时出错\""
+        ],
+        [
+            "children:\"Loading Browser recording...\"",
+            "children:\"正在加载浏览器录制...\""
+        ],
+        [
+            "children:\"View could not be opened\"",
+            "children:\"无法打开视图\""
+        ],
+        [
+            "QUa=\"Add a message...\",HUa=\"Add an optional message, \\u23CE to submit comments\"",
+            "QUa=\"添加消息...\",HUa=\"添加可选消息，\\u23CE 提交评论\""
+        ],
+        [
+            "children:[\"Review\",f>0&&",
+            "children:[\"评审\",f>0&&"
+        ],
+        [
+            "M=Ye(()=>n.length===0?\"Proceed with implementation plan\":`Proceed with implementation plan and ${n.length} comment${n.length===1?\"\":\"s\"}`,[n.length])",
+            "M=Ye(()=>n.length===0?\"继续执行实施计划\":`继续执行实施计划，并附带 ${n.length} 条评论`,[n.length])"
+        ],
+        [
+            "children:p?\"See less\":`See all (${t})`",
+            "children:p?\"收起\":`查看全部（${t}）`"
+        ],
+        [
+            "children:\"Pending messages\"",
+            "children:\"待发送消息\""
+        ],
+        [
+            "children:\"Messages can be sent while the agent is still working. Your message will be queued and inserted at the next available break in reasoning.\"",
+            "children:\"智能体仍在工作时也可以发送消息。您的消息会排队，并在下一次可用的推理间隙插入。\""
+        ],
+        [
+            "RK=e=>{let t=Xxa(e),r=yTa(e);return e?t||r||\"Untitled Conversation\":\"\"}",
+            "_agZhTitle=e=>typeof e==\"string\"?e.replace(/^(Implementing|Planning|Running|Working|Thinking|Processing|Generating|Analyzing|Searching|Reading|Writing|Editing|Creating|Updating|Fixing|Reviewing|Testing|Building|Preparing)\\b/,t=>({Implementing:\"正在实现\",Planning:\"正在规划\",Running:\"正在运行\",Working:\"正在处理\",Thinking:\"正在思考\",Processing:\"正在处理\",Generating:\"正在生成\",Analyzing:\"正在分析\",Searching:\"正在搜索\",Reading:\"正在读取\",Writing:\"正在写入\",Editing:\"正在编辑\",Creating:\"正在创建\",Updating:\"正在更新\",Fixing:\"正在修复\",Reviewing:\"正在审查\",Testing:\"正在测试\",Building:\"正在构建\",Preparing:\"正在准备\"}[t]||t)):e,RK=e=>{let t=Xxa(e),r=yTa(e);return e?_agZhTitle(t||r||\"Untitled Conversation\"):\"\"}"
+        ],
+        [
+            "message:\"Failed to archive environment\"",
+            "message:\"归档环境失败\""
+        ],
+        [
+            "message:\"Failed to rename conversation\"",
+            "message:\"重命名会话失败\""
+        ],
+        [
+            "message:\"Failed to delete conversation\"",
+            "message:\"删除会话失败\""
+        ],
+        [
+            "message:\"Failed to stop conversation\"",
+            "message:\"停止会话失败\""
+        ],
+        [
+            "\"Failed to delete worktree\"",
+            "\"删除工作树失败\""
+        ],
+        [
+            "message:\"Failed to update scheduled task\"",
+            "message:\"更新计划任务失败\""
+        ],
+        [
+            "message:\"Failed to create scheduled task.\"",
+            "message:\"创建计划任务失败。\""
+        ],
+        [
+            "message:\"Failed to delete scheduled task.\"",
+            "message:\"删除计划任务失败。\""
+        ],
+        [
+            "title:\"Failed to start conversation\"",
+            "title:\"启动会话失败\""
+        ],
+        [
+            "title:\"Failed to start Best of N mode\"",
+            "title:\"启动 Best of N 模式失败\""
+        ],
+        [
+            "title:\"Failed to create worktree\"",
+            "title:\"创建工作树失败\""
+        ],
+        [
+            "title:\"Failed to create CitC clone workspace\"",
+            "title:\"创建 CitC 克隆工作区失败\""
+        ],
+        [
+            "\"Failed to move changes\"",
+            "\"移动更改失败\""
+        ],
+        [
+            "children:\"Failed to read file content\"",
+            "children:\"读取文件内容失败\""
+        ],
+        [
+            "message:\"Too many requests, please try again in a bit!\"",
+            "message:\"请求过多，请稍后再试！\""
+        ],
+        [
+            "children:\"Thinking...\"",
+            "children:\"正在思考...\""
+        ],
+        [
+            "title:\"Full Error\"",
+            "title:\"完整错误\""
+        ],
+        [
+            "children:\"Error rendering playback\"",
+            "children:\"渲染回放时出错\""
+        ],
+        [
+            "children:\"Denied Sites\"",
+            "children:\"被拒绝的网站\""
+        ],
+        [
+            "children:\"The agent was prevented from accessing some sites\"",
+            "children:\"智能体已被阻止访问某些网站\""
+        ],
+        [
+            "children:\"Fetched network request for page.\"",
+            "children:\"已获取页面的网络请求。\""
+        ],
+        [
+            "children:\"View network request\"",
+            "children:\"查看网络请求\""
+        ],
+        [
+            "children:\"Fetched network requests for page.\"",
+            "children:\"已获取页面的网络请求列表。\""
+        ],
+        [
+            "children:\"View network requests\"",
+            "children:\"查看网络请求列表\""
+        ],
+        [
+            "children:\"Google Drive Access\"",
+            "children:\"Google Drive 访问权限\""
+        ],
+        [
+            "children:\"Encountered and error while running the sidecar.\"",
+            "children:\"运行 Sidecar 时遇到错误。\""
+        ],
+        [
+            "children:\"Sidecar view does not exist.\"",
+            "children:\"Sidecar 视图不存在。\""
+        ],
+        [
+            "children:\"Needs Attention\"",
+            "children:\"需要注意\""
+        ],
+        [
+            "children:\"Cannot send message to subagent.\"",
+            "children:\"无法向子智能体发送消息。\""
+        ],
+        [
+            "children:\"Blocked, needs input\"",
+            "children:\"已阻塞，需要输入\""
+        ],
+        [
+            "children:\"No active terminals\"",
+            "children:\"没有活动终端\""
+        ],
+        [
+            "content:\"Open Terminal\"",
+            "content:\"打开终端\""
+        ],
+        [
+            "children:\"Sidecar feature is not available.\"",
+            "children:\"Sidecar 功能不可用。\""
+        ],
+        [
+            "children:\"Execution Command\"",
+            "children:\"执行命令\""
+        ],
+        [
+            "\"Failed to approve execution\"",
+            "\"批准执行失败\""
+        ],
+        [
+            "\"Failed to reject execution\"",
+            "\"拒绝执行失败\""
+        ],
+        [
+            "\"Failed to send command input\"",
+            "\"发送命令输入失败\""
+        ],
+        [
+            "\"Requesting your permission in Terminal:\"",
+            "\"正在请求您在终端中授权：\""
+        ],
+        [
+            "\"Requesting your permission to execute JavaScript:\"",
+            "\"正在请求您授权执行 JavaScript：\""
+        ],
+        [
+            "\"Requesting your permission to open URL:\"",
+            "\"正在请求您授权打开 URL：\""
+        ],
+        [
+            "\"Review requested\"",
+            "\"已请求审查\""
+        ],
+        [
+            "\"The agent is requesting your attention.\"",
+            "\"智能体正在请求您的注意。\""
+        ],
+        [
+            "\"The agent has questions for you:\"",
+            "\"智能体有一些问题需要您回答：\""
+        ],
+        [
+            "\"The agent has a question for you:\"",
+            "\"智能体有一个问题需要您回答：\""
+        ],
+        [
+            "\"Click to respond to the questions.\"",
+            "\"点击以回答这些问题。\""
+        ],
+        [
+            "\"Click to respond to the question.\"",
+            "\"点击以回答该问题。\""
+        ],
+        [
+            "\"Action requires your attention\"",
+            "\"操作需要您注意\""
+        ],
+        [
+            "\"The agent is waiting for your input.\"",
+            "\"智能体正在等待您的输入。\""
+        ],
+        [
+            "`Command: ${o.proposedCommandLine}`",
+            "`命令：${o.proposedCommandLine}`"
+        ],
+        [
+            "`Code: ${o.javascriptDescription}`",
+            "`代码：${o.javascriptDescription}`"
+        ],
+        [
+            "`URL: ${o.url}`",
+            "`URL：${o.url}`"
+        ],
+        [
+            "children:\"Transpilation Error:\"",
+            "children:\"转译错误：\""
+        ],
+        [
+            "children:\"Access\"",
+            "children:\"访问权限\""
+        ],
+        [
+            "label:\"Errors\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Agent asks for permission before executing commands matched by a deny list entry.\"",
+            "description:\"智能体在执行匹配拒绝列表条目的命令前会请求权限。\""
+        ],
+        [
+            "label:\"Sandbox Allow Network\"",
+            "label:\"沙箱允许网络\""
+        ],
+        [
+            "description:\"When enabled, sandboxed commands are allowed to make network requests.\"",
+            "description:\"启用后，沙箱中的命令可以发起网络请求。\""
+        ],
+        [
+            "title:\"Quota\"",
+            "title:\"配额\""
+        ],
+        [
+            "title:\"Error fetching MCP prompt\"",
+            "title:\"获取 MCP 提示词时出错\""
+        ],
+        [
+            "title:\"Side Question Instructions\"",
+            "title:\"侧边问题说明\""
+        ],
+        [
+            "label:\"Creating Sidecar\"",
+            "label:\"正在创建 Sidecar\""
+        ],
+        [
+            "children:\"Error: No artifact URI provided in URL parameters.\"",
+            "children:\"错误：URL 参数中未提供交付件 URI。\""
+        ],
+        [
+            "title:\"Baseline model quota reached\"",
+            "title:\"已达到基础模型配额上限\""
+        ],
+        [
+            "children:\"Error\"",
+            "children:\"错误\""
+        ],
+        [
+            "title:\"Failed to delete scheduled task\"",
+            "title:\"删除计划任务失败\""
+        ],
+        [
+            "label:\"Error\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Invalid auth token\"",
+            "description:\"身份验证令牌无效\""
+        ],
+        [
+            "description:\"Server errored internally\"",
+            "description:\"服务器内部出错\""
+        ],
+        [
+            "children:\"What quota or feature is being incorrectly limited\"",
+            "children:\"哪些配额或功能被错误限制\""
+        ],
+        [
+            "children:\"What functionality you expect your account tier to have available that is missing\"",
+            "children:\"您认为账号等级应具备但目前缺失的功能\""
+        ],
+        [
+            "title:\"Browser launch failed\"",
+            "title:\"浏览器启动失败\""
         ]
     ],
     "jetski_main": [
@@ -3109,6 +3501,22 @@
         [
             "children:\"There was an unexpected issue setting up your account.\"",
             "children:\"设置您的账号时遇到了意外问题。\""
+        ],
+        [
+            "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+            "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+        ],
+        [
+            "children:n?o:\"Verify\"",
+            "children:n?o:\"验证\""
+        ],
+        [
+            "children:n?\"Continue with different account\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
+        ],
+        [
+            "children:n?\"使用其他账号继续\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
         ],
         [
             "children:\"Continue with different account\"",
@@ -4547,6 +4955,22 @@
             "\"正在验证...\""
         ],
         [
+            "\"There was an error with your authentication. To log in, click \"",
+            "\"身份验证出现错误。如需登录，请点击 \""
+        ],
+        [
+            "action:{label:\"here\",onClick:t}",
+            "action:{label:\"这里\",onClick:t}"
+        ],
+        [
+            "\"To use the agent, please login \"",
+            "\"要使用智能体，请登录 \""
+        ],
+        [
+            "\"Log in to use the agent\"",
+            "\"登录后使用智能体\""
+        ],
+        [
             "\"Hide breakdown\"",
             "\"隐藏分解项\""
         ],
@@ -4617,6 +5041,10 @@
         [
             "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
             "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "children:[\"Error ID: \",C]",
+            "children:[\"错误 ID：\",C]"
         ],
         [
             "\"No internet. Agent features may not work.\"",
@@ -4793,6 +5221,358 @@
         [
             "label:\"Review Policy\"",
             "label:\"评审策略\""
+        ],
+        [
+            "children:[\"Submit comment\",n.length<=1?\"\":\"s\"]",
+            "children:\"提交评论\""
+        ],
+        [
+            "children:[\"Review \",n.length,\" comment\",n.length===1?\"\":\"s\"]",
+            "children:[\"评论 \",n.length,\" 条\"]"
+        ],
+        [
+            "children:\"Select text in the artifact to add a comment\"",
+            "children:\"选择交付件中的文本以添加评论\""
+        ],
+        [
+            "children:[\"Proceed\",n.length>0&&",
+            "children:[\"继续\",n.length>0&&"
+        ],
+        [
+            "content:\"Copy to clipboard\"",
+            "content:\"复制到剪贴板\""
+        ],
+        [
+            "content:\"Export artifact\"",
+            "content:\"导出交付件\""
+        ],
+        [
+            "content:\"View conversation\"",
+            "content:\"查看对话\""
+        ],
+        [
+            "children:\"Accept all\"",
+            "children:\"全部接受\""
+        ],
+        [
+            "children:\"Error loading Browser recording\"",
+            "children:\"加载浏览器录制时出错\""
+        ],
+        [
+            "children:\"Loading Browser recording...\"",
+            "children:\"正在加载浏览器录制...\""
+        ],
+        [
+            "children:\"View could not be opened\"",
+            "children:\"无法打开视图\""
+        ],
+        [
+            "n6i=\"Add a message...\",a6i=\"Add an optional message, \\u23CE to submit comments\"",
+            "n6i=\"添加消息...\",a6i=\"添加可选消息，\\u23CE 提交评论\""
+        ],
+        [
+            "children:[\"Review\",f>0&&",
+            "children:[\"评审\",f>0&&"
+        ],
+        [
+            "J=Ve(()=>n.length===0?\"Proceed with implementation plan\":`Proceed with implementation plan and ${n.length} comment${n.length===1?\"\":\"s\"}`,[n.length])",
+            "J=Ve(()=>n.length===0?\"继续执行实施计划\":`继续执行实施计划，并附带 ${n.length} 条评论`,[n.length])"
+        ],
+        [
+            "children:g?\"See less\":`See all (${t})`",
+            "children:g?\"收起\":`查看全部（${t}）`"
+        ],
+        [
+            "children:\"Pending messages\"",
+            "children:\"待发送消息\""
+        ],
+        [
+            "children:\"Messages can be sent while the agent is still working. Your message will be queued and inserted at the next available break in reasoning.\"",
+            "children:\"智能体仍在工作时也可以发送消息。您的消息会排队，并在下一次可用的推理间隙插入。\""
+        ],
+        [
+            "Yq=e=>{let t=fyi(e),r=zyi(e);return e?t||r||\"Untitled Conversation\":\"\"}",
+            "_agZhTitle=e=>typeof e==\"string\"?e.replace(/^(Implementing|Planning|Running|Working|Thinking|Processing|Generating|Analyzing|Searching|Reading|Writing|Editing|Creating|Updating|Fixing|Reviewing|Testing|Building|Preparing)\\b/,t=>({Implementing:\"正在实现\",Planning:\"正在规划\",Running:\"正在运行\",Working:\"正在处理\",Thinking:\"正在思考\",Processing:\"正在处理\",Generating:\"正在生成\",Analyzing:\"正在分析\",Searching:\"正在搜索\",Reading:\"正在读取\",Writing:\"正在写入\",Editing:\"正在编辑\",Creating:\"正在创建\",Updating:\"正在更新\",Fixing:\"正在修复\",Reviewing:\"正在审查\",Testing:\"正在测试\",Building:\"正在构建\",Preparing:\"正在准备\"}[t]||t)):e,Yq=e=>{let t=fyi(e),r=zyi(e);return e?_agZhTitle(t||r||\"Untitled Conversation\"):\"\"}"
+        ],
+        [
+            "message:\"Failed to archive environment\"",
+            "message:\"归档环境失败\""
+        ],
+        [
+            "message:\"Failed to rename conversation\"",
+            "message:\"重命名会话失败\""
+        ],
+        [
+            "message:\"Failed to delete conversation\"",
+            "message:\"删除会话失败\""
+        ],
+        [
+            "message:\"Failed to stop conversation\"",
+            "message:\"停止会话失败\""
+        ],
+        [
+            "\"Failed to delete worktree\"",
+            "\"删除工作树失败\""
+        ],
+        [
+            "message:\"Failed to update scheduled task\"",
+            "message:\"更新计划任务失败\""
+        ],
+        [
+            "message:\"Failed to create scheduled task.\"",
+            "message:\"创建计划任务失败。\""
+        ],
+        [
+            "message:\"Failed to delete scheduled task.\"",
+            "message:\"删除计划任务失败。\""
+        ],
+        [
+            "title:\"Failed to start conversation\"",
+            "title:\"启动会话失败\""
+        ],
+        [
+            "title:\"Failed to start Best of N mode\"",
+            "title:\"启动 Best of N 模式失败\""
+        ],
+        [
+            "title:\"Failed to create worktree\"",
+            "title:\"创建工作树失败\""
+        ],
+        [
+            "title:\"Failed to create CitC clone workspace\"",
+            "title:\"创建 CitC 克隆工作区失败\""
+        ],
+        [
+            "\"Failed to move changes\"",
+            "\"移动更改失败\""
+        ],
+        [
+            "children:\"Failed to read file content\"",
+            "children:\"读取文件内容失败\""
+        ],
+        [
+            "message:\"Too many requests, please try again in a bit!\"",
+            "message:\"请求过多，请稍后再试！\""
+        ],
+        [
+            "children:\"Thinking...\"",
+            "children:\"正在思考...\""
+        ],
+        [
+            "title:\"Full Error\"",
+            "title:\"完整错误\""
+        ],
+        [
+            "children:\"Error rendering playback\"",
+            "children:\"渲染回放时出错\""
+        ],
+        [
+            "children:\"Denied Sites\"",
+            "children:\"被拒绝的网站\""
+        ],
+        [
+            "children:\"The agent was prevented from accessing some sites\"",
+            "children:\"智能体已被阻止访问某些网站\""
+        ],
+        [
+            "children:\"Fetched network request for page.\"",
+            "children:\"已获取页面的网络请求。\""
+        ],
+        [
+            "children:\"View network request\"",
+            "children:\"查看网络请求\""
+        ],
+        [
+            "children:\"Fetched network requests for page.\"",
+            "children:\"已获取页面的网络请求列表。\""
+        ],
+        [
+            "children:\"View network requests\"",
+            "children:\"查看网络请求列表\""
+        ],
+        [
+            "children:\"Google Drive Access\"",
+            "children:\"Google Drive 访问权限\""
+        ],
+        [
+            "children:\"Encountered and error while running the sidecar.\"",
+            "children:\"运行 Sidecar 时遇到错误。\""
+        ],
+        [
+            "children:\"Sidecar view does not exist.\"",
+            "children:\"Sidecar 视图不存在。\""
+        ],
+        [
+            "children:\"Needs Attention\"",
+            "children:\"需要注意\""
+        ],
+        [
+            "children:\"Cannot send message to subagent.\"",
+            "children:\"无法向子智能体发送消息。\""
+        ],
+        [
+            "children:\"Blocked, needs input\"",
+            "children:\"已阻塞，需要输入\""
+        ],
+        [
+            "children:\"No active terminals\"",
+            "children:\"没有活动终端\""
+        ],
+        [
+            "content:\"Open Terminal\"",
+            "content:\"打开终端\""
+        ],
+        [
+            "children:\"Sidecar feature is not available.\"",
+            "children:\"Sidecar 功能不可用。\""
+        ],
+        [
+            "children:\"Execution Command\"",
+            "children:\"执行命令\""
+        ],
+        [
+            "\"Failed to approve execution\"",
+            "\"批准执行失败\""
+        ],
+        [
+            "\"Failed to reject execution\"",
+            "\"拒绝执行失败\""
+        ],
+        [
+            "\"Failed to send command input\"",
+            "\"发送命令输入失败\""
+        ],
+        [
+            "children:\"Authorization Required\"",
+            "children:\"需要授权\""
+        ],
+        [
+            "children:\"No quota information available.\"",
+            "children:\"没有可用的配额信息。\""
+        ],
+        [
+            "children:\"Transpilation Error:\"",
+            "children:\"转译错误：\""
+        ],
+        [
+            "children:\"Access\"",
+            "children:\"访问权限\""
+        ],
+        [
+            "label:\"Errors\"",
+            "label:\"错误\""
+        ],
+        [
+            "title:\"Quota\"",
+            "title:\"配额\""
+        ],
+        [
+            "title:\"Error fetching MCP prompt\"",
+            "title:\"获取 MCP 提示词时出错\""
+        ],
+        [
+            "title:\"Side Question Instructions\"",
+            "title:\"侧边问题说明\""
+        ],
+        [
+            "label:\"Creating Sidecar\"",
+            "label:\"正在创建 Sidecar\""
+        ],
+        [
+            "children:\"Error: No artifact URI provided in URL parameters.\"",
+            "children:\"错误：URL 参数中未提供交付件 URI。\""
+        ],
+        [
+            "title:\"Baseline model quota reached\"",
+            "title:\"已达到基础模型配额上限\""
+        ],
+        [
+            "children:\"Error\"",
+            "children:\"错误\""
+        ],
+        [
+            "title:\"Failed to delete scheduled task\"",
+            "title:\"删除计划任务失败\""
+        ],
+        [
+            "label:\"Error\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Invalid auth token\"",
+            "description:\"身份验证令牌无效\""
+        ],
+        [
+            "description:\"Server errored internally\"",
+            "description:\"服务器内部出错\""
+        ],
+        [
+            "children:\"Artifacts are files the agent creates during a conversation to help perform longer running tasks and allow the user to provide high-level feedback. Click to open in editor.\"",
+            "children:\"交付件是智能体在对话过程中创建的文件，用于辅助执行较长任务，并允许用户提供高层级反馈。点击可在编辑器中打开。\""
+        ],
+        [
+            "title:\"Permissions\"",
+            "title:\"权限\""
+        ],
+        [
+            "label:\"Document Access\"",
+            "label:\"文档访问权限\""
+        ],
+        [
+            "description:\"Permissions for specific Google Drive documents\"",
+            "description:\"特定 Google Drive 文档的权限\""
+        ],
+        [
+            "description:\"Gives the agent permission to create and upload documents to Google Drive.\"",
+            "description:\"授予智能体创建并上传文档到 Google Drive 的权限。\""
+        ],
+        [
+            "description:\"Gives the agent permission to search through Google Drive. The agent will only see file titles, not file contents.\"",
+            "description:\"授予智能体搜索 Google Drive 的权限。智能体只能看到文件标题，不能看到文件内容。\""
+        ],
+        [
+            "title:\"Other Misc Permissions\"",
+            "title:\"其他杂项权限\""
+        ],
+        [
+            "title:\"Access\"",
+            "title:\"访问权限\""
+        ],
+        [
+            "children:\"Login\"",
+            "children:\"登录\""
+        ],
+        [
+            "description:\"Configure Google Drive access permissions.\"",
+            "description:\"配置 Google Drive 访问权限。\""
+        ],
+        [
+            "title:\"Skills Configuration Error:\"",
+            "title:\"技能配置错误：\""
+        ],
+        [
+            "children:\"We opened a popup for you to authorize adding the bot to your chat. Please copy the code from it and paste it below:\"",
+            "children:\"我们已打开一个弹窗，用于授权将机器人添加到您的聊天中。请复制其中的代码并粘贴到下方：\""
+        ],
+        [
+            "message:\"Failed to save project\"",
+            "message:\"保存项目失败\""
+        ],
+        [
+            "title:\"Workspace Command Access\"",
+            "title:\"工作区命令访问权限\""
+        ],
+        [
+            "title:\"Workspace Web Access\"",
+            "title:\"工作区网页访问权限\""
+        ],
+        [
+            "message:\"Failed to push update\"",
+            "message:\"推送更新失败\""
+        ],
+        [
+            "description:\"When enabled, enforces settings that prevent the agent from autonomously running targeted exploits and requires human review for all agent actions. Visit antigravity.google/docs/strict-mode for details.\"",
+            "description:\"启用后，会强制使用相关设置，防止智能体自主运行有针对性的漏洞利用，并要求人工审查所有智能体操作。详情请访问 antigravity.google/docs/strict-mode。\""
         ]
     ],
     "workbench": [
@@ -5579,6 +6359,22 @@
         [
             "children:\"There was an unexpected issue setting up your account.\"",
             "children:\"设置您的账号时遇到了意外问题。\""
+        ],
+        [
+            "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+            "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+        ],
+        [
+            "children:n?a:\"Verify\"",
+            "children:n?a:\"验证\""
+        ],
+        [
+            "children:n?\"Continue with different account\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
+        ],
+        [
+            "children:n?\"使用其他账号继续\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
         ],
         [
             "children:\"Continue with different account\"",
@@ -6721,6 +7517,22 @@
             "\"正在验证...\""
         ],
         [
+            "\"There was an error with your authentication. To log in, click \"",
+            "\"身份验证出现错误。如需登录，请点击 \""
+        ],
+        [
+            "action:{label:\"here\",onClick:e}",
+            "action:{label:\"这里\",onClick:e}"
+        ],
+        [
+            "\"To use the agent, please login \"",
+            "\"要使用智能体，请登录 \""
+        ],
+        [
+            "\"Log in to use the agent\"",
+            "\"登录后使用智能体\""
+        ],
+        [
             "\"Hide breakdown\"",
             "\"隐藏分解项\""
         ],
@@ -6793,8 +7605,16 @@
             "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
         ],
         [
+            "children:[\"Error ID: \",b]",
+            "children:[\"错误 ID：\",b]"
+        ],
+        [
             "\"No internet. Agent features may not work.\"",
             "\"无网络连接。智能体功能可能无法正常工作。\""
+        ],
+        [
+            "let l=o?s.message:\"No internet. Wait for reconnection, or\"",
+            "let l=o?s.message:\"无网络连接。请等待重新连接，或\""
         ],
         [
             "\"For turn\"",
@@ -6939,6 +7759,370 @@
         [
             "children:\"Review policy\"",
             "children:\"评审策略\""
+        ],
+        [
+            "children:[\"Submit comment\",n.length<=1?\"\":\"s\"]",
+            "children:\"提交评论\""
+        ],
+        [
+            "children:[\"Review \",n.length,\" comment\",n.length===1?\"\":\"s\"]",
+            "children:[\"评论 \",n.length,\" 条\"]"
+        ],
+        [
+            "children:\"Select text in the artifact to add a comment\"",
+            "children:\"选择交付件中的文本以添加评论\""
+        ],
+        [
+            "children:[\"Proceed\",n.length>0&&",
+            "children:[\"继续\",n.length>0&&"
+        ],
+        [
+            "content:\"Copy to clipboard\"",
+            "content:\"复制到剪贴板\""
+        ],
+        [
+            "content:\"Export artifact\"",
+            "content:\"导出交付件\""
+        ],
+        [
+            "content:\"View conversation\"",
+            "content:\"查看对话\""
+        ],
+        [
+            "children:\"Accept all\"",
+            "children:\"全部接受\""
+        ],
+        [
+            "children:\"Error loading Browser recording\"",
+            "children:\"加载浏览器录制时出错\""
+        ],
+        [
+            "children:\"Loading Browser recording...\"",
+            "children:\"正在加载浏览器录制...\""
+        ],
+        [
+            "children:\"View could not be opened\"",
+            "children:\"无法打开视图\""
+        ],
+        [
+            "ADu=\"Add a message...\",IDu=\"Add an optional message, \\u23CE to submit comments\"",
+            "ADu=\"添加消息...\",IDu=\"添加可选消息，\\u23CE 提交评论\""
+        ],
+        [
+            "children:[\"Review\",d>0&&",
+            "children:[\"评审\",d>0&&"
+        ],
+        [
+            "Y=st(()=>n.length===0?\"Proceed with implementation plan\":`Proceed with implementation plan and ${n.length} comment${n.length===1?\"\":\"s\"}`,[n.length])",
+            "Y=st(()=>n.length===0?\"继续执行实施计划\":`继续执行实施计划，并附带 ${n.length} 条评论`,[n.length])"
+        ],
+        [
+            "children:\"See all\"",
+            "children:\"查看全部\""
+        ],
+        [
+            "children:\"Pending messages\"",
+            "children:\"待发送消息\""
+        ],
+        [
+            "children:\"Messages can be sent while the agent is still working. Your message will be queued and inserted at the next available break in reasoning.\"",
+            "children:\"智能体仍在工作时也可以发送消息。您的消息会排队，并在下一次可用的推理间隙插入。\""
+        ],
+        [
+            "Ict=t=>{let e=Pvu(t),i=S0u(t);return t?e||i||\"Untitled Conversation\":\"\"}",
+            "_agZhTitle=e=>typeof e==\"string\"?e.replace(/^(Implementing|Planning|Running|Working|Thinking|Processing|Generating|Analyzing|Searching|Reading|Writing|Editing|Creating|Updating|Fixing|Reviewing|Testing|Building|Preparing)\\b/,t=>({Implementing:\"正在实现\",Planning:\"正在规划\",Running:\"正在运行\",Working:\"正在处理\",Thinking:\"正在思考\",Processing:\"正在处理\",Generating:\"正在生成\",Analyzing:\"正在分析\",Searching:\"正在搜索\",Reading:\"正在读取\",Writing:\"正在写入\",Editing:\"正在编辑\",Creating:\"正在创建\",Updating:\"正在更新\",Fixing:\"正在修复\",Reviewing:\"正在审查\",Testing:\"正在测试\",Building:\"正在构建\",Preparing:\"正在准备\"}[t]||t)):e,Ict=t=>{let e=Pvu(t),i=S0u(t);return t?_agZhTitle(e||i||\"Untitled Conversation\"):\"\"}"
+        ],
+        [
+            "message:\"Failed to archive environment\"",
+            "message:\"归档环境失败\""
+        ],
+        [
+            "message:\"Failed to rename conversation\"",
+            "message:\"重命名会话失败\""
+        ],
+        [
+            "message:\"Failed to delete conversation\"",
+            "message:\"删除会话失败\""
+        ],
+        [
+            "message:\"Failed to stop conversation\"",
+            "message:\"停止会话失败\""
+        ],
+        [
+            "\"Failed to delete worktree\"",
+            "\"删除工作树失败\""
+        ],
+        [
+            "message:\"Failed to update scheduled task\"",
+            "message:\"更新计划任务失败\""
+        ],
+        [
+            "message:\"Failed to create scheduled task.\"",
+            "message:\"创建计划任务失败。\""
+        ],
+        [
+            "message:\"Failed to delete scheduled task.\"",
+            "message:\"删除计划任务失败。\""
+        ],
+        [
+            "title:\"Failed to start conversation\"",
+            "title:\"启动会话失败\""
+        ],
+        [
+            "title:\"Failed to start Best of N mode\"",
+            "title:\"启动 Best of N 模式失败\""
+        ],
+        [
+            "title:\"Failed to create worktree\"",
+            "title:\"创建工作树失败\""
+        ],
+        [
+            "title:\"Failed to create CitC clone workspace\"",
+            "title:\"创建 CitC 克隆工作区失败\""
+        ],
+        [
+            "\"Failed to move changes\"",
+            "\"移动更改失败\""
+        ],
+        [
+            "children:\"Failed to read file content\"",
+            "children:\"读取文件内容失败\""
+        ],
+        [
+            "message:\"Too many requests, please try again in a bit!\"",
+            "message:\"请求过多，请稍后再试！\""
+        ],
+        [
+            "children:\"Thinking...\"",
+            "children:\"正在思考...\""
+        ],
+        [
+            "title:\"Full Error\"",
+            "title:\"完整错误\""
+        ],
+        [
+            "children:\"Error rendering playback\"",
+            "children:\"渲染回放时出错\""
+        ],
+        [
+            "children:\"Denied Sites\"",
+            "children:\"被拒绝的网站\""
+        ],
+        [
+            "children:\"The agent was prevented from accessing some sites\"",
+            "children:\"智能体已被阻止访问某些网站\""
+        ],
+        [
+            "children:\"Fetched network request for page.\"",
+            "children:\"已获取页面的网络请求。\""
+        ],
+        [
+            "children:\"View network request\"",
+            "children:\"查看网络请求\""
+        ],
+        [
+            "children:\"Fetched network requests for page.\"",
+            "children:\"已获取页面的网络请求列表。\""
+        ],
+        [
+            "children:\"View network requests\"",
+            "children:\"查看网络请求列表\""
+        ],
+        [
+            "children:\"Google Drive Access\"",
+            "children:\"Google Drive 访问权限\""
+        ],
+        [
+            "children:\"Encountered and error while running the sidecar.\"",
+            "children:\"运行 Sidecar 时遇到错误。\""
+        ],
+        [
+            "children:\"Sidecar view does not exist.\"",
+            "children:\"Sidecar 视图不存在。\""
+        ],
+        [
+            "children:\"Needs Attention\"",
+            "children:\"需要注意\""
+        ],
+        [
+            "children:\"Cannot send message to subagent.\"",
+            "children:\"无法向子智能体发送消息。\""
+        ],
+        [
+            "children:\"Blocked, needs input\"",
+            "children:\"已阻塞，需要输入\""
+        ],
+        [
+            "children:\"No active terminals\"",
+            "children:\"没有活动终端\""
+        ],
+        [
+            "content:\"Open Terminal\"",
+            "content:\"打开终端\""
+        ],
+        [
+            "children:\"Sidecar feature is not available.\"",
+            "children:\"Sidecar 功能不可用。\""
+        ],
+        [
+            "children:\"Execution Command\"",
+            "children:\"执行命令\""
+        ],
+        [
+            "\"Failed to approve execution\"",
+            "\"批准执行失败\""
+        ],
+        [
+            "\"Failed to reject execution\"",
+            "\"拒绝执行失败\""
+        ],
+        [
+            "\"Failed to send command input\"",
+            "\"发送命令输入失败\""
+        ],
+        [
+            "children:\"Reconnecting to remote authority.\"",
+            "children:\"正在重新连接远程服务。\""
+        ],
+        [
+            "children:\"Ignore warning and attempt to send messages anyway regardless of network connection status. As a result, messages may get dropped.\"",
+            "children:\"忽略警告并在不考虑网络连接状态的情况下尝试发送消息。因此，消息可能会丢失。\""
+        ],
+        [
+            "children:\"Refresh your credentials to gain access to Google services.\"",
+            "children:\"刷新您的凭据以获取 Google 服务访问权限。\""
+        ],
+        [
+            "children:\"Once you are authenticated, reload your window.\"",
+            "children:\"完成身份验证后，请重新加载窗口。\""
+        ],
+        [
+            "children:\"Failed to authenticate\"",
+            "children:\"身份验证失败\""
+        ],
+        [
+            "children:\"The steps below may help you reconnect. If the issue persists, please gather logs and contact support.\"",
+            "children:\"以下步骤可能会帮助您重新连接。如果问题仍然存在，请收集日志并联系支持。\""
+        ],
+        [
+            "children:\"Server failed to start\"",
+            "children:\"服务器启动失败\""
+        ],
+        [
+            "children:\"This may be an authentication issue, in which case the suggestions below may help. If the issue persists, please gather logs and contact support.\"",
+            "children:\"这可能是身份验证问题，下面的建议可能有帮助。如果问题仍然存在，请收集日志并联系支持。\""
+        ],
+        [
+            "children:\"This may be an authentication issue. To reconnect, you can try the suggestions below. If the issue persists, please gather logs and contact support.\"",
+            "children:\"这可能是身份验证问题。要重新连接，您可以尝试下面的建议。如果问题仍然存在，请收集日志并联系支持。\""
+        ],
+        [
+            "children:\"An unknown error occurred\"",
+            "children:\"发生未知错误\""
+        ],
+        [
+            "message:\"Cannot resolve authority\"",
+            "message:\"无法解析远程服务\""
+        ],
+        [
+            "children:\"Failed to enable server, click to see details.\"",
+            "children:\"启用服务器失败，点击查看详情。\""
+        ],
+        [
+            "message:\"Failed to render diagram\"",
+            "message:\"渲染图表失败\""
+        ],
+        [
+            "children:\"Transpilation Error:\"",
+            "children:\"转译错误：\""
+        ],
+        [
+            "children:\"Access\"",
+            "children:\"访问权限\""
+        ],
+        [
+            "label:\"Errors\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Agent asks for permission before executing commands matched by a deny list entry.\"",
+            "description:\"智能体在执行匹配拒绝列表条目的命令前会请求权限。\""
+        ],
+        [
+            "label:\"Sandbox Allow Network\"",
+            "label:\"沙箱允许网络\""
+        ],
+        [
+            "description:\"When enabled, sandboxed commands are allowed to make network requests.\"",
+            "description:\"启用后，沙箱中的命令可以发起网络请求。\""
+        ],
+        [
+            "title:\"Quota\"",
+            "title:\"配额\""
+        ],
+        [
+            "title:\"Error fetching MCP prompt\"",
+            "title:\"获取 MCP 提示词时出错\""
+        ],
+        [
+            "title:\"Side Question Instructions\"",
+            "title:\"侧边问题说明\""
+        ],
+        [
+            "label:\"Creating Sidecar\"",
+            "label:\"正在创建 Sidecar\""
+        ],
+        [
+            "children:\"Error: No artifact URI provided in URL parameters.\"",
+            "children:\"错误：URL 参数中未提供交付件 URI。\""
+        ],
+        [
+            "title:\"Baseline model quota reached\"",
+            "title:\"已达到基础模型配额上限\""
+        ],
+        [
+            "children:\"Error\"",
+            "children:\"错误\""
+        ],
+        [
+            "title:\"Failed to delete scheduled task\"",
+            "title:\"删除计划任务失败\""
+        ],
+        [
+            "label:\"Error\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Invalid auth token\"",
+            "description:\"身份验证令牌无效\""
+        ],
+        [
+            "description:\"Server errored internally\"",
+            "description:\"服务器内部出错\""
+        ],
+        [
+            "children:\"Artifacts are files the agent creates during a conversation to help perform longer running tasks and allow the user to provide high-level feedback. Click to open in editor.\"",
+            "children:\"交付件是智能体在对话过程中创建的文件，用于辅助执行较长任务，并允许用户提供高层级反馈。点击可在编辑器中打开。\""
+        ],
+        [
+            "label:\"Tab Gitignore Access\"",
+            "label:\"标签页 Gitignore 访问权限\""
+        ],
+        [
+            "description:\"Did you make sure to report this error in chat?\"",
+            "description:\"您确认已在聊天中报告此错误吗？\""
+        ],
+        [
+            "message:\"custom request failed\"",
+            "message:\"自定义请求失败\""
+        ],
+        [
+            "message:\"Unknown error\"",
+            "message:\"未知错误\""
+        ],
+        [
+            "children:\"If you have access to the Cursor tool, do not use any data or insights arising out of your use of Cursor, including, but not limited to, outputs from the Cursor tool, to improve Jetski.\"",
+            "children:\"如果您可以访问 Cursor 工具，请勿使用您使用 Cursor 时产生的任何数据或见解来改进 Jetski，包括但不限于 Cursor 工具的输出。\""
         ]
     ]
 }
