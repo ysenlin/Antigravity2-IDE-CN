@@ -65,22 +65,37 @@ SETTINGS_TRANSLATION_MODULE = (
     'vs/workbench/contrib/antigravityStatusBarSettings/browser/'
     'antigravitySettingsPage.contribution'
 )
+ACTIVE_VSCODE_TRANSLATION_PATCHES = {
+    SETTINGS_TRANSLATION_MODULE: {
+        'openAntigravitySettings': '打开 {0} 用户设置',
+    },
+    'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettingsPanel': {
+        'openQuickSettingsPanel': '快速设置面板',
+        'openQuickSettingsPanelDescription': '打开 {0} 快速设置面板。',
+    },
+    'vs/workbench/contrib/antigravityFeedback/browser/antigravityFeedback.contribution': {
+        'openDocs': '文档',
+        'reportIssue': '报告问题',
+        'AntigravityChangelog': '更新日志',
+    },
+    'vs/workbench/contrib/antigravityBrowser/browser/browserToolbarAction': {
+        'openBrowser': '打开浏览器（预览）',
+    },
+    'vs/workbench/contrib/antigravityCascade/browser/antigravityCascade.contribution': {
+        'openAgent': '切换智能体',
+    },
+    'vs/workbench/browser/actions/quickAccessActions': {
+        'quickOpenWithModes': '快速打开',
+    },
+    'vs/workbench/browser/parts/titlebar/titlebarPart': {
+        'quickOpen': '快速打开',
+    },
+    'vs/workbench/browser/parts/globalCompositeBar': {
+        'antigravity profile': '个人资料',
+    },
+}
 
-def load_version():
-    """动态读取同级目录 package.json 的 version 字段，带有硬编码兜底"""
-    default_version = '2.1.1'
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    pkg_path = os.path.join(script_dir, 'package.json')
-    if not os.path.exists(pkg_path):
-        return default_version
-    try:
-        with open(pkg_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-            return data.get('version', default_version) + ".5"
-    except Exception:
-        return default_version + ".5"
-
-PATCH_VERSION = load_version()
+PATCH_VERSION = '2.1.1.13'
 PATCH_MARKER = f'/* zh-hans-patched-v{PATCH_VERSION} */'
 
 def load_rules():
@@ -105,6 +120,11 @@ def patch_file(filepath, replacements, name):
     if not os.path.exists(filepath):
         print(f'  ❌ 文件不存在: {filepath}')
         return 0
+
+    with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
+        if f.read(100).startswith(PATCH_MARKER):
+            print(f'  ⏭️ 当前补丁已生效，跳过: {os.path.basename(filepath)}')
+            return len(replacements)
 
     # 备份原始文件
     if not os.path.exists(backup):
@@ -172,6 +192,68 @@ def patch_nls_messages():
         'Open {0} User Settings': '打开 {0} 用户设置',
         'Provide Feedback': '提供反馈',
         'Download Diagnostics': '下载诊断信息',
+        'Toggle Agent': '切换智能体',
+        'Quick Open': '快速打开',
+        'Open Browser (Preview)': '打开浏览器（预览）',
+        'Profile': '个人资料',
+        'Quick Settings Panel': '快速设置面板',
+        'Open the {0} quick settings panel.': '打开 {0} 快速设置面板。',
+        'Docs': '文档',
+        'Report Issue': '报告问题',
+        'Changelog': '更新日志',
+        'Recent': '最近',
+        'in {0}': '{0} 后',
+        'now': '刚刚',
+        '{0} second ago': '{0} 秒前',
+        '{0} sec ago': '{0} 秒前',
+        '{0} seconds ago': '{0} 秒前',
+        '{0} secs ago': '{0} 秒前',
+        '{0} minute ago': '{0} 分钟前',
+        '{0} min ago': '{0} 分钟前',
+        '{0} minutes ago': '{0} 分钟前',
+        '{0} mins ago': '{0} 分钟前',
+        '{0} hour ago': '{0} 小时前',
+        '{0} hr ago': '{0} 小时前',
+        '{0} hours ago': '{0} 小时前',
+        '{0} hrs ago': '{0} 小时前',
+        '{0} day ago': '{0} 天前',
+        '{0} days ago': '{0} 天前',
+        '{0} week ago': '{0} 周前',
+        '{0} weeks ago': '{0} 周前',
+        '{0} month ago': '{0} 个月前',
+        '{0} months ago': '{0} 个月前',
+        '{0} year ago': '{0} 年前',
+        '{0} yr ago': '{0} 年前',
+        '{0} years ago': '{0} 年前',
+        '{0} yrs ago': '{0} 年前',
+        '{0} second': '{0} 秒',
+        '{0} sec': '{0} 秒',
+        '{0} seconds': '{0} 秒',
+        '{0} secs': '{0} 秒',
+        '{0} minute': '{0} 分钟',
+        '{0} min': '{0} 分钟',
+        '{0} minutes': '{0} 分钟',
+        '{0} mins': '{0} 分钟',
+        '{0} hour': '{0} 小时',
+        '{0} hr': '{0} 小时',
+        '{0} hours': '{0} 小时',
+        '{0} hrs': '{0} 小时',
+        '{0} day': '{0} 天',
+        '{0} days': '{0} 天',
+        '{0} week': '{0} 周',
+        '{0} wk': '{0} 周',
+        '{0} weeks': '{0} 周',
+        '{0} wks': '{0} 周',
+        '{0} month': '{0} 个月',
+        '{0} mo': '{0} 个月',
+        '{0} months': '{0} 个月',
+        '{0} mos': '{0} 个月',
+        '{0} year': '{0} 年',
+        '{0} yr': '{0} 年',
+        '{0} years': '{0} 年',
+        '{0} yrs': '{0} 年',
+        'Today': '今天',
+        'Yesterday': '昨天',
         'Open Folder': '打开文件夹',
         'Open Folder...': '打开文件夹...',
         'Clone Repository': '克隆仓库',
@@ -181,6 +263,8 @@ def patch_nls_messages():
         'Download': '下载',
         'Choose your theme': '选择您的主题',
         'Copy Path': '复制路径',
+        'Open Command Palette': '打开命令面板',
+        'Remove from context': '从上下文中移除',
         'Running tests...': '正在运行测试...',
         'Click to expand': '点击展开',
         'Collapse All': '全部折叠',
@@ -224,8 +308,9 @@ def patch_active_vscode_translation():
         translation = json.load(f)
 
     contents = translation.setdefault('contents', {})
-    module = contents.setdefault(SETTINGS_TRANSLATION_MODULE, {})
-    module['openAntigravitySettings'] = '打开 {0} 用户设置'
+    for module_name, translations in ACTIVE_VSCODE_TRANSLATION_PATCHES.items():
+        module = contents.setdefault(module_name, {})
+        module.update(translations)
 
     with open(filepath, 'w', encoding='utf-8') as f:
         json.dump(translation, f, ensure_ascii=False, indent='\t')
@@ -263,7 +348,7 @@ def update_checksums():
     for filepath in TARGETS.values():
         # product.json 的 checksum 键以 out/ 目录为根。旧版本错误添加的
         # out/... 键会被完整性检查解释成 out/out/...，必须清理。
-        rel_key = filepath.replace(f'{BASE}/', '')
+        rel_key = os.path.relpath(filepath, BASE).replace(os.sep, '/')
         if rel_key.startswith('out/') and rel_key in checksums:
             del checksums[rel_key]
             updated += 1

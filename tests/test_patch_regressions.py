@@ -1,8 +1,12 @@
 import base64
 import hashlib
+import io
 import json
+import shutil
+import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import patch_zh
@@ -13,12 +17,42 @@ def checksum(path):
 
 
 class PatchRegressionTests(unittest.TestCase):
+    def test_patch_rule_sources_are_unique_within_each_bundle(self):
+        for module, replacements in patch_zh.load_rules().items():
+            sources = [source for source, _ in replacements]
+            duplicates = sorted({source for source in sources if sources.count(source) > 1})
+            self.assertEqual(duplicates, [], module)
+
+    def test_jetski_model_translation_helper_is_declared_once(self):
+        targets = "\n".join(target for _, target in patch_zh.load_rules()["jetski_main"])
+        self.assertEqual(targets.count("function _agZhModelText("), 1)
+
+    def test_current_patch_marker_makes_jetski_patching_idempotent(self):
+        source = Path(patch_zh.TARGETS["jetski_main"] + ".bak")
+        if not source.exists():
+            self.skipTest("未找到 Antigravity IDE 1.107.0 原始 jetski 样本")
+
+        rules = sorted(patch_zh.load_rules()["jetski_main"], key=lambda pair: len(pair[0]), reverse=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "main.js"
+            shutil.copy2(source, target)
+            with redirect_stdout(io.StringIO()):
+                patch_zh.patch_file(str(target), rules, "jetski")
+            after_first_patch = checksum(target)
+            with redirect_stdout(io.StringIO()):
+                patch_zh.patch_file(str(target), rules, "jetski")
+
+            self.assertEqual(checksum(target), after_first_patch)
+            self.assertEqual(target.read_text(encoding="utf-8").count("function _agZhModelText("), 1)
+            subprocess.run(["node", "--check", str(target)], check=True, capture_output=True, text=True)
+
     def test_patch_versions_stay_in_sync(self):
         package_json = json.loads(Path("package.json").read_text(encoding="utf-8"))
-        self.assertEqual(patch_zh.PATCH_VERSION, package_json["version"] + ".5")
+        self.assertEqual(package_json["version"], "2.1.1")
+        self.assertEqual(patch_zh.PATCH_VERSION, "2.1.1.13")
 
         extension_source = Path("extension.js").read_text(encoding="utf-8")
-        self.assertIn('PATCH_VERSION = context.extension.packageJSON.version + ".5";', extension_source)
+        self.assertIn("PATCH_VERSION = '2.1.1.13';", extension_source)
 
     def test_checksum_update_only_updates_existing_out_relative_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -357,24 +391,23 @@ class PatchRegressionTests(unittest.TestCase):
                 with self.subTest(module=module, source=source):
                     self.assertEqual(rules[source], target)
 
-    def test_dynamic_conversation_title_prefixes_are_translated(self):
+    def test_patch_rules_do_not_inject_conversation_title_runtime_helpers(self):
         all_rules = patch_zh.load_rules()
 
-        expected_sources = {
+        unsafe_sources = {
             "out_main": 'RK=e=>{let t=Xxa(e),r=yTa(e);return e?t||r||"Untitled Conversation":""}',
             "jetski_main": 'Yq=e=>{let t=fyi(e),r=zyi(e);return e?t||r||"Untitled Conversation":""}',
             "workbench": 'Ict=t=>{let e=Pvu(t),i=S0u(t);return t?e||i||"Untitled Conversation":""}',
         }
 
-        for module, source in expected_sources.items():
+        for module, source in unsafe_sources.items():
             with self.subTest(module=module):
-                target = dict(all_rules[module])[source]
-                self.assertIn("_agZhTitle", target)
-                self.assertIn('Implementing:"正在实现"', target)
-                self.assertIn('Planning:"正在规划"', target)
-                self.assertIn('Processing:"正在处理"', target)
-                self.assertIn('Testing:"正在测试"', target)
-                self.assertIn('Building:"正在构建"', target)
+                rules = dict(all_rules[module])
+                self.assertNotIn(source, rules)
+                self.assertFalse(
+                    any("_agZhTitle" in target for _, target in all_rules[module])
+                )
+                self.assertEqual(rules['"Untitled Conversation"'], '"未命名对话"')
 
     def test_account_access_and_system_prompt_rules_are_covered(self):
         all_rules = patch_zh.load_rules()
@@ -655,6 +688,271 @@ class PatchRegressionTests(unittest.TestCase):
             '"您可以通过在对话输入框中输入 /browser 来调用浏览器子智能体。"',
         )
 
+    def test_antigravity2_reference_repairs_keep_complete_visible_meaning(self):
+        all_rules = {module: dict(replacements) for module, replacements in patch_zh.load_rules().items()}
+
+        expected_common = {
+            'children:"Reject all generated responses and revert to the state before triggering battle mode."':
+                'children:"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。"',
+            'children:"Artifacts are created when the agent performs more complex, longer running tasks while in Planning mode."':
+                'children:"在规划模式下，智能体执行更复杂、耗时更长的任务时会创建交付件。"',
+            'description:"When enabled, the agent will include default customizations, including default skills."':
+                'description:"启用后，智能体将包含默认自定义项，其中包括默认技能。"',
+            '"Projects serve as your workspace where your agents work. Each project has its own file scope and permissions. "':
+                '"项目是智能体工作的工作区。每个项目都有独立的文件范围和权限。 "',
+            'children:"Knowledge Generation"': 'children:"知识生成"',
+            'children:"Knowledge feature is not available."': 'children:"知识功能不可用。"',
+            'label:"Open Workspace Selector"': 'label:"打开工作区选择器"',
+            'label:"Open Command Palette"': 'label:"打开命令面板"',
+            'children:"Something went wrong!"': 'children:"出错了！"',
+            'children:"Install IDE"': 'children:"安装 IDE"',
+            'children:"Open in Antigravity IDE"': 'children:"在 Antigravity IDE 中打开"',
+            'content:"Delete Permanently"': 'content:"永久删除"',
+            'content:"Edit Conversation Title"': 'content:"编辑会话标题"',
+            'children:"View plans"': 'children:"查看订阅计划"',
+            'dialogTitle:"Export Artifact"': 'dialogTitle:"导出交付件"',
+            'children:"Select Project"': 'children:"选择项目"',
+        }
+        for module, rules in all_rules.items():
+            for source, target in expected_common.items():
+                with self.subTest(module=module, source=source):
+                    self.assertEqual(rules[source], target)
+
+        out_main = all_rules["out_main"]
+        out_main_expected = {
+            'children:"Artifacts are files the agent creates during a conversation to help perform longer running tasks and allow the user to provide high-level feedback. Click to open in editor."':
+                'children:"交付件是智能体在对话中创建的文件，用于协助完成长期任务，并让您提供高层反馈。点击即可在编辑器中打开。"',
+            'label:"Auto-Expand Changes Overview"': 'label:"自动展开更改概览"',
+            'description:"When enabled, the Changes Overview toolbar will automatically expand when Agent finishes generating a response."':
+                'description:"启用后，智能体完成生成响应时将自动展开“更改概览”工具栏。"',
+            'description:"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222)."':
+                'description:"Chrome DevTools Protocol 远程调试端口号。留空则使用默认值（9222）。"',
+            'children:"Skills are instructions that extend what Agent can do."':
+                'children:"技能是扩展智能体能力的指令。"',
+            'label:"Allow List Terminal Commands"': 'label:"终端命令允许列表"',
+            'label:"Deny List Terminal Commands"': 'label:"终端命令拒绝列表"',
+            'description:"Run a server that displays the editor UI in browsers."':
+                'description:"运行一个在浏览器中显示编辑器界面的服务器。"',
+            'children:e.config?.description||"Command execution"':
+                'children:e.config?.description||"命令执行"',
+            'G?.project?.name??"Select Project"': 'G?.project?.name??"选择项目"',
+            'tooltip:u?"Saved!":"Export Artifact"': 'tooltip:u?"已保存！":"导出交付件"',
+        }
+        for source, target in out_main_expected.items():
+            self.assertEqual(out_main[source], target)
+
+        jetski = all_rules["jetski_main"]
+        jetski_expected = {
+            'title:"Installed MCP Servers"': 'title:"已安装的 MCP 服务器"',
+            'children:"Add MCP Servers"': 'children:"添加 MCP 服务器"',
+            'children:"No MCP Servers"': 'children:"暂无 MCP 服务器"',
+            'children:"MCP Servers Disabled"': 'children:"MCP 服务器已禁用"',
+            'description:"Configure allowed and denied paths for file reads and writes."':
+                'description:"配置允许和禁止读取、写入的文件路径。"',
+            'description:"Configure allowed and denied URLs for reading."':
+                'description:"配置允许和禁止读取的 URL。"',
+            'description:"Configure allowed terminal commands."':
+                'description:"配置允许执行的终端命令。"',
+            'description:"Configure allowed commands outside the sandbox."':
+                'description:"配置允许在沙箱外执行的命令。"',
+            'description:"Configure external tools via Model Context Protocol."':
+                'description:"通过模型上下文协议（MCP）配置外部工具。"',
+            'description:"Configures how the agent tries to access files outside of its working folders."':
+                'description:"配置智能体尝试访问其工作文件夹外文件的方式。"',
+            'description:"Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more."':
+                'description:"一种用于生成流程图、思维导图、时序图、类图、甘特图、Git 图等的类 Markdown 语法。"',
+            'children:"Open SSH connection in setup window. When finished, you will be able to select the workspace in the sidebar."':
+                'children:"在设置窗口中打开 SSH 连接。完成后，您可在侧栏选择工作区。"',
+            '"View your available model quota and AI credits. Model quota refreshes periodically based on your plan. Enable AI Credit Overages to continue using models when your quota is exhausted."':
+                '"查看可用模型配额和 AI 额度。模型配额会根据您的订阅计划定期刷新；配额耗尽后，启用 AI 额度超额使用即可继续使用模型。"',
+            'description:"Available AI credits (undefined means not loaded yet)"':
+                'description:"可用 AI 额度（未加载时显示为 undefined）"',
+            'children:"No customizations found for this workspace."':
+                'children:"当前工作区未找到自定义项。"',
+            'children:"The breakdown below shows token usage from customizations like skills, rules, and MCP. If the budget is exceeded, large customizations will be truncated automatically."':
+                'children:"下方明细显示技能、规则和 MCP 等自定义项的 Token 使用量。若超出预算，大型自定义项将被自动截断。"',
+            'description:"Configure workspace-specific permissions, resources, and customizations."':
+                'description:"配置工作区专属的权限、资源和自定义项。"',
+            '"Manage project folders, agent settings, and permissions."':
+                '"管理项目文件夹、智能体设置和权限。"',
+            'children:"No Custom Agents or Plugins"': 'children:"暂无自定义智能体或插件"',
+            'placeholder:"Search by name or Cascade ID..."':
+                'placeholder:"按名称或 Cascade ID 搜索..."',
+            'label:"Marketplace Item URL"': 'label:"市场项目 URL"',
+            'title:"Plugin Operation Error:"': 'title:"插件操作错误："',
+            'children:"No folders added yet."': 'children:"尚未添加文件夹。"',
+            'children:[d.toFixed(1),"% of the customization budget is available."]':
+                'children:["可用个性化预算为 ",d.toFixed(1),"%。"]',
+            'children:e.config?.description||"Command execution"':
+                'children:e.config?.description||"命令执行"',
+            'G?.project?.name??"Select Project"': 'G?.project?.name??"选择项目"',
+            'tooltip:u?"Saved!":"Export Artifact"': 'tooltip:u?"已保存！":"导出交付件"',
+        }
+        for source, target in jetski_expected.items():
+            self.assertEqual(jetski[source], target)
+
+        workbench = all_rules["workbench"]
+        workbench_expected = {
+            'description:"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222)."':
+                'description:"Chrome DevTools Protocol 远程调试端口号。留空则使用默认值（9222）。"',
+            'description:"Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more."':
+                'description:"一种用于生成流程图、思维导图、时序图、类图、甘特图、Git 图等的类 Markdown 语法。"',
+            'children:"MCP Servers Disabled"': 'children:"MCP 服务器已禁用"',
+            'children:"Manage MCP Servers"': 'children:"管理 MCP 服务器"',
+            'title:ie(14186,"Toggle between Light/Dark Themes")':
+                'title:ie(14186,"切换浅色/深色主题")',
+            'children:t.config?.description||"Command execution"':
+                'children:t.config?.description||"命令执行"',
+            'N?.project?.name??"Select Project"': 'N?.project?.name??"选择项目"',
+            'tooltip:l?"Saved!":"Export Artifact"': 'tooltip:l?"已保存！":"导出交付件"',
+        }
+        for source, target in workbench_expected.items():
+            self.assertEqual(workbench[source], target)
+
+    def test_reference_permission_rules_preserve_commands_and_scope(self):
+        expected = {
+            "out_main": (
+                "x",
+                "xe",
+            ),
+            "jetski_main": (
+                "I",
+                "Se",
+            ),
+            "workbench": (
+                "A",
+                "We",
+            ),
+        }
+        all_rules = {module: dict(replacements) for module, replacements in patch_zh.load_rules().items()}
+        for module, (command, outside_project) in expected.items():
+            rules = all_rules[module]
+            cases = {
+                f'`Yes, and always allow \'${{{command}}}\' ${{{outside_project}?"when not in a project":"in this project"}}`':
+                    f'`是，且${{{outside_project}?"不在项目中时":"在此项目中"}}始终允许 \'${{{command}}}\'`',
+                f'`Yes, and always allow ${{{outside_project}?"when not in a project":"in this project"}}`':
+                    f'`是，且${{{outside_project}?"不在项目中时":"在此项目中"}}始终允许`',
+                f"`Yes, and always allow '${{{command}}}' in this workspace`":
+                    f"`是，且始终允许在此工作区中执行 '${{{command}}}'`",
+                '"Yes, and always allow in this workspace"':
+                    '"是，且始终允许在此工作区中执行"',
+                f"`Yes, and always allow '${{{command}}}'`":
+                    f"`是，且始终允许 '${{{command}}}'`",
+            }
+            for source, target in cases.items():
+                with self.subTest(module=module, source=source):
+                    self.assertEqual(rules[source], target)
+
+    def test_antigravity2_only_ui_terms_are_not_added_as_bare_rules(self):
+        forbidden = {
+            'children:"Agent Manager"',
+            'label:"Agent Manager"',
+            'children:"Loading knowledge items..."',
+            'children:"No chats yet"',
+            'children:"Workspace and Chat"',
+        }
+        for module, replacements in patch_zh.load_rules().items():
+            sources = {source for source, _ in replacements}
+            self.assertTrue(forbidden.isdisjoint(sources), module)
+
+    def test_reference_rules_apply_to_clean_installation_copies(self):
+        base = Path(patch_zh.BASE)
+        samples = {
+            "out_main": base / "out/main.js.bak",
+            "jetski_main": base / "out/jetskiAgent/main.js.bak",
+            "workbench": base / "out/vs/workbench/workbench.desktop.main.js.bak",
+        }
+        if not all(path.exists() for path in samples.values()):
+            self.skipTest("未找到 Antigravity IDE 1.107.0 原始 .bak 样本")
+
+        selected_source_counts = {
+            "out_main": {
+                'children:"Install IDE"': 1,
+                'children:"Open in Antigravity IDE"': 2,
+                'content:"Delete Permanently"': 1,
+                'content:"Edit Conversation Title"': 1,
+                'children:"View plans"': 1,
+                'dialogTitle:"Export Artifact"': 1,
+                'tooltip:u?"Saved!":"Export Artifact"': 1,
+                'children:"Select Project"': 1,
+                'G?.project?.name??"Select Project"': 1,
+                'children:e.config?.description||"Command execution"': 1,
+            },
+            "jetski_main": {
+                'children:"Install IDE"': 1,
+                'children:"Open in Antigravity IDE"': 2,
+                'content:"Delete Permanently"': 1,
+                'content:"Edit Conversation Title"': 1,
+                'children:"View plans"': 1,
+                'dialogTitle:"Export Artifact"': 1,
+                'tooltip:u?"Saved!":"Export Artifact"': 1,
+                'children:"Select Project"': 1,
+                'G?.project?.name??"Select Project"': 1,
+                'children:e.config?.description||"Command execution"': 1,
+                'children:"No folders added yet."': 1,
+                'children:"MCP Servers Disabled"': 1,
+                'children:[d.toFixed(1),"% of the customization budget is available."]': 1,
+                'children:["This will permanently delete ",m("strong",{children:t})," and"," ",m("strong",{children:a===1?"1 active conversation":`${a} active conversations`})," ","and"," ",m("strong",{children:i===1?"1 archived conversation":`${i} archived conversations`})," ","within it. This action cannot be undone."]': 1,
+                'value:er===ru.ALLOW?"Allow":er===ru.DENY?"Deny":"Always Ask",options:[ru.ASK,ru.ALLOW,ru.DENY],displayResolver:mt=>mt===ru.ALLOW?"Allow":mt===ru.DENY?"Deny":"Always Ask"': 1,
+                'children:G?"Deleting...":"Delete"': 1,
+                'children:G?"Downloading...":"Download"': 1,
+                'children:V?"Hide breakdown":`Show ${I.length} breakdown${I.length===1?"":"s"}`': 1,
+                'children:"Editor Settings"': 1,
+                'children:"Copy path"': 1,
+                'm("span",{className:"text-sm font-medium",children:x.plugin?.name||D}),m("span",{className:"text-xs text-muted-foreground mt-0.5 line-clamp-2",children:x.plugin?.description||"No description available."})': 1,
+                'children:[m("span",{className:"capitalize",children:e}),m(Pe,{name:"keyboard_arrow_down"': 1,
+                'children:"Model"': 1,
+                'description:"When enabled, \'Explain and Fix\' actions will continue in the current conversation instead of starting a new one."': 1,
+                'description:"URLs the agent can read or open in the browser."': 1,
+                'description:"URLs the agent can actuate on using the browser."': 1,
+                'm("span",{children:e.userTier.upgradeSubscriptionText}),m("a",{href:r': 1,
+            },
+            "workbench": {
+                'children:"Install IDE"': 1,
+                'children:"Open in Antigravity IDE"': 2,
+                'content:"Delete Permanently"': 1,
+                'content:"Edit Conversation Title"': 1,
+                'children:"View plans"': 1,
+                'dialogTitle:"Export Artifact"': 1,
+                'tooltip:l?"Saved!":"Export Artifact"': 1,
+                'children:"Select Project"': 1,
+                'N?.project?.name??"Select Project"': 1,
+                'children:t.config?.description||"Command execution"': 1,
+                'title:ie(14186,"Toggle between Light/Dark Themes")': 1,
+                'children:"MCP Servers Disabled"': 1,
+                'children:"Manage MCP Servers"': 1,
+                'children:S?"Hide breakdown":`Show ${A.length} breakdown${A.length===1?"":"s"}`': 1,
+            },
+        }
+        all_rules = {module: dict(replacements) for module, replacements in patch_zh.load_rules().items()}
+        original_hashes = {module: checksum(path) for module, path in samples.items()}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for module, source_path in samples.items():
+                target_path = Path(tmp) / f"{module}.js"
+                shutil.copy2(source_path, target_path)
+                content = target_path.read_text(encoding="utf-8", errors="replace")
+                selected = [
+                    (source, all_rules[module][source])
+                    for source in selected_source_counts[module]
+                ]
+                for source, expected_count in selected_source_counts[module].items():
+                    self.assertEqual(content.count(source), expected_count, f"{module}: {source}")
+
+                with redirect_stdout(io.StringIO()):
+                    patched_count = patch_zh.patch_file(str(target_path), selected, module)
+                self.assertEqual(patched_count, len(selected))
+                patched = target_path.read_text(encoding="utf-8")
+                for source, target in selected:
+                    self.assertNotIn(source, patched)
+                    self.assertIn(target, patched)
+                subprocess.run(["node", "--check", str(target_path)], check=True, capture_output=True, text=True)
+
+        self.assertEqual(
+            {module: checksum(path) for module, path in samples.items()},
+            original_hashes,
+        )
+
     def test_security_mode_descriptions_keep_distinct_meanings(self):
         rules = dict(patch_zh.load_rules()["jetski_main"])
         expected = {
@@ -684,10 +982,124 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn('"询问"', target)
             self.assertIn('"拒绝"', target)
 
+        current_source = (
+            'value:er===ru.ALLOW?"Allow":er===ru.DENY?"Deny":"Always Ask",'
+            'options:[ru.ASK,ru.ALLOW,ru.DENY],'
+            'displayResolver:mt=>mt===ru.ALLOW?"Allow":mt===ru.DENY?"Deny":"Always Ask"'
+        )
+        current_target = rules[current_source]
+        self.assertIn('options:[ru.ASK,ru.ALLOW,ru.DENY]', current_target)
+        self.assertIn('er===ru.ALLOW?"允许"', current_target)
+        self.assertIn('er===ru.DENY?"拒绝":"始终询问"', current_target)
+
+    def test_user_reported_settings_gaps_have_scoped_1_107_0_rules(self):
+        all_rules = patch_zh.load_rules()
+        jetski = dict(all_rules["jetski_main"])
+        workbench = dict(all_rules["workbench"])
+
+        model_source = (
+            'function OTi(e){return{remainingFraction:e.remaining.case==="remainingFraction"?'
+            'e.remaining.value:void 0,refreshText:e.description||"",disabled:e.disabled??!1}}'
+        )
+        model_target = jetski[model_source]
+        self.assertIn('"Antigravity Starter Quota":"Antigravity 基础配额"', model_target)
+        self.assertIn(
+            '"Free users and Google AI Plus users receive the minimum base limits on Antigravity. '
+            'You can upgrade to Google AI Pro or above to receive higher rate limits.":'
+            '"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。',
+            model_target,
+        )
+        self.assertIn(
+            '"Within each group, models share a weekly limit. Quota is consumed proportionally '
+            'to the cost of the tokens.',
+            model_target,
+        )
+        self.assertIn('您的周配额与您的个人套餐等级直接挂钩。', model_target)
+        self.assertIn(
+            'typeof _agZhModelText==="function"?_agZhModelText(R):R',
+            jetski['children:["Your Plan: ",R]'],
+        )
+
+        expected_jetski = {
+            'children:G?"Deleting...":"Delete"':
+                'children:G?"正在删除...":"删除"',
+            'children:G?"Downloading...":"Download"':
+                'children:G?"正在下载...":"下载"',
+            'children:V?"Hide breakdown":`Show ${I.length} breakdown${I.length===1?"":"s"}`':
+                'children:V?"隐藏分解项":`显示 ${I.length} 项明细`',
+            'children:"Editor Settings"': 'children:"编辑器设置"',
+            'children:"Open Editor Settings"': 'children:"打开编辑器设置"',
+            'children:"Copy path"': 'children:"复制路径"',
+        }
+        for source, target in expected_jetski.items():
+            self.assertEqual(jetski[source], target)
+
+        plugin_source = (
+            'm("span",{className:"text-sm font-medium",children:x.plugin?.name||D}),'
+            'm("span",{className:"text-xs text-muted-foreground mt-0.5 line-clamp-2",'
+            'children:x.plugin?.description||"No description available."})'
+        )
+        plugin_target = jetski[plugin_source]
+        for translated_text in (
+            '"Modern Web Guidance":"现代 Web 指南"',
+            '"Science":"科学研究"',
+            '"Chrome DevTools":"Chrome 开发者工具"',
+            '"Dart and Flutter":"Dart 与 Flutter"',
+            '开发 Android 所需的核心工具与知识',
+            '提供针对 Dart 和 Flutter 常用开发流程的定制化说明。',
+            '并计算最优路线。',
+        ):
+            self.assertIn(translated_text, plugin_target)
+
+        self.assertEqual(
+            workbench[
+                'children:S?"Hide breakdown":`Show ${A.length} breakdown${A.length===1?"":"s"}`'
+            ],
+            'children:S?"隐藏分解项":`显示 ${A.length} 项明细`',
+        )
+
     def test_permission_dropdown_trigger_uses_display_resolver(self):
         rules = dict(patch_zh.load_rules()["jetski_main"])
-        source = 'children:[p("span",{className:"capitalize",children:e}),p(qe,{name:"keyboard_arrow_down"'
-        self.assertIn("children:r(e)", rules[source])
+        sources = (
+            'children:[p("span",{className:"capitalize",children:e}),p(qe,{name:"keyboard_arrow_down"',
+            'children:[m("span",{className:"capitalize",children:e}),m(Pe,{name:"keyboard_arrow_down"',
+        )
+        for source in sources:
+            self.assertIn("children:r(e)", rules[source])
+
+    def test_latest_reported_model_and_settings_gaps_are_scoped(self):
+        jetski = dict(patch_zh.load_rules()["jetski_main"])
+
+        self.assertEqual(jetski['children:"Model"'], 'children:"模型"')
+        self.assertEqual(
+            jetski['description:"When enabled, \'Explain and Fix\' actions will continue in the current conversation instead of starting a new one."'],
+            'description:"启用后，‘解释并修复’操作将在当前对话中继续，而不是开启新对话。"',
+        )
+        self.assertEqual(
+            jetski['description:"URLs the agent can read or open in the browser."'],
+            'description:"智能体可以读取或在浏览器中打开的 URL。"',
+        )
+        self.assertEqual(
+            jetski['description:"URLs the agent can actuate on using the browser."'],
+            'description:"智能体可以通过浏览器执行操作的 URL。"',
+        )
+
+        helper = jetski[
+            'function OTi(e){return{remainingFraction:e.remaining.case==="remainingFraction"?'
+            'e.remaining.value:void 0,refreshText:e.description||"",disabled:e.disabled??!1}}'
+        ]
+        self.assertIn('"Fast":"快速"', helper)
+        self.assertIn('"Limited time":"限时"', helper)
+        self.assertIn(
+            'typeof _agZhModelText==="function"?_agZhModelText(e.userTier.upgradeSubscriptionText)',
+            jetski['m("span",{children:e.userTier.upgradeSubscriptionText}),m("a",{href:r'],
+        )
+
+        for source in (
+            'children:r.userTier.upgradeButtonText||"Upgrade"',
+            'children:N}),X()]',
+        ):
+            self.assertIn('typeof _agZhModelText==="function"', jetski[source])
 
     def test_nls_messages_are_patched_as_json(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -706,6 +1118,8 @@ class PatchRegressionTests(unittest.TestCase):
                     "Download",
                     "Choose your theme",
                     "Copy Path",
+                    "Open Command Palette",
+                    "Remove from context",
                     "Running tests...",
                     "Click to expand",
                     "Collapse All",
@@ -737,6 +1151,8 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn("下载", messages)
             self.assertIn("选择您的主题", messages)
             self.assertIn("复制路径", messages)
+            self.assertIn("打开命令面板", messages)
+            self.assertIn("从上下文中移除", messages)
             self.assertIn("正在运行测试...", messages)
             self.assertIn("点击展开", messages)
             self.assertIn("全部折叠", messages)
@@ -745,10 +1161,93 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn("标记为未读", messages)
             self.assertIn("标记为已读", messages)
             self.assertIn("正在运行...", messages)
+            extension_source = Path("extension.js").read_text(encoding="utf-8")
+            self.assertIn("['Open Command Palette', '打开命令面板']", extension_source)
+            self.assertIn("['Remove from context', '从上下文中移除']", extension_source)
             self.assertEqual(
                 json.loads((Path(str(nls_messages) + ".bak")).read_text(encoding="utf-8"))[1],
                 "Open {0} User Settings",
             )
+
+    def test_coverage_audit_rules_are_exact_and_present_in_raw_samples(self):
+        all_rules = {module: dict(replacements) for module, replacements in patch_zh.load_rules().items()}
+        shared = {
+            'content:"New Conversation in Workspace"': 'content:"在工作区中新建对话"',
+            'title:"Agent Edits"': 'title:"智能体编辑"',
+            'content:"Stop Execution"': 'content:"停止执行"',
+            'content:"Stop Subagent"': 'content:"停止子智能体"',
+            'label:"Ask Agent for Help"': 'label:"请求智能体协助"',
+            'children:"Send Feedback"': 'children:"发送反馈"',
+            'label:"Find in conversation"': 'label:"在对话中查找"',
+            'label:"Archive this conversation"': 'label:"归档此对话"',
+            'title:"Close split view and go to forked conversation"': 'title:"关闭分屏视图并转到分支对话"',
+            'children:"Best of N mode is not available"': 'children:"Best of N 模式不可用"',
+            'label:"Best-of-N Ended"': 'label:"Best-of-N 已结束"',
+            'label:"Best-of-N Started"': 'label:"Best-of-N 已开始"',
+            'label:"Enable Notifications for Agent"': 'label:"启用智能体通知"',
+            'label:"Enable Overages"': 'label:"启用额度超限使用"',
+            'label:"Enable Remote Control"': 'label:"启用远程控制"',
+            'children:"Add Model"': 'children:"添加模型"',
+            'children:"Loading models..."': 'children:"正在加载模型..."',
+            'children:"Custom models are only supported on Linux machines."': 'children:"自定义模型仅支持 Linux 系统。"',
+            'label:"Copy debug info"': 'label:"复制调试信息"',
+            'title:"Copy full URL to clipboard"': 'title:"复制完整 URL 到剪贴板"',
+            'title:"Copy trajectory ID"': 'title:"复制轨迹 ID"',
+            'children:"Attach the trajectory ID to the feedback form"': 'children:"将轨迹 ID 附加到反馈表单"',
+            'title:"Capture console logs"': 'title:"捕获控制台日志"',
+            'title:"Capture screenshot"': 'title:"捕获屏幕截图"',
+            'children:"Finalizing transcription..."': 'children:"正在完成转写..."',
+        }
+        jetski_only = {
+            'children:"Agent Hooks Configuration"': 'children:"智能体钩子配置"',
+            'description:"Configure agent hooks"': 'description:"配置智能体钩子"',
+            'children:"Manage Hooks"': 'children:"管理钩子"',
+            'label:"Add Hook Card"': 'label:"添加钩子卡片"',
+            'children:"Add Handler"': 'children:"添加处理程序"',
+            'label:"Delete Hook"': 'label:"删除钩子"',
+            'label:"Delete Handler"': 'label:"删除处理程序"',
+            'children:"Best of N Settings"': 'children:"Best of N 设置"',
+            'children:"Configure settings for Best of N mode."': 'children:"配置 Best of N 模式。"',
+            'description:"Browser allowlisted URLs"': 'description:"浏览器 URL 允许列表"',
+            'description:"Browser JS execution policy"': 'description:"浏览器 JavaScript 执行策略"',
+            'description:"Agent browser tools enabled"': 'description:"已启用智能体浏览器工具"',
+            'children:"Agent cannot modify files outside of the workspace in strict mode."': 'children:"严格模式下，智能体无法修改工作区外的文件。"',
+            'children:"Agent will always ask to review in strict mode."': 'children:"严格模式下，智能体始终会请求审查。"',
+        }
+        workbench_only = {
+            'label:"Start fresh"': 'label:"重新开始"',
+            'children:"Back to parent agent"': 'children:"返回父智能体"',
+            'function _pn(t,e){': 'function _agZhWorkbenchModelText(t){if(typeof t!=="string")return t;return{"Fast":"快速","Limited time":"限时","Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.":"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。您可以升级到 Google AI Pro 或更高版本以获得更高速率限制。"}[t]||t}function _pn(t,e){',
+            'children:t.tagTitle': 'children:_agZhWorkbenchModelText(t.tagTitle)',
+            'children:t.tagDescription': 'children:_agZhWorkbenchModelText(t.tagDescription)',
+            'children:t.userTier.upgradeSubscriptionText': 'children:_agZhWorkbenchModelText(t.userTier.upgradeSubscriptionText)',
+            'C("div",{className:"text-xs px-2 pb-1 text-muted-foreground font-medium",children:"Model"})': 'C("div",{className:"text-xs px-2 pb-1 text-muted-foreground font-medium",children:"模型"})',
+            'children:l?"Best of N Models":"Model"': 'children:l?"Best of N 模型":"模型"',
+            'v.textContent="Manage MCP servers"': 'v.textContent="管理 MCP 服务器"',
+            'E.textContent="View raw config"': 'E.textContent="查看原始配置"',
+            'o.textContent="Configure"': 'o.textContent="配置"',
+            'n.textContent="Refresh"': 'n.textContent="刷新"',
+            'this._refreshButtonText.textContent="Refresh"': 'this._refreshButtonText.textContent="刷新"',
+            'this._refreshButtonText.textContent="Refreshing..."': 'this._refreshButtonText.textContent="正在刷新..."',
+            'this._installButtonText.textContent="Enabled"': 'this._installButtonText.textContent="已启用"',
+            'this._totalToolCount.textContent=`${n} tools`': 'this._totalToolCount.textContent=`${n} 个工具`',
+        }
+        expected = {module: shared for module in all_rules}
+        expected["jetski_main"] = {**shared, **jetski_only}
+        expected["workbench"] = {**shared, **workbench_only}
+
+        samples = {
+            "out_main": Path(patch_zh.BASE) / "out/main.js.bak",
+            "jetski_main": Path(patch_zh.BASE) / "out/jetskiAgent/main.js.bak",
+            "workbench": Path(patch_zh.BASE) / "out/vs/workbench/workbench.desktop.main.js.bak",
+        }
+        for module, expected_rules in expected.items():
+            with self.subTest(module=module):
+                self.assertTrue(samples[module].exists(), samples[module])
+                raw_sample = samples[module].read_text(encoding="utf-8")
+                for source, target in expected_rules.items():
+                    self.assertEqual(all_rules[module][source], target)
+                    self.assertIn(source, raw_sample)
 
     def test_active_vscode_translation_is_merged_without_replacing_existing_contents(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -789,6 +1288,9 @@ class PatchRegressionTests(unittest.TestCase):
                     "openAntigravitySettings": "打开 {0} 用户设置",
                 },
             )
+            for module_name, translations in patch_zh.ACTIVE_VSCODE_TRANSLATION_PATCHES.items():
+                for key, value in translations.items():
+                    self.assertEqual(contents[module_name][key], value)
 
             backup = Path(str(active_translation) + patch_zh.ACTIVE_TRANSLATION_BACKUP_SUFFIX)
             self.assertEqual(

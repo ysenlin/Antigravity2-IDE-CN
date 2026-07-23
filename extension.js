@@ -10,6 +10,35 @@ let PATCH_VERSION = '';
 let PATCH_MARKER = '';
 const ACTIVE_TRANSLATION_BACKUP_SUFFIX = '.antigravity-zh.bak';
 const SETTINGS_TRANSLATION_MODULE = 'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution';
+const ACTIVE_VSCODE_TRANSLATION_PATCHES = {
+    [SETTINGS_TRANSLATION_MODULE]: {
+        openAntigravitySettings: '打开 {0} 用户设置',
+    },
+    'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettingsPanel': {
+        openQuickSettingsPanel: '快速设置面板',
+        openQuickSettingsPanelDescription: '打开 {0} 快速设置面板。',
+    },
+    'vs/workbench/contrib/antigravityFeedback/browser/antigravityFeedback.contribution': {
+        openDocs: '文档',
+        reportIssue: '报告问题',
+        AntigravityChangelog: '更新日志',
+    },
+    'vs/workbench/contrib/antigravityBrowser/browser/browserToolbarAction': {
+        openBrowser: '打开浏览器（预览）',
+    },
+    'vs/workbench/contrib/antigravityCascade/browser/antigravityCascade.contribution': {
+        openAgent: '切换智能体',
+    },
+    'vs/workbench/browser/actions/quickAccessActions': {
+        quickOpenWithModes: '快速打开',
+    },
+    'vs/workbench/browser/parts/titlebar/titlebarPart': {
+        quickOpen: '快速打开',
+    },
+    'vs/workbench/browser/parts/globalCompositeBar': {
+        'antigravity profile': '个人资料',
+    },
+};
 
 // ═══════════════════════════════════════════════════════════════
 // 路径配置
@@ -93,6 +122,9 @@ function patchFile(filepath, replacements, name) {
     if (!fs.existsSync(filepath)) {
         return { name, success: 0, total: replacements.length, failed: ['文件不存在'] };
     }
+    if (isPatchCurrent(filepath)) {
+        return { name, success: replacements.length, total: replacements.length, failed: [] };
+    }
 
     let content = fs.readFileSync(filepath, 'utf-8');
 
@@ -150,6 +182,68 @@ function patchNlsMessages(base) {
         ['Open {0} User Settings', '打开 {0} 用户设置'],
         ['Provide Feedback', '提供反馈'],
         ['Download Diagnostics', '下载诊断信息'],
+        ['Toggle Agent', '切换智能体'],
+        ['Quick Open', '快速打开'],
+        ['Open Browser (Preview)', '打开浏览器（预览）'],
+        ['Profile', '个人资料'],
+        ['Quick Settings Panel', '快速设置面板'],
+        ['Open the {0} quick settings panel.', '打开 {0} 快速设置面板。'],
+        ['Docs', '文档'],
+        ['Report Issue', '报告问题'],
+        ['Changelog', '更新日志'],
+        ['Recent', '最近'],
+        ['in {0}', '{0} 后'],
+        ['now', '刚刚'],
+        ['{0} second ago', '{0} 秒前'],
+        ['{0} sec ago', '{0} 秒前'],
+        ['{0} seconds ago', '{0} 秒前'],
+        ['{0} secs ago', '{0} 秒前'],
+        ['{0} minute ago', '{0} 分钟前'],
+        ['{0} min ago', '{0} 分钟前'],
+        ['{0} minutes ago', '{0} 分钟前'],
+        ['{0} mins ago', '{0} 分钟前'],
+        ['{0} hour ago', '{0} 小时前'],
+        ['{0} hr ago', '{0} 小时前'],
+        ['{0} hours ago', '{0} 小时前'],
+        ['{0} hrs ago', '{0} 小时前'],
+        ['{0} day ago', '{0} 天前'],
+        ['{0} days ago', '{0} 天前'],
+        ['{0} week ago', '{0} 周前'],
+        ['{0} weeks ago', '{0} 周前'],
+        ['{0} month ago', '{0} 个月前'],
+        ['{0} months ago', '{0} 个月前'],
+        ['{0} year ago', '{0} 年前'],
+        ['{0} yr ago', '{0} 年前'],
+        ['{0} years ago', '{0} 年前'],
+        ['{0} yrs ago', '{0} 年前'],
+        ['{0} second', '{0} 秒'],
+        ['{0} sec', '{0} 秒'],
+        ['{0} seconds', '{0} 秒'],
+        ['{0} secs', '{0} 秒'],
+        ['{0} minute', '{0} 分钟'],
+        ['{0} min', '{0} 分钟'],
+        ['{0} minutes', '{0} 分钟'],
+        ['{0} mins', '{0} 分钟'],
+        ['{0} hour', '{0} 小时'],
+        ['{0} hr', '{0} 小时'],
+        ['{0} hours', '{0} 小时'],
+        ['{0} hrs', '{0} 小时'],
+        ['{0} day', '{0} 天'],
+        ['{0} days', '{0} 天'],
+        ['{0} week', '{0} 周'],
+        ['{0} wk', '{0} 周'],
+        ['{0} weeks', '{0} 周'],
+        ['{0} wks', '{0} 周'],
+        ['{0} month', '{0} 个月'],
+        ['{0} mo', '{0} 个月'],
+        ['{0} months', '{0} 个月'],
+        ['{0} mos', '{0} 个月'],
+        ['{0} year', '{0} 年'],
+        ['{0} yr', '{0} 年'],
+        ['{0} years', '{0} 年'],
+        ['{0} yrs', '{0} 年'],
+        ['Today', '今天'],
+        ['Yesterday', '昨天'],
         ['Open Folder', '打开文件夹'],
         ['Open Folder...', '打开文件夹...'],
         ['Clone Repository', '克隆仓库'],
@@ -159,6 +253,8 @@ function patchNlsMessages(base) {
         ['Download', '下载'],
         ['Choose your theme', '选择您的主题'],
         ['Copy Path', '复制路径'],
+        ['Open Command Palette', '打开命令面板'],
+        ['Remove from context', '从上下文中移除'],
         ['Running tests...', '正在运行测试...'],
         ['Click to expand', '点击展开'],
         ['Collapse All', '全部折叠'],
@@ -203,10 +299,12 @@ function patchActiveVscodeTranslation() {
 
     const translation = JSON.parse(fs.readFileSync(filepath, 'utf-8'));
     translation.contents = translation.contents || {};
-    translation.contents[SETTINGS_TRANSLATION_MODULE] = {
-        ...(translation.contents[SETTINGS_TRANSLATION_MODULE] || {}),
-        openAntigravitySettings: '打开 {0} 用户设置',
-    };
+    for (const [module, translations] of Object.entries(ACTIVE_VSCODE_TRANSLATION_PATCHES)) {
+        translation.contents[module] = {
+            ...(translation.contents[module] || {}),
+            ...translations,
+        };
+    }
     fs.writeFileSync(filepath, JSON.stringify(translation, null, '\t'), 'utf-8');
     return true;
 }
@@ -468,7 +566,7 @@ function updateStatusBar(base) {
 
 function activate(context) {
     // 动态加载 package.json 中的版本号
-    PATCH_VERSION = context.extension.packageJSON.version + ".5";
+    PATCH_VERSION = '2.1.1.13';
     PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 
     const base = getAppBase();
