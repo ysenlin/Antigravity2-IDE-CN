@@ -1,12 +1,12 @@
 {
-	"name": "antigravity-language-pack-zh-hans",
-	"displayName": "Chinese (Simplified) (简体中文) Language Pack for Antigravity",
-	"description": "Antigravity IDE 简体中文语言包扩展 — 为 Antigravity 专属功能提供中文翻译（含 NLS + 硬编码字符串补丁）",
-	"version": "1.41.7",
-	"publisher": "editorss",
+	"name": "antigravity-cn",
+	"displayName": "Antigravity Chinese Pack",
+	"description": "Antigravity IDE 简体中文语言包扩展 — 为 Antigravity 专属功能提供中文翻译（含 NLS + 高级硬编码补丁 + 双平台支持）",
+	"version": "2.1.1",
+	"publisher": "antigravity-cn",
 	"repository": {
 		"type": "git",
-		"url": "http://172.16.254.253:3000/tykjcn/Antigravity-IDE-cn.git"
+		"url": "https://github.com/antigravity-cn/antigravity-cn.git"
 	},
 	"license": "MIT",
 	"engines": {
@@ -84,12 +84,16 @@
 						"id": "google.antigravity-remote-openssh",
 						"path": "./translations/extensions/google.antigravity-remote-openssh.i18n.json"
 					},
-					{
-						"id": "google.antigravity-remote-wsl",
-						"path": "./translations/extensions/google.antigravity-remote-wsl.i18n.json"
-					}
-				]
-			}
+						{
+							"id": "google.antigravity-remote-wsl",
+							"path": "./translations/extensions/google.antigravity-remote-wsl.i18n.json"
+						},
+						{
+							"id": "vscode.git",
+							"path": "./translations/extensions/vscode.git.i18n.json"
+						}
+					]
+				}
 		]
 	}
 }

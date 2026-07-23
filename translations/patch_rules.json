@@ -1,6 +1,234 @@
 {
     "out_main": [
         [
+            "content:\"New Conversation in Workspace\"",
+            "content:\"在工作区中新建对话\""
+        ],
+        [
+            "title:\"Agent Edits\"",
+            "title:\"智能体编辑\""
+        ],
+        [
+            "content:\"Stop Execution\"",
+            "content:\"停止执行\""
+        ],
+        [
+            "content:\"Stop Subagent\"",
+            "content:\"停止子智能体\""
+        ],
+        [
+            "label:\"Ask Agent for Help\"",
+            "label:\"请求智能体协助\""
+        ],
+        [
+            "children:\"Send Feedback\"",
+            "children:\"发送反馈\""
+        ],
+        [
+            "label:\"Find in conversation\"",
+            "label:\"在对话中查找\""
+        ],
+        [
+            "label:\"Archive this conversation\"",
+            "label:\"归档此对话\""
+        ],
+        [
+            "title:\"Close split view and go to forked conversation\"",
+            "title:\"关闭分屏视图并转到分支对话\""
+        ],
+        [
+            "children:\"Best of N mode is not available\"",
+            "children:\"Best of N 模式不可用\""
+        ],
+        [
+            "label:\"Best-of-N Ended\"",
+            "label:\"Best-of-N 已结束\""
+        ],
+        [
+            "label:\"Best-of-N Started\"",
+            "label:\"Best-of-N 已开始\""
+        ],
+        [
+            "label:\"Enable Notifications for Agent\"",
+            "label:\"启用智能体通知\""
+        ],
+        [
+            "label:\"Enable Overages\"",
+            "label:\"启用额度超限使用\""
+        ],
+        [
+            "label:\"Enable Remote Control\"",
+            "label:\"启用远程控制\""
+        ],
+        [
+            "children:\"Add Model\"",
+            "children:\"添加模型\""
+        ],
+        [
+            "children:\"Custom models are only supported on Linux machines.\"",
+            "children:\"自定义模型仅支持 Linux 系统。\""
+        ],
+        [
+            "label:\"Copy debug info\"",
+            "label:\"复制调试信息\""
+        ],
+        [
+            "title:\"Copy full URL to clipboard\"",
+            "title:\"复制完整 URL 到剪贴板\""
+        ],
+        [
+            "title:\"Copy trajectory ID\"",
+            "title:\"复制轨迹 ID\""
+        ],
+        [
+            "children:\"Attach the trajectory ID to the feedback form\"",
+            "children:\"将轨迹 ID 附加到反馈表单\""
+        ],
+        [
+            "title:\"Capture console logs\"",
+            "title:\"捕获控制台日志\""
+        ],
+        [
+            "title:\"Capture screenshot\"",
+            "title:\"捕获屏幕截图\""
+        ],
+        [
+            "children:\"Finalizing transcription...\"",
+            "children:\"正在完成转写...\""
+        ],
+        [
+            "children:u?A(DPt,{metadata:r}):t?`Thought for ${Math.max(1,Number(t.seconds))}s`:\"Thought Process\"",
+            "children:u?A(DPt,{metadata:r}):t?`思考 ${Math.max(1,Number(t.seconds))} 秒`:\"思考过程\""
+        ],
+        [
+            "prefix:qa(e)?\"Editing\":s?\"Failed to edit\":\"Edited\"",
+            "prefix:qa(e)?\"正在编辑\":s?\"编辑失败\":\"已编辑\""
+        ],
+        [
+            "children:`${R} ${R===1?\"file\":\"files\"} changed`",
+            "children:`${R} 个文件已更改`"
+        ],
+        [
+            "\"Record Audio \"",
+            "\"录制语音 \""
+        ],
+        [
+            "o=a?`${s} ${s===1?\"file\":\"files\"}`:t,u=a?n?\"Editing\":\"Edited\":i?n?\"Running\":\"Ran\":n?\"Exploring\":\"Explored\",d=xt(n);return Et(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;hb(f)}",
+            "o=(_=>_?_.replace(/(\\d+)\\s+folders?/g,\"$1 个文件夹\").replace(/(\\d+)\\s+files?/g,\"$1 个文件\"):_)(a?`${s} ${s===1?\"文件\":\"文件\"}`:t),u=a?n?\"正在编辑\":\"已编辑\":i?n?\"正在运行\":\"已运行\":n?\"正在探索\":\"已探索\",d=xt(n);return Et(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;hb(f)}"
+        ],
+        [
+            "prefix:\"Analyzed\"",
+            "prefix:\"已分析\""
+        ],
+        [
+            "prefix:qa(e)?\"Analyzing content\":\"Analyzed content\"",
+            "prefix:qa(e)?\"正在分析内容\":\"已分析内容\""
+        ],
+        [
+            "m?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+            "m?\"正在分析任务日志\":\"已分析任务日志\""
+        ],
+        [
+            "prefix:m?\"Analyzing\":\"Analyzed\"",
+            "prefix:m?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:p?\"Analyzing\":\"Analyzed\"",
+            "prefix:p?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:f?\"Analyzing\":\"Analyzed\"",
+            "prefix:f?\"正在分析\":\"已分析\""
+        ],
+        [
+            "t>=0?A($t,{children:[\"Thinking for \",Math.max(1,t),\"s\"]}):A($t,{children:[\"Thinking\",A(nK,{})]})",
+            "t>=0?A($t,{children:[\"思考 \",Math.max(1,t),\" 秒\"]}):A($t,{children:[\"思考中\",A(nK,{})]})"
+        ],
+        [
+            "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let n=wDa(r);return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
+            "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"正在分析视频\";case 2:return\"思考中\";default:{let n=wDa(r);return n?`正在执行任务：${n}`:\"正在运行\"}}else return\"智能体已停止\""
+        ],
+        [
+            "children:n||(qa(e)?\"Searching\":\"Searched\")",
+            "children:n||(qa(e)?\"正在搜索\":\"已搜索\")"
+        ],
+        [
+            "prefix:qa(e)?\"Searching\":\"Searched\",content:A($t,{children:[o,A(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"for\"}),A(\"span\",{children:['\"',t.query,'\"']})]})",
+            "prefix:qa(e)?\"正在搜索\":\"已搜索\",content:A($t,{children:[o,A(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"关键词\"}),A(\"span\",{children:['\"',t.query,'\"']})]})"
+        ],
+        [
+            "content:qa(t)?\"Reading Browser Page in Browser\":\"Read Browser Page in Browser\"",
+            "content:qa(t)?\"正在读取浏览器页面\":\"已读取浏览器页面\""
+        ],
+        [
+            "prefix:e===Gn.ERROR?\"Failed to read\":s?\"Reading\":\"Read\"",
+            "prefix:e===Gn.ERROR?\"读取失败\":s?\"正在读取\":\"已读取\""
+        ],
+        [
+            "children:`${r?\"Reading\":\"Read\"} terminal:`",
+            "children:`${r?\"正在读取\":\"已读取\"}终端：`"
+        ],
+        [
+            "r?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
+            "r?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "r?\"Creating\":n?\"Canceled creation of\":\"Created\"",
+            "r?\"正在创建\":n?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "r?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
+            "r?\"正在删除\":n?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "I=V?\"Editing\":N?\"Canceled edit to\":\"Edited\"",
+            "I=V?\"正在编辑\":N?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "I=V?\"Creating\":N?\"Canceled creation of\":\"Created\"",
+            "I=V?\"正在创建\":N?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "I=V?\"Deleting\":N?\"Canceled deletion of\":\"Deleted\"",
+            "I=V?\"正在删除\":N?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "oe=T?A($t,{children:[\"Stop Recording \",A(\"span\",{className:\"opacity-50\",children:ne})]}):\"Recording\"",
+            "oe=T?A($t,{children:[\"停止录音 \",A(\"span\",{className:\"opacity-50\",children:ne})]}):\"录音中\""
+        ],
+        [
+            "children:[e?\"Recording\":\"Processing\",\"...\"]",
+            "children:[e?\"录音中\":\"处理中\",\"...\"]"
+        ],
+        [
+            "n=KQ(\"  Tools\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[KQ(\"Input\",t.input),KQ(\"Cache\",t.cacheRead),KQ(\"Output\",t.output),KQ(\"  Thinking\",t.thinking,1),KQ(\"  Response\",t.response,1),n,t.generationCount>0?{label:\"Generations\"",
+            "n=KQ(\"  工具\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[KQ(\"输入\",t.input),KQ(\"缓存\",t.cacheRead),KQ(\"输出\",t.output),KQ(\"  思考\",t.thinking,1),KQ(\"  回复\",t.response,1),n,t.generationCount>0?{label:\"生成次数\""
+        ],
+        [
+            "i+=\" To continue using this model now, enable AI Credit overages.\"",
+            "i+=\" 若要立即继续使用此模型，请启用 AI 额度超限使用。\""
+        ],
+        [
+            "label:\"Always Proceed\",description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+            "label:\"始终运行\",description:\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
+        ],
+        [
+            "label:\"Always Ask\",description:\"Agent always asks for review.\"",
+            "label:\"始终询问\",description:\"智能体在运行前总是请求审查。\""
+        ],
+        [
+            "\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+            "\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
+        ],
+        [
+            "\"Agent always asks for review.\"",
+            "\"智能体始终会请求审查。\""
+        ],
+        [
+            "\"Request Review\"",
+            "\"请求审查\""
+        ],
+        [
             "children:\"Antigravity would like to use the browser.\"",
             "children:\"反重力智能编程\""
         ],
@@ -22,7 +250,7 @@
         ],
         [
             "label:\"Open Workspace Selector\"",
-            "label:\"打开工作区\""
+            "label:\"打开工作区选择器\""
         ],
         [
             "title:\"Conversations\"",
@@ -77,6 +305,50 @@
             "title:\"打开文件夹\""
         ],
         [
+            "resolveOptionToString:t=>{switch(t){case uH.FAST:return\"Fast\";case uH.SLOW:return\"Slow\";default:return\"Fast\"}}",
+            "resolveOptionToString:t=>{switch(t){case uH.FAST:return\"快速\";case uH.SLOW:return\"慢速\";default:return\"快速\"}}"
+        ],
+        [
+            "Oe=i||\"Ask anything, @ to mention\"+(_e?\", / for actions\":\"\")",
+            "Oe=i||\"输入消息，@ 提及上下文\"+(_e?\"，/ 调用操作\":\"\")"
+        ],
+        [
+            "GWa=()=>{let e=ZWa(),t=e.length,r=`${t} Background Process${t===1?\"\":\"es\"} Running`",
+            "GWa=()=>{let e=ZWa(),t=e.length,r=`${t} 个后台进程运行中`"
+        ],
+        [
+            "tooltip:()=>`Terminal (${r})`",
+            "tooltip:()=>`终端（${r}）`"
+        ],
+        [
+            "f=`${s.length} File${s.length===1?\"\":\"s\"} With Changes`",
+            "f=`${s.length} 个文件有变更`"
+        ],
+        [
+            "tooltip:()=>`Changes Overview (${f})`",
+            "tooltip:()=>`变更概览（${f}）`"
+        ],
+        [
+            "n=`Artifacts (${r.length} Files for Conversation)`",
+            "n=`交付件（${r.length} 个对话文件）`"
+        ],
+        [
+            "headerText:`Worked for ${J6e(a)}`",
+            "headerText:`耗时 ${J6e(a)}`"
+        ],
+        [
+            "children:i?\"Auto-proceeded with\":\"Proceeded with\"",
+            "children:i?\"自动执行\":\"已执行\""
+        ],
+        [
+            "children:\"Review\"",
+            "children:\"评审\""
+        ],
+        [
+            "children:\"No file changes\"",
+            "children:\"无文件变更\""
+        ],
+        [
             "children:\"Recent actions\"",
             "children:\"最近操作\""
         ],
@@ -126,7 +398,7 @@
         ],
         [
             "label:\"Open Command Palette\"",
-            "label:\"命令面板\""
+            "label:\"打开命令面板\""
         ],
         [
             "label:\"Zoom In\"",
@@ -182,7 +454,7 @@
         ],
         [
             "children:\"Something went wrong!\"",
-            "children:\"出错了\""
+            "children:\"出错了！\""
         ],
         [
             "children:\"Confirmation required to execute this step\"",
@@ -262,7 +534,7 @@
         ],
         [
             "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
-            "children:\"全部驳回\""
+            "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
         ],
         [
             "children:\"Reject all\"",
@@ -298,11 +570,11 @@
         ],
         [
             "children:\"Artifacts are created when the agent performs more complex, longer running tasks while in Planning mode.\"",
-            "children:\"交付件列表(Artifacts)\""
+            "children:\"在规划模式下，智能体执行更复杂、耗时更长的任务时会创建交付件。\""
         ],
         [
             "children:\"Artifacts are files the agent creates during a conversation to help perform longer running tasks and allow the user to provide high-level feedback. Click to open in editor.\"",
-            "children:\"交付件列表(Artifacts)\""
+            "children:\"交付件是智能体在对话中创建的文件，用于协助完成长期任务，并让您提供高层反馈。点击即可在编辑器中打开。\""
         ],
         [
             "title:\"Artifacts\"",
@@ -350,11 +622,11 @@
         ],
         [
             "label:\"Auto-Expand Changes Overview\"",
-            "label:\"概览\""
+            "label:\"自动展开更改概览\""
         ],
         [
             "description:\"When enabled, the Changes Overview toolbar will automatically expand when Agent finishes generating a response.\"",
-            "description:\"概览\""
+            "description:\"启用后，智能体完成生成响应时将自动展开“更改概览”工具栏。\""
         ],
         [
             "children:\"Review Changes\"",
@@ -366,7 +638,7 @@
         ],
         [
             "description:\"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222).\"",
-            "description:\"Chrome 开发者工具\""
+            "description:\"Chrome DevTools Protocol 远程调试端口号。留空则使用默认值（9222）。\""
         ],
         [
             "children:\"Security Notice & Data Use\"",
@@ -414,23 +686,23 @@
         ],
         [
             "`Yes, and always allow '${x}' ${xe?\"when not in a project\":\"in this project\"}`",
-            "`是，且始终允许`"
+            "`是，且${xe?\"不在项目中时\":\"在此项目中\"}始终允许 '${x}'`"
         ],
         [
             "`Yes, and always allow ${xe?\"when not in a project\":\"in this project\"}`",
-            "`是，且始终允许`"
+            "`是，且${xe?\"不在项目中时\":\"在此项目中\"}始终允许`"
         ],
         [
             "`Yes, and always allow '${x}' in this workspace`",
-            "`是，且始终允许`"
+            "`是，且始终允许在此工作区中执行 '${x}'`"
         ],
         [
             "\"Yes, and always allow in this workspace\"",
-            "\"是，且始终允许\""
+            "\"是，且始终允许在此工作区中执行\""
         ],
         [
             "`Yes, and always allow '${x}'`",
-            "`是，且始终允许`"
+            "`是，且始终允许 '${x}'`"
         ],
         [
             "\"Yes, and always allow\"",
@@ -443,6 +715,26 @@
         [
             "children:\"There was an unexpected issue setting up your account.\"",
             "children:\"设置您的账号时遇到了意外问题。\""
+        ],
+        [
+            "Error(\"There was an unexpected issue creating your account, or you do not have access to Antigravity on this project\")",
+            "Error(\"创建账号时出现意外问题，或者您没有此项目的 Antigravity 访问权限。\")"
+        ],
+        [
+            "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+            "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+        ],
+        [
+            "children:n?o:\"Verify\"",
+            "children:n?o:\"验证\""
+        ],
+        [
+            "children:n?\"Continue with different account\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
+        ],
+        [
+            "children:n?\"使用其他账号继续\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
         ],
         [
             "children:\"Continue with different account\"",
@@ -502,11 +794,11 @@
         ],
         [
             "label:\"Allow List Terminal Commands\"",
-            "label:\"命令\""
+            "label:\"终端命令允许列表\""
         ],
         [
             "label:\"Deny List Terminal Commands\"",
-            "label:\"命令\""
+            "label:\"终端命令拒绝列表\""
         ],
         [
             "title:\"Terminal Commands\"",
@@ -630,23 +922,15 @@
         ],
         [
             "children:\"Knowledge Generation\"",
-            "children:\"知识库\""
-        ],
-        [
-            "label:\"Knowledge\"",
-            "label:\"知识库\""
+            "children:\"知识生成\""
         ],
         [
             "children:\"Knowledge feature is not available.\"",
-            "children:\"知识库\""
+            "children:\"知识功能不可用。\""
         ],
         [
             "\"Failed to delete conversation:\"",
             "\"删除对话失败\""
-        ],
-        [
-            "label:\"Conversation History\"",
-            "label:\"对话历史\""
         ],
         [
             "children:\"Conversation History\"",
@@ -658,7 +942,7 @@
         ],
         [
             "children:\"Loading models...\"",
-            "children:\"正在加载驱动模型...\""
+            "children:\"正在加载模型...\""
         ],
         [
             "children:\"Loading skills...\"",
@@ -703,10 +987,6 @@
         [
             "description:\"Agent always asks for review.\"",
             "description:\"智能体始终会要求您进行审查。\""
-        ],
-        [
-            "\"Agent always asks for review.\"",
-            "\"智能体始终会要求您进行审查。\""
         ],
         [
             "label:\"Enable Browser Tools\"",
@@ -777,22 +1057,6 @@
             "label:\"工作区 API\""
         ],
         [
-            "description:\"Predict the location of your next edit and navigates you there with a tab keypress.\"",
-            "description:\"预测您下一次编辑的位置，并按 Tab 键导航至该处。\""
-        ],
-        [
-            "description:\"Quickly add and update imports with a tab keypress.\"",
-            "description:\"通过 Tab 键快速添加和更新导入。\""
-        ],
-        [
-            "description:\"Set the speed of tab suggestions\"",
-            "description:\"设置 Tab 建议的速度\""
-        ],
-        [
-            "description:\"Show suggestions when typing in the editor\"",
-            "description:\"在编辑器中键入时显示建议\""
-        ],
-        [
             "label:\"Purchase Credits\"",
             "label:\"购买额度\""
         ],
@@ -823,6 +1087,22 @@
         [
             "label:\"Terminal Command Auto Execution\"",
             "label:\"命令自动执行\""
+        ],
+        [
+            "resolveOptionToString:t=>{switch(t){case n0.EAGER:return\"Always Proceed\";case n0.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}}",
+            "resolveOptionToString:t=>{switch(t){case n0.EAGER:return\"始终运行\";case n0.OFF:return\"请求审查\";default:return\"在沙箱中运行\"}}"
+        ],
+        [
+            "resolveOptionToDescription:t=>{switch(t){case n0.EAGER:return\"Agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the Agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of an Agent executing an unsafe terminal command.\";case n0.OFF:return\"Agent always asks for confirmation before executing terminal commands (except those in the Allow list).\";default:return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"}}",
+            "resolveOptionToDescription:t=>{switch(t){case n0.EAGER:return\"智能体在执行终端命令前从不请求确认（拒绝清单中的命令除外）。这为智能体提供了最大程度的无干预长期操作能力，但同时也带来了智能体执行不安全终端命令的最高风险。\";case n0.OFF:return\"智能体在执行终端命令前总是请求确认（允许清单中的命令除外）。\";default:return\"如果命令在沙箱内运行，终端命令会自动执行。否则，它会请求审查。\"}}"
+        ],
+        [
+            "writeInLabel:\"No\",writeInPlaceholder:\"(tell the agent what to do instead)\"",
+            "writeInLabel:\"否\",writeInPlaceholder:\"（转而告知智能体该怎么做）\""
+        ],
+        [
+            "switch(n){case a0.RUN_COMMAND:{let o=a;i=\"Requesting your permission in Terminal:\",s=`Command: ${o.proposedCommandLine}`;break}case a0.EXECUTE_BROWSER_JAVASCRIPT:{let o=a;i=\"Requesting your permission to execute JavaScript:\",s=`Code: ${o.javascriptDescription}`;break}case a0.OPEN_BROWSER_URL:{let o=a;i=\"Requesting your permission to open URL:\",s=`URL: ${o.url}`;break}case a0.NOTIFY_USER:{let o=a;i=\"Review requested\",s=o.notificationContent||\"The agent is requesting your attention.\";break}case a0.ASK_QUESTION:{let o=a,u=o.questions?.length??0;i=u>1?\"The agent has questions for you:\":\"The agent has a question for you:\",s=o.questions?.[0]?.question||(u>1?\"Click to respond to the questions.\":\"Click to respond to the question.\");break}default:i=\"Action requires your attention\",s=\"The agent is waiting for your input.\";break}",
+            "switch(n){case a0.RUN_COMMAND:{let o=a;i=\"在终端中请求您的许可：\",s=`命令: ${o.proposedCommandLine}`;break}case a0.EXECUTE_BROWSER_JAVASCRIPT:{let o=a;i=\"请求执行 JavaScript 的许可：\",s=`代码: ${o.javascriptDescription}`;break}case a0.OPEN_BROWSER_URL:{let o=a;i=\"请求打开 URL 的许可：\",s=`URL: ${o.url}`;break}case a0.NOTIFY_USER:{let o=a;i=\"请求审查\",s=o.notificationContent||\"智能体请求您关注。\";break}case a0.ASK_QUESTION:{let o=a,u=o.questions?.length??0;i=u>1?\"智能体有几个问题想问您：\":\"智能体有一个问题想问您：\",s=o.questions?.[0]?.question||(u>1?\"点击以回应这些问题。\":\"点击以回应此问题。\");break}default:i=\"智能体需要您的关注\",s=\"智能体正在等待您的输入。\";break}"
         ],
         [
             "description:\"When enabled, Agent can use browser tools to open URLs, read web pages, and interact with browser content. This allows the Agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.\"",
@@ -893,10 +1173,6 @@
             "description:\"开启后，智能体将能感知到其修改产生的代码检查(Lint)错误，并可能在不询问用户的情况下自动修复它们。\""
         ],
         [
-            "description:\"When enabled, the agent will be able to access past conversations to inform its responses.\"",
-            "description:\"一旦开启允许，这高阶智能体便能自由回溯并检索过往所有的历史对话记录以汲取上下文线索情境，令当下其输出的响应分析变得更为精准对症。\""
-        ],
-        [
             "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background. Disabling this will prevent the agent from accessing existing knowledge items, but will not delete them.\"",
             "description:\"启用后，代理将能够访问其知识库以辅助生成响应，并在后台自动创建知识条目。禁用此功能将阻止代理访问现有知识条目，但不会将其删除。\""
         ],
@@ -909,32 +1185,12 @@
             "description:'启用后，\"解释并修复\"操作将在当前对话中继续，而不是开启一个新的对话。'"
         ],
         [
-            "label:\"Open Agent on Reload\"",
-            "label:\"重新加载时打开代理\""
-        ],
-        [
-            "description:\"Open Agent panel on window reload\"",
-            "description:\"窗口重新加载时自动打开代理面板。\""
-        ],
-        [
-            "label:\"Enable Sounds for Agent\"",
-            "label:\"启用代理的声音通知\""
-        ],
-        [
             "description:\"When enabled, Antigravity will play a sound when Agent finishes generating a response.\"",
             "description:\"启用后，当 Agent 完成生成响应时，Antigravity 会播放声音。\""
         ],
         [
-            "label:\"[Dev] GCP Project ID\"",
-            "label:\"[开发] GCP 项目 ID\""
-        ],
-        [
             "description:\"GCP Project ID for enterprise features.\"",
             "description:\"用于连接 Google Cloud Platform 企业级特性的项目 ID。\""
-        ],
-        [
-            "placeholder:\"my-gcp-project-id\"",
-            "placeholder:\"我的-GCP-项目-ID\""
         ],
         [
             "text:\"AI Credits Used to Generate Response\"",
@@ -1002,11 +1258,11 @@
         ],
         [
             "description:\"Run a server that displays the editor UI in browsers.\"",
-            "description:\"浏览器\""
+            "description:\"运行一个在浏览器中显示编辑器界面的服务器。\""
         ],
         [
             "description:\"When enabled, the agent will include default customizations, including default skills.\"",
-            "description:\"个性化定制\""
+            "description:\"启用后，智能体将包含默认自定义项，其中包括默认技能。\""
         ],
         [
             "label:\"Agent Auto-Fix Lints\"",
@@ -1014,7 +1270,7 @@
         ],
         [
             "\"Projects serve as your workspace where your agents work. Each project has its own file scope and permissions. \"",
-            "\"与权限。\""
+            "\"项目是智能体工作的工作区。每个项目都有独立的文件范围和权限。 \""
         ],
         [
             "title:\"Chat Settings\"",
@@ -1182,7 +1438,7 @@
         ],
         [
             "children:\"Skills are instructions that extend what Agent can do.\"",
-            "children:\"技能预设\""
+            "children:\"技能是扩展智能体能力的指令。\""
         ],
         [
             "label:\"In Progress\"",
@@ -1257,20 +1513,8 @@
             "label:\"启用代理的声音通知\""
         ],
         [
-            "label:\"Auto-Expand Changes Overview\"",
-            "label:\"自动展开变更概览\""
-        ],
-        [
-            "description:\"When enabled, the Changes Overview toolbar will automatically expand when Agent finishes generating a response.\"",
-            "description:\"启用后，在 Agent 完成生成响应时，变更概览工具栏将自动展开。\""
-        ],
-        [
             "label:\"[Dev] GCP Project ID\"",
             "label:\"[开发] GCP 项目 ID\""
-        ],
-        [
-            "description:\"GCP Project ID for enterprise features.\"",
-            "description:\"企业功能的 GCP 项目 ID。\""
         ],
         [
             "placeholder:\"my-gcp-project-id\"",
@@ -1295,16 +1539,1148 @@
         [
             "resolveOptionToString:t=>{switch(t){case FK.FAST:return\"Fast\";case FK.SLOW:return\"Slow\";default:return\"Fast\"}}",
             "resolveOptionToString:t=>{switch(t){case FK.FAST:return\"快\";case FK.SLOW:return\"慢\";default:return\"快\"}}"
+        ],
+        [
+            "children:\"Editor Settings\"",
+            "children:\"编辑器设置\""
+        ],
+        [
+            "label:\"Editor Settings\"",
+            "label:\"编辑器设置\""
+        ],
+        [
+            "\"Editor Settings\"",
+            "\"编辑器设置\""
+        ],
+        [
+            "children:\"Open Editor Settings\"",
+            "children:\"打开编辑器设置\""
+        ],
+        [
+            "label:\"Open Editor Settings\"",
+            "label:\"打开编辑器设置\""
+        ],
+        [
+            "\"Open Editor Settings\"",
+            "\"打开编辑器设置\""
+        ],
+        [
+            "children:[\"Plugins are packaged collections of skills and MCPs to help the Agent\",\" \",a?`in ${a} `:\"\",\"work with Google developer products. You can always change your choices in Settings.\"]",
+            "children:[\"插件是技能和 MCP 的打包集合，用于帮助智能体\",\" \",a?`在 ${a} 中 `:\"\",\"协同 Google 开发者产品工作。您随时可以在设置中更改您的选择。\"]"
+        ],
+        [
+            "children:\"No plugins available.\"",
+            "children:\"暂无可用插件。\""
+        ],
+        [
+            "label:v(\"span\",{className:\"font-medium text-sm\",children:x.name})",
+            "label:v(\"span\",{className:\"font-medium text-sm\",children:({\"Modern Web Guidance\":\"现代 Web 指南\",\"Google Antigravity SDK\":\"Google 反重力 SDK\",\"Scientific Research\":\"科学研究\",\"Chrome Developer Tools\":\"Chrome 开发者工具\"}[x.name]||x.name)})"
+        ],
+        [
+            "className:\"max-w-[250px] text-xs leading-normal\",children:x.description",
+            "className:\"max-w-[250px] text-xs leading-normal\",children:({\"Core tools and knowledge required to develop for Android\":\"开发 Android 所需的核心工具和知识\",\"Keep your coding agent up to date with the latest web best practices.\":\"让您的编程智能体随时掌握最新的 Web 最佳实践。\",\"Using the Antigravity Python SDK to build AI agents\":\"使用反重力 Python SDK 构建 AI 智能体\",\"Curated collection of agent skills for science.\":\"专为科学研究精选的智能体技能集合。\",\"Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.\":\"利用 Firebase 的后端、AI 和运营基础设施，原型设计、构建和运行用户喜爱的现代应用。\",\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\":\"使用 Chrome DevTools and Puppeteer 在 Chrome 中实现可靠的自动化、深度调试和性能分析\"}[x.description]||x.description)"
+        ],
+        [
+            "\"Automatic Check for Updates\"",
+            "\"自动检查更新\""
+        ],
+        [
+            "\"When enabled, you will be automatically prompted to restart the app when there is a new update available. When disabled, you can check for updates manually from the app menu.\"",
+            "\"启用后，如有新版本可用，系统会自动提示您重启应用。禁用后，您仍可从应用菜单手动检查更新。\""
+        ],
+        [
+            "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
+            "\"需要对工作区文件夹外的所有终端命令和文件访问进行人工审查。\""
+        ],
+        [
+            "\"All terminal commands require review. The agent can read or write to any file in the machine.\"",
+            "\"所有终端命令均需审查。智能体可以读写机器上的任意文件。\""
+        ],
+        [
+            "\"Disables all safety barriers for maximal iteration velocity.\"",
+            "\"禁用所有安全屏障以获得最大迭代速度。\""
+        ],
+        [
+            "\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+            "\"适用于以安全为重点的典型开发。它通过要求对项目目录外的所有终端命令和文件进行人工批准，将安全性置于速度之上。\""
+        ],
+        [
+            "\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+            "\"适用于需要访问整机文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有拟执行的终端命令在运行前均需人工审查和批准。\""
+        ],
+        [
+            "\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+            "\"一种禁用所有安全屏障的高风险模式。智能体在拥有完全系统访问权限下运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+        ],
+        [
+            "\"Model must be available on the Gemini API and use the gemini-api scheme.\"",
+            "\"模型必须在 Gemini API 上可用，且使用 gemini-api 方案。\""
+        ],
+        [
+            "\"Select a model using the model selector in the input box\"",
+            "\"请使用输入框中的模型选择器来选择模型\""
+        ],
+        [
+            "\"Your quota for this model is running low.\"",
+            "\"您此模型的配额已不多。\""
+        ],
+        [
+            "\"Experimental model. Click to provide feedback or opt out.\"",
+            "\"实验性模型。点击以提供反馈或选择退出。\""
+        ],
+        [
+            "\"Confirm the command is safe to run outside of the sandbox with full network and disk access.\"",
+            "\"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。\""
+        ],
+        [
+            "\"To use browser tools, you need to enable remote debugging:\"",
+            "\"要使用浏览器工具，您需要启用远程调试：\""
+        ],
+        [
+            "\"This skill is installed in your workspace\"",
+            "\"此技能已安装在您的工作区\""
+        ],
+        [
+            "\"Would you like to grant the agent access to google drive?\"",
+            "\"您是否想授予智能体访问 Google 云端硬盘的权限？\""
+        ],
+        [
+            "\"No agent client available to start conversation\"",
+            "\"没有可用的智能体客户端来启动对话\""
+        ],
+        [
+            "\"A new workspace will be created for you when you start a conversation\"",
+            "\"当您开始对话时，将为您创建一个新的工作区\""
+        ],
+        [
+            "\"Create or select a CitC workspace to use in this conversation\"",
+            "\"创建或选择一个要在当前对话中使用的 CitC 工作区\""
+        ],
+        [
+            "\"This workspace no longer exists. You cannot send messages.\"",
+            "\"此工作区已不存在。您无法发送消息。\""
+        ],
+        [
+            "\"Clone current workspace into a new independent workspace\"",
+            "\"克隆当前工作区为一个新的独立工作区\""
+        ],
+        [
+            "\"Workspaces are not available for this project\"",
+            "\"该项目无可用工作区\""
+        ],
+        [
+            "\"Overwrites changes in the target workspace.\"",
+            "\"覆盖目标工作区中的更改。\""
+        ],
+        [
+            "\"Undo changes up to this point\"",
+            "\"撤销到此处之前的更改\""
+        ],
+        [
+            "\"MCP Error\"",
+            "\"MCP 错误\""
+        ],
+        [
+            "\"Are you sure you want to delete this conversation? This action cannot be undone.\"",
+            "\"确定要删除此对话吗？此操作无法撤销。\""
+        ],
+        [
+            "\"Your model does not support this media. Please select a different model to send this message, or remove the media.\"",
+            "\"您的模型不支持此媒体类型。请选择其他模型发送此消息，或移除该媒体文件。\""
+        ],
+        [
+            "\"Cancel the current battle mode session and return to the main conversation without applying any changes.\"",
+            "\"取消当前对战模式会话，返回主对话且不应用任何更改。\""
+        ],
+        [
+            "\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\"",
+            "\"不支持此 Google Cloud 项目。请输入其他项目或使用其他账号登录。\""
+        ],
+        [
+            "\"DevTools port is still closed. Please make sure Chrome is running with remote debugging enabled.\"",
+            "\"DevTools 端口仍未打开。请确保 Chrome 已启动并开启了远程调试。\""
+        ],
+        [
+            "\"When debug mode is on, you can see additional information about each steps in the conversation.\"",
+            "\"当调试模式开启时，您可以查看对话中每个步骤的附加信息。\""
+        ],
+        [
+            "\"Copy Path\"",
+            "\"复制路径\""
+        ],
+        [
+            "\"Copy Conversation Name\"",
+            "\"复制会话名称\""
+        ],
+        [
+            "\"Copy Conversation ID\"",
+            "\"复制会话 ID\""
+        ],
+        [
+            "\"Copy Workspace Name\"",
+            "\"复制工作区名称\""
+        ],
+        [
+            "\"Copy Project Name\"",
+            "\"复制项目名称\""
+        ],
+        [
+            "\"No background tasks\"",
+            "\"没有后台任务\""
+        ],
+        [
+            "\"Ran command\"",
+            "\"已运行命令\""
+        ],
+        [
+            "\"Authenticating...\"",
+            "\"正在验证...\""
+        ],
+        [
+            "\"There was an error with your authentication. To log in, click \"",
+            "\"身份验证出现错误。如需登录，请点击 \""
+        ],
+        [
+            "action:{label:\"here\",onClick:t}",
+            "action:{label:\"这里\",onClick:t}"
+        ],
+        [
+            "\"To use the agent, please login \"",
+            "\"要使用智能体，请登录 \""
+        ],
+        [
+            "\"Log in to use the agent\"",
+            "\"登录后使用智能体\""
+        ],
+        [
+            "\"Open IDE\"",
+            "\"打开 IDE\""
+        ],
+        [
+            "\"New Conversation in Project\"",
+            "\"在此项目中新建对话\""
+        ],
+        [
+            "\"Archive Conversation\"",
+            "\"归档会话\""
+        ],
+        [
+            "\"Create project with existing folder(s).\"",
+            "\"从现有文件夹创建项目。\""
+        ],
+        [
+            "\"Instantly create a new project and folder to start building.\"",
+            "\"立即创建新项目和文件夹以开始构建。\""
+        ],
+        [
+            "\"New standalone conversation, outside of projects.\"",
+            "\"新建独立对话，不属于任何项目。\""
+        ],
+        [
+            "\"Finalizing...\"",
+            "\"正在收尾...\""
+        ],
+        [
+            "\"Record Audio\"",
+            "\"录制语音\""
+        ],
+        [
+            "\"Record voice memo\"",
+            "\"录制语音备忘\""
+        ],
+        [
+            "\"See less\"",
+            "\"收起\""
+        ],
+        [
+            "\"Install Antigravity IDE to run and edit your workspace scripts.\"",
+            "\"安装 Antigravity IDE 以运行和编辑您的工作区脚本。\""
+        ],
+        [
+            "\"No model specified for Battle Mode, falling back to use current selected model\"",
+            "\"未为对战模式指定模型，正在回退到当前选定的模型\""
+        ],
+        [
+            "\"The conversation was compacted to fit within the context window.\"",
+            "\"对话已进行压缩以适应上下文窗口。\""
+        ],
+        [
+            "\"The conversation was compacted while generating this response.\"",
+            "\"在生成此响应时，对话已被压缩。\""
+        ],
+        [
+            "\"You can prompt the model to try again or start a new conversation if the error persists.\"",
+            "\"如果错误持续存在，您可以提示模型重试，或开始新的对话。\""
+        ],
+        [
+            "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
+            "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "children:[\"Error ID: \",S]",
+            "children:[\"错误 ID：\",S]"
+        ],
+        [
+            "\"No internet. Agent features may not work.\"",
+            "\"无网络连接。智能体功能可能无法正常工作。\""
+        ],
+        [
+            "\"Copy Content\"",
+            "\"复制内容\""
+        ],
+        [
+            "\"Next match (Enter)\"",
+            "\"下一个匹配项 (Enter)\""
+        ],
+        [
+            "\"Previous match (Shift+Enter)\"",
+            "\"上一个匹配项 (Shift+Enter)\""
+        ],
+        [
+            "\"Collapse All\"",
+            "\"全部折叠\""
+        ],
+        [
+            "\"Expand All\"",
+            "\"全部展开\""
+        ],
+        [
+            "\"View Split Diff\"",
+            "\"查看分栏对比\""
+        ],
+        [
+            "\"View Diff\"",
+            "\"查看差异\""
+        ],
+        [
+            "\"Select Environment\"",
+            "\"选择环境\""
+        ],
+        [
+            "\"Message input\"",
+            "\"消息输入框\""
+        ],
+        [
+            "\"Untitled Conversation\"",
+            "\"未命名对话\""
+        ],
+        [
+            "\"Enter scheduled task name...\"",
+            "\"输入计划任务名称...\""
+        ],
+        [
+            "\"Enter a prompt for the agent to run...\"",
+            "\"输入智能体要执行的提示词...\""
+        ],
+        [
+            "\"All scheduled tasks run as Flash.\"",
+            "\"所有计划任务均以 Flash 模型运行。\""
+        ],
+        [
+            "\"Restore Conversation\"",
+            "\"恢复会话\""
+        ],
+        [
+            "\"Conversation archived\"",
+            "\"会话已归档\""
+        ],
+        [
+            "\"No artifacts generated\"",
+            "\"未生成交付件\""
+        ],
+        [
+            "\"Ask a quick question without interrupting the main conversation.\"",
+            "\"在不中断主对话的情况下快速提问。\""
+        ],
+        [
+            "\"Sign in with a different account\"",
+            "\"使用其他账号登录\""
+        ],
+        [
+            "\"Mark as Unread\"",
+            "\"标记为未读\""
+        ],
+        [
+            "\"Mark as Read\"",
+            "\"标记为已读\""
+        ],
+        [
+            "\"Good response\"",
+            "\"回答有帮助\""
+        ],
+        [
+            "\"Bad response\"",
+            "\"回答无帮助\""
+        ],
+        [
+            "\"Submit (Enter)\"",
+            "\"提交 (Enter)\""
+        ],
+        [
+            "\"Working...\"",
+            "\"正在运行...\""
+        ],
+        [
+            "\"Cancel (Ctrl+D)\"",
+            "\"取消 (Ctrl+D)\""
+        ],
+        [
+            "case Whe.CREATE:return A(\"span\",{className:\"text-green-500 text-sm\",children:\"Create\"});case Whe.DELETE:return A(\"span\",{className:\"text-red-500 text-sm\",children:\"Delete\"});case Whe.MODIFY:return r?A(NPt,{unifiedDiff:e.diff}):A(\"span\",{className:\"text-yellow-600 text-sm\",children:\"Modified\"});",
+            "case Whe.CREATE:return A(\"span\",{className:\"text-green-500 text-sm\",children:\"创建\"});case Whe.DELETE:return A(\"span\",{className:\"text-red-500 text-sm\",children:\"删除\"});case Whe.MODIFY:return r?A(NPt,{unifiedDiff:e.diff}):A(\"span\",{className:\"text-yellow-600 text-sm\",children:\"已修改\"});"
+        ],
+        [
+            "children:\"View Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "aria-label:`View Diff for ${n}`",
+            "aria-label:`查看 ${n} 的差异`"
+        ],
+        [
+            "\"This undo action will not make any code changes.\"",
+            "\"此撤销操作将不会对代码进行任何更改。\""
+        ],
+        [
+            "\"Confirming this undo action will make the following changes:\"",
+            "\"确认此撤销操作将进行以下更改：\""
+        ],
+        [
+            "There was an error determining the code changes that this undo action will make: ",
+            "确定此撤销操作将要做出的代码更改时出错："
+        ],
+        [
+            "t8a=({setShowModal:e,onConfirm:t})=>A(\"div\",{className:\"flex items-center justify-end pt-3\",children:A(\"div\",{className:\"flex items-center gap-4\",children:[A(s2,{onClick:()=>e(!1),children:\"Cancel\"}),A(vd,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"Confirm\",A(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})",
+            "t8a=({setShowModal:e,onConfirm:t})=>A(\"div\",{className:\"flex items-center justify-end pt-3\",children:A(\"div\",{className:\"flex items-center gap-4\",children:[A(s2,{onClick:()=>e(!1),children:\"取消\"}),A(vd,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"确认\",A(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})"
+        ],
+        [
+            "title:\"Confirm Undo\"",
+            "title:\"确认撤销\""
+        ],
+        [
+            "children:[\"Submit comment\",n.length<=1?\"\":\"s\"]",
+            "children:\"提交评论\""
+        ],
+        [
+            "children:[\"Review \",n.length,\" comment\",n.length===1?\"\":\"s\"]",
+            "children:[\"评论 \",n.length,\" 条\"]"
+        ],
+        [
+            "children:\"Select text in the artifact to add a comment\"",
+            "children:\"选择交付件中的文本以添加评论\""
+        ],
+        [
+            "children:[\"Proceed\",n.length>0&&",
+            "children:[\"继续\",n.length>0&&"
+        ],
+        [
+            "content:\"Copy to clipboard\"",
+            "content:\"复制到剪贴板\""
+        ],
+        [
+            "content:\"Export artifact\"",
+            "content:\"导出交付件\""
+        ],
+        [
+            "content:\"View conversation\"",
+            "content:\"查看对话\""
+        ],
+        [
+            "children:\"Error loading Browser recording\"",
+            "children:\"加载浏览器录制时出错\""
+        ],
+        [
+            "children:\"Loading Browser recording...\"",
+            "children:\"正在加载浏览器录制...\""
+        ],
+        [
+            "children:\"View could not be opened\"",
+            "children:\"无法打开视图\""
+        ],
+        [
+            "QUa=\"Add a message...\",HUa=\"Add an optional message, \\u23CE to submit comments\"",
+            "QUa=\"添加消息...\",HUa=\"添加可选消息，\\u23CE 提交评论\""
+        ],
+        [
+            "children:[\"Review\",f>0&&",
+            "children:[\"评审\",f>0&&"
+        ],
+        [
+            "M=Ye(()=>n.length===0?\"Proceed with implementation plan\":`Proceed with implementation plan and ${n.length} comment${n.length===1?\"\":\"s\"}`,[n.length])",
+            "M=Ye(()=>n.length===0?\"继续执行实施计划\":`继续执行实施计划，并附带 ${n.length} 条评论`,[n.length])"
+        ],
+        [
+            "children:p?\"See less\":`See all (${t})`",
+            "children:p?\"收起\":`查看全部（${t}）`"
+        ],
+        [
+            "children:\"Pending messages\"",
+            "children:\"待发送消息\""
+        ],
+        [
+            "children:\"Messages can be sent while the agent is still working. Your message will be queued and inserted at the next available break in reasoning.\"",
+            "children:\"智能体仍在工作时也可以发送消息。您的消息会排队，并在下一次可用的推理间隙插入。\""
+        ],
+        [
+            "message:\"Failed to archive environment\"",
+            "message:\"归档环境失败\""
+        ],
+        [
+            "message:\"Failed to rename conversation\"",
+            "message:\"重命名会话失败\""
+        ],
+        [
+            "message:\"Failed to delete conversation\"",
+            "message:\"删除会话失败\""
+        ],
+        [
+            "message:\"Failed to stop conversation\"",
+            "message:\"停止会话失败\""
+        ],
+        [
+            "\"Failed to delete worktree\"",
+            "\"删除工作树失败\""
+        ],
+        [
+            "message:\"Failed to update scheduled task\"",
+            "message:\"更新计划任务失败\""
+        ],
+        [
+            "message:\"Failed to create scheduled task.\"",
+            "message:\"创建计划任务失败。\""
+        ],
+        [
+            "message:\"Failed to delete scheduled task.\"",
+            "message:\"删除计划任务失败。\""
+        ],
+        [
+            "title:\"Failed to start conversation\"",
+            "title:\"启动会话失败\""
+        ],
+        [
+            "title:\"Failed to start Best of N mode\"",
+            "title:\"启动 Best of N 模式失败\""
+        ],
+        [
+            "title:\"Failed to create worktree\"",
+            "title:\"创建工作树失败\""
+        ],
+        [
+            "title:\"Failed to create CitC clone workspace\"",
+            "title:\"创建 CitC 克隆工作区失败\""
+        ],
+        [
+            "\"Failed to move changes\"",
+            "\"移动更改失败\""
+        ],
+        [
+            "children:\"Failed to read file content\"",
+            "children:\"读取文件内容失败\""
+        ],
+        [
+            "message:\"Too many requests, please try again in a bit!\"",
+            "message:\"请求过多，请稍后再试！\""
+        ],
+        [
+            "children:\"Thinking...\"",
+            "children:\"正在思考...\""
+        ],
+        [
+            "title:\"Full Error\"",
+            "title:\"完整错误\""
+        ],
+        [
+            "children:\"Error rendering playback\"",
+            "children:\"渲染回放时出错\""
+        ],
+        [
+            "children:\"Denied Sites\"",
+            "children:\"被拒绝的网站\""
+        ],
+        [
+            "children:\"The agent was prevented from accessing some sites\"",
+            "children:\"智能体已被阻止访问某些网站\""
+        ],
+        [
+            "children:\"Fetched network request for page.\"",
+            "children:\"已获取页面的网络请求。\""
+        ],
+        [
+            "children:\"View network request\"",
+            "children:\"查看网络请求\""
+        ],
+        [
+            "children:\"Fetched network requests for page.\"",
+            "children:\"已获取页面的网络请求列表。\""
+        ],
+        [
+            "children:\"View network requests\"",
+            "children:\"查看网络请求列表\""
+        ],
+        [
+            "children:\"Google Drive Access\"",
+            "children:\"Google Drive 访问权限\""
+        ],
+        [
+            "children:\"Encountered and error while running the sidecar.\"",
+            "children:\"运行 Sidecar 时遇到错误。\""
+        ],
+        [
+            "children:\"Sidecar view does not exist.\"",
+            "children:\"Sidecar 视图不存在。\""
+        ],
+        [
+            "children:\"Needs Attention\"",
+            "children:\"需要注意\""
+        ],
+        [
+            "children:\"Cannot send message to subagent.\"",
+            "children:\"无法向子智能体发送消息。\""
+        ],
+        [
+            "children:\"Blocked, needs input\"",
+            "children:\"已阻塞，需要输入\""
+        ],
+        [
+            "children:\"No active terminals\"",
+            "children:\"没有活动终端\""
+        ],
+        [
+            "content:\"Open Terminal\"",
+            "content:\"打开终端\""
+        ],
+        [
+            "children:\"Sidecar feature is not available.\"",
+            "children:\"Sidecar 功能不可用。\""
+        ],
+        [
+            "children:\"Execution Command\"",
+            "children:\"执行命令\""
+        ],
+        [
+            "\"Failed to approve execution\"",
+            "\"批准执行失败\""
+        ],
+        [
+            "\"Failed to reject execution\"",
+            "\"拒绝执行失败\""
+        ],
+        [
+            "\"Failed to send command input\"",
+            "\"发送命令输入失败\""
+        ],
+        [
+            "\"Requesting your permission in Terminal:\"",
+            "\"正在请求您在终端中授权：\""
+        ],
+        [
+            "\"Requesting your permission to execute JavaScript:\"",
+            "\"正在请求您授权执行 JavaScript：\""
+        ],
+        [
+            "\"Requesting your permission to open URL:\"",
+            "\"正在请求您授权打开 URL：\""
+        ],
+        [
+            "\"Review requested\"",
+            "\"已请求审查\""
+        ],
+        [
+            "\"The agent is requesting your attention.\"",
+            "\"智能体正在请求您的注意。\""
+        ],
+        [
+            "\"The agent has questions for you:\"",
+            "\"智能体有一些问题需要您回答：\""
+        ],
+        [
+            "\"The agent has a question for you:\"",
+            "\"智能体有一个问题需要您回答：\""
+        ],
+        [
+            "\"Click to respond to the questions.\"",
+            "\"点击以回答这些问题。\""
+        ],
+        [
+            "\"Click to respond to the question.\"",
+            "\"点击以回答该问题。\""
+        ],
+        [
+            "\"Action requires your attention\"",
+            "\"操作需要您注意\""
+        ],
+        [
+            "\"The agent is waiting for your input.\"",
+            "\"智能体正在等待您的输入。\""
+        ],
+        [
+            "`Command: ${o.proposedCommandLine}`",
+            "`命令：${o.proposedCommandLine}`"
+        ],
+        [
+            "`Code: ${o.javascriptDescription}`",
+            "`代码：${o.javascriptDescription}`"
+        ],
+        [
+            "`URL: ${o.url}`",
+            "`URL：${o.url}`"
+        ],
+        [
+            "children:\"Transpilation Error:\"",
+            "children:\"转译错误：\""
+        ],
+        [
+            "children:\"Access\"",
+            "children:\"访问权限\""
+        ],
+        [
+            "label:\"Errors\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Agent asks for permission before executing commands matched by a deny list entry.\"",
+            "description:\"智能体在执行匹配拒绝列表条目的命令前会请求权限。\""
+        ],
+        [
+            "label:\"Sandbox Allow Network\"",
+            "label:\"沙箱允许网络\""
+        ],
+        [
+            "description:\"When enabled, sandboxed commands are allowed to make network requests.\"",
+            "description:\"启用后，沙箱中的命令可以发起网络请求。\""
+        ],
+        [
+            "title:\"Quota\"",
+            "title:\"配额\""
+        ],
+        [
+            "title:\"Error fetching MCP prompt\"",
+            "title:\"获取 MCP 提示词时出错\""
+        ],
+        [
+            "title:\"Side Question Instructions\"",
+            "title:\"侧边问题说明\""
+        ],
+        [
+            "label:\"Creating Sidecar\"",
+            "label:\"正在创建 Sidecar\""
+        ],
+        [
+            "children:\"Error: No artifact URI provided in URL parameters.\"",
+            "children:\"错误：URL 参数中未提供交付件 URI。\""
+        ],
+        [
+            "title:\"Baseline model quota reached\"",
+            "title:\"已达到基础模型配额上限\""
+        ],
+        [
+            "children:\"Error\"",
+            "children:\"错误\""
+        ],
+        [
+            "title:\"Failed to delete scheduled task\"",
+            "title:\"删除计划任务失败\""
+        ],
+        [
+            "label:\"Error\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Invalid auth token\"",
+            "description:\"身份验证令牌无效\""
+        ],
+        [
+            "description:\"Server errored internally\"",
+            "description:\"服务器内部出错\""
+        ],
+        [
+            "children:\"What quota or feature is being incorrectly limited\"",
+            "children:\"哪些配额或功能被错误限制\""
+        ],
+        [
+            "children:\"What functionality you expect your account tier to have available that is missing\"",
+            "children:\"您认为账号等级应具备但目前缺失的功能\""
+        ],
+        [
+            "title:\"Browser launch failed\"",
+            "title:\"浏览器启动失败\""
+        ],
+        [
+            "children:\"Install IDE\"",
+            "children:\"安装 IDE\""
+        ],
+        [
+            "children:\"Open in Antigravity IDE\"",
+            "children:\"在 Antigravity IDE 中打开\""
+        ],
+        [
+            "content:\"Delete Permanently\"",
+            "content:\"永久删除\""
+        ],
+        [
+            "content:\"Edit Conversation Title\"",
+            "content:\"编辑会话标题\""
+        ],
+        [
+            "children:\"View plans\"",
+            "children:\"查看订阅计划\""
+        ],
+        [
+            "dialogTitle:\"Export Artifact\"",
+            "dialogTitle:\"导出交付件\""
+        ],
+        [
+            "tooltip:u?\"Saved!\":\"Export Artifact\"",
+            "tooltip:u?\"已保存！\":\"导出交付件\""
+        ],
+        [
+            "children:\"Select Project\"",
+            "children:\"选择项目\""
+        ],
+        [
+            "G?.project?.name??\"Select Project\"",
+            "G?.project?.name??\"选择项目\""
+        ],
+        [
+            "children:e.config?.description||\"Command execution\"",
+            "children:e.config?.description||\"命令执行\""
         ]
     ],
     "jetski_main": [
+        [
+            "content:\"New Conversation in Workspace\"",
+            "content:\"在工作区中新建对话\""
+        ],
+        [
+            "title:\"Agent Edits\"",
+            "title:\"智能体编辑\""
+        ],
+        [
+            "content:\"Stop Execution\"",
+            "content:\"停止执行\""
+        ],
+        [
+            "content:\"Stop Subagent\"",
+            "content:\"停止子智能体\""
+        ],
+        [
+            "label:\"Ask Agent for Help\"",
+            "label:\"请求智能体协助\""
+        ],
+        [
+            "children:\"Send Feedback\"",
+            "children:\"发送反馈\""
+        ],
+        [
+            "label:\"Find in conversation\"",
+            "label:\"在对话中查找\""
+        ],
+        [
+            "label:\"Archive this conversation\"",
+            "label:\"归档此对话\""
+        ],
+        [
+            "title:\"Close split view and go to forked conversation\"",
+            "title:\"关闭分屏视图并转到分支对话\""
+        ],
+        [
+            "children:\"Agent Hooks Configuration\"",
+            "children:\"智能体钩子配置\""
+        ],
+        [
+            "description:\"Configure agent hooks\"",
+            "description:\"配置智能体钩子\""
+        ],
+        [
+            "children:\"Manage Hooks\"",
+            "children:\"管理钩子\""
+        ],
+        [
+            "label:\"Add Hook Card\"",
+            "label:\"添加钩子卡片\""
+        ],
+        [
+            "children:\"Add Handler\"",
+            "children:\"添加处理程序\""
+        ],
+        [
+            "label:\"Delete Hook\"",
+            "label:\"删除钩子\""
+        ],
+        [
+            "label:\"Delete Handler\"",
+            "label:\"删除处理程序\""
+        ],
+        [
+            "children:\"Best of N Settings\"",
+            "children:\"Best of N 设置\""
+        ],
+        [
+            "children:\"Configure settings for Best of N mode.\"",
+            "children:\"配置 Best of N 模式。\""
+        ],
+        [
+            "children:\"Best of N mode is not available\"",
+            "children:\"Best of N 模式不可用\""
+        ],
+        [
+            "label:\"Best-of-N Ended\"",
+            "label:\"Best-of-N 已结束\""
+        ],
+        [
+            "label:\"Best-of-N Started\"",
+            "label:\"Best-of-N 已开始\""
+        ],
+        [
+            "description:\"Browser allowlisted URLs\"",
+            "description:\"浏览器 URL 允许列表\""
+        ],
+        [
+            "description:\"Browser JS execution policy\"",
+            "description:\"浏览器 JavaScript 执行策略\""
+        ],
+        [
+            "description:\"Agent browser tools enabled\"",
+            "description:\"已启用智能体浏览器工具\""
+        ],
+        [
+            "children:\"Agent cannot modify files outside of the workspace in strict mode.\"",
+            "children:\"严格模式下，智能体无法修改工作区外的文件。\""
+        ],
+        [
+            "children:\"Agent will always ask to review in strict mode.\"",
+            "children:\"严格模式下，智能体始终会请求审查。\""
+        ],
+        [
+            "label:\"Enable Notifications for Agent\"",
+            "label:\"启用智能体通知\""
+        ],
+        [
+            "label:\"Enable Overages\"",
+            "label:\"启用额度超限使用\""
+        ],
+        [
+            "label:\"Enable Remote Control\"",
+            "label:\"启用远程控制\""
+        ],
+        [
+            "children:\"Add Model\"",
+            "children:\"添加模型\""
+        ],
+        [
+            "children:\"Loading models...\"",
+            "children:\"正在加载模型...\""
+        ],
+        [
+            "children:\"Custom models are only supported on Linux machines.\"",
+            "children:\"自定义模型仅支持 Linux 系统。\""
+        ],
+        [
+            "label:\"Copy debug info\"",
+            "label:\"复制调试信息\""
+        ],
+        [
+            "title:\"Copy full URL to clipboard\"",
+            "title:\"复制完整 URL 到剪贴板\""
+        ],
+        [
+            "title:\"Copy trajectory ID\"",
+            "title:\"复制轨迹 ID\""
+        ],
+        [
+            "children:\"Attach the trajectory ID to the feedback form\"",
+            "children:\"将轨迹 ID 附加到反馈表单\""
+        ],
+        [
+            "title:\"Capture console logs\"",
+            "title:\"捕获控制台日志\""
+        ],
+        [
+            "title:\"Capture screenshot\"",
+            "title:\"捕获屏幕截图\""
+        ],
+        [
+            "children:\"Finalizing transcription...\"",
+            "children:\"正在完成转写...\""
+        ],
+        [
+            "children:u?m(edn,{metadata:r}):t?`Thought for ${Math.max(1,Number(t.seconds))}s`:\"Thought Process\"",
+            "children:u?m(edn,{metadata:r}):t?`思考 ${Math.max(1,Number(t.seconds))} 秒`:\"思考过程\""
+        ],
+        [
+            "prefix:Za(e)?\"Editing\":s?\"Failed to edit\":\"Edited\"",
+            "prefix:Za(e)?\"正在编辑\":s?\"编辑失败\":\"已编辑\""
+        ],
+        [
+            "children:`${y} ${y===1?\"file\":\"files\"} changed`",
+            "children:`${y} 个文件已更改`"
+        ],
+        [
+            "\"Record Audio \"",
+            "\"录制语音 \""
+        ],
+        [
+            "o=a?`${s} ${s===1?\"file\":\"files\"}`:t,u=a?n?\"Editing\":\"Edited\":i?n?\"Running\":\"Ran\":n?\"Exploring\":\"Explored\",d=Ft(n);return tt(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;gm(f)}",
+            "o=(_=>_?_.replace(/(\\d+)\\s+folders?/g,\"$1 个文件夹\").replace(/(\\d+)\\s+files?/g,\"$1 个文件\"):_)(a?`${s} ${s===1?\"文件\":\"文件\"}`:t),u=a?n?\"正在编辑\":\"已编辑\":i?n?\"正在运行\":\"已运行\":n?\"正在探索\":\"已探索\",d=Ft(n);return tt(()=>{if(d.current&&!n){let f=o?`${u} ${o}`:u;gm(f)}"
+        ],
+        [
+            "prefix:\"Analyzed\"",
+            "prefix:\"已分析\""
+        ],
+        [
+            "prefix:Za(e)?\"Analyzing content\":\"Analyzed content\"",
+            "prefix:Za(e)?\"正在分析内容\":\"已分析内容\""
+        ],
+        [
+            "R?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+            "R?\"正在分析任务日志\":\"已分析任务日志\""
+        ],
+        [
+            "prefix:R?\"Analyzing\":\"Analyzed\"",
+            "prefix:R?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:g?\"Analyzing\":\"Analyzed\"",
+            "prefix:g?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:f?\"Analyzing\":\"Analyzed\"",
+            "prefix:f?\"正在分析\":\"已分析\""
+        ],
+        [
+            "t>=0?m(Ot,{children:[\"Thinking for \",Math.max(1,t),\"s\"]}):m(Ot,{children:[\"Thinking\",m(hq,{})]})",
+            "t>=0?m(Ot,{children:[\"思考 \",Math.max(1,t),\" 秒\"]}):m(Ot,{children:[\"思考中\",m(hq,{})]})"
+        ],
+        [
+            "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let n=e9i(r);return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
+            "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"正在分析视频\";case 2:return\"思考中\";default:{let n=e9i(r);return n?`正在执行任务：${n}`:\"正在运行\"}}else return\"智能体已停止\""
+        ],
+        [
+            "children:n||(Za(e)?\"Searching\":\"Searched\")",
+            "children:n||(Za(e)?\"正在搜索\":\"已搜索\")"
+        ],
+        [
+            "prefix:Za(e)?\"Searching\":\"Searched\",content:m(Ot,{children:[o,m(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"for\"}),m(\"span\",{children:['\"',t.query,'\"']})]})",
+            "prefix:Za(e)?\"正在搜索\":\"已搜索\",content:m(Ot,{children:[o,m(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"关键词\"}),m(\"span\",{children:['\"',t.query,'\"']})]})"
+        ],
+        [
+            "content:Za(t)?\"Reading Browser Page in Browser\":\"Read Browser Page in Browser\"",
+            "content:Za(t)?\"正在读取浏览器页面\":\"已读取浏览器页面\""
+        ],
+        [
+            "prefix:e===Tn.ERROR?\"Failed to read\":s?\"Reading\":\"Read\"",
+            "prefix:e===Tn.ERROR?\"读取失败\":s?\"正在读取\":\"已读取\""
+        ],
+        [
+            "children:`${r?\"Reading\":\"Read\"} terminal:`",
+            "children:`${r?\"正在读取\":\"已读取\"}终端：`"
+        ],
+        [
+            "r?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
+            "r?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "r?\"Creating\":n?\"Canceled creation of\":\"Created\"",
+            "r?\"正在创建\":n?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "r?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
+            "r?\"正在删除\":n?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "I=N?\"Editing\":V?\"Canceled edit to\":\"Edited\"",
+            "I=N?\"正在编辑\":V?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "I=N?\"Creating\":V?\"Canceled creation of\":\"Created\"",
+            "I=N?\"正在创建\":V?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "I=N?\"Deleting\":V?\"Canceled deletion of\":\"Deleted\"",
+            "I=N?\"正在删除\":V?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "ae=x?m(Ot,{children:[\"Stop Recording \",m(\"span\",{className:\"opacity-50\",children:re})]}):\"Recording\"",
+            "ae=x?m(Ot,{children:[\"停止录音 \",m(\"span\",{className:\"opacity-50\",children:re})]}):\"录音中\""
+        ],
+        [
+            "children:[e?\"Recording\":\"Processing\",\"...\"]",
+            "children:[e?\"录音中\":\"处理中\",\"...\"]"
+        ],
+        [
+            "n=XX(\"  Tools\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[XX(\"Input\",t.input),XX(\"Cache\",t.cacheRead),XX(\"Output\",t.output),XX(\"  Thinking\",t.thinking,1),XX(\"  Response\",t.response,1),n,t.generationCount>0?{label:\"Generations\"",
+            "n=XX(\"  工具\",t.tools,1);n&&r&&r.length>0&&(n.subRows=r);let a=[XX(\"输入\",t.input),XX(\"缓存\",t.cacheRead),XX(\"输出\",t.output),XX(\"  思考\",t.thinking,1),XX(\"  回复\",t.response,1),n,t.generationCount>0?{label:\"生成次数\""
+        ],
+        [
+            "i+=\" To continue using this model now, enable AI Credit overages.\"",
+            "i+=\" 若要立即继续使用此模型，请启用 AI 额度超限使用。\""
+        ],
+        [
+            "label:\"Always Proceed\",description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+            "label:\"始终运行\",description:\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
+        ],
+        [
+            "label:\"Always Ask\",description:\"Agent always asks for review.\"",
+            "label:\"始终询问\",description:\"智能体在运行前总是请求审查。\""
+        ],
+        [
+            "\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+            "\"智能体从不请求审查。这可以最大化智能体的自主性，但也存在极高的安全风险：智能体可能会操作不安全或被注入的交付件内容。\""
+        ],
+        [
+            "\"Agent always asks for review.\"",
+            "\"智能体始终会请求审查。\""
+        ],
+        [
+            "'\\u26A0\\uFE0F Warning: \"Always Proceed\" is enabled without sandbox protection. This is very dangerous and we do not recommend doing this.'",
+            "'\\u26A0\\uFE0F 警告：已启用“始终运行”且未启用沙箱保护。这是非常危险的，我们不建议这样做。'"
+        ],
+        [
+            "resolveOptionToString:t=>{switch(t){case vh.DISABLED:return\"Disabled\";case vh.ALWAYS_ASK:return\"Request Review\";case vh.TURBO:return\"Always Proceed\";default:return\"Request Review\"}}",
+            "resolveOptionToString:t=>{switch(t){case vh.DISABLED:return\"禁用\";case vh.ALWAYS_ASK:return\"请求审查\";case vh.TURBO:return\"始终运行\";default:return\"请求审查\"}}"
+        ],
+        [
+            "resolveOptionToDescription:t=>{switch(t){case vh.DISABLED:return\"Block all browser JavaScript execution.\";case vh.ALWAYS_ASK:return\"Prompt for approval before running browser scripts.\";case vh.TURBO:return\"Allow full browser script execution without prompting.\";default:return\"Prompt for approval before running browser scripts.\"}}",
+            "resolveOptionToDescription:t=>{switch(t){case vh.DISABLED:return\"禁用所有浏览器 JavaScript 执行。\";case vh.ALWAYS_ASK:return\"在运行浏览器脚本前请求批准。\";case vh.TURBO:return\"始终允许执行浏览器脚本，无需提示。\";default:return\"在运行浏览器脚本前请求批准。\"}}"
+        ],
+        [
+            "resolveOptionToString:t=>{switch(t){case m0.DISABLED:return\"Disabled\";case m0.ALWAYS_ASK:return\"Request Review\";case m0.TURBO:return\"Always Proceed\";default:return\"Request Review\"}}",
+            "resolveOptionToString:t=>{switch(t){case m0.DISABLED:return\"禁用\";case m0.ALWAYS_ASK:return\"请求审查\";case m0.TURBO:return\"始终运行\";default:return\"请求审查\"}}"
+        ],
+        [
+            "resolveOptionToDescription:t=>{switch(t){case m0.DISABLED:return\"Block all browser JavaScript execution.\";case m0.ALWAYS_ASK:return\"Prompt for approval before running browser scripts.\";case m0.TURBO:return\"Allow full browser script execution without prompting.\";default:return\"Prompt for approval before running browser scripts.\"}}",
+            "resolveOptionToDescription:t=>{switch(t){case m0.DISABLED:return\"禁用所有浏览器 JavaScript 执行。\";case m0.ALWAYS_ASK:return\"在运行浏览器脚本前请求批准。\";case m0.TURBO:return\"始终允许执行浏览器脚本，无需提示。\";default:return\"在运行浏览器脚本前请求批准。\"}}"
+        ],
+        [
+            "resolveOptionToString:t=>{switch(t){case lo.EAGER:return\"Always Proceed\";case lo.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}}",
+            "resolveOptionToString:t=>{switch(t){case lo.EAGER:return\"始终运行\";case lo.OFF:return\"请求审查\";default:return\"在沙箱中运行\"}}"
+        ],
+        [
+            "resolveOptionToDescription:t=>{switch(t){case lo.EAGER:return\"Agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the Agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of an Agent executing an unsafe terminal command.\";case lo.OFF:return\"Agent always asks for confirmation before executing terminal commands (except those in the Allow list).\";default:return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"}}",
+            "resolveOptionToDescription:t=>{switch(t){case lo.EAGER:return\"智能体在执行终端命令前从不请求确认（拒绝列表中的命令除外）。这让智能体可以长时间自主运行，但也带来执行不安全终端命令的最高风险。\";case lo.OFF:return\"智能体在执行终端命令前总是请求确认（允许列表中的命令除外）。\";default:return\"如果命令在沙箱内运行，终端命令会自动继续；否则会请求审查。\"}}"
+        ],
+        [
+            "value:e===\"turbo\"?\"Always Proceed\":\"Always Ask\",options:[\"turbo\",\"always\"],displayResolver:it=>it===\"turbo\"?\"Always Proceed\":\"Always Ask\"",
+            "value:e===\"turbo\"?\"始终运行\":\"始终询问\",options:[\"turbo\",\"always\"],displayResolver:it=>it===\"turbo\"?\"始终运行\":\"始终询问\""
+        ],
+        [
+            "value:e===\"turbo\"?\"Always Proceed\":\"Always Ask\",options:[\"turbo\",\"always\"],displayResolver:mt=>mt===\"turbo\"?\"Always Proceed\":\"Always Ask\"",
+            "value:e===\"turbo\"?\"始终运行\":\"始终询问\",options:[\"turbo\",\"always\"],displayResolver:mt=>mt===\"turbo\"?\"始终运行\":\"始终询问\""
+        ],
         [
             "children:[p(\"span\",{className:\"capitalize\",children:e}),p(qe,{name:\"keyboard_arrow_down\"",
             "children:[p(\"span\",{className:\"capitalize\",children:r(e)}),p(qe,{name:\"keyboard_arrow_down\""
         ],
         [
+            "children:[m(\"span\",{className:\"capitalize\",children:e}),m(Pe,{name:\"keyboard_arrow_down\"",
+            "children:[m(\"span\",{className:\"capitalize\",children:r(e)}),m(Pe,{name:\"keyboard_arrow_down\""
+        ],
+        [
             "description:`When toggled on, ${s} will use your AI credits to fulfill model requests once you're out of model quota. ${s} will always use your model quota first before using AI credits.`",
             "description:`开启后，当模型配额用尽时，${s} 将使用您的 AI 点数处理模型请求。${s} 始终会优先使用模型配额，然后才使用 AI 点数。`"
+        ],
+        [
+            "description:`When toggled on, ${o} will use your AI credits to fulfill model requests once you're out of model quota. ${o} will always use your model quota first before using AI credits.`",
+            "description:`开启后，当模型配额用尽时，${o} 将使用您的 AI 额度处理模型请求。${o} 始终会优先使用模型配额，然后才使用 AI 额度。`"
         ],
         [
             "children:\"Advanced File Access\"",
@@ -1329,6 +2705,14 @@
         [
             "description:\"Paths the agent can modify.\"",
             "description:\"智能体可以修改的路径。\""
+        ],
+        [
+            "description:\"URLs the agent can read or open in the browser.\"",
+            "description:\"智能体可以读取或在浏览器中打开的 URL。\""
+        ],
+        [
+            "description:\"URLs the agent can actuate on using the browser.\"",
+            "description:\"智能体可以通过浏览器执行操作的 URL。\""
         ],
         [
             "options:[\"allow\",\"ask\",\"deny\"],displayResolver:g=>g",
@@ -1371,8 +2755,16 @@
             "value:et===Ju.ALLOW?\"允许\":et===Ju.DENY?\"拒绝\":\"始终询问\",options:[Ju.ASK,Ju.ALLOW,Ju.DENY],displayResolver:it=>it===Ju.ALLOW?\"允许\":it===Ju.DENY?\"拒绝\":\"始终询问\""
         ],
         [
+            "value:er===ru.ALLOW?\"Allow\":er===ru.DENY?\"Deny\":\"Always Ask\",options:[ru.ASK,ru.ALLOW,ru.DENY],displayResolver:mt=>mt===ru.ALLOW?\"Allow\":mt===ru.DENY?\"Deny\":\"Always Ask\"",
+            "value:er===ru.ALLOW?\"允许\":er===ru.DENY?\"拒绝\":\"始终询问\",options:[ru.ASK,ru.ALLOW,ru.DENY],displayResolver:mt=>mt===ru.ALLOW?\"允许\":mt===ru.DENY?\"拒绝\":\"始终询问\""
+        ],
+        [
             "children:\"Agent security mode\"",
             "children:\"智能体安全模式\""
+        ],
+        [
+            "children:[\"Select one of the \",t?\"two\":\"three\",\" options. Agent settings and permissions can be further customized below.\"",
+            "children:[\"请选择\",t?\"两个\":\"三个\",\"选项之一。您还可以在下方进一步自定义智能体设置和权限。\""
         ],
         [
             "\" options. Agent settings and permissions can be further customized below.\"",
@@ -1404,7 +2796,7 @@
         ],
         [
             "children:[\"Settings - \",e]",
-            "children:[\"设置 - \",e]"
+            "children:[\"设置 - \",({\"Permissions\":\"操作权限\",\"Customizations\":\"个性化定制\",\"Editor\":\"编辑器\",\"Account\":\"账户信息\",\"Models\":\"模型\",\"Appearance\":\"外观设置\",\"Notifications\":\"通知设置\",\"Browser\":\"浏览器\",\"Tab\":\"Tab 智能补全\",\"App\":\"通用\",\"Best of N\":\"最佳 N\",\"Shortcuts\":\"快捷键\",\"Provide Feedback\":\"提供反馈\",\"Google Drive\":\"Google 云端硬盘\"}[e]||e)]"
         ],
         [
             "title:\"Account\"",
@@ -1428,15 +2820,83 @@
         ],
         [
             "children:[\"Your Plan: \",I]",
-            "children:[\"当前方案：\",I]"
+            "children:[\"当前方案：\",typeof _agZhModelText===\"function\"?_agZhModelText(I):I]"
+        ],
+        [
+            "children:[\"Your Plan: \",R]",
+            "children:[\"当前方案：\",typeof _agZhModelText===\"function\"?_agZhModelText(R):R]"
+        ],
+        [
+            "children:[\"Your Plan: \",w]",
+            "children:[\"当前方案：\",typeof _agZhModelText===\"function\"?_agZhModelText(w):w]"
+        ],
+        [
+            "description:G,rightElement:n.userTier?.upgradeSubscriptionUri",
+            "description:typeof _agZhModelText===\"function\"?_agZhModelText(G):G,rightElement:n.userTier?.upgradeSubscriptionUri"
         ],
         [
             "children:n.userTier?.upgradeButtonText||\"Upgrade\"",
-            "children:n.userTier?.upgradeButtonText||\"升级\""
+            "children:typeof _agZhModelText===\"function\"?_agZhModelText(n.userTier?.upgradeButtonText||\"Upgrade\"):(n.userTier?.upgradeButtonText||\"升级\")"
         ],
         [
             "label:\"Email\"",
             "label:\"电子邮箱\""
+        ],
+        [
+            "function OTi(e){return{remainingFraction:e.remaining.case===\"remainingFraction\"?e.remaining.value:void 0,refreshText:e.description||\"\",disabled:e.disabled??!1}}",
+            "function _agZhModelText(e){if(typeof e!=\"string\")return e;let t={\"Antigravity Starter Quota\":\"Antigravity 基础配额\",\"Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.\":\"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。您可以升级到 Google AI Pro 或更高版本以获取更高速率限制。\",\"Within each group, models share a weekly limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. Your weekly limit is tied directly to your individual tier.\":\"在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比。因此，任务简短或使用性价比更高的模型可延长配额使用时长。您的周配额与您的个人套餐等级直接挂钩。\",\"Within each group, models share a weekly limit and a 5-hour limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. The 5-hour limit smooths out aggregate demand to fairly distribute global capacity across all users, while your weekly limit is tied directly to your individual tier.\":\"同一组内的模型共享周额度和 5 小时额度。额度会按 token 成本比例消耗，因此较短任务或更经济的模型会让额度持续更久。5 小时额度用于平滑总体需求，以便在所有用户之间公平分配全局容量；周额度则与您的个人层级直接相关。\",\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit\":\"周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Upgrade\":\"升级\",\"Fast\":\"快速\",\"Limited time\":\"限时\",\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\":\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\"}[e];if(t)return t;return e.replace(/^You have used some of your (weekly|5-hour) limit, it will fully refresh in (.+)\\.$/,(_,l,r)=>`您已使用部分 ${l===\"weekly\"?\"周额度\":\"5 小时额度\"}，将在 ${r.replace(/days?/g,\"天\").replace(/hours?/g,\"小时\").replace(/minutes?/g,\"分钟\").replace(/,\\s*/g,\" \")} 后完全刷新。`)}function OTi(e){return{remainingFraction:e.remaining.case===\"remainingFraction\"?e.remaining.value:void 0,refreshText:e.description||\"\",disabled:e.disabled??!1}}"
+        ],
+        [
+            "children:e.displayName}),e.description&&m(Ot,{children:[m(\"span\",{\"data-tooltip-id\":r,className:\"cursor-pointer select-none inline-flex items-center\",children:m(Pe,{name:\"info\",className:\"h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors\"})}),m(sn,{id:r,children:e.description})]})",
+            "children:typeof _agZhModelText===\"function\"?_agZhModelText(e.displayName):e.displayName}),e.description&&m(Ot,{children:[m(\"span\",{\"data-tooltip-id\":r,className:\"cursor-pointer select-none inline-flex items-center\",children:m(Pe,{name:\"info\",className:\"h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors\"})}),m(sn,{id:r,children:typeof _agZhModelText===\"function\"?_agZhModelText(e.description):e.description})]})"
+        ],
+        [
+            "children:[\"Shared with: \",t.join(\", \")]",
+            "children:[\"共享模型：\",t.join(\", \")]"
+        ],
+        [
+            "return m(YTi,{label:n.displayName,remainingFraction:i.remainingFraction,refreshText:i.refreshText,disabled:i.disabled},n.bucketId||a)",
+            "return m(YTi,{label:typeof _agZhModelText===\"function\"?_agZhModelText(n.displayName):n.displayName,remainingFraction:i.remainingFraction,refreshText:typeof _agZhModelText===\"function\"?_agZhModelText(i.refreshText):i.refreshText,disabled:i.disabled},n.bucketId||a)"
+        ],
+        [
+            "title:\"Models\",headerRight:m(Us,{onClick:x,title:\"Refresh quota and credits data\",children:\"Refresh\"})",
+            "title:\"模型\",headerRight:m(Us,{onClick:x,title:\"刷新配额和额度数据\",children:\"刷新\"})"
+        ],
+        [
+            "title:\"Plan\",children:m(ws,{children:m(rc,{label:m(\"div\",{className:\"text-sm font-medium\",children:[\"Your Plan: \",R]}),description:y",
+            "title:\"订阅方案\",children:m(ws,{children:m(rc,{label:m(\"div\",{className:\"text-sm font-medium\",children:[\"当前方案：\",R]}),description:typeof _agZhModelText===\"function\"?_agZhModelText(y):y"
+        ],
+        [
+            "children:r.userTier.upgradeButtonText||\"Upgrade\"",
+            "children:typeof _agZhModelText===\"function\"?_agZhModelText(r.userTier.upgradeButtonText||\"Upgrade\"):(r.userTier.upgradeButtonText||\"Upgrade\")"
+        ],
+        [
+            "children:N}),X()]",
+            "children:typeof _agZhModelText===\"function\"?_agZhModelText(N):N}),X()]"
+        ],
+        [
+            "children:\"Model\"",
+            "children:\"模型\""
+        ],
+        [
+            "children:u?\"Best of N Models\":\"Model\"",
+            "children:u?\"Best of N 模型\":\"模型\""
+        ],
+        [
+            "children:[m(\"span\",{children:e.tagTitle}),m(Pe,{name:\"info\"",
+            "children:[m(\"span\",{children:typeof _agZhModelText===\"function\"?_agZhModelText(e.tagTitle):e.tagTitle}),m(Pe,{name:\"info\""
+        ],
+        [
+            "children:m(\"div\",{className:\"max-w-[200px]\",children:e.tagDescription})",
+            "children:m(\"div\",{className:\"max-w-[200px]\",children:typeof _agZhModelText===\"function\"?_agZhModelText(e.tagDescription):e.tagDescription})"
+        ],
+        [
+            "e.tagTitle?m(\"div\",{className:\"bg-secondary rounded-full px-1.5 text-xs\",children:e.tagTitle}):null",
+            "e.tagTitle?m(\"div\",{className:\"bg-secondary rounded-full px-1.5 text-xs\",children:typeof _agZhModelText===\"function\"?_agZhModelText(e.tagTitle):e.tagTitle}):null"
+        ],
+        [
+            "m(\"span\",{children:e.userTier.upgradeSubscriptionText}),m(\"a\",{href:r",
+            "m(\"span\",{children:typeof _agZhModelText===\"function\"?_agZhModelText(e.userTier.upgradeSubscriptionText):e.userTier.upgradeSubscriptionText}),m(\"a\",{href:r"
         ],
         [
             "children:\"Sign Out\"",
@@ -1499,6 +2959,10 @@
             "KB=({text:e,onClick:t,isActive:r,className:n})=>{const l={\"Google Drive\":\"Google 云端硬盘\",\"Appearance\":\"外观设置\",\"Permissions\":\"操作权限\",\"Tab\":\"Tab 智能补全\",\"Editor\":\"编辑器\",\"Browser\":\"浏览器子代理\",\"Account\":\"账户信息\",\"Models\":\"驱动模型\",\"Customizations\":\"个性化与技能\",\"Notifications\":\"通知设置\",\"App\":\"通用\",\"Best of N\":\"最佳 N\",\"Shortcuts\":\"快捷键\",\"Provide Feedback\":\"提供反馈\"}[e]||e;return p(\"button\",{type:\"button\",\"data-testid\":`settings-nav-item-${e}`,className:Mt(\"flex items-center gap-1.5 group mx-2 px-2 py-1 rounded-lg cursor-pointer border-none text-left transition-all outline-none\",r?\"bg-sidebar-secondary\":\"hover:bg-sidebar-muted\",n),onClick:t,children:p(\"span\",{className:Mt(\"text-sm transition-colors select-none truncate flex-1\",r?\"text-foreground\":\"text-secondary-foreground group-hover:text-foreground\"),children:l})})}"
         ],
         [
+            "v6=({text:e,onClick:t,isActive:r,className:n})=>m(\"button\",{type:\"button\",\"data-testid\":`settings-nav-item-${e}`,className:Yt(\"flex items-center gap-1.5 group mx-2 px-2 py-1 rounded-lg cursor-pointer border-none text-left transition-all outline-none\",r?\"bg-sidebar-secondary\":\"hover:bg-sidebar-muted\",n),onClick:t,children:m(\"span\",{className:Yt(\"text-sm transition-colors select-none truncate flex-1\",r?\"text-foreground\":\"text-secondary-foreground group-hover:text-foreground\"),children:e})})",
+            "v6=({text:e,onClick:t,isActive:r,className:n})=>{const l={\"Google Drive\":\"Google 云端硬盘\",\"Appearance\":\"外观设置\",\"Permissions\":\"操作权限\",\"Tab\":\"Tab 智能补全\",\"Editor\":\"编辑器\",\"Browser\":\"浏览器子代理\",\"Account\":\"账户信息\",\"Models\":\"模型\",\"Customizations\":\"个性化定制\",\"Notifications\":\"通知设置\",\"App\":\"通用\",\"Best of N\":\"最佳 N\",\"Shortcuts\":\"快捷键\",\"Provide Feedback\":\"提供反馈\"}[e]||e;return m(\"button\",{type:\"button\",\"data-testid\":`settings-nav-item-${e}`,className:Yt(\"flex items-center gap-1.5 group mx-2 px-2 py-1 rounded-lg cursor-pointer border-none text-left transition-all outline-none\",r?\"bg-sidebar-secondary\":\"hover:bg-sidebar-muted\",n),onClick:t,children:m(\"span\",{className:Yt(\"text-sm transition-colors select-none truncate flex-1\",r?\"text-foreground\":\"text-secondary-foreground group-hover:text-foreground\"),children:l})})}"
+        ],
+        [
             "title:\"Notifications\"",
             "title:\"通知设置\""
         ],
@@ -1509,6 +2973,54 @@
         [
             "resolveOptionToString:t=>{switch(t){case sW.FAST:return\"Fast\";case sW.SLOW:return\"Slow\";default:return\"Fast\"}}",
             "resolveOptionToString:t=>{switch(t){case sW.FAST:return\"快速\";case sW.SLOW:return\"慢速\";default:return\"快速\"}}"
+        ],
+        [
+            "var y8i=()=>m(Pd,{title:\"Tab\",description:\"Configure tab completion, suggestions, and navigation behavior.\",children:m(Vht,{screen:\"Tab\"})})",
+            "var y8i=()=>m(Pd,{title:\"Tab 智能补全\",description:\"配置 Tab 智能补全、建议和导航行为。\",children:m(Vht,{screen:\"Tab\"})})"
+        ],
+        [
+            "resolveOptionToString:t=>{switch(t){case lG.FAST:return\"Fast\";case lG.SLOW:return\"Slow\";default:return\"Fast\"}}",
+            "resolveOptionToString:t=>{switch(t){case lG.FAST:return\"快速\";case lG.SLOW:return\"慢速\";default:return\"快速\"}}"
+        ],
+        [
+            "Ue=i||\"Ask anything, @ to mention\"+(xe?\", / for actions\":\"\")",
+            "Ue=i||\"输入消息，@ 提及上下文\"+(xe?\"，/ 调用操作\":\"\")"
+        ],
+        [
+            "Jki=()=>{let e=Pki(),t=e.length,r=`${t} Background Process${t===1?\"\":\"es\"} Running`",
+            "Jki=()=>{let e=Pki(),t=e.length,r=`${t} 个后台进程运行中`"
+        ],
+        [
+            "tooltip:()=>`Terminal (${r})`",
+            "tooltip:()=>`终端（${r}）`"
+        ],
+        [
+            "n=`Artifacts (${r.length} Files for Conversation)`",
+            "n=`交付件（${r.length} 个对话文件）`"
+        ],
+        [
+            "f=`${s.length} File${s.length===1?\"\":\"s\"} With Changes`",
+            "f=`${s.length} 个文件有变更`"
+        ],
+        [
+            "tooltip:()=>`Changes Overview (${f})`",
+            "tooltip:()=>`变更概览（${f}）`"
+        ],
+        [
+            "headerText:`Worked for ${Lct(a)}`",
+            "headerText:`耗时 ${Lct(a)}`"
+        ],
+        [
+            "children:i?\"Auto-proceeded with\":\"Proceeded with\"",
+            "children:i?\"自动执行\":\"已执行\""
+        ],
+        [
+            "children:\"Review\"",
+            "children:\"评审\""
+        ],
+        [
+            "children:\"No file changes\"",
+            "children:\"无文件变更\""
         ],
         [
             "description:\"Show suggestions when typing in the editor\"",
@@ -1588,7 +3100,7 @@
         ],
         [
             "label:\"Marketplace Item URL\"",
-            "label:\"插件详情服务接口\""
+            "label:\"市场项目 URL\""
         ],
         [
             "description:`Changes the base URL on each extension page. You must restart ${t.nameShort} to use the new marketplace after changing this value.`",
@@ -1601,6 +3113,10 @@
         [
             "description:`Changes the base URL for marketplace search results. You must restart ${t.nameShort} to use the new marketplace after changing this value.`",
             "description:`修改插件市场检索结果的基础服务 URL。修改此值后必须重启 ${t.nameShort} 才能使用新市场。`"
+        ],
+        [
+            "description:\"Configure editor-specific behaviors and shortcuts.\"",
+            "description:\"配置编辑器专属行为和快捷键。\""
         ],
         [
             "title:\"Selection Actions\"",
@@ -1643,6 +3159,14 @@
             "description:\"启用后，智能体将使用 IDE 的 Shell 集成来检测并报告终端命令的执行情况。\""
         ],
         [
+            "label:\"Terminal Command Auto Execution\"",
+            "label:\"终端命令自动执行\""
+        ],
+        [
+            "m(YX,{label:\"Terminal Command Auto Execution\",description:\"Controls whether terminal commands require your approval before running.\",value:a===lo.EAGER?\"Always Proceed\":a===lo.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\",options:[lo.OFF,lo.PROCEED_IN_SANDBOX,lo.EAGER].filter(mt=>We!==\"windows\"&&!N||mt!==lo.PROCEED_IN_SANDBOX),displayResolver:mt=>mt===lo.EAGER?\"Always Proceed\":mt===lo.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\",onSelect:mt=>{I(\"Terminal Command Auto Execution\",mt===lo.EAGER?\"Always Proceed\":mt===lo.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\",\"terminal auto execution policy value\"),i(mt)},wide:!0})",
+            "m(YX,{label:\"终端命令自动执行\",description:\"控制终端命令在运行前是否需要您的批准。\",value:a===lo.EAGER?\"始终运行\":a===lo.PROCEED_IN_SANDBOX?\"在沙箱中运行\":\"请求审查\",options:[lo.OFF,lo.PROCEED_IN_SANDBOX,lo.EAGER].filter(mt=>We!==\"windows\"&&!N||mt!==lo.PROCEED_IN_SANDBOX),displayResolver:mt=>mt===lo.EAGER?\"始终运行\":mt===lo.PROCEED_IN_SANDBOX?\"在沙箱中运行\":\"请求审查\",onSelect:mt=>{I(\"终端命令自动执行\",mt===lo.EAGER?\"始终运行\":mt===lo.PROCEED_IN_SANDBOX?\"在沙箱中运行\":\"请求审查\",\"terminal auto execution policy value\"),i(mt)},wide:!0})"
+        ],
+        [
             "description:\"Allows the agent to access files outside of your current workspace.\"",
             "description:\"允许智能体访问当前工作区之外的文件。\""
         ],
@@ -1657,14 +3181,6 @@
         [
             "description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
             "description:\"智能体从不请求审查。这可以最大化智能体的自主性，但同时也存在极高的安全风险，即智能体可能会对不安全或被注入的交付件 (Artifact) 内容进行操作。\""
-        ],
-        [
-            "\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
-            "\"智能体从不请求审查。这可以最大化智能体的自主性，但同时也存在极高的安全风险，即智能体可能会对不安全或被注入的交付件 (Artifact) 内容进行操作。\""
-        ],
-        [
-            "\"Agent always asks for review.\"",
-            "\"智能体始终会要求您进行审查。\""
         ],
         [
             "label:\"Agent Auto-Fix Lints\"",
@@ -1728,7 +3244,7 @@
         ],
         [
             "label:\"Open Workspace Selector\"",
-            "label:\"打开工作区\""
+            "label:\"打开工作区选择器\""
         ],
         [
             "title:\"Conversations\"",
@@ -1832,7 +3348,7 @@
         ],
         [
             "label:\"Open Command Palette\"",
-            "label:\"命令面板\""
+            "label:\"打开命令面板\""
         ],
         [
             "label:\"Command Palette\"",
@@ -1899,10 +3415,6 @@
             "title:\"项目列表\""
         ],
         [
-            "children:\"Projects\"",
-            "children:\"项目列表\""
-        ],
-        [
             "value:\"Go to Projects\"",
             "value:\"项目列表\""
         ],
@@ -1924,7 +3436,7 @@
         ],
         [
             "children:\"Something went wrong!\"",
-            "children:\"出错了\""
+            "children:\"出错了！\""
         ],
         [
             "children:\"Something went wrong\"",
@@ -1968,7 +3480,7 @@
         ],
         [
             "children:\"Open Editor Settings\"",
-            "children:\"打开编辑器\""
+            "children:\"打开编辑器设置\""
         ],
         [
             "children:\"Configure\"",
@@ -1984,27 +3496,27 @@
         ],
         [
             "description:\"Configure allowed and denied paths for file reads and writes.\"",
-            "description:\"配置\""
+            "description:\"配置允许和禁止读取、写入的文件路径。\""
         ],
         [
             "description:\"Configure allowed and denied URLs for reading.\"",
-            "description:\"配置\""
+            "description:\"配置允许和禁止读取的 URL。\""
         ],
         [
             "description:\"Configure allowed terminal commands.\"",
-            "description:\"配置\""
+            "description:\"配置允许执行的终端命令。\""
         ],
         [
             "description:\"Configure allowed commands outside the sandbox.\"",
-            "description:\"配置\""
+            "description:\"配置允许在沙箱外执行的命令。\""
         ],
         [
             "description:\"Configure external tools via Model Context Protocol.\"",
-            "description:\"配置\""
+            "description:\"通过模型上下文协议（MCP）配置外部工具。\""
         ],
         [
             "description:\"Configures how the agent tries to access files outside of its working folders.\"",
-            "description:\"配置\""
+            "description:\"配置智能体尝试访问其工作文件夹外文件的方式。\""
         ],
         [
             "children:\"Learn more\"",
@@ -2016,7 +3528,7 @@
         ],
         [
             "placeholder:\"Search by name or Cascade ID...\"",
-            "placeholder:\"按名称搜索\""
+            "placeholder:\"按名称或 Cascade ID 搜索...\""
         ],
         [
             "placeholder:\"Type to search...\"",
@@ -2044,7 +3556,7 @@
         ],
         [
             "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
-            "children:\"全部驳回\""
+            "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
         ],
         [
             "children:\"Copied\"",
@@ -2088,7 +3600,7 @@
         ],
         [
             "children:\"Artifacts are created when the agent performs more complex, longer running tasks while in Planning mode.\"",
-            "children:\"交付件列表(Artifacts)\""
+            "children:\"在规划模式下，智能体执行更复杂、耗时更长的任务时会创建交付件。\""
         ],
         [
             "title:\"Artifacts\"",
@@ -2188,7 +3700,7 @@
         ],
         [
             "description:\"Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more.\"",
-            "description:\"以及\""
+            "description:\"一种用于生成流程图、思维导图、时序图、类图、甘特图、Git 图等的类 Markdown 语法。\""
         ],
         [
             "\"Success, Continuing...\"",
@@ -2212,23 +3724,23 @@
         ],
         [
             "`Yes, and always allow '${I}' ${Se?\"when not in a project\":\"in this project\"}`",
-            "`是，且始终允许`"
+            "`是，且${Se?\"不在项目中时\":\"在此项目中\"}始终允许 '${I}'`"
         ],
         [
             "`Yes, and always allow ${Se?\"when not in a project\":\"in this project\"}`",
-            "`是，且始终允许`"
+            "`是，且${Se?\"不在项目中时\":\"在此项目中\"}始终允许`"
         ],
         [
             "`Yes, and always allow '${I}' in this workspace`",
-            "`是，且始终允许`"
+            "`是，且始终允许在此工作区中执行 '${I}'`"
         ],
         [
             "\"Yes, and always allow in this workspace\"",
-            "\"是，且始终允许\""
+            "\"是，且始终允许在此工作区中执行\""
         ],
         [
             "`Yes, and always allow '${I}'`",
-            "`是，且始终允许`"
+            "`是，且始终允许 '${I}'`"
         ],
         [
             "\"Yes, and always allow\"",
@@ -2241,6 +3753,22 @@
         [
             "children:\"There was an unexpected issue setting up your account.\"",
             "children:\"设置您的账号时遇到了意外问题。\""
+        ],
+        [
+            "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+            "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+        ],
+        [
+            "children:n?o:\"Verify\"",
+            "children:n?o:\"验证\""
+        ],
+        [
+            "children:n?\"Continue with different account\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
+        ],
+        [
+            "children:n?\"使用其他账号继续\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
         ],
         [
             "children:\"Continue with different account\"",
@@ -2273,10 +3801,6 @@
         [
             "children:\"No token data available.\"",
             "children:\"没有 Token 使用数据。\""
-        ],
-        [
-            "children:\"Show all\"",
-            "children:\"显示全部\""
         ],
         [
             "placeholder:\"e.g., /path/to/file\"",
@@ -2344,7 +3868,7 @@
         ],
         [
             "children:\"Open SSH connection in setup window. When finished, you will be able to select the workspace in the sidebar.\"",
-            "children:\"进行选择\""
+            "children:\"在设置窗口中打开 SSH 连接。完成后，您可在侧栏选择工作区。\""
         ],
         [
             "children:\"Select folder(s)\"",
@@ -2460,19 +3984,31 @@
         ],
         [
             "children:\"MCP Servers Disabled\"",
-            "children:\"MCP 服务器\""
+            "children:\"MCP 服务器已禁用\""
         ],
         [
             "title:\"Installed MCP Servers\"",
-            "title:\"MCP 服务器\""
+            "title:\"已安装的 MCP 服务器\""
         ],
         [
             "children:\"No MCP Servers\"",
-            "children:\"MCP 服务器\""
+            "children:\"暂无 MCP 服务器\""
         ],
         [
             "children:\"Add MCP Servers\"",
-            "children:\"MCP 服务器\""
+            "children:\"添加 MCP 服务器\""
+        ],
+        [
+            "children:[\"Add MCP\",m(Pe,{name:\"add\",size:14})]",
+            "children:[\"添加 MCP\",m(Pe,{name:\"add\",size:14})]"
+        ],
+        [
+            "children:[o?\"Refreshing...\":\"Refresh\",m(Pe,{name:\"cached\",size:14,className:o?\"animate-spin\":\"\"})]",
+            "children:[o?\"正在刷新...\":\"刷新\",m(Pe,{name:\"cached\",size:14,className:o?\"animate-spin\":\"\"})]"
+        ],
+        [
+            "children:\"Open MCP Config\"",
+            "children:\"打开 MCP 配置\""
         ],
         [
             "children:\"Search for MCP servers to add to your configuration\"",
@@ -2484,7 +4020,7 @@
         ],
         [
             "children:\"Knowledge Generation\"",
-            "children:\"知识库\""
+            "children:\"知识生成\""
         ],
         [
             "title:\"Knowledge\"",
@@ -2492,7 +4028,7 @@
         ],
         [
             "children:\"Knowledge feature is not available.\"",
-            "children:\"知识库\""
+            "children:\"知识功能不可用。\""
         ],
         [
             "children:\"Loading conversation...\"",
@@ -2533,10 +4069,6 @@
         [
             "children:\"Loading skills...\"",
             "children:\"正在加载技能...\""
-        ],
-        [
-            "children:\"No message prompts available\"",
-            "children:\"无消息提示可用\""
         ],
         [
             "title:\"Advanced\"",
@@ -2593,10 +4125,6 @@
         [
             "description:\"Agent always asks for review.\"",
             "description:\"智能体始终会要求您进行审查。\""
-        ],
-        [
-            "\"Agent always asks for review.\"",
-            "\"智能体始终会要求您进行审查。\""
         ],
         [
             "label:\"Artifact Review Policy\"",
@@ -2692,7 +4220,7 @@
         ],
         [
             "description:\"Available AI credits (undefined means not loaded yet)\"",
-            "description:\"可用 AI 额度\""
+            "description:\"可用 AI 额度（未加载时显示为 undefined）\""
         ],
         [
             "label:\"Purchase Credits\"",
@@ -2724,7 +4252,7 @@
         ],
         [
             "\"View your available model quota and AI credits. Model quota refreshes periodically based on your plan. Enable AI Credit Overages to continue using models when your quota is exhausted.\"",
-            "\"启用 AI 额度超量使用\""
+            "\"查看可用模型配额和 AI 额度。模型配额会根据您的订阅计划定期刷新；配额耗尽后，启用 AI 额度超额使用即可继续使用模型。\""
         ],
         [
             "description:\"Specifies Agent's behavior when asking for review on artifacts, which are documents it creates to enable a richer conversation experience.\"",
@@ -2733,6 +4261,30 @@
         [
             "children:\"Terminal Command Auto Execution\"",
             "children:\"命令自动执行\""
+        ],
+        [
+            "value:a===rl.EAGER?\"Always Proceed\":a===rl.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\"",
+            "value:a===rl.EAGER?\"始终运行\":a===rl.PROCEED_IN_SANDBOX?\"在沙箱中运行\":\"请求审查\""
+        ],
+        [
+            "displayResolver:it=>it===rl.EAGER?\"Always Proceed\":it===rl.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\"",
+            "displayResolver:it=>it===rl.EAGER?\"始终运行\":it===rl.PROCEED_IN_SANDBOX?\"在沙箱中运行\":\"请求审查\""
+        ],
+        [
+            "return u===rl.EAGER?\"Always Proceed\":u===rl.OFF?\"Require Review\":\"Proceed in Sandbox\"",
+            "return u===rl.EAGER?\"始终运行\":u===rl.OFF?\"请求审查\":\"在沙箱中运行\""
+        ],
+        [
+            "resolveOptionToString:t=>{switch(t){case rl.EAGER:return\"Always Proceed\";case rl.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}}",
+            "resolveOptionToString:t=>{switch(t){case rl.EAGER:return\"始终运行\";case rl.OFF:return\"请求审查\";default:return\"在沙箱中运行\"}}"
+        ],
+        [
+            "resolveOptionToDescription:t=>{switch(t){case rl.EAGER:return\"Agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the Agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of an Agent executing an unsafe terminal command.\";case rl.OFF:return\"Agent always asks for confirmation before executing terminal commands (except those in the Allow list).\";default:return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"}}",
+            "resolveOptionToDescription:t=>{switch(t){case rl.EAGER:return\"智能体在执行终端命令前从不请求确认（拒绝清单中的命令除外）。这为智能体提供了最大程度的无干预长期操作能力，但同时也带来了智能体执行不安全终端命令的最高风险。\";case rl.OFF:return\"智能体在执行终端命令前总是请求确认（允许清单中的命令除外）。\";default:return\"如果命令在沙箱内运行，终端命令会自动执行。否则，它会请求审查。\"}}"
+        ],
+        [
+            "writeInLabel:\"No\",writeInPlaceholder:\"(tell the agent what to do instead)\"",
+            "writeInLabel:\"否\",writeInPlaceholder:\"（转而告知智能体该怎么做）\""
         ],
         [
             "children:\"To modify notification settings, open your operating system's system preferences.\"",
@@ -2815,8 +4367,16 @@
             "label:`可用 AI 额度: ${C??\"0\"}`"
         ],
         [
+            "label:`Available AI Credits: ${k??\"0\"}`",
+            "label:`可用 AI 额度: ${k??\"0\"}`"
+        ],
+        [
             "title:\"Editor Settings\"",
             "title:\"编辑器设置\""
+        ],
+        [
+            "children:\"Editor Settings\"",
+            "children:\"编辑器设置\""
         ],
         [
             "children:\"To modify editor settings, open Settings within the editor window.\"",
@@ -2868,19 +4428,19 @@
         ],
         [
             "description:\"When enabled, the agent will include default customizations, including default skills.\"",
-            "description:\"个性化定制\""
+            "description:\"启用后，智能体将包含默认自定义项，其中包括默认技能。\""
         ],
         [
             "children:\"No customizations found for this workspace.\"",
-            "children:\"个性化定制\""
+            "children:\"当前工作区未找到自定义项。\""
         ],
         [
             "children:\"The breakdown below shows token usage from customizations like skills, rules, and MCP. If the budget is exceeded, large customizations will be truncated automatically.\"",
-            "children:\"个性化定制\""
+            "children:\"下方明细显示技能、规则和 MCP 等自定义项的 Token 使用量。若超出预算，大型自定义项将被自动截断。\""
         ],
         [
             "description:\"Configure workspace-specific permissions, resources, and customizations.\"",
-            "description:\"个性化定制\""
+            "description:\"配置工作区专属的权限、资源和自定义项。\""
         ],
         [
             "children:\"Choose a predefined security preset for the agent. This controls terminal auto-execution policy, and file access policy.\"",
@@ -2927,8 +4487,8 @@
             "\"配置默认行为、技能预设和 MCP 服务器。\""
         ],
         [
-            "\"% of the customization budget is available.\"",
-            "\"的个性化定制预算额度可用。\""
+            "children:[d.toFixed(1),\"% of the customization budget is available.\"]",
+            "children:[\"可用个性化预算为 \",d.toFixed(1),\"%。\"]"
         ],
         [
             "\"You currently don't have any MCP Servers installed.\"",
@@ -2944,11 +4504,11 @@
         ],
         [
             "\"Manage project folders, agent settings, and permissions.\"",
-            "\"管理项目文件夹，\""
+            "\"管理项目文件夹、智能体设置和权限。\""
         ],
         [
             "\"Projects serve as your workspace where your agents work. Each project has its own file scope and permissions. \"",
-            "\"与权限。\""
+            "\"项目是智能体工作的工作区。每个项目都有独立的文件范围和权限。 \""
         ],
         [
             "children:\"Customize\"",
@@ -3288,7 +4848,7 @@
         ],
         [
             "children:\"No Custom Agents or Plugins\"",
-            "children:\"智能体列表\""
+            "children:\"暂无自定义智能体或插件\""
         ],
         [
             "label:\"New Agent Script\"",
@@ -3321,12 +4881,1468 @@
         [
             "children:\"No subagents\"",
             "children:\"暂无子智能体\""
+        ],
+        [
+            "\"Bug Report\"",
+            "\"缺陷报告\""
+        ],
+        [
+            "\"Feature Request\"",
+            "\"功能建议\""
+        ],
+        [
+            "label:\"Bug Report\"",
+            "label:\"缺陷报告\""
+        ],
+        [
+            "label:\"Feature Request\"",
+            "label:\"功能建议\""
+        ],
+        [
+            "title:\"Bug Report\"",
+            "title:\"缺陷报告\""
+        ],
+        [
+            "title:\"Feature Request\"",
+            "title:\"功能建议\""
+        ],
+        [
+            "children:\"Description\"",
+            "children:\"描述\""
+        ],
+        [
+            "\"Description\"",
+            "\"描述\""
+        ],
+        [
+            "\"Describe the feature you would like to see...\"",
+            "\"描述您希望看到的功能...\""
+        ],
+        [
+            "\"Describe your auth or billing issue...\"",
+            "\"描述您的身份验证或计费问题...\""
+        ],
+        [
+            "\"Enter your feedback here...\"",
+            "\"在此输入您的反馈...\""
+        ],
+        [
+            "\"Please describe the feature you'd like to see. The more detailed the requirements, the easier it will be for our team to incorporate your ideas. Some helpful information includes:\"",
+            "\"请详细描述您希望看到的功能。需求越详细，我们的团队就越容易采纳您的想法。一些有帮助的信息包括：\""
+        ],
+        [
+            "children:\"What is missing in your workflow\"",
+            "children:\"您的工作流中缺失了什么\""
+        ],
+        [
+            "children:\"What you would like to see to address this gap in your workflow\"",
+            "children:\"您希望看到什么来填补工作流中的这一空白\""
+        ],
+        [
+            "children:\"How this feature would help you and other users\"",
+            "children:\"该功能将如何帮助您和其他用户\""
+        ],
+        [
+            "\"Please describe your auth or billing issue. More details will help our support team resolve your issue quicker. Some helpful information includes:\"",
+            "\"请描述您的身份验证或计费问题。更多细节将帮助我们的支持团队更快地解决您的问题。一些有帮助的信息包括：\""
+        ],
+        [
+            "children:\"What quota or feature is being incorrectly limited\"",
+            "children:\"哪些额度或功能被错误地限制了\""
+        ],
+        [
+            "children:\"What functionality you expect your account tier to have available that is missing\"",
+            "children:\"您期望您的账户层级拥有哪些目前缺失的功能\""
+        ],
+        [
+            "\"For any feedback that does not fit into the above categories.\"",
+            "\"适用于不属于上述任何类别的其他反馈。\""
+        ],
+        [
+            "label:\"Send feedback as \"+e.email",
+            "label:\"以 \"+e.email+\" 身份发送反馈\""
+        ],
+        [
+            "\"Submit\"",
+            "\"提交\""
+        ],
+        [
+            "\"Submitting...\"",
+            "\"正在提交...\""
+        ],
+        [
+            "\"We recommend attaching logs. Attaching logs will help the Antigravity team act on and prioritize your feedback.\"",
+            "\"我们建议附带日志。附带日志将有助于反重力团队处理您的反馈并安排优先级。\""
+        ],
+        [
+            "children:\"Attaching logs requires an email address\"",
+            "children:\"附带日志需要提供电子邮件地址\""
+        ],
+        [
+            "\"Thank you! Your feedback has been submitted successfully.\"",
+            "\"感谢您！您的反馈已成功提交。\""
+        ],
+        [
+            "\"An error occurred while submitting your feedback. Please try again.\"",
+            "\"提交您的反馈时发生错误。请重试。\""
+        ],
+        [
+            "title:`Build with ${e} Plugins`",
+            "title:`基于 ${e} 插件构建`"
+        ],
+        [
+            "children:[\"There are currently no Build with \",e,\" plugins available.\"]",
+            "children:[\"当前没有可用的基于 \",e,\" 插件。\"]"
+        ],
+        [
+            "children:[\"Plugins are packaged collections of skills and MCPs to help the Agent\",\" \",a?`in ${a} `:\"\",\"work with Google developer products. You can always change your choices in Settings.\"]",
+            "children:[\"插件是技能和 MCP 的打包集合，用于帮助智能体\",\" \",a?`在 ${a} 中 `:\"\",\"协同 Google 开发者产品工作。您随时可以在设置中更改您的选择。\"]"
+        ],
+        [
+            "children:[\"Plugins are packaged collections of skills and MCPs to help the Agent in \",e,\" work with Google developer products. You can always change your choices in Settings.\"]",
+            "children:[\"插件是技能和 MCP 的打包集合，用于帮助 \",e,\" 中的智能体协同 Google 开发者产品工作。您随时可以在设置中更改您的选择。\"]"
+        ],
+        [
+            "children:\"No plugins available.\"",
+            "children:\"暂无可用插件。\""
+        ],
+        [
+            "title:\"Plugin Operation Error:\"",
+            "title:\"插件操作错误：\""
+        ],
+        [
+            "children:G?\"Deleting...\":\"Delete\"",
+            "children:G?\"正在删除...\":\"删除\""
+        ],
+        [
+            "children:G?\"Downloading...\":\"Download\"",
+            "children:G?\"正在下载...\":\"下载\""
+        ],
+        [
+            "children:x.plugin?.description||\"No description available.\"",
+            "children:x.plugin?.description||\"暂无描述。\""
+        ],
+        [
+            "m(\"span\",{className:\"text-sm font-medium\",children:x.plugin?.name||D}),m(\"span\",{className:\"text-xs text-muted-foreground mt-0.5 line-clamp-2\",children:x.plugin?.description||\"No description available.\"})",
+            "m(\"span\",{className:\"text-sm font-medium\",children:({\"Modern Web Guidance\":\"现代 Web 指南\",\"Google Antigravity SDK\":\"Google 反重力 SDK\",\"Science\":\"科学研究\",\"Chrome DevTools\":\"Chrome 开发者工具\",\"Dart and Flutter\":\"Dart 与 Flutter\",\"Google Maps Platform\":\"Google 地图平台\"}[x.plugin?.name]||x.plugin?.name||D)}),m(\"span\",{className:\"text-xs text-muted-foreground mt-0.5 line-clamp-2\",children:({\"Core tools and knowledge required to develop for Android\":\"开发 Android 所需的核心工具与知识\",\"Keep your coding agent up to date with the latest web best practices.\":\"让您的编码智能体紧跟最新的 Web 最佳实践。\",\"Using the Antigravity Python SDK to build AI agents\":\"使用反重力 Python SDK 构建 AI 智能体\",\"Curated collection of agent skills for science.\":\"为科学研究精心挑选的智能体技能集。\",\"Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.\":\"利用 Firebase 的后端、AI 和运营基础设施，原型设计、构建和运行用户喜爱的现代化应用。\",\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\":\"使用 Chrome DevTools 和 Puppeteer 在 Chrome 中实现可靠的自动化、深度调试和性能分析\",\"Skills providing tailored instructions for happy path Dart and Flutter development workflows.\":\"提供针对 Dart 和 Flutter 常用开发流程的定制化说明。\",\"Build and prototype location-aware applications with Google Maps Platform. Integrate interactive maps, search and inspect Places details, calculate optimal routes.\":\"构建并原型设计支持位置感知的应用。集成交互式地图、搜索和查看地点详情，并计算最优路线。\"}[x.plugin?.description]||x.plugin?.description||\"暂无描述。\")})"
+        ],
+        [
+            "\"Get notified when the agent needs your attention or completes a task.\"",
+            "\"当智能体需要您的注意或完成任务时获得通知。\""
+        ],
+        [
+            "\"Automatic Check for Updates\"",
+            "\"自动检查更新\""
+        ],
+        [
+            "\"When enabled, you will be automatically prompted to restart the app when there is a new update available. When disabled, you can check for updates manually from the app menu.\"",
+            "\"启用后，如有新版本可用，系统会自动提示您重启应用。禁用后，您仍可从应用菜单手动检查更新。\""
+        ],
+        [
+            "\"The browser subagent can be invoked by typing /browser in the conversation input box.\"",
+            "\"您可以通过在对话输入框中输入 /browser 来调用浏览器子智能体。\""
+        ],
+        [
+            "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
+            "\"需要对工作区文件夹外的所有终端命令和文件访问进行人工审查。\""
+        ],
+        [
+            "\"All terminal commands require review. The agent can read or write to any file in the machine.\"",
+            "\"所有终端命令均需审查。智能体可以读写机器上的任意文件。\""
+        ],
+        [
+            "\"Disables all safety barriers for maximal iteration velocity.\"",
+            "\"禁用所有安全屏障以获得最大迭代速度。\""
+        ],
+        [
+            "\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+            "\"适用于以安全为重点的典型开发。它通过要求对项目目录外的所有终端命令和文件进行人工批准，将安全性置于速度之上。\""
+        ],
+        [
+            "\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+            "\"适用于需要访问整机文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有拟执行的终端命令在运行前均需人工审查和批准。\""
+        ],
+        [
+            "\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+            "\"一种禁用所有安全屏障的高风险模式。智能体在拥有完全系统访问权限下运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+        ],
+        [
+            "\"Model must be available on the Gemini API and use the gemini-api scheme.\"",
+            "\"模型必须在 Gemini API 上可用，且使用 gemini-api 方案。\""
+        ],
+        [
+            "\"Select a model using the model selector in the input box\"",
+            "\"请使用输入框中的模型选择器来选择模型\""
+        ],
+        [
+            "\"Your quota for this model is running low.\"",
+            "\"您此模型的配额已不多。\""
+        ],
+        [
+            "\"Experimental model. Click to provide feedback or opt out.\"",
+            "\"实验性模型。点击以提供反馈或选择退出。\""
+        ],
+        [
+            "\"Confirm the command is safe to run outside of the sandbox with full network and disk access.\"",
+            "\"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。\""
+        ],
+        [
+            "\"To use browser tools, you need to enable remote debugging:\"",
+            "\"要使用浏览器工具，您需要启用远程调试：\""
+        ],
+        [
+            "\"Installing...\"",
+            "\"正在安装...\""
+        ],
+        [
+            "\"This skill is installed in your workspace\"",
+            "\"此技能已安装在您的工作区\""
+        ],
+        [
+            "\"Would you like to grant the agent access to google drive?\"",
+            "\"您是否想授予智能体访问 Google 云端硬盘的权限？\""
+        ],
+        [
+            "\"No agent client available to start conversation\"",
+            "\"没有可用的智能体客户端来启动对话\""
+        ],
+        [
+            "\"A new workspace will be created for you when you start a conversation\"",
+            "\"当您开始对话时，将为您创建一个新的工作区\""
+        ],
+        [
+            "\"Create or select a CitC workspace to use in this conversation\"",
+            "\"创建或选择一个要在当前对话中使用的 CitC 工作区\""
+        ],
+        [
+            "\"This workspace no longer exists. You cannot send messages.\"",
+            "\"此工作区已不存在。您无法发送消息。\""
+        ],
+        [
+            "\"Clone current workspace into a new independent workspace\"",
+            "\"克隆当前工作区为一个新的独立工作区\""
+        ],
+        [
+            "\"Workspaces are not available for this project\"",
+            "\"该项目无可用工作区\""
+        ],
+        [
+            "\"Overwrites changes in the target workspace.\"",
+            "\"覆盖目标工作区中的更改。\""
+        ],
+        [
+            "\"Undo changes up to this point\"",
+            "\"撤销到此处之前的更改\""
+        ],
+        [
+            "\"MCP Error\"",
+            "\"MCP 错误\""
+        ],
+        [
+            "\"Are you sure you want to delete this conversation? This action cannot be undone.\"",
+            "\"确定要删除此对话吗？此操作无法撤销。\""
+        ],
+        [
+            "\"Your model does not support this media. Please select a different model to send this message, or remove the media.\"",
+            "\"您的模型不支持此媒体类型。请选择其他模型发送此消息，或移除该媒体文件。\""
+        ],
+        [
+            "\"Cancel the current battle mode session and return to the main conversation without applying any changes.\"",
+            "\"取消当前对战模式会话，返回主对话且不应用任何更改。\""
+        ],
+        [
+            "\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\"",
+            "\"不支持此 Google Cloud 项目。请输入其他项目或使用其他账号登录。\""
+        ],
+        [
+            "\"DevTools port is still closed. Please make sure Chrome is running with remote debugging enabled.\"",
+            "\"DevTools 端口仍未打开。请确保 Chrome 已启动并开启了远程调试。\""
+        ],
+        [
+            "\"When debug mode is on, you can see additional information about each steps in the conversation.\"",
+            "\"当调试模式开启时，您可以查看对话中每个步骤的附加信息。\""
+        ],
+        [
+            "\"Copy Path\"",
+            "\"复制路径\""
+        ],
+        [
+            "\"Copy Conversation Name\"",
+            "\"复制会话名称\""
+        ],
+        [
+            "\"Copy Conversation ID\"",
+            "\"复制会话 ID\""
+        ],
+        [
+            "\"Copy Workspace Name\"",
+            "\"复制工作区名称\""
+        ],
+        [
+            "\"Copy Project Name\"",
+            "\"复制项目名称\""
+        ],
+        [
+            "\"No background tasks\"",
+            "\"没有后台任务\""
+        ],
+        [
+            "\"Ran command\"",
+            "\"已运行命令\""
+        ],
+        [
+            "\"Authenticating...\"",
+            "\"正在验证...\""
+        ],
+        [
+            "\"There was an error with your authentication. To log in, click \"",
+            "\"身份验证出现错误。如需登录，请点击 \""
+        ],
+        [
+            "action:{label:\"here\",onClick:t}",
+            "action:{label:\"这里\",onClick:t}"
+        ],
+        [
+            "\"To use the agent, please login \"",
+            "\"要使用智能体，请登录 \""
+        ],
+        [
+            "\"Log in to use the agent\"",
+            "\"登录后使用智能体\""
+        ],
+        [
+            "\"Hide breakdown\"",
+            "\"隐藏分解项\""
+        ],
+        [
+            "\"Hide tools\"",
+            "\"隐藏工具\""
+        ],
+        [
+            "\"Open IDE\"",
+            "\"打开 IDE\""
+        ],
+        [
+            "\"New Conversation in Project\"",
+            "\"在此项目中新建对话\""
+        ],
+        [
+            "\"Archive Conversation\"",
+            "\"归档会话\""
+        ],
+        [
+            "\"Create project with existing folder(s).\"",
+            "\"从现有文件夹创建项目。\""
+        ],
+        [
+            "\"Instantly create a new project and folder to start building.\"",
+            "\"立即创建新项目和文件夹以开始构建。\""
+        ],
+        [
+            "\"New standalone conversation, outside of projects.\"",
+            "\"新建独立对话，不属于任何项目。\""
+        ],
+        [
+            "\"Finalizing...\"",
+            "\"正在收尾...\""
+        ],
+        [
+            "\"Record Audio\"",
+            "\"录制语音\""
+        ],
+        [
+            "\"Record voice memo\"",
+            "\"录制语音备忘\""
+        ],
+        [
+            "\"See less\"",
+            "\"收起\""
+        ],
+        [
+            "\"Install Antigravity IDE to run and edit your workspace scripts.\"",
+            "\"安装 Antigravity IDE 以运行和编辑您的工作区脚本。\""
+        ],
+        [
+            "\"No model specified for Battle Mode, falling back to use current selected model\"",
+            "\"未为对战模式指定模型，正在回退到当前选定的模型\""
+        ],
+        [
+            "\"The conversation was compacted to fit within the context window.\"",
+            "\"对话已进行压缩以适应上下文窗口。\""
+        ],
+        [
+            "\"The conversation was compacted while generating this response.\"",
+            "\"在生成此响应时，对话已被压缩。\""
+        ],
+        [
+            "\"You can prompt the model to try again or start a new conversation if the error persists.\"",
+            "\"如果错误持续存在，您可以提示模型重试，或开始新的对话。\""
+        ],
+        [
+            "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
+            "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "children:[\"Error ID: \",C]",
+            "children:[\"错误 ID：\",C]"
+        ],
+        [
+            "\"No internet. Agent features may not work.\"",
+            "\"无网络连接。智能体功能可能无法正常工作。\""
+        ],
+        [
+            "\"Copy Content\"",
+            "\"复制内容\""
+        ],
+        [
+            "\"Next match (Enter)\"",
+            "\"下一个匹配项 (Enter)\""
+        ],
+        [
+            "\"Previous match (Shift+Enter)\"",
+            "\"上一个匹配项 (Shift+Enter)\""
+        ],
+        [
+            "\"Collapse All\"",
+            "\"全部折叠\""
+        ],
+        [
+            "\"Expand All\"",
+            "\"全部展开\""
+        ],
+        [
+            "\"View Split Diff\"",
+            "\"查看分栏对比\""
+        ],
+        [
+            "\"View Diff\"",
+            "\"查看差异\""
+        ],
+        [
+            "\"Select Environment\"",
+            "\"选择环境\""
+        ],
+        [
+            "\"Message input\"",
+            "\"消息输入框\""
+        ],
+        [
+            "\"Untitled Conversation\"",
+            "\"未命名对话\""
+        ],
+        [
+            "\"Enter scheduled task name...\"",
+            "\"输入计划任务名称...\""
+        ],
+        [
+            "\"Enter a prompt for the agent to run...\"",
+            "\"输入智能体要执行的提示词...\""
+        ],
+        [
+            "\"All scheduled tasks run as Flash.\"",
+            "\"所有计划任务均以 Flash 模型运行。\""
+        ],
+        [
+            "\"Restore Conversation\"",
+            "\"恢复会话\""
+        ],
+        [
+            "\"Conversation archived\"",
+            "\"会话已归档\""
+        ],
+        [
+            "\"No artifacts generated\"",
+            "\"未生成交付件\""
+        ],
+        [
+            "\"Ask a quick question without interrupting the main conversation.\"",
+            "\"在不中断主对话的情况下快速提问。\""
+        ],
+        [
+            "\"Sign in with a different account\"",
+            "\"使用其他账号登录\""
+        ],
+        [
+            "\"Mark as Unread\"",
+            "\"标记为未读\""
+        ],
+        [
+            "\"Mark as Read\"",
+            "\"标记为已读\""
+        ],
+        [
+            "\"Good response\"",
+            "\"回答有帮助\""
+        ],
+        [
+            "\"Bad response\"",
+            "\"回答无帮助\""
+        ],
+        [
+            "\"Submit (Enter)\"",
+            "\"提交 (Enter)\""
+        ],
+        [
+            "\"Working...\"",
+            "\"正在运行...\""
+        ],
+        [
+            "\"Cancel (Ctrl+D)\"",
+            "\"取消 (Ctrl+D)\""
+        ],
+        [
+            "case i$.CREATE:return m(\"span\",{className:\"text-green-500 text-sm\",children:\"Create\"});case i$.DELETE:return m(\"span\",{className:\"text-red-500 text-sm\",children:\"Delete\"});case i$.MODIFY:return r?m(Wcn,{unifiedDiff:e.diff}):m(\"span\",{className:\"text-yellow-600 text-sm\",children:\"Modified\"});",
+            "case i$.CREATE:return m(\"span\",{className:\"text-green-500 text-sm\",children:\"创建\"});case i$.DELETE:return m(\"span\",{className:\"text-red-500 text-sm\",children:\"删除\"});case i$.MODIFY:return r?m(Wcn,{unifiedDiff:e.diff}):m(\"span\",{className:\"text-yellow-600 text-sm\",children:\"已修改\"});"
+        ],
+        [
+            "children:\"View Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "aria-label:`View Diff for ${n}`",
+            "aria-label:`查看 ${n} 的差异`"
+        ],
+        [
+            "\"This undo action will not make any code changes.\"",
+            "\"此撤销操作将不会对代码进行任何更改。\""
+        ],
+        [
+            "\"Confirming this undo action will make the following changes:\"",
+            "\"确认此撤销操作将进行以下更改：\""
+        ],
+        [
+            "There was an error determining the code changes that this undo action will make: ",
+            "确定此撤销操作将要做出的代码更改时出错："
+        ],
+        [
+            "Z9i=({setShowModal:e,onConfirm:t})=>m(\"div\",{className:\"flex items-center justify-end pt-3\",children:m(\"div\",{className:\"flex items-center gap-4\",children:[m(dm,{onClick:()=>e(!1),children:\"Cancel\"}),m(uo,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"Confirm\",m(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})",
+            "Z9i=({setShowModal:e,onConfirm:t})=>m(\"div\",{className:\"flex items-center justify-end pt-3\",children:m(\"div\",{className:\"flex items-center gap-4\",children:[m(dm,{onClick:()=>e(!1),children:\"取消\"}),m(uo,{className:\"flex items-center gap-1.5\",onClick:()=>{e(!1),t()},children:[\"确认\",m(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",children:\"\\u21B5\"})]})]})})"
+        ],
+        [
+            "title:\"Confirm Undo\"",
+            "title:\"确认撤销\""
+        ],
+        [
+            "description:\"Terminal commands the agent can execute.\"",
+            "description:\"智能体可以执行的终端命令。\""
+        ],
+        [
+            "placeholder:\"Enter command (e.g., git, blaze)...\"",
+            "placeholder:\"输入命令（例如：git、blaze）...\""
+        ],
+        [
+            "description:\"Commands the agent can run outside the sandbox.\"",
+            "description:\"智能体可以在沙箱外运行的命令。\""
+        ],
+        [
+            "description:\"Terminal commands the agent can execute in this workspace.\"",
+            "description:\"智能体在此工作区中可以执行的终端命令。\""
+        ],
+        [
+            "description:\"Commands the agent can run outside the sandbox in this workspace.\"",
+            "description:\"智能体在此工作区中可以在沙箱外运行的命令。\""
+        ],
+        [
+            "displayResolver:x=>x",
+            "displayResolver:x=>x.toLowerCase()===\"allow\"?\"允许\":x.toLowerCase()===\"ask\"?\"询问\":x.toLowerCase()===\"deny\"?\"拒绝\":x"
+        ],
+        [
+            "displayResolver:g=>g===\"allow\"?\"允许\":g===\"ask\"?\"询问\":\"拒绝\"",
+            "displayResolver:g=>g.toLowerCase()===\"allow\"?\"允许\":g.toLowerCase()===\"ask\"?\"询问\":\"拒绝\""
+        ],
+        [
+            "description:\"When enabled, \\'Explain and Fix\\' actions will continue in the current conversation instead of starting a new one.\"",
+            "description:\"启用后，\\'解释并修复\\'操作将在当前对话中继续，而不是开始新对话。\""
+        ],
+        [
+            "description:\"When enabled, 'Explain and Fix' actions will continue in the current conversation instead of starting a new one.\"",
+            "description:\"启用后，‘解释并修复’操作将在当前对话中继续，而不是开启新对话。\""
+        ],
+        [
+            "children:\"Planning\"",
+            "children:\"规划\""
+        ],
+        [
+            "label:\"Review Policy\"",
+            "label:\"评审策略\""
+        ],
+        [
+            "children:[\"Submit comment\",n.length<=1?\"\":\"s\"]",
+            "children:\"提交评论\""
+        ],
+        [
+            "children:[\"Review \",n.length,\" comment\",n.length===1?\"\":\"s\"]",
+            "children:[\"评论 \",n.length,\" 条\"]"
+        ],
+        [
+            "children:\"Select text in the artifact to add a comment\"",
+            "children:\"选择交付件中的文本以添加评论\""
+        ],
+        [
+            "children:[\"Proceed\",n.length>0&&",
+            "children:[\"继续\",n.length>0&&"
+        ],
+        [
+            "content:\"Copy to clipboard\"",
+            "content:\"复制到剪贴板\""
+        ],
+        [
+            "content:\"Export artifact\"",
+            "content:\"导出交付件\""
+        ],
+        [
+            "content:\"View conversation\"",
+            "content:\"查看对话\""
+        ],
+        [
+            "children:\"Accept all\"",
+            "children:\"全部接受\""
+        ],
+        [
+            "children:\"Error loading Browser recording\"",
+            "children:\"加载浏览器录制时出错\""
+        ],
+        [
+            "children:\"Loading Browser recording...\"",
+            "children:\"正在加载浏览器录制...\""
+        ],
+        [
+            "children:\"View could not be opened\"",
+            "children:\"无法打开视图\""
+        ],
+        [
+            "n6i=\"Add a message...\",a6i=\"Add an optional message, \\u23CE to submit comments\"",
+            "n6i=\"添加消息...\",a6i=\"添加可选消息，\\u23CE 提交评论\""
+        ],
+        [
+            "children:[\"Review\",f>0&&",
+            "children:[\"评审\",f>0&&"
+        ],
+        [
+            "J=Ve(()=>n.length===0?\"Proceed with implementation plan\":`Proceed with implementation plan and ${n.length} comment${n.length===1?\"\":\"s\"}`,[n.length])",
+            "J=Ve(()=>n.length===0?\"继续执行实施计划\":`继续执行实施计划，并附带 ${n.length} 条评论`,[n.length])"
+        ],
+        [
+            "children:g?\"See less\":`See all (${t})`",
+            "children:g?\"收起\":`查看全部（${t}）`"
+        ],
+        [
+            "children:\"Pending messages\"",
+            "children:\"待发送消息\""
+        ],
+        [
+            "children:\"Messages can be sent while the agent is still working. Your message will be queued and inserted at the next available break in reasoning.\"",
+            "children:\"智能体仍在工作时也可以发送消息。您的消息会排队，并在下一次可用的推理间隙插入。\""
+        ],
+        [
+            "message:\"Failed to archive environment\"",
+            "message:\"归档环境失败\""
+        ],
+        [
+            "message:\"Failed to rename conversation\"",
+            "message:\"重命名会话失败\""
+        ],
+        [
+            "message:\"Failed to delete conversation\"",
+            "message:\"删除会话失败\""
+        ],
+        [
+            "message:\"Failed to stop conversation\"",
+            "message:\"停止会话失败\""
+        ],
+        [
+            "\"Failed to delete worktree\"",
+            "\"删除工作树失败\""
+        ],
+        [
+            "message:\"Failed to update scheduled task\"",
+            "message:\"更新计划任务失败\""
+        ],
+        [
+            "message:\"Failed to create scheduled task.\"",
+            "message:\"创建计划任务失败。\""
+        ],
+        [
+            "message:\"Failed to delete scheduled task.\"",
+            "message:\"删除计划任务失败。\""
+        ],
+        [
+            "title:\"Failed to start conversation\"",
+            "title:\"启动会话失败\""
+        ],
+        [
+            "title:\"Failed to start Best of N mode\"",
+            "title:\"启动 Best of N 模式失败\""
+        ],
+        [
+            "title:\"Failed to create worktree\"",
+            "title:\"创建工作树失败\""
+        ],
+        [
+            "title:\"Failed to create CitC clone workspace\"",
+            "title:\"创建 CitC 克隆工作区失败\""
+        ],
+        [
+            "\"Failed to move changes\"",
+            "\"移动更改失败\""
+        ],
+        [
+            "children:\"Failed to read file content\"",
+            "children:\"读取文件内容失败\""
+        ],
+        [
+            "message:\"Too many requests, please try again in a bit!\"",
+            "message:\"请求过多，请稍后再试！\""
+        ],
+        [
+            "children:\"Thinking...\"",
+            "children:\"正在思考...\""
+        ],
+        [
+            "title:\"Full Error\"",
+            "title:\"完整错误\""
+        ],
+        [
+            "children:\"Error rendering playback\"",
+            "children:\"渲染回放时出错\""
+        ],
+        [
+            "children:\"Denied Sites\"",
+            "children:\"被拒绝的网站\""
+        ],
+        [
+            "children:\"The agent was prevented from accessing some sites\"",
+            "children:\"智能体已被阻止访问某些网站\""
+        ],
+        [
+            "children:\"Fetched network request for page.\"",
+            "children:\"已获取页面的网络请求。\""
+        ],
+        [
+            "children:\"View network request\"",
+            "children:\"查看网络请求\""
+        ],
+        [
+            "children:\"Fetched network requests for page.\"",
+            "children:\"已获取页面的网络请求列表。\""
+        ],
+        [
+            "children:\"View network requests\"",
+            "children:\"查看网络请求列表\""
+        ],
+        [
+            "children:\"Google Drive Access\"",
+            "children:\"Google Drive 访问权限\""
+        ],
+        [
+            "children:\"Encountered and error while running the sidecar.\"",
+            "children:\"运行 Sidecar 时遇到错误。\""
+        ],
+        [
+            "children:\"Sidecar view does not exist.\"",
+            "children:\"Sidecar 视图不存在。\""
+        ],
+        [
+            "children:\"Needs Attention\"",
+            "children:\"需要注意\""
+        ],
+        [
+            "children:\"Cannot send message to subagent.\"",
+            "children:\"无法向子智能体发送消息。\""
+        ],
+        [
+            "children:\"Blocked, needs input\"",
+            "children:\"已阻塞，需要输入\""
+        ],
+        [
+            "children:\"No active terminals\"",
+            "children:\"没有活动终端\""
+        ],
+        [
+            "content:\"Open Terminal\"",
+            "content:\"打开终端\""
+        ],
+        [
+            "children:\"Sidecar feature is not available.\"",
+            "children:\"Sidecar 功能不可用。\""
+        ],
+        [
+            "children:\"Execution Command\"",
+            "children:\"执行命令\""
+        ],
+        [
+            "\"Failed to approve execution\"",
+            "\"批准执行失败\""
+        ],
+        [
+            "\"Failed to reject execution\"",
+            "\"拒绝执行失败\""
+        ],
+        [
+            "\"Failed to send command input\"",
+            "\"发送命令输入失败\""
+        ],
+        [
+            "children:\"Authorization Required\"",
+            "children:\"需要授权\""
+        ],
+        [
+            "children:\"No quota information available.\"",
+            "children:\"没有可用的配额信息。\""
+        ],
+        [
+            "placeholder:\"Search MCP servers by name\"",
+            "placeholder:\"按名称搜索 MCP 服务器\""
+        ],
+        [
+            "\"aria-label\":\"Clear search\"",
+            "\"aria-label\":\"清除搜索\""
+        ],
+        [
+            "\"aria-label\":\"Dismiss error\"",
+            "\"aria-label\":\"关闭错误提示\""
+        ],
+        [
+            "children:['No MCP servers found for \"',D,'\"']",
+            "children:['未找到匹配的 MCP 服务器：“',D,'”']"
+        ],
+        [
+            "children:\"Transpilation Error:\"",
+            "children:\"转译错误：\""
+        ],
+        [
+            "children:\"Access\"",
+            "children:\"访问权限\""
+        ],
+        [
+            "label:\"Errors\"",
+            "label:\"错误\""
+        ],
+        [
+            "title:\"Quota\"",
+            "title:\"配额\""
+        ],
+        [
+            "title:\"Error fetching MCP prompt\"",
+            "title:\"获取 MCP 提示词时出错\""
+        ],
+        [
+            "title:\"Side Question Instructions\"",
+            "title:\"侧边问题说明\""
+        ],
+        [
+            "label:\"Creating Sidecar\"",
+            "label:\"正在创建 Sidecar\""
+        ],
+        [
+            "children:\"Error: No artifact URI provided in URL parameters.\"",
+            "children:\"错误：URL 参数中未提供交付件 URI。\""
+        ],
+        [
+            "title:\"Baseline model quota reached\"",
+            "title:\"已达到基础模型配额上限\""
+        ],
+        [
+            "children:\"Error\"",
+            "children:\"错误\""
+        ],
+        [
+            "title:\"Failed to delete scheduled task\"",
+            "title:\"删除计划任务失败\""
+        ],
+        [
+            "label:\"Error\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Invalid auth token\"",
+            "description:\"身份验证令牌无效\""
+        ],
+        [
+            "description:\"Server errored internally\"",
+            "description:\"服务器内部出错\""
+        ],
+        [
+            "children:\"Artifacts are files the agent creates during a conversation to help perform longer running tasks and allow the user to provide high-level feedback. Click to open in editor.\"",
+            "children:\"交付件是智能体在对话过程中创建的文件，用于辅助执行较长任务，并允许用户提供高层级反馈。点击可在编辑器中打开。\""
+        ],
+        [
+            "title:\"Permissions\"",
+            "title:\"权限\""
+        ],
+        [
+            "label:\"Document Access\"",
+            "label:\"文档访问权限\""
+        ],
+        [
+            "description:\"Permissions for specific Google Drive documents\"",
+            "description:\"特定 Google Drive 文档的权限\""
+        ],
+        [
+            "description:\"Gives the agent permission to create and upload documents to Google Drive.\"",
+            "description:\"授予智能体创建并上传文档到 Google Drive 的权限。\""
+        ],
+        [
+            "description:\"Gives the agent permission to search through Google Drive. The agent will only see file titles, not file contents.\"",
+            "description:\"授予智能体搜索 Google Drive 的权限。智能体只能看到文件标题，不能看到文件内容。\""
+        ],
+        [
+            "title:\"Other Misc Permissions\"",
+            "title:\"其他杂项权限\""
+        ],
+        [
+            "title:\"Access\"",
+            "title:\"访问权限\""
+        ],
+        [
+            "children:\"Login\"",
+            "children:\"登录\""
+        ],
+        [
+            "description:\"Configure Google Drive access permissions.\"",
+            "description:\"配置 Google Drive 访问权限。\""
+        ],
+        [
+            "title:\"Skills Configuration Error:\"",
+            "title:\"技能配置错误：\""
+        ],
+        [
+            "children:\"We opened a popup for you to authorize adding the bot to your chat. Please copy the code from it and paste it below:\"",
+            "children:\"我们已打开一个弹窗，用于授权将机器人添加到您的聊天中。请复制其中的代码并粘贴到下方：\""
+        ],
+        [
+            "message:\"Failed to save project\"",
+            "message:\"保存项目失败\""
+        ],
+        [
+            "title:\"Workspace Command Access\"",
+            "title:\"工作区命令访问权限\""
+        ],
+        [
+            "title:\"Workspace Web Access\"",
+            "title:\"工作区网页访问权限\""
+        ],
+        [
+            "message:\"Failed to push update\"",
+            "message:\"推送更新失败\""
+        ],
+        [
+            "description:\"When enabled, enforces settings that prevent the agent from autonomously running targeted exploits and requires human review for all agent actions. Visit antigravity.google/docs/strict-mode for details.\"",
+            "description:\"启用后，会强制使用相关设置，防止智能体自主运行有针对性的漏洞利用，并要求人工审查所有智能体操作。详情请访问 antigravity.google/docs/strict-mode。\""
+        ],
+        [
+            "children:\"Install IDE\"",
+            "children:\"安装 IDE\""
+        ],
+        [
+            "children:\"Open in Antigravity IDE\"",
+            "children:\"在 Antigravity IDE 中打开\""
+        ],
+        [
+            "content:\"Delete Permanently\"",
+            "content:\"永久删除\""
+        ],
+        [
+            "content:\"Edit Conversation Title\"",
+            "content:\"编辑会话标题\""
+        ],
+        [
+            "children:\"View plans\"",
+            "children:\"查看订阅计划\""
+        ],
+        [
+            "dialogTitle:\"Export Artifact\"",
+            "dialogTitle:\"导出交付件\""
+        ],
+        [
+            "tooltip:u?\"Saved!\":\"Export Artifact\"",
+            "tooltip:u?\"已保存！\":\"导出交付件\""
+        ],
+        [
+            "children:\"Select Project\"",
+            "children:\"选择项目\""
+        ],
+        [
+            "G?.project?.name??\"Select Project\"",
+            "G?.project?.name??\"选择项目\""
+        ],
+        [
+            "children:e.config?.description||\"Command execution\"",
+            "children:e.config?.description||\"命令执行\""
+        ],
+        [
+            "children:\"No message prompts available\"",
+            "children:\"无消息提示可用\""
+        ],
+        [
+            "children:\"No folders added yet.\"",
+            "children:\"尚未添加文件夹。\""
+        ],
+        [
+            "children:[\"This will permanently delete \",m(\"strong\",{children:t}),\" and\",\" \",m(\"strong\",{children:a===1?\"1 active conversation\":`${a} active conversations`}),\" \",\"and\",\" \",m(\"strong\",{children:i===1?\"1 archived conversation\":`${i} archived conversations`}),\" \",\"within it. This action cannot be undone.\"]",
+            "children:[\"这将永久删除 \",m(\"strong\",{children:t}),\"，其中包含 \",m(\"strong\",{children:a===1?\"1 个活跃对话\":`${a} 个活跃对话`}),\" 和 \",m(\"strong\",{children:i===1?\"1 个已归档对话\":`${i} 个已归档对话`}),\"。此操作无法撤销。\"]"
+        ],
+        [
+            "children:V?\"Hide breakdown\":`Show ${I.length} breakdown${I.length===1?\"\":\"s\"}`",
+            "children:V?\"隐藏分解项\":`显示 ${I.length} 项明细`"
+        ],
+        [
+            "children:\"Copy path\"",
+            "children:\"复制路径\""
         ]
     ],
     "workbench": [
         [
-            "\"Open {0} User Settings\"",
-            "\"打开 {0} 用户设置\""
+            "function _pn(t,e){",
+            "function _agZhWorkbenchModelText(t){if(typeof t!==\"string\")return t;return{\"Fast\":\"快速\",\"Limited time\":\"限时\",\"Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.\":\"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。您可以升级到 Google AI Pro 或更高版本以获得更高速率限制。\"}[t]||t}function _pn(t,e){"
+        ],
+        [
+            "children:t.tagTitle",
+            "children:_agZhWorkbenchModelText(t.tagTitle)"
+        ],
+        [
+            "children:t.tagDescription",
+            "children:_agZhWorkbenchModelText(t.tagDescription)"
+        ],
+        [
+            "children:t.userTier.upgradeSubscriptionText",
+            "children:_agZhWorkbenchModelText(t.userTier.upgradeSubscriptionText)"
+        ],
+        [
+            "C(\"div\",{className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:\"Model\"})",
+            "C(\"div\",{className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:\"模型\"})"
+        ],
+        [
+            "children:l?\"Best of N Models\":\"Model\"",
+            "children:l?\"Best of N 模型\":\"模型\""
+        ],
+        [
+            "v.textContent=\"Manage MCP servers\"",
+            "v.textContent=\"管理 MCP 服务器\""
+        ],
+        [
+            "E.textContent=\"View raw config\"",
+            "E.textContent=\"查看原始配置\""
+        ],
+        [
+            "o.textContent=\"Configure\"",
+            "o.textContent=\"配置\""
+        ],
+        [
+            "n.textContent=\"Refresh\"",
+            "n.textContent=\"刷新\""
+        ],
+        [
+            "this._refreshButtonText.textContent=\"Refresh\"",
+            "this._refreshButtonText.textContent=\"刷新\""
+        ],
+        [
+            "this._refreshButtonText.textContent=\"Refreshing...\"",
+            "this._refreshButtonText.textContent=\"正在刷新...\""
+        ],
+        [
+            "this._installButtonText.textContent=\"Enabled\"",
+            "this._installButtonText.textContent=\"已启用\""
+        ],
+        [
+            "this._totalToolCount.textContent=`${n} tools`",
+            "this._totalToolCount.textContent=`${n} 个工具`"
+        ],
+        [
+            "content:\"New Conversation in Workspace\"",
+            "content:\"在工作区中新建对话\""
+        ],
+        [
+            "title:\"Agent Edits\"",
+            "title:\"智能体编辑\""
+        ],
+        [
+            "content:\"Stop Execution\"",
+            "content:\"停止执行\""
+        ],
+        [
+            "content:\"Stop Subagent\"",
+            "content:\"停止子智能体\""
+        ],
+        [
+            "label:\"Ask Agent for Help\"",
+            "label:\"请求智能体协助\""
+        ],
+        [
+            "children:\"Send Feedback\"",
+            "children:\"发送反馈\""
+        ],
+        [
+            "label:\"Find in conversation\"",
+            "label:\"在对话中查找\""
+        ],
+        [
+            "label:\"Archive this conversation\"",
+            "label:\"归档此对话\""
+        ],
+        [
+            "title:\"Close split view and go to forked conversation\"",
+            "title:\"关闭分屏视图并转到分支对话\""
+        ],
+        [
+            "label:\"Start fresh\"",
+            "label:\"重新开始\""
+        ],
+        [
+            "children:\"Back to parent agent\"",
+            "children:\"返回父智能体\""
+        ],
+        [
+            "children:\"Best of N mode is not available\"",
+            "children:\"Best of N 模式不可用\""
+        ],
+        [
+            "label:\"Best-of-N Ended\"",
+            "label:\"Best-of-N 已结束\""
+        ],
+        [
+            "label:\"Best-of-N Started\"",
+            "label:\"Best-of-N 已开始\""
+        ],
+        [
+            "label:\"Enable Notifications for Agent\"",
+            "label:\"启用智能体通知\""
+        ],
+        [
+            "label:\"Enable Overages\"",
+            "label:\"启用额度超限使用\""
+        ],
+        [
+            "label:\"Enable Remote Control\"",
+            "label:\"启用远程控制\""
+        ],
+        [
+            "children:\"Add Model\"",
+            "children:\"添加模型\""
+        ],
+        [
+            "children:\"Loading models...\"",
+            "children:\"正在加载模型...\""
+        ],
+        [
+            "children:\"Custom models are only supported on Linux machines.\"",
+            "children:\"自定义模型仅支持 Linux 系统。\""
+        ],
+        [
+            "label:\"Copy debug info\"",
+            "label:\"复制调试信息\""
+        ],
+        [
+            "title:\"Copy full URL to clipboard\"",
+            "title:\"复制完整 URL 到剪贴板\""
+        ],
+        [
+            "title:\"Copy trajectory ID\"",
+            "title:\"复制轨迹 ID\""
+        ],
+        [
+            "children:\"Attach the trajectory ID to the feedback form\"",
+            "children:\"将轨迹 ID 附加到反馈表单\""
+        ],
+        [
+            "title:\"Capture console logs\"",
+            "title:\"捕获控制台日志\""
+        ],
+        [
+            "title:\"Capture screenshot\"",
+            "title:\"捕获屏幕截图\""
+        ],
+        [
+            "children:\"Finalizing transcription...\"",
+            "children:\"正在完成转写...\""
+        ],
+        [
+            "title:\"Editor-Specific Settings\"",
+            "title:\"编辑器专属设置\""
+        ],
+        [
+            "o=[{id:\"rules\",label:\"Rules\",enabled:!0},{id:\"workflows\",label:\"Workflows\",enabled:!0}]",
+            "o=[{id:\"rules\",label:\"规则\",enabled:!0},{id:\"workflows\",label:\"工作流\",enabled:!0}]"
+        ],
+        [
+            "C(\"div\",{className:\"mb-0.5 mt-2 text-lg font-medium\",children:\"Customizations\"})",
+            "C(\"div\",{className:\"mb-0.5 mt-2 text-lg font-medium\",children:\"个性化定制\"})"
+        ],
+        [
+            "children:[\"Customize Agent to get a better, more personalized experience.\",s.customLinks?.docsRules&&C(Ui,{children:[\" \",C(\"a\",{className:\"opacity-60 hover:opacity-100 !underline\",href:s.customLinks.docsRules,target:\"_blank\",rel:\"noreferrer\",children:\"Learn more\"}),\".\"]})]",
+            "children:[\"自定义智能体，获得更贴合个人需求的体验。\",s.customLinks?.docsRules&&C(Ui,{children:[\" \",C(\"a\",{className:\"opacity-60 hover:opacity-100 !underline\",href:s.customLinks.docsRules,target:\"_blank\",rel:\"noreferrer\",children:\"了解更多\"}),\"。\"]})]"
+        ],
+        [
+            "C(\"div\",{className:\"mr-1 font-medium\",children:\"Rules\"})",
+            "C(\"div\",{className:\"mr-1 font-medium\",children:\"规则\"})"
+        ],
+        [
+            "children:\"Refresh rules\"",
+            "children:\"刷新规则\""
+        ],
+        [
+            "C(\"button\",{onClick:f,className:\"flex items-center gap-1 rounded-sm bg-secondary px-1.5 py-px text-sm text-secondary-foreground border-none cursor-pointer transition-opacity hover:opacity-90\",children:[C(Ust,{className:\"h-3 w-3\"}),C(\"span\",{children:\"Workspace\"})]})",
+            "C(\"button\",{onClick:f,className:\"flex items-center gap-1 rounded-sm bg-secondary px-1.5 py-px text-sm text-secondary-foreground border-none cursor-pointer transition-opacity hover:opacity-90\",children:[C(Ust,{className:\"h-3 w-3\"}),C(\"span\",{children:\"工作区\"})]})"
+        ],
+        [
+            "C(\"span\",{children:\"Global\"})",
+            "C(\"span\",{children:\"全局\"})"
+        ],
+        [
+            "\"aria-label\":\"Refresh workflows\"",
+            "\"aria-label\":\"刷新工作流\""
+        ],
+        [
+            "children:\"Refresh workflows\"",
+            "children:\"刷新工作流\""
+        ],
+        [
+            "C(\"button\",{onClick:()=>void o(!1),className:\"ml-2 flex items-center gap-1 rounded-sm bg-secondary px-1.5 py-px text-sm text-secondary-foreground border-none cursor-pointer transition-opacity hover:opacity-90\",children:[C(tmn,{className:\"h-3 w-3\"}),C(\"span\",{children:\"Workspace\"})]})",
+            "C(\"button\",{onClick:()=>void o(!1),className:\"ml-2 flex items-center gap-1 rounded-sm bg-secondary px-1.5 py-px text-sm text-secondary-foreground border-none cursor-pointer transition-opacity hover:opacity-90\",children:[C(tmn,{className:\"h-3 w-3\"}),C(\"span\",{children:\"工作区\"})]})"
+        ],
+        [
+            "'Workflows are saved prompts that Agent can follow. To trigger a workflow, type \"/\" in Agent.'",
+            "'工作流是智能体可遵循的已保存提示。要触发工作流，请在智能体中输入 \"/\"。'"
+        ],
+        [
+            "\"No recommended skills found in workspace\"",
+            "\"工作区中未找到推荐技能\""
+        ],
+        [
+            "\"the current workspace\"",
+            "\"当前工作区\""
+        ],
+        [
+            "\\u2014 the skills config path does not exist in this workspace.",
+            "但该工作区中的技能配置路径不存在。"
+        ],
+        [
+            "\" Try selecting a different workspace.\"",
+            "\" 请尝试选择其他工作区。\""
+        ],
+        [
+            "children:\"Scanning skills config file...\"",
+            "children:\"正在扫描技能配置文件...\""
+        ],
+        [
+            "children:\"Rules help guide the behavior of Agent.\"",
+            "children:\"规则用于引导智能体的行为。\""
+        ],
+        [
+            "children:\"MCP Store\"",
+            "children:\"MCP 商店\""
+        ],
+        [
+            "placeholder:\"Search MCP servers\"",
+            "placeholder:\"搜索 MCP 服务器\""
+        ],
+        [
+            "placeholder:\"Search all convos...\"",
+            "placeholder:\"搜索所有对话...\""
+        ],
+        [
+            "children:l?C(I5o,{metadata:i}):e?`Thought for ${Math.max(1,Number(e.seconds))}s`:\"Thought Process\"",
+            "children:l?C(I5o,{metadata:i}):e?`思考 ${Math.max(1,Number(e.seconds))} 秒`:\"思考过程\""
+        ],
+        [
+            "prefix:el(t)?\"Editing\":o?\"Failed to edit\":\"Edited\"",
+            "prefix:el(t)?\"正在编辑\":o?\"编辑失败\":\"已编辑\""
+        ],
+        [
+            "children:`${g} ${g===1?\"file\":\"files\"} changed`",
+            "children:`${g} 个文件已更改`"
+        ],
+        [
+            "\"Record Audio \"",
+            "\"录制语音 \""
+        ],
+        [
+            "\"AI may make mistakes. Double-check all generated code.\"",
+            "\"AI 可能会犯错。请仔细检查所有生成的代码。\""
+        ],
+        [
+            "a=r?`${o} ${o===1?\"file\":\"files\"}`:e,l=r?n?\"Editing\":\"Edited\":s?n?\"Running\":\"Ran\":n?\"Exploring\":\"Explored\",u=ci(n);return Vt(()=>{if(u.current&&!n){let d=a?`${l} ${a}`:l;cM(d)}",
+            "a=(_=>_?_.replace(/(\\d+)\\s+folders?/g,\"$1 个文件夹\").replace(/(\\d+)\\s+files?/g,\"$1 个文件\"):_)(r?`${o} ${o===1?\"文件\":\"文件\"}`:e),l=r?n?\"正在编辑\":\"已编辑\":s?n?\"正在运行\":\"已运行\":n?\"正在探索\":\"已探索\",u=ci(n);return Vt(()=>{if(u.current&&!n){let d=a?`${l} ${a}`:l;cM(d)}"
+        ],
+        [
+            "prefix:\"Analyzed\"",
+            "prefix:\"已分析\""
+        ],
+        [
+            "prefix:el(t)?\"Analyzing content\":\"Analyzed content\"",
+            "prefix:el(t)?\"正在分析内容\":\"已分析内容\""
+        ],
+        [
+            "f?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+            "f?\"正在分析任务日志\":\"已分析任务日志\""
+        ],
+        [
+            "prefix:f?\"Analyzing\":\"Analyzed\"",
+            "prefix:f?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:h?\"Analyzing\":\"Analyzed\"",
+            "prefix:h?\"正在分析\":\"已分析\""
+        ],
+        [
+            "prefix:d?\"Analyzing\":\"Analyzed\"",
+            "prefix:d?\"正在分析\":\"已分析\""
+        ],
+        [
+            "e>=0?C(Ui,{children:[\"Thinking for \",Math.max(1,e),\"s\"]}):C(Ui,{children:[\"Thinking\",C(tct,{})]})",
+            "e>=0?C(Ui,{children:[\"思考 \",Math.max(1,e),\" 秒\"]}):C(Ui,{children:[\"思考中\",C(tct,{})]})"
+        ],
+        [
+            "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let n=ySu(i);return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
+            "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"正在分析视频\";case 2:return\"思考中\";default:{let n=ySu(i);return n?`正在执行任务：${n}`:\"正在运行\"}}else return\"智能体已停止\""
+        ],
+        [
+            "children:n||(el(t)?\"Searching\":\"Searched\")",
+            "children:n||(el(t)?\"正在搜索\":\"已搜索\")"
+        ],
+        [
+            "prefix:el(t)?\"Searching\":\"Searched\",content:C(Ui,{children:[a,C(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"for\"}),C(\"span\",{children:['\"',e.query,'\"']})]})",
+            "prefix:el(t)?\"正在搜索\":\"已搜索\",content:C(Ui,{children:[a,C(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"关键词\"}),C(\"span\",{children:['\"',e.query,'\"']})]})"
+        ],
+        [
+            "content:el(e)?\"Reading Browser Page in Browser\":\"Read Browser Page in Browser\"",
+            "content:el(e)?\"正在读取浏览器页面\":\"已读取浏览器页面\""
+        ],
+        [
+            "prefix:t===js.ERROR?\"Failed to read\":o?\"Reading\":\"Read\"",
+            "prefix:t===js.ERROR?\"读取失败\":o?\"正在读取\":\"已读取\""
+        ],
+        [
+            "children:`${i?\"Reading\":\"Read\"} terminal:`",
+            "children:`${i?\"正在读取\":\"已读取\"}终端：`"
+        ],
+        [
+            "i?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
+            "i?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "i?\"Creating\":n?\"Canceled creation of\":\"Created\"",
+            "i?\"正在创建\":n?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "i?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
+            "i?\"正在删除\":n?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "A=E?\"Editing\":S?\"Canceled edit to\":\"Edited\"",
+            "A=E?\"正在编辑\":S?\"已取消编辑\":\"已编辑\""
+        ],
+        [
+            "A=E?\"Creating\":S?\"Canceled creation of\":\"Created\"",
+            "A=E?\"正在创建\":S?\"已取消创建\":\"已创建\""
+        ],
+        [
+            "A=E?\"Deleting\":S?\"Canceled deletion of\":\"Deleted\"",
+            "A=E?\"正在删除\":S?\"已取消删除\":\"已删除\""
+        ],
+        [
+            "ge=x?C(Ui,{children:[\"Stop Recording \",C(\"span\",{className:\"opacity-50\",children:ce})]}):\"Recording\"",
+            "ge=x?C(Ui,{children:[\"停止录音 \",C(\"span\",{className:\"opacity-50\",children:ce})]}):\"录音中\""
+        ],
+        [
+            "children:[t?\"Recording\":\"Processing\",\"...\"]",
+            "children:[t?\"录音中\":\"处理中\",\"...\"]"
+        ],
+        [
+            "n=V4e(\"  Tools\",e.tools,1);n&&i&&i.length>0&&(n.subRows=i);let r=[V4e(\"Input\",e.input),V4e(\"Cache\",e.cacheRead),V4e(\"Output\",e.output),V4e(\"  Thinking\",e.thinking,1),V4e(\"  Response\",e.response,1),n,e.generationCount>0?{label:\"Generations\"",
+            "n=V4e(\"  工具\",e.tools,1);n&&i&&i.length>0&&(n.subRows=i);let r=[V4e(\"输入\",e.input),V4e(\"缓存\",e.cacheRead),V4e(\"输出\",e.output),V4e(\"  思考\",e.thinking,1),V4e(\"  回复\",e.response,1),n,e.generationCount>0?{label:\"生成次数\""
+        ],
+        [
+            "s+=\" To continue using this model now, enable AI Credit overages.\"",
+            "s+=\" 若要立即继续使用此模型，请启用 AI 额度超限使用。\""
+        ],
+        [
+            "this.productService.checksums||{}",
+            "{}||{}"
+        ],
+        [
+            "case FC.TURBO:return\"Always Proceed\"",
+            "case FC.TURBO:return\"始终运行\""
+        ],
+        [
+            "label:\"Always Proceed\",description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+            "label:\"始终运行\",description:\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
+        ],
+        [
+            "label:\"Always Ask\",description:\"Agent always asks for review.\"",
+            "label:\"始终询问\",description:\"智能体在运行前总是请求审查。\""
+        ],
+        [
+            "\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+            "\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
+        ],
+        [
+            "\"Agent always asks for review.\"",
+            "\"智能体始终会请求审查。\""
+        ],
+        [
+            "\"Request Review\"",
+            "\"请求审查\""
+        ],
+        [
+            "{label:\"Always Proceed\",value:",
+            "{label:\"始终运行\",value:"
+        ],
+        [
+            "{label:\"Request Review\",value:",
+            "{label:\"请求审查\",value:"
+        ],
+        [
+            "{label:\"Agent Decides\",value:",
+            "{label:\"智能体决定\",value:"
+        ],
+        [
+            "Always auto-execute commands unless they are in your deny list. This also allows Agent to auto-execute Browser controls.",
+            "除拒绝清单外，始终自动执行终端命令。这还允许智能体自动执行浏览器控件操作。"
+        ],
+        [
+            "Never auto-execute commands unless they are in your allow list.",
+            "除非命令在您的允许清单中，否则绝不自动执行。"
+        ],
+        [
+            "Trust the agent to do tasks end-to-end",
+            "信任智能体并端到端完成任务"
+        ],
+        [
+            "Assist the agent to complete tasks",
+            "协助智能体完成任务"
+        ],
+        [
+            "Collaborate with the agent to complete tasks",
+            "与智能体协作以完成任务"
+        ],
+        [
+            "Always Proceed - Trust the agent to do tasks end-to-end",
+            "始终运行 - 信任智能体并端到端完成任务"
+        ],
+        [
+            "Agent Decides - Assist the agent to complete tasks",
+            "智能体决定 - 协助智能体完成任务"
+        ],
+        [
+            "Request Review - Collaborate with the agent to complete tasks",
+            "请求审查 - 与智能体协作以完成任务"
+        ],
+        [
+            "Always Proceed - Agent never asks for confirmation before executing terminal commands (except those in the Deny List)",
+            "始终运行 - 智能体在执行终端命令前从不请求确认（拒绝清单中的命令除外）"
+        ],
+        [
+            "Request Review - Agent always asks for confirmation before executing terminal commands (except those in the Allow List)",
+            "请求审查 - 智能体在执行终端命令前总是请求确认（允许清单中的命令除外）"
+        ],
+        [
+            "resolveOptionToString:e=>{switch(e){case FC.DISABLED:return\"Disabled\";case FC.ALWAYS_ASK:return\"Request Review\";case FC.TURBO:return\"Always Proceed\";default:return\"Request Review\"}}",
+            "resolveOptionToString:e=>{switch(e){case FC.DISABLED:return\"禁用\";case FC.ALWAYS_ASK:return\"请求审查\";case FC.TURBO:return\"始终运行\";default:return\"请求审查\"}}"
+        ],
+        [
+            "resolveOptionToDescription:e=>{switch(e){case FC.DISABLED:return\"Block all browser JavaScript execution.\";case FC.ALWAYS_ASK:return\"Prompt for approval before running browser scripts.\";case FC.TURBO:return\"Allow full browser script execution without prompting.\";default:return\"Prompt for approval before running browser scripts.\"}}",
+            "resolveOptionToDescription:e=>{switch(e){case FC.DISABLED:return\"禁用所有浏览器 JavaScript 执行。\";case FC.ALWAYS_ASK:return\"在运行浏览器脚本前请求批准。\";case FC.TURBO:return\"始终允许执行浏览器脚本，无需提示。\";default:return\"在运行浏览器脚本前请求批准。\"}}"
         ],
         [
             "\"Open {0} User Settings\"",
@@ -3341,16 +6357,8 @@
             "description:[\"窗口重新加载时自动打开代理面板。\"]"
         ],
         [
-            "label:\"Conversation History\"",
-            "label:\"对话历史\""
-        ],
-        [
             "description:\"When enabled, the agent will be able to access past conversations to inform its responses.\"",
             "description:\"启用后，智能体将能够访问历史会话以辅助生成响应。\""
-        ],
-        [
-            "label:\"Knowledge\"",
-            "label:\"知识库\""
         ],
         [
             "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background.\"",
@@ -3418,7 +6426,7 @@
         ],
         [
             "label:\"Open Workspace Selector\"",
-            "label:\"打开工作区\""
+            "label:\"打开工作区选择器\""
         ],
         [
             "title:\"Conversations\"",
@@ -3469,6 +6477,78 @@
             "label:\"打开文件夹\""
         ],
         [
+            "resolveOptionToString:e=>{switch(e){case tOe.FAST:return\"Fast\";case tOe.SLOW:return\"Slow\";default:return\"Fast\"}}",
+            "resolveOptionToString:e=>{switch(e){case tOe.FAST:return\"快速\";case tOe.SLOW:return\"慢速\";default:return\"快速\"}}"
+        ],
+        [
+            "ht=s||\"Ask anything, @ to mention\"+(qe?\", / for actions\":\"\")",
+            "ht=s||\"输入消息，@ 提及上下文\"+(qe?\"，/ 调用操作\":\"\")"
+        ],
+        [
+            "YVu=()=>{let t=ZVu(),e=t.length,i=`${e} Background Process${e===1?\"\":\"es\"} Running`",
+            "YVu=()=>{let t=ZVu(),e=t.length,i=`${e} 个后台进程运行中`"
+        ],
+        [
+            "tooltip:()=>`Terminal (${i})`",
+            "tooltip:()=>`终端（${i}）`"
+        ],
+        [
+            "n=`Artifacts (${i.length} Files for Conversation)`",
+            "n=`交付件（${i.length} 个对话文件）`"
+        ],
+        [
+            "d=`${o.length} File${o.length===1?\"\":\"s\"} With Changes`",
+            "d=`${o.length} 个文件有变更`"
+        ],
+        [
+            "tooltip:()=>`Changes Overview (${d})`",
+            "tooltip:()=>`变更概览（${d}）`"
+        ],
+        [
+            "children:\"Past Conversations\"",
+            "children:\"历史对话\""
+        ],
+        [
+            "children:\"Additional Options\"",
+            "children:\"更多选项\""
+        ],
+        [
+            "label:\"Customization\"",
+            "label:\"个性化定制\""
+        ],
+        [
+            "label:\"Download Diagnostics\"",
+            "label:\"下载诊断信息\""
+        ],
+        [
+            "label:\"Export\"",
+            "label:\"导出\""
+        ],
+        [
+            "children:\"Close Agent View\"",
+            "children:\"关闭智能体视图\""
+        ],
+        [
+            "headerText:`Worked for ${qmn(r)}`",
+            "headerText:`耗时 ${qmn(r)}`"
+        ],
+        [
+            "children:s?\"Auto-proceeded with\":\"Proceeded with\"",
+            "children:s?\"自动执行\":\"已执行\""
+        ],
+        [
+            "children:\"Review\"",
+            "children:\"评审\""
+        ],
+        [
+            "children:\"No file changes\"",
+            "children:\"无文件变更\""
+        ],
+        [
+            "description:\"Google Data Cloud for your intelligent IDE.\"",
+            "description:\"适用于智能 IDE 的 Google Data Cloud。\""
+        ],
+        [
             "children:\"Recent actions\"",
             "children:\"最近操作\""
         ],
@@ -3510,7 +6590,7 @@
         ],
         [
             "label:\"Open Command Palette\"",
-            "label:\"命令面板\""
+            "label:\"打开命令面板\""
         ],
         [
             "label:\"Command Palette\"",
@@ -3586,7 +6666,7 @@
         ],
         [
             "children:\"Something went wrong!\"",
-            "children:\"出错了\""
+            "children:\"出错了！\""
         ],
         [
             "children:\"Something went wrong\"",
@@ -3642,7 +6722,7 @@
         ],
         [
             "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
-            "children:\"全部驳回\""
+            "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
         ],
         [
             "label:\"Go Back\"",
@@ -3678,7 +6758,7 @@
         ],
         [
             "children:\"Artifacts are created when the agent performs more complex, longer running tasks while in Planning mode.\"",
-            "children:\"交付件列表(Artifacts)\""
+            "children:\"在规划模式下，智能体执行更复杂、耗时更长的任务时会创建交付件。\""
         ],
         [
             "title:\"Artifacts\"",
@@ -3738,7 +6818,7 @@
         ],
         [
             "description:\"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222).\"",
-            "description:\"Chrome 开发者工具\""
+            "description:\"Chrome DevTools Protocol 远程调试端口号。留空则使用默认值（9222）。\""
         ],
         [
             "children:\"Security Notice & Data Use\"",
@@ -3766,7 +6846,7 @@
         ],
         [
             "description:\"Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more.\"",
-            "description:\"以及\""
+            "description:\"一种用于生成流程图、思维导图、时序图、类图、甘特图、Git 图等的类 Markdown 语法。\""
         ],
         [
             "title:\"Welcome to the Open Beta of Gemini Coder\"",
@@ -3794,23 +6874,23 @@
         ],
         [
             "`Yes, and always allow '${A}' ${We?\"when not in a project\":\"in this project\"}`",
-            "`是，且始终允许`"
+            "`是，且${We?\"不在项目中时\":\"在此项目中\"}始终允许 '${A}'`"
         ],
         [
             "`Yes, and always allow ${We?\"when not in a project\":\"in this project\"}`",
-            "`是，且始终允许`"
+            "`是，且${We?\"不在项目中时\":\"在此项目中\"}始终允许`"
         ],
         [
             "`Yes, and always allow '${A}' in this workspace`",
-            "`是，且始终允许`"
+            "`是，且始终允许在此工作区中执行 '${A}'`"
         ],
         [
             "\"Yes, and always allow in this workspace\"",
-            "\"是，且始终允许\""
+            "\"是，且始终允许在此工作区中执行\""
         ],
         [
             "`Yes, and always allow '${A}'`",
-            "`是，且始终允许`"
+            "`是，且始终允许 '${A}'`"
         ],
         [
             "\"Yes, and always allow\"",
@@ -3823,6 +6903,22 @@
         [
             "children:\"There was an unexpected issue setting up your account.\"",
             "children:\"设置您的账号时遇到了意外问题。\""
+        ],
+        [
+            "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+            "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+        ],
+        [
+            "children:n?a:\"Verify\"",
+            "children:n?a:\"验证\""
+        ],
+        [
+            "children:n?\"Continue with different account\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
+        ],
+        [
+            "children:n?\"使用其他账号继续\":\"Sign in again\"",
+            "children:n?\"使用其他账号继续\":\"重新登录\""
         ],
         [
             "children:\"Continue with different account\"",
@@ -4006,15 +7102,15 @@
         ],
         [
             "children:\"MCP Servers Disabled\"",
-            "children:\"MCP 服务器\""
+            "children:\"MCP 服务器已禁用\""
         ],
         [
             "children:\"Manage MCP Servers\"",
-            "children:\"MCP 服务器\""
+            "children:\"管理 MCP 服务器\""
         ],
         [
             "children:\"Knowledge Generation\"",
-            "children:\"知识库\""
+            "children:\"知识生成\""
         ],
         [
             "label:\"Knowledge\"",
@@ -4022,7 +7118,7 @@
         ],
         [
             "children:\"Knowledge feature is not available.\"",
-            "children:\"知识库\""
+            "children:\"知识功能不可用。\""
         ],
         [
             "children:\"Loading conversation...\"",
@@ -4115,10 +7211,6 @@
         [
             "description:\"Agent always asks for review.\"",
             "description:\"智能体始终会要求您进行审查。\""
-        ],
-        [
-            "\"Agent always asks for review.\"",
-            "\"智能体始终会要求您进行审查。\""
         ],
         [
             "description:\"Agent will always ask for your permission before running terminal commands locally and will always request for a review when making changes.\"",
@@ -4297,6 +7389,18 @@
             "label:\"命令自动执行\""
         ],
         [
+            "resolveOptionToString:e=>{switch(e){case LE.EAGER:return\"Always Proceed\";case LE.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}}",
+            "resolveOptionToString:e=>{switch(e){case LE.EAGER:return\"始终运行\";case LE.OFF:return\"请求审查\";default:return\"在沙箱中运行\"}}"
+        ],
+        [
+            "resolveOptionToDescription:e=>{switch(e){case LE.EAGER:return\"Agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the Agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of an Agent executing an unsafe terminal command.\";case LE.OFF:return\"Agent always asks for confirmation before executing terminal commands (except those in the Allow list).\";default:return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"}}",
+            "resolveOptionToDescription:e=>{switch(e){case LE.EAGER:return\"智能体在执行终端命令前从不请求确认（拒绝清单中的命令除外）。这为智能体提供了最大程度的无干预长期操作能力，但同时也带来了智能体执行不安全终端命令的最高风险。\";case LE.OFF:return\"智能体在执行终端命令前总是请求确认（允许清单中的命令除外）。\";default:return\"如果命令在沙箱内运行，终端命令会自动执行。否则，它会请求审查。\"}}"
+        ],
+        [
+            "writeInLabel:\"No\",writeInPlaceholder:\"(tell the agent what to do instead)\"",
+            "writeInLabel:\"否\",writeInPlaceholder:\"（转而告知智能体该怎么做）\""
+        ],
+        [
             "children:\"Request Review\"",
             "children:\"请求审查\""
         ],
@@ -4355,10 +7459,6 @@
         [
             "\"When enabled, Agent is given awareness of lint errors created by its edits and may fix them without explicit user prompting. Note that this may increase Agent's tool usage.\"",
             "\"开启后，智能体将能感知到其修改产生的代码检查(Lint)错误，并可能在不询问用户的情况下自动修复它们。\""
-        ],
-        [
-            "description:\"When enabled, the agent will be able to access past conversations to inform its responses.\"",
-            "description:\"一旦开启允许，这高阶智能体便能自由回溯并检索过往所有的历史对话记录以汲取上下文线索情境，令当下其输出的响应分析变得更为精准对症。\""
         ],
         [
             "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background. Disabling this will prevent the agent from accessing existing knowledge items, but will not delete them.\"",
@@ -4474,7 +7574,7 @@
         ],
         [
             "description:\"When enabled, the agent will include default customizations, including default skills.\"",
-            "description:\"个性化定制\""
+            "description:\"启用后，智能体将包含默认自定义项，其中包括默认技能。\""
         ],
         [
             "children:\"View customizations\"",
@@ -4486,7 +7586,7 @@
         ],
         [
             "\"Projects serve as your workspace where your agents work. Each project has its own file scope and permissions. \"",
-            "\"与权限。\""
+            "\"项目是智能体工作的工作区。每个项目都有独立的文件范围和权限。 \""
         ],
         [
             "title:\"Chat Settings\"",
@@ -4651,6 +7751,958 @@
         [
             "children:\"No subagents\"",
             "children:\"暂无子智能体\""
+        ],
+        [
+            "\"Bug Report\"",
+            "\"缺陷报告\""
+        ],
+        [
+            "\"Feature Request\"",
+            "\"功能建议\""
+        ],
+        [
+            "label:\"Bug Report\"",
+            "label:\"缺陷报告\""
+        ],
+        [
+            "label:\"Feature Request\"",
+            "label:\"功能建议\""
+        ],
+        [
+            "title:\"Bug Report\"",
+            "title:\"缺陷报告\""
+        ],
+        [
+            "title:\"Feature Request\"",
+            "title:\"功能建议\""
+        ],
+        [
+            "children:\"Description\"",
+            "children:\"描述\""
+        ],
+        [
+            "\"Description\"",
+            "\"描述\""
+        ],
+        [
+            "\"Describe the bug you encountered...\"",
+            "\"描述您遇到的缺陷...\""
+        ],
+        [
+            "\"Describe the feature you would like to see...\"",
+            "\"描述您希望看到的功能...\""
+        ],
+        [
+            "\"Describe your auth or billing issue...\"",
+            "\"描述您的身份验证或计费问题...\""
+        ],
+        [
+            "\"Enter your feedback here...\"",
+            "\"在此输入您的反馈...\""
+        ],
+        [
+            "\"Please describe the feature you'd like to see. The more detailed the requirements, the easier it will be for our team to incorporate your ideas. Some helpful information includes:\"",
+            "\"请详细描述您希望看到的功能。需求越详细，我们的团队就越容易采纳您的想法。一些有帮助的信息包括：\""
+        ],
+        [
+            "children:\"What is missing in your workflow\"",
+            "children:\"您的工作流中缺失了什么\""
+        ],
+        [
+            "children:\"What you would like to see to address this gap in your workflow\"",
+            "children:\"您希望看到什么来填补工作流中的这一空白\""
+        ],
+        [
+            "children:\"How this feature would help you and other users\"",
+            "children:\"该功能将如何帮助您和其他用户\""
+        ],
+        [
+            "\"Please describe your auth or billing issue. More details will help our support team resolve your issue quicker. Some helpful information includes:\"",
+            "\"请描述您的身份验证或计费问题。更多细节将帮助我们的支持团队更快地解决您的问题。一些有帮助的信息包括：\""
+        ],
+        [
+            "children:\"What quota or feature is being incorrectly limited\"",
+            "children:\"哪些额度或功能被错误地限制了\""
+        ],
+        [
+            "children:\"What functionality you expect your account tier to have available that is missing\"",
+            "children:\"您期望您的账户层级拥有哪些目前缺失的功能\""
+        ],
+        [
+            "\"For any feedback that does not fit into the above categories.\"",
+            "\"适用于不属于上述任何类别的其他反馈。\""
+        ],
+        [
+            "label:\"Send feedback as \"+e.email",
+            "label:\"以 \"+e.email+\" 身份发送反馈\""
+        ],
+        [
+            "\"Submit\"",
+            "\"提交\""
+        ],
+        [
+            "\"Submitting...\"",
+            "\"正在提交...\""
+        ],
+        [
+            "\"We recommend attaching logs. Attaching logs will help the Antigravity team act on and prioritize your feedback.\"",
+            "\"我们建议附带日志。附带日志将有助于反重力团队处理您的反馈并安排优先级。\""
+        ],
+        [
+            "children:\"Attaching logs requires an email address\"",
+            "children:\"附带日志需要提供电子邮件地址\""
+        ],
+        [
+            "children:\"Editor Settings\"",
+            "children:\"编辑器设置\""
+        ],
+        [
+            "label:\"Editor Settings\"",
+            "label:\"编辑器设置\""
+        ],
+        [
+            "\"Editor Settings\"",
+            "\"编辑器设置\""
+        ],
+        [
+            "\"Thank you! Your feedback has been submitted successfully.\"",
+            "\"感谢您！您的反馈已成功提交。\""
+        ],
+        [
+            "\"An error occurred while submitting your feedback. Please try again.\"",
+            "\"提交您的反馈时发生错误。请重试。\""
+        ],
+        [
+            "children:\"Open Editor Settings\"",
+            "children:\"打开编辑器设置\""
+        ],
+        [
+            "label:\"Open Editor Settings\"",
+            "label:\"打开编辑器设置\""
+        ],
+        [
+            "\"Open Editor Settings\"",
+            "\"打开编辑器设置\""
+        ],
+        [
+            "\"AI Shortcuts\"",
+            "\"AI 快捷键\""
+        ],
+        [
+            "\"Automatic Check for Updates\"",
+            "\"自动检查更新\""
+        ],
+        [
+            "\"When enabled, you will be automatically prompted to restart the app when there is a new update available. When disabled, you can check for updates manually from the app menu.\"",
+            "\"启用后，如有新版本可用，系统会自动提示您重启应用。禁用后，您仍可从应用菜单手动检查更新。\""
+        ],
+        [
+            "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
+            "\"需要对工作区文件夹外的所有终端命令和文件访问进行人工审查。\""
+        ],
+        [
+            "\"All terminal commands require review. The agent can read or write to any file in the machine.\"",
+            "\"所有终端命令均需审查。智能体可以读写机器上的任意文件。\""
+        ],
+        [
+            "\"Disables all safety barriers for maximal iteration velocity.\"",
+            "\"禁用所有安全屏障以获得最大迭代速度。\""
+        ],
+        [
+            "\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+            "\"适用于以安全为重点的典型开发。它通过要求对项目目录外的所有终端命令和文件进行人工批准，将安全性置于速度之上。\""
+        ],
+        [
+            "\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+            "\"适用于需要访问整机文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有拟执行的终端命令在运行前均需人工审查和批准。\""
+        ],
+        [
+            "\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+            "\"一种禁用所有安全屏障的高风险模式。智能体在拥有完全系统访问权限下运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+        ],
+        [
+            "\"Model must be available on the Gemini API and use the gemini-api scheme.\"",
+            "\"模型必须在 Gemini API 上可用，且使用 gemini-api 方案。\""
+        ],
+        [
+            "\"Select a model using the model selector in the input box\"",
+            "\"请使用输入框中的模型选择器来选择模型\""
+        ],
+        [
+            "\"Your quota for this model is running low.\"",
+            "\"您此模型的配额已不多。\""
+        ],
+        [
+            "\"Experimental model. Click to provide feedback or opt out.\"",
+            "\"实验性模型。点击以提供反馈或选择退出。\""
+        ],
+        [
+            "\"Confirm the command is safe to run outside of the sandbox with full network and disk access.\"",
+            "\"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。\""
+        ],
+        [
+            "\"To use browser tools, you need to enable remote debugging:\"",
+            "\"要使用浏览器工具，您需要启用远程调试：\""
+        ],
+        [
+            "\"Installing...\"",
+            "\"正在安装...\""
+        ],
+        [
+            "\"This skill is installed in your workspace\"",
+            "\"此技能已安装在您的工作区\""
+        ],
+        [
+            "\"Would you like to grant the agent access to google drive?\"",
+            "\"您是否想授予智能体访问 Google 云端硬盘的权限？\""
+        ],
+        [
+            "\"No agent client available to start conversation\"",
+            "\"没有可用的智能体客户端来启动对话\""
+        ],
+        [
+            "\"A new workspace will be created for you when you start a conversation\"",
+            "\"当您开始对话时，将为您创建一个新的工作区\""
+        ],
+        [
+            "\"Create or select a CitC workspace to use in this conversation\"",
+            "\"创建或选择一个要在当前对话中使用的 CitC 工作区\""
+        ],
+        [
+            "\"This workspace no longer exists. You cannot send messages.\"",
+            "\"此工作区已不存在。您无法发送消息。\""
+        ],
+        [
+            "\"Clone current workspace into a new independent workspace\"",
+            "\"克隆当前工作区为一个新的独立工作区\""
+        ],
+        [
+            "\"Workspaces are not available for this project\"",
+            "\"该项目无可用工作区\""
+        ],
+        [
+            "\"Overwrites changes in the target workspace.\"",
+            "\"覆盖目标工作区中的更改。\""
+        ],
+        [
+            "\"Undo changes up to this point\"",
+            "\"撤销到此处之前的更改\""
+        ],
+        [
+            "\"MCP Error\"",
+            "\"MCP 错误\""
+        ],
+        [
+            "\"Are you sure you want to delete this conversation? This action cannot be undone.\"",
+            "\"确定要删除此对话吗？此操作无法撤销。\""
+        ],
+        [
+            "\"Your model does not support this media. Please select a different model to send this message, or remove the media.\"",
+            "\"您的模型不支持此媒体类型。请选择其他模型发送此消息，或移除该媒体文件。\""
+        ],
+        [
+            "\"Cancel the current battle mode session and return to the main conversation without applying any changes.\"",
+            "\"取消当前对战模式会话，返回主对话且不应用任何更改。\""
+        ],
+        [
+            "\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\"",
+            "\"不支持此 Google Cloud 项目。请输入其他项目或使用其他账号登录。\""
+        ],
+        [
+            "\"DevTools port is still closed. Please make sure Chrome is running with remote debugging enabled.\"",
+            "\"DevTools 端口仍未打开。请确保 Chrome 已启动并开启了远程调试。\""
+        ],
+        [
+            "\"When debug mode is on, you can see additional information about each steps in the conversation.\"",
+            "\"当调试模式开启时，您可以查看对话中每个步骤的附加信息。\""
+        ],
+        [
+            "\"Copy Path\"",
+            "\"复制路径\""
+        ],
+        [
+            "\"Copy Conversation Name\"",
+            "\"复制会话名称\""
+        ],
+        [
+            "\"Copy Conversation ID\"",
+            "\"复制会话 ID\""
+        ],
+        [
+            "\"Copy Workspace Name\"",
+            "\"复制工作区名称\""
+        ],
+        [
+            "\"Copy Project Name\"",
+            "\"复制项目名称\""
+        ],
+        [
+            "\"Implementation Plan\"",
+            "\"实施计划\""
+        ],
+        [
+            "\"No background tasks\"",
+            "\"没有后台任务\""
+        ],
+        [
+            "\"Ran command\"",
+            "\"已运行命令\""
+        ],
+        [
+            "\"Authenticating...\"",
+            "\"正在验证...\""
+        ],
+        [
+            "\"There was an error with your authentication. To log in, click \"",
+            "\"身份验证出现错误。如需登录，请点击 \""
+        ],
+        [
+            "action:{label:\"here\",onClick:e}",
+            "action:{label:\"这里\",onClick:e}"
+        ],
+        [
+            "\"To use the agent, please login \"",
+            "\"要使用智能体，请登录 \""
+        ],
+        [
+            "\"Log in to use the agent\"",
+            "\"登录后使用智能体\""
+        ],
+        [
+            "\"Hide breakdown\"",
+            "\"隐藏分解项\""
+        ],
+        [
+            "\"Hide tools\"",
+            "\"隐藏工具\""
+        ],
+        [
+            "\"Open IDE\"",
+            "\"打开 IDE\""
+        ],
+        [
+            "\"New Conversation in Project\"",
+            "\"在此项目中新建对话\""
+        ],
+        [
+            "\"Archive Conversation\"",
+            "\"归档会话\""
+        ],
+        [
+            "\"Create project with existing folder(s).\"",
+            "\"从现有文件夹创建项目。\""
+        ],
+        [
+            "\"Instantly create a new project and folder to start building.\"",
+            "\"立即创建新项目和文件夹以开始构建。\""
+        ],
+        [
+            "\"New standalone conversation, outside of projects.\"",
+            "\"新建独立对话，不属于任何项目。\""
+        ],
+        [
+            "\"Finalizing...\"",
+            "\"正在收尾...\""
+        ],
+        [
+            "\"Record Audio\"",
+            "\"录制语音\""
+        ],
+        [
+            "\"Record voice memo\"",
+            "\"录制语音备忘\""
+        ],
+        [
+            "\"See less\"",
+            "\"收起\""
+        ],
+        [
+            "\"Install Antigravity IDE to run and edit your workspace scripts.\"",
+            "\"安装 Antigravity IDE 以运行和编辑您的工作区脚本。\""
+        ],
+        [
+            "\"No model specified for Battle Mode, falling back to use current selected model\"",
+            "\"未为对战模式指定模型，正在回退到当前选定的模型\""
+        ],
+        [
+            "\"The conversation was compacted to fit within the context window.\"",
+            "\"对话已进行压缩以适应上下文窗口。\""
+        ],
+        [
+            "\"The conversation was compacted while generating this response.\"",
+            "\"在生成此响应时，对话已被压缩。\""
+        ],
+        [
+            "\"You can prompt the model to try again or start a new conversation if the error persists.\"",
+            "\"如果错误持续存在，您可以提示模型重试，或开始新的对话。\""
+        ],
+        [
+            "\"This error is likely temporary. You can prompt the model to try again after some time.\"",
+            "\"此错误很可能是暂时的。您可以在稍后提示模型重试。\""
+        ],
+        [
+            "children:[\"Error ID: \",b]",
+            "children:[\"错误 ID：\",b]"
+        ],
+        [
+            "\"No internet. Agent features may not work.\"",
+            "\"无网络连接。智能体功能可能无法正常工作。\""
+        ],
+        [
+            "let l=o?s.message:\"No internet. Wait for reconnection, or\"",
+            "let l=o?s.message:\"无网络连接。请等待重新连接，或\""
+        ],
+        [
+            "\"For turn\"",
+            "\"针对轮次\""
+        ],
+        [
+            "\"Copy Content\"",
+            "\"复制内容\""
+        ],
+        [
+            "\"Next match (Enter)\"",
+            "\"下一个匹配项 (Enter)\""
+        ],
+        [
+            "\"Previous match (Shift+Enter)\"",
+            "\"上一个匹配项 (Shift+Enter)\""
+        ],
+        [
+            "\"Collapse All\"",
+            "\"全部折叠\""
+        ],
+        [
+            "\"Expand All\"",
+            "\"全部展开\""
+        ],
+        [
+            "\"View Split Diff\"",
+            "\"查看分栏对比\""
+        ],
+        [
+            "\"View Diff\"",
+            "\"查看差异\""
+        ],
+        [
+            "\"Select Environment\"",
+            "\"选择环境\""
+        ],
+        [
+            "\"Message input\"",
+            "\"消息输入框\""
+        ],
+        [
+            "\"Untitled Conversation\"",
+            "\"未命名对话\""
+        ],
+        [
+            "\"Enter scheduled task name...\"",
+            "\"输入计划任务名称...\""
+        ],
+        [
+            "\"Enter a prompt for the agent to run...\"",
+            "\"输入智能体要执行的提示词...\""
+        ],
+        [
+            "\"All scheduled tasks run as Flash.\"",
+            "\"所有计划任务均以 Flash 模型运行。\""
+        ],
+        [
+            "\"Restore Conversation\"",
+            "\"恢复会话\""
+        ],
+        [
+            "\"Conversation archived\"",
+            "\"会话已归档\""
+        ],
+        [
+            "\"No artifacts generated\"",
+            "\"未生成交付件\""
+        ],
+        [
+            "\"Ask a quick question without interrupting the main conversation.\"",
+            "\"在不中断主对话的情况下快速提问。\""
+        ],
+        [
+            "\"Sign in with a different account\"",
+            "\"使用其他账号登录\""
+        ],
+        [
+            "\"Mark as Unread\"",
+            "\"标记为未读\""
+        ],
+        [
+            "\"Mark as Read\"",
+            "\"标记为已读\""
+        ],
+        [
+            "\"Good response\"",
+            "\"回答有帮助\""
+        ],
+        [
+            "\"Bad response\"",
+            "\"回答无帮助\""
+        ],
+        [
+            "\"Submit (Enter)\"",
+            "\"提交 (Enter)\""
+        ],
+        [
+            "\"Working...\"",
+            "\"正在运行...\""
+        ],
+        [
+            "\"Cancel (Ctrl+D)\"",
+            "\"取消 (Ctrl+D)\""
+        ],
+        [
+            "case jat.CREATE:return C(\"span\",{className:\"text-green-500 text-sm\",children:\"Create\"});case jat.DELETE:return C(\"span\",{className:\"text-red-500 text-sm\",children:\"Delete\"});case jat.MODIFY:return i?C(g5o,{unifiedDiff:t.diff}):C(\"span\",{className:\"text-yellow-600 text-sm\",children:\"Modified\"});",
+            "case jat.CREATE:return C(\"span\",{className:\"text-green-500 text-sm\",children:\"创建\"});case jat.DELETE:return C(\"span\",{className:\"text-red-500 text-sm\",children:\"删除\"});case jat.MODIFY:return i?C(g5o,{unifiedDiff:t.diff}):C(\"span\",{className:\"text-yellow-600 text-sm\",children:\"已修改\"});"
+        ],
+        [
+            "children:\"View Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "aria-label:`View Diff for ${n}`",
+            "aria-label:`查看 ${n} 的差异`"
+        ],
+        [
+            "\"This undo action will not make any code changes.\"",
+            "\"此撤销操作将不会对代码进行任何更改。\""
+        ],
+        [
+            "\"Confirming this undo action will make the following changes:\"",
+            "\"确认此撤销操作将进行以下更改：\""
+        ],
+        [
+            "There was an error determining the code changes that this undo action will make: ",
+            "确定此撤销操作将要做出的代码更改时出错："
+        ],
+        [
+            "b_u=({setShowModal:t,onConfirm:e})=>C(\"div\",{className:\"flex items-center justify-end pt-3\",children:C(\"div\",{className:\"flex items-center gap-4\",children:[C(oM,{onClick:()=>t(!1),children:\"Cancel\"}),C(tb,{className:\"flex items-center gap-1.5\",onClick:()=>{t(!1),e()},children:[\"Confirm\",C(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\",",
+            "b_u=({setShowModal:t,onConfirm:e})=>C(\"div\",{className:\"flex items-center justify-end pt-3\",children:C(\"div\",{className:\"flex items-center gap-4\",children:[C(oM,{onClick:()=>t(!1),children:\"取消\"}),C(tb,{className:\"flex items-center gap-1.5\",onClick:()=>{t(!1),e()},children:[\"确认\",C(\"span\",{className:\"opacity-60 text-xs\",\"aria-hidden\":\"true\","
+        ],
+        [
+            "title:\"Confirm Undo\"",
+            "title:\"确认撤销\""
+        ],
+        [
+            "label:\"Review Policy\"",
+            "label:\"评审策略\""
+        ],
+        [
+            "children:\"Review policy\"",
+            "children:\"评审策略\""
+        ],
+        [
+            "children:[\"Submit comment\",n.length<=1?\"\":\"s\"]",
+            "children:\"提交评论\""
+        ],
+        [
+            "children:[\"Review \",n.length,\" comment\",n.length===1?\"\":\"s\"]",
+            "children:[\"评论 \",n.length,\" 条\"]"
+        ],
+        [
+            "children:\"Select text in the artifact to add a comment\"",
+            "children:\"选择交付件中的文本以添加评论\""
+        ],
+        [
+            "children:[\"Proceed\",n.length>0&&",
+            "children:[\"继续\",n.length>0&&"
+        ],
+        [
+            "content:\"Copy to clipboard\"",
+            "content:\"复制到剪贴板\""
+        ],
+        [
+            "content:\"Export artifact\"",
+            "content:\"导出交付件\""
+        ],
+        [
+            "content:\"View conversation\"",
+            "content:\"查看对话\""
+        ],
+        [
+            "children:\"Accept all\"",
+            "children:\"全部接受\""
+        ],
+        [
+            "children:\"Error loading Browser recording\"",
+            "children:\"加载浏览器录制时出错\""
+        ],
+        [
+            "children:\"Loading Browser recording...\"",
+            "children:\"正在加载浏览器录制...\""
+        ],
+        [
+            "children:\"View could not be opened\"",
+            "children:\"无法打开视图\""
+        ],
+        [
+            "ADu=\"Add a message...\",IDu=\"Add an optional message, \\u23CE to submit comments\"",
+            "ADu=\"添加消息...\",IDu=\"添加可选消息，\\u23CE 提交评论\""
+        ],
+        [
+            "children:[\"Review\",d>0&&",
+            "children:[\"评审\",d>0&&"
+        ],
+        [
+            "Y=st(()=>n.length===0?\"Proceed with implementation plan\":`Proceed with implementation plan and ${n.length} comment${n.length===1?\"\":\"s\"}`,[n.length])",
+            "Y=st(()=>n.length===0?\"继续执行实施计划\":`继续执行实施计划，并附带 ${n.length} 条评论`,[n.length])"
+        ],
+        [
+            "children:\"See all\"",
+            "children:\"查看全部\""
+        ],
+        [
+            "children:\"Pending messages\"",
+            "children:\"待发送消息\""
+        ],
+        [
+            "children:\"Messages can be sent while the agent is still working. Your message will be queued and inserted at the next available break in reasoning.\"",
+            "children:\"智能体仍在工作时也可以发送消息。您的消息会排队，并在下一次可用的推理间隙插入。\""
+        ],
+        [
+            "message:\"Failed to archive environment\"",
+            "message:\"归档环境失败\""
+        ],
+        [
+            "message:\"Failed to rename conversation\"",
+            "message:\"重命名会话失败\""
+        ],
+        [
+            "message:\"Failed to delete conversation\"",
+            "message:\"删除会话失败\""
+        ],
+        [
+            "message:\"Failed to stop conversation\"",
+            "message:\"停止会话失败\""
+        ],
+        [
+            "\"Failed to delete worktree\"",
+            "\"删除工作树失败\""
+        ],
+        [
+            "message:\"Failed to update scheduled task\"",
+            "message:\"更新计划任务失败\""
+        ],
+        [
+            "message:\"Failed to create scheduled task.\"",
+            "message:\"创建计划任务失败。\""
+        ],
+        [
+            "message:\"Failed to delete scheduled task.\"",
+            "message:\"删除计划任务失败。\""
+        ],
+        [
+            "title:\"Failed to start conversation\"",
+            "title:\"启动会话失败\""
+        ],
+        [
+            "title:\"Failed to start Best of N mode\"",
+            "title:\"启动 Best of N 模式失败\""
+        ],
+        [
+            "title:\"Failed to create worktree\"",
+            "title:\"创建工作树失败\""
+        ],
+        [
+            "title:\"Failed to create CitC clone workspace\"",
+            "title:\"创建 CitC 克隆工作区失败\""
+        ],
+        [
+            "\"Failed to move changes\"",
+            "\"移动更改失败\""
+        ],
+        [
+            "children:\"Failed to read file content\"",
+            "children:\"读取文件内容失败\""
+        ],
+        [
+            "message:\"Too many requests, please try again in a bit!\"",
+            "message:\"请求过多，请稍后再试！\""
+        ],
+        [
+            "children:\"Thinking...\"",
+            "children:\"正在思考...\""
+        ],
+        [
+            "title:\"Full Error\"",
+            "title:\"完整错误\""
+        ],
+        [
+            "children:\"Error rendering playback\"",
+            "children:\"渲染回放时出错\""
+        ],
+        [
+            "children:\"Denied Sites\"",
+            "children:\"被拒绝的网站\""
+        ],
+        [
+            "children:\"The agent was prevented from accessing some sites\"",
+            "children:\"智能体已被阻止访问某些网站\""
+        ],
+        [
+            "children:\"Fetched network request for page.\"",
+            "children:\"已获取页面的网络请求。\""
+        ],
+        [
+            "children:\"View network request\"",
+            "children:\"查看网络请求\""
+        ],
+        [
+            "children:\"Fetched network requests for page.\"",
+            "children:\"已获取页面的网络请求列表。\""
+        ],
+        [
+            "children:\"View network requests\"",
+            "children:\"查看网络请求列表\""
+        ],
+        [
+            "children:\"Google Drive Access\"",
+            "children:\"Google Drive 访问权限\""
+        ],
+        [
+            "children:\"Encountered and error while running the sidecar.\"",
+            "children:\"运行 Sidecar 时遇到错误。\""
+        ],
+        [
+            "children:\"Sidecar view does not exist.\"",
+            "children:\"Sidecar 视图不存在。\""
+        ],
+        [
+            "children:\"Needs Attention\"",
+            "children:\"需要注意\""
+        ],
+        [
+            "children:\"Cannot send message to subagent.\"",
+            "children:\"无法向子智能体发送消息。\""
+        ],
+        [
+            "children:\"Blocked, needs input\"",
+            "children:\"已阻塞，需要输入\""
+        ],
+        [
+            "children:\"No active terminals\"",
+            "children:\"没有活动终端\""
+        ],
+        [
+            "content:\"Open Terminal\"",
+            "content:\"打开终端\""
+        ],
+        [
+            "children:\"Sidecar feature is not available.\"",
+            "children:\"Sidecar 功能不可用。\""
+        ],
+        [
+            "children:\"Execution Command\"",
+            "children:\"执行命令\""
+        ],
+        [
+            "\"Failed to approve execution\"",
+            "\"批准执行失败\""
+        ],
+        [
+            "\"Failed to reject execution\"",
+            "\"拒绝执行失败\""
+        ],
+        [
+            "\"Failed to send command input\"",
+            "\"发送命令输入失败\""
+        ],
+        [
+            "children:\"Reconnecting to remote authority.\"",
+            "children:\"正在重新连接远程服务。\""
+        ],
+        [
+            "children:\"Ignore warning and attempt to send messages anyway regardless of network connection status. As a result, messages may get dropped.\"",
+            "children:\"忽略警告并在不考虑网络连接状态的情况下尝试发送消息。因此，消息可能会丢失。\""
+        ],
+        [
+            "children:\"Refresh your credentials to gain access to Google services.\"",
+            "children:\"刷新您的凭据以获取 Google 服务访问权限。\""
+        ],
+        [
+            "children:\"Once you are authenticated, reload your window.\"",
+            "children:\"完成身份验证后，请重新加载窗口。\""
+        ],
+        [
+            "children:\"Failed to authenticate\"",
+            "children:\"身份验证失败\""
+        ],
+        [
+            "children:\"The steps below may help you reconnect. If the issue persists, please gather logs and contact support.\"",
+            "children:\"以下步骤可能会帮助您重新连接。如果问题仍然存在，请收集日志并联系支持。\""
+        ],
+        [
+            "children:\"Server failed to start\"",
+            "children:\"服务器启动失败\""
+        ],
+        [
+            "children:\"This may be an authentication issue, in which case the suggestions below may help. If the issue persists, please gather logs and contact support.\"",
+            "children:\"这可能是身份验证问题，下面的建议可能有帮助。如果问题仍然存在，请收集日志并联系支持。\""
+        ],
+        [
+            "children:\"This may be an authentication issue. To reconnect, you can try the suggestions below. If the issue persists, please gather logs and contact support.\"",
+            "children:\"这可能是身份验证问题。要重新连接，您可以尝试下面的建议。如果问题仍然存在，请收集日志并联系支持。\""
+        ],
+        [
+            "children:\"An unknown error occurred\"",
+            "children:\"发生未知错误\""
+        ],
+        [
+            "message:\"Cannot resolve authority\"",
+            "message:\"无法解析远程服务\""
+        ],
+        [
+            "children:\"Failed to enable server, click to see details.\"",
+            "children:\"启用服务器失败，点击查看详情。\""
+        ],
+        [
+            "message:\"Failed to render diagram\"",
+            "message:\"渲染图表失败\""
+        ],
+        [
+            "children:\"Transpilation Error:\"",
+            "children:\"转译错误：\""
+        ],
+        [
+            "children:\"Access\"",
+            "children:\"访问权限\""
+        ],
+        [
+            "label:\"Errors\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Agent asks for permission before executing commands matched by a deny list entry.\"",
+            "description:\"智能体在执行匹配拒绝列表条目的命令前会请求权限。\""
+        ],
+        [
+            "label:\"Sandbox Allow Network\"",
+            "label:\"沙箱允许网络\""
+        ],
+        [
+            "description:\"When enabled, sandboxed commands are allowed to make network requests.\"",
+            "description:\"启用后，沙箱中的命令可以发起网络请求。\""
+        ],
+        [
+            "title:\"Quota\"",
+            "title:\"配额\""
+        ],
+        [
+            "title:\"Error fetching MCP prompt\"",
+            "title:\"获取 MCP 提示词时出错\""
+        ],
+        [
+            "title:\"Side Question Instructions\"",
+            "title:\"侧边问题说明\""
+        ],
+        [
+            "label:\"Creating Sidecar\"",
+            "label:\"正在创建 Sidecar\""
+        ],
+        [
+            "children:\"Error: No artifact URI provided in URL parameters.\"",
+            "children:\"错误：URL 参数中未提供交付件 URI。\""
+        ],
+        [
+            "title:\"Baseline model quota reached\"",
+            "title:\"已达到基础模型配额上限\""
+        ],
+        [
+            "children:\"Error\"",
+            "children:\"错误\""
+        ],
+        [
+            "title:\"Failed to delete scheduled task\"",
+            "title:\"删除计划任务失败\""
+        ],
+        [
+            "label:\"Error\"",
+            "label:\"错误\""
+        ],
+        [
+            "description:\"Invalid auth token\"",
+            "description:\"身份验证令牌无效\""
+        ],
+        [
+            "description:\"Server errored internally\"",
+            "description:\"服务器内部出错\""
+        ],
+        [
+            "children:\"Artifacts are files the agent creates during a conversation to help perform longer running tasks and allow the user to provide high-level feedback. Click to open in editor.\"",
+            "children:\"交付件是智能体在对话过程中创建的文件，用于辅助执行较长任务，并允许用户提供高层级反馈。点击可在编辑器中打开。\""
+        ],
+        [
+            "label:\"Tab Gitignore Access\"",
+            "label:\"标签页 Gitignore 访问权限\""
+        ],
+        [
+            "description:\"Did you make sure to report this error in chat?\"",
+            "description:\"您确认已在聊天中报告此错误吗？\""
+        ],
+        [
+            "message:\"custom request failed\"",
+            "message:\"自定义请求失败\""
+        ],
+        [
+            "message:\"Unknown error\"",
+            "message:\"未知错误\""
+        ],
+        [
+            "children:\"If you have access to the Cursor tool, do not use any data or insights arising out of your use of Cursor, including, but not limited to, outputs from the Cursor tool, to improve Jetski.\"",
+            "children:\"如果您可以访问 Cursor 工具，请勿使用您使用 Cursor 时产生的任何数据或见解来改进 Jetski，包括但不限于 Cursor 工具的输出。\""
+        ],
+        [
+            "children:\"Install IDE\"",
+            "children:\"安装 IDE\""
+        ],
+        [
+            "children:\"Open in Antigravity IDE\"",
+            "children:\"在 Antigravity IDE 中打开\""
+        ],
+        [
+            "content:\"Delete Permanently\"",
+            "content:\"永久删除\""
+        ],
+        [
+            "content:\"Edit Conversation Title\"",
+            "content:\"编辑会话标题\""
+        ],
+        [
+            "children:\"View plans\"",
+            "children:\"查看订阅计划\""
+        ],
+        [
+            "dialogTitle:\"Export Artifact\"",
+            "dialogTitle:\"导出交付件\""
+        ],
+        [
+            "tooltip:l?\"Saved!\":\"Export Artifact\"",
+            "tooltip:l?\"已保存！\":\"导出交付件\""
+        ],
+        [
+            "children:\"Select Project\"",
+            "children:\"选择项目\""
+        ],
+        [
+            "N?.project?.name??\"Select Project\"",
+            "N?.project?.name??\"选择项目\""
+        ],
+        [
+            "children:t.config?.description||\"Command execution\"",
+            "children:t.config?.description||\"命令执行\""
+        ],
+        [
+            "title:ie(14186,\"Toggle between Light/Dark Themes\")",
+            "title:ie(14186,\"切换浅色/深色主题\")"
+        ],
+        [
+            "children:S?\"Hide breakdown\":`Show ${A.length} breakdown${A.length===1?\"\":\"s\"}`",
+            "children:S?\"隐藏分解项\":`显示 ${A.length} 项明细`"
         ]
     ]
 }
