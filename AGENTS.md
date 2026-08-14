@@ -37,6 +37,14 @@ Git、代码走查、任务规范等领域知识全部放入 `.agents/skills/`�
 - 独立逐任务二审、返修复审和二审放行：使用 `.agents/agents/reviewer.md`
 - 查 bug、看日志、分析失败、输出修复建议：使用 `.agents/agents/dev-bug.md`
 
+## 2.5.2+ 交付基线
+
+- 2.5.2 起只交付脚本补丁；历史 VSIX 仅作为已发布归档，不再作为当前实现或发布路径。
+- `translations/patch_rules.json` 是 bundle 硬编码汉化的唯一规则源，由 `patch_core.js` 加载、`patch_cli.js` 调用；禁止再维护 `extension.js` / `patch_zh.py` 平行规则。
+- 内置扩展文案通过 `translations/extensions/*.i18n.json` 按当前 manifest 精确原文覆盖；不得模糊匹配短词、命令 ID、路径、URL、模型 ID 或第三方动态 payload。
+- 安装、检查和回滚必须执行 IDE 版本与内部 commit 门禁，先在临时副本生成并验证全部候选，再写真实目录。
+- 进程状态不明、版本未知、marker/备份清单异常或校验失败时 fail-closed；仅一键入口或显式 `--stop-running` 可结束与目标安装路径精确匹配的 IDE 进程，禁止按进程名全局强杀，并使用安装目录外、版本与 commit 绑定的备份。
+
 ## 标准工作流
 
 1. 架构师为复杂或高风险工作制定 Plan；简单修复可以直接进入实现。
@@ -101,9 +109,10 @@ architect 和 reviewer 可直接修改明确、低风险、非行为性的内容
 
 ## 项目红线
 
-- **禁止暴力覆盖 product.json**：修改 product.json 以屏蔽自动更新或更新校验值时，必须通过 JSON 解析修改特定字段（如 `updateUrl` 和 `checksums`），严禁强行整体覆写或破坏用户其他的个性化配置。
-- **精准匹配硬编码字符串**：在 `extension.js` 和 `patch_zh.py` 中的正则表达式和字符串替换对必须极其精准，禁止使用模糊匹配以防止误伤核心 JS 代码而引发崩溃。
-- **改动一致性**：对汉化内容（即 Settings / Chat / Workbench 替换词条）的增删改，必须在 `extension.js` 和 `patch_zh.py` 中保持绝对同步。
+- **禁止暴力覆盖 product.json**：脚本只能通过 JSON 解析更新已经存在的 `checksums` 键并保留其他字段；不得整体覆写，也不默认修改 `updateUrl` 或屏蔽官方更新。
+- **精准匹配硬编码字符串**：`translations/patch_rules.json` 中的规则必须基于当前目标 bundle 的足够长上下文和明确命中数，禁止模糊替换短词，避免误伤核心 JS 并引发黑屏或无窗口。
+- **唯一规则源**：Settings / Chat / Workbench 的 bundle 替换只维护在 `translations/patch_rules.json`；内置扩展翻译资产必须与当前 manifest 的精确原文对应，不建立第二套平行逻辑。
+- **脚本写入门禁**：真实安装写入前必须通过版本/commit、进程、临时候选、语法/JSON、marker 和版本绑定备份校验；任何状态不明均拒绝写入，只能结束与目标安装路径精确匹配的 IDE 进程，禁止按进程名全局强杀。
 - **代码结构控制**：文件超过 300 行、函数超过 50 行时必须评估拆分，避免形成难以审查的巨石（NLS 翻译大数组除外，但建议保持替换逻辑的可读性）。
 
 ## 技能路由
@@ -114,6 +123,10 @@ architect 和 reviewer 可直接修改明确、低风险、非行为性的内容
 - 任务文件编写：`.agents/skills/task-writing/SKILL.md`
 - 代码审查清单：`.agents/skills/code-review-checklist/SKILL.md`
 - Codegraph 代码导航与影响分析：`.agents/skills/codegraph-navigation/SKILL.md`
+- 版本升级、成组截图或用户明确要求的汉化覆盖审计：`.agents/skills/auditing-antigravity-localization/SKILL.md`
+- 脚本包构建、真实安装、回滚、Git/tag 发布：`.agents/skills/releasing-antigravity-localization/SKILL.md`
+
+覆盖审计是大型任务时，若用户尚未授权，应先说明审计面、目标版本和成本并确认；用户已经明确授权后直接执行，不重复询问。单张截图或一两个补词按最小精确补丁处理，不触发全量审计。
 
 每个编码任务必须指定：
 - `.agents/skills/implementation-verification/SKILL.md`
@@ -131,7 +144,7 @@ architect 和 reviewer 可直接修改明确、低风险、非行为性的内容
 审查必须先列问题，按严重程度排序：
 
 - `P0`：正确性、损坏 product.json、安全、构建失败、架构边界破坏、主 JS 代码替换后崩溃
-- `P1`：高概率运行时 bug、替换条目在 `extension.js` 与 `patch_zh.py` 不一致、关键验证缺失
+- `P1`：高概率运行时 bug、规则源或内置扩展精确翻译资产与当前目标不一致、关键验证缺失
 - `P2`：可维护性、可扩展性、测试性问题
 - `P3`：风格、可读性或可选优化
 

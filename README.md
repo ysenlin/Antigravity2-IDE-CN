@@ -1,78 +1,87 @@
-# Antigravity IDE 简体中文语言包 (Antigravity Chinese Pack)
+# Antigravity IDE 简体中文补丁
 
-本扩展是为 **Antigravity IDE**（专属界面与 AI Agent 功能）量身定制的高级简体中文语言包。
+本项目为 Windows 和 macOS 版 **Antigravity IDE 2.5.5** 提供一键简体中文脚本补丁。自 2.5.2 起，发布包不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
 
 项目地址：<https://github.com/antigravity-cn/antigravity-cn>
 
-> [!NOTE]
-> 本项目仅针对 Antigravity 专属功能（如 Settings 菜单、Agent 状态、Chat 面板与安全性审核等）提供深度汉化补丁。IDE 的底层 VS Code 基础界面仍建议搭配安装微软官方的 *Chinese (Simplified) Language Pack* 以获得最完整的汉化体验。
+> 本项目重点汉化 Antigravity 专属设置、Agent、会话、错误提示和内置扩展文案。VS Code 基础界面仍建议启用微软官方 Chinese (Simplified) Language Pack。
 
-## 核心优势与技术特性
+## Windows 安装
 
-本汉化包经过重构，在覆盖深度与宿主稳定性上相较于早期版本进行了全面优化：
-- **双平台实机适配**：完全兼容 Windows 和 macOS 平台，提供自动路径寻检与健壮的备份还原流程。
-- **安全防冲突算法**：在汉化热补丁应用中引入词条长度降序排序匹配机制，有效防止短词替换冲突导致的 JS 语法损坏与 IDE 崩溃。
-- **精细化文件校验 (Checksum)**：采用 JSON 差量更新方式更新 `product.json` 的校验哈希，消除宿主 IDE 报错“安装似乎损坏”的提示。
-- **无损增量合并**：以增量插入方式向官方主中文语言包中写入框架级入口汉化，不暴力覆盖或破坏其他个性化配置。
-- **支持一键回滚**：自动备份被修改的原文件，在应用失败或需要升级时，支持一键恢复为纯净的英文原始状态。
-- **自动更新控制**：支持一键切换屏蔽 IDE 自动更新，防止新版本强制更新覆盖您的本地汉化补丁。
+1. 下载并解压 `antigravity-ide-cn-2.5.5.zip`。
+2. 保存当前工作进度。
+3. 双击 `安装中文汉化.bat`；脚本会结束与目标安装路径完全匹配的 Antigravity IDE 进程。
+4. 脚本只有在全部文件写入和校验成功后才会自动启动 IDE；若出现错误，请保留窗口中的完整提示。
 
-## 安装指南
+## macOS 安装
 
-### 方式 A：直接安装 VSIX (推荐)
+1. 下载并解压 `antigravity-ide-cn-2.5.5.zip`。
+2. 保存当前工作进度。
+3. 打开“终端”，进入解压目录后运行：
 
-1. 从项目 Release 页面下载最新的 `antigravity-cn-*.vsix`。
-2. 打开 Antigravity IDE，按 `Cmd+Shift+P` (macOS) 或 `Ctrl+Shift+P` (Windows) 打开命令面板。
-3. 执行 `Extensions: Install from VSIX...` 命令。
-4. 选择刚刚下载的 `.vsix` 文件进行安装。
-5. **完全退出并重新启动** Antigravity IDE 以应用补丁。
+   ```bash
+   bash "./安装中文汉化.command"
+   ```
 
-### 方式 B：从源码打包与安装
+4. 脚本会在 `/Applications` 和 `~/Applications` 中定位唯一的 IDE，成功后自动启动。若安装在其他目录，请直接用 IDE 自带运行时执行 `patch_cli.js --install-dir <app/Contents/Resources/app>`。
 
-如果您想自行打包并安装：
+脚本修改应用包后会移除下载隔离属性，并使用 macOS 自带 `codesign` 做本地 ad-hoc 重签名；签名失败时不会启动 IDE，安装入口会先尝试恢复本次补丁。Windows 生成的 ZIP 不保证保留可执行位，因此发布包统一建议使用上面的 `bash` 命令，不承诺双击 `.command` 可用。
 
-```bash
-git clone https://github.com/antigravity-cn/antigravity-cn.git
-cd antigravity-cn
-npx @vscode/vsce package --no-rewrite-relative-links
-```
+安装脚本仅接受以下官方版本：
 
-### 方式 C：通过 CLI 脚本手动应用/还原补丁
+- IDE 版本：`2.5.5`
+- 内部提交：`ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8`
+- 中文补丁标记：`2.5.5.1`
 
-项目根目录下提供了一个独立的 Python 脚本 [patch_zh.py](file:///Users/ysl/projects/Antigravity2-IDE-CN/patch_zh.py)，可在终端独立运行。
+Windows 和 macOS 一键安装入口默认结束与目标安装路径完全匹配的 IDE 进程；不会按进程名全局强杀，也不会结束其他安装路径的实例。版本不符、路径不明确、文件不完整、备份不匹配或进程状态无法确认时，脚本会直接停止且不写入 IDE 文件。直接运行 `patch_cli.js` 时，只有显式传入 `--stop-running` 才会结束目标进程。
 
-* **应用中文汉化补丁**：
-  ```bash
-  python3 patch_zh.py
-  ```
-* **恢复英文原始文件**：
-  ```bash
-  python3 patch_zh.py --revert
-  ```
+## 恢复官方英文
 
-## 快捷指令
+1. 完全退出 Antigravity IDE。
+2. 双击 `恢复官方英文.bat`。
+3. 脚本会核对当前补丁标记、版本、文件清单及补丁前后哈希；只有全部匹配才会恢复并重新启动 IDE。
 
-在 IDE 中打开命令面板并搜索 `Antigravity 中文`：
-
-| 命令 | 说明 |
-|---|---|
-| `应用中文汉化补丁` | 立即应用最新汉化并自动计算 checksum |
-| `恢复英文原始文件` | 从备份 `.bak` 中干净还原 IDE 的核心 JS 文件 |
-| `切换屏蔽 Antigravity 自动更新` | 切换在 `product.json` 中屏蔽或开启官方自动更新 |
-
-## 开发与验证
-
-本项目集成了严谨的测试与语法检查脚本，在提交代码修改前，请确保执行以下指令验证通过：
+macOS 在终端运行：
 
 ```bash
-# 运行单元测试
-python3 -m unittest discover -s tests -v
-
-# 验证插件和补丁脚本语法
-node --check extension.js
-PYTHONPYCACHEPREFIX=/tmp/antigravity-pycache python3 -m py_compile patch_zh.py
-jq empty package.json translations/main.i18n.json translations/patch_rules.json
+bash "./恢复官方英文.command"
 ```
+
+原文件备份保存在 IDE 安装目录之外：
+
+```text
+%LOCALAPPDATA%\Antigravity IDE Chinese Patch\backups\2.5.5-ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8\
+```
+
+macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/backups/2.5.5-ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8/`。
+
+官方升级过 IDE、当前文件被其他程序修改或备份清单不一致时，恢复会拒绝执行，避免把旧文件覆盖到新版本。
+
+## 发布包
+
+发布人员在仓库根目录运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1
+```
+
+产物为 `dist/antigravity-ide-cn-2.5.5.zip`。打包脚本使用临时目录和运行时白名单，包内只包含两个 JS 核心、Windows/macOS 安装与恢复入口以及 `translations` 运行时翻译文件；测试、文档、Skill、旧 VSIX/Python/扩展入口、缓存和备份均不会进入 ZIP。发布者核对清单和 SHA-256 后自行上传，脚本不会上传文件。
+
+## 开发验证
+
+```powershell
+node --test tests/test_patch_core.js
+python -m unittest discover -s tests -v
+node --check patch_core.js
+node --check patch_cli.js
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1
+```
+
+自动化测试与 ZIP 清单只能证明离线补丁和发布产物正确，不能代替真实安装和界面汉化验收。
+
+## 历史版本
+
+2.1.1 及更早版本曾通过 VSIX/Python 双路径发布，仅保留在历史 Changelog 和 Git 标签中；2.5.2+ 发布包不再保留或执行这些旧路径。
 
 ## 许可证
 

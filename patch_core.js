@@ -1,0 +1,734 @@
+'use strict';
+
+const crypto = require('node:crypto');
+const childProcess = require('node:child_process');
+const defaultFs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+const TARGET_IDE_VERSION = '2.5.5';
+const TARGET_COMMIT = 'ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8';
+const PATCH_VERSION = '2.5.5.1';
+const PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
+const ANY_PATCH_MARKER = /^\/\* zh-hans-patched[^*]*\*\//;
+const BUNDLE_PATHS = {
+    out_main: 'out/main.js',
+    jetski_main: 'out/jetskiAgent/main.js',
+    workbench: 'out/vs/workbench/workbench.desktop.main.js',
+};
+const NLS_PATH = 'out/nls.messages.json';
+const PRODUCT_PATH = 'product.json';
+const REQUIRED_EXTENSION_IDS = new Set(['google.antigravity']);
+const NLS_TRANSLATIONS = new Map([
+    ['Open {0} User Settings', '打开 {0} 用户设置'],
+    ['Provide Feedback', '提供反馈'],
+    ['Download Diagnostics', '下载诊断信息'],
+    ['Help', '帮助'],
+    ['&&Help', '&&帮助'],
+    ['Keyboard Shortcuts', '键盘快捷键'],
+    ['&&Keyboard Shortcuts Reference', '&&键盘快捷键参考'],
+    ['Keyboard Shortcuts Reference', '键盘快捷键参考'],
+    ['&&Video Tutorials', '&&视频教程'], ['Video Tutorials', '视频教程'],
+    ['Tips and Tri&&cks', '提示与技&&巧'], ['Tips and Tricks', '提示与技巧'],
+    ['&&Documentation', '&&文档'], ['Documentation', '文档'],
+    ['&&Join Us on YouTube', '&&在 YouTube 上加入我们'], ['Join Us on YouTube', '在 YouTube 上加入我们'],
+    ['&&Search Feature Requests', '&&搜索功能请求'], ['Search Feature Requests', '搜索功能请求'],
+    ['View &&License', '查看许&&可证'], ['View License', '查看许可证'],
+    ['Privac&&y Statement', '隐私声&&明'], ['Privacy Statement', '隐私声明'],
+    ['Provide &&Feedback', '提供反馈(&&F)'],
+    ['&&Editor Settings', '&&编辑器设置'], ['Editor Settings', '编辑器设置'],
+    ['Open Workspace Settings', '打开工作区设置'],
+    ['Open Workspace Settings (JSON)', '打开工作区设置 (JSON)'],
+    ['Show Welcome', '显示欢迎页'], ['Open Help', '打开帮助'],
+    ['Open Keyboard Shortcuts', '打开键盘快捷键'],
+    ['Open Keyboard Shortcuts (JSON)', '打开键盘快捷键 (JSON)'],
+    ['Check for Updates...', '检查更新...'],
+    ['Show Release Notes', '显示发行说明'],
+    ['Help and feedback', '帮助和反馈'],
+    ['Welcome', '欢迎'],
+    ['Welcome Page', '欢迎页'],
+    ['Toggle Agent', '切换智能体'],
+    ['Quick Open', '快速打开'],
+    ['Open Browser (Preview)', '打开浏览器（预览）'],
+    ['Profile', '个人资料'],
+    ['Quick Settings Panel', '快速设置面板'],
+    ['Open the {0} quick settings panel.', '打开 {0} 快速设置面板。'],
+    ['Docs', '文档'],
+    ['Report Issue', '报告问题'],
+    ['Changelog', '更新日志'],
+    ['Recent', '最近'],
+    ['in {0}', '{0} 后'],
+    ['now', '刚刚'],
+    ['{0} second ago', '{0} 秒前'], ['{0} sec ago', '{0} 秒前'],
+    ['{0} seconds ago', '{0} 秒前'], ['{0} secs ago', '{0} 秒前'],
+    ['{0} minute ago', '{0} 分钟前'], ['{0} min ago', '{0} 分钟前'],
+    ['{0} minutes ago', '{0} 分钟前'], ['{0} mins ago', '{0} 分钟前'],
+    ['{0} hour ago', '{0} 小时前'], ['{0} hr ago', '{0} 小时前'],
+    ['{0} hours ago', '{0} 小时前'], ['{0} hrs ago', '{0} 小时前'],
+    ['{0} day ago', '{0} 天前'], ['{0} days ago', '{0} 天前'],
+    ['{0} week ago', '{0} 周前'], ['{0} weeks ago', '{0} 周前'],
+    ['{0} month ago', '{0} 个月前'], ['{0} months ago', '{0} 个月前'],
+    ['{0} year ago', '{0} 年前'], ['{0} yr ago', '{0} 年前'],
+    ['{0} years ago', '{0} 年前'], ['{0} yrs ago', '{0} 年前'],
+    ['{0} second', '{0} 秒'], ['{0} sec', '{0} 秒'],
+    ['{0} seconds', '{0} 秒'], ['{0} secs', '{0} 秒'],
+    ['{0} minute', '{0} 分钟'], ['{0} min', '{0} 分钟'],
+    ['{0} minutes', '{0} 分钟'], ['{0} mins', '{0} 分钟'],
+    ['{0} hour', '{0} 小时'], ['{0} hr', '{0} 小时'],
+    ['{0} hours', '{0} 小时'], ['{0} hrs', '{0} 小时'],
+    ['{0} day', '{0} 天'], ['{0} days', '{0} 天'],
+    ['{0} week', '{0} 周'], ['{0} wk', '{0} 周'],
+    ['{0} weeks', '{0} 周'], ['{0} wks', '{0} 周'],
+    ['{0} month', '{0} 个月'], ['{0} mo', '{0} 个月'],
+    ['{0} months', '{0} 个月'], ['{0} mos', '{0} 个月'],
+    ['{0} year', '{0} 年'], ['{0} yr', '{0} 年'],
+    ['{0} years', '{0} 年'], ['{0} yrs', '{0} 年'],
+    ['Today', '今天'], ['Yesterday', '昨天'],
+    ['Open Folder', '打开文件夹'], ['Open Folder...', '打开文件夹...'],
+    ['Clone Repository', '克隆仓库'], ['Workspaces', '工作区列表'],
+    ['Show More...', '显示更多...'], ['Google Extensions', 'Google 扩展'],
+    ['Download', '下载'], ['Choose your theme', '选择您的主题'],
+    ['Copy Path', '复制路径'], ['Open Command Palette', '打开命令面板'],
+    ['Remove from context', '从上下文中移除'], ['Running tests...', '正在运行测试...'],
+    ['Click to expand', '点击展开'], ['Collapse All', '全部折叠'],
+    ['Expand All', '全部展开'], ['Contact Support', '联系支持'],
+    ['Mark as Unread', '标记为未读'], ['Mark as Read', '标记为已读'],
+    ['Working...', '正在运行...'],
+    ['Thinking...', '正在思考...'], ['Finished Thinking', '思考完成'],
+    ['{0} - Working...', '{0} - 正在处理...'],
+    ['Send Terminal to Chat', '将终端内容发送到智能体'],
+]);
+const ACTIVE_LANGUAGE_PACK_PATCHES = {
+    'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution': {
+        openAntigravitySettings: '打开 {0} 用户设置',
+    },
+    'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettingsPanel': {
+        openQuickSettingsPanel: '快速设置面板',
+        openQuickSettingsPanelDescription: '打开 {0} 快速设置面板。',
+    },
+    'vs/workbench/contrib/antigravityFeedback/browser/antigravityFeedback.contribution': {
+        openDocs: '文档', reportIssue: '报告问题', AntigravityChangelog: '更新日志',
+        AntigravityDiagnostics: '下载诊断信息',
+    },
+    'vs/workbench/contrib/antigravityBrowser/browser/browserToolbarAction': {
+        openBrowser: '打开浏览器（预览）',
+    },
+    'vs/workbench/contrib/antigravityCascade/browser/antigravityCascade.contribution': {
+        openAgent: '切换智能体',
+    },
+    'vs/workbench/browser/actions/quickAccessActions': { quickOpenWithModes: '快速打开' },
+    'vs/workbench/browser/parts/titlebar/titlebarPart': { quickOpen: '快速打开' },
+    'vs/workbench/browser/parts/globalCompositeBar': { 'antigravity profile': '个人资料' },
+    'vs/workbench/browser/actions/helpActions': {
+        provideFeedback: '提供反馈',
+        downloadDiagnostics: '下载诊断信息',
+    },
+    'vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome': {
+        'antigravityWelcome.openFolder': '打开文件夹',
+        'antigravityWelcome.cloneRepository': '克隆仓库',
+        'antigravityWelcome.recentWorkspaces': '工作区列表',
+        showAll: '显示更多...',
+        'antigravityWelcome.googleExtensions': 'Google 扩展',
+        'antigravityWelcome.googleDataCloud.cta': '下载',
+    },
+    'vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted': {
+        showMoreAntigravityShortcuts: '显示更多...',
+    },
+};
+
+function io(options) {
+    return options.fs || defaultFs;
+}
+
+function packageDir(options) {
+    return path.resolve(options.packageDir || __dirname);
+}
+
+function backupRoot(options) {
+    if (options.backupRoot) return path.resolve(options.backupRoot);
+    const platform = options.platform || process.platform;
+    const homeDir = options.homeDir || os.homedir();
+    const appDataRoot = platform === 'darwin'
+        ? path.join(homeDir, 'Library', 'Application Support')
+        : process.env.LOCALAPPDATA || path.join(homeDir, 'AppData', 'Local');
+    return path.join(appDataRoot, 'Antigravity IDE Chinese Patch', 'backups');
+}
+
+function versionBackupDir(options) {
+    return path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`);
+}
+
+function manifestPath(options) {
+    return path.join(versionBackupDir(options), 'manifest.json');
+}
+
+function sha256(value) {
+    return crypto.createHash('sha256').update(value).digest('hex');
+}
+
+function productChecksum(value) {
+    return crypto.createHash('sha256').update(value).digest('base64').replace(/=+$/, '');
+}
+
+function readJson(fsApi, filepath) {
+    return JSON.parse(fsApi.readFileSync(filepath, 'utf8'));
+}
+
+function jsonBuffer(value) {
+    return Buffer.from(`${JSON.stringify(value, null, '\t')}\n`, 'utf8');
+}
+
+function getInstallDir(options) {
+    if (!options.installDir) throw new Error('installDir is required');
+    return path.resolve(options.installDir);
+}
+
+function inspectInstallation(options = {}) {
+    const fsApi = io(options);
+    let installDir;
+    try {
+        installDir = getInstallDir(options);
+    } catch (error) {
+        return { ok: false, reason: error.message };
+    }
+    const productPath = path.join(installDir, PRODUCT_PATH);
+    if (!fsApi.existsSync(productPath)) {
+        return { ok: false, reason: `product.json not found: ${productPath}` };
+    }
+    let product;
+    try {
+        product = readJson(fsApi, productPath);
+    } catch (error) {
+        return { ok: false, reason: `invalid product.json: ${error.message}` };
+    }
+    if (product.ideVersion !== TARGET_IDE_VERSION) {
+        return { ok: false, reason: `unsupported IDE version: ${product.ideVersion || 'unknown'}` };
+    }
+    if (product.commit !== TARGET_COMMIT) {
+        return { ok: false, reason: `unsupported commit: ${product.commit || 'unknown'}` };
+    }
+    const missing = Object.values(BUNDLE_PATHS)
+        .concat([NLS_PATH])
+        .filter(relative => !fsApi.existsSync(path.join(installDir, relative)));
+    if (missing.length) {
+        return { ok: false, reason: `missing installation files: ${missing.join(', ')}` };
+    }
+    const bundleContents = Object.values(BUNDLE_PATHS).map(relative =>
+        fsApi.readFileSync(path.join(installDir, relative), 'utf8'));
+    const markerStates = bundleContents.map(content => content.startsWith(PATCH_MARKER));
+    if (bundleContents.some((content, index) => ANY_PATCH_MARKER.test(content) && !markerStates[index])) {
+        return { ok: false, reason: 'unsupported or foreign Chinese patch marker found' };
+    }
+    return {
+        ok: true,
+        installDir,
+        ideVersion: product.ideVersion,
+        commit: product.commit,
+        patched: markerStates.every(Boolean),
+        partiallyPatched: markerStates.some(Boolean) && !markerStates.every(Boolean),
+    };
+}
+
+function loadRules(options, fsApi) {
+    return readJson(fsApi, path.join(packageDir(options), 'translations', 'patch_rules.json'));
+}
+
+function literalPattern(values) {
+    return new RegExp([...values]
+        .sort((a, b) => b.length - a.length)
+        .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('|'), 'g');
+}
+
+function replaceExact(content, rules) {
+    if (content.startsWith(`${PATCH_MARKER}\n`) || content.startsWith(`${PATCH_MARKER}\r\n`)) {
+        return { content, matched: rules.length, missing: [] };
+    }
+    let output = content.replace(/^\/\* zh-hans-patched[^*]*\*\/\r?\n?/, '');
+    const replacements = new Map(rules);
+    const matchedSources = new Set();
+    if (replacements.size) {
+        output = output.replace(literalPattern(replacements.keys()), source => {
+            matchedSources.add(source);
+            return replacements.get(source);
+        });
+    }
+    const unmatched = rules.filter(([source]) => !matchedSources.has(source));
+    const presentTargets = new Set();
+    if (unmatched.length) {
+        const targets = new Set(unmatched.map(([, target]) => target));
+        output.replace(literalPattern(targets), target => {
+            presentTargets.add(target);
+            return target;
+        });
+    }
+    const missing = unmatched
+        .filter(([, target]) => !presentTargets.has(target))
+        .map(([source]) => source);
+    return { content: `${PATCH_MARKER}\n${output}`, matched: rules.length - missing.length, missing };
+}
+
+function flattenTranslationMap(document) {
+    const translations = new Map();
+    for (const module of Object.values(document.contents || {})) {
+        if (!module || typeof module !== 'object' || Array.isArray(module)) continue;
+        for (const [source, target] of Object.entries(module)) translations.set(source, target);
+    }
+    return translations;
+}
+
+function patchNlsMessages(messages) {
+    return messages.map(message => NLS_TRANSLATIONS.get(message) || message);
+}
+
+function findExtensionManifest(fsApi, installDir, extensionId) {
+    const extensionsDir = path.join(installDir, 'extensions');
+    if (!fsApi.existsSync(extensionsDir)) return null;
+    for (const directory of fsApi.readdirSync(extensionsDir, { withFileTypes: true })) {
+        if (!directory.isDirectory()) continue;
+        const filepath = path.join(extensionsDir, directory.name, 'package.json');
+        if (!fsApi.existsSync(filepath)) continue;
+        try {
+            const manifest = readJson(fsApi, filepath);
+            if (`${manifest.publisher}.${manifest.name}` === extensionId) return filepath;
+        } catch {
+            // Ignore unrelated invalid extension manifests; the target must parse below.
+        }
+    }
+    return null;
+}
+
+function extensionTranslationTarget(fsApi, manifestPath) {
+    const nlsPath = path.join(path.dirname(manifestPath), 'package.nls.json');
+    return fsApi.existsSync(nlsPath) ? nlsPath : manifestPath;
+}
+
+function translateManifestValue(value, translations, matched) {
+    if (typeof value === 'string') {
+        if (translations.has(value)) {
+            matched.add(value);
+            return translations.get(value);
+        }
+        for (const [source, target] of translations) {
+            if (target !== value) continue;
+            matched.add(source);
+            return value;
+        }
+        return value;
+    }
+    if (Array.isArray(value)) return value.map(item => translateManifestValue(item, translations, matched));
+    if (!value || typeof value !== 'object') return value;
+    return Object.fromEntries(Object.entries(value)
+        .map(([key, item]) => [key, translateManifestValue(item, translations, matched)]));
+}
+
+function discoverExtensionCandidates(options, fsApi, installDir) {
+    const translationsDir = path.join(packageDir(options), 'translations', 'extensions');
+    if (!fsApi.existsSync(translationsDir)) return [];
+    const candidates = [];
+    for (const filename of fsApi.readdirSync(translationsDir)) {
+        if (!filename.endsWith('.i18n.json')) continue;
+        const extensionId = filename.slice(0, -'.i18n.json'.length);
+        const manifestPath = findExtensionManifest(fsApi, installDir, extensionId);
+        if (!manifestPath) {
+            if (REQUIRED_EXTENSION_IDS.has(extensionId)) {
+                throw new Error(`required extension manifest not found: ${extensionId}`);
+            }
+            continue;
+        }
+        const target = extensionTranslationTarget(fsApi, manifestPath);
+        const relative = path.relative(installDir, target).split(path.sep).join('/');
+        const current = readJson(fsApi, target);
+        const overlay = flattenTranslationMap(readJson(fsApi, path.join(translationsDir, filename)));
+        if (path.basename(target) === 'package.nls.json') {
+            const missingKeys = [...overlay.keys()].filter(key => !Object.hasOwn(current, key));
+            if (missingKeys.length) {
+                throw new Error(`extension translation keys missing in ${extensionId}: ${missingKeys.join(' | ')}`);
+            }
+            for (const [key, translated] of overlay) current[key] = translated;
+            candidates.push([relative, jsonBuffer(current)]);
+            continue;
+        }
+        const matched = new Set();
+        const translated = translateManifestValue(current, overlay, matched);
+        const missing = [...overlay.keys()].filter(source => !matched.has(source));
+        if (missing.length) {
+            throw new Error(`extension translation sources missing in ${extensionId}: ${missing.join(' | ')}`);
+        }
+        candidates.push([relative, jsonBuffer(translated)]);
+    }
+    return candidates;
+}
+
+function activeLanguagePackPath(options, fsApi) {
+    const platform = options.platform || process.platform;
+    const homeDir = options.homeDir || os.homedir();
+    const appDataRoot = platform === 'darwin'
+        ? path.join(homeDir, 'Library', 'Application Support')
+        : process.env.APPDATA || path.join(homeDir, 'AppData', 'Roaming');
+    const languagePacksPath = options.languagePacksPath
+        || path.join(appDataRoot, 'Antigravity IDE', 'languagepacks.json');
+    if (!languagePacksPath || !fsApi.existsSync(languagePacksPath)) return null;
+    const configured = readJson(fsApi, languagePacksPath)['zh-cn']?.translations?.vscode;
+    return configured && fsApi.existsSync(configured) ? path.resolve(configured) : null;
+}
+
+function activeLanguagePackCachePath(options, fsApi) {
+    const platform = options.platform || process.platform;
+    const homeDir = options.homeDir || os.homedir();
+    const appDataRoot = platform === 'darwin'
+        ? path.join(homeDir, 'Library', 'Application Support')
+        : process.env.APPDATA || path.join(homeDir, 'AppData', 'Roaming');
+    const languagePacksPath = options.languagePacksPath
+        || path.join(appDataRoot, 'Antigravity IDE', 'languagepacks.json');
+    if (!languagePacksPath || !fsApi.existsSync(languagePacksPath)) return null;
+    const languagePack = readJson(fsApi, languagePacksPath)['zh-cn'];
+    if (!languagePack?.hash) return null;
+    return path.join(path.dirname(languagePacksPath), 'clp', `${languagePack.hash}.zh-cn`, TARGET_COMMIT);
+}
+
+function invalidateActiveLanguagePackCache(options, fsApi) {
+    const cachePath = activeLanguagePackCachePath(options, fsApi);
+    if (cachePath && fsApi.existsSync(cachePath)) fsApi.rmSync(cachePath, { recursive: true, force: true });
+}
+
+function buildCandidates(options = {}) {
+    const fsApi = io(options);
+    const inspection = inspectInstallation(options);
+    if (!inspection.ok) return inspection;
+    try {
+        const installDir = inspection.installDir;
+        const rules = loadRules(options, fsApi);
+        const files = {};
+        const ruleResults = {};
+        for (const [name, relative] of Object.entries(BUNDLE_PATHS)) {
+            const result = replaceExact(fsApi.readFileSync(path.join(installDir, relative), 'utf8'), rules[name] || []);
+            files[relative] = Buffer.from(result.content, 'utf8');
+            ruleResults[name] = { matched: result.matched, total: (rules[name] || []).length, missing: result.missing };
+        }
+        const incompleteRules = Object.entries(ruleResults).filter(([, result]) => result.missing.length > 0);
+        if (incompleteRules.length) {
+            const summary = incompleteRules.map(([name, result]) => `${name} ${result.matched}/${result.total}`).join(', ');
+            return { ok: false, reason: `translation rules do not fully match this installation: ${summary}`, ruleResults };
+        }
+
+        const nlsMessages = readJson(fsApi, path.join(installDir, NLS_PATH));
+        files[NLS_PATH] = jsonBuffer(patchNlsMessages(nlsMessages));
+        for (const [relative, content] of discoverExtensionCandidates(options, fsApi, installDir)) files[relative] = content;
+
+        const externalFiles = {};
+        const languagePackPath = activeLanguagePackPath(options, fsApi);
+        if (languagePackPath) {
+            const languagePack = readJson(fsApi, languagePackPath);
+            languagePack.contents ||= {};
+            for (const [module, translations] of Object.entries(ACTIVE_LANGUAGE_PACK_PATCHES)) {
+                languagePack.contents[module] = { ...(languagePack.contents[module] || {}), ...translations };
+            }
+            externalFiles[languagePackPath] = jsonBuffer(languagePack);
+        }
+
+        const product = readJson(fsApi, path.join(installDir, PRODUCT_PATH));
+        if (product.checksums && typeof product.checksums === 'object' && !Array.isArray(product.checksums)) {
+            for (const [relative, content] of Object.entries(files)) {
+                if (!relative.startsWith('out/')) continue;
+                const checksumKey = relative.slice('out/'.length);
+                if (Object.hasOwn(product.checksums, checksumKey)) {
+                    product.checksums[checksumKey] = productChecksum(content);
+                }
+            }
+        }
+        files[PRODUCT_PATH] = jsonBuffer(product);
+
+        return { ok: true, files, externalFiles, ruleResults, inspection };
+    } catch (error) {
+        return { ok: false, reason: `candidate generation failed: ${error.message}`, error };
+    }
+}
+
+function processIsRunning(options) {
+    return typeof options.isProcessRunning === 'function' && options.isProcessRunning();
+}
+
+function targetEntries(candidates, installDir) {
+    const entries = Object.entries(candidates.files).map(([relative, content]) => ({
+        key: relative,
+        target: path.join(installDir, relative),
+        content: Buffer.isBuffer(content) ? content : Buffer.from(content),
+    }));
+    for (const [target, content] of Object.entries(candidates.externalFiles)) {
+        entries.push({ key: '@active-language-pack', target, content: Buffer.isBuffer(content) ? content : Buffer.from(content) });
+    }
+    return entries;
+}
+
+function safeBackupName(key) {
+    return key === '@active-language-pack' ? 'external/active-language-pack.json' : `files/${key}`;
+}
+
+function allowedRestoreTargets(options, fsApi, installDir) {
+    const targets = new Map([
+        ...Object.values(BUNDLE_PATHS).map(relative => [relative, path.resolve(installDir, relative)]),
+        [NLS_PATH, path.resolve(installDir, NLS_PATH)],
+        [PRODUCT_PATH, path.resolve(installDir, PRODUCT_PATH)],
+    ]);
+    const translationsDir = path.join(packageDir(options), 'translations', 'extensions');
+    if (fsApi.existsSync(translationsDir)) {
+        for (const filename of fsApi.readdirSync(translationsDir)) {
+            if (!filename.endsWith('.i18n.json')) continue;
+            const extensionId = filename.slice(0, -'.i18n.json'.length);
+            const manifestPath = findExtensionManifest(fsApi, installDir, extensionId);
+            if (!manifestPath) continue;
+            const target = extensionTranslationTarget(fsApi, manifestPath);
+            const relative = path.relative(installDir, target).split(path.sep).join('/');
+            targets.set(relative, path.resolve(target));
+        }
+    }
+    const languagePack = activeLanguagePackPath(options, fsApi);
+    if (languagePack) targets.set('@active-language-pack', path.resolve(languagePack));
+    return targets;
+}
+
+function writeAtomic(fsApi, target, content) {
+    fsApi.mkdirSync(path.dirname(target), { recursive: true });
+    const temporary = `${target}.ag-patch-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
+    try {
+        fsApi.writeFileSync(temporary, content);
+        fsApi.renameSync(temporary, target);
+    } finally {
+        if (fsApi.existsSync(temporary)) fsApi.rmSync(temporary, { force: true });
+    }
+}
+
+function sameBytes(fsApi, filepath, content) {
+    return fsApi.existsSync(filepath) && fsApi.readFileSync(filepath).equals(content);
+}
+
+function validateBundleCandidates(options, fsApi, files) {
+    const validator = options.validateJavaScript || ((content, relative) => {
+        const temporary = path.join(os.tmpdir(), `ag-patch-validate-${process.pid}-${crypto.randomBytes(6).toString('hex')}.js`);
+        try {
+            fsApi.writeFileSync(temporary, content);
+            childProcess.execFileSync(process.execPath, ['--check', temporary], {
+                env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+                stdio: 'pipe',
+                windowsHide: true,
+            });
+        } finally {
+            if (fsApi.existsSync(temporary)) fsApi.rmSync(temporary, { force: true });
+        }
+    });
+    for (const relative of Object.values(BUNDLE_PATHS)) {
+        const content = files[relative];
+        if (!content) throw new Error(`bundle candidate is missing: ${relative}`);
+        const text = content.toString('utf8');
+        const markerCount = text.split(PATCH_MARKER).length - 1;
+        if (!text.startsWith(`${PATCH_MARKER}\n`) || markerCount !== 1) {
+            throw new Error(`bundle candidate marker must appear exactly once: ${relative}`);
+        }
+        validator(content, relative);
+    }
+}
+
+function validateExistingManifest(options, fsApi, entries, manifest) {
+    if (!manifest || manifest.schemaVersion !== 1 || manifest.ideVersion !== TARGET_IDE_VERSION
+        || manifest.commit !== TARGET_COMMIT || manifest.patchVersion !== PATCH_VERSION
+        || !manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files)) {
+        return { ok: false, reason: 'backup manifest does not match the current patch' };
+    }
+    const expected = new Map(entries.map(entry => [entry.key, entry]));
+    const manifestKeys = Object.keys(manifest.files).sort();
+    const expectedKeys = [...expected.keys()].sort();
+    if (manifestKeys.length !== expectedKeys.length || manifestKeys.some((key, index) => key !== expectedKeys[index])) {
+        return { ok: false, reason: 'backup manifest file set does not match the current installation' };
+    }
+    const root = path.resolve(versionBackupDir(options));
+    for (const [key, entry] of expected) {
+        const record = manifest.files[key];
+        const expectedBackup = safeBackupName(key);
+        if (!record || typeof record.target !== 'string' || path.resolve(record.target) !== path.resolve(entry.target)
+            || record.backup !== expectedBackup) {
+            return { ok: false, reason: `invalid backup manifest entry for ${key}` };
+        }
+        const backup = path.resolve(root, record.backup);
+        if (!backup.startsWith(`${root}${path.sep}`) || !fsApi.existsSync(backup)) {
+            return { ok: false, reason: `invalid or missing backup for ${key}` };
+        }
+        const originalSha256 = sha256(fsApi.readFileSync(backup));
+        const patchedSha256 = sha256(entry.content);
+        const currentSha256 = fsApi.existsSync(entry.target) ? sha256(fsApi.readFileSync(entry.target)) : null;
+        if (record.originalSha256 !== originalSha256 || record.patchedSha256 !== patchedSha256
+            || (currentSha256 !== originalSha256 && currentSha256 !== patchedSha256)) {
+            return { ok: false, reason: `backup manifest hashes do not match for ${key}` };
+        }
+    }
+    return { ok: true };
+}
+
+function applyPatch(options = {}) {
+    const fsApi = io(options);
+    if (processIsRunning(options)) return { ok: false, reason: 'Antigravity IDE is running' };
+    const candidates = buildCandidates(options);
+    if (!candidates.ok) return candidates;
+    try {
+        validateBundleCandidates(options, fsApi, candidates.files);
+    } catch (error) {
+        return { ok: false, reason: `candidate validation failed: ${error.message}` };
+    }
+    const installDir = candidates.inspection.installDir;
+    const entries = targetEntries(candidates, installDir);
+    const manifestFile = manifestPath(options);
+    const existingManifest = fsApi.existsSync(manifestFile) ? readJson(fsApi, manifestFile) : null;
+    if (candidates.inspection.partiallyPatched) return { ok: false, reason: 'patch marker is incomplete' };
+    if (candidates.inspection.patched && !existingManifest) return { ok: false, reason: 'backup manifest not found' };
+    if (existingManifest) {
+        const validation = validateExistingManifest(options, fsApi, entries, existingManifest);
+        if (!validation.ok) return validation;
+    }
+    if (entries.every(entry => sameBytes(fsApi, entry.target, entry.content))) {
+        return { ok: true, changed: false, manifestPath: manifestFile, ruleResults: candidates.ruleResults };
+    }
+
+    const originals = new Map();
+    const backups = new Map();
+    const manifest = {
+        schemaVersion: 1,
+        ideVersion: TARGET_IDE_VERSION,
+        commit: TARGET_COMMIT,
+        patchVersion: PATCH_VERSION,
+        files: {},
+    };
+    try {
+        for (const entry of entries) {
+            const original = fsApi.readFileSync(entry.target);
+            originals.set(entry.target, original);
+            const backupRelative = safeBackupName(entry.key);
+            const backupPath = path.join(versionBackupDir(options), backupRelative);
+            if (fsApi.existsSync(backupPath)) {
+                const existingBackup = fsApi.readFileSync(backupPath);
+                if (sha256(existingBackup) !== sha256(original)) {
+                    throw new Error(`stale backup does not match current original: ${entry.key}`);
+                }
+                backups.set(backupPath, existingBackup);
+            } else {
+                backups.set(backupPath, original);
+            }
+            manifest.files[entry.key] = {
+                target: entry.target,
+                backup: backupRelative,
+                originalSha256: sha256(original),
+                patchedSha256: sha256(entry.content),
+            };
+        }
+        for (const [backupPath, content] of backups) {
+            if (fsApi.existsSync(backupPath)) continue;
+            fsApi.mkdirSync(path.dirname(backupPath), { recursive: true });
+            fsApi.writeFileSync(backupPath, content);
+        }
+        for (const entry of entries) {
+            if (!sameBytes(fsApi, entry.target, entry.content)) writeAtomic(fsApi, entry.target, entry.content);
+        }
+        invalidateActiveLanguagePackCache(options, fsApi);
+        writeAtomic(fsApi, manifestFile, jsonBuffer(manifest));
+        return { ok: true, changed: true, manifestPath: manifestFile, ruleResults: candidates.ruleResults };
+    } catch (error) {
+        const rollbackErrors = [];
+        for (const [target, original] of originals) {
+            try {
+                if (!sameBytes(fsApi, target, original)) writeAtomic(fsApi, target, original);
+            } catch (rollbackError) {
+                rollbackErrors.push(`${target}: ${rollbackError.message}`);
+            }
+        }
+        return {
+            ok: false,
+            reason: rollbackErrors.length
+                ? `patch failed and rollback was partial: ${error.message}; ${rollbackErrors.join('; ')}`
+                : `patch failed and was rolled back: ${error.message}`,
+            partial: rollbackErrors.length > 0,
+        };
+    }
+}
+
+function revertPatch(options = {}) {
+    const fsApi = io(options);
+    if (processIsRunning(options)) return { ok: false, reason: 'Antigravity IDE is running' };
+    const inspection = inspectInstallation(options);
+    if (!inspection.ok) return inspection;
+    if (!inspection.patched) {
+        return inspection.partiallyPatched
+            ? { ok: false, reason: 'patch marker is incomplete' }
+            : { ok: true, changed: false, reason: 'current patch marker is absent' };
+    }
+    const manifestFile = manifestPath(options);
+    if (!fsApi.existsSync(manifestFile)) return { ok: false, reason: 'backup manifest not found' };
+    let manifest;
+    try {
+        manifest = readJson(fsApi, manifestFile);
+    } catch (error) {
+        return { ok: false, reason: `invalid backup manifest: ${error.message}` };
+    }
+    if (manifest.schemaVersion !== 1 || manifest.ideVersion !== TARGET_IDE_VERSION || manifest.commit !== TARGET_COMMIT || manifest.patchVersion !== PATCH_VERSION) {
+        return { ok: false, reason: 'backup manifest version does not match the current patch' };
+    }
+
+    const restoreEntries = [];
+    const allowedTargets = allowedRestoreTargets(options, fsApi, inspection.installDir);
+    const manifestKeys = Object.keys(manifest.files || {}).sort();
+    const allowedKeys = [...allowedTargets.keys()].sort();
+    if (manifestKeys.length !== allowedKeys.length || manifestKeys.some((key, index) => key !== allowedKeys[index])) {
+        return { ok: false, reason: 'backup manifest file set does not match the current installation' };
+    }
+    for (const [key, record] of Object.entries(manifest.files || {})) {
+        const target = allowedTargets.get(key);
+        if (!target || typeof record.target !== 'string' || path.resolve(record.target) !== target) {
+            return { ok: false, reason: `invalid restore target for ${key}` };
+        }
+        if (typeof record.backup !== 'string' || record.backup !== safeBackupName(key)) {
+            return { ok: false, reason: `invalid backup path for ${key}` };
+        }
+        const backup = path.resolve(versionBackupDir(options), record.backup);
+        if (!backup.startsWith(`${path.resolve(versionBackupDir(options))}${path.sep}`) || !fsApi.existsSync(backup)) {
+            return { ok: false, reason: `invalid or missing backup for ${key}` };
+        }
+        if (!fsApi.existsSync(target) || sha256(fsApi.readFileSync(target)) !== record.patchedSha256) {
+            return { ok: false, reason: `current hash does not match manifest for ${key}` };
+        }
+        const original = fsApi.readFileSync(backup);
+        if (sha256(original) !== record.originalSha256) return { ok: false, reason: `backup hash does not match manifest for ${key}` };
+        restoreEntries.push({ target, content: original });
+    }
+
+    const patched = new Map(restoreEntries.map(entry => [entry.target, fsApi.readFileSync(entry.target)]));
+    try {
+        for (const entry of restoreEntries) writeAtomic(fsApi, entry.target, entry.content);
+        invalidateActiveLanguagePackCache(options, fsApi);
+        return { ok: true, changed: true, manifestPath: manifestFile };
+    } catch (error) {
+        const rollbackErrors = [];
+        for (const [target, content] of patched) {
+            try {
+                if (!sameBytes(fsApi, target, content)) writeAtomic(fsApi, target, content);
+            } catch (rollbackError) {
+                rollbackErrors.push(`${target}: ${rollbackError.message}`);
+            }
+        }
+        return {
+            ok: false,
+            reason: rollbackErrors.length
+                ? `revert failed and rollback was partial: ${error.message}; ${rollbackErrors.join('; ')}`
+                : `revert failed and was rolled back: ${error.message}`,
+            partial: rollbackErrors.length > 0,
+        };
+    }
+}
+
+module.exports = {
+    PATCH_MARKER,
+    PATCH_VERSION,
+    TARGET_COMMIT,
+    TARGET_IDE_VERSION,
+    applyPatch,
+    buildCandidates,
+    inspectInstallation,
+    revertPatch,
+};

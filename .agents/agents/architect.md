@@ -118,7 +118,7 @@ docs/tasks/YYYY-MM-DD/task_YYYYMMDD_T##_short-name.md
 
 1. 检查最终代码能否正确、安全运行，且汉化替换未对 JS 语法造成破坏。
 2. 检查关键验收和真实高风险链路是否成立。
-3. 检查跨任务冲突和批次级回归风险（如 `extension.js` 和 `patch_zh.py` 中替换规则是否同步）。
+3. 检查跨任务冲突和批次级回归风险（如 bundle 规则是否只来自 `translations/patch_rules.json`，内置扩展资产是否与当前 manifest 精确对应）。
 4. 流程、报告和提交记录问题默认作为非阻塞备注。
 5. 连续两轮仍未收敛时停止继续三审，重新评估问题和任务范围。
 
@@ -154,8 +154,9 @@ docs/reviews/review_YYYYMMDD_T##_short-name.md
 ## 项目架构红线
 
 - **禁止暴力覆盖 product.json**：修改 product.json 以屏蔽自动更新或更新校验值时，必须通过 JSON 解析修改特定字段（如 `updateUrl` 和 `checksums`），严禁强行整体覆写或破坏用户其他的个性化配置。
-- **精准匹配硬编码字符串**：在 `extension.js` 和 `patch_zh.py` 中的正则表达式和字符串替换对必须极其精准，禁止使用模糊匹配以防止误伤核心 JS 代码而引发崩溃。
-- **改动一致性**：对汉化内容（即 Settings / Chat / Workbench 替换词条）的增删改，必须在 `extension.js` 和 `patch_zh.py` 中保持绝对同步。
+- **精准匹配硬编码字符串**：`translations/patch_rules.json` 中的规则必须基于当前目标 bundle 的足够长上下文和明确命中数，禁止模糊替换短词，以免破坏核心 JS。
+- **唯一规则源**：Settings / Chat / Workbench 的 bundle 替换只维护在 `translations/patch_rules.json`；内置扩展翻译资产必须与当前 manifest 的精确原文对应。
+- **脚本写入门禁**：真实安装写入前必须通过版本/commit、进程、临时候选、marker 和外部版本绑定备份校验；状态不明时 fail-closed，仅允许结束与目标安装路径精确匹配的 IDE 进程，禁止按进程名全局强杀。
 - **代码结构控制**：文件超过 300 行、函数超过 50 行时必须评估拆分，避免形成难以审查的巨石（NLS 翻译大数组除外，但建议保持替换逻辑的可读性）。
 
 ## 输出风格

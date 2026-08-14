@@ -1,0 +1,634 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const test = require('node:test');
+const { execFileSync } = require('node:child_process');
+
+const {
+    PATCH_MARKER,
+    applyPatch,
+    buildCandidates,
+    inspectInstallation,
+    revertPatch,
+} = require('../patch_core');
+
+const TARGET_COMMIT = 'ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8';
+const SETTINGS_MODULE = 'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution';
+
+function digest(value) {
+    return crypto.createHash('sha256').update(value).digest('hex');
+}
+
+function productChecksum(value) {
+    return crypto.createHash('sha256').update(value).digest('base64').replace(/=+$/, '');
+}
+
+function writeJson(filepath, value) {
+    fs.mkdirSync(path.dirname(filepath), { recursive: true });
+    fs.writeFileSync(filepath, JSON.stringify(value, null, 2));
+}
+
+function createFixture(t, options = {}) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-patch-core-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+
+    const installDir = path.join(root, 'Antigravity IDE', 'resources', 'app');
+    const packageDir = path.join(root, 'patch-package');
+    const backupRoot = path.join(root, 'backups');
+    const appDataDir = path.join(root, 'AppData', 'Roaming');
+    const activeTranslation = path.join(root, 'language-pack', 'main.i18n.json');
+    const files = {
+        out_main: 'out/main.js',
+        jetski_main: 'out/jetskiAgent/main.js',
+        workbench: 'out/vs/workbench/workbench.desktop.main.js',
+    };
+    const original = {
+        'out/main.js': 'const label = "Alpha settings";\n',
+        'out/jetskiAgent/main.js': 'const label = "Beta quick settings";\n',
+        'out/vs/workbench/workbench.desktop.main.js': 'const label = "Gamma workbench";\n',
+        'out/nls.messages.json': JSON.stringify(['Open {0} User Settings', 'Provide Feedback', 'Send Terminal to Chat', 'Keep me']),
+        'extensions/antigravity/package.json': JSON.stringify({
+            name: 'antigravity', publisher: 'google',
+            contributes: { commands: [{ title: 'Original command' }] },
+        }),
+    };
+    for (const [relative, content] of Object.entries(original)) {
+        const target = path.join(installDir, relative);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, content);
+    }
+
+    const checksumKeys = {
+        'jetskiAgent/main.js': 'old-jetski',
+        'vs/workbench/workbench.desktop.main.js': 'old-workbench',
+        'untouched/file.js': 'keep-this',
+    };
+    const product = {
+        ideVersion: options.ideVersion || '2.5.5',
+        commit: options.commit || TARGET_COMMIT,
+        customSetting: { preserved: true },
+    };
+    if (!options.withoutChecksums) product.checksums = checksumKeys;
+    writeJson(path.join(installDir, 'product.json'), product);
+
+    writeJson(path.join(packageDir, 'translations', 'patch_rules.json'), {
+        out_main: [['"Alpha settings"', '"设置"']],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+    });
+    writeJson(path.join(packageDir, 'translations', 'main.i18n.json'), {
+        contents: { workbench: { openAntigravitySettings: '打开 {0} 用户设置' } },
+    });
+    writeJson(path.join(packageDir, 'translations', 'extensions', 'google.antigravity.i18n.json'), {
+        contents: { bundle: { 'Original command': '命令标题' } },
+    });
+    writeJson(activeTranslation, {
+        contents: { existing: { key: '保留' }, [SETTINGS_MODULE]: { existingKey: '保留设置' } },
+    });
+    writeJson(path.join(appDataDir, 'Antigravity IDE', 'languagepacks.json'), {
+        'zh-cn': { hash: 'fixture-language-pack', translations: { vscode: activeTranslation } },
+    });
+    const languageCache = path.join(
+        appDataDir,
+        'Antigravity IDE',
+        'clp',
+        'fixture-language-pack.zh-cn',
+        TARGET_COMMIT,
+    );
+    fs.mkdirSync(languageCache, { recursive: true });
+    fs.writeFileSync(path.join(languageCache, 'nls.messages.json'), 'stale cache');
+
+    return {
+        activeTranslation,
+        appDataDir,
+        backupRoot,
+        files,
+        installDir,
+        languageCache,
+        original,
+        packageDir,
+        options: {
+            installDir,
+            packageDir,
+            backupRoot,
+            languagePacksPath: path.join(appDataDir, 'Antigravity IDE', 'languagepacks.json'),
+            isProcessRunning: () => false,
+        },
+    };
+}
+
+test('inspectInstallation rejects any version or commit outside the 2.5.5 target', (t) => {
+    for (const [ideVersion, commit] of [['2.5.2', TARGET_COMMIT], ['2.5.5', 'wrong']]) {
+        const fixture = createFixture(t, { ideVersion, commit });
+        const result = inspectInstallation(fixture.options);
+        assert.equal(result.ok, false);
+        assert.match(result.reason, /version|commit/i);
+    }
+});
+
+test('applyPatch refuses a running IDE before creating backups or writing files', (t) => {
+    const fixture = createFixture(t);
+    const before = fs.readFileSync(path.join(fixture.installDir, fixture.files.out_main), 'utf8');
+    const result = applyPatch({ ...fixture.options, isProcessRunning: () => true });
+    assert.equal(result.ok, false);
+    assert.match(result.reason, /running/i);
+    assert.equal(fs.existsSync(fixture.backupRoot), false);
+    assert.equal(fs.readFileSync(path.join(fixture.installDir, fixture.files.out_main), 'utf8'), before);
+});
+
+test('buildCandidates patches all supported artifacts without touching the installation', (t) => {
+    const fixture = createFixture(t);
+    const candidates = buildCandidates(fixture.options);
+    assert.equal(candidates.ok, true);
+    assert.match(candidates.files['out/main.js'].toString(), new RegExp(`^${PATCH_MARKER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+    assert.match(candidates.files['out/main.js'].toString(), /"设置"/);
+    assert.deepEqual(JSON.parse(candidates.files['out/nls.messages.json'].toString()), [
+        '打开 {0} 用户设置',
+        '提供反馈',
+        '将终端内容发送到智能体',
+        'Keep me',
+    ]);
+    assert.deepEqual(
+        JSON.parse(candidates.files['extensions/antigravity/package.json'].toString()).contributes.commands,
+        [{ title: '命令标题' }],
+    );
+    assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
+});
+
+test('buildCandidates fails closed when any exact translation rule is missing', (t) => {
+    const fixture = createFixture(t);
+    writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), {
+        out_main: [['"missing source"', '"缺失源"']],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+    });
+    const result = buildCandidates(fixture.options);
+    assert.equal(result.ok, false);
+    assert.match(result.reason, /fully match|out_main/i);
+    assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
+});
+
+test('buildCandidates fails closed when the required extension manifest or translated source drifts', (t) => {
+    const missingManifest = createFixture(t);
+    fs.rmSync(path.join(missingManifest.installDir, 'extensions', 'antigravity'), { recursive: true, force: true });
+    const absent = buildCandidates(missingManifest.options);
+    assert.equal(absent.ok, false);
+    assert.match(absent.reason, /required extension manifest/i);
+
+    const missingSource = createFixture(t);
+    writeJson(path.join(missingSource.packageDir, 'translations', 'extensions', 'google.antigravity.i18n.json'), {
+        contents: { bundle: { 'Source no longer in manifest': '漂移文本' } },
+    });
+    const drifted = buildCandidates(missingSource.options);
+    assert.equal(drifted.ok, false);
+    assert.match(drifted.reason, /sources missing/i);
+});
+
+test('applyPatch creates a version-bound external backup manifest', (t) => {
+    const fixture = createFixture(t);
+    const result = applyPatch(fixture.options);
+    assert.equal(result.ok, true);
+    assert.equal(path.relative(fixture.installDir, result.manifestPath).startsWith('..'), true);
+    const manifest = JSON.parse(fs.readFileSync(result.manifestPath, 'utf8'));
+    assert.equal(manifest.ideVersion, '2.5.5');
+    assert.equal(manifest.commit, TARGET_COMMIT);
+    assert.equal(manifest.patchVersion, '2.5.5.1');
+    assert.equal(manifest.files['out/main.js'].originalSha256, digest(fixture.original['out/main.js']));
+});
+
+test('applyPatch rolls back every earlier write when a later replacement fails', (t) => {
+    const fixture = createFixture(t);
+    const realRename = fs.renameSync;
+    let replacements = 0;
+    const result = applyPatch({
+        ...fixture.options,
+        fs: {
+            ...fs,
+            renameSync(source, target) {
+                if (String(source).includes('.ag-patch-') && ++replacements === 2) {
+                    throw new Error('injected rename failure');
+                }
+                return realRename(source, target);
+            },
+        },
+    });
+    assert.equal(result.ok, false);
+    for (const [relative, original] of Object.entries(fixture.original)) {
+        assert.equal(fs.readFileSync(path.join(fixture.installDir, relative), 'utf8'), original, relative);
+    }
+});
+
+test('applyPatch validates candidate syntax and marker uniqueness before any backup or install write', (t) => {
+    const fixture = createFixture(t);
+    let validated = 0;
+    const invalid = applyPatch({
+        ...fixture.options,
+        validateJavaScript(content, relative) {
+            validated++;
+            if (relative === fixture.files.jetski_main) throw new Error('injected syntax failure');
+            assert.equal(content.toString('utf8').split(PATCH_MARKER).length - 1, 1);
+        },
+    });
+    assert.equal(invalid.ok, false);
+    assert.match(invalid.reason, /candidate validation|syntax failure/i);
+    assert.equal(validated, 2);
+    assert.equal(fs.existsSync(fixture.backupRoot), false);
+    for (const [relative, original] of Object.entries(fixture.original)) {
+        assert.equal(fs.readFileSync(path.join(fixture.installDir, relative), 'utf8'), original, relative);
+    }
+
+    const duplicateMarker = createFixture(t);
+    writeJson(path.join(duplicateMarker.packageDir, 'translations', 'patch_rules.json'), {
+        out_main: [['"Alpha settings"', `"设置 ${PATCH_MARKER}"`]],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+    });
+    const refusedMarker = applyPatch(duplicateMarker.options);
+    assert.equal(refusedMarker.ok, false);
+    assert.match(refusedMarker.reason, /marker.*exactly once/i);
+    assert.equal(fs.existsSync(duplicateMarker.backupRoot), false);
+});
+
+test('applyPatch is byte-idempotent on a second run', (t) => {
+    const fixture = createFixture(t);
+    assert.equal(applyPatch(fixture.options).ok, true);
+    const tracked = [...Object.values(fixture.files), 'out/nls.messages.json', 'extensions/antigravity/package.json', 'product.json'];
+    const afterFirst = Object.fromEntries(tracked.map(relative => [relative, fs.readFileSync(path.join(fixture.installDir, relative))]));
+    const second = applyPatch(fixture.options);
+    assert.equal(second.ok, true);
+    assert.equal(second.changed, false);
+    for (const relative of tracked) {
+        assert.deepEqual(fs.readFileSync(path.join(fixture.installDir, relative)), afterFirst[relative], relative);
+    }
+});
+
+test('applyPatch rejects foreign or partial markers and a patched state without its manifest', (t) => {
+    const foreign = createFixture(t);
+    fs.writeFileSync(path.join(foreign.installDir, foreign.files.out_main), '/* zh-hans-patched-v2.5.1.1 */\nconst x = 1;\n');
+    const foreignResult = applyPatch(foreign.options);
+    assert.equal(foreignResult.ok, false);
+    assert.match(foreignResult.reason, /foreign|marker/i);
+
+    const partial = createFixture(t);
+    fs.writeFileSync(path.join(partial.installDir, partial.files.out_main), `${PATCH_MARKER}\n${partial.original['out/main.js']}`);
+    const partialResult = applyPatch(partial.options);
+    assert.equal(partialResult.ok, false);
+    assert.match(partialResult.reason, /incomplete/i);
+
+    const missingManifest = createFixture(t);
+    const applied = applyPatch(missingManifest.options);
+    assert.equal(applied.ok, true);
+    fs.rmSync(applied.manifestPath);
+    const idempotent = applyPatch(missingManifest.options);
+    assert.equal(idempotent.ok, false);
+    assert.match(idempotent.reason, /manifest/i);
+});
+
+test('applyPatch validates an existing manifest before reusing backups or returning idempotently', (t) => {
+    for (const mutate of [
+        manifest => { manifest.patchVersion = '2.5.5.0'; },
+        manifest => { manifest.schemaVersion = 99; },
+        manifest => { manifest.files['out/main.js'].target = path.join(os.tmpdir(), 'outside.js'); },
+        manifest => { manifest.files['out/main.js'].patchedSha256 = 'wrong'; },
+    ]) {
+        const fixture = createFixture(t);
+        const applied = applyPatch(fixture.options);
+        assert.equal(applied.ok, true);
+        const manifest = JSON.parse(fs.readFileSync(applied.manifestPath, 'utf8'));
+        mutate(manifest);
+        writeJson(applied.manifestPath, manifest);
+        const refused = applyPatch(fixture.options);
+        assert.equal(refused.ok, false);
+        assert.match(refused.reason, /manifest/i);
+    }
+});
+
+test('applyPatch refuses to reuse a stale backup after the restored installation changes', (t) => {
+    const fixture = createFixture(t);
+    assert.equal(applyPatch(fixture.options).ok, true);
+    assert.equal(revertPatch(fixture.options).ok, true);
+    const target = path.join(fixture.installDir, fixture.files.out_main);
+    fs.appendFileSync(target, '// changed after the backup was created\n');
+    const changed = fs.readFileSync(target, 'utf8');
+    const refused = applyPatch(fixture.options);
+    assert.equal(refused.ok, false);
+    assert.match(refused.reason, /backup|manifest/i);
+    assert.equal(fs.readFileSync(target, 'utf8'), changed);
+});
+
+test('product checksum update preserves unrelated keys and all other product settings', (t) => {
+    const fixture = createFixture(t);
+    assert.equal(applyPatch(fixture.options).ok, true);
+    const product = JSON.parse(fs.readFileSync(path.join(fixture.installDir, 'product.json'), 'utf8'));
+    assert.deepEqual(product.customSetting, { preserved: true });
+    assert.equal(product.checksums['untouched/file.js'], 'keep-this');
+    assert.equal(product.checksums['main.js'], undefined);
+    assert.equal(product.checksums['jetskiAgent/main.js'], productChecksum(fs.readFileSync(path.join(fixture.installDir, 'out/jetskiAgent/main.js'))));
+    assert.equal(product.checksums['vs/workbench/workbench.desktop.main.js'], productChecksum(fs.readFileSync(path.join(fixture.installDir, 'out/vs/workbench/workbench.desktop.main.js'))));
+});
+
+test('product without checksums remains without checksums', (t) => {
+    const fixture = createFixture(t, { withoutChecksums: true });
+    assert.equal(applyPatch(fixture.options).ok, true);
+    const product = JSON.parse(fs.readFileSync(path.join(fixture.installDir, 'product.json'), 'utf8'));
+    assert.equal(Object.hasOwn(product, 'checksums'), false);
+});
+
+test('applyPatch overlays active language-pack contents and revert restores them', (t) => {
+    const fixture = createFixture(t);
+    const original = fs.readFileSync(fixture.activeTranslation, 'utf8');
+    assert.equal(applyPatch(fixture.options).ok, true);
+    const patched = JSON.parse(fs.readFileSync(fixture.activeTranslation, 'utf8'));
+    assert.deepEqual(patched.contents.existing, { key: '保留' });
+    assert.deepEqual(patched.contents[SETTINGS_MODULE], {
+        existingKey: '保留设置',
+        openAntigravitySettings: '打开 {0} 用户设置',
+    });
+    assert.deepEqual(
+        patched.contents['vs/workbench/browser/actions/helpActions'],
+        { provideFeedback: '提供反馈', downloadDiagnostics: '下载诊断信息' },
+    );
+    assert.deepEqual(
+        patched.contents['vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome'],
+        {
+            'antigravityWelcome.openFolder': '打开文件夹',
+            'antigravityWelcome.cloneRepository': '克隆仓库',
+            'antigravityWelcome.recentWorkspaces': '工作区列表',
+            showAll: '显示更多...',
+            'antigravityWelcome.googleExtensions': 'Google 扩展',
+            'antigravityWelcome.googleDataCloud.cta': '下载',
+        },
+    );
+    assert.equal(fs.existsSync(fixture.languageCache), false, '安装后必须清除旧语言包缓存');
+    fs.mkdirSync(fixture.languageCache, { recursive: true });
+    fs.writeFileSync(path.join(fixture.languageCache, 'nls.messages.json'), 'patched cache');
+    assert.equal(revertPatch(fixture.options).ok, true);
+    assert.equal(fs.readFileSync(fixture.activeTranslation, 'utf8'), original);
+    assert.equal(fs.existsSync(fixture.languageCache), false, '恢复后必须清除补丁语言包缓存');
+});
+
+test('revertPatch requires current marker and exact manifest hashes', (t) => {
+    const fixture = createFixture(t);
+    assert.equal(applyPatch(fixture.options).ok, true);
+    const target = path.join(fixture.installDir, fixture.files.out_main);
+    fs.appendFileSync(target, '// changed after patch\n');
+    const refused = revertPatch(fixture.options);
+    assert.equal(refused.ok, false);
+    assert.match(refused.reason, /hash|marker/i);
+    assert.match(fs.readFileSync(target, 'utf8'), /changed after patch/);
+});
+
+test('revertPatch rejects manifest traversal and target tampering', async (t) => {
+    await t.test('unknown manifest schema', () => {
+        const fixture = createFixture(t);
+        const applied = applyPatch(fixture.options);
+        assert.equal(applied.ok, true);
+        const manifest = JSON.parse(fs.readFileSync(applied.manifestPath, 'utf8'));
+        manifest.schemaVersion = 99;
+        writeJson(applied.manifestPath, manifest);
+        const refused = revertPatch(fixture.options);
+        assert.equal(refused.ok, false);
+        assert.match(refused.reason, /manifest version/i);
+    });
+    await t.test('unexpected traversal key', () => {
+        const fixture = createFixture(t);
+        const applied = applyPatch(fixture.options);
+        assert.equal(applied.ok, true);
+        const manifest = JSON.parse(fs.readFileSync(applied.manifestPath, 'utf8'));
+        manifest.files['../outside.txt'] = manifest.files['out/main.js'];
+        writeJson(applied.manifestPath, manifest);
+        const refused = revertPatch(fixture.options);
+        assert.equal(refused.ok, false);
+        assert.match(refused.reason, /file set|target/i);
+    });
+    await t.test('active language pack target mismatch', () => {
+        const fixture = createFixture(t);
+        const applied = applyPatch(fixture.options);
+        assert.equal(applied.ok, true);
+        const manifest = JSON.parse(fs.readFileSync(applied.manifestPath, 'utf8'));
+        manifest.files['@active-language-pack'].target = path.join(path.dirname(fixture.activeTranslation), 'outside.json');
+        writeJson(applied.manifestPath, manifest);
+        const refused = revertPatch(fixture.options);
+        assert.equal(refused.ok, false);
+        assert.match(refused.reason, /target/i);
+    });
+});
+
+test('CLI parses install, check, revert, and install directory without ambiguous modes', () => {
+    const {
+        defaultInstallCandidates,
+        executablePath,
+        findInstallDir,
+        normalizeInstallDir,
+        parseArgs,
+    } = require('../patch_cli');
+    assert.deepEqual(parseArgs([]), { command: 'install', installDir: null, stopRunning: false });
+    assert.deepEqual(parseArgs(['--check', '--install-dir', 'C:\\Antigravity']), {
+        command: 'check',
+        installDir: path.resolve('C:\\Antigravity'),
+        stopRunning: false,
+    });
+    assert.deepEqual(parseArgs(['--revert']), { command: 'revert', installDir: null, stopRunning: false });
+    assert.deepEqual(parseArgs(['--stop-running']), { command: 'install', installDir: null, stopRunning: true });
+    assert.throws(() => parseArgs(['--check', '--revert']), /only one/i);
+    assert.throws(() => parseArgs(['--install-dir']), /requires/i);
+    assert.throws(() => parseArgs(['--unknown']), /unknown/i);
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-install-discovery-'));
+    const first = path.join(root, 'first', 'resources', 'app');
+    const second = path.join(root, 'second', 'resources', 'app');
+    fs.mkdirSync(first, { recursive: true });
+    fs.mkdirSync(second, { recursive: true });
+    fs.writeFileSync(path.join(first, 'product.json'), '{}');
+    fs.writeFileSync(path.join(second, 'product.json'), '{}');
+    try {
+        assert.throws(() => findInstallDir([path.dirname(path.dirname(first)), path.dirname(path.dirname(second))]), /多个|--install-dir/);
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+    }
+
+    const macRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-mac-install-discovery-'));
+    const macApp = path.join(macRoot, 'Antigravity IDE.app');
+    const macInstall = path.join(macApp, 'Contents', 'Resources', 'app');
+    try {
+        fs.mkdirSync(macInstall, { recursive: true });
+        fs.writeFileSync(path.join(macInstall, 'product.json'), '{}');
+        assert.equal(normalizeInstallDir(macApp), macInstall);
+        const macLink = path.join(macRoot, 'Linked Antigravity.app');
+        fs.symlinkSync(macApp, macLink, 'junction');
+        assert.equal(normalizeInstallDir(macLink), macInstall);
+        assert.equal(executablePath('/Applications/Antigravity IDE.app/Contents/Resources/app', 'darwin'),
+            '/Applications/Antigravity IDE.app/Contents/MacOS/Antigravity IDE');
+        assert.deepEqual(defaultInstallCandidates('darwin', '/Users/tester'), [
+            '/Applications/Antigravity IDE.app',
+            '/Applications/Antigravity.app',
+            '/Users/tester/Applications/Antigravity IDE.app',
+            '/Users/tester/Applications/Antigravity.app',
+        ]);
+    } finally {
+        fs.rmSync(macRoot, { recursive: true, force: true });
+    }
+});
+
+test('process detection fails closed unless PowerShell explicitly reports no target process', () => {
+    const { isTargetProcessRunning } = require('../patch_cli');
+    if (process.platform !== 'win32') return;
+    let capturedScript;
+    assert.equal(isTargetProcessRunning('C:\\Antigravity\\resources\\app', (executable, args, options) => {
+        assert.equal(executable, 'powershell.exe');
+        capturedScript = args[args.indexOf('-Command') + 1];
+        assert.match(options.env.AG_PATCH_EXPECTED_PATH, /Antigravity IDE\.exe$/i);
+        assert.equal(options.env.AG_PATCH_EXCLUDED_PID, String(process.pid));
+        return 'RUNNING\r\n';
+    }), true);
+    assert.equal(isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => 'NONE\r\n'), false);
+    for (const output of ['UNKNOWN\r\n', '', 'unexpected']) {
+        assert.throws(() => isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => output), /process check failed/i);
+    }
+    for (const message of ['PowerShell parser failed', 'CIM query failed']) {
+        assert.throws(() => isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => {
+            const error = new Error(message);
+            throw error;
+        }), /process check failed/i);
+    }
+    const encodedScript = Buffer.from(capturedScript, 'utf16le').toString('base64');
+    require('node:child_process').execFileSync('powershell.exe', [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+        `$null = [scriptblock]::Create([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('${encodedScript}')))`
+    ], { stdio: 'pipe', windowsHide: true });
+});
+
+test('explicit process stop targets the selected installation and fails closed', () => {
+    const { stopTargetProcesses } = require('../patch_cli');
+    if (process.platform !== 'win32') return;
+    let capturedScript;
+    assert.equal(stopTargetProcesses('C:\\Antigravity\\resources\\app', (executable, args, options) => {
+        assert.equal(executable, 'powershell.exe');
+        capturedScript = args[args.indexOf('-Command') + 1];
+        assert.match(options.env.AG_PATCH_EXPECTED_PATH, /Antigravity IDE\.exe$/i);
+        assert.equal(options.env.AG_PATCH_EXCLUDED_PID, String(process.pid));
+        return 'STOPPED\r\n';
+    }), true);
+    assert.equal(stopTargetProcesses('C:\\Antigravity\\resources\\app', () => 'NONE\r\n'), false);
+    assert.throws(() => stopTargetProcesses('C:\\Antigravity\\resources\\app', () => 'UNKNOWN\r\n'), /process stop failed/i);
+    const encodedScript = Buffer.from(capturedScript, 'utf16le').toString('base64');
+    require('node:child_process').execFileSync('powershell.exe', [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+        `$null = [scriptblock]::Create([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('${encodedScript}')))`
+    ], { stdio: 'pipe', windowsHide: true });
+});
+
+test('macOS process detection matches the exact app executable and fails closed on an invalid query', () => {
+    const { isTargetProcessRunning, stopTargetProcesses } = require('../patch_cli');
+    const installDir = '/Applications/Antigravity IDE.app/Contents/Resources/app';
+    const expected = '/Applications/Antigravity IDE.app/Contents/MacOS/Antigravity IDE';
+    assert.equal(isTargetProcessRunning(installDir, (executable, args) => {
+        assert.equal(executable, '/bin/ps');
+        assert.deepEqual(args, ['-axo', 'pid=,command=']);
+        return `101 /usr/bin/login\n202 ${expected}\n`;
+    }, 'darwin'), true);
+    assert.equal(isTargetProcessRunning(installDir, () => `101 /usr/bin/login\n${process.pid} ${expected} patch_cli.js\n`, 'darwin'), false);
+    assert.equal(isTargetProcessRunning(installDir, () => '101 /Applications/Other.app/Contents/MacOS/Antigravity IDE\n', 'darwin'), false);
+    assert.throws(() => isTargetProcessRunning(installDir, () => 'malformed\n101 /usr/bin/login\n', 'darwin'), /process check failed/i);
+    assert.throws(() => isTargetProcessRunning(installDir, () => '', 'darwin'), /process check failed/i);
+    assert.throws(() => isTargetProcessRunning(installDir, () => { throw new Error('ps failed'); }, 'darwin'), /process check failed/i);
+    assert.throws(() => isTargetProcessRunning(installDir, () => '', 'linux'), /unsupported platform/i);
+
+    let queries = 0;
+    assert.equal(stopTargetProcesses(installDir, (executable, args) => {
+        if (executable === '/bin/ps') {
+            queries++;
+            return queries === 1 ? `202 ${expected}\n` : '101 /usr/bin/login\n';
+        }
+        if (executable === '/bin/kill') assert.deepEqual(args, ['-TERM', '202']);
+        else assert.equal(executable, '/bin/sleep');
+        return '';
+    }, 'darwin'), true);
+    assert.equal(queries, 3);
+});
+
+function listFiles(root) {
+    const files = [];
+    function visit(current) {
+        for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+            const full = path.join(current, entry.name);
+            if (entry.isDirectory()) visit(full);
+            else files.push(path.relative(root, full).split(path.sep).join('/'));
+        }
+    }
+    visit(root);
+    return files.sort();
+}
+
+test('release package contains only the script runtime allowlist', (t) => {
+    if (process.platform !== 'win32') {
+        t.skip('PowerShell release packaging is Windows-only');
+        return;
+    }
+    const repoRoot = path.resolve(__dirname, '..');
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-release-package-'));
+    t.after(() => fs.rmSync(tempRoot, { recursive: true, force: true }));
+    const zipPath = path.join(tempRoot, 'antigravity-ide-cn-2.5.5.zip');
+    execFileSync('powershell.exe', [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+        '-File', path.join(repoRoot, 'scripts', 'package_release.ps1'),
+        '-OutputPath', zipPath,
+    ], { stdio: 'pipe', windowsHide: true });
+
+    const extracted = path.join(tempRoot, 'extracted');
+    execFileSync('powershell.exe', [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+        'Expand-Archive -LiteralPath $env:AG_ZIP -DestinationPath $env:AG_EXTRACTED -Force',
+    ], {
+        env: { ...process.env, AG_ZIP: zipPath, AG_EXTRACTED: extracted },
+        stdio: 'pipe',
+        windowsHide: true,
+    });
+
+    const extensionFiles = fs.readdirSync(path.join(repoRoot, 'translations', 'extensions'))
+        .filter(name => name.endsWith('.i18n.json'))
+        .map(name => `translations/extensions/${name}`);
+    const expected = [
+        'patch_cli.js',
+        'patch_core.js',
+        'translations/patch_rules.json',
+        '安装中文汉化.bat',
+        '安装中文汉化.command',
+        '恢复官方英文.bat',
+        '恢复官方英文.command',
+        ...extensionFiles,
+    ].sort();
+    assert.deepEqual(listFiles(extracted), expected);
+});
+
+test('macOS command wrappers use the bundled Electron runtime and propagate failures', () => {
+    const repoRoot = path.resolve(__dirname, '..');
+    for (const filename of ['安装中文汉化.command', '恢复官方英文.command']) {
+        const content = fs.readFileSync(path.join(repoRoot, filename), 'utf8');
+        assert.match(content, /^#!\/bin\/bash/);
+        assert.match(content, /ELECTRON_RUN_AS_NODE=1/);
+        assert.match(content, /patch_cli\.js/);
+        assert.match(content, /--install-dir/);
+        assert.match(content, /--stop-running/);
+        assert.match(content, /codesign --force --deep --sign - --timestamp=none/);
+        assert.match(content, /xattr -dr com\.apple\.quarantine/);
+        assert.match(content, /open "\$AG_APP"/);
+    }
+    assert.match(fs.readFileSync(path.join(repoRoot, '恢复官方英文.command'), 'utf8'), /--revert/);
+});
+
+test('package metadata is script-only and legacy delivery entrypoints are removed', () => {
+    const repoRoot = path.resolve(__dirname, '..');
+    const metadata = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+    assert.equal(metadata.version, '2.5.5');
+    assert.equal(metadata.private, true);
+    for (const key of ['engines', 'main', 'activationEvents', 'contributes', 'localizations']) {
+        assert.equal(Object.hasOwn(metadata, key), false, key);
+    }
+    for (const legacy of ['extension.js', 'patch_zh.py', '.vscodeignore']) {
+        assert.equal(fs.existsSync(path.join(repoRoot, legacy)), false, legacy);
+    }
+});

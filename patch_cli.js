@@ -1,0 +1,288 @@
+'use strict';
+
+const childProcess = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {
+    applyPatch,
+    inspectInstallation,
+    revertPatch,
+} = require('./patch_core');
+
+function parseArgs(argv) {
+    let command = 'install';
+    let modeSeen = false;
+    let installDir = null;
+    let stopRunning = false;
+    for (let index = 0; index < argv.length; index++) {
+        const argument = argv[index];
+        if (argument === '--check' || argument === '--revert') {
+            if (modeSeen) throw new Error('Only one of --check and --revert may be used');
+            command = argument.slice(2);
+            modeSeen = true;
+        } else if (argument === '--install-dir') {
+            if (!argv[index + 1] || argv[index + 1].startsWith('--')) {
+                throw new Error('--install-dir requires a path');
+            }
+            installDir = path.resolve(argv[++index]);
+        } else if (argument === '--stop-running') {
+            stopRunning = true;
+        } else {
+            throw new Error(`Unknown argument: ${argument}`);
+        }
+    }
+    return { command, installDir, stopRunning };
+}
+
+function normalizeInstallDir(candidate) {
+    if (!candidate) return null;
+    if (fs.existsSync(candidate)) candidate = fs.realpathSync(candidate);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+        candidate = path.dirname(candidate);
+    }
+    if (fs.existsSync(path.join(candidate, 'product.json'))) return candidate;
+    for (const appDir of [
+        path.join(candidate, 'resources', 'app'),
+        path.join(candidate, 'Contents', 'Resources', 'app'),
+    ]) {
+        if (fs.existsSync(path.join(appDir, 'product.json'))) return appDir;
+    }
+    return candidate;
+}
+
+function defaultInstallCandidates(platform = process.platform, homeDir = os.homedir()) {
+    if (platform === 'darwin') {
+        return [
+            '/Applications/Antigravity IDE.app',
+            '/Applications/Antigravity.app',
+            path.posix.join(homeDir, 'Applications', 'Antigravity IDE.app'),
+            path.posix.join(homeDir, 'Applications', 'Antigravity.app'),
+        ];
+    }
+    return [
+        path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Antigravity IDE'),
+        path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Antigravity'),
+        path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Antigravity IDE'),
+        path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Antigravity'),
+        path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Antigravity IDE'),
+    ];
+}
+
+function findInstallDir(candidates = defaultInstallCandidates()) {
+    const matches = [];
+    for (const candidate of candidates) {
+        const installDir = normalizeInstallDir(candidate);
+        if (!installDir || !fs.existsSync(path.join(installDir, 'product.json'))) continue;
+        if (!matches.some(match => match.toLowerCase() === installDir.toLowerCase())) matches.push(installDir);
+    }
+    if (matches.length > 1) throw new Error(`找到多个 Antigravity IDE 安装目录，请使用 --install-dir 指定：${matches.join(', ')}`);
+    return matches[0] || null;
+}
+
+function executablePath(installDir, platform = process.platform) {
+    if (platform === 'darwin') {
+        const appBundle = path.posix.dirname(path.posix.dirname(path.posix.dirname(installDir)));
+        const appName = path.posix.basename(appBundle, '.app');
+        return path.posix.join(appBundle, 'Contents', 'MacOS', appName);
+    }
+    return path.join(path.dirname(path.dirname(installDir)), 'Antigravity IDE.exe');
+}
+
+function isTargetProcessRunning(installDir, execFileSync = childProcess.execFileSync, platform = process.platform) {
+    const expected = executablePath(installDir, platform);
+    if (platform === 'darwin') {
+        try {
+            const output = execFileSync('/bin/ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
+            if (!output || !output.trim()) throw new Error('empty process query result');
+            const nonEmptyLines = output.split(/\r?\n/).filter(line => line.trim());
+            const processes = nonEmptyLines.map(line => {
+                const match = line.match(/^\s*(\d+)\s+(.+)$/);
+                return match ? { pid: Number(match[1]), command: match[2].trim() } : null;
+            });
+            if (!processes.length || processes.some(entry => !entry)) throw new Error('invalid process query result');
+            return processes.some(entry => entry.pid !== process.pid
+                && (entry.command === expected || entry.command.startsWith(`${expected} `)));
+        } catch (error) {
+            throw new Error(`process check failed: ${error.message}`);
+        }
+    }
+    if (platform !== 'win32') throw new Error(`unsupported platform: ${platform}`);
+    const script = [
+        '& {',
+        '$expectedPath = $env:AG_PATCH_EXPECTED_PATH;',
+        '$excludedPid = [int]$env:AG_PATCH_EXCLUDED_PID;',
+        'try {',
+        '$processes = @(Get-CimInstance Win32_Process -Filter "Name = \'Antigravity IDE.exe\'" -ErrorAction Stop |',
+        'Where-Object { $_.ProcessId -ne [int]$excludedPid });',
+        'if ($processes.Count -eq 0) { Write-Output "NONE"; return };',
+        'if ($processes | Where-Object { -not $_.ExecutablePath }) { Write-Output "UNKNOWN"; return };',
+        '$match = $processes | Where-Object {',
+        '[string]::Equals($_.ExecutablePath, $expectedPath, [System.StringComparison]::OrdinalIgnoreCase) };',
+        'if ($match) { Write-Output "RUNNING" } else { Write-Output "NONE" }',
+        '} catch { Write-Output "UNKNOWN" }',
+        '}',
+    ].join('\n');
+    try {
+        const output = execFileSync('powershell.exe', [
+            '-NoLogo', '-NoProfile', '-NonInteractive', '-Command', script,
+        ], {
+            encoding: 'utf8',
+            env: { ...process.env, AG_PATCH_EXPECTED_PATH: expected, AG_PATCH_EXCLUDED_PID: String(process.pid) },
+            windowsHide: true,
+        }).trim();
+        if (output === 'RUNNING') return true;
+        if (output === 'NONE') return false;
+        throw new Error(`indeterminate process state: ${output || 'empty result'}`);
+    } catch (error) {
+        throw new Error(`process check failed: ${error.message}`);
+    }
+}
+
+function stopTargetProcesses(installDir, execFileSync = childProcess.execFileSync, platform = process.platform) {
+    const expected = executablePath(installDir, platform);
+    if (platform === 'darwin') {
+        const query = () => {
+            const output = execFileSync('/bin/ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
+            if (!output || !output.trim()) throw new Error('empty process query result');
+            const entries = output.split(/\r?\n/).filter(line => line.trim()).map(line => {
+                const match = line.match(/^\s*(\d+)\s+(.+)$/);
+                return match ? { pid: Number(match[1]), command: match[2].trim() } : null;
+            });
+            if (!entries.length || entries.some(entry => !entry)) throw new Error('invalid process query result');
+            return entries.filter(entry => entry.pid !== process.pid
+                && (entry.command === expected || entry.command.startsWith(`${expected} `)))
+                .map(entry => entry.pid);
+        };
+        try {
+            let pids = query();
+            if (!pids.length) return false;
+            execFileSync('/bin/kill', ['-TERM', ...pids.map(String)]);
+            execFileSync('/bin/sleep', ['2']);
+            pids = query();
+            if (pids.length) {
+                execFileSync('/bin/kill', ['-KILL', ...pids.map(String)]);
+                execFileSync('/bin/sleep', ['1']);
+            }
+            if (query().length) throw new Error('target processes are still running');
+            return true;
+        } catch (error) {
+            throw new Error(`process stop failed: ${error.message}`);
+        }
+    }
+    if (platform !== 'win32') throw new Error(`unsupported platform: ${platform}`);
+    const script = [
+        '& {',
+        '$expectedPath = $env:AG_PATCH_EXPECTED_PATH;',
+        '$excludedPid = [int]$env:AG_PATCH_EXCLUDED_PID;',
+        'function Get-TargetProcesses {',
+        '$all = @(Get-CimInstance Win32_Process -Filter "Name = \'Antigravity IDE.exe\'" -ErrorAction Stop |',
+        'Where-Object { $_.ProcessId -ne $excludedPid });',
+        'if ($all | Where-Object { -not $_.ExecutablePath }) { throw "indeterminate process path" };',
+        '@($all | Where-Object { [string]::Equals($_.ExecutablePath, $expectedPath, [System.StringComparison]::OrdinalIgnoreCase) })',
+        '}',
+        'try {',
+        '$targets = @(Get-TargetProcesses);',
+        'if ($targets.Count -eq 0) { Write-Output "NONE"; return };',
+        'foreach ($target in $targets) {',
+        'try { $process = [System.Diagnostics.Process]::GetProcessById([int]$target.ProcessId);',
+        'if ($process.MainWindowHandle -ne 0) { $null = $process.CloseMainWindow() } } catch {}',
+        '}',
+        'Start-Sleep -Milliseconds 1500;',
+        '$targets = @(Get-TargetProcesses);',
+        'if ($targets.Count -gt 0) { $targets | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction Stop } };',
+        'Start-Sleep -Milliseconds 500;',
+        'if (@(Get-TargetProcesses).Count -gt 0) { Write-Output "RUNNING" } else { Write-Output "STOPPED" }',
+        '} catch { Write-Output "UNKNOWN" }',
+        '}',
+    ].join('\n');
+    try {
+        const output = execFileSync('powershell.exe', [
+            '-NoLogo', '-NoProfile', '-NonInteractive', '-Command', script,
+        ], {
+            encoding: 'utf8',
+            env: { ...process.env, AG_PATCH_EXPECTED_PATH: expected, AG_PATCH_EXCLUDED_PID: String(process.pid) },
+            windowsHide: true,
+        }).trim();
+        if (output === 'STOPPED') return true;
+        if (output === 'NONE') return false;
+        throw new Error(`indeterminate stop result: ${output || 'empty result'}`);
+    } catch (error) {
+        throw new Error(`process stop failed: ${error.message}`);
+    }
+}
+
+function printResult(command, result) {
+    if (!result.ok) {
+        console.error(`失败：${result.reason}`);
+        return;
+    }
+    if (command === 'check') {
+        console.log(`安装校验通过：Antigravity IDE ${result.ideVersion} (${result.commit})`);
+        console.log(result.patched ? '当前已应用中文补丁。' : '当前未应用中文补丁。');
+    } else if (!result.changed) {
+        console.log(command === 'revert' ? '无需恢复，当前未应用中文补丁。' : '中文补丁已是当前版本。');
+    } else {
+        console.log(command === 'revert' ? '已恢复官方英文文件。' : '中文补丁安装成功。');
+        console.log(`备份清单：${result.manifestPath}`);
+    }
+}
+
+function main(argv = process.argv.slice(2)) {
+    let args;
+    try {
+        args = parseArgs(argv);
+    } catch (error) {
+        console.error(`参数错误：${error.message}`);
+        return 1;
+    }
+    let installDir;
+    try {
+        installDir = normalizeInstallDir(args.installDir) || findInstallDir();
+    } catch (error) {
+        console.error(`失败：${error.message}`);
+        return 1;
+    }
+    if (!installDir) {
+        console.error('失败：未找到 Antigravity IDE 安装目录，请使用 --install-dir 指定。');
+        return 1;
+    }
+    if (args.stopRunning && args.command !== 'check') {
+        try {
+            if (stopTargetProcesses(installDir)) console.log('已结束正在运行的 Antigravity IDE。');
+        } catch (error) {
+            console.error(`失败：${error.message}`);
+            return 1;
+        }
+    }
+    const options = {
+        installDir,
+        packageDir: __dirname,
+        isProcessRunning: () => isTargetProcessRunning(installDir),
+    };
+    let result;
+    try {
+        result = args.command === 'check'
+            ? inspectInstallation(options)
+            : args.command === 'revert'
+                ? revertPatch(options)
+                : applyPatch(options);
+    } catch (error) {
+        result = { ok: false, reason: error.message, partial: true };
+    }
+    printResult(args.command, result);
+    return result.ok ? 0 : result.partial ? 2 : 1;
+}
+
+if (require.main === module) process.exitCode = main();
+
+module.exports = {
+    defaultInstallCandidates,
+    executablePath,
+    findInstallDir,
+    isTargetProcessRunning,
+    main,
+    normalizeInstallDir,
+    parseArgs,
+    stopTargetProcesses,
+};
