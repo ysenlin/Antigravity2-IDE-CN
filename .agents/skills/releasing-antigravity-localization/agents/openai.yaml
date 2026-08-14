@@ -1,0 +1,7 @@
+interface:
+  display_name: "Antigravity Release and Rollback"
+  short_description: "Safe Antigravity packaging, install, rollback, and release"
+  default_prompt: "Use $releasing-antigravity-localization to package or safely install, rollback, and release an Antigravity localization update."
+
+policy:
+  allow_implicit_invocation: true
