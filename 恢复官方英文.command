@@ -12,7 +12,10 @@ for AG_CANDIDATE in \
     "$HOME/Applications/Antigravity IDE.app" \
     "$HOME/Applications/Antigravity.app"
 do
-    AG_NAME="$(basename "$AG_CANDIDATE" .app)"
+    AG_NAME="$(/usr/bin/plutil -extract CFBundleExecutable raw -o - "$AG_CANDIDATE/Contents/Info.plist" 2>/dev/null)" || continue
+    case "$AG_NAME" in
+        ""|"."|".."|*/*) continue ;;
+    esac
     AG_CANDIDATE_EXE="$AG_CANDIDATE/Contents/MacOS/$AG_NAME"
     if [ -f "$AG_CANDIDATE/Contents/Resources/app/product.json" ] && [ -f "$AG_CANDIDATE_EXE" ]; then
         AG_COUNT=$((AG_COUNT + 1))

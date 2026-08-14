@@ -80,17 +80,42 @@ function findInstallDir(candidates = defaultInstallCandidates()) {
     return matches[0] || null;
 }
 
-function executablePath(installDir, platform = process.platform) {
+function macBundleExecutable(appBundle, execFileSync = childProcess.execFileSync) {
+    let executable;
+    try {
+        executable = execFileSync('/usr/bin/plutil', [
+            '-extract', 'CFBundleExecutable', 'raw', '-o', '-',
+            path.posix.join(appBundle, 'Contents', 'Info.plist'),
+        ], { encoding: 'utf8' }).trim();
+    } catch (error) {
+        throw new Error(`macOS executable lookup failed: ${error.message}`);
+    }
+    if (!executable || executable === '.' || executable === '..' || executable.includes('/') || executable.includes('\0')) {
+        throw new Error('macOS Info.plist has an invalid CFBundleExecutable');
+    }
+    return executable;
+}
+
+function executablePath(installDir, platform = process.platform, resolveMacExecutable = macBundleExecutable) {
     if (platform === 'darwin') {
         const appBundle = path.posix.dirname(path.posix.dirname(path.posix.dirname(installDir)));
-        const appName = path.posix.basename(appBundle, '.app');
-        return path.posix.join(appBundle, 'Contents', 'MacOS', appName);
+        return path.posix.join(appBundle, 'Contents', 'MacOS', resolveMacExecutable(appBundle));
     }
     return path.join(path.dirname(path.dirname(installDir)), 'Antigravity IDE.exe');
 }
 
-function isTargetProcessRunning(installDir, execFileSync = childProcess.execFileSync, platform = process.platform) {
-    const expected = executablePath(installDir, platform);
+function isTargetProcessRunning(
+    installDir,
+    execFileSync = childProcess.execFileSync,
+    platform = process.platform,
+    resolveMacExecutable = macBundleExecutable,
+) {
+    let expected;
+    try {
+        expected = executablePath(installDir, platform, resolveMacExecutable);
+    } catch (error) {
+        throw new Error(`process check failed: ${error.message}`);
+    }
     if (platform === 'darwin') {
         try {
             const output = execFileSync('/bin/ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
@@ -139,8 +164,18 @@ function isTargetProcessRunning(installDir, execFileSync = childProcess.execFile
     }
 }
 
-function stopTargetProcesses(installDir, execFileSync = childProcess.execFileSync, platform = process.platform) {
-    const expected = executablePath(installDir, platform);
+function stopTargetProcesses(
+    installDir,
+    execFileSync = childProcess.execFileSync,
+    platform = process.platform,
+    resolveMacExecutable = macBundleExecutable,
+) {
+    let expected;
+    try {
+        expected = executablePath(installDir, platform, resolveMacExecutable);
+    } catch (error) {
+        throw new Error(`process stop failed: ${error.message}`);
+    }
     if (platform === 'darwin') {
         const query = () => {
             const output = execFileSync('/bin/ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
@@ -281,6 +316,7 @@ module.exports = {
     executablePath,
     findInstallDir,
     isTargetProcessRunning,
+    macBundleExecutable,
     main,
     normalizeInstallDir,
     parseArgs,

@@ -423,6 +423,7 @@ test('CLI parses install, check, revert, and install directory without ambiguous
         defaultInstallCandidates,
         executablePath,
         findInstallDir,
+        macBundleExecutable,
         normalizeInstallDir,
         parseArgs,
     } = require('../patch_cli');
@@ -456,12 +457,22 @@ test('CLI parses install, check, revert, and install directory without ambiguous
     try {
         fs.mkdirSync(macInstall, { recursive: true });
         fs.writeFileSync(path.join(macInstall, 'product.json'), '{}');
-        assert.equal(normalizeInstallDir(macApp), macInstall);
+        assert.equal(normalizeInstallDir(macApp), fs.realpathSync(macInstall));
         const macLink = path.join(macRoot, 'Linked Antigravity.app');
         fs.symlinkSync(macApp, macLink, 'junction');
-        assert.equal(normalizeInstallDir(macLink), macInstall);
-        assert.equal(executablePath('/Applications/Antigravity IDE.app/Contents/Resources/app', 'darwin'),
-            '/Applications/Antigravity IDE.app/Contents/MacOS/Antigravity IDE');
+        assert.equal(normalizeInstallDir(macLink), fs.realpathSync(macInstall));
+        assert.equal(macBundleExecutable('/Applications/Antigravity IDE.app', (executable, args, options) => {
+            assert.equal(executable, '/usr/bin/plutil');
+            assert.deepEqual(args, [
+                '-extract', 'CFBundleExecutable', 'raw', '-o', '-',
+                '/Applications/Antigravity IDE.app/Contents/Info.plist',
+            ]);
+            assert.equal(options.encoding, 'utf8');
+            return 'Electron\n';
+        }), 'Electron');
+        assert.throws(() => macBundleExecutable('/Applications/Antigravity IDE.app', () => 'bad/name'), /invalid/i);
+        assert.equal(executablePath('/Applications/Antigravity IDE.app/Contents/Resources/app', 'darwin', () => 'Electron'),
+            '/Applications/Antigravity IDE.app/Contents/MacOS/Electron');
         assert.deepEqual(defaultInstallCandidates('darwin', '/Users/tester'), [
             '/Applications/Antigravity IDE.app',
             '/Applications/Antigravity.app',
@@ -524,17 +535,18 @@ test('explicit process stop targets the selected installation and fails closed',
 test('macOS process detection matches the exact app executable and fails closed on an invalid query', () => {
     const { isTargetProcessRunning, stopTargetProcesses } = require('../patch_cli');
     const installDir = '/Applications/Antigravity IDE.app/Contents/Resources/app';
-    const expected = '/Applications/Antigravity IDE.app/Contents/MacOS/Antigravity IDE';
+    const resolveMacExecutable = () => 'Electron';
+    const expected = '/Applications/Antigravity IDE.app/Contents/MacOS/Electron';
     assert.equal(isTargetProcessRunning(installDir, (executable, args) => {
         assert.equal(executable, '/bin/ps');
         assert.deepEqual(args, ['-axo', 'pid=,command=']);
         return `101 /usr/bin/login\n202 ${expected}\n`;
-    }, 'darwin'), true);
-    assert.equal(isTargetProcessRunning(installDir, () => `101 /usr/bin/login\n${process.pid} ${expected} patch_cli.js\n`, 'darwin'), false);
-    assert.equal(isTargetProcessRunning(installDir, () => '101 /Applications/Other.app/Contents/MacOS/Antigravity IDE\n', 'darwin'), false);
-    assert.throws(() => isTargetProcessRunning(installDir, () => 'malformed\n101 /usr/bin/login\n', 'darwin'), /process check failed/i);
-    assert.throws(() => isTargetProcessRunning(installDir, () => '', 'darwin'), /process check failed/i);
-    assert.throws(() => isTargetProcessRunning(installDir, () => { throw new Error('ps failed'); }, 'darwin'), /process check failed/i);
+    }, 'darwin', resolveMacExecutable), true);
+    assert.equal(isTargetProcessRunning(installDir, () => `101 /usr/bin/login\n${process.pid} ${expected} patch_cli.js\n`, 'darwin', resolveMacExecutable), false);
+    assert.equal(isTargetProcessRunning(installDir, () => '101 /Applications/Other.app/Contents/MacOS/Electron\n', 'darwin', resolveMacExecutable), false);
+    assert.throws(() => isTargetProcessRunning(installDir, () => 'malformed\n101 /usr/bin/login\n', 'darwin', resolveMacExecutable), /process check failed/i);
+    assert.throws(() => isTargetProcessRunning(installDir, () => '', 'darwin', resolveMacExecutable), /process check failed/i);
+    assert.throws(() => isTargetProcessRunning(installDir, () => { throw new Error('ps failed'); }, 'darwin', resolveMacExecutable), /process check failed/i);
     assert.throws(() => isTargetProcessRunning(installDir, () => '', 'linux'), /unsupported platform/i);
 
     let queries = 0;
@@ -546,7 +558,7 @@ test('macOS process detection matches the exact app executable and fails closed 
         if (executable === '/bin/kill') assert.deepEqual(args, ['-TERM', '202']);
         else assert.equal(executable, '/bin/sleep');
         return '';
-    }, 'darwin'), true);
+    }, 'darwin', resolveMacExecutable), true);
     assert.equal(queries, 3);
 });
 
@@ -615,6 +627,7 @@ test('macOS command wrappers use the bundled Electron runtime and propagate fail
         assert.match(content, /--stop-running/);
         assert.match(content, /codesign --force --deep --sign - --timestamp=none/);
         assert.match(content, /xattr -dr com\.apple\.quarantine/);
+        assert.match(content, /plutil -extract CFBundleExecutable raw/);
         assert.match(content, /open "\$AG_APP"/);
     }
     assert.match(fs.readFileSync(path.join(repoRoot, '恢复官方英文.command'), 'utf8'), /--revert/);
