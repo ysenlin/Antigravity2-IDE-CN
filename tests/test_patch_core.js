@@ -50,7 +50,15 @@ function createFixture(t, options = {}) {
         'out/main.js': 'const label = "Alpha settings";\n',
         'out/jetskiAgent/main.js': 'const label = "Beta quick settings";\n',
         'out/vs/workbench/workbench.desktop.main.js': 'const label = "Gamma workbench";\n',
-        'out/nls.messages.json': JSON.stringify(['Open {0} User Settings', 'Provide Feedback', 'Send Terminal to Chat', 'Keep me']),
+        'out/nls.messages.json': JSON.stringify([
+            'Open {0} User Settings',
+            'Provide Feedback',
+            'Secondary Activity Bar Position',
+            'Move Secondary Side Bar Left',
+            'Hide Secondary Side Bar',
+            'Send Terminal to Chat',
+            'Keep me',
+        ]),
         'extensions/antigravity/package.json': JSON.stringify({
             name: 'antigravity', publisher: 'google',
             contributes: { commands: [{ title: 'Original command' }] },
@@ -149,6 +157,9 @@ test('buildCandidates patches all supported artifacts without touching the insta
     assert.deepEqual(JSON.parse(candidates.files['out/nls.messages.json'].toString()), [
         '打开 {0} 用户设置',
         '提供反馈',
+        '辅助活动栏位置',
+        '将辅助侧栏移到左侧',
+        '隐藏辅助侧栏',
         '将终端内容发送到智能体',
         'Keep me',
     ]);

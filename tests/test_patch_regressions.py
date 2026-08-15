@@ -293,7 +293,25 @@ class PatchRegressionTests(unittest.TestCase):
                 '"此账户目前无法通过 Google AI 方案获得更高的速率限制。"',
                 targets,
             )
+            self.assertIn(
+                '"Five Hour Limit Remaining":"剩余 5 小时额度"', targets
+            )
+            self.assertIn(
+                '"You can upgrade to a Google AI Ultra plan to receive higher rate limits.":'
+                '"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。"',
+                targets,
+            )
+            self.assertIn('"Cancel (^C)":"取消 (^C)"', targets)
+            self.assertIn('"Cancel (\\u2303C)"', "\n".join(source for source, _ in pairs))
+            self.assertIn('"取消 (\\u2303C)"', targets)
             self.assertIn('"Learn more":"了解更多"', targets)
+            self.assertEqual(targets.count("function _agZhQuotaText("), 1, module)
+            self.assertIn(
+                '"Five Hour Limit Remaining":"剩余 5 小时额度"', targets
+            )
+            self.assertIn(
+                'You have used some of your (weekly|5-hour) limit', targets
+            )
             self.assertIn("_agZhModelText", targets)
 
     def test_both_user_screenshot_batches_are_covered_without_translating_payloads(self):
