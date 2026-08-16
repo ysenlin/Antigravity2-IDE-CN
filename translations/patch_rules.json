@@ -3915,6 +3915,122 @@
         [
             "label:\"Send feedback as \"+e.email",
             "label:\"以 \"+e.email+\" 身份发送反馈\""
+        ],
+        [
+            "$Ta=e=>pmr(e).filter(t=>t.numTokens>0).map((t,r)=>({label:t.name,tokens:t.numTokens,color:gmr[r%gmr.length]}))",
+            "$Ta=e=>pmr(e).filter(t=>t.numTokens>0).map((t,r)=>({label:({\"Rules\":\"规则\",\"Skills\":\"技能\",\"Mcp Tools\":\"MCP 工具\",\"MCP Tools\":\"MCP 工具\"}[t.name]??t.name),tokens:t.numTokens,color:gmr[r%gmr.length]}))"
+        ],
+        [
+            "title:`${n.label}: ${YAe(n.tokens)} tokens`",
+            "title:`${n.label}：${YAe(n.tokens)} Token`"
+        ],
+        [
+            "children:[p(Cs,{className:\"w-3.5 h-3.5\"}),\"Loading token usage...\"]",
+            "children:[p(Cs,{className:\"w-3.5 h-3.5\"}),\"正在加载 Token 用量...\"]"
+        ],
+        [
+            "children:[p(Ye,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"Customization token budget exceeded. Large customizations will be truncated.\"]",
+            "children:[p(Ye,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"个性化 Token 预算已超出，大型自定义项将被截断。\"]"
+        ],
+        [
+            "children:[p(Ye,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"Loading plugins...\"]",
+            "children:[p(Ye,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"正在加载插件...\"]"
+        ],
+        [
+            "children:\"Loading plugins...\"",
+            "children:\"正在加载插件...\""
+        ],
+        [
+            "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"Refreshing...\":\"Refresh\",p(Ye,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]",
+            "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"正在刷新...\":\"刷新\",p(Ye,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]"
+        ],
+        [
+            "children:\"No Plugins Available\"",
+            "children:\"暂无可用插件\""
+        ],
+        [
+            "children:I.plugin?.description||\"No description available.\"",
+            "children:I.plugin?.description||\"暂无说明。\""
+        ],
+        [
+            "children:B?p(Fr,{variant:\"secondary\",size:\"sm\",disabled:_,onClick:()=>N(T),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:_?\"Deleting...\":\"Delete\"}):p(Fr,{variant:\"primary\",size:\"sm\",disabled:_,onClick:()=>C(T),children:_?\"Downloading...\":\"Download\"})",
+            "children:B?p(Fr,{variant:\"secondary\",size:\"sm\",disabled:_,onClick:()=>N(T),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:_?\"正在删除...\":\"删除\"}):p(Fr,{variant:\"primary\",size:\"sm\",disabled:_,onClick:()=>C(T),children:_?\"正在下载...\":\"下载\"})"
+        ],
+        [
+            "subtitle:t&&t.length>0&&`Shared with: ${t.join(\", \")}`",
+            "subtitle:t&&t.length>0&&`共享模型：${t.join(\", \")}`"
+        ],
+        [
+            "label:`Available AI Credits: ${U??\"0\"}`",
+            "label:`可用 AI 额度：${U??\"0\"}`"
+        ],
+        [
+            "children:[\"For Antigravity Business consumption options, see\",\" \",p(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"documentation\"}),\".\"]",
+            "children:[\"有关 Antigravity Business 的用量选项，请参阅\",\" \",p(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"文档\"}),\"。\"]"
+        ],
+        [
+            "\"aria-label\":\"Refresh quota and credits data\"",
+            "\"aria-label\":\"刷新配额和额度数据\""
+        ],
+        [
+            "function AGo(e){switch(e){case\"available for download\":return\"Update Available\";case\"downloading\":return\"Downloading Update\";case\"downloaded\":return\"Install Update\";case\"updating\":return\"Installing Update\";case\"ready\":return\"Restart to Update\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}",
+            "function AGo(e){switch(e){case\"available for download\":return\"有可用更新\";case\"downloading\":return\"正在下载更新\";case\"downloaded\":return\"安装更新\";case\"updating\":return\"正在安装更新\";case\"ready\":return\"重启以更新\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}"
+        ],
+        [
+            "children:n.length>0?\"Update Anyway\":\"Update\"",
+            "children:n.length>0?\"仍然更新\":\"更新\""
+        ],
+        [
+            "p(mn,{id:s,delayShow:300,place:\"bottom-end\",children:\"Open Antigravity IDE\"})",
+            "p(mn,{id:s,delayShow:300,place:\"bottom-end\",children:\"打开 Antigravity IDE\"})"
+        ],
+        [
+            "Tyr=({paneId:e})=>p(RP,{text:\"Background Task Output\"})",
+            "Tyr=({paneId:e})=>p(RP,{text:\"后台任务输出\"})"
+        ],
+        [
+            "accessibilityLabel:\"Background Task Output\"",
+            "accessibilityLabel:\"后台任务输出\""
+        ],
+        [
+            "getTabTitle:e=>e.type===\"backgroundTaskView\"&&e.backgroundTaskView.commandText||\"Background Task Output\"",
+            "getTabTitle:e=>e.type===\"backgroundTaskView\"&&e.backgroundTaskView.commandText||\"后台任务输出\""
+        ],
+        [
+            "case\"backgroundTaskView\":return\"Background Task Output\"",
+            "case\"backgroundTaskView\":return\"后台任务输出\""
+        ],
+        [
+            "\"aria-label\":\"Agent response\"",
+            "\"aria-label\":\"智能体回复\""
+        ],
+        [
+            "\"aria-label\":\"User message\"",
+            "\"aria-label\":\"用户消息\""
+        ],
+        [
+            "children:f.description||\"No description available.\"",
+            "children:f.description||\"暂无说明。\""
+        ],
+        [
+            "children:m.plugin?.description||\"No description available.\"",
+            "children:m.plugin?.description||\"暂无说明。\""
+        ],
+        [
+            "B=h.description||\"No description available.\"",
+            "B=h.description||\"暂无说明。\""
+        ],
+        [
+            "disabledReason:r(Lr.BROWSER_JS_EXECUTION_POLICY,i)??\"Disabled by organization policy\"",
+            "disabledReason:r(Lr.BROWSER_JS_EXECUTION_POLICY,i)??\"已被组织策略禁用\""
+        ],
+        [
+            "getOptionTooltip:pn=>bzi(pn,L,f)?void 0:\"Disabled by organization policy\"",
+            "getOptionTooltip:pn=>bzi(pn,L,f)?void 0:\"已被组织策略禁用\""
+        ],
+        [
+            "getOptionTooltip:pn=>Ezi(pn,k,f)?void 0:\"Disabled by organization policy\"",
+            "getOptionTooltip:pn=>Ezi(pn,k,f)?void 0:\"已被组织策略禁用\""
         ]
     ],
     "jetski_main": [
@@ -5527,7 +5643,7 @@
         ],
         [
             "label:`Available AI Credits: ${k??\"0\"}`",
-            "label:`可用 AI 额度: ${k??\"0\"}`"
+            "label:`可用 AI 额度：${k??\"0\"}`"
         ],
         [
             "title:\"Editor Settings\"",
@@ -8048,6 +8164,122 @@
         [
             "children:\"Screenshot must be under 10 MB\"",
             "children:\"截图必须小于 10 MB\""
+        ],
+        [
+            "Sas=e=>OIn(e).filter(t=>t.numTokens>0).map((t,r)=>({label:t.name,tokens:t.numTokens,color:YIn[r%YIn.length]}))",
+            "Sas=e=>OIn(e).filter(t=>t.numTokens>0).map((t,r)=>({label:({\"Rules\":\"规则\",\"Skills\":\"技能\",\"Mcp Tools\":\"MCP 工具\",\"MCP Tools\":\"MCP 工具\"}[t.name]??t.name),tokens:t.numTokens,color:YIn[r%YIn.length]}))"
+        ],
+        [
+            "title:`${n.label}: ${dCe(n.tokens)} tokens`",
+            "title:`${n.label}：${dCe(n.tokens)} Token`"
+        ],
+        [
+            "children:[f(is,{className:\"w-3.5 h-3.5\"}),\"Loading token usage...\"]",
+            "children:[f(is,{className:\"w-3.5 h-3.5\"}),\"正在加载 Token 用量...\"]"
+        ],
+        [
+            "children:[f(xe,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"Customization token budget exceeded. Large customizations will be truncated.\"]",
+            "children:[f(xe,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"个性化 Token 预算已超出，大型自定义项将被截断。\"]"
+        ],
+        [
+            "children:[f(xe,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"Loading plugins...\"]",
+            "children:[f(xe,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"正在加载插件...\"]"
+        ],
+        [
+            "children:\"Loading plugins...\"",
+            "children:\"正在加载插件...\""
+        ],
+        [
+            "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"Refreshing...\":\"Refresh\",f(xe,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]",
+            "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"正在刷新...\":\"刷新\",f(xe,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]"
+        ],
+        [
+            "children:\"No Plugins Available\"",
+            "children:\"暂无可用插件\""
+        ],
+        [
+            "children:I.plugin?.description||\"No description available.\"",
+            "children:I.plugin?.description||\"暂无说明。\""
+        ],
+        [
+            "children:Z?f(Er,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>N(T),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"Deleting...\":\"Delete\"}):f(Er,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(T),children:D?\"Downloading...\":\"Download\"})",
+            "children:Z?f(Er,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>N(T),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"正在删除...\":\"删除\"}):f(Er,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(T),children:D?\"正在下载...\":\"下载\"})"
+        ],
+        [
+            "subtitle:t&&t.length>0&&`Shared with: ${t.join(\", \")}`",
+            "subtitle:t&&t.length>0&&`共享模型：${t.join(\", \")}`"
+        ],
+        [
+            "children:[\"For Antigravity Business consumption options, see\",\" \",f(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"documentation\"}),\".\"]",
+            "children:[\"有关 Antigravity Business 的用量选项，请参阅\",\" \",f(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"文档\"}),\"。\"]"
+        ],
+        [
+            "\"aria-label\":\"Refresh quota and credits data\"",
+            "\"aria-label\":\"刷新配额和额度数据\""
+        ],
+        [
+            "function h8i(e){switch(e){case\"available for download\":return\"Update Available\";case\"downloading\":return\"Downloading Update\";case\"downloaded\":return\"Install Update\";case\"updating\":return\"Installing Update\";case\"ready\":return\"Restart to Update\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}",
+            "function h8i(e){switch(e){case\"available for download\":return\"有可用更新\";case\"downloading\":return\"正在下载更新\";case\"downloaded\":return\"安装更新\";case\"updating\":return\"正在安装更新\";case\"ready\":return\"重启以更新\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}"
+        ],
+        [
+            "children:n.length>0?\"Update Anyway\":\"Update\"",
+            "children:n.length>0?\"仍然更新\":\"更新\""
+        ],
+        [
+            "f(cn,{id:s,delayShow:300,place:\"bottom-end\",children:\"Open Antigravity IDE\"})",
+            "f(cn,{id:s,delayShow:300,place:\"bottom-end\",children:\"打开 Antigravity IDE\"})"
+        ],
+        [
+            "Akn=({paneId:e})=>f(a7,{text:\"Background Task Output\"})",
+            "Akn=({paneId:e})=>f(a7,{text:\"后台任务输出\"})"
+        ],
+        [
+            "accessibilityLabel:\"Background Task Output\"",
+            "accessibilityLabel:\"后台任务输出\""
+        ],
+        [
+            "getTabTitle:e=>e.type===\"backgroundTaskView\"&&e.backgroundTaskView.commandText||\"Background Task Output\"",
+            "getTabTitle:e=>e.type===\"backgroundTaskView\"&&e.backgroundTaskView.commandText||\"后台任务输出\""
+        ],
+        [
+            "case\"backgroundTaskView\":return\"Background Task Output\"",
+            "case\"backgroundTaskView\":return\"后台任务输出\""
+        ],
+        [
+            "\"aria-label\":\"Agent response\"",
+            "\"aria-label\":\"智能体回复\""
+        ],
+        [
+            "\"aria-label\":\"User message\"",
+            "\"aria-label\":\"用户消息\""
+        ],
+        [
+            "children:m.description||\"No description available.\"",
+            "children:m.description||\"暂无说明。\""
+        ],
+        [
+            "children:p.plugin?.description||\"No description available.\"",
+            "children:p.plugin?.description||\"暂无说明。\""
+        ],
+        [
+            "Z=h.description||\"No description available.\"",
+            "Z=h.description||\"暂无说明。\""
+        ],
+        [
+            "if(m!==void 0&&!l(h,m)||s(h))return\"Disabled by organization policy\"",
+            "if(m!==void 0&&!l(h,m)||s(h))return\"已被组织策略禁用\""
+        ],
+        [
+            "getOptionTooltip:an=>yCn(an,w,m)?void 0:\"Disabled by organization policy\"",
+            "getOptionTooltip:an=>yCn(an,w,m)?void 0:\"已被组织策略禁用\""
+        ],
+        [
+            "getOptionTooltip:an=>ACn(an,G,m)?void 0:\"Disabled by organization policy\"",
+            "getOptionTooltip:an=>ACn(an,G,m)?void 0:\"已被组织策略禁用\""
+        ],
+        [
+            "disabledReason:r(Tr.BROWSER_JS_EXECUTION_POLICY,a)??\"Disabled by organization policy\"",
+            "disabledReason:r(Tr.BROWSER_JS_EXECUTION_POLICY,a)??\"已被组织策略禁用\""
         ]
     ],
     "workbench": [
@@ -12511,6 +12743,122 @@
         [
             "label:\"Send feedback as \"+t.email",
             "label:\"以 \"+t.email+\" 身份发送反馈\""
+        ],
+        [
+            "z$o=t=>cVn(t).filter(e=>e.numTokens>0).map((e,i)=>({label:e.name,tokens:e.numTokens,color:K$o[i%K$o.length]}))",
+            "z$o=t=>cVn(t).filter(e=>e.numTokens>0).map((e,i)=>({label:({\"Rules\":\"规则\",\"Skills\":\"技能\",\"Mcp Tools\":\"MCP 工具\",\"MCP Tools\":\"MCP 工具\"}[e.name]??e.name),tokens:e.numTokens,color:K$o[i%K$o.length]}))"
+        ],
+        [
+            "title:`${n.label}: ${Kpt(n.tokens)} tokens`",
+            "title:`${n.label}：${Kpt(n.tokens)} Token`"
+        ],
+        [
+            "children:[E(Fc,{className:\"w-3.5 h-3.5\"}),\"Loading token usage...\"]",
+            "children:[E(Fc,{className:\"w-3.5 h-3.5\"}),\"正在加载 Token 用量...\"]"
+        ],
+        [
+            "children:[E($e,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"Customization token budget exceeded. Large customizations will be truncated.\"]",
+            "children:[E($e,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"个性化 Token 预算已超出，大型自定义项将被截断。\"]"
+        ],
+        [
+            "children:[E($e,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"Loading plugins...\"]",
+            "children:[E($e,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"正在加载插件...\"]"
+        ],
+        [
+            "children:\"Loading plugins...\"",
+            "children:\"正在加载插件...\""
+        ],
+        [
+            "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"Refreshing...\":\"Refresh\",E($e,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]",
+            "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"正在刷新...\":\"刷新\",E($e,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]"
+        ],
+        [
+            "children:\"No Plugins Available\"",
+            "children:\"暂无可用插件\""
+        ],
+        [
+            "children:A.plugin?.description||\"No description available.\"",
+            "children:A.plugin?.description||\"暂无说明。\""
+        ],
+        [
+            "children:T?E(mn,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>_(F),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"Deleting...\":\"Delete\"}):E(mn,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(F),children:D?\"Downloading...\":\"Download\"})",
+            "children:T?E(mn,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>_(F),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"正在删除...\":\"删除\"}):E(mn,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(F),children:D?\"正在下载...\":\"下载\"})"
+        ],
+        [
+            "subtitle:e&&e.length>0&&`Shared with: ${e.join(\", \")}`",
+            "subtitle:e&&e.length>0&&`共享模型：${e.join(\", \")}`"
+        ],
+        [
+            "label:`Available AI Credits: ${k??\"0\"}`",
+            "label:`可用 AI 额度：${k??\"0\"}`"
+        ],
+        [
+            "children:[\"For Antigravity Business consumption options, see\",\" \",E(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"documentation\"}),\".\"]",
+            "children:[\"有关 Antigravity Business 的用量选项，请参阅\",\" \",E(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"文档\"}),\"。\"]"
+        ],
+        [
+            "\"aria-label\":\"Refresh quota and credits data\"",
+            "\"aria-label\":\"刷新配额和额度数据\""
+        ],
+        [
+            "function VOo(t){switch(t){case\"available for download\":return\"Update Available\";case\"downloading\":return\"Downloading Update\";case\"downloaded\":return\"Install Update\";case\"updating\":return\"Installing Update\";case\"ready\":return\"Restart to Update\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}",
+            "function VOo(t){switch(t){case\"available for download\":return\"有可用更新\";case\"downloading\":return\"正在下载更新\";case\"downloaded\":return\"安装更新\";case\"updating\":return\"正在安装更新\";case\"ready\":return\"重启以更新\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}"
+        ],
+        [
+            "children:n.length>0?\"Update Anyway\":\"Update\"",
+            "children:n.length>0?\"仍然更新\":\"更新\""
+        ],
+        [
+            "E(Sr,{id:o,delayShow:300,place:\"bottom-end\",children:\"Open Antigravity IDE\"})",
+            "E(Sr,{id:o,delayShow:300,place:\"bottom-end\",children:\"打开 Antigravity IDE\"})"
+        ],
+        [
+            "lua=({paneId:t})=>E(lXe,{text:\"Background Task Output\"})",
+            "lua=({paneId:t})=>E(lXe,{text:\"后台任务输出\"})"
+        ],
+        [
+            "accessibilityLabel:\"Background Task Output\"",
+            "accessibilityLabel:\"后台任务输出\""
+        ],
+        [
+            "getTabTitle:t=>t.type===\"backgroundTaskView\"&&t.backgroundTaskView.commandText||\"Background Task Output\"",
+            "getTabTitle:t=>t.type===\"backgroundTaskView\"&&t.backgroundTaskView.commandText||\"后台任务输出\""
+        ],
+        [
+            "case\"backgroundTaskView\":return\"Background Task Output\"",
+            "case\"backgroundTaskView\":return\"后台任务输出\""
+        ],
+        [
+            "\"aria-label\":\"Agent response\"",
+            "\"aria-label\":\"智能体回复\""
+        ],
+        [
+            "\"aria-label\":\"User message\"",
+            "\"aria-label\":\"用户消息\""
+        ],
+        [
+            "children:h.description||\"No description available.\"",
+            "children:h.description||\"暂无说明。\""
+        ],
+        [
+            "children:f.plugin?.description||\"No description available.\"",
+            "children:f.plugin?.description||\"暂无说明。\""
+        ],
+        [
+            "T=u.description||\"No description available.\"",
+            "T=u.description||\"暂无说明。\""
+        ],
+        [
+            "getOptionTooltip:Yr=>bQo(Yr,P,h)?void 0:\"Disabled by organization policy\"",
+            "getOptionTooltip:Yr=>bQo(Yr,P,h)?void 0:\"已被组织策略禁用\""
+        ],
+        [
+            "getOptionTooltip:Yr=>vQo(Yr,B,h)?void 0:\"Disabled by organization policy\"",
+            "getOptionTooltip:Yr=>vQo(Yr,B,h)?void 0:\"已被组织策略禁用\""
+        ],
+        [
+            "disabledReason:i(zn.BROWSER_JS_EXECUTION_POLICY,r)??\"Disabled by organization policy\"",
+            "disabledReason:i(zn.BROWSER_JS_EXECUTION_POLICY,r)??\"已被组织策略禁用\""
         ]
     ]
 }

@@ -66,6 +66,55 @@ def apply_rules(content, rules):
     return f"{PATCH_MARKER}\n{output}"
 
 
+class LocalizationRuleCoverageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rules = load_rules()
+
+    def test_current_user_visible_gap_seams_are_covered(self):
+        expected_fragments = (
+            '"Rules":"规则","Skills":"技能","Mcp Tools":"MCP 工具"',
+            '正在加载 Token 用量...',
+            '个性化 Token 预算已超出',
+            '正在加载插件...',
+            '暂无可用插件',
+            '暂无说明。',
+            '?"正在删除...":"删除"',
+            '?"正在下载...":"下载"',
+            '共享模型：${',
+            '可用 AI 额度：${',
+            '有关 Antigravity Business 的用量选项',
+            '"aria-label":"刷新配额和额度数据"',
+            'return"正在下载更新"',
+            'return"安装更新"',
+            'return"正在安装更新"',
+            'return"重启以更新"',
+            '?"仍然更新":"更新"',
+            'children:"打开 Antigravity IDE"',
+            'text:"后台任务输出"',
+            '"aria-label":"智能体回复"',
+            '"aria-label":"用户消息"',
+        )
+        for module, pairs in self.rules.items():
+            targets = "\n".join(target for _, target in pairs)
+            for fragment in expected_fragments:
+                self.assertIn(fragment, targets, f"{module}: {fragment}")
+
+    def test_online_plugin_catalog_payloads_remain_runtime_data(self):
+        targets = "\n".join(
+            target for pairs in self.rules.values() for _, target in pairs
+        )
+        for payload in (
+            '"Android":"',
+            '"Modern Web Guidance":"',
+            '"Google Antigravity SDK":"',
+            '"Chrome DevTools":"',
+            '"Dart and Flutter":"',
+            'Core tools and knowledge required to develop for Android',
+        ):
+            self.assertNotIn(payload, targets)
+
+
 class PatchRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
