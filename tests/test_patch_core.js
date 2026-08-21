@@ -656,3 +656,22 @@ test('package metadata is script-only and legacy delivery entrypoints are remove
         assert.equal(fs.existsSync(path.join(repoRoot, legacy)), false, legacy);
     }
 });
+
+test('patch_rules dictionary maps support both singular and plural forms', () => {
+    const repoRoot = path.resolve(__dirname, '..');
+    const rules = JSON.parse(fs.readFileSync(path.join(repoRoot, 'translations', 'patch_rules.json'), 'utf8'));
+    const workbenchRulesStr = JSON.stringify(rules.workbench);
+    const jetskiRulesStr = JSON.stringify(rules.jetski_main);
+    const outRulesStr = JSON.stringify(rules.out_main);
+
+    // Verify key pairs are present in dictionary mappings
+    assert.ok(outRulesStr.includes('Accounts') && outRulesStr.includes('Account'));
+    assert.ok(outRulesStr.includes('Tabs') && outRulesStr.includes('Tab'));
+    assert.ok(outRulesStr.includes('Editors') && outRulesStr.includes('Editor'));
+    assert.ok(workbenchRulesStr.includes('Accounts') && workbenchRulesStr.includes('Account'));
+    assert.ok(workbenchRulesStr.includes('Tabs') && workbenchRulesStr.includes('Tab'));
+    assert.ok(workbenchRulesStr.includes('Editors') && workbenchRulesStr.includes('Editor'));
+    assert.ok(workbenchRulesStr.includes('seconds?'));
+    assert.ok(jetskiRulesStr.includes('Permissions') && jetskiRulesStr.includes('Permission'));
+    assert.ok(jetskiRulesStr.includes('Shortcuts') && jetskiRulesStr.includes('Shortcut'));
+});
