@@ -100,6 +100,7 @@ const NLS_TRANSLATIONS = new Map([
     ['Thinking...', '正在思考...'], ['Finished Thinking', '思考完成'],
     ['{0} - Working...', '{0} - 正在处理...'],
     ['Send Terminal to Chat', '将终端内容发送到智能体'],
+    ['Code with Agent', '与智能体编写代码'],
 ]);
 const ACTIVE_LANGUAGE_PACK_PATCHES = {
     'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution': {
