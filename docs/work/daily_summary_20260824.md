@@ -8,9 +8,13 @@
    - **AI 快捷键弹窗**：在 `patch_core.js` 的 `NLS_TRANSLATIONS` 中补充 `Reset to default shortcuts`（恢复默认快捷键）与 `No shortcut`（无快捷键）；在 `patch_rules.json` 中补齐 `Open Command`（打开命令面板）、`Open Agent`（打开智能体）与 `View all Antigravity IDE shortcuts`（查看所有 Antigravity IDE 快捷键）。
    - **交付件标签与图标映射**：在 `workbench.desktop.main.js` 的 `yN.getName()` 与 `getIcon()` 中注入双向映射（`Implementation Plan` $\to$ `实施计划`、`Walkthrough` $\to$ `演练文档`）。
    - **评审策略下拉项回退**：定位 `ARTIFACT_REVIEW_MODE` 的 `resolveOptionToString` 函数，消除未命中时的英文回退 `Request Review`，全面支持 `始终运行`、`始终询问` 与 `请求审查`。
-2. **编写自动化回归测试用例**：
-   - 在 `tests/test_patch_core.js` 中新增 `patch_rules includes interactive cards, shortcuts and artifact names` 测试用例。
-   - 全套 29 项 Node 测试与 Python 单元测试 100% 通过。
+2. **重构补丁覆盖升级机制（解决已打补丁后无法直接重新应用最新汉化的缺陷）**：
+   - **底本优先从原始备份读取**：新增 `getSourceContent`，在生成补丁候选时优先从纯净原始备份读取代码底本，确保规则库更新后规则 100% 精确匹配，彻底消除二次替换与遗漏。
+   - **移除 replaceExact 盲目短路**：不再因检测到 `PATCH_MARKER` 直接放弃替换，而是规范剥离 marker 后完整应用最新规则。
+   - **优化现有 Manifest 校验与备份复用**：`validateExistingManifest` 与 `applyPatch` 完美支持补丁升级场景，保留纯净原始备份，原子覆盖目标文件并更新 `patchedSha256`。
+3. **编写自动化回归测试用例**：
+   - 在 `tests/test_patch_core.js` 中新增 `patch_rules includes interactive cards, shortcuts and artifact names` 以及 `applyPatch seamlessly upgrades and overwrites previously patched installation when rules change` 测试用例。
+   - 全套 30 项 Node 测试与 Python 单元测试 100% 通过。
 
 ## [遗留 Bug]
 - 无阻塞性缺陷。

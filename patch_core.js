@@ -247,9 +247,6 @@ function literalPattern(values) {
 }
 
 function replaceExact(content, rules) {
-    if (content.startsWith(`${PATCH_MARKER}\n`) || content.startsWith(`${PATCH_MARKER}\r\n`)) {
-        return { content, matched: rules.length, missing: [] };
-    }
     let output = content.replace(/^\/\* zh-hans-patched[^*]*\*\/\r?\n?/, '');
     const replacements = new Map(rules);
     const matchedSources = new Set();
@@ -272,6 +269,18 @@ function replaceExact(content, rules) {
         .filter(([, target]) => !presentTargets.has(target))
         .map(([source]) => source);
     return { content: `${PATCH_MARKER}\n${output}`, matched: rules.length - missing.length, missing };
+}
+
+function getSourceContent(options, fsApi, installDir, relative, existingManifest) {
+    const backupRel = safeBackupName(relative);
+    const backupPath = path.join(versionBackupDir(options), backupRel);
+    if (fsApi.existsSync(backupPath)) {
+        if (!existingManifest || !existingManifest.files || !existingManifest.files[relative]
+            || sha256(fsApi.readFileSync(backupPath)) === existingManifest.files[relative].originalSha256) {
+            return fsApi.readFileSync(backupPath);
+        }
+    }
+    return fsApi.readFileSync(path.join(installDir, relative));
 }
 
 function flattenTranslationMap(document) {
@@ -328,7 +337,7 @@ function translateManifestValue(value, translations, matched) {
         .map(([key, item]) => [key, translateManifestValue(item, translations, matched)]));
 }
 
-function discoverExtensionCandidates(options, fsApi, installDir) {
+function discoverExtensionCandidates(options, fsApi, installDir, existingManifest) {
     const translationsDir = path.join(packageDir(options), 'translations', 'extensions');
     if (!fsApi.existsSync(translationsDir)) return [];
     const candidates = [];
@@ -344,7 +353,8 @@ function discoverExtensionCandidates(options, fsApi, installDir) {
         }
         const target = extensionTranslationTarget(fsApi, manifestPath);
         const relative = path.relative(installDir, target).split(path.sep).join('/');
-        const current = readJson(fsApi, target);
+        const sourceBuf = getSourceContent(options, fsApi, installDir, relative, existingManifest);
+        const current = JSON.parse(sourceBuf.toString('utf8'));
         const overlay = flattenTranslationMap(readJson(fsApi, path.join(translationsDir, filename)));
         if (path.basename(target) === 'package.nls.json') {
             const missingKeys = [...overlay.keys()].filter(key => !Object.hasOwn(current, key));
@@ -405,10 +415,13 @@ function buildCandidates(options = {}) {
     try {
         const installDir = inspection.installDir;
         const rules = loadRules(options, fsApi);
+        const manifestFile = manifestPath(options);
+        const existingManifest = fsApi.existsSync(manifestFile) ? readJson(fsApi, manifestFile) : null;
         const files = {};
         const ruleResults = {};
         for (const [name, relative] of Object.entries(BUNDLE_PATHS)) {
-            const result = replaceExact(fsApi.readFileSync(path.join(installDir, relative), 'utf8'), rules[name] || []);
+            const sourceText = getSourceContent(options, fsApi, installDir, relative, existingManifest).toString('utf8');
+            const result = replaceExact(sourceText, rules[name] || []);
             files[relative] = Buffer.from(result.content, 'utf8');
             ruleResults[name] = { matched: result.matched, total: (rules[name] || []).length, missing: result.missing };
         }
@@ -418,9 +431,11 @@ function buildCandidates(options = {}) {
             return { ok: false, reason: `translation rules do not fully match this installation: ${summary}`, ruleResults };
         }
 
-        const nlsMessages = readJson(fsApi, path.join(installDir, NLS_PATH));
+        const nlsMessages = JSON.parse(getSourceContent(options, fsApi, installDir, NLS_PATH, existingManifest).toString('utf8'));
         files[NLS_PATH] = jsonBuffer(patchNlsMessages(nlsMessages));
-        for (const [relative, content] of discoverExtensionCandidates(options, fsApi, installDir)) files[relative] = content;
+        for (const [relative, content] of discoverExtensionCandidates(options, fsApi, installDir, existingManifest)) {
+            files[relative] = content;
+        }
 
         const externalFiles = {};
         const languagePackPath = activeLanguagePackPath(options, fsApi);
@@ -433,7 +448,7 @@ function buildCandidates(options = {}) {
             externalFiles[languagePackPath] = jsonBuffer(languagePack);
         }
 
-        const product = readJson(fsApi, path.join(installDir, PRODUCT_PATH));
+        const product = JSON.parse(getSourceContent(options, fsApi, installDir, PRODUCT_PATH, existingManifest).toString('utf8'));
         if (product.checksums && typeof product.checksums === 'object' && !Array.isArray(product.checksums)) {
             for (const [relative, content] of Object.entries(files)) {
                 if (!relative.startsWith('out/')) continue;
@@ -537,7 +552,7 @@ function validateBundleCandidates(options, fsApi, files) {
 
 function validateExistingManifest(options, fsApi, entries, manifest) {
     if (!manifest || manifest.schemaVersion !== 1 || manifest.ideVersion !== TARGET_IDE_VERSION
-        || manifest.commit !== TARGET_COMMIT || manifest.patchVersion !== PATCH_VERSION
+        || manifest.commit !== TARGET_COMMIT
         || !manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files)) {
         return { ok: false, reason: 'backup manifest does not match the current patch' };
     }
@@ -548,6 +563,10 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
         return { ok: false, reason: 'backup manifest file set does not match the current installation' };
     }
     const root = path.resolve(versionBackupDir(options));
+    const allCandidateSame = entries.every(entry => sameBytes(fsApi, entry.target, entry.content));
+    if (allCandidateSame && manifest.patchVersion !== PATCH_VERSION) {
+        return { ok: false, reason: 'backup manifest version does not match the current patch' };
+    }
     for (const [key, entry] of expected) {
         const record = manifest.files[key];
         const expectedBackup = safeBackupName(key);
@@ -562,9 +581,14 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
         const originalSha256 = sha256(fsApi.readFileSync(backup));
         const patchedSha256 = sha256(entry.content);
         const currentSha256 = fsApi.existsSync(entry.target) ? sha256(fsApi.readFileSync(entry.target)) : null;
-        if (record.originalSha256 !== originalSha256 || record.patchedSha256 !== patchedSha256
-            || (currentSha256 !== originalSha256 && currentSha256 !== patchedSha256)) {
+        if (record.originalSha256 !== originalSha256) {
             return { ok: false, reason: `backup manifest hashes do not match for ${key}` };
+        }
+        if (allCandidateSame && record.patchedSha256 !== patchedSha256) {
+            return { ok: false, reason: `backup manifest hashes do not match for ${key}` };
+        }
+        if (currentSha256 !== originalSha256 && currentSha256 !== record.patchedSha256) {
+            return { ok: false, reason: `target file hash does not match backup or manifest: ${key}` };
         }
     }
     return { ok: true };
@@ -605,23 +629,34 @@ function applyPatch(options = {}) {
     };
     try {
         for (const entry of entries) {
-            const original = fsApi.readFileSync(entry.target);
-            originals.set(entry.target, original);
+            const currentTargetContent = fsApi.existsSync(entry.target) ? fsApi.readFileSync(entry.target) : Buffer.alloc(0);
+            originals.set(entry.target, currentTargetContent);
             const backupRelative = safeBackupName(entry.key);
             const backupPath = path.join(versionBackupDir(options), backupRelative);
+            let originalContent;
             if (fsApi.existsSync(backupPath)) {
                 const existingBackup = fsApi.readFileSync(backupPath);
-                if (sha256(existingBackup) !== sha256(original)) {
+                const existingBackupSha = sha256(existingBackup);
+                if (existingManifest && existingManifest.files && existingManifest.files[entry.key]) {
+                    if (existingBackupSha !== existingManifest.files[entry.key].originalSha256) {
+                        throw new Error(`stale backup does not match current original: ${entry.key}`);
+                    }
+                } else if (!candidates.inspection.patched && existingBackupSha !== sha256(currentTargetContent)) {
                     throw new Error(`stale backup does not match current original: ${entry.key}`);
                 }
+                originalContent = existingBackup;
                 backups.set(backupPath, existingBackup);
             } else {
-                backups.set(backupPath, original);
+                if (candidates.inspection.patched) {
+                    throw new Error(`cannot backup already-patched file: ${entry.key}`);
+                }
+                originalContent = currentTargetContent;
+                backups.set(backupPath, originalContent);
             }
             manifest.files[entry.key] = {
                 target: entry.target,
                 backup: backupRelative,
-                originalSha256: sha256(original),
+                originalSha256: sha256(originalContent),
                 patchedSha256: sha256(entry.content),
             };
         }

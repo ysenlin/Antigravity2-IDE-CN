@@ -701,3 +701,36 @@ test('patch_rules includes interactive cards, shortcuts and artifact names', () 
     assert.ok(outRulesStr.includes('已运行') && outRulesStr.includes('已隐藏上方'));
     assert.ok(workbenchRulesStr.includes('已运行') && workbenchRulesStr.includes('已隐藏上方'));
 });
+
+test('applyPatch seamlessly upgrades and overwrites previously patched installation when rules change', (t) => {
+    const fixture = createFixture(t);
+    // 1. Initial patch installation
+    const initial = applyPatch(fixture.options);
+    assert.equal(initial.ok, true);
+    assert.equal(initial.changed, true);
+
+    const mainPath = path.join(fixture.installDir, fixture.files.out_main);
+    const initialMainContent = fs.readFileSync(mainPath, 'utf8');
+    assert.ok(initialMainContent.includes('"设置"'));
+
+    // 2. Update translation rules in the patch package
+    writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), {
+        out_main: [['"Alpha settings"', '"全新设置"']],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+    });
+
+    // 3. Re-run applyPatch directly on the patched IDE (upgrade)
+    const upgrade = applyPatch(fixture.options);
+    assert.equal(upgrade.ok, true);
+    assert.equal(upgrade.changed, true);
+
+    const upgradedMainContent = fs.readFileSync(mainPath, 'utf8');
+    assert.ok(upgradedMainContent.includes('"全新设置"'), 'should have updated translation');
+    assert.ok(!upgradedMainContent.includes('"设置"'), 'old translation should be cleanly replaced');
+
+    // 4. Idempotency after upgrade
+    const idempotent = applyPatch(fixture.options);
+    assert.equal(idempotent.ok, true);
+    assert.equal(idempotent.changed, false);
+});
