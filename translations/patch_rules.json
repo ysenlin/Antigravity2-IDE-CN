@@ -1,6 +1,30 @@
 {
     "out_main": [
         [
+            "CLa=(e,t)=>va(e)?\"Run\":e===ni.DONE?\"Ran\":t?\"Rejected\":e===ni.CANCELED?\"Canceled\":e===ni.ERROR?\"Errored\":\"Terminal\"",
+            "CLa=(e,t)=>va(e)?\"正在运行\":e===ni.DONE?\"已运行\":t?\"已拒绝\":e===ni.CANCELED?\"已取消\":e===ni.ERROR?\"运行出错\":\"终端\""
+        ],
+        [
+            "children:[o.numLinesAbove,\" \",o.numLinesAbove===1?\"line\":\"lines\",\" above hidden\"]",
+            "children:[`已隐藏上方 ${o.numLinesAbove} 行`]"
+        ],
+        [
+            "function lQo(e,t){let r=e.terminate?\"termination request\":\"input\";return e.userRejected?`Rejected sending ${r} to command`:t===ni.DONE?`Sent ${r} to command`:t===ni.WAITING?`Suggested sending ${r} to command`:t===ni.ERROR?`Error sending ${r} to command`:`Sending ${r} to command`}",
+            "function lQo(e,t){let r=e.terminate?\"终止请求\":\"输入\";return e.userRejected?`向命令发送${r}被拒绝`:t===ni.DONE?`已向命令发送${r}`:t===ni.WAITING?`建议向命令发送${r}`:t===ni.ERROR?`向命令发送${r}失败`:`正在向命令发送${r}`}"
+        ],
+        [
+            "children:[p(\"span\",{className:\"text-secondary-foreground shrink-0\",children:n||(va(e)?\"Searching\":\"Searched\")}),p(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap\",children:r}),i>0&&p(\"span\",{className:\"shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none text-muted-foreground\",children:[i,\" \",i===1?\"result\":\"results\"]})]",
+            "children:[p(\"span\",{className:\"text-secondary-foreground shrink-0\",children:n||(va(e)?\"正在搜索\":\"已搜索\")}),p(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap\",children:r}),i>0&&p(\"span\",{className:\"shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none text-muted-foreground\",children:[`${i} 个结果`]})]"
+        ],
+        [
+            "switch(V){case\"command\":case\"sed\":I=C?\"Editing\":N?\"Canceled edit to\":\"Edited\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?I=C?\"Editing\":N?\"Canceled edit to\":\"Edited\":I=C?\"Creating\":N?\"Canceled creation of\":\"Created\";break;case\"deleteFile\":I=C?\"Deleting\":N?\"Canceled deletion of\":\"Deleted\";break}",
+            "switch(V){case\"command\":case\"sed\":I=C?\"正在编辑\":N?\"已取消编辑\":\"已编辑\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?I=C?\"正在编辑\":N?\"已取消编辑\":\"已编辑\":I=C?\"正在创建\":N?\"已取消创建\":\"已创建\";break;case\"deleteFile\":I=C?\"正在删除\":N?\"已取消删除\":\"已删除\";break}"
+        ],
+        [
+            "prefix:m?\"Searching Moma for\":\"Searched Moma for\"",
+            "prefix:m?\"正在搜索 Moma：\":\"已搜索 Moma：\""
+        ],
+        [
             "children:[p(\"span\",{className:\"capitalize\",children:e}),p(Ye,{name:\"keyboard_arrow_down\",className:\"w-3 h-3 opacity-70 ml-auto\"})]",
             "children:[p(\"span\",{className:\"capitalize\",children:r(e)}),p(Ye,{name:\"keyboard_arrow_down\",className:\"w-3 h-3 opacity-70 ml-auto\"})]"
         ],
@@ -9112,6 +9136,50 @@
         ]
     ],
     "workbench": [
+        [
+            "resolveOptionToString:e=>GDn.find(i=>i.value===e)?.label||\"Request Review\"",
+            "resolveOptionToString:e=>e===D_.TURBO?\"始终运行\":e===D_.ALWAYS?\"始终询问\":\"请求审查\""
+        ],
+        [
+            "DVu=(t,e)=>El(t)?\"Run\":t===lo.DONE?\"Ran\":e?\"Rejected\":t===lo.CANCELED?\"Canceled\":t===lo.ERROR?\"Errored\":\"Terminal\"",
+            "DVu=(t,e)=>El(t)?\"正在运行\":t===lo.DONE?\"已运行\":e?\"已拒绝\":t===lo.CANCELED?\"已取消\":t===lo.ERROR?\"运行出错\":\"终端\""
+        ],
+        [
+            "children:[a.numLinesAbove,\" \",a.numLinesAbove===1?\"line\":\"lines\",\" above hidden\"]",
+            "children:[`已隐藏上方 ${a.numLinesAbove} 行`]"
+        ],
+        [
+            "function GVu(t,e){let i=t.terminate?\"termination request\":\"input\";return t.userRejected?`Rejected sending ${i} to command`:e===lo.DONE?`Sent ${i} to command`:e===lo.WAITING?`Suggested sending ${i} to command`:e===lo.ERROR?`Error sending ${i} to command`:`Sending ${i} to command`}",
+            "function GVu(t,e){let i=t.terminate?\"终止请求\":\"输入\";return t.userRejected?`向命令发送${i}被拒绝`:e===lo.DONE?`已向命令发送${i}`:e===lo.WAITING?`建议向命令发送${i}`:e===lo.ERROR?`向命令发送${i}失败`:`正在向命令发送${i}`}"
+        ],
+        [
+            "children:[E(\"span\",{className:\"text-secondary-foreground shrink-0\",children:n||(El(t)?\"Searching\":\"Searched\")}),E(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap\",children:i}),r>0&&E(\"span\",{className:\"shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none text-muted-foreground\",children:[r,\" \",r===1?\"result\":\"results\"]})]",
+            "children:[E(\"span\",{className:\"text-secondary-foreground shrink-0\",children:n||(El(t)?\"正在搜索\":\"已搜索\")}),E(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap\",children:i}),r>0&&E(\"span\",{className:\"shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none text-muted-foreground\",children:[`${r} 个结果`]})]"
+        ],
+        [
+            "switch(y){case\"command\":case\"sed\":A=C?\"Editing\":_?\"Canceled edit to\":\"Edited\";break;case\"createFile\":e.actionSpec?.spec.value?.overwrite?A=C?\"Editing\":_?\"Canceled edit to\":\"Edited\":A=C?\"Creating\":_?\"Canceled creation of\":\"Created\";break;case\"deleteFile\":A=C?\"Deleting\":_?\"Canceled deletion of\":\"Deleted\";break}",
+            "switch(y){case\"command\":case\"sed\":A=C?\"正在编辑\":_?\"已取消编辑\":\"已编辑\";break;case\"createFile\":e.actionSpec?.spec.value?.overwrite?A=C?\"正在编辑\":_?\"已取消编辑\":\"已编辑\":A=C?\"正在创建\":_?\"已取消创建\":\"已创建\";break;case\"deleteFile\":A=C?\"正在删除\":_?\"已取消删除\":\"已删除\";break}"
+        ],
+        [
+            "getKeybindingSettings(){const e=[];return this._shouldHideCommand()||e.push({commandId:zf.COMMAND_OPEN.id,label:\"Open Command\",description:[\"Open Command\"],category:K9.SHORTCUTS}),e.push({commandId:H$.TOGGLE_CHAT_FOCUS,label:\"Open Agent\",description:[\"Open Agent\"],category:K9.SHORTCUTS}),e}",
+            "getKeybindingSettings(){const e=[];return this._shouldHideCommand()||e.push({commandId:zf.COMMAND_OPEN.id,label:\"打开命令面板\",description:[\"打开命令面板\"],category:K9.SHORTCUTS}),e.push({commandId:H$.TOGGLE_CHAT_FOCUS,label:\"打开智能体\",description:[\"打开智能体\"],category:K9.SHORTCUTS}),e}"
+        ],
+        [
+            "r.textContent=`View all ${this.productService.nameShort} shortcuts`",
+            "r.textContent=`查看所有 ${this.productService.nameShort} 快捷键`"
+        ],
+        [
+            "getName(){return this.ari.displayName}",
+            "getName(){return ({\"Implementation Plan\":\"实施计划\",\"Walkthrough\":\"演练文档\",\"Task\":\"任务\"}[this.ari.displayName]??this.ari.displayName)}"
+        ],
+        [
+            "getIcon(){const e=this.getName();return e===\"Task\"?prh:e===\"实施计划\"?mrh:e===\"Walkthrough\"?vrh:GI.IMAGE.includes(this.getExtension())?brh:GI.RECORDING.includes(this.getExtension())?Erh:grh}",
+            "getIcon(){const e=this.getName();return (e===\"Task\"||e===\"任务\")?prh:(e===\"实施计划\"||e===\"Implementation Plan\")?mrh:(e===\"Walkthrough\"||e===\"演练文档\")?vrh:GI.IMAGE.includes(this.getExtension())?brh:GI.RECORDING.includes(this.getExtension())?Erh:grh}"
+        ],
+        [
+            "prefix:f?\"Searching Moma for\":\"Searched Moma for\"",
+            "prefix:f?\"正在搜索 Moma：\":\"已搜索 Moma：\""
+        ],
         [
             "children:[E(\"span\",{className:\"capitalize\",children:t}),E($e,{name:\"keyboard_arrow_down\",className:\"w-3 h-3 opacity-70 ml-auto\"})]",
             "children:[E(\"span\",{className:\"capitalize\",children:i(t)}),E($e,{name:\"keyboard_arrow_down\",className:\"w-3 h-3 opacity-70 ml-auto\"})]"

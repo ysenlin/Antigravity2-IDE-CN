@@ -675,3 +675,29 @@ test('patch_rules dictionary maps support both singular and plural forms', () =>
     assert.ok(jetskiRulesStr.includes('Permissions') && jetskiRulesStr.includes('Permission'));
     assert.ok(jetskiRulesStr.includes('Shortcuts') && jetskiRulesStr.includes('Shortcut'));
 });
+
+test('patch_rules includes interactive cards, shortcuts and artifact names', () => {
+    const repoRoot = path.resolve(__dirname, '..');
+    const rules = JSON.parse(fs.readFileSync(path.join(repoRoot, 'translations', 'patch_rules.json'), 'utf8'));
+    const workbenchRulesStr = JSON.stringify(rules.workbench);
+    const outRulesStr = JSON.stringify(rules.out_main);
+
+    // 1. Search card rules
+    assert.ok(outRulesStr.includes('正在搜索') && outRulesStr.includes('个结果'));
+    assert.ok(workbenchRulesStr.includes('正在搜索') && workbenchRulesStr.includes('个结果'));
+
+    // 2. Code action / edit rules
+    assert.ok(outRulesStr.includes('已取消编辑') && outRulesStr.includes('已编辑'));
+    assert.ok(workbenchRulesStr.includes('已取消编辑') && workbenchRulesStr.includes('已编辑'));
+
+    // 3. Shortcuts modal
+    assert.ok(workbenchRulesStr.includes('打开命令面板') && workbenchRulesStr.includes('打开智能体'));
+    assert.ok(workbenchRulesStr.includes('快捷键'));
+
+    // 4. Artifacts names
+    assert.ok(workbenchRulesStr.includes('实施计划') && workbenchRulesStr.includes('演练文档'));
+
+    // 5. Command status cards (Run/Ran/Rejected/Canceled/Hidden lines)
+    assert.ok(outRulesStr.includes('已运行') && outRulesStr.includes('已隐藏上方'));
+    assert.ok(workbenchRulesStr.includes('已运行') && workbenchRulesStr.includes('已隐藏上方'));
+});

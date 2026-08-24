@@ -42,6 +42,8 @@ const NLS_TRANSLATIONS = new Map([
     ['Show Welcome', '显示欢迎页'], ['Open Help', '打开帮助'],
     ['Open Keyboard Shortcuts', '打开键盘快捷键'],
     ['Open Keyboard Shortcuts (JSON)', '打开键盘快捷键 (JSON)'],
+    ['Reset to default shortcuts', '恢复默认快捷键'],
+    ['No shortcut', '无快捷键'],
     ['Check for Updates...', '检查更新...'],
     ['Show Release Notes', '显示发行说明'],
     ['Help and feedback', '帮助和反馈'],

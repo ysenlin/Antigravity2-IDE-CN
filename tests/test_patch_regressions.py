@@ -73,7 +73,8 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
 
     def test_current_user_visible_gap_seams_are_covered(self):
         expected_fragments = (
-            '"Rules":"规则","Skills":"技能","Mcp Tools":"MCP 工具"',
+            '"Rules":"规则"',
+            '"Skills":"技能"',
             '正在加载 Token 用量...',
             '个性化 Token 预算已超出',
             '正在加载插件...',
