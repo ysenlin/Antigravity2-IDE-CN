@@ -712,6 +712,16 @@ test('patch_rules includes interactive cards, shortcuts and artifact names', () 
     // 5. Command status cards (Run/Ran/Rejected/Canceled/Hidden lines)
     assert.ok(outRulesStr.includes('已运行') && outRulesStr.includes('已隐藏上方'));
     assert.ok(workbenchRulesStr.includes('已运行') && workbenchRulesStr.includes('已隐藏上方'));
+
+    // 6. Customization card action tooltips
+    for (const module of ['out_main', 'jetski_main', 'workbench']) {
+        assert.ok(rules[module].some(([source, target]) => source.includes('editTitle:`Edit ${')
+            && target.includes('editTitle:`编辑 ${')));
+        assert.ok(rules[module].some(([source, target]) => source.includes('editTitle:"Edit config"')
+            && source.includes('deleteTitle:"Delete plugin"')
+            && target.includes('editTitle:"编辑配置"')
+            && target.includes('deleteTitle:"删除插件"')));
+    }
 });
 
 test('applyPatch seamlessly upgrades and overwrites previously patched installation when rules change', (t) => {

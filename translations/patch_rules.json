@@ -4431,6 +4431,14 @@
         [
             "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:h?\"Best of N Models\":\"Model\"}",
             "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:h?\"Best of N 模型\":\"模型\"}"
+        ],
+        [
+            "isLast:r,onEdit:i?()=>t(e.path):void 0,editTitle:`Edit ${e.name}`})",
+            "isLast:r,onEdit:i?()=>t(e.path):void 0,editTitle:`编辑 ${e.name}`})"
+        ],
+        [
+            "disabled:e.disabled,isLast:i,onEdit:t?()=>t(e):void 0,editTitle:\"Edit config\",onDelete:!a&&n?()=>n(e):void 0,deleteTitle:\"Delete plugin\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})",
+            "disabled:e.disabled,isLast:i,onEdit:t?()=>t(e):void 0,editTitle:\"编辑配置\",onDelete:!a&&n?()=>n(e):void 0,deleteTitle:\"删除插件\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})"
         ]
     ],
     "jetski_main": [
@@ -9133,6 +9141,14 @@
         [
             "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:h?\"Best of N Models\":\"Model\"}",
             "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:h?\"Best of N 模型\":\"模型\"}"
+        ],
+        [
+            "isLast:r,onEdit:a?()=>t(e.path):void 0,editTitle:`Edit ${e.name}`})",
+            "isLast:r,onEdit:a?()=>t(e.path):void 0,editTitle:`编辑 ${e.name}`})"
+        ],
+        [
+            "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"Edit config\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"Delete plugin\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})",
+            "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"编辑配置\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"删除插件\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})"
         ]
     ],
     "workbench": [
@@ -14315,6 +14331,14 @@
         [
             "{currentModelConfig:A}=wqt(),F=bra(d,\"Agent\"),T=bra(u,\"Parent\"),{getLogs:D}=_uu()",
             "{currentModelConfig:A}=wqt(),F=bra(d,\"智能体\"),T=bra(u,\"Parent\"),{getLogs:D}=_uu()"
+        ],
+        [
+            "isLast:i,onEdit:r?()=>e(t.path):void 0,editTitle:`Edit ${t.name}`})",
+            "isLast:i,onEdit:r?()=>e(t.path):void 0,editTitle:`编辑 ${t.name}`})"
+        ],
+        [
+            "disabled:t.disabled,isLast:r,onEdit:e?()=>e(t):void 0,editTitle:\"Edit config\",onDelete:!s&&n?()=>n(t):void 0,deleteTitle:\"Delete plugin\",onToggle:i?o=>i(t,o):void 0,toggleChecked:!t.disabled})",
+            "disabled:t.disabled,isLast:r,onEdit:e?()=>e(t):void 0,editTitle:\"编辑配置\",onDelete:!s&&n?()=>n(t):void 0,deleteTitle:\"删除插件\",onToggle:i?o=>i(t,o):void 0,toggleChecked:!t.disabled})"
         ]
     ]
 }
