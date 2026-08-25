@@ -9173,7 +9173,7 @@
             "getName(){return ({\"Implementation Plan\":\"实施计划\",\"Walkthrough\":\"演练文档\",\"Task\":\"任务\"}[this.ari.displayName]??this.ari.displayName)}"
         ],
         [
-            "getIcon(){const e=this.getName();return e===\"Task\"?prh:e===\"实施计划\"?mrh:e===\"Walkthrough\"?vrh:GI.IMAGE.includes(this.getExtension())?brh:GI.RECORDING.includes(this.getExtension())?Erh:grh}",
+            "getIcon(){const e=this.getName();return e===\"Task\"?prh:e===\"Implementation Plan\"?mrh:e===\"Walkthrough\"?vrh:GI.IMAGE.includes(this.getExtension())?brh:GI.RECORDING.includes(this.getExtension())?Erh:grh}",
             "getIcon(){const e=this.getName();return (e===\"Task\"||e===\"任务\")?prh:(e===\"实施计划\"||e===\"Implementation Plan\")?mrh:(e===\"Walkthrough\"||e===\"演练文档\")?vrh:GI.IMAGE.includes(this.getExtension())?brh:GI.RECORDING.includes(this.getExtension())?Erh:grh}"
         ],
         [
@@ -14299,6 +14299,22 @@
         [
             "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:u?\"Best of N Models\":\"Model\"}",
             "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:u?\"Best of N 模型\":\"模型\"}"
+        ],
+        [
+            "this._hintTextContainer=o,l.textContent=\"for Agent\",this._cascadeShortcut=a,this._updateShortcutLabels()",
+            "this._hintTextContainer=o,l.textContent=\"打开智能体\",this._cascadeShortcut=a,this._updateShortcutLabels()"
+        ],
+        [
+            "$setEntry(e,i,n,r,s,o,a,l,d,u,h,f,g,m){const b=a?{markdown:C=>this._proxy.$provideTooltip(e,C),markdownNotSupportedFallback:void 0}:o;this.statusbarService.setOrUpdateEntry(e,i,n,r,s,b,l,d,u,h,f,g,m)",
+            "$setEntry(e,i,n,r,s,o,a,l,d,u,h,f,g,m){const b=a?{markdown:C=>this._proxy.$provideTooltip(e,C),markdownNotSupportedFallback:void 0}:o;s=s===\"Antigravity - Settings\"?\"Antigravity - 设置\":s,this.statusbarService.setOrUpdateEntry(e,i,n,r,s,b,l,d,u,h,f,g,m)"
+        ],
+        [
+            "E(\"div\",{className:\"flex items-center px-2 py-[5.5px] border-b border-border\",children:E(\"span\",{className:\"text-muted-foreground\",children:\"Agent\"})})",
+            "E(\"div\",{className:\"flex items-center px-2 py-[5.5px] border-b border-border\",children:E(\"span\",{className:\"text-muted-foreground\",children:\"智能体\"})})"
+        ],
+        [
+            "{currentModelConfig:A}=wqt(),F=bra(d,\"Agent\"),T=bra(u,\"Parent\"),{getLogs:D}=_uu()",
+            "{currentModelConfig:A}=wqt(),F=bra(d,\"智能体\"),T=bra(u,\"Parent\"),{getLogs:D}=_uu()"
         ]
     ]
 }

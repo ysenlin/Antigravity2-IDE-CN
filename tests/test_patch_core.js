@@ -693,9 +693,21 @@ test('patch_rules includes interactive cards, shortcuts and artifact names', () 
     // 3. Shortcuts modal
     assert.ok(workbenchRulesStr.includes('打开命令面板') && workbenchRulesStr.includes('打开智能体'));
     assert.ok(workbenchRulesStr.includes('快捷键'));
+    assert.ok(rules.workbench.some(([source, target]) => source.includes('textContent="for Agent"')
+        && target.includes('textContent="打开智能体"')));
+    assert.ok(rules.workbench.some(([source, target]) => source.includes('title:{value:"Agent"')
+        && target.includes('title:{value:"智能体"')));
+    assert.ok(rules.workbench.some(([source, target]) => source.includes('children:"Agent"')
+        && target.includes('children:"智能体"')));
+    assert.ok(rules.workbench.some(([source, target]) => source.includes('F=bra(d,"Agent")')
+        && target.includes('F=bra(d,"智能体")')));
+    assert.ok(rules.workbench.some(([source, target]) => source.includes('$setEntry(e,i,n,r,s')
+        && target.includes('Antigravity - 设置')));
 
     // 4. Artifacts names
     assert.ok(workbenchRulesStr.includes('实施计划') && workbenchRulesStr.includes('演练文档'));
+    assert.ok(rules.workbench.some(([source, target]) => source.includes('e==="Implementation Plan"')
+        && target.includes('e==="实施计划"||e==="Implementation Plan"')));
 
     // 5. Command status cards (Run/Ran/Rejected/Canceled/Hidden lines)
     assert.ok(outRulesStr.includes('已运行') && outRulesStr.includes('已隐藏上方'));
