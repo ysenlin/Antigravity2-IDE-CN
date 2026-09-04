@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 
 const {
     PATCH_MARKER,
@@ -776,4 +776,102 @@ test('applyPatch seamlessly upgrades and overwrites previously patched installat
     const idempotent = applyPatch(fixture.options);
     assert.equal(idempotent.ok, true);
     assert.equal(idempotent.changed, false);
+});
+
+test('governance checker validates the hierarchy and rejects cross-project pollution', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-governance-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const required = [
+        'AGENTS.md', '.agents/AGENTS.md', '.agents/skills/AGENTS.md',
+        'translations/AGENTS.md', 'tests/AGENTS.md', 'scripts/AGENTS.md',
+        'docs/AGENTS.md', 'docs/architecture/CURRENT.md',
+        '.agents/agents/architect.md', '.agents/agents/coder.md',
+        '.agents/agents/reviewer.md', '.agents/agents/dev-bug.md',
+        '.agents/skills/implementation-verification/SKILL.md',
+        '.agents/skills/defect-investigation/SKILL.md',
+        '.agents/skills/git-workflow/SKILL.md', '.agents/skills/task-writing/SKILL.md',
+        '.agents/skills/code-review-checklist/SKILL.md',
+        '.agents/skills/codegraph-navigation/SKILL.md',
+        '.agents/skills/auditing-antigravity-localization/SKILL.md',
+        '.agents/skills/releasing-antigravity-localization/SKILL.md',
+    ];
+    for (const relative of required) {
+        const filepath = path.join(root, relative);
+        fs.mkdirSync(path.dirname(filepath), { recursive: true });
+        fs.writeFileSync(filepath, '# test\n');
+    }
+    fs.writeFileSync(path.join(root, 'AGENTS.md'), required.slice(1, 8).join('\n'));
+
+    const script = path.resolve(__dirname, '..', 'scripts', 'validate_governance.js');
+    const ok = spawnSync(process.execPath, [script, '--root', root], { encoding: 'utf8' });
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.match(ok.stdout, /\[governance\] ok:/);
+
+    fs.writeFileSync(path.join(root, '.agents', 'agents', 'coder.md'), 'Factory Twin');
+    const rejected = spawnSync(process.execPath, [script, '--root', root], { encoding: 'utf8' });
+    assert.equal(rejected.status, 1);
+    assert.match(rejected.stderr, /Factory Twin/);
+
+    fs.writeFileSync(path.join(root, '.agents', 'agents', 'coder.md'), '# test\n');
+    fs.appendFileSync(path.join(root, 'AGENTS.md'), '\n.agents/skills/not-there/SKILL.md\n');
+    const missingReference = spawnSync(process.execPath, [script, '--root', root], { encoding: 'utf8' });
+    assert.equal(missingReference.status, 1);
+    assert.match(missingReference.stderr, /引用不存在/);
+});
+
+test('rule audit CLI reports source occurrences, zero matches, and multi matches', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-rule-audit-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const sampleDir = path.join(root, 'sample');
+    const rulesPath = path.join(root, 'rules.json');
+    const moduleFiles = {
+        out_main: ['out/main.js', 'Alpha Repeat Repeat'],
+        jetski_main: ['out/jetskiAgent/main.js', 'Beta'],
+        workbench: ['out/vs/workbench/workbench.desktop.main.js', 'Gamma'],
+        antigravity_extension: ['extensions/antigravity/dist/extension.js', 'Delta'],
+    };
+    for (const [relative, content] of Object.values(moduleFiles)) {
+        const filepath = path.join(sampleDir, relative);
+        fs.mkdirSync(path.dirname(filepath), { recursive: true });
+        fs.writeFileSync(filepath, content);
+    }
+    const rules = {
+        out_main: [['Alpha', '甲'], ['Repeat', '重复']],
+        jetski_main: [['Beta', '乙']],
+        workbench: [['Gamma', '丙']],
+        antigravity_extension: [['Delta', '丁']],
+    };
+    writeJson(rulesPath, rules);
+    const script = path.resolve(__dirname, '..', 'scripts', 'audit_patch_rules.js');
+
+    const ok = spawnSync(process.execPath, [script, '--sample-dir', sampleDir, '--rules', rulesPath, '--json'], { encoding: 'utf8' });
+    assert.equal(ok.status, 0, ok.stderr);
+    const report = JSON.parse(ok.stdout);
+    assert.equal(report.modules.out_main.ruleCount, 2);
+    assert.equal(report.modules.out_main.sourceOccurrences, 3);
+    assert.equal(report.modules.out_main.zeroMatchCount, 0);
+    assert.equal(report.modules.out_main.multiMatchCount, 1);
+    assert.equal(report.modules.out_main.multiMatches[0].occurrences, 2);
+    const textReport = execFileSync(process.execPath, [script, '--sample-dir', sampleDir, '--rules', rulesPath], { encoding: 'utf8' });
+    assert.match(textReport, /source_occurrences=3/);
+    assert.match(textReport, /不是 UI 汉化覆盖率/);
+
+    rules.out_main.push(['Alpha', '另一个目标']);
+    rules.unexpected = [['Unknown', '未知']];
+    writeJson(rulesPath, rules);
+    const invalidSchema = spawnSync(process.execPath, [script, '--sample-dir', sampleDir, '--rules', rulesPath, '--json'], { encoding: 'utf8' });
+    assert.equal(invalidSchema.status, 1);
+    const invalidReport = JSON.parse(invalidSchema.stdout);
+    assert.ok(invalidReport.errors.some(error => error.includes('未知规则模块: unexpected')));
+    assert.ok(invalidReport.errors.some(error => error.includes('重复 source') && error.includes('Alpha')));
+
+    rules.out_main.pop();
+    delete rules.unexpected;
+    rules.out_main.push(['Missing', '缺失']);
+    writeJson(rulesPath, rules);
+    const rejected = spawnSync(process.execPath, [script, '--sample-dir', sampleDir, '--rules', rulesPath, '--json'], { encoding: 'utf8' });
+    assert.equal(rejected.status, 1);
+    const failedReport = JSON.parse(rejected.stdout);
+    assert.equal(failedReport.modules.out_main.zeroMatchCount, 1);
+    assert.equal(failedReport.modules.out_main.zeroMatches[0].source, 'Missing');
 });

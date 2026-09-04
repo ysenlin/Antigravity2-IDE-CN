@@ -1,6 +1,6 @@
 ---
 name: task-writing
-description: 当架构师需要为 Factory Twin 编写实现任务文件时使用。
+description: 当 Antigravity 简体中文补丁的 L2/L3 工作需要编写可执行任务文件时使用；L0/L1 不为流程形式创建任务。
 ---
 
 # 任务文件编写
@@ -22,7 +22,7 @@ docs/tasks/YYYY-MM-DD/task_YYYYMMDD_T##_short-name.md
 
 > 角色：coder
 > 负责人：服务或模块
-> 需要技能：implementation-verification、code-review-checklist、git-workflow、领域技能名称
+> 需要技能：只列本任务实际触发的流程和领域 Skill
 > 状态：pending
 > 风险等级：L0 / L1 / L2 / L3
 > 审查策略：按风险选择 reviewer；仅高风险任务要求 architect 三审
@@ -60,7 +60,7 @@ command
 - 失败时任务状态：blocked
 
 ## 收口要求
-- coder 完成实现和关键验证后申请审查。
+- L2/L3 的 coder 完成实现和关键验证后申请审查。
 - P0/P1 问题交回 coder；P2/P3 由 reviewer/architect 快速修复或记录。
 - 仅高风险任务最终合并或发布前需要 architect 三审。
 - 实现清单应反映真实完成情况。
@@ -73,10 +73,10 @@ command
 
 ## 风险和审查策略
 
-- `L0`：文档、格式、机械修改，coder 自检即可。
-- `L1`：局部功能或低耦合修复，reviewer 快速审查。
-- `L2`：跨文件、复杂逻辑、状态机或跨服务变更，独立 reviewer 审查。
-- `L3`：数据库、迁移、数据修复、安全、权限、并发或破坏性操作，独立 reviewer 加 architect 三审。
+- `L0`：文档、格式、机械修改，不要求任务文件或 reviewer。
+- `L1`：局部功能或低耦合修复，任务文件可选，coder 自检并按风险选择快速复核。
+- `L2`：跨文件行为、补丁核心、规则/测试架构或工作区会话逻辑，独立 reviewer 审查。
+- `L3`：真实安装/回滚、进程与备份门禁、`product.json` 校验机制、打包发布、Git/tag 迁移或安全边界，独立 reviewer 加 architect 三审。
 
 不得为了流程形式把简单任务升级为 L2/L3。
 
@@ -90,9 +90,8 @@ command
 
 - 优先编写小任务，每个任务尽量只有一个所有权边界。
 - 必须写清楚关键验证命令。
-- 编码任务必须指定 `implementation-verification`、`code-review-checklist` 和 `git-workflow`，再追加领域技能。
+- 只指定实际触发的 Skill：L2/L3 实现使用 `implementation-verification`，实际审查使用 `code-review-checklist`，涉及 Git 操作时使用 `git-workflow`，再按场景追加领域 Skill。
 - 涉及代码结构、调用链或影响分析的任务，在 Codegraph MCP 可用时必须追加 `codegraph-navigation`。
-- MCP 工具、ToolSpec、readiness、数据源路由或依赖表任务必须追加 `mcp-tool-development`。
 - 对高风险链路必须写清正向、负向、回归和真实链路验证要求，禁止只写笼统的“增加测试”。
 - 收口要求保持简洁；文档瑕疵不得阻塞已验证代码。
 - 不要把无关的前端、后端、资产和基础设施改动混进同一个任务，除非依赖关系不可拆。

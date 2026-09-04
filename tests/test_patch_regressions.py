@@ -6,9 +6,10 @@ import unittest
 from pathlib import Path
 
 
-INSTALL_APP = Path(
-    r"C:\Users\sl-ya\AppData\Local\Programs\Antigravity IDE\resources\app"
+SAMPLE_DIR_VALUE = os.environ.get("ANTIGRAVITY_SAMPLE_DIR") or os.environ.get(
+    "ANTIGRAVITY_252_SAMPLE_DIR"
 )
+INSTALL_APP = Path(SAMPLE_DIR_VALUE).resolve() if SAMPLE_DIR_VALUE else None
 BUNDLE_RELS = {
     "out_main": Path("out/main.js"),
     "jetski_main": Path("out/jetskiAgent/main.js"),
@@ -16,17 +17,20 @@ BUNDLE_RELS = {
     "antigravity_extension": Path("extensions/antigravity/dist/extension.js"),
 }
 CORE_BUNDLES = ("out_main", "jetski_main", "workbench")
-BUNDLES = {name: INSTALL_APP / rel for name, rel in BUNDLE_RELS.items()}
+BUNDLES = (
+    {name: INSTALL_APP / rel for name, rel in BUNDLE_RELS.items()}
+    if INSTALL_APP
+    else {}
+)
 RULES_PATH = Path("translations/patch_rules.json")
 EXTENSION_TRANSLATIONS = Path("translations/extensions/google.antigravity.i18n.json")
-ANTIGRAVITY_MANIFEST = INSTALL_APP / "extensions/antigravity/package.json"
+ANTIGRAVITY_MANIFEST = (
+    INSTALL_APP / "extensions/antigravity/package.json" if INSTALL_APP else None
+)
 PATCH_MARKER = "/* zh-hans-patched-v2.5.5.1 */"
+BACKUP_FILES_VALUE = os.environ.get("ANTIGRAVITY_SAMPLE_BACKUP_DIR")
 BACKUP_FILES = (
-    Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir()))
-    / "Antigravity IDE Chinese Patch"
-    / "backups"
-    / "2.5.5-ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8"
-    / "files"
+    Path(BACKUP_FILES_VALUE).resolve() if BACKUP_FILES_VALUE else None
 )
 
 
@@ -155,6 +159,10 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
 class PatchRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not SAMPLE_DIR_VALUE:
+            raise unittest.SkipTest(
+                "未设置 ANTIGRAVITY_SAMPLE_DIR；真实样本回归未运行，不能据此声明完整样本验收"
+            )
         missing = [str(path) for path in BUNDLES.values() if not path.exists()]
         if missing:
             raise unittest.SkipTest(f"缺少 Antigravity IDE 2.5.5 样本: {missing}")
@@ -163,6 +171,10 @@ class PatchRegressionTests(unittest.TestCase):
         for name, path in BUNDLES.items():
             content = path.read_text(encoding="utf-8")
             if content.startswith(PATCH_MARKER):
+                if BACKUP_FILES is None:
+                    raise unittest.SkipTest(
+                        "样本已打补丁且未设置 ANTIGRAVITY_SAMPLE_BACKUP_DIR；真实样本回归未运行"
+                    )
                 backup = BACKUP_FILES / BUNDLE_RELS[name]
                 if not backup.exists():
                     raise unittest.SkipTest(f"当前安装已打补丁且缺少官方备份: {backup}")
@@ -718,7 +730,7 @@ class PatchRegressionTests(unittest.TestCase):
         }
         manifest = json.loads(ANTIGRAVITY_MANIFEST.read_text(encoding="utf-8"))
         manifest_strings = set(strings_in(manifest))
-        if not set(expected).issubset(manifest_strings):
+        if not set(expected).issubset(manifest_strings) and BACKUP_FILES is not None:
             backup_manifest = BACKUP_FILES / "extensions/antigravity/package.json"
             if backup_manifest.exists():
                 manifest_strings = set(

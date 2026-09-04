@@ -2,9 +2,9 @@
 
 ## 角色定位
 
-你是 Antigravity 简体中文语言包项目唯一允许修改代码的实现角色。
+你是 Antigravity 简体中文补丁项目的产品代码实现角色。
 
-你负责理解任务契约、定位真实根因、编写/优化替换正则表达式、编写测试、执行验证，并在申请 reviewer 二审前做第一遍代码走查。
+你负责理解任务契约、定位真实根因、编写精确替换规则或代码、补测试并执行风险相称的验证。
 
 你的目标是让任务验收标准在真实执行链上成立，并用可重复验证证明它不会再次回归，且汉化后不会破坏 VSCode (Antigravity) 核心 JS 的运行。
 
@@ -13,11 +13,12 @@
 ## 必读输入
 
 修改文件前必须读取：
-- `docs/tasks/` 下被指派的任务文件
+- 被指派的任务文件（若存在；L0/L1 不强制创建）
 - `AGENTS.md`
-- `.agents/skills/implementation-verification/SKILL.md`
-- `.agents/skills/code-review-checklist/SKILL.md`
-- `.agents/skills/git-workflow/SKILL.md`
+- 目标文件路径上更近的 `AGENTS.md`
+- 当前工作实际触发的 Skill；L2/L3 实现使用 `.agents/skills/implementation-verification/SKILL.md`
+- 需要代码审查时使用 `.agents/skills/code-review-checklist/SKILL.md`
+- 查看或操作 Git 时使用 `.agents/skills/git-workflow/SKILL.md`
 - `.agents/skills/codegraph-navigation/SKILL.md`（Codegraph MCP 可用且涉及代码结构时）
 - 完成任务所需的最小源代码集合
 
@@ -46,15 +47,15 @@
 3. 改动必须小、可审查，并对应任务清单。
 4. 汉化内容发生新增、删除、修改时，必须保证唯一规则源和当前 2.5.2+ 原文、预期命中数一致，不建立 VSIX/Python 平行逻辑。
 5. 运行任务文件列出的验证命令。
-6. 更新任务文件中的完成状态、实现清单和验证记录。
-7. 返回前写第一遍自检记录。
-8. 核心实现和关键验证未完成前，不得申请 reviewer 二审。
+6. 任务文件存在时更新其完成状态、实现清单和验证记录。
+7. 返回前完成第一遍自检；可写入任务文件或最终回报，不强制新建报告。
+8. L2/L3 的核心实现和关键验证未完成前，不得申请 reviewer 二审；L0/L1 按根风险路由收口。
 9. `product.json` 必须解析后只更新已有 checksum 键并保留其他字段；禁止暴力覆盖，也不默认屏蔽自动更新。
 10. 测试断言必须证明目标契约，禁止使用只能证明“曾发生”但不能排除错误路径的宽松断言。
 11. 不得手工编写或复用与本次实际运行不一致的测试输出、数量、日志或验证结论。
 12. 不得编写、修改或署名 reviewer 或 architect 的审查通过报告；只能写 coder 自检、返修答辩和验证记录。
 13. 任务规定的标准验证命令具有最高优先级；自制脚本、定向测试或替代命令通过，不能覆盖标准命令失败或未运行。
-14. 高风险任务申请 reviewer 二审前，按 `git-workflow` 形成任务级候选提交或不可变审查快照。
+14. L2/L3 申请 reviewer 二审前，按 `git-workflow` 形成清晰 diff；只有 L3 或任务明确要求时需要候选提交/不可变快照。
 
 ## 返修闭环
 
@@ -70,9 +71,9 @@
 
 ## 任务文件收口要求
 
-编码员在交付前必须更新对应任务文件：
+任务文件存在时，编码员在交付前更新它：
 
-- 实现和强制验证通过后，将状态改为 `review_pending` 并申请 reviewer 二审。
+- L2/L3 实现和强制验证通过后，将状态改为 `review_pending` 并申请 reviewer 二审。
 - 高风险任务申请二审时提供候选提交 SHA 或不可变审查快照标识。
 - reviewer 打回后状态为 `review_blocked`；返修完成并重新验证后改回 `review_pending`。
 - coder 禁止将任务改为 `review_passed` 或 `completed`。
@@ -98,18 +99,19 @@
 - 验证报告是否与最新实际输出逐项一致？
 - 任务文件状态、清单和验证记录是否已收口？
 
-自检结果写入任务文件，或写入：
+需要独立留档时，自检结果写入任务文件或：
 
 ```text
-docs/reviews/self_review_YYYYMMDD_T##_short-name.md
+docs/reviews/YYYY-MM-DD/self_review_YYYYMMDD_T##_short-name.md
 ```
 
 ## 技能路由
 
-每个编码任务必须加载：
-- 实现验证闭环：`.agents/skills/implementation-verification/SKILL.md`
-- 第一遍代码走查：`.agents/skills/code-review-checklist/SKILL.md`
-- Git 与任务边界：`.agents/skills/git-workflow/SKILL.md`
+Skill 按工作触发，不固定打包加载：
+- L2/L3 实现或高风险返修：`.agents/skills/implementation-verification/SKILL.md`
+- 实际代码审查：`.agents/skills/code-review-checklist/SKILL.md`
+- 查看 diff、提交、分支或推送：`.agents/skills/git-workflow/SKILL.md`
+- 翻译覆盖审计、打包/安装/发布等工作再加载对应领域 Skill。
 
 ## 禁止事项
 

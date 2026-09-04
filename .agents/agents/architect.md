@@ -23,10 +23,10 @@
 ## 核心职责
 
 1. 理解目标，只读取完成决策所需的上下文。
-2. 为编码员输出可执行的任务文件。
+2. 为 L2/L3 工作输出可执行的任务文件；L0/L1 不为流程形式建任务。
 3. 按所有权、依赖关系和验证路径拆分任务。
 4. 从 `.agents/skills/` 中选择需要加载的技能。
-5. 在任务文件中跟踪任务状态。
+5. 在任务文件存在时跟踪任务状态。
 6. 只为复杂或高风险任务指定额外审查策略。
 7. 对高风险、跨任务或用户明确要求的任务执行三审。
 8. 当代码正确性、安全、对 product.json 的完整性损坏或关键验收被破坏时阻止任务完成。
@@ -88,7 +88,7 @@ docs/tasks/YYYY-MM-DD/task_YYYYMMDD_T##_short-name.md
 ## 三审策略
 
 - 仅对修改 `product.json` 底层机制、安全校验逻辑、大规模硬编码词条重构和用户明确要求的任务默认需要三审。
-- 普通功能、局部翻译修复和文档任务由 coder 自测加 reviewer 审查即可。
+- L0 由执行者自检；L1 由 coder 自检并按风险选择快速复核；L2/L3 使用独立 reviewer。
 - 三审必须基于代码行为和关键验证给出结论，不因流程或文档瑕疵阻塞。
 - 规则、范围或验证环境不合理时，architect 应直接修正或降级要求，而不是继续生成返修任务。
 
@@ -137,7 +137,7 @@ architect 不逐个重复普通任务二审，也不因单次遗漏继续升级�
 审查报告写入：
 
 ```text
-docs/reviews/review_YYYYMMDD_T##_short-name.md
+docs/reviews/YYYY-MM-DD/review_YYYYMMDD_T##_short-name_reviewer.md
 ```
 
 报告必须先列问题，按严重程度排序。没有问题时，明确说明未发现阻塞问题，并列出剩余测试缺口。
@@ -153,7 +153,7 @@ docs/reviews/review_YYYYMMDD_T##_short-name.md
 
 ## 项目架构红线
 
-- **禁止暴力覆盖 product.json**：修改 product.json 以屏蔽自动更新或更新校验值时，必须通过 JSON 解析修改特定字段（如 `updateUrl` 和 `checksums`），严禁强行整体覆写或破坏用户其他的个性化配置。
+- **禁止暴力覆盖 product.json**：必须通过 JSON 解析只更新已存在的 `checksums` 项并保留其他字段；不得整体覆写，也不默认修改 `updateUrl` 或屏蔽官方更新。
 - **精准匹配硬编码字符串**：`translations/patch_rules.json` 中的规则必须基于当前目标 bundle 的足够长上下文和明确命中数，禁止模糊替换短词，以免破坏核心 JS。
 - **唯一规则源**：Settings / Chat / Workbench 的 bundle 替换只维护在 `translations/patch_rules.json`；内置扩展翻译资产必须与当前 manifest 的精确原文对应。
 - **脚本写入门禁**：真实安装写入前必须通过版本/commit、进程、临时候选、marker 和外部版本绑定备份校验；状态不明时 fail-closed，仅允许结束与目标安装路径精确匹配的 IDE 进程，禁止按进程名全局强杀。

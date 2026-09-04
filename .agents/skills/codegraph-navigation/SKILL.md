@@ -32,5 +32,5 @@ description: 当 Codegraph MCP 可用且需要理解代码区域、定位符号�
 - 不用 `codegraph_search` + 多次 node/callers 手工拼接本可由 `codegraph_context` 或 `codegraph_trace` 一次完成的结果。
 - 不用 grep 重复验证 Codegraph 已返回的符号关系。
 - 不把 Codegraph 静态结果描述为运行态行为已通过。
-- 不用 Codegraph 替代 `git diff`、编译、测试、容器、数据库、浏览器或协议验证。
+- 不用 Codegraph 替代 `git diff`、语法检查、测试、干净样本、安装或 UI 验证。
 - Codegraph 不可用或项目未初始化时，明确记录并使用最小范围的 `rg` / 文件读取回退。

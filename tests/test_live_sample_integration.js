@@ -11,14 +11,14 @@ const test = require('node:test');
 const { applyPatch, buildCandidates, revertPatch } = require('../patch_core');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const DEFAULT_SAMPLE = path.join(
-    process.env.LOCALAPPDATA || '', 'Programs', 'Antigravity IDE', 'resources', 'app');
+const SAMPLE_DIR = process.env.ANTIGRAVITY_SAMPLE_DIR || process.env.ANTIGRAVITY_252_SAMPLE_DIR;
 const REQUIRED_FILES = [
     'product.json',
     'out/main.js',
     'out/jetskiAgent/main.js',
     'out/vs/workbench/workbench.desktop.main.js',
     'out/nls.messages.json',
+    'extensions/antigravity/dist/extension.js',
 ];
 
 function digest(filepath) {
@@ -49,15 +49,19 @@ function copyTranslatedExtensionManifests(sourceRoot, targetRoot) {
     }
 }
 
-test('2.5.5 clean sample completes install, idempotency, syntax, and exact revert in a temporary copy', (t) => {
-    const sourceRoot = path.resolve(process.env.ANTIGRAVITY_252_SAMPLE_DIR || DEFAULT_SAMPLE);
+test('explicit 2.5.5 clean sample completes install, idempotency, syntax, and exact revert in a temporary copy', (t) => {
+    if (!SAMPLE_DIR) {
+        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run; npm test has not performed clean-sample integration');
+        return;
+    }
+    const sourceRoot = path.resolve(SAMPLE_DIR);
     if (!REQUIRED_FILES.every(relative => fs.existsSync(path.join(sourceRoot, relative)))) {
-        t.skip('clean Antigravity IDE 2.5.5 sample is unavailable');
+        t.skip('ANTIGRAVITY_SAMPLE_DIR is missing required 2.5.5 files; clean-sample integration was not run');
         return;
     }
     const sourceMain = fs.readFileSync(path.join(sourceRoot, 'out/main.js'), 'utf8');
     if (sourceMain.startsWith('/* zh-hans-patched')) {
-        t.skip('available Antigravity sample is already patched');
+        t.skip('ANTIGRAVITY_SAMPLE_DIR is already patched; clean-sample integration was not run');
         return;
     }
 
@@ -78,7 +82,7 @@ test('2.5.5 clean sample completes install, idempotency, syntax, and exact rever
     assert.equal(candidates.ok, true, candidates.reason);
     assert.deepEqual(
         Object.fromEntries(Object.entries(candidates.ruleResults).map(([name, result]) => [name, result.missing.length])),
-        { out_main: 0, jetski_main: 0, workbench: 0 },
+        { out_main: 0, jetski_main: 0, workbench: 0, antigravity_extension: 0 },
     );
     const tracked = Object.keys(candidates.files);
     const originalHashes = Object.fromEntries(tracked.map(relative => [relative, digest(path.join(installDir, relative))]));

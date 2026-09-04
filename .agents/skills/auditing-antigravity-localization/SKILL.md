@@ -1,6 +1,6 @@
 ---
 name: auditing-antigravity-localization
-description: Use when an Antigravity IDE version upgrade, grouped screenshot gaps, or an explicit full-coverage request requires auditing user-visible Simplified Chinese localization across settings, chat, errors, workbench, NLS, and built-in extension manifests; do not use for one screenshot or a small missing-word patch.
+description: Use for an Antigravity IDE version upgrade, an explicit full-coverage request, or evidence of systemic gaps across multiple independent UI surfaces; do not use for one screenshot, a bounded follow-up screenshot batch, or a few known missing strings.
 ---
 
 # Antigravity 汉化覆盖审计
@@ -11,8 +11,8 @@ description: Use when an Antigravity IDE version upgrade, grouped screenshot gap
 
 ## 先判定范围
 
-- 只有一张截图或一两个补词：直接做精确小补丁，不启动本技能的全量审计。
-- 版本升级、成组截图、用户说“覆盖审计/全量查漏”：先向用户说明会检查的面、当前版本和预计成本，再开始；用户已经明确授权时不重复阻塞。
+- 一张截图、几个已知补词，或一次覆盖审计后的有界截图复核：直接做精确小补丁，不重新启动全量审计。
+- 版本升级、用户明确说“覆盖审计/全量查漏”，或多个独立 UI 面共同显示系统性缺口：先说明审计面、当前版本和预计成本；用户已明确授权时直接执行。
 - 审计只产出缺口和规则建议；不要擅自安装、修改真实 IDE、打包、提交或推送。
 
 ## 审计流程

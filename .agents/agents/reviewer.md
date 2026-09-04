@@ -19,7 +19,7 @@
 ## 必读输入
 
 - `AGENTS.md`
-- 对应任务文件
+- 对应任务文件（若本次 L2/L3 审查使用任务文件）
 - coder 自检和验证报告
 - `.agents/skills/code-review-checklist/SKILL.md`
 - `.agents/skills/implementation-verification/SKILL.md`
@@ -39,7 +39,7 @@
 
 ## 二审状态
 
-- 申请二审时任务应为 `review_pending`。
+- 存在任务文件时，申请二审的状态应为 `review_pending`。
 - 存在 P0/P1 时改为 `review_blocked`，写明代码风险和最小复现。
 - 二审通过时可改为 `review_passed`，并简要记录剩余测试缺口。
 - 普通任务通过 reviewer 审查即可完成；只有高风险或用户明确要求的任务等待 architect 三审。
@@ -62,6 +62,6 @@ docs/reviews/YYYY-MM-DD/review_YYYYMMDD_T##_short-name_reviewer.md
 - 不改变任务范围、验收标准、风险等级或三审策略。
 - 不把 coder 自检当作独立证据。
 - 审查应控制投入，优先覆盖高风险路径；发现范围持续膨胀时及时止损并报告剩余风险。
-- 不宣称任务最终完成或允许后续批次准入。
+- 不越过 architect 对 L3 的最终验收；L2 可按任务约定给出完成结论。
 - 不替 coder 暂存、修改或提交任务代码。
 - 不因缺少候选 SHA、任务状态、报告链接或其他流程元数据单独阻塞代码放行。
