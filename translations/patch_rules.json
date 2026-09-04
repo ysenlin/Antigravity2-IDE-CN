@@ -4463,6 +4463,14 @@
         [
             "a.retrieveUserQuotaSummary?.(n,k)?.then(L=>{v(L.response?.groups||[]),C(L.response?.description)})",
             "a.retrieveUserQuotaSummary?.(n,k)?.then(L=>{v(L.response?.groups||[]),C(_agZhModelText(L.response?.description))})"
+        ],
+        [
+            "isLast:r,onEdit:i?()=>t(e.path):void 0,editTitle:`Edit ${e.name}`})",
+            "isLast:r,onEdit:i?()=>t(e.path):void 0,editTitle:`编辑 ${e.name}`})"
+        ],
+        [
+            "disabled:e.disabled,isLast:i,onEdit:t?()=>t(e):void 0,editTitle:\"Edit config\",onDelete:!a&&n?()=>n(e):void 0,deleteTitle:\"Delete plugin\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})",
+            "disabled:e.disabled,isLast:i,onEdit:t?()=>t(e):void 0,editTitle:\"编辑配置\",onDelete:!a&&n?()=>n(e):void 0,deleteTitle:\"删除插件\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})"
         ]
     ],
     "jetski_main": [
@@ -9193,6 +9201,14 @@
         [
             "i.retrieveUserQuotaSummary?.(n,G)?.then(w=>{F(w.response?.groups||[]),C(w.response?.description)})",
             "i.retrieveUserQuotaSummary?.(n,G)?.then(w=>{F(w.response?.groups||[]),C(_agZhModelText(w.response?.description))})"
+        ],
+        [
+            "isLast:r,onEdit:a?()=>t(e.path):void 0,editTitle:`Edit ${e.name}`})",
+            "isLast:r,onEdit:a?()=>t(e.path):void 0,editTitle:`编辑 ${e.name}`})"
+        ],
+        [
+            "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"Edit config\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"Delete plugin\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})",
+            "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"编辑配置\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"删除插件\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})"
         ]
     ],
     "workbench": [
@@ -14419,6 +14435,14 @@
         [
             "s.retrieveUserQuotaSummary?.(n,B)?.then(P=>{b(P.response?.groups||[]),C(P.response?.description)})",
             "s.retrieveUserQuotaSummary?.(n,B)?.then(P=>{b(P.response?.groups||[]),C(_agZhModelText(P.response?.description))})"
+        ],
+        [
+            "isLast:i,onEdit:r?()=>e(t.path):void 0,editTitle:`Edit ${t.name}`})",
+            "isLast:i,onEdit:r?()=>e(t.path):void 0,editTitle:`编辑 ${t.name}`})"
+        ],
+        [
+            "disabled:t.disabled,isLast:r,onEdit:e?()=>e(t):void 0,editTitle:\"Edit config\",onDelete:!s&&n?()=>n(t):void 0,deleteTitle:\"Delete plugin\",onToggle:i?o=>i(t,o):void 0,toggleChecked:!t.disabled})",
+            "disabled:t.disabled,isLast:r,onEdit:e?()=>e(t):void 0,editTitle:\"编辑配置\",onDelete:!s&&n?()=>n(t):void 0,deleteTitle:\"删除插件\",onToggle:i?o=>i(t,o):void 0,toggleChecked:!t.disabled})"
         ]
     ],
     "antigravity_extension": [
