@@ -45,11 +45,13 @@ function createFixture(t, options = {}) {
         out_main: 'out/main.js',
         jetski_main: 'out/jetskiAgent/main.js',
         workbench: 'out/vs/workbench/workbench.desktop.main.js',
+        antigravity_extension: 'extensions/antigravity/dist/extension.js',
     };
     const original = {
         'out/main.js': 'const label = "Alpha settings";\n',
         'out/jetskiAgent/main.js': 'const label = "Beta quick settings";\n',
         'out/vs/workbench/workbench.desktop.main.js': 'const label = "Gamma workbench";\n',
+        'extensions/antigravity/dist/extension.js': 'const label = "Delta extension";\n',
         'out/nls.messages.json': JSON.stringify([
             'Open {0} User Settings',
             'Provide Feedback',
@@ -87,6 +89,7 @@ function createFixture(t, options = {}) {
         out_main: [['"Alpha settings"', '"设置"']],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
     });
     writeJson(path.join(packageDir, 'translations', 'main.i18n.json'), {
         contents: { workbench: { openAntigravitySettings: '打开 {0} 用户设置' } },
@@ -176,6 +179,7 @@ test('buildCandidates fails closed when any exact translation rule is missing', 
         out_main: [['"missing source"', '"缺失源"']],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
     });
     const result = buildCandidates(fixture.options);
     assert.equal(result.ok, false);
@@ -185,7 +189,7 @@ test('buildCandidates fails closed when any exact translation rule is missing', 
 
 test('buildCandidates fails closed when the required extension manifest or translated source drifts', (t) => {
     const missingManifest = createFixture(t);
-    fs.rmSync(path.join(missingManifest.installDir, 'extensions', 'antigravity'), { recursive: true, force: true });
+    fs.rmSync(path.join(missingManifest.installDir, 'extensions', 'antigravity', 'package.json'), { force: true });
     const absent = buildCandidates(missingManifest.options);
     assert.equal(absent.ok, false);
     assert.match(absent.reason, /required extension manifest/i);
@@ -257,6 +261,7 @@ test('applyPatch validates candidate syntax and marker uniqueness before any bac
         out_main: [['"Alpha settings"', `"设置 ${PATCH_MARKER}"`]],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
     });
     const refusedMarker = applyPatch(duplicateMarker.options);
     assert.equal(refusedMarker.ok, false);
@@ -625,12 +630,27 @@ test('release package contains only the script runtime allowlist', (t) => {
         ...extensionFiles,
     ].sort();
     assert.deepEqual(listFiles(extracted), expected);
+    for (const filename of ['安装中文汉化.command', '恢复官方英文.command']) {
+        assert.doesNotMatch(fs.readFileSync(path.join(extracted, filename), 'utf8'), /\r/);
+    }
+});
+
+test('Windows batch wrappers select UTF-8 before launching the patch CLI', () => {
+    const repoRoot = path.resolve(__dirname, '..');
+    for (const filename of ['安装中文汉化.bat', '恢复官方英文.bat']) {
+        const content = fs.readFileSync(path.join(repoRoot, filename), 'utf8');
+        assert.match(content, /^@echo off\r?\nchcp 65001 >nul\r?\nsetlocal/);
+    }
 });
 
 test('macOS command wrappers use the bundled Electron runtime and propagate failures', () => {
     const repoRoot = path.resolve(__dirname, '..');
+    const attributes = fs.readFileSync(path.join(repoRoot, '.gitattributes'), 'utf8');
+    assert.match(attributes, /^\*\.bat text eol=crlf$/m);
+    assert.match(attributes, /^\*\.command text eol=lf$/m);
     for (const filename of ['安装中文汉化.command', '恢复官方英文.command']) {
         const content = fs.readFileSync(path.join(repoRoot, filename), 'utf8');
+        assert.doesNotMatch(content, /\r/);
         assert.match(content, /^#!\/bin\/bash/);
         assert.match(content, /ELECTRON_RUN_AS_NODE=1/);
         assert.match(content, /patch_cli\.js/);
@@ -730,6 +750,7 @@ test('applyPatch seamlessly upgrades and overwrites previously patched installat
         out_main: [['"Alpha settings"', '"全新设置"']],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
     });
 
     // 3. Re-run applyPatch directly on the patched IDE (upgrade)

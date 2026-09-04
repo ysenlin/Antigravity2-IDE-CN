@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 setlocal
 call :find_ide
 if defined AG_IDE_AMBIGUOUS (

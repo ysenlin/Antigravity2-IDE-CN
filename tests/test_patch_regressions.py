@@ -13,7 +13,9 @@ BUNDLE_RELS = {
     "out_main": Path("out/main.js"),
     "jetski_main": Path("out/jetskiAgent/main.js"),
     "workbench": Path("out/vs/workbench/workbench.desktop.main.js"),
+    "antigravity_extension": Path("extensions/antigravity/dist/extension.js"),
 }
+CORE_BUNDLES = ("out_main", "jetski_main", "workbench")
 BUNDLES = {name: INSTALL_APP / rel for name, rel in BUNDLE_RELS.items()}
 RULES_PATH = Path("translations/patch_rules.json")
 EXTENSION_TRANSLATIONS = Path("translations/extensions/google.antigravity.i18n.json")
@@ -96,7 +98,8 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
             '"aria-label":"智能体回复"',
             '"aria-label":"用户消息"',
         )
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             targets = "\n".join(target for _, target in pairs)
             for fragment in expected_fragments:
                 self.assertIn(fragment, targets, f"{module}: {fragment}")
@@ -114,6 +117,39 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
             'Core tools and knowledge required to develop for Android',
         ):
             self.assertNotIn(payload, targets)
+
+    def test_conversation_workspace_picker_keeps_control_values_out_of_labels(self):
+        pairs = self.rules["antigravity_extension"]
+        self.assertEqual(len(pairs), 2)
+        source, target = next(
+            pair for pair in pairs if 'Open in current window' in pair[0]
+        )
+        self.assertIn('if("Open in current window"===i.label)', source)
+        self.assertIn('openInCurrentWindow:!0', target)
+        self.assertIn('if(i.openInCurrentWindow)', target)
+        self.assertIn('workspacePath:t', target)
+        self.assertIn('const r=i.workspacePath', target)
+        self.assertNotIn('===i.label', target)
+        self.assertNotIn('const r=i.description', target)
+
+    def test_workspace_activation_consumes_the_pending_conversation_once(self):
+        source, target = next(
+            pair
+            for pair in self.rules["antigravity_extension"]
+            if "ANTIGRAVITY_EXTENSION_ACTIVATED" in pair[0]
+        )
+        self.assertNotIn("getCascadeIdForCurrentWorkspace", source)
+        self.assertEqual(target.count("getCascadeIdForCurrentWorkspace"), 1)
+        self.assertIn(
+            'await l.commands.executeCommand("workbench.action.smartFocusConversation",e)',
+            target,
+        )
+        self.assertLess(
+            target.index("getCascadeIdForCurrentWorkspace"),
+            target.index("workbench.action.smartFocusConversation"),
+        )
+        self.assertIn('catch(e){console.error("Failed to restore workspace conversation:"', target)
+        self.assertNotIn("setTimeout", target)
 
 
 class PatchRegressionTests(unittest.TestCase):
@@ -176,7 +212,7 @@ class PatchRegressionTests(unittest.TestCase):
         expected = {
             "out_main": (
                 'O.map(re=>p(FU,{text:re,onClick:()=>{M(re)},isActive:Q&&i===re},re)),H.map(re=>p(FU,{text:re,onClick:()=>{M(re)},isActive:Q&&i===re},re))',
-                'O.map(re=>p(FU,{text:({Account:"账户"}[re]??re),onClick:()=>{M(re)},isActive:Q&&i===re},re)),H.map(re=>p(FU,{text:({General:"通用",Appearance:"外观",Notifications:"通知",Models:"模型",Customizations:"个性化",Browser:"浏览器",Developer:"开发者",Tab:"Tab 补全",Editor:"编辑器"}[re]??re),onClick:()=>{M(re)},isActive:Q&&i===re},re))',
+                'O.map(re=>p(FU,{text:({Account:"账户",Accounts:"账户"}[re]??re),onClick:()=>{M(re)},isActive:Q&&i===re},re)),H.map(re=>p(FU,{text:({General:"通用",Generals:"通用",Appearance:"外观",Appearances:"外观",Notification:"通知",Notifications:"通知",Model:"模型",Models:"模型",Customization:"个性化",Customizations:"个性化",Browser:"浏览器",Browsers:"浏览器",Developer:"开发者",Developers:"开发者",Tab:"Tab 补全",Tabs:"Tab 补全",Editor:"编辑器",Editors:"编辑器"}[re]??re),onClick:()=>{M(re)},isActive:Q&&i===re},re))',
             ),
             "jetski_main": (
                 'L.map(q=>f(Iw,{text:q,onClick:()=>{M(q)},isActive:Q&&a===q},q)),K.map(q=>f(Iw,{text:q,onClick:()=>{M(q)},isActive:Q&&a===q},q))',
@@ -184,7 +220,7 @@ class PatchRegressionTests(unittest.TestCase):
             ),
             "workbench": (
                 'G.map(ne=>E($xe,{text:ne,onClick:()=>{Z(ne)},isActive:j&&r===ne},ne)),z.map(ne=>E($xe,{text:ne,onClick:()=>{Z(ne)},isActive:j&&r===ne},ne))',
-                'G.map(ne=>E($xe,{text:({Account:"账户"}[ne]??ne),onClick:()=>{Z(ne)},isActive:j&&r===ne},ne)),z.map(ne=>E($xe,{text:({General:"通用",Appearance:"外观",Notifications:"通知",Models:"模型",Customizations:"个性化",Browser:"浏览器",Developer:"开发者",Tab:"Tab 补全",Editor:"编辑器"}[ne]??ne),onClick:()=>{Z(ne)},isActive:j&&r===ne},ne))',
+                'G.map(ne=>E($xe,{text:({Account:"账户",Accounts:"账户"}[ne]??ne),onClick:()=>{Z(ne)},isActive:j&&r===ne},ne)),z.map(ne=>E($xe,{text:({General:"通用",Generals:"通用",Appearance:"外观",Appearances:"外观",Notification:"通知",Notifications:"通知",Model:"模型",Models:"模型",Customization:"个性化",Customizations:"个性化",Browser:"浏览器",Browsers:"浏览器",Developer:"开发者",Developers:"开发者",Tab:"Tab 补全",Tabs:"Tab 补全",Editor:"编辑器",Editors:"编辑器"}[ne]??ne),onClick:()=>{Z(ne)},isActive:j&&r===ne},ne))',
             ),
         }
         route_calls = {
@@ -217,7 +253,8 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn(target, patched)
 
     def test_audited_conversation_and_error_shells_are_covered(self):
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             self.assertEqual(dict(pairs).get('"Try again"'), '"重试"', module)
         targets = "\n".join(
             target for pairs in self.rules.values() for _, target in pairs
@@ -259,7 +296,8 @@ class PatchRegressionTests(unittest.TestCase):
             'label:"MCP Tools"': 'label:"MCP 工具"',
             'title:"Model Quota"': 'title:"模型配额"',
         }
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             mapping = dict(pairs)
             for source, target in expected.items():
                 self.assertEqual(mapping.get(source), target, f"{module}: {source}")
@@ -291,7 +329,8 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn(translated, targets)
 
     def test_live_agent_shell_and_second_pass_audit_are_covered(self):
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             targets = "\n".join(target for _, target in pairs)
             for translated in (
                 "输入消息，@ 提及上下文",
@@ -332,7 +371,8 @@ class PatchRegressionTests(unittest.TestCase):
         )
 
     def test_dynamic_account_text_uses_current_render_seams_once(self):
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             targets = "\n".join(target for _, target in pairs)
             self.assertEqual(targets.count("function _agZhModelText("), 1, module)
             self.assertIn(
@@ -393,7 +433,7 @@ class PatchRegressionTests(unittest.TestCase):
             'title:"编辑器专属设置"',
             'void 0,"查看更新日志"',
             '"Weekly Limit Remaining":"剩余周额度"',
-            '您已使用部分周额度，将在 ',
+            '您已使用部分',
             '该组中的模型：',
             '请选择以下',
             '个选项之一。您还可以在下方进一步自定义智能体设置和权限。',
@@ -437,7 +477,8 @@ class PatchRegressionTests(unittest.TestCase):
         ):
             self.assertIn(translated, all_targets, translated)
 
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             targets = "\n".join(target for _, target in pairs)
             self.assertEqual(targets.count("function _agZhQuotaText("), 1, module)
             self.assertNotIn("_agZhInteractionText", targets, module)
@@ -474,7 +515,8 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn(translated, patch_core)
 
     def test_dynamic_payloads_and_identifiers_are_not_translated(self):
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             sources = "\n".join(source for source, _ in pairs)
             targets = "\n".join(target for _, target in pairs)
             self.assertNotIn("unsupported protocol version", sources.lower())
@@ -484,6 +526,59 @@ class PatchRegressionTests(unittest.TestCase):
                 if "View MCP settings" in source:
                     self.assertIn("n.error", source)
                     self.assertIn("n.error", target)
+
+    def test_dynamic_timer_step_titles_are_localized_at_the_generic_renderer(self):
+        seams = {
+            "out_main": (
+                "function rQo(e){",
+                "U=T?.title||t.args?.toolAction||N",
+                "U=_agZhTimerTitle(T?.title||t.args?.toolAction||N)",
+            ),
+            "jetski_main": (
+                "function SRs(e){",
+                "k=T?.title||t.args?.toolAction||N",
+                "k=_agZhTimerTitle(T?.title||t.args?.toolAction||N)",
+            ),
+            "workbench": (
+                "function zDu(t){",
+                "k=F?.title||e.args?.toolAction||_",
+                "k=_agZhTimerTitle(F?.title||e.args?.toolAction||_)",
+            ),
+        }
+        samples = {
+            "Schedule wake-up timer: Timer has expired": "设置唤醒定时器：定时器已到期",
+            "Schedule timer for python tests: Timer has expired >": "为 Python 测试设置定时器：定时器已到期 >",
+            "Schedule 60s timer for full python tests: Timer has expired": "为完整 Python 测试设置 60 秒定时器：定时器已到期",
+            "Schedule 15s timer for task-686: Timer has expired": "为 task-686 设置 15 秒定时器：定时器已到期",
+            "Wait native:frontend:build: Timer has expired": "等待 native:frontend:build：定时器已到期",
+            "Timer has expired.": "定时器已到期。",
+            "Schedule timer for tests: Timer is active": "Schedule timer for tests: Timer is active",
+        }
+
+        for module, (function_source, title_source, title_target) in seams.items():
+            mapping = dict(self.rules[module])
+            helper_target = mapping[function_source]
+            self.assertEqual(mapping[title_source], title_target, module)
+            self.assertEqual(helper_target.count("function _agZhTimerTitle("), 1, module)
+
+            helper = helper_target.removesuffix(function_source)
+            script = (
+                f"{helper};"
+                f"console.log(JSON.stringify({json.dumps(list(samples), ensure_ascii=False)}"
+                ".map(_agZhTimerTitle)))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), list(samples.values()), module)
+
+            patched = apply_rules(self.raw[module], self.rules[module])
+            self.assertIn(title_target, patched, module)
+            self.assertNotIn(title_source, patched, module)
 
     def test_common_interaction_statuses_and_slash_descriptions_are_localized(self):
         expected = {
@@ -590,7 +685,8 @@ class PatchRegressionTests(unittest.TestCase):
             'children:"审查并行对战分支与基线工作区之间的文件更改。"',
             'children:"扩展正在加载"',
         )
-        for module, pairs in self.rules.items():
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
             targets = "\n".join(target for _, target in pairs)
             for fragment in expected_fragments:
                 self.assertIn(fragment, targets, f"{module}: {fragment}")

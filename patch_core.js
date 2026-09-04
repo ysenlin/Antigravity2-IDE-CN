@@ -15,6 +15,7 @@ const BUNDLE_PATHS = {
     out_main: 'out/main.js',
     jetski_main: 'out/jetskiAgent/main.js',
     workbench: 'out/vs/workbench/workbench.desktop.main.js',
+    antigravity_extension: 'extensions/antigravity/dist/extension.js',
 };
 const NLS_PATH = 'out/nls.messages.json';
 const PRODUCT_PATH = 'product.json';
@@ -72,7 +73,9 @@ const NLS_TRANSLATIONS = new Map([
     ['{0} hours ago', '{0} 小时前'], ['{0} hrs ago', '{0} 小时前'],
     ['{0} day ago', '{0} 天前'], ['{0} days ago', '{0} 天前'],
     ['{0} week ago', '{0} 周前'], ['{0} weeks ago', '{0} 周前'],
+    ['{0} wk ago', '{0} 周前'], ['{0} wks ago', '{0} 周前'],
     ['{0} month ago', '{0} 个月前'], ['{0} months ago', '{0} 个月前'],
+    ['{0} mo ago', '{0} 个月前'], ['{0} mos ago', '{0} 个月前'],
     ['{0} year ago', '{0} 年前'], ['{0} yr ago', '{0} 年前'],
     ['{0} years ago', '{0} 年前'], ['{0} yrs ago', '{0} 年前'],
     ['{0} second', '{0} 秒'], ['{0} sec', '{0} 秒'],
@@ -559,7 +562,15 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
     const expected = new Map(entries.map(entry => [entry.key, entry]));
     const manifestKeys = Object.keys(manifest.files).sort();
     const expectedKeys = [...expected.keys()].sort();
-    if (manifestKeys.length !== expectedKeys.length || manifestKeys.some((key, index) => key !== expectedKeys[index])) {
+    const isExactMatch = manifestKeys.length === expectedKeys.length
+        && manifestKeys.every((key, index) => key === expectedKeys[index]);
+    const isExpandingUpgrade = !isExactMatch
+        && manifestKeys.every(key => expected.has(key))
+        && expectedKeys.filter(key => !manifest.files[key]).every(key => {
+            const target = path.join(getInstallDir(options), key);
+            return fsApi.existsSync(target) && !ANY_PATCH_MARKER.test(fsApi.readFileSync(target, 'utf8'));
+        });
+    if (!isExactMatch && !isExpandingUpgrade) {
         return { ok: false, reason: 'backup manifest file set does not match the current installation' };
     }
     const root = path.resolve(versionBackupDir(options));
@@ -567,7 +578,8 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
     if (allCandidateSame && manifest.patchVersion !== PATCH_VERSION) {
         return { ok: false, reason: 'backup manifest version does not match the current patch' };
     }
-    for (const [key, entry] of expected) {
+    for (const key of manifestKeys) {
+        const entry = expected.get(key);
         const record = manifest.files[key];
         const expectedBackup = safeBackupName(key);
         if (!record || typeof record.target !== 'string' || path.resolve(record.target) !== path.resolve(entry.target)
@@ -608,7 +620,15 @@ function applyPatch(options = {}) {
     const entries = targetEntries(candidates, installDir);
     const manifestFile = manifestPath(options);
     const existingManifest = fsApi.existsSync(manifestFile) ? readJson(fsApi, manifestFile) : null;
-    if (candidates.inspection.partiallyPatched) return { ok: false, reason: 'patch marker is incomplete' };
+    if (candidates.inspection.partiallyPatched) {
+        const canUpgrade = existingManifest && existingManifest.files
+            && Object.values(BUNDLE_PATHS).every(relative => {
+                const target = path.join(installDir, relative);
+                const content = fsApi.existsSync(target) ? fsApi.readFileSync(target, 'utf8') : '';
+                return content.startsWith(PATCH_MARKER) || !ANY_PATCH_MARKER.test(content);
+            });
+        if (!canUpgrade) return { ok: false, reason: 'patch marker is incomplete' };
+    }
     if (candidates.inspection.patched && !existingManifest) return { ok: false, reason: 'backup manifest not found' };
     if (existingManifest) {
         const validation = validateExistingManifest(options, fsApi, entries, existingManifest);
@@ -647,7 +667,7 @@ function applyPatch(options = {}) {
                 originalContent = existingBackup;
                 backups.set(backupPath, existingBackup);
             } else {
-                if (candidates.inspection.patched) {
+                if (candidates.inspection.patched && currentTargetContent && ANY_PATCH_MARKER.test(currentTargetContent.toString('utf8'))) {
                     throw new Error(`cannot backup already-patched file: ${entry.key}`);
                 }
                 originalContent = currentTargetContent;
