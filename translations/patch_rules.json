@@ -4471,6 +4471,38 @@
         [
             "disabled:e.disabled,isLast:i,onEdit:t?()=>t(e):void 0,editTitle:\"Edit config\",onDelete:!a&&n?()=>n(e):void 0,deleteTitle:\"Delete plugin\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})",
             "disabled:e.disabled,isLast:i,onEdit:t?()=>t(e):void 0,editTitle:\"编辑配置\",onDelete:!a&&n?()=>n(e):void 0,deleteTitle:\"删除插件\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})"
+        ],
+        [
+            "RAr=({errorMessage:e,onDismiss:t})=>p(rie,{title:\"Invalid Media\",description:e,onDismiss:t})",
+            "RAr=({errorMessage:e,onDismiss:t})=>p(rie,{title:\"无效媒体\",description:e,onDismiss:t})"
+        ],
+        [
+            "return p(eie,{status:t,error:r,query:o,prefixOverride:va(t)?\"Semantic searching\":\"Semantic searched\",numResults:e.numItemsScored})",
+            "return p(eie,{status:t,error:r,query:o,prefixOverride:va(t)?\"语义搜索中\":\"已完成语义搜索\",numResults:e.numItemsScored})"
+        ],
+        [
+            "children:r?\"Copied!\":\"Copy Command\"",
+            "children:r?\"已复制！\":\"复制命令\""
+        ],
+        [
+            "aria-label\":\"At mention code block\"",
+            "aria-label\":\"使用 @ 提及代码块\""
+        ],
+        [
+            "children:\"Open Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "children:[E?\"Compacting\":hGa,p(wye,{})]",
+            "children:[E?\"正在压缩上下文\":hGa,p(wye,{})]"
+        ],
+        [
+            "id:\"status-blocked\",label:\"Blocked\",items:Ae,icon:p(Ye,{name:\"error\",size:16,className:\"text-muted-foreground\"})",
+            "id:\"status-blocked\",label:\"已阻塞\",items:Ae,icon:p(Ye,{name:\"error\",size:16,className:\"text-muted-foreground\"})"
+        ],
+        [
+            "e.skipped&&p(JI,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"Skipped\"})",
+            "e.skipped&&p(JI,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"已跳过\"})"
         ]
     ],
     "jetski_main": [
@@ -9209,6 +9241,38 @@
         [
             "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"Edit config\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"Delete plugin\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})",
             "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"编辑配置\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"删除插件\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})"
+        ],
+        [
+            "Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:\"Invalid Media\",description:e,onDismiss:t})",
+            "Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:\"无效媒体\",description:e,onDismiss:t})"
+        ],
+        [
+            "return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?\"Semantic searching\":\"Semantic searched\",numResults:e.numItemsScored})",
+            "return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?\"语义搜索中\":\"已完成语义搜索\",numResults:e.numItemsScored})"
+        ],
+        [
+            "children:r?\"Copied!\":\"Copy Command\"",
+            "children:r?\"已复制！\":\"复制命令\""
+        ],
+        [
+            "aria-label\":\"At mention code block\"",
+            "aria-label\":\"使用 @ 提及代码块\""
+        ],
+        [
+            "children:\"Open Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "children:[E?\"Compacting\":kms,f(vNe,{})]",
+            "children:[E?\"正在压缩上下文\":kms,f(vNe,{})]"
+        ],
+        [
+            "id:\"status-blocked\",label:\"Blocked\",items:pe,icon:f(xe,{name:\"error\",size:16,className:\"text-muted-foreground\"})",
+            "id:\"status-blocked\",label:\"已阻塞\",items:pe,icon:f(xe,{name:\"error\",size:16,className:\"text-muted-foreground\"})"
+        ],
+        [
+            "e.skipped&&f(PC,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"Skipped\"})",
+            "e.skipped&&f(PC,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"已跳过\"})"
         ]
     ],
     "workbench": [
@@ -14231,6 +14295,46 @@
         [
             "children:A.plugin?.description||\"No description available.\"",
             "children:A.plugin?.description||\"暂无说明。\""
+        ],
+        [
+            "rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:\"Invalid Media\",description:t,onDismiss:e})",
+            "rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:\"无效媒体\",description:t,onDismiss:e})"
+        ],
+        [
+            "return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?\"Semantic searching\":\"Semantic searched\",numResults:t.numItemsScored})",
+            "return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?\"语义搜索中\":\"已完成语义搜索\",numResults:t.numItemsScored})"
+        ],
+        [
+            "children:i?\"Copied!\":\"Copy Command\"",
+            "children:i?\"已复制！\":\"复制命令\""
+        ],
+        [
+            "aria-label\":\"At mention code block\"",
+            "aria-label\":\"使用 @ 提及代码块\""
+        ],
+        [
+            "children:\"Open Diff\"",
+            "children:\"查看差异\""
+        ],
+        [
+            "title:{...re(15090,\"Close Window\"),mnemonicTitle:p(15076,null)",
+            "title:{...re(15090,\"关闭窗口\"),mnemonicTitle:p(15076,null)"
+        ],
+        [
+            "children:[g?\"Compacting\":lxu,E(u$t,{})]",
+            "children:[g?\"正在压缩上下文\":lxu,E(u$t,{})]"
+        ],
+        [
+            "id:\"status-blocked\",label:\"Blocked\",items:we,icon:E($e,{name:\"error\",size:16,className:\"text-muted-foreground\"})",
+            "id:\"status-blocked\",label:\"已阻塞\",items:we,icon:E($e,{name:\"error\",size:16,className:\"text-muted-foreground\"})"
+        ],
+        [
+            "t.skipped&&E(sae,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"Skipped\"})",
+            "t.skipped&&E(sae,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"已跳过\"})"
+        ],
+        [
+            "o<=0?this._lastTaskState.set({...this._task,status:\"cancelled\",statusMessage:\"Task timed out.\"},void 0):n.add(Qu(()=>{const a=this._lastTaskState.get();mlr(a)||this._lastTaskState.set({...a,status:\"cancelled\",statusMessage:\"Task timed out.\"},void 0)},o))",
+            "o<=0?this._lastTaskState.set({...this._task,status:\"cancelled\",statusMessage:\"任务已超时。\"},void 0):n.add(Qu(()=>{const a=this._lastTaskState.get();mlr(a)||this._lastTaskState.set({...a,status:\"cancelled\",statusMessage:\"任务已超时。\"},void 0)},o))"
         ],
         [
             "children:T?E(mn,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>_(F),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"Deleting...\":\"Delete\"}):E(mn,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(F),children:D?\"Downloading...\":\"Download\"})",

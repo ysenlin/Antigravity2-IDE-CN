@@ -539,6 +539,173 @@ class PatchRegressionTests(unittest.TestCase):
                     self.assertIn("n.error", source)
                     self.assertIn("n.error", target)
 
+    def test_screenshot_delta_seams_are_exactly_localized(self):
+        expected = {
+            "out_main": (
+                (
+                    'children:r?"Copied!":"Copy Command"',
+                    'children:r?"已复制！":"复制命令"',
+                ),
+                (
+                    'aria-label":"At mention code block"',
+                    'aria-label":"使用 @ 提及代码块"',
+                ),
+                ('children:"Open Diff"', 'children:"查看差异"'),
+                (
+                    'children:[E?"Compacting":hGa,p(wye,{})]',
+                    'children:[E?"正在压缩上下文":hGa,p(wye,{})]',
+                ),
+                (
+                    'id:"status-blocked",label:"Blocked",items:Ae,icon:p(Ye,{name:"error",size:16,className:"text-muted-foreground"})',
+                    'id:"status-blocked",label:"已阻塞",items:Ae,icon:p(Ye,{name:"error",size:16,className:"text-muted-foreground"})',
+                ),
+                (
+                    'e.skipped&&p(JI,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"Skipped"})',
+                    'e.skipped&&p(JI,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"已跳过"})',
+                ),
+            ),
+            "jetski_main": (
+                (
+                    'children:r?"Copied!":"Copy Command"',
+                    'children:r?"已复制！":"复制命令"',
+                ),
+                (
+                    'aria-label":"At mention code block"',
+                    'aria-label":"使用 @ 提及代码块"',
+                ),
+                ('children:"Open Diff"', 'children:"查看差异"'),
+                (
+                    'children:[E?"Compacting":kms,f(vNe,{})]',
+                    'children:[E?"正在压缩上下文":kms,f(vNe,{})]',
+                ),
+                (
+                    'id:"status-blocked",label:"Blocked",items:pe,icon:f(xe,{name:"error",size:16,className:"text-muted-foreground"})',
+                    'id:"status-blocked",label:"已阻塞",items:pe,icon:f(xe,{name:"error",size:16,className:"text-muted-foreground"})',
+                ),
+                (
+                    'e.skipped&&f(PC,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"Skipped"})',
+                    'e.skipped&&f(PC,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"已跳过"})',
+                ),
+            ),
+            "workbench": (
+                (
+                    'children:i?"Copied!":"Copy Command"',
+                    'children:i?"已复制！":"复制命令"',
+                ),
+                (
+                    'aria-label":"At mention code block"',
+                    'aria-label":"使用 @ 提及代码块"',
+                ),
+                ('children:"Open Diff"', 'children:"查看差异"'),
+                (
+                    'title:{...re(15090,"Close Window"),mnemonicTitle:p(15076,null)',
+                    'title:{...re(15090,"关闭窗口"),mnemonicTitle:p(15076,null)',
+                ),
+                (
+                    'children:[g?"Compacting":lxu,E(u$t,{})]',
+                    'children:[g?"正在压缩上下文":lxu,E(u$t,{})]',
+                ),
+                (
+                    'id:"status-blocked",label:"Blocked",items:we,icon:E($e,{name:"error",size:16,className:"text-muted-foreground"})',
+                    'id:"status-blocked",label:"已阻塞",items:we,icon:E($e,{name:"error",size:16,className:"text-muted-foreground"})',
+                ),
+                (
+                    't.skipped&&E(sae,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"Skipped"})',
+                    't.skipped&&E(sae,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"已跳过"})',
+                ),
+            ),
+        }
+
+        for module, rules in expected.items():
+            mapping = dict(self.rules[module])
+            patched = apply_rules(self.raw[module], self.rules[module])
+            for source, target in rules:
+                self.assertEqual(mapping.get(source), target, module)
+                self.assertEqual(self.raw[module].count(source), 1, f"{module}: {source}")
+                self.assertNotIn(source, patched, module)
+                self.assertIn(target, patched, module)
+
+    def test_screenshot_delta_seams_preserve_adjacent_runtime_values(self):
+        expected = {
+            "out_main": (
+                'children:r?"已复制！":"复制命令"',
+                '"aria-label":"Insert in terminal"',
+                'name:"alternate_email"',
+                '" insertion"',
+                '" deletion"',
+                'children:[E?"正在压缩上下文":hGa,p(wye,{})]',
+                'id:"status-blocked",label:"已阻塞",items:Ae,icon:p(Ye,{name:"error"',
+                'e.skipped&&p(JI,{disabled:!0,className:"px-2 py-1 text-xs',
+            ),
+            "jetski_main": (
+                'children:r?"已复制！":"复制命令"',
+                '"aria-label":"Insert in terminal"',
+                'name:"alternate_email"',
+                '" insertion"',
+                '" deletion"',
+                'children:[E?"正在压缩上下文":kms,f(vNe,{})]',
+                'id:"status-blocked",label:"已阻塞",items:pe,icon:f(xe,{name:"error"',
+                'e.skipped&&f(PC,{disabled:!0,className:"px-2 py-1 text-xs',
+            ),
+            "workbench": (
+                'children:i?"已复制！":"复制命令"',
+                '"aria-label":"Insert in terminal"',
+                'name:"alternate_email"',
+                '" insertion"',
+                '" deletion"',
+                'children:[g?"正在压缩上下文":lxu,E(u$t,{})]',
+                'workbench.action.closeWindow',
+                'id:"status-blocked",label:"已阻塞",items:we,icon:E($e,{name:"error"',
+                't.skipped&&E(sae,{disabled:!0,className:"px-2 py-1 text-xs',
+            ),
+        }
+        copy_seams = {
+            "out_main": 'children:r?"Copied!":"Copy Command"',
+            "jetski_main": 'children:r?"Copied!":"Copy Command"',
+            "workbench": 'children:i?"Copied!":"Copy Command"',
+        }
+
+        for module, fragments in expected.items():
+            patched = apply_rules(self.raw[module], self.rules[module])
+            for fragment in fragments:
+                self.assertIn(fragment, patched, f"{module}: {fragment}")
+            self.assertNotIn(copy_seams[module], patched, module)
+            self.assertNotIn("Copy Command", patched, module)
+            self.assertIn("Copied!", patched, module)
+            self.assertNotIn("At mention code block", patched, module)
+            self.assertNotIn("Compacting", patched, module)
+
+        self.assertIn('n===ni.RUNNING&&!e.skipped&&p(JI,{onClick:E', apply_rules(self.raw["out_main"], self.rules["out_main"]))
+        self.assertIn('n===wn.RUNNING&&!e.skipped&&f(PC,{onClick:E', apply_rules(self.raw["jetski_main"], self.rules["jetski_main"]))
+        self.assertIn('n===lo.RUNNING&&!t.skipped&&E(sae,{onClick:g', apply_rules(self.raw["workbench"], self.rules["workbench"]))
+        self.assertIn('||n("Skipped")==="true"', apply_rules(self.raw["out_main"], self.rules["out_main"]))
+        self.assertIn('||n("Skipped")==="true"', apply_rules(self.raw["jetski_main"], self.rules["jetski_main"]))
+        self.assertIn('||n("Skipped")==="true"', apply_rules(self.raw["workbench"], self.rules["workbench"]))
+
+    def test_task_timeout_localizes_immediate_and_timer_branches(self):
+        source = (
+            'o<=0?this._lastTaskState.set({...this._task,status:"cancelled",statusMessage:"Task timed out."},void 0)'
+            ':n.add(Qu(()=>{const a=this._lastTaskState.get();mlr(a)||this._lastTaskState.set({...a,status:"cancelled",statusMessage:"Task timed out."},void 0)},o))'
+        )
+        target = source.replace('Task timed out.', '任务已超时。')
+        mapping = dict(self.rules["workbench"])
+        self.assertEqual(mapping.get(source), target)
+        self.assertEqual(self.raw["workbench"].count(source), 1)
+        self.assertEqual(self.raw["workbench"].count('statusMessage:"Task timed out."'), 2)
+
+        patched = apply_rules(self.raw["workbench"], self.rules["workbench"])
+        self.assertNotIn(source, patched)
+        self.assertNotIn('statusMessage:"Task timed out."', patched)
+        self.assertEqual(patched.count('statusMessage:"任务已超时。"'), 2)
+        for fragment in (
+            'o<=0?',
+            'n.add(Qu(()=>',
+            'this._lastTaskState.set',
+            'status:"cancelled"',
+            '},o))',
+        ):
+            self.assertIn(fragment, patched)
+
     def test_dynamic_timer_step_titles_are_localized_at_the_generic_renderer(self):
         seams = {
             "out_main": (

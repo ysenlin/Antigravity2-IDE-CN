@@ -173,6 +173,93 @@ test('buildCandidates patches all supported artifacts without touching the insta
     assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
 });
 
+test('buildCandidates translates media and semantic search seams without altering dynamic details', (t) => {
+    const fixture = createFixture(t);
+    const actualRules = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'translations', 'patch_rules.json'), 'utf8'));
+    const seams = {
+        out_main: {
+            relative: 'out/main.js',
+            expectedRules: [
+                {
+                    source: 'RAr=({errorMessage:e,onDismiss:t})=>p(rie,{title:"Invalid Media",description:e,onDismiss:t})',
+                    target: 'RAr=({errorMessage:e,onDismiss:t})=>p(rie,{title:"无效媒体",description:e,onDismiss:t})',
+                },
+                {
+                    source: 'return p(eie,{status:t,error:r,query:o,prefixOverride:va(t)?"Semantic searching":"Semantic searched",numResults:e.numItemsScored})',
+                    target: 'return p(eie,{status:t,error:r,query:o,prefixOverride:va(t)?"语义搜索中":"已完成语义搜索",numResults:e.numItemsScored})',
+                },
+            ],
+            dynamic: ['status:t', 'error:r', 'query:o', 'numResults:e.numItemsScored'],
+        },
+        jetski_main: {
+            relative: 'out/jetskiAgent/main.js',
+            expectedRules: [
+                {
+                    source: 'Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:"Invalid Media",description:e,onDismiss:t})',
+                    target: 'Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:"无效媒体",description:e,onDismiss:t})',
+                },
+                {
+                    source: 'return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?"Semantic searching":"Semantic searched",numResults:e.numItemsScored})',
+                    target: 'return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?"语义搜索中":"已完成语义搜索",numResults:e.numItemsScored})',
+                },
+            ],
+            dynamic: ['status:t', 'error:r', 'query:o', 'numResults:e.numItemsScored'],
+        },
+        workbench: {
+            relative: 'out/vs/workbench/workbench.desktop.main.js',
+            expectedRules: [
+                {
+                    source: 'rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:"Invalid Media",description:t,onDismiss:e})',
+                    target: 'rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:"无效媒体",description:t,onDismiss:e})',
+                },
+                {
+                    source: 'return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?"Semantic searching":"Semantic searched",numResults:t.numItemsScored})',
+                    target: 'return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?"语义搜索中":"已完成语义搜索",numResults:t.numItemsScored})',
+                },
+            ],
+            dynamic: ['status:e', 'error:i', 'query:a', 'numResults:t.numItemsScored'],
+        },
+    };
+    for (const [module, seam] of Object.entries(seams)) {
+        seam.rules = seam.expectedRules.map(({ source, target }) => {
+            const rule = (actualRules[module] || []).find(([candidate]) => candidate === source);
+            assert.ok(rule, `${module}: production rule missing for ${source}`);
+            assert.equal(rule[1], target, `${module}: production rule target drifted`);
+            return rule;
+        });
+    }
+    writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), {
+        ...Object.fromEntries(Object.entries(seams).map(([module, seam]) => [module, seam.rules])),
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    });
+
+    for (const seam of Object.values(seams)) {
+        const [invalidMedia, semanticSearch] = seam.rules;
+        const nearMiss = semanticSearch[0].replace('numItemsScored', 'otherCount');
+        assert.notEqual(nearMiss, semanticSearch[0]);
+        fs.writeFileSync(
+            path.join(fixture.installDir, seam.relative),
+            `${invalidMedia[0]}\n${semanticSearch[0]}\n${nearMiss}\n`,
+        );
+    }
+
+    const candidates = buildCandidates(fixture.options);
+    assert.equal(candidates.ok, true, candidates.reason);
+    for (const [module, seam] of Object.entries(seams)) {
+        const output = candidates.files[seam.relative].toString('utf8');
+        const [invalidMedia, semanticSearch] = seam.rules;
+        const nearMiss = semanticSearch[0].replace('numItemsScored', 'otherCount');
+        assert.deepEqual(candidates.ruleResults[module], { matched: 2, total: 2, missing: [] }, module);
+        assert.ok(output.includes(invalidMedia[1]), `${module}: media title should translate`);
+        assert.ok(output.includes(semanticSearch[1]), `${module}: both semantic states should translate`);
+        assert.ok(!output.includes(invalidMedia[0]), `${module}: matched media source should be absent`);
+        assert.ok(!output.includes(semanticSearch[0]), `${module}: matched semantic source should be absent`);
+        assert.ok(output.includes(nearMiss), `${module}: near miss must remain untouched`);
+        for (const fragment of seam.dynamic) assert.ok(output.includes(fragment), `${module}: ${fragment}`);
+        assert.doesNotThrow(() => new (require('node:vm').Script)(`function __candidate(){${output}}`), `${module}: candidate syntax`);
+    }
+});
+
 test('buildCandidates fails closed when any exact translation rule is missing', (t) => {
     const fixture = createFixture(t);
     writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), {
