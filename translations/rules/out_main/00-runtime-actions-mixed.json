@@ -1,11 +1,11 @@
 [
     [
         "function rQo(e){",
-        "function _agZhTimerTitle(e){if(typeof e!==\"string\")return e;if(e===\"Timer has expired\")return\"定时器已到期\";if(e===\"Timer has expired.\")return\"定时器已到期。\";let t=e.match(/^(.+?):\\s*Timer has expired(?:\\s*([>›˅∨^]))?$/i);if(!t)return e;let r=t[1],n=r.match(/^Wait (.+)$/i);if(n)r=\"等待 \"+n[1];else if(/^Schedule wake-up timer$/i.test(r))r=\"设置唤醒定时器\";else{let e=r.match(/^Schedule(?:\\s+(?:a\\s+)?(.+?))?\\s+timer\\s+for\\s+(.+)$/i);if(e){let t=e[1]?e[1].replace(/(\\d+(?:\\.\\d+)?)\\s*ms\\b/gi,\"$1 毫秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*d\\b/gi,\"$1 天\"):\"\",n=e[2],i={tests:\"测试\",\"python tests\":\"Python 测试\",\"full python tests\":\"完整 Python 测试\",\"final tests\":\"最终测试\"}[n.toLowerCase()]||n;r=\"为\"+(/^[a-z0-9]/i.test(i)?\" \":\"\")+i+(/[a-z0-9]$/i.test(i)?\" \":\"\")+\"设置\"+(t?\" \"+t:\"\")+\"定时器\"}}return r+\"：定时器已到期\"+(t[2]?\" \"+t[2]:\"\")}function rQo(e){"
+        "function _agZhTimerTitle(e){if(typeof e!==\"string\")return e;if(e===\"Timer has expired\")return\"定时器已到期\";if(e===\"Timer has expired.\")return\"定时器已到期。\";let s=e.trim();if(s===\"Timer Cancelled\"||s===\"Timer Cancelled.\"||s===\"Timer canceled\"||s===\"Timer canceled.\")return\"定时器已取消\"+(s.endsWith(\".\")?\".\":\"\");if(s===\"Timed\")return\"已计时\";if(s===\"Timed:\")return\"已计时：\";let m=e.match(/^Timed\\s+(.+?)(?:\\s*([>›˅∨^]))?$/i);if(m){let d=m[1].replace(/(\\d+(?:\\.\\d+)?)\\s*seconds?\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*minutes?\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*hours?\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\");return\"已计时 \"+d+(m[2]?\" \"+m[2]:\"\")}let t=e.match(/^(.+?):\\s*Timer\\s+(has expired|expired|Cancelled|canceled)(?:\\s*([>›˅∨^]))?$/i);if(t){let r=t[1],status=t[2].toLowerCase();let n=r.match(/^Wait\\s+(?:for\\s+)?(.+)$/i);if(n)r=\"等待 \"+n[1];else if(/^Schedule wake-up timer$/i.test(r))r=\"设置唤醒定时器\";else{let e=r.match(/^Schedule(?:\\s+(?:a\\s+)?(.+?))?\\s+timer\\s+for\\s+(.+)$/i);if(e){let t=e[1]?e[1].replace(/(\\d+(?:\\.\\d+)?)\\s*ms\\b/gi,\"$1 毫秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*d\\b/gi,\"$1 天\"):\"\",n=e[2],i={tests:\"测试\",\"python tests\":\"Python 测试\",\"full python tests\":\"完整 Python 测试\",\"final tests\":\"最终测试\"}[n.toLowerCase()]||n;r=\"为\"+(/^[a-z0-9]/i.test(i)?\" \":\"\")+i+(/[a-z0-9]$/i.test(i)?\" \":\"\")+\"设置\"+(t?\" \"+t:\"\")+\"定时器\"}}let stZh=(status===\"cancelled\"||status===\"canceled\")?\"定时器已取消\":\"定时器已到期\";return r+\"：\"+stZh+(t[3]?\" \"+t[3]:\"\")}let durOnly=s.match(/^(\\d+(?:\\.\\d+)?)\\s*(seconds?|minutes?|hours?|s|m|h)(?:\\s*([>›˅∨^]))?$/i);if(durOnly){let num=durOnly[1],unit=durOnly[2].toLowerCase();let unitZh=unit.startsWith(\"sec\")||unit===\"s\"?\"秒\":unit.startsWith(\"min\")||unit===\"m\"?\"分钟\":\"小时\";return num+\" \"+unitZh+(durOnly[3]?\" \"+durOnly[3]:\"\")}return e}function rQo(e){"
     ],
     [
-        "U=T?.title||t.args?.toolAction||N",
-        "U=_agZhTimerTitle(T?.title||t.args?.toolAction||N)"
+        "Z=T?.titlePrefix||void 0,U=T?.title||t.args?.toolAction||N",
+        "Z=_agZhTimerTitle(T?.titlePrefix)||void 0,U=_agZhTimerTitle(T?.title||t.args?.toolAction||N)"
     ],
     [
         "CLa=(e,t)=>va(e)?\"Run\":e===ni.DONE?\"Ran\":t?\"Rejected\":e===ni.CANCELED?\"Canceled\":e===ni.ERROR?\"Errored\":\"Terminal\"",
@@ -798,5 +798,17 @@
     [
         "children:\"Toggle Sidebar\"",
         "children:\"切换侧边栏\""
+    ],
+    [
+        "GLa=e=>{let t=e.renderInfo,r=e.eventType,n=e.message;if(t?.title){let i=t.titlePrefix;return i?`${i} ${t.title}`:t.title}if(r)switch(r){case\"goal_stop\":return\"Goal Verification\";case\"idle_no_message\":return\"Idle Guard Warning\";case\"fork_notice\":return\"Fork Environment Notice\";default:return r.split(\"_\").map(i=>i.charAt(0).toUpperCase()+i.slice(1)).join(\" \")}if(n){let i=n.split(`\n`)[0]||\"\";return i.length>60?i.slice(0,57)+\"...\":i||\"System Message\"}return\"System Message\"}",
+        "GLa=e=>{let t=e.renderInfo,r=e.eventType,n=e.message;if(t?.title){let s=_agZhTimerTitle(t.title);typeof s===\"string\"&&(s.endsWith(\" finished\")?s=s.slice(0,-9)+\" 已完成\":s.endsWith(\" failed\")?s=s.slice(0,-7)+\" 失败\":s.endsWith(\" was canceled\")?s=s.slice(0,-13)+\" 已取消\":s.endsWith(\" was cancelled\")?s=s.slice(0,-14)+\" 已取消\":s.endsWith(\" cancelled\")?s=s.slice(0,-10)+\" 已取消\":s.endsWith(\" canceled\")&&(s=s.slice(0,-9)+\" 已取消\"));let i=_agZhTimerTitle(t.titlePrefix);return i?`${i} ${s}`:s}if(r)switch(r){case\"goal_stop\":return\"目标验证\";case\"idle_no_message\":return\"空闲保护警告\";case\"fork_notice\":return\"分叉环境通知\";default:return r.split(\"_\").map(i=>i.charAt(0).toUpperCase()+i.slice(1)).join(\" \")}if(n){let i=n.split(`\n`)[0]||\"\";return i.length>60?i.slice(0,57)+\"...\":i||\"系统消息\"}return\"系统消息\"}"
+    ],
+    [
+        "t===ni.RUNNING?e.waitDurationSeconds>0?`Waiting for command completion (up to ${e.waitDurationSeconds} seconds)`:\"Checking command status\":\"Checked command status\"",
+        "t===ni.RUNNING?e.waitDurationSeconds>0?`等待命令完成（最多 ${e.waitDurationSeconds} 秒）`:\"正在检查命令状态\":\"已检查命令状态\""
+    ],
+    [
+        "WLa=({step:e})=>p(vl,{title:p(\"span\",{children:[\"Wait for\",\" \",p(\"span\",{className:\"font-medium\",children:[Math.round(Number(e.durationMs)/1e3).toString(),\"s\"]})]}),supplementaryView:null,cta:null,loading:!1})",
+        "WLa=({step:e})=>p(vl,{title:p(\"span\",{children:[\"等待 \",\" \",p(\"span\",{className:\"font-medium\",children:[Math.round(Number(e.durationMs)/1e3).toString(),\" 秒\"]})]}),supplementaryView:null,cta:null,loading:!1})"
     ]
 ]

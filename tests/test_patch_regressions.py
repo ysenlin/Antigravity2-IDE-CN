@@ -741,18 +741,18 @@ class PatchRegressionTests(unittest.TestCase):
         seams = {
             "out_main": (
                 "function rQo(e){",
-                "U=T?.title||t.args?.toolAction||N",
-                "U=_agZhTimerTitle(T?.title||t.args?.toolAction||N)",
+                "Z=T?.titlePrefix||void 0,U=T?.title||t.args?.toolAction||N",
+                "Z=_agZhTimerTitle(T?.titlePrefix)||void 0,U=_agZhTimerTitle(T?.title||t.args?.toolAction||N)",
             ),
             "jetski_main": (
                 "function SRs(e){",
-                "k=T?.title||t.args?.toolAction||N",
-                "k=_agZhTimerTitle(T?.title||t.args?.toolAction||N)",
+                "U=T?.titlePrefix||void 0,k=T?.title||t.args?.toolAction||N",
+                "U=_agZhTimerTitle(T?.titlePrefix)||void 0,k=_agZhTimerTitle(T?.title||t.args?.toolAction||N)",
             ),
             "workbench": (
                 "function zDu(t){",
-                "k=F?.title||e.args?.toolAction||_",
-                "k=_agZhTimerTitle(F?.title||e.args?.toolAction||_)",
+                "V=F?.titlePrefix||void 0,k=F?.title||e.args?.toolAction||_",
+                "V=_agZhTimerTitle(F?.titlePrefix)||void 0,k=_agZhTimerTitle(F?.title||e.args?.toolAction||_)",
             ),
         }
         samples = {
@@ -761,7 +761,17 @@ class PatchRegressionTests(unittest.TestCase):
             "Schedule 60s timer for full python tests: Timer has expired": "为完整 Python 测试设置 60 秒定时器：定时器已到期",
             "Schedule 15s timer for task-686: Timer has expired": "为 task-686 设置 15 秒定时器：定时器已到期",
             "Wait native:frontend:build: Timer has expired": "等待 native:frontend:build：定时器已到期",
+            "Wait for npm test: Timer has expired": "等待 npm test：定时器已到期",
+            "Wait for npm test: Timer has expired >": "等待 npm test：定时器已到期 >",
+            "Wait for task-82: Timer Cancelled": "等待 task-82：定时器已取消",
+            "Wait for task completion: Timer Cancelled": "等待 task completion：定时器已取消",
             "Timer has expired.": "定时器已到期。",
+            "Timer Cancelled": "定时器已取消",
+            "Timed": "已计时",
+            "10 seconds": "10 秒",
+            "Timed 10 seconds": "已计时 10 秒",
+            "Timed 5 seconds >": "已计时 5 秒 >",
+            "Timed 1 minute": "已计时 1 分钟",
             "Schedule timer for tests: Timer is active": "Schedule timer for tests: Timer is active",
         }
 
@@ -801,6 +811,9 @@ class PatchRegressionTests(unittest.TestCase):
                 'return`已创建 ${i}`',
                 'return n?`已编辑 ${i}`:null',
                 '}[r.description]??r.description',
+                '" 已完成"',
+                '`等待命令完成（最多 ${e.waitDurationSeconds} 秒）`',
+                '["等待 "," "',
             ),
             "jetski_main": (
                 'children:r(e)',
@@ -808,19 +821,25 @@ class PatchRegressionTests(unittest.TestCase):
                 'headerText:`处理了 ${TCe(a)}`',
                 'r=`${t} 个后台进程正在运行`',
                 'this.type===0?"文件":this.type===1?"目录":"代码上下文项"',
-                'return`已创建 ${a}`',
-                'return n?`已编辑 ${a}`:null',
+                'return`已创建 ${i}`',
+                'return n?`已编辑 ${i}`:null',
                 '}[r.description]??r.description',
+                '" 已完成"',
+                '`等待命令完成（最多 ${e.waitDurationSeconds} 秒）`',
+                '["等待 "," "',
             ),
             "workbench": (
-                'children:i(t)',
-                'lxu="正在处理"',
+                'resolveOptionToString:e=>e===D_.TURBO?"始终运行":e===D_.ALWAYS?"始终询问":"请求审查"',
+                'DVu=(t,e)=>El(t)?"正在运行":t===lo.DONE?"已运行":e?"已拒绝":t===lo.CANCELED?"已取消":t===lo.ERROR?"运行出错":"终端"',
                 'headerText:`处理了 ${Ezt(r)}`',
                 'i=`${e} 个后台进程正在运行`',
-                'this.type===0?"文件":this.type===1?"目录":"代码上下文项"',
+                'let t=this.type===0?"文件":this.type===1?"目录":"代码上下文项"',
                 'return`已创建 ${r}`',
                 'return n?`已编辑 ${r}`:null',
                 '}[i.description]??i.description',
+                '" 已完成"',
+                '`等待命令完成（最多 ${t.waitDurationSeconds} 秒）`',
+                '["等待 "," "',
             ),
         }
         slash_translations = (
