@@ -1,0 +1,802 @@
+[
+    [
+        "children:\"Install IDE\"",
+        "children:\"安装 IDE\""
+    ],
+    [
+        "children:\"Open in Antigravity IDE\"",
+        "children:\"在 Antigravity IDE 中打开\""
+    ],
+    [
+        "content:\"Delete Permanently\"",
+        "content:\"永久删除\""
+    ],
+    [
+        "content:\"Edit Conversation Title\"",
+        "content:\"编辑会话标题\""
+    ],
+    [
+        "children:\"View plans\"",
+        "children:\"查看订阅计划\""
+    ],
+    [
+        "dialogTitle:\"Export Artifact\"",
+        "dialogTitle:\"导出交付件\""
+    ],
+    [
+        "children:\"Select Project\"",
+        "children:\"选择项目\""
+    ],
+    [
+        "children:e.config?.description||\"Command execution\"",
+        "children:e.config?.description||\"命令执行\""
+    ],
+    [
+        "function R$i(e){return{remainingFraction:e.remaining.case===\"remainingFraction\"?e.remaining.value:void 0,refreshText:e.description||\"\",disabled:e.disabled??!1}}",
+        "function _agZhModelText(e){if(typeof e!==\"string\")return e;if(e.startsWith(\"Within each group, models share a weekly limit\"))return\"在每个分组内，模型共享周配额和 5 小时配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。5 小时配额可平滑总体峰值需求以公平分配全球算力，而周配额则与您的个人套餐等级直接关联。\";return {\"Agent\":\"智能体\",\"Tab\":\"Tab 智能补全\",\"Agent Auto-Fix Lints\":\"智能体自动修复 Lint 错误\",\"Auto Execution\":\"自动执行\",\"Suggestions in Editor\":\"编辑器内建议\",\"Tab to Jump\":\"Tab 智能跳转\",\"On\":\"开启\",\"Off\":\"关闭\",\"Always Proceed\":\"始终执行\",\"Request Review\":\"请求审查\",\"Agent Decides\":\"智能体决定\",\"Fast\":\"快速\",\"Slow\":\"慢速\",\"Limited time\":\"限时\",\"Antigravity Starter Quota\":\"Antigravity 基础配额\",\"This account is ineligible for higher rate limits through a Google AI plan at this time.\":\"此账户目前无法通过 Google AI 方案获得更高的速率限制。\",\"Learn more\":\"了解更多\",\"Upgrade\":\"升级\",\"Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.\":\"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。您可以升级到 Google AI Pro 或更高版本以获得更高速率限制。\",\"Within each group, models share a weekly limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. Your weekly limit is tied directly to your individual tier.\":\"在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。您的周配额与个人套餐等级直接关联。\",\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit\":\"周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Five Hour Limit Remaining\":\"剩余 5 小时额度\",\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\":\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\",\"Cancel (^C)\":\"取消 (^C)\"}[e]||e}function R$i(e){return{remainingFraction:e.remaining.case===\"remainingFraction\"?e.remaining.value:void 0,refreshText:_agZhModelText(e.description||\"\"),disabled:e.disabled??!1}}"
+    ],
+    [
+        "children:[\"Your Plan: \",G]",
+        "children:[\"当前方案：\",_agZhModelText(G)]"
+    ],
+    [
+        "children:[\"Your Plan: \",m]",
+        "children:[\"当前方案：\",_agZhModelText(m)]"
+    ],
+    [
+        "description:k,rightElement",
+        "description:_agZhModelText(k),rightElement"
+    ],
+    [
+        "description:E,rightElement",
+        "description:_agZhModelText(E),rightElement"
+    ],
+    [
+        "children:r.userTier.upgradeButtonText||\"Upgrade\"",
+        "children:_agZhModelText(r.userTier.upgradeButtonText||\"Upgrade\")"
+    ],
+    [
+        "title:\"Failed to stop conversation\"",
+        "title:\"停止会话失败\""
+    ],
+    [
+        "title:\"Failed to stop agent\"",
+        "title:\"停止智能体失败\""
+    ],
+    [
+        "title:\"Failed to proceed\"",
+        "title:\"继续执行失败\""
+    ],
+    [
+        "title:\"Failed to fork conversation\"",
+        "title:\"创建会话分支失败\""
+    ],
+    [
+        "title:\"Failed to share conversation\"",
+        "title:\"分享会话失败\""
+    ],
+    [
+        "tooltip:\"Send Now\",\"aria-label\":\"Send Now\"",
+        "tooltip:\"立即发送\",\"aria-label\":\"立即发送\""
+    ],
+    [
+        "children:\"Cancel task\"",
+        "children:\"取消任务\""
+    ],
+    [
+        "children:\"Cancel step\"",
+        "children:\"取消步骤\""
+    ],
+    [
+        "children:\"User cancelled agent execution.\"",
+        "children:\"用户已取消智能体执行。\""
+    ],
+    [
+        "children:\"Model Summarization Failed\"",
+        "children:\"模型摘要失败\""
+    ],
+    [
+        "children:\"Fallback Summary Used\"",
+        "children:\"已使用备用摘要\""
+    ],
+    [
+        "children:\"Tool arguments\"",
+        "children:\"工具参数\""
+    ],
+    [
+        "children:\"Tool Output\"",
+        "children:\"工具输出\""
+    ],
+    [
+        "children:\"Full output written to\"",
+        "children:\"完整输出已写入\""
+    ],
+    [
+        "children:\"Read URL rejected\"",
+        "children:\"读取 URL 被拒绝\""
+    ],
+    [
+        "children:\"No changes to review\"",
+        "children:\"没有可审查的更改\""
+    ],
+    [
+        "children:\"Failed to fetch diffs\"",
+        "children:\"获取差异失败\""
+    ],
+    [
+        "children:\"Failed to load shared conversation\"",
+        "children:\"加载共享会话失败\""
+    ],
+    [
+        "children:\"Importing shared conversation...\"",
+        "children:\"正在导入共享会话...\""
+    ],
+    [
+        "children:\"Go to Home\"",
+        "children:\"返回首页\""
+    ],
+    [
+        "title:\"Workspace Mismatch\"",
+        "title:\"工作区不匹配\""
+    ],
+    [
+        "children:\"Change Conversation\"",
+        "children:\"切换会话\""
+    ],
+    [
+        "emptyMessage:\"No conversations found\"",
+        "emptyMessage:\"未找到会话\""
+    ],
+    [
+        "label:\"No conversations yet\"",
+        "label:\"暂无会话\""
+    ],
+    [
+        "children:\"Trajectory ID\"",
+        "children:\"轨迹 ID\""
+    ],
+    [
+        "children:\"Copy the trajectory ID\"",
+        "children:\"复制轨迹 ID\""
+    ],
+    [
+        "rightElement:p(Fr,{variant:\"secondary\",onClick:()=>{m(\"execute_url\")},children:\"Edit\"})",
+        "rightElement:p(Fr,{variant:\"secondary\",onClick:()=>{m(\"execute_url\")},children:\"编辑\"})"
+    ],
+    [
+        "children:[\": \",n.error]})]})]},n.spec.serverName)),t&&p(\"button\",{type:\"button\",onClick:t,className:\"text-xs opacity-50 hover:opacity-80 underline transition-opacity text-left\",children:\"View MCP settings\"",
+        "children:[\": \",typeof n.error===\"string\"?n.error.replaceAll('failed to get tools','获取工具失败').replaceAll('calling \\\"tools/list\\\":','调用 \\\"tools/list\\\"：').replaceAll('CONFIGURATION_ERROR','配置错误').replaceAll('Rust MCP request failed','Rust MCP 请求失败').replaceAll('unsupported protocol version:','不支持的协议版本：').replaceAll('Connection refused','连接被拒绝'):n.error]})]})]},n.spec.serverName)),t&&p(\"button\",{type:\"button\",onClick:t,className:\"text-xs opacity-50 hover:opacity-80 underline transition-opacity text-left\",children:\"查看 MCP 设置\""
+    ],
+    [
+        "\"Try again\"",
+        "\"重试\""
+    ],
+    [
+        "children:\"The breakdown below shows token usage from customizations like skills, rules, and MCP. If the budget is exceeded, large customizations will be truncated automatically.\"",
+        "children:\"下方的细目展示了源自技能预设、规则和 MCP 等个性化的 Token 使用量。如果超出了预算额度，大型的定制组件将会被自动截断。\""
+    ],
+    [
+        "children:\"Choose a predefined security preset for the agent. This controls terminal auto-execution policy, and file access policy.\"",
+        "children:\"为智能体选择预定义的安全预设。这控制了终端自动执行策略和文件访问策略。\""
+    ],
+    [
+        "children:\"To modify notification settings, open your operating system's system preferences.\"",
+        "children:\"要修改通知设置，请打开基于操作系统的系统偏好设置。\""
+    ],
+    [
+        "description:\"Configures how the agent tries to access files outside of its working folders.\"",
+        "description:\"配置智能体在尝试访问其工作文件夹外的文件时的策略。\""
+    ],
+    [
+        "description:\"Controls whether terminal commands require your approval before running.\"",
+        "description:\"控制终端命令在运行前是否需要您的批准。\""
+    ],
+    [
+        "children:\"Controls whether terminal commands require your approval before running.\"",
+        "children:\"控制终端命令在运行前是否需要您的批准。\""
+    ],
+    [
+        "description:\"Configure agent execution, queued message delivery, and permissions.\"",
+        "description:\"配置智能体执行、消息排队发送和权限。\""
+    ],
+    [
+        "children:\"The server cleared a prefix of the conversation as it grew too large.\"",
+        "children:\"会话内容过大，服务器已清除前面一部分内容。\""
+    ],
+    [
+        "children:\"To modify editor settings, open Settings within the editor window.\"",
+        "children:\"要修改编辑器设置，请在编辑器窗口中打开设置。\""
+    ],
+    [
+        "title:\"Failed to unarchive project: project management feature not available\"",
+        "title:\"取消归档项目失败：项目管理功能不可用\""
+    ],
+    [
+        "description:\"Allow/deny agent write access to specific files or directories.\"",
+        "description:\"允许/拒绝智能体对特定文件或目录的写入访问。\""
+    ],
+    [
+        "description:\"Allow/deny agent read access to specific files or directories.\"",
+        "description:\"允许/拒绝智能体对特定文件或目录的读取访问。\""
+    ],
+    [
+        "description:\"External tools the agent can call via Model Context Protocol.\"",
+        "description:\"智能体可通过模型上下文协议 (Model Context Protocol) 调用的外部工具。\""
+    ],
+    [
+        "description:\"Configure allowed and denied paths for file reads and writes.\"",
+        "description:\"配置允许和禁止的读写文件路径。\""
+    ],
+    [
+        "children:\"What you would like to see to address this gap in your workflow\"",
+        "children:\"您希望通过什么来解决您工作流中的这一差距\""
+    ],
+    [
+        "description:\"Configure the agent's visual theme and display preferences.\"",
+        "description:\"配置智能体的视觉主题与显示偏好设置。\""
+    ],
+    [
+        "description:\"Allow/deny agent browser actuation access to specific URLs.\"",
+        "description:\"允许/拒绝智能体访问特定 URL 执行浏览器操作。\""
+    ],
+    [
+        "description:\"Restricts agent tools to a secure, isolated local sandbox.\"",
+        "description:\"限制智能体工具必须在安全、隔离的本地沙箱中运行。\""
+    ],
+    [
+        "description:\"Allow/deny agent read access to specific URLs or domains.\"",
+        "description:\"允许/拒绝智能体对特定 URL 或域名的读取访问。\""
+    ],
+    [
+        "description:\"Configure allowed and denied URLs for browser actuation.\"",
+        "description:\"配置允许和禁止浏览器执行操作的 URL 规则。\""
+    ],
+    [
+        "description:\"Manage your plan, credentials, and general preferences.\"",
+        "description:\"管理您的订阅计划、凭证及常规偏好设置。\""
+    ],
+    [
+        "description:\"Allow/deny agent command execution outside the sandbox.\"",
+        "description:\"允许/拒绝智能体在沙箱外执行命令。\""
+    ],
+    [
+        "description:\"Configure the maximum width of the conversation panel.\"",
+        "description:\"配置会话面板的最大宽度。\""
+    ],
+    [
+        "description:\"Configure external tools via Model Context Protocol.\"",
+        "description:\"通过模型上下文协议 (Model Context Protocol) 配置外部工具。\""
+    ],
+    [
+        "description:\"Keyboard shortcuts for quick navigation and control.\"",
+        "description:\"用于快速导航和控制的键盘快捷键。\""
+    ],
+    [
+        "children:\"Search for MCP servers to add to your configuration\"",
+        "children:\"搜索要添加到配置中的 MCP 服务器\""
+    ],
+    [
+        "description:\"Configure allowed commands outside the sandbox.\"",
+        "description:\"配置允许在沙箱之外执行的命令。\""
+    ],
+    [
+        "description:\"Configure allowed and denied URLs for reading.\"",
+        "description:\"配置允许和禁止访问的读取 URL 地址。\""
+    ],
+    [
+        "children:\"How this feature would help you and other users\"",
+        "children:\"此功能将如何帮助您和其他用户\""
+    ],
+    [
+        "placeholder:\"Please list the steps to reproduce the issue\"",
+        "placeholder:\"请列出重现该问题的步骤\""
+    ],
+    [
+        "description:\"Configure when follow-up messages are sent.\"",
+        "description:\"配置后续消息的发送时机。\""
+    ],
+    [
+        "children:\"Some non-image binary content was truncated.\"",
+        "children:\"部分非图片二进制内容已被截断。\""
+    ],
+    [
+        "description:\"Allow/deny specific terminal commands.\"",
+        "description:\"允许/拒绝特定的终端命令。\""
+    ],
+    [
+        "children:\"Attaching logs requires an email address\"",
+        "children:\"附加日志需要填写电子邮箱地址\""
+    ],
+    [
+        "description:\"Configure allowed terminal commands.\"",
+        "description:\"配置允许的终端命令。\""
+    ],
+    [
+        "description:\"Manage your model quota and credits.\"",
+        "description:\"管理您的模型配额和额度。\""
+    ],
+    [
+        "label:\"Outside of folders file access policy\"",
+        "label:\"文件夹外文件访问策略\""
+    ],
+    [
+        "children:\"What is missing in your workflow\"",
+        "children:\"您的工作流中缺少了什么\""
+    ],
+    [
+        "children:\"Terminal Command Auto Execution\"",
+        "children:\"终端命令行自动执行\""
+    ],
+    [
+        "children:\"Agent Non-Workspace File Access\"",
+        "children:\"智能体非工作区文件访问权限\""
+    ],
+    [
+        "description:\"Manage application settings.\"",
+        "description:\"管理应用设置。\""
+    ],
+    [
+        "placeholder:\"Enter tool name or server...\"",
+        "placeholder:\"输入工具名称或服务器...\""
+    ],
+    [
+        "children:\"Attach a screenshot (optional)\"",
+        "children:\"上传屏幕截图（可选）\""
+    ],
+    [
+        "title:\"Workspace archived successfully\"",
+        "title:\"工作区已成功归档\""
+    ],
+    [
+        "placeholder:\"e.g., https://example.com\"",
+        "placeholder:\"例如：https://example.com\""
+    ],
+    [
+        "children:\"No Custom Agents or Plugins\"",
+        "children:\"暂无自定义智能体或插件\""
+    ],
+    [
+        "label:\"Attach Antigravity server logs\"",
+        "label:\"附带 Antigravity 服务器日志\""
+    ],
+    [
+        "title:\"Terminal & Tooling Permissions\"",
+        "title:\"终端与工具集权限\""
+    ],
+    [
+        "title:\"Refresh quota and credits data\"",
+        "title:\"刷新配额和额度数据\""
+    ],
+    [
+        "label:\"Enable Sandbox Mode (Preview)\"",
+        "label:\"启用沙箱模式 (预览)\""
+    ],
+    [
+        "title:\"Browser Actuation Permissions\"",
+        "title:\"浏览器操作执行权限\""
+    ],
+    [
+        "title:\"Failed to delete conversation\"",
+        "title:\"删除对话失败\""
+    ],
+    [
+        "children:\"Build With Google Plugins\"",
+        "children:\"基于 Google 插件构建\""
+    ],
+    [
+        "children:\"No token data available.\"",
+        "children:\"没有 Token 使用数据。\""
+    ],
+    [
+        "children:\"Loading custom agents...\"",
+        "children:\"正在加载自定义智能体...\""
+    ],
+    [
+        "title:\"Failed to archive workspace\"",
+        "title:\"归档工作区失败\""
+    ],
+    [
+        "title:\"Failed to create workspace.\"",
+        "title:\"创建工作区失败。\""
+    ],
+    [
+        "children:\"Open System Preferences\"",
+        "children:\"打开系统偏好设置\""
+    ],
+    [
+        "children:\"Loading MCP servers...\"",
+        "children:\"正在加载 MCP 服务器...\""
+    ],
+    [
+        "label:\"Build With Google Plugins\"",
+        "label:\"基于 Google 插件构建\""
+    ],
+    [
+        "label:\"Enable AI Credit Overages\"",
+        "label:\"启用 AI 额度超量使用\""
+    ],
+    [
+        "title:\"Failed to archive project\"",
+        "title:\"归档项目失败\""
+    ],
+    [
+        "title:\"Build With Google Plugins\"",
+        "title:\"基于 Google 插件构建\""
+    ],
+    [
+        "placeholder:\"e.g., /path/to/file\"",
+        "placeholder:\"例如：/path/to/file\""
+    ],
+    [
+        "children:\"No folders added yet.\"",
+        "children:\"尚未添加文件夹。\""
+    ],
+    [
+        "children:\"Notification Settings\"",
+        "children:\"通知设置\""
+    ],
+    [
+        "label:\"Commands Outside Sandbox\"",
+        "label:\"沙箱外执行命令\""
+    ],
+    [
+        "title:\"Could not create project\"",
+        "title:\"无法创建项目\""
+    ],
+    [
+        "title:\"Commands Outside Sandbox\"",
+        "title:\"沙箱外执行命令\""
+    ],
+    [
+        "title:\"MCP Configuration Error:\"",
+        "title:\"MCP 配置错误：\""
+    ],
+    [
+        "children:\"Setup script failed.\"",
+        "children:\"设置脚本执行失败。\""
+    ],
+    [
+        "label:\"Toggle Project Selector\"",
+        "label:\"切换项目选择器\""
+    ],
+    [
+        "label:\"Browser Actuation Rules\"",
+        "label:\"浏览器操作执行规则\""
+    ],
+    [
+        "label:\"Marketplace Gallery URL\"",
+        "label:\"市场展示厅 URL\""
+    ],
+    [
+        "title:\"Plugin Operation Error:\"",
+        "title:\"插件操作错误：\""
+    ],
+    [
+        "children:\"Get More AI Credits\"",
+        "children:\"获取更多 AI 额度\""
+    ],
+    [
+        "children:\"Preview unavailable\"",
+        "children:\"预览不可用\""
+    ],
+    [
+        "label:\"Artifact Review Policy\"",
+        "label:\"交付件审查策略\""
+    ],
+    [
+        "children:\"Alphabetical (A-Z)\"",
+        "children:\"字母顺序 (A-Z)\""
+    ],
+    [
+        "children:\"Steps to Reproduce\"",
+        "children:\"重现步骤\""
+    ],
+    [
+        "title:\"Actuation Permissions\"",
+        "title:\"操作执行权限\""
+    ],
+    [
+        "title:\"Installed MCP Servers\"",
+        "title:\"已安装的 MCP 服务器\""
+    ],
+    [
+        "title:\"Conversation Archived\"",
+        "title:\"会话已归档\""
+    ],
+    [
+        "label:\"Collapse All Folders\"",
+        "label:\"折叠所有文件夹\""
+    ],
+    [
+        "label:\"Network Access Rules\"",
+        "label:\"网络访问规则\""
+    ],
+    [
+        "label:\"Marketplace Item URL\"",
+        "label:\"市场项目 URL\""
+    ],
+    [
+        "placeholder:\"e.g., npm test\"",
+        "placeholder:\"例如：npm test\""
+    ],
+    [
+        "children:\"Select workspace\"",
+        "children:\"选择工作区\""
+    ],
+    [
+        "title:\"Network Permissions\"",
+        "title:\"网络权限\""
+    ],
+    [
+        "title:\"Delete Conversation\"",
+        "title:\"删除对话\""
+    ],
+    [
+        "ariaLabel:\"Project options\"",
+        "ariaLabel:\"项目选项\""
+    ],
+    [
+        "children:\"global settings\"",
+        "children:\"全局设置\""
+    ],
+    [
+        "children:\"Open MCP Config\"",
+        "children:\"打开 MCP 配置\""
+    ],
+    [
+        "children:\"Add MCP Servers\"",
+        "children:\"添加 MCP 服务器\""
+    ],
+    [
+        "children:\"Queued Messages\"",
+        "children:\"排队消息\""
+    ],
+    [
+        "label:\"Expand All Folders\"",
+        "label:\"展开所有文件夹\""
+    ],
+    [
+        "label:\"Conversation Width\"",
+        "label:\"会话宽度\""
+    ],
+    [
+        "label:\"Skill Custom Paths\"",
+        "label:\"技能自定义路径\""
+    ],
+    [
+        "title:\"Add inline comment\"",
+        "title:\"添加行内评论\""
+    ],
+    [
+        "children:\"Workspace Name\"",
+        "children:\"工作区名称\""
+    ],
+    [
+        "children:\"No MCP Servers\"",
+        "children:\"暂无 MCP 服务器\""
+    ],
+    [
+        "children:\"Models & Usage\"",
+        "children:\"模型与用量\""
+    ],
+    [
+        "children:\"Not in Project\"",
+        "children:\"不在项目中\""
+    ],
+    [
+        "children:\"File not found\"",
+        "children:\"未找到文件\""
+    ],
+    [
+        "label:\"Terminal Commands\"",
+        "label:\"终端命令\""
+    ],
+    [
+        "label:\"File Access Rules\"",
+        "label:\"文件访问规则\""
+    ],
+    [
+        "label:\"Advanced Settings\"",
+        "label:\"高级设置\""
+    ],
+    [
+        "label:\"Previous Pane Tab\"",
+        "label:\"上一个面板标签页\""
+    ],
+    [
+        "label:\"Conversation Name\"",
+        "label:\"会话名称\""
+    ],
+    [
+        "title:\"Local Permissions\"",
+        "title:\"本地权限\""
+    ],
+    [
+        "children:\"Feedback Type\"",
+        "children:\"反馈类型\""
+    ],
+    [
+        "label:\"Enable Telemetry\"",
+        "label:\"启用遥测\""
+    ],
+    [
+        "label:\"Marketing Emails\"",
+        "label:\"营销邮件\""
+    ],
+    [
+        "label:\"Open File Search\"",
+        "label:\"打开文件搜索\""
+    ],
+    [
+        "title:\"Project archived\"",
+        "title:\"项目已归档\""
+    ],
+    [
+        "title:\"File Permissions\"",
+        "title:\"文件权限\""
+    ],
+    [
+        "title:\"Browser Settings\"",
+        "title:\"浏览器设置\""
+    ],
+    [
+        "tooltip:\"Command Center\"",
+        "tooltip:\"控制中心\""
+    ],
+    [
+        "children:\"Searching...\"",
+        "children:\"正在搜索...\""
+    ],
+    [
+        "children:\"Project Name\"",
+        "children:\"项目名称\""
+    ],
+    [
+        "children:\"See Activity\"",
+        "children:\"查看活动\""
+    ],
+    [
+        "children:\"Conversation\"",
+        "children:\"会话\""
+    ],
+    [
+        "label:\"Queued Messages\"",
+        "label:\"排队消息\""
+    ],
+    [
+        "label:\"Security Preset\"",
+        "label:\"安全预设\""
+    ],
+    [
+        "label:\"Conversation ID\"",
+        "label:\"会话 ID\""
+    ],
+    [
+        "title:\"Scheduled Tasks\"",
+        "title:\"计划任务\""
+    ],
+    [
+        "children:\"Marketplace\"",
+        "children:\"市场\""
+    ],
+    [
+        "children:\"No Subtitle\"",
+        "children:\"无副标题\""
+    ],
+    [
+        "children:\"Only Unread\"",
+        "children:\"仅未读\""
+    ],
+    [
+        "children:\"File Access\"",
+        "children:\"文件访问权限\""
+    ],
+    [
+        "children:\"Description\"",
+        "children:\"描述\""
+    ],
+    [
+        "children:\"Code Search\"",
+        "children:\"代码搜索\""
+    ],
+    [
+        "children:\"Environment\"",
+        "children:\"环境\""
+    ],
+    [
+        "label:\"Delete Project\"",
+        "label:\"删除项目\""
+    ],
+    [
+        "label:\"Open Workspace\"",
+        "label:\"打开工作区\""
+    ],
+    [
+        "title:\"Customizations\"",
+        "title:\"个性化\""
+    ],
+    [
+        "title:\"Agent Settings\"",
+        "title:\"智能体设置\""
+    ],
+    [
+        "title:\"Agent Behavior\"",
+        "title:\"智能体行为\""
+    ],
+    [
+        "title:\"Delete Project\"",
+        "title:\"删除项目\""
+    ],
+    [
+        "tooltip:\"More actions\"",
+        "tooltip:\"更多操作\""
+    ],
+    [
+        "emptyText:\"No uploads\"",
+        "emptyText:\"暂无上传文件\""
+    ],
+    [
+        "children:\"Date Added\"",
+        "children:\"添加日期\""
+    ],
+    [
+        "children:\"Automation\"",
+        "children:\"自动化\""
+    ],
+    [
+        "children:\"Workspaces\"",
+        "children:\"工作区列表\""
+    ],
+    [
+        "children:\"View Usage\"",
+        "children:\"查看用量\""
+    ],
+    [
+        "label:\"Conversations\"",
+        "label:\"会话列表\""
+    ],
+    [
+        "label:\"Next Pane Tab\"",
+        "label:\"下一个面板标签页\""
+    ],
+    [
+        "title:\"Model Credits\"",
+        "title:\"模型额度\""
+    ],
+    [
+        "title:\"Notifications\"",
+        "title:\"通知设置\""
+    ],
+    [
+        "children:\"Open File\"",
+        "children:\"打开文件\""
+    ],
+    [
+        "children:\"Installed\"",
+        "children:\"已安装\""
+    ],
+    [
+        "children:\"Customize\"",
+        "children:\"自定义\""
+    ],
+    [
+        "children:\"Workspace\"",
+        "children:\"工作区\""
+    ],
+    [
+        "label:\"Execute URLs\"",
+        "label:\"执行 URL\""
+    ],
+    [
+        "label:\"Project Name\"",
+        "label:\"项目名称\""
+    ],
+    [
+        "label:\"Conversation\"",
+        "label:\"会话\""
+    ],
+    [
+        "title:\"App Settings\"",
+        "title:\"应用设置\""
+    ]
+]

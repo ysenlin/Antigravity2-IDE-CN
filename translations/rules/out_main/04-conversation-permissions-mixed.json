@@ -1,0 +1,802 @@
+[
+    [
+        "title:\"Conversation\"",
+        "title:\"会话\""
+    ],
+    [
+        "placeholder:\"Search\"",
+        "placeholder:\"搜索\""
+    ],
+    [
+        "children:\"Disabled\"",
+        "children:\"已禁用\""
+    ],
+    [
+        "children:\"Archived\"",
+        "children:\"已归档\""
+    ],
+    [
+        "children:\"Terminal\"",
+        "children:\"终端\""
+    ],
+    [
+        "children:\"Planning\"",
+        "children:\"正在规划\""
+    ],
+    [
+        "children:\"Advanced\"",
+        "children:\"高级\""
+    ],
+    [
+        "children:\"Sign out\"",
+        "children:\"退出登录\""
+    ],
+    [
+        "children:\"Previous\"",
+        "children:\"上一步\""
+    ],
+    [
+        "children:\"Settings\"",
+        "children:\"设置\""
+    ],
+    [
+        "children:\"Show all\"",
+        "children:\"显示全部\""
+    ],
+    [
+        "children:\"Comments\"",
+        "children:\"注释/评论\""
+    ],
+    [
+        "children:\"Modified\"",
+        "children:\"已修改\""
+    ],
+    [
+        "children:\"Thinking\"",
+        "children:\"思考中\""
+    ],
+    [
+        "children:\"Schedule\"",
+        "children:\"触发计划\""
+    ],
+    [
+        "children:\"Feedback\"",
+        "children:\"反馈\""
+    ],
+    [
+        "label:\"Focus Input\"",
+        "label:\"聚焦输入框\""
+    ],
+    [
+        "label:\"File Writes\"",
+        "label:\"文件写入\""
+    ],
+    [
+        "title:\"Danger Zone\"",
+        "title:\"危险区域\""
+    ],
+    [
+        "title:\"Permissions\"",
+        "title:\"权限\""
+    ],
+    [
+        "title:\"Token Usage\"",
+        "title:\"Token 使用量\""
+    ],
+    [
+        "title:\"Marketplace\"",
+        "title:\"市场\""
+    ],
+    [
+        "title:\"Model Quota\"",
+        "title:\"模型配额\""
+    ],
+    [
+        "header:\"Workspaces\"",
+        "header:\"工作区列表\""
+    ],
+    [
+        "children:\"Plugins\"",
+        "children:\"插件\""
+    ],
+    [
+        "children:\"Archive\"",
+        "children:\"归档\""
+    ],
+    [
+        "children:\"Refresh\"",
+        "children:\"刷新\""
+    ],
+    [
+        "children:\"General\"",
+        "children:\"常规\""
+    ],
+    [
+        "children:\"Comment\"",
+        "children:\"添加评论\""
+    ],
+    [
+        "children:\"Confirm\"",
+        "children:\"确认\""
+    ],
+    [
+        "children:\"Preview\"",
+        "children:\"预览\""
+    ],
+    [
+        "children:\"Restore\"",
+        "children:\"恢复\""
+    ],
+    [
+        "children:\"Project\"",
+        "children:\"项目\""
+    ],
+    [
+        "label:\"File Reads\"",
+        "label:\"文件读取\""
+    ],
+    [
+        "label:\"Workspaces\"",
+        "label:\"工作区列表\""
+    ],
+    [
+        "title:\"Appearance\"",
+        "title:\"外观\""
+    ],
+    [
+        "title:\"Learn more\"",
+        "title:\"了解更多\""
+    ],
+    [
+        "placeholder:\"Find\"",
+        "placeholder:\"查找\""
+    ],
+    [
+        "ariaLabel:\"Search\"",
+        "ariaLabel:\"搜索\""
+    ],
+    [
+        "tooltip:\"Terminal\"",
+        "tooltip:\"终端\""
+    ],
+    [
+        "tooltip:\"Settings\"",
+        "tooltip:\"设置\""
+    ],
+    [
+        "children:\"Cancel\"",
+        "children:\"取消\""
+    ],
+    [
+        "children:\"Status\"",
+        "children:\"状态\""
+    ],
+    [
+        "children:\"Filter\"",
+        "children:\"筛选\""
+    ],
+    [
+        "children:\"Editor\"",
+        "children:\"编辑器\""
+    ],
+    [
+        "children:\"Submit\"",
+        "children:\"提交\""
+    ],
+    [
+        "children:\"Finish\"",
+        "children:\"完成\""
+    ],
+    [
+        "children:\"Delete\"",
+        "children:\"删除\""
+    ],
+    [
+        "children:\"Prompt\"",
+        "children:\"提示词\""
+    ],
+    [
+        "children:\"Reject\"",
+        "children:\"驳回\""
+    ],
+    [
+        "children:\"Accept\"",
+        "children:\"接受\""
+    ],
+    [
+        "children:\"Custom\"",
+        "children:\"自定义 (Custom)\""
+    ],
+    [
+        "children:\"around\"",
+        "children:\"在\""
+    ],
+    [
+        "label:\"Read URLs\"",
+        "label:\"读取 URL\""
+    ],
+    [
+        "label:\"MCP Tools\"",
+        "label:\"MCP 工具\""
+    ],
+    [
+        "title:\"Execution\"",
+        "title:\"执行\""
+    ],
+    [
+        "title:\"MCP Tools\"",
+        "title:\"MCP 工具\""
+    ],
+    [
+        "title:\"Shortcuts\"",
+        "title:\"快捷键\""
+    ],
+    [
+        "tooltip:\"Refresh\"",
+        "tooltip:\"刷新\""
+    ],
+    [
+        "header:\"Projects\"",
+        "header:\"项目列表\""
+    ],
+    [
+        "children:\"After\"",
+        "children:\"修改后\""
+    ],
+    [
+        "children:\"Email\"",
+        "children:\"电子邮箱\""
+    ],
+    [
+        "children:\"Close\"",
+        "children:\"关闭\""
+    ],
+    [
+        "children:\"Local\"",
+        "children:\"本地\""
+    ],
+    [
+        "children:\"Setup\"",
+        "children:\"初始设置\""
+    ],
+    [
+        "children:\"Retry\"",
+        "children:\"重试\""
+    ],
+    [
+        "label:\"Disabled\"",
+        "label:\"已禁用\""
+    ],
+    [
+        "label:\"Minimize\"",
+        "label:\"最小化\""
+    ],
+    [
+        "label:\"Maximize\"",
+        "label:\"最大化\""
+    ],
+    [
+        "label:\"Worktree\"",
+        "label:\"工作区树 (Worktree)\""
+    ],
+    [
+        "label:\"Terminal\"",
+        "label:\"终端\""
+    ],
+    [
+        "label:\"Settings\"",
+        "label:\"设置\""
+    ],
+    [
+        "title:\"Modified\"",
+        "title:\"已修改\""
+    ],
+    [
+        "tooltip:\"Rename\"",
+        "tooltip:\"重命名\""
+    ],
+    [
+        "tooltip:\"Delete\"",
+        "tooltip:\"删除\""
+    ],
+    [
+        "tooltip:\"Search\"",
+        "tooltip:\"搜索\""
+    ],
+    [
+        "children:\"Save\"",
+        "children:\"保存\""
+    ],
+    [
+        "children:\"None\"",
+        "children:\"无\""
+    ],
+    [
+        "children:\"Back\"",
+        "children:\"返回\""
+    ],
+    [
+        "children:\"Open\"",
+        "children:\"打开\""
+    ],
+    [
+        "children:\"Copy\"",
+        "children:\"复制\""
+    ],
+    [
+        "children:\"Skip\"",
+        "children:\"跳过\""
+    ],
+    [
+        "children:\"View\"",
+        "children:\"视图\""
+    ],
+    [
+        "children:\"Next\"",
+        "children:\"下一步\""
+    ],
+    [
+        "children:\"Name\"",
+        "children:\"名称\""
+    ],
+    [
+        "label:\"Actions\"",
+        "label:\"操作\""
+    ],
+    [
+        "label:\"Browser\"",
+        "label:\"浏览器\""
+    ],
+    [
+        "label:\"Running\"",
+        "label:\"正在运行\""
+    ],
+    [
+        "label:\"Stopped\"",
+        "label:\"已停止\""
+    ],
+    [
+        "label:\"Default\"",
+        "label:\"默认\""
+    ],
+    [
+        "label:\"Command\"",
+        "label:\"命令\""
+    ],
+    [
+        "title:\"Folders\"",
+        "title:\"文件夹\""
+    ],
+    [
+        "title:\"Deleted\"",
+        "title:\"已删除\""
+    ],
+    [
+        "title:\"Plugins\"",
+        "title:\"插件\""
+    ],
+    [
+        "title:\"Context\"",
+        "title:\"上下文\""
+    ],
+    [
+        "title:\"General\"",
+        "title:\"常规\""
+    ],
+    [
+        "title:\"Account\"",
+        "title:\"账户\""
+    ],
+    [
+        "title:\"Uploads\"",
+        "title:\"上传文件\""
+    ],
+    [
+        "title:\"Browser\"",
+        "title:\"浏览器\""
+    ],
+    [
+        "children:\"Add\"",
+        "children:\"添加\""
+    ],
+    [
+        "children:\"New\"",
+        "children:\"新建\""
+    ],
+    [
+        "children:\"Raw\"",
+        "children:\"源码\""
+    ],
+    [
+        "label:\"Delete\"",
+        "label:\"删除\""
+    ],
+    [
+        "label:\"Search\"",
+        "label:\"搜索\""
+    ],
+    [
+        "label:\"Skills\"",
+        "label:\"技能预设\""
+    ],
+    [
+        "label:\"Agents\"",
+        "label:\"智能体列表\""
+    ],
+    [
+        "label:\"Rename\"",
+        "label:\"重命名\""
+    ],
+    [
+        "label:\"Global\"",
+        "label:\"全局应用\""
+    ],
+    [
+        "label:\"Custom\"",
+        "label:\"自定义 (Custom)\""
+    ],
+    [
+        "label:\"Status\"",
+        "label:\"状态\""
+    ],
+    [
+        "title:\"Skills\"",
+        "title:\"技能预设\""
+    ],
+    [
+        "title:\"Copied\"",
+        "title:\"已复制\""
+    ],
+    [
+        "title:\"Window\"",
+        "title:\"窗口\""
+    ],
+    [
+        "tooltip:\"Edit\"",
+        "tooltip:\"编辑\""
+    ],
+    [
+        "tooltip:\"Copy\"",
+        "tooltip:\"复制\""
+    ],
+    [
+        "label:\"Media\"",
+        "label:\"媒体\""
+    ],
+    [
+        "label:\"Close\"",
+        "label:\"关闭\""
+    ],
+    [
+        "label:\"Rules\"",
+        "label:\"规则\""
+    ],
+    [
+        "label:\"Local\"",
+        "label:\"本地\""
+    ],
+    [
+        "title:\"Rules\"",
+        "title:\"规则\""
+    ],
+    [
+        "title:\"Setup\"",
+        "title:\"初始设置\""
+    ],
+    [
+        "title:\"Files\"",
+        "title:\"文件\""
+    ],
+    [
+        "title:\"Local\"",
+        "title:\"本地\""
+    ],
+    [
+        "label:\"Edit\"",
+        "label:\"编辑\""
+    ],
+    [
+        "label:\"Idle\"",
+        "label:\"空闲\""
+    ],
+    [
+        "label:\"Undo\"",
+        "label:\"撤销\""
+    ],
+    [
+        "label:\"Read\"",
+        "label:\"已读取\""
+    ],
+    [
+        "label:\"File\"",
+        "label:\"文件\""
+    ],
+    [
+        "label:\"Copy\"",
+        "label:\"复制\""
+    ],
+    [
+        "label:\"View\"",
+        "label:\"视图\""
+    ],
+    [
+        "title:\"File\"",
+        "title:\"文件\""
+    ],
+    [
+        "title:\"View\"",
+        "title:\"视图\""
+    ],
+    [
+        "title:\"Plan\"",
+        "title:\"订阅计划\""
+    ],
+    [
+        "title:\"Copy\"",
+        "title:\"复制\""
+    ],
+    [
+        "title:\"Tab\"",
+        "title:\"Tab 键补全\""
+    ],
+    [
+        "children:\"Active Tasks & Conversations:\"",
+        "children:\"活动任务和会话：\""
+    ],
+    [
+        "children:\"A project with this name already exists.\"",
+        "children:\"已存在同名项目。\""
+    ],
+    [
+        "children:\"Agent Settings (For Project)\"",
+        "children:\"智能体设置（项目）\""
+    ],
+    [
+        "title:\"Agent Terminal Customizations\"",
+        "title:\"智能体终端自定义\""
+    ],
+    [
+        "description:\"Always allow commands and file access (unrestricted).\"",
+        "description:\"始终允许命令和文件访问（不受限制）。\""
+    ],
+    [
+        "description:\"Choose a permission preset. 'Turbo' allows the agent to run commands and access files without asking. 'Default' will ask for permissions when needed.\"",
+        "description:\"选择权限预设。“极速”允许智能体直接运行命令和访问文件；“默认”会在需要时请求权限。\""
+    ],
+    [
+        "title:\"Conversation copied as Markdown to clipboard\"",
+        "title:\"已将会话以 Markdown 格式复制到剪贴板\""
+    ],
+    [
+        "label:\"Copy File Name\"",
+        "label:\"复制文件名\""
+    ],
+    [
+        "label:\"Copy File Path\"",
+        "label:\"复制文件路径\""
+    ],
+    [
+        "label:\"Current Workspace\"",
+        "label:\"当前工作区\""
+    ],
+    [
+        "children:\"No active terminals. Click + to create one.\"",
+        "children:\"没有活动终端。点击 + 创建终端。\""
+    ],
+    [
+        "children:\"No browser pages open\"",
+        "children:\"没有打开的浏览器页面\""
+    ],
+    [
+        "children:\"No quota information available.\"",
+        "children:\"暂无配额信息。\""
+    ],
+    [
+        "children:\"No workspaces open.\"",
+        "children:\"没有打开的工作区。\""
+    ],
+    [
+        "title:\"Open project settings\"",
+        "title:\"打开项目设置\""
+    ],
+    [
+        "label:\"Permission Preset\"",
+        "label:\"权限预设\""
+    ],
+    [
+        "title:\"Permission Settings\"",
+        "title:\"权限设置\""
+    ],
+    [
+        "children:\"Read URL content?\"",
+        "children:\"读取 URL 内容？\""
+    ],
+    [
+        "children:\"The Agent attempted to interact with some sites that are not allowlisted\"",
+        "children:\"智能体尝试与不在允许列表中的网站交互\""
+    ],
+    [
+        "description:\"The browser subagent has been disabled by your administrator.\"",
+        "description:\"浏览器子智能体已被管理员禁用。\""
+    ],
+    [
+        "children:\"Use business account\"",
+        "children:\"使用企业账号\""
+    ],
+    [
+        "label:\"Agent Edits\"",
+        "label:\"智能体编辑\""
+    ],
+    [
+        "title:\"Update Available\"",
+        "title:\"有可用更新\""
+    ],
+    [
+        "title:\"Branch Changes\"",
+        "title:\"分支更改\""
+    ],
+    [
+        "title:\"Personal Customizations\"",
+        "title:\"个人自定义\""
+    ],
+    [
+        "title:\"Staged Changes\"",
+        "title:\"已暂存的更改\""
+    ],
+    [
+        "title:\"Sync and Upload Failed\"",
+        "title:\"同步和上传失败\""
+    ],
+    [
+        "children:\"Manage permissions\"",
+        "children:\"管理权限\""
+    ],
+    [
+        "children:\"New Workspace\"",
+        "children:\"新建工作区\""
+    ],
+    [
+        "label:\"New Workspace\"",
+        "label:\"新建工作区\""
+    ],
+    [
+        "label:\"Group By Workspace\"",
+        "label:\"按工作区分组\""
+    ],
+    [
+        "label:\"See Plans\"",
+        "label:\"查看方案\""
+    ],
+    [
+        "label:\"Split Down\"",
+        "label:\"向下拆分\""
+    ],
+    [
+        "label:\"Split Right\"",
+        "label:\"向右拆分\""
+    ],
+    [
+        "label:\"New Terminal Tab\"",
+        "label:\"新建终端标签页\""
+    ],
+    [
+        "label:\"Provide feedback\"",
+        "label:\"提供反馈\""
+    ],
+    [
+        "label:\"Restart Main Language Server\"",
+        "label:\"重启主语言服务器\""
+    ],
+    [
+        "label:\"Toggle Environment Selector\"",
+        "label:\"切换环境选择器\""
+    ],
+    [
+        "label:\"Toggle Terminal\"",
+        "label:\"切换终端\""
+    ],
+    [
+        "children:\"Add to Chat\"",
+        "children:\"添加到对话\""
+    ],
+    [
+        "label:\"Add to Chat\"",
+        "label:\"添加到对话\""
+    ],
+    [
+        "label:\"Auto (detected)\"",
+        "label:\"自动（已检测）\""
+    ],
+    [
+        "label:\"Terminal Setup Script\"",
+        "label:\"终端初始化脚本\""
+    ],
+    [
+        "children:\"Feature Disabled\"",
+        "children:\"功能已禁用\""
+    ],
+    [
+        "title:\"Chrome installation not found\"",
+        "title:\"未找到 Chrome 安装\""
+    ],
+    [
+        "message:\"Chrome installation not detected and is required for browser agent features. Please install Google Chrome or set a custom Chrome binary path through the settings page.\"",
+        "message:\"未检测到 Chrome，而浏览器智能体功能需要 Chrome。请安装 Google Chrome，或在设置页面中指定 Chrome 程序路径。\""
+    ],
+    [
+        "children:\"MCP Servers Disabled\"",
+        "children:\"MCP 服务器已禁用\""
+    ],
+    [
+        "children:\"Your administrator has disabled MCP servers for this workspace.\"",
+        "children:\"您的管理员已为此工作区禁用 MCP 服务器。\""
+    ],
+    [
+        "title:\"Workspace Command Access\"",
+        "title:\"工作区命令访问权限\""
+    ],
+    [
+        "title:\"Workspace File Access\"",
+        "title:\"工作区文件访问权限\""
+    ],
+    [
+        "title:\"Workspace Web Access\"",
+        "title:\"工作区网页访问权限\""
+    ],
+    [
+        "children:\"Advanced Command Access\"",
+        "children:\"高级命令访问权限\""
+    ],
+    [
+        "children:\"Advanced File Access\"",
+        "children:\"高级文件访问权限\""
+    ],
+    [
+        "children:\"Advanced Web Access\"",
+        "children:\"高级网页访问权限\""
+    ],
+    [
+        "label:\"Read Files\"",
+        "label:\"读取文件\""
+    ],
+    [
+        "label:\"Write Files\"",
+        "label:\"写入文件\""
+    ],
+    [
+        "description:\"Paths the agent can read.\"",
+        "description:\"智能体可以读取的路径。\""
+    ],
+    [
+        "description:\"Paths the agent can modify.\"",
+        "description:\"智能体可以修改的路径。\""
+    ],
+    [
+        "placeholder:\"Enter file or directory path...\"",
+        "placeholder:\"输入文件或目录路径...\""
+    ],
+    [
+        "placeholder:\"Enter command (e.g., git, blaze)...\"",
+        "placeholder:\"输入命令（例如 git、blaze）...\""
+    ],
+    [
+        "placeholder:\"Enter URL pattern...\"",
+        "placeholder:\"输入 URL 模式...\""
+    ],
+    [
+        "description:\"URLs the agent can read or open in the browser.\"",
+        "description:\"智能体可以读取或在浏览器中打开的 URL。\""
+    ],
+    [
+        "description:\"URLs the agent can read or open in this workspace.\"",
+        "description:\"智能体可以读取或在此工作区中打开的 URL。\""
+    ],
+    [
+        "description:\"Terminal commands the agent can execute.\"",
+        "description:\"智能体可以执行的终端命令。\""
+    ],
+    [
+        "description:\"Terminal commands the agent can execute in this workspace.\"",
+        "description:\"智能体可以在此工作区执行的终端命令。\""
+    ]
+]

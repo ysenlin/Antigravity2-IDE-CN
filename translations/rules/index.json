@@ -1,0 +1,29 @@
+{
+    "out_main": [
+        "out_main/00-runtime-actions-mixed.json",
+        "out_main/01-settings-navigation-mixed.json",
+        "out_main/02-app-browser-mixed.json",
+        "out_main/03-lifecycle-settings-mixed.json",
+        "out_main/04-conversation-permissions-mixed.json",
+        "out_main/05-sandbox-artifacts-mixed.json"
+    ],
+    "jetski_main": [
+        "jetski_main/00-runtime-status-mixed.json",
+        "jetski_main/01-permissions-account-mixed.json",
+        "jetski_main/02-feedback-conversations-mixed.json",
+        "jetski_main/03-conversation-permissions-mixed.json",
+        "jetski_main/04-access-editing-mixed.json",
+        "jetski_main/05-settings-tail-mixed.json"
+    ],
+    "workbench": [
+        "workbench/00-runtime-artifacts-mixed.json",
+        "workbench/01-keyboard-shortcuts-mixed.json",
+        "workbench/02-review-comments-mixed.json",
+        "workbench/03-clipboard-settings-mixed.json",
+        "workbench/04-mcp-permissions-mixed.json",
+        "workbench/05-plan-settings-mixed.json"
+    ],
+    "antigravity_extension": [
+        "antigravity_extension/00-workspace-behavior.json"
+    ]
+}

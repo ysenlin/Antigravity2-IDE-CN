@@ -65,7 +65,13 @@ macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1
 ```
 
-产物为 `dist/antigravity-ide-cn-2.5.5.zip`。打包脚本使用临时目录和运行时白名单，包内只包含两个 JS 核心、Windows/macOS 安装与恢复入口以及 `translations` 运行时翻译文件；测试、文档、Skill、旧 VSIX/Python/扩展入口、缓存和备份均不会进入 ZIP。发布者核对清单和 SHA-256 后自行上传，脚本不会上传文件。
+产物为 `dist/antigravity-ide-cn-2.5.5.zip`。打包脚本使用临时目录和运行时白名单，包内包含补丁核心、CLI、规则加载器、Windows/macOS 安装与恢复入口，以及索引声明的全部规则分片和内置扩展翻译；测试、文档、Skill、旧 VSIX/Python/扩展入口、缓存和备份均不会进入 ZIP。发布者核对清单和 SHA-256 后自行上传，脚本不会上传文件。
+
+## 翻译规则维护
+
+`translations/rules/index.json` 按四个 bundle 模块列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。
+
+版本更新时先运行 `npm run rules:audit -- --sample-dir <干净样本目录>`，按报告的分片路径和片内序号定位失配规则。新增分片同步更新索引；缺片、多余片或旧新格式混放会被拒绝。规则审计通过不代表所有真实界面已经覆盖。
 
 ## 开发验证
 
@@ -74,6 +80,7 @@ node --test tests/test_patch_core.js
 python -m unittest discover -s tests -v
 node --check patch_core.js
 node --check patch_cli.js
+node --check rules_loader.js
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1
 ```
 

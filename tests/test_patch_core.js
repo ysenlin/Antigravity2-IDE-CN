@@ -15,9 +15,11 @@ const {
     inspectInstallation,
     revertPatch,
 } = require('../patch_core');
+const { loadRuleSet, validateRuleDocument } = require('../rules_loader');
 
 const TARGET_COMMIT = 'ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8';
 const SETTINGS_MODULE = 'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution';
+const RULE_MODULES = ['out_main', 'jetski_main', 'workbench', 'antigravity_extension'];
 
 function digest(value) {
     return crypto.createHash('sha256').update(value).digest('hex');
@@ -30,6 +32,27 @@ function productChecksum(value) {
 function writeJson(filepath, value) {
     fs.mkdirSync(path.dirname(filepath), { recursive: true });
     fs.writeFileSync(filepath, JSON.stringify(value, null, 2));
+}
+
+function writeRuleSet(packageDir, rules, options = {}) {
+    const rulesRoot = path.join(packageDir, 'translations', 'rules');
+    fs.rmSync(rulesRoot, { recursive: true, force: true });
+    const index = {};
+    for (const module of RULE_MODULES) {
+        const moduleShards = options.shards?.[module] || [rules[module] || []];
+        const paths = options.paths?.[module] || moduleShards.map((_, shardIndex) => (
+            `${module}/${String(shardIndex + 1).padStart(2, '0')}-fixture.json`
+        ));
+        if (paths.length !== moduleShards.length) {
+            throw new Error(`${module}: fixture shard path count does not match shard data`);
+        }
+        index[module] = paths.map(relative => relative.replaceAll('\\', '/'));
+        for (const [shardIndex, relative] of paths.entries()) {
+            writeJson(path.join(rulesRoot, relative), moduleShards[shardIndex]);
+        }
+    }
+    writeJson(path.join(rulesRoot, 'index.json'), index);
+    return index;
 }
 
 function createFixture(t, options = {}) {
@@ -85,7 +108,7 @@ function createFixture(t, options = {}) {
     if (!options.withoutChecksums) product.checksums = checksumKeys;
     writeJson(path.join(installDir, 'product.json'), product);
 
-    writeJson(path.join(packageDir, 'translations', 'patch_rules.json'), {
+    writeRuleSet(packageDir, {
         out_main: [['"Alpha settings"', '"设置"']],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
@@ -175,7 +198,7 @@ test('buildCandidates patches all supported artifacts without touching the insta
 
 test('buildCandidates translates media and semantic search seams without altering dynamic details', (t) => {
     const fixture = createFixture(t);
-    const actualRules = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'translations', 'patch_rules.json'), 'utf8'));
+    const actualRules = loadRuleSet(path.resolve(__dirname, '..')).rules;
     const seams = {
         out_main: {
             relative: 'out/main.js',
@@ -228,7 +251,7 @@ test('buildCandidates translates media and semantic search seams without alterin
             return rule;
         });
     }
-    writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), {
+    writeRuleSet(fixture.packageDir, {
         ...Object.fromEntries(Object.entries(seams).map(([module, seam]) => [module, seam.rules])),
         antigravity_extension: [['"Delta extension"', '"扩展"']],
     });
@@ -262,7 +285,7 @@ test('buildCandidates translates media and semantic search seams without alterin
 
 test('buildCandidates fails closed when any exact translation rule is missing', (t) => {
     const fixture = createFixture(t);
-    writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), {
+    writeRuleSet(fixture.packageDir, {
         out_main: [['"missing source"', '"缺失源"']],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
@@ -288,6 +311,176 @@ test('buildCandidates fails closed when the required extension manifest or trans
     const drifted = buildCandidates(missingSource.options);
     assert.equal(drifted.ok, false);
     assert.match(drifted.reason, /sources missing/i);
+});
+
+test('indexed rule loader preserves shard order and rejects invalid package layouts', (t) => {
+    const fixture = createFixture(t);
+    writeRuleSet(fixture.packageDir, {
+        out_main: [
+            ['"Alpha settings"', '"设置"'],
+            ['"Alpha"', '"短目标"'],
+        ],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    }, {
+        shards: {
+            out_main: [
+                [['"Alpha settings"', '"设置"']],
+                [['"Alpha"', '"短目标"']],
+            ],
+        },
+        paths: {
+            out_main: ['out_main/z-last-fixture.json', 'out_main/a-first-fixture.json'],
+        },
+    });
+    const loaded = loadRuleSet(fixture.packageDir);
+    assert.deepEqual(loaded.rules, {
+        out_main: [
+            ['"Alpha settings"', '"设置"'],
+            ['"Alpha"', '"短目标"'],
+        ],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    });
+    assert.deepEqual(validateRuleDocument(loaded.rules), []);
+    assert.deepEqual(loaded.locations.out_main, [
+        { file: 'translations/rules/out_main/z-last-fixture.json', ruleIndex: 1 },
+        { file: 'translations/rules/out_main/a-first-fixture.json', ruleIndex: 1 },
+    ]);
+    assert.deepEqual(loaded.files.slice(0, 3), [
+        'translations/rules/index.json',
+        'translations/rules/out_main/z-last-fixture.json',
+        'translations/rules/out_main/a-first-fixture.json',
+    ]);
+
+    const indexPath = path.join(fixture.packageDir, 'translations', 'rules', 'index.json');
+    const rulesRoot = path.join(fixture.packageDir, 'translations', 'rules');
+    const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    const outShard = path.join(rulesRoot, index.out_main[0]);
+    const originalOutShard = fs.readFileSync(outShard, 'utf8');
+
+    fs.writeFileSync(outShard, JSON.stringify([
+        ['"Alpha settings"', '"设置"'],
+        ['"Alpha settings"', '"重复"'],
+    ]));
+    assert.throws(() => loadRuleSet(fixture.packageDir), /duplicate|重复|source/i);
+    fs.writeFileSync(outShard, originalOutShard);
+
+    fs.rmSync(outShard);
+    assert.throws(() => loadRuleSet(fixture.packageDir), /missing|缺少|shard|分片/i);
+    fs.writeFileSync(outShard, originalOutShard);
+
+    writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), loaded.rules);
+    assert.throws(() => loadRuleSet(fixture.packageDir), /aggregate|legacy|patch_rules|旧.*聚合/i);
+    fs.rmSync(path.join(fixture.packageDir, 'translations', 'patch_rules.json'));
+
+    writeJson(path.join(rulesRoot, 'out_main', '99-extra.json'), []);
+    assert.throws(() => loadRuleSet(fixture.packageDir), /undeclared|extra|多余|未声明/i);
+});
+
+test('applyPatch rejects malformed indexed rule sets before writing or creating backups', (t) => {
+    const cases = [
+        {
+            name: 'missing module',
+            mutate(fixture, index) {
+                delete index.workbench;
+                writeJson(path.join(fixture.packageDir, 'translations', 'rules', 'index.json'), index);
+            },
+        },
+        {
+            name: 'empty shard',
+            mutate(fixture, index) {
+                const shardPath = path.join(fixture.packageDir, 'translations', 'rules', index.out_main[0]);
+                writeJson(shardPath, []);
+            },
+        },
+        {
+            name: 'invalid pair',
+            mutate(fixture, index) {
+                const shardPath = path.join(fixture.packageDir, 'translations', 'rules', index.out_main[0]);
+                writeJson(shardPath, [['"Alpha settings"']]);
+            },
+        },
+        {
+            name: 'empty source',
+            mutate(fixture, index) {
+                const shardPath = path.join(fixture.packageDir, 'translations', 'rules', index.out_main[0]);
+                writeJson(shardPath, [['', '"空源"']]);
+            },
+        },
+        {
+            name: 'path traversal',
+            mutate(fixture, index) {
+                index.out_main = ['../outside.json'];
+                writeJson(path.join(fixture.packageDir, 'translations', 'rules', 'index.json'), index);
+            },
+        },
+        {
+            name: 'case-insensitive duplicate shard path',
+            mutate(fixture, index) {
+                index.out_main = [index.out_main[0], 'out_main/01-Fixture.json'];
+                writeJson(path.join(fixture.packageDir, 'translations', 'rules', 'index.json'), index);
+            },
+        },
+    ];
+
+    for (const { name, mutate } of cases) {
+        const fixture = createFixture(t);
+        const index = JSON.parse(fs.readFileSync(
+            path.join(fixture.packageDir, 'translations', 'rules', 'index.json'),
+            'utf8',
+        ));
+        const tracked = [
+            ...Object.values(fixture.files),
+            'out/nls.messages.json',
+            'extensions/antigravity/package.json',
+            'product.json',
+        ];
+        const before = Object.fromEntries(tracked.map(relative => [
+            relative,
+            fs.readFileSync(path.join(fixture.installDir, relative)),
+        ]));
+        mutate(fixture, index);
+
+        const result = applyPatch(fixture.options);
+        assert.equal(result.ok, false, name);
+        assert.match(result.reason, /candidate generation|规则|rule|module|shard|source|path/i, name);
+        assert.equal(fs.existsSync(fixture.backupRoot), false, `${name}: backup must not be created`);
+        for (const relative of tracked) {
+            assert.deepEqual(
+                fs.readFileSync(path.join(fixture.installDir, relative)),
+                before[relative],
+                `${name}: ${relative} changed`,
+            );
+        }
+    }
+});
+
+test('buildCandidates uses the longest source first without cascading replacements', (t) => {
+    const fixture = createFixture(t);
+    writeRuleSet(fixture.packageDir, {
+        out_main: [
+            ['"Alpha settings"', '"Alpha"'],
+            ['"Alpha"', '"短目标"'],
+        ],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    });
+    fs.writeFileSync(
+        path.join(fixture.installDir, fixture.files.out_main),
+        'const long = "Alpha settings"; const short = "Alpha";\n',
+    );
+
+    const result = buildCandidates(fixture.options);
+    assert.equal(result.ok, true, result.reason);
+    assert.deepEqual(result.ruleResults.out_main, { matched: 2, total: 2, missing: [] });
+    const output = result.files[fixture.files.out_main].toString('utf8');
+    assert.match(output, /const long = "Alpha";/);
+    assert.match(output, /const short = "短目标";/);
+    assert.doesNotMatch(output, /const long = "短目标";/);
 });
 
 test('applyPatch creates a version-bound external backup manifest', (t) => {
@@ -344,7 +537,7 @@ test('applyPatch validates candidate syntax and marker uniqueness before any bac
     }
 
     const duplicateMarker = createFixture(t);
-    writeJson(path.join(duplicateMarker.packageDir, 'translations', 'patch_rules.json'), {
+    writeRuleSet(duplicateMarker.packageDir, {
         out_main: [['"Alpha settings"', `"设置 ${PATCH_MARKER}"`]],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
@@ -706,10 +899,19 @@ test('release package contains only the script runtime allowlist', (t) => {
     const extensionFiles = fs.readdirSync(path.join(repoRoot, 'translations', 'extensions'))
         .filter(name => name.endsWith('.i18n.json'))
         .map(name => `translations/extensions/${name}`);
+    const ruleIndex = JSON.parse(fs.readFileSync(
+        path.join(repoRoot, 'translations', 'rules', 'index.json'),
+        'utf8',
+    ));
+    const ruleFiles = Object.values(ruleIndex)
+        .flat()
+        .map(relative => `translations/rules/${relative.replaceAll('\\', '/')}`);
     const expected = [
         'patch_cli.js',
         'patch_core.js',
-        'translations/patch_rules.json',
+        'rules_loader.js',
+        'translations/rules/index.json',
+        ...ruleFiles,
         '安装中文汉化.bat',
         '安装中文汉化.command',
         '恢复官方英文.bat',
@@ -717,9 +919,105 @@ test('release package contains only the script runtime allowlist', (t) => {
         ...extensionFiles,
     ].sort();
     assert.deepEqual(listFiles(extracted), expected);
+    assert.deepEqual(loadRuleSet(extracted).rules, loadRuleSet(repoRoot).rules);
+    assert.equal(listFiles(extracted).some(relative => relative === 'translations/patch_rules.json'), false);
     for (const filename of ['安装中文汉化.command', '恢复官方英文.command']) {
         assert.doesNotMatch(fs.readFileSync(path.join(extracted, filename), 'utf8'), /\r/);
     }
+});
+
+test('release package rejects legacy and unsafe indexed rule layouts', (t) => {
+    if (process.platform !== 'win32') {
+        t.skip('PowerShell release packaging is Windows-only');
+        return;
+    }
+    const sourceRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-release-layout-'));
+    t.after(() => fs.rmSync(sourceRoot, { recursive: true, force: true }));
+    const index = {
+        out_main: ['out_main/01-fixture.json'],
+        jetski_main: ['jetski_main/01-fixture.json'],
+        workbench: ['workbench/01-fixture.json'],
+        antigravity_extension: ['antigravity_extension/01-fixture.json'],
+    };
+    const files = {
+        'patch_core.js': '',
+        'patch_cli.js': '',
+        'rules_loader.js': '',
+        '安装中文汉化.bat': '',
+        '安装中文汉化.command': '',
+        '恢复官方英文.bat': '',
+        '恢复官方英文.command': '',
+        'translations/extensions/google.antigravity.i18n.json': '{}',
+        'translations/rules/index.json': JSON.stringify(index),
+        'translations/rules/out_main/01-fixture.json': JSON.stringify([['a', '甲']]),
+        'translations/rules/jetski_main/01-fixture.json': JSON.stringify([['b', '乙']]),
+        'translations/rules/workbench/01-fixture.json': JSON.stringify([['c', '丙']]),
+        'translations/rules/antigravity_extension/01-fixture.json': JSON.stringify([['d', '丁']]),
+    };
+    for (const [relative, content] of Object.entries(files)) {
+        const filepath = path.join(sourceRoot, relative);
+        fs.mkdirSync(path.dirname(filepath), { recursive: true });
+        fs.writeFileSync(filepath, content);
+    }
+    const run = () => spawnSync('powershell.exe', [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+        '-File', path.join(path.resolve(__dirname, '..'), 'scripts', 'package_release.ps1'),
+        '-SourceRoot', sourceRoot,
+        '-OutputPath', path.join(sourceRoot, 'candidate.zip'),
+    ], { encoding: 'utf8', windowsHide: true });
+    const candidate = path.join(sourceRoot, 'candidate.zip');
+    let result = run();
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    fs.unlinkSync(candidate);
+
+    fs.writeFileSync(path.join(sourceRoot, 'translations', 'patch_rules.json'), '{}');
+    result = run();
+    assert.notEqual(result.status, 0);
+    assert.equal(fs.existsSync(candidate), false);
+    fs.rmSync(path.join(sourceRoot, 'translations', 'patch_rules.json'));
+
+    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), {
+        ...index,
+        out_main: 'out_main/01-fixture.json',
+    });
+    result = run();
+    assert.notEqual(result.status, 0);
+    assert.equal(fs.existsSync(candidate), false);
+
+    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), {
+        ...index,
+        out_main: ['out_main/01-fixture.json', 'out_main/01-FIXTURE.json'],
+    });
+    result = run();
+    assert.notEqual(result.status, 0);
+    assert.equal(fs.existsSync(candidate), false);
+
+    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), {
+        ...index,
+        out_main: ['out_main/bad:name.json'],
+    });
+    result = run();
+    assert.notEqual(result.status, 0);
+    assert.equal(fs.existsSync(candidate), false);
+
+    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), index);
+    const linkedModule = path.join(sourceRoot, 'translations', 'rules', 'out_main');
+    const externalModule = path.join(sourceRoot, 'external-rules', 'out_main');
+    fs.mkdirSync(externalModule, { recursive: true });
+    fs.copyFileSync(
+        path.join(sourceRoot, 'translations', 'rules', 'out_main', '01-fixture.json'),
+        path.join(externalModule, '01-fixture.json'),
+    );
+    fs.rmSync(linkedModule, { recursive: true, force: true });
+    const junction = spawnSync('cmd.exe', ['/d', '/c', 'mklink', '/J', linkedModule, externalModule], {
+        encoding: 'utf8',
+        windowsHide: true,
+    });
+    assert.equal(junction.status, 0, `${junction.stdout}\n${junction.stderr}`);
+    result = run();
+    assert.notEqual(result.status, 0);
+    assert.equal(fs.existsSync(candidate), false);
+    fs.rmdirSync(linkedModule);
 });
 
 test('Windows batch wrappers select UTF-8 before launching the patch CLI', () => {
@@ -766,7 +1064,7 @@ test('package metadata is script-only and legacy delivery entrypoints are remove
 
 test('patch_rules dictionary maps support both singular and plural forms', () => {
     const repoRoot = path.resolve(__dirname, '..');
-    const rules = JSON.parse(fs.readFileSync(path.join(repoRoot, 'translations', 'patch_rules.json'), 'utf8'));
+    const rules = loadRuleSet(repoRoot).rules;
     const workbenchRulesStr = JSON.stringify(rules.workbench);
     const jetskiRulesStr = JSON.stringify(rules.jetski_main);
     const outRulesStr = JSON.stringify(rules.out_main);
@@ -785,7 +1083,7 @@ test('patch_rules dictionary maps support both singular and plural forms', () =>
 
 test('patch_rules includes interactive cards, shortcuts and artifact names', () => {
     const repoRoot = path.resolve(__dirname, '..');
-    const rules = JSON.parse(fs.readFileSync(path.join(repoRoot, 'translations', 'patch_rules.json'), 'utf8'));
+    const rules = loadRuleSet(repoRoot).rules;
     const workbenchRulesStr = JSON.stringify(rules.workbench);
     const outRulesStr = JSON.stringify(rules.out_main);
 
@@ -843,7 +1141,7 @@ test('applyPatch seamlessly upgrades and overwrites previously patched installat
     assert.ok(initialMainContent.includes('"设置"'));
 
     // 2. Update translation rules in the patch package
-    writeJson(path.join(fixture.packageDir, 'translations', 'patch_rules.json'), {
+    writeRuleSet(fixture.packageDir, {
         out_main: [['"Alpha settings"', '"全新设置"']],
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],

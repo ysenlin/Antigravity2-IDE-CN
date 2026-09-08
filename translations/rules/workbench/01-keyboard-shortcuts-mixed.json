@@ -1,0 +1,882 @@
+[
+    [
+        "\"Record Audio \"",
+        "\"录制语音 \""
+    ],
+    [
+        "\"AI may make mistakes. Double-check all generated code.\"",
+        "\"AI 可能会犯错。请仔细检查所有生成的代码。\""
+    ],
+    [
+        "prefix:\"Analyzed\"",
+        "prefix:\"已分析\""
+    ],
+    [
+        "f?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+        "f?\"正在分析任务日志\":\"已分析任务日志\""
+    ],
+    [
+        "prefix:f?\"Analyzing\":\"Analyzed\"",
+        "prefix:f?\"正在分析\":\"已分析\""
+    ],
+    [
+        "prefix:h?\"Analyzing\":\"Analyzed\"",
+        "prefix:h?\"正在分析\":\"已分析\""
+    ],
+    [
+        "children:`${i?\"Reading\":\"Read\"} terminal:`",
+        "children:`${i?\"正在读取\":\"已读取\"}终端：`"
+    ],
+    [
+        "i?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
+        "i?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
+    ],
+    [
+        "i?\"Creating\":n?\"Canceled creation of\":\"Created\"",
+        "i?\"正在创建\":n?\"已取消创建\":\"已创建\""
+    ],
+    [
+        "i?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
+        "i?\"正在删除\":n?\"已取消删除\":\"已删除\""
+    ],
+    [
+        "children:[t?\"Recording\":\"Processing\",\"...\"]",
+        "children:[t?\"录音中\":\"处理中\",\"...\"]"
+    ],
+    [
+        "s+=\" To continue using this model now, enable AI Credit overages.\"",
+        "s+=\" 若要立即继续使用此模型，请启用 AI 额度超限使用。\""
+    ],
+    [
+        "label:\"Always Proceed\",description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+        "label:\"始终运行\",description:\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
+    ],
+    [
+        "label:\"Always Ask\",description:\"Agent always asks for review.\"",
+        "label:\"始终询问\",description:\"智能体在运行前总是请求审查。\""
+    ],
+    [
+        "\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
+        "\"智能体从不请求审查。这使智能体的自主性最大化，但同时也存在智能体运行在不安全或被注入的交付件内容上的最高风险。\""
+    ],
+    [
+        "\"Agent always asks for review.\"",
+        "\"智能体始终会请求审查。\""
+    ],
+    [
+        "{label:\"Always Proceed\",value:",
+        "{label:\"始终运行\",value:"
+    ],
+    [
+        "{label:\"Request Review\",value:",
+        "{label:\"请求审查\",value:"
+    ],
+    [
+        "{label:\"Agent Decides\",value:",
+        "{label:\"智能体决定\",value:"
+    ],
+    [
+        "Always auto-execute commands unless they are in your deny list. This also allows Agent to auto-execute Browser controls.",
+        "除拒绝清单外，始终自动执行终端命令。这还允许智能体自动执行浏览器控件操作。"
+    ],
+    [
+        "Never auto-execute commands unless they are in your allow list.",
+        "除非命令在您的允许清单中，否则绝不自动执行。"
+    ],
+    [
+        "Trust the agent to do tasks end-to-end",
+        "信任智能体并端到端完成任务"
+    ],
+    [
+        "Assist the agent to complete tasks",
+        "协助智能体完成任务"
+    ],
+    [
+        "Collaborate with the agent to complete tasks",
+        "与智能体协作以完成任务"
+    ],
+    [
+        "Always Proceed - Trust the agent to do tasks end-to-end",
+        "始终运行 - 信任智能体并端到端完成任务"
+    ],
+    [
+        "Agent Decides - Assist the agent to complete tasks",
+        "智能体决定 - 协助智能体完成任务"
+    ],
+    [
+        "Request Review - Collaborate with the agent to complete tasks",
+        "请求审查 - 与智能体协作以完成任务"
+    ],
+    [
+        "Always Proceed - Agent never asks for confirmation before executing terminal commands (except those in the Deny List)",
+        "始终运行 - 智能体在执行终端命令前从不请求确认（拒绝清单中的命令除外）"
+    ],
+    [
+        "Request Review - Agent always asks for confirmation before executing terminal commands (except those in the Allow List)",
+        "请求审查 - 智能体在执行终端命令前总是请求确认（允许清单中的命令除外）"
+    ],
+    [
+        "\"Open {0} User Settings\"",
+        "\"打开 {0} 用户设置\""
+    ],
+    [
+        "label:\"Open Agent on Reload\"",
+        "label:\"重新加载时打开代理\""
+    ],
+    [
+        "description:[\"Open Agent panel on window reload\"]",
+        "description:[\"窗口重新加载时自动打开代理面板。\"]"
+    ],
+    [
+        "description:\"When enabled, the agent will be able to access past conversations to inform its responses.\"",
+        "description:\"启用后，智能体将能够访问历史会话以辅助生成响应。\""
+    ],
+    [
+        "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background.\"",
+        "description:\"启用后，智能体将能够访问其知识库以辅助生成响应，并在后台自动生成知识库条目。\""
+    ],
+    [
+        "options:[{label:\"Slow\",value:",
+        "options:[{label:\"慢\",value:"
+    ],
+    [
+        "},{label:\"Fast\",value:",
+        "},{label:\"快\",value:"
+    ],
+    [
+        "label:\"Tab Speed\"",
+        "label:\"Tab 补全速度\""
+    ],
+    [
+        "description:[\"Set the speed of tab suggestions\"]",
+        "description:[\"设置 Tab 智能建议的生成速度。\"]"
+    ],
+    [
+        "label:\"Tab to Import\"",
+        "label:\"Tab 导入依赖\""
+    ],
+    [
+        "description:[\"Quickly add and update imports with a tab keypress.\"]",
+        "description:[\"按 Tab 键可快速添加并更新导入。\"]"
+    ],
+    [
+        "children:\"Antigravity would like to use the browser.\"",
+        "children:\"反重力智能编程\""
+    ],
+    [
+        "title:\"Open Command Center Default\"",
+        "title:\"控制中心\""
+    ],
+    [
+        "title:\"Command Center\"",
+        "title:\"控制中心\""
+    ],
+    [
+        "children:\"Setup\"",
+        "children:\"初始设置\""
+    ],
+    [
+        "title:\"Agent-driven development\"",
+        "title:\"智能体驱动开发\""
+    ],
+    [
+        "\"Select workspace...\"",
+        "\"选择工作区\""
+    ],
+    [
+        "\"Select workspace to send message\"",
+        "\"选择工作区\""
+    ],
+    [
+        "label:\"Open Workspace Selector\"",
+        "label:\"打开工作区选择器\""
+    ],
+    [
+        "title:\"Conversations\"",
+        "title:\"会话列表\""
+    ],
+    [
+        "label:\"New Conversation\"",
+        "label:\"新建对话\""
+    ],
+    [
+        "\"New Conversation\"",
+        "\"新建对话\""
+    ],
+    [
+        "children:\"New Conversation\"",
+        "children:\"新建对话\""
+    ],
+    [
+        "text:\"New Conversation\"",
+        "text:\"新建对话\""
+    ],
+    [
+        "label:\"Delete Conversation\"",
+        "label:\"删除对话\""
+    ],
+    [
+        "children:\"Delete Conversation\"",
+        "children:\"删除对话\""
+    ],
+    [
+        "title:\"Background Tasks\"",
+        "title:\"后台任务\""
+    ],
+    [
+        "label:\"Toggle Sidebar\"",
+        "label:\"切换侧边栏\""
+    ],
+    [
+        "children:\"Toggle Sidebar\"",
+        "children:\"切换侧边栏\""
+    ],
+    [
+        "label:\"Open Folder\"",
+        "label:\"打开文件夹\""
+    ],
+    [
+        "tooltip:()=>`Terminal (${i})`",
+        "tooltip:()=>`终端（${i}）`"
+    ],
+    [
+        "n=`Artifacts (${i.length} Files for Conversation)`",
+        "n=`交付件（${i.length} 个对话文件）`"
+    ],
+    [
+        "children:\"Past Conversations\"",
+        "children:\"历史对话\""
+    ],
+    [
+        "children:\"Additional Options\"",
+        "children:\"更多选项\""
+    ],
+    [
+        "label:\"Customization\"",
+        "label:\"个性化定制\""
+    ],
+    [
+        "label:\"Download Diagnostics\"",
+        "label:\"下载诊断信息\""
+    ],
+    [
+        "label:\"Export\"",
+        "label:\"导出\""
+    ],
+    [
+        "children:\"Close Agent View\"",
+        "children:\"关闭智能体视图\""
+    ],
+    [
+        "children:s?\"Auto-proceeded with\":\"Proceeded with\"",
+        "children:s?\"自动执行\":\"已执行\""
+    ],
+    [
+        "children:\"Review\"",
+        "children:\"评审\""
+    ],
+    [
+        "children:\"No file changes\"",
+        "children:\"无文件变更\""
+    ],
+    [
+        "description:\"Google Data Cloud for your intelligent IDE.\"",
+        "description:\"适用于智能 IDE 的 Google Data Cloud。\""
+    ],
+    [
+        "label:\"About\"",
+        "label:\"关于\""
+    ],
+    [
+        "label:\"Check for Updates\"",
+        "label:\"检查更新\""
+    ],
+    [
+        "\"Check for Updates...\"",
+        "\"检查更新\""
+    ],
+    [
+        "children:\"License:\"",
+        "children:\"许可证\""
+    ],
+    [
+        "label:\"Scheduled Tasks\"",
+        "label:\"计划任务\""
+    ],
+    [
+        "label:\"Create Project\"",
+        "label:\"创建项目\""
+    ],
+    [
+        "label:\"Open Command Palette\"",
+        "label:\"打开命令面板\""
+    ],
+    [
+        "label:\"Command Palette\"",
+        "label:\"命令面板\""
+    ],
+    [
+        "label:\"Minimize\"",
+        "label:\"最小化\""
+    ],
+    [
+        "label:\"Maximize\"",
+        "label:\"最大化\""
+    ],
+    [
+        "label:\"Zoom In\"",
+        "label:\"放大\""
+    ],
+    [
+        "label:\"Zoom Out\"",
+        "label:\"缩小\""
+    ],
+    [
+        "label:\"Reset Zoom\"",
+        "label:\"重置缩放\""
+    ],
+    [
+        "\"Toggle Developer Tools\"",
+        "\"切换开发者工具\""
+    ],
+    [
+        "label:\"Close Tab\"",
+        "label:\"关闭标签页\""
+    ],
+    [
+        "label:\"Open Conversation History\"",
+        "label:\"打开会话历史\""
+    ],
+    [
+        "label:\"Open Keyboard Shortcuts\"",
+        "label:\"打开键盘快捷键\""
+    ],
+    [
+        "\"Open Keyboard Shortcuts\"",
+        "\"打开键盘快捷键\""
+    ],
+    [
+        "\"Open Keyboard Shortcuts (JSON)\"",
+        "\"打开键盘快捷键\""
+    ],
+    [
+        "label:\"Copy conversation markdown\"",
+        "label:\"复制会话 Markdown\""
+    ],
+    [
+        "title:\"Projects\"",
+        "title:\"项目列表\""
+    ],
+    [
+        "children:\"Projects\"",
+        "children:\"项目列表\""
+    ],
+    [
+        "children:\"No items found\"",
+        "children:\"未找到项\""
+    ],
+    [
+        "children:\"No matching results\"",
+        "children:\"没有匹配的结果\""
+    ],
+    [
+        "children:\"Something went wrong!\"",
+        "children:\"出错了！\""
+    ],
+    [
+        "children:\"Something went wrong\"",
+        "children:\"出错了\""
+    ],
+    [
+        "children:\"Confirmation required to execute this step\"",
+        "children:\"确认\""
+    ],
+    [
+        "children:\"Try Again\"",
+        "children:\"重试\""
+    ],
+    [
+        "children:\"Dismiss\"",
+        "children:\"忽略\""
+    ],
+    [
+        "label:\"Toggle Fullscreen\"",
+        "label:\"切换全屏\""
+    ],
+    [
+        "children:\"Learn more\"",
+        "children:\"了解更多\""
+    ],
+    [
+        "children:\"Learn more.\"",
+        "children:\"了解更多\""
+    ],
+    [
+        "children:\"Proceed\"",
+        "children:\"继续\""
+    ],
+    [
+        "children:\"Always Proceed\"",
+        "children:\"继续\""
+    ],
+    [
+        "children:\"Approve\"",
+        "children:\"批准\""
+    ],
+    [
+        "children:\"Reject all\"",
+        "children:\"全部驳回\""
+    ],
+    [
+        "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
+        "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
+    ],
+    [
+        "label:\"Go Back\"",
+        "label:\"后退\""
+    ],
+    [
+        "children:\"Go Back\"",
+        "children:\"后退\""
+    ],
+    [
+        "description:\"Terminal point\"",
+        "description:\"终端\""
+    ],
+    [
+        "label:\"Toggle Editor\"",
+        "label:\"切换编辑器\""
+    ],
+    [
+        "children:\"Output:\"",
+        "children:\"输出：\""
+    ],
+    [
+        "title:\"Files Changed\"",
+        "title:\"文件已更改\""
+    ],
+    [
+        "label:\"Code Search\"",
+        "label:\"代码搜索\""
+    ],
+    [
+        "tooltip:\"Code Search\"",
+        "tooltip:\"代码搜索\""
+    ],
+    [
+        "children:\"Artifacts are created when the agent performs more complex, longer running tasks while in Planning mode.\"",
+        "children:\"在规划模式下，智能体执行更复杂、耗时更长的任务时会创建交付件。\""
+    ],
+    [
+        "title:\"Artifacts\"",
+        "title:\"交付件列表(Artifacts)\""
+    ],
+    [
+        "title:\"Action required\"",
+        "title:\"需要操作\""
+    ],
+    [
+        "label:\"Blocked on Your Input\"",
+        "label:\"等待您的输入\""
+    ],
+    [
+        "description:\"Encountered an error\"",
+        "description:\"遇到错误\""
+    ],
+    [
+        "children:\"Error Details:\"",
+        "children:\"错误详情\""
+    ],
+    [
+        "children:\"An error was thrown.\"",
+        "children:\"抛出了一个错误。\""
+    ],
+    [
+        "\"Failed to load image frame\"",
+        "\"加载图片失败\""
+    ],
+    [
+        "children:\"Failed to load image\"",
+        "children:\"加载图片失败\""
+    ],
+    [
+        "\"Failed to load image\"",
+        "\"加载图片失败\""
+    ],
+    [
+        "label:\"Getting scripts...\"",
+        "label:\"正在获取脚本...\""
+    ],
+    [
+        "children:\"Review Changes\"",
+        "children:\"审查更改\""
+    ],
+    [
+        "children:\"Build with Google\"",
+        "children:\"基于 Google 构建\""
+    ],
+    [
+        "description:\"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222).\"",
+        "description:\"Chrome DevTools Protocol 远程调试端口号。留空则使用默认值（9222）。\""
+    ],
+    [
+        "children:\"Security Notice & Data Use\"",
+        "children:\"安全告示与数据使用\""
+    ],
+    [
+        "children:\"AI coding agents are known to have certain security limitations. Users should be aware of potential risks, including data exfiltration and possible code execution. Avoid processing highly sensitive data and verify all the actions taken by the agent.\"",
+        "children:\"已知的 AI 编程智能体存在某些安全局限。用户应当意识到潜在的风险，包括数据外泄和可能的代码执行。请避免处理高度敏感的数据，并验证智能体所采取的所有操作。\""
+    ],
+    [
+        "\"Yes, I agree to help improve \"",
+        "\"是的，我同意协助改进 \""
+    ],
+    [
+        "Google Privacy Policy",
+        "Google 隐私政策"
+    ],
+    [
+        "children:\"Google Privacy Policy\"",
+        "children:\"Google 隐私政策\""
+    ],
+    [
+        "\". I understand I can choose to opt out later whenever I want via my settings.\"",
+        "\"。我理解我随时可以根据需要通过设置选择退出。\""
+    ],
+    [
+        "description:\"Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more.\"",
+        "description:\"一种用于生成流程图、思维导图、时序图、类图、甘特图、Git 图等的类 Markdown 语法。\""
+    ],
+    [
+        "\"Success, Continuing...\"",
+        "\"登录成功，正在跳转...\""
+    ],
+    [
+        "children:\"Use Google Cloud project instead\"",
+        "children:\"改用 Google Cloud 项目\""
+    ],
+    [
+        "\"Awaiting Authentication...\"",
+        "\"正在等待身份验证...\""
+    ],
+    [
+        "\"Continue with Google\"",
+        "\"通过 Google 继续\""
+    ],
+    [
+        "\"Yes, allow this time\"",
+        "\"是，仅允许本次执行\""
+    ],
+    [
+        "\"Yes, and always allow in this workspace\"",
+        "\"是，且始终允许在此工作区中执行\""
+    ],
+    [
+        "\"Yes, and always allow\"",
+        "\"是，且始终允许\""
+    ],
+    [
+        "label:\"Open Settings\"",
+        "label:\"打开设置\""
+    ],
+    [
+        "children:\"There was an unexpected issue setting up your account.\"",
+        "children:\"设置您的账号时遇到了意外问题。\""
+    ],
+    [
+        "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+        "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+    ],
+    [
+        "children:n?a:\"Verify\"",
+        "children:n?a:\"验证\""
+    ],
+    [
+        "children:n?\"Continue with different account\":\"Sign in again\"",
+        "children:n?\"使用其他账号继续\":\"重新登录\""
+    ],
+    [
+        "children:\"Continue with different account\"",
+        "children:\"使用其他账号继续\""
+    ],
+    [
+        "\"Continue with different account\"",
+        "\"使用其他账号继续\""
+    ],
+    [
+        "children:\"Having trouble? Let us know\"",
+        "children:\"遇到问题？告诉我们\""
+    ],
+    [
+        "\"No conversations yet\"",
+        "\"暂无会话\""
+    ],
+    [
+        "children:\"No models available\"",
+        "children:\"没有可用的模型\""
+    ],
+    [
+        "\"No models available\"",
+        "\"没有可用的模型\""
+    ],
+    [
+        "\"Auth and Billing\"",
+        "\"身份验证与计费\""
+    ],
+    [
+        "\"General Feedback\"",
+        "\"常规反馈\""
+    ],
+    [
+        "\"Please describe the issue in detail. The more actionable your feedback, the quicker our team can address your request. Some helpful information includes:\"",
+        "\"请详细描述您遇到的问题。您的反馈越具体，我们的团队就能越快处理您的请求。一些有帮助的信息包括：\""
+    ],
+    [
+        "children:\"Steps to reproduce the issue\"",
+        "children:\"重现问题的步骤\""
+    ],
+    [
+        "children:\"Any error messages\"",
+        "children:\"任何错误信息\""
+    ],
+    [
+        "children:\"Any error messages seen when trying to log in\"",
+        "children:\"任何错误信息\""
+    ],
+    [
+        "children:\"Any relevant information\"",
+        "children:\"任何相关信息\""
+    ],
+    [
+        "children:\"to navigate\"",
+        "children:\"进行导航\""
+    ],
+    [
+        "children:\"to select\"",
+        "children:\"进行选择\""
+    ],
+    [
+        "children:\"Add Folder\"",
+        "children:\"添加文件夹\""
+    ],
+    [
+        "children:\"Display Options\"",
+        "children:\"显示选项\""
+    ],
+    [
+        "title:\"Project Settings\"",
+        "title:\"项目设置\""
+    ],
+    [
+        "placeholder:\"Search conversations...\"",
+        "placeholder:\"搜索会话...\""
+    ],
+    [
+        "children:\"Daily\"",
+        "children:\"每天\""
+    ],
+    [
+        "label:\"Daily\"",
+        "label:\"每天\""
+    ],
+    [
+        "title:\"New Worktree\"",
+        "title:\"新建工作区树\""
+    ],
+    [
+        "\"Worktrees are available for Git repositories\"",
+        "\"工作区树仅适用于 Git 仓库\""
+    ],
+    [
+        "children:\"No Project\"",
+        "children:\"无项目\""
+    ],
+    [
+        "children:\"Add Context\"",
+        "children:\"添加上下文\""
+    ],
+    [
+        "title:\"Add Context to Agent\"",
+        "title:\"添加上下文\""
+    ],
+    [
+        "label:\"Mentions\"",
+        "label:\"提及\""
+    ],
+    [
+        "\"Loading MCP servers...\"",
+        "\"正在加载 MCP 服务器...\""
+    ],
+    [
+        "children:\"No resources available\"",
+        "children:\"无可用的资源\""
+    ],
+    [
+        "title:\"MCP Servers\"",
+        "title:\"MCP 服务器\""
+    ],
+    [
+        "label:\"MCP Servers\"",
+        "label:\"MCP 服务器\""
+    ],
+    [
+        "children:\"MCP Servers Disabled\"",
+        "children:\"MCP 服务器已禁用\""
+    ],
+    [
+        "children:\"Manage MCP Servers\"",
+        "children:\"管理 MCP 服务器\""
+    ],
+    [
+        "children:\"Knowledge Generation\"",
+        "children:\"知识生成\""
+    ],
+    [
+        "label:\"Knowledge\"",
+        "label:\"知识库\""
+    ],
+    [
+        "children:\"Loading conversation...\"",
+        "children:\"正在加载对话...\""
+    ],
+    [
+        "children:\"Failed to load conversation\"",
+        "children:\"加载对话失败\""
+    ],
+    [
+        "label:\"Conversation History\"",
+        "label:\"对话历史\""
+    ],
+    [
+        "children:\"Conversation History\"",
+        "children:\"对话历史\""
+    ],
+    [
+        "text:\"Conversation History\"",
+        "text:\"对话历史\""
+    ],
+    [
+        "children:\"Loading skills...\"",
+        "children:\"正在加载技能...\""
+    ],
+    [
+        "children:\"No message prompts available\"",
+        "children:\"无消息提示可用\""
+    ],
+    [
+        "title:\"Advanced\"",
+        "title:\"高级\""
+    ],
+    [
+        "children:\"Models Tab\"",
+        "children:\"模型选项卡\""
+    ],
+    [
+        "children:\"Select Model\"",
+        "children:\"选择模型\""
+    ],
+    [
+        "title:\"Select Model to Send Message\"",
+        "title:\"选择模型\""
+    ],
+    [
+        "label:\"Select Model\"",
+        "label:\"选择模型\""
+    ],
+    [
+        "children:\"Chat Model Metadata\"",
+        "children:\"聊天模型元数据\""
+    ],
+    [
+        "children:\"Max Tokens\"",
+        "children:\"最大 Token 数\""
+    ],
+    [
+        "label:\"Strict Mode\"",
+        "label:\"严格模式\""
+    ],
+    [
+        "title:\"Strict Mode\"",
+        "title:\"严格模式\""
+    ],
+    [
+        "children:\"Always Ask\"",
+        "children:\"总是询问\""
+    ],
+    [
+        "label:\"Always Allow\"",
+        "label:\"始终允许\""
+    ],
+    [
+        "description:\"Agent will always ask for your permission before running terminal commands locally and will always request for a review when making changes.\"",
+        "description:\"智能体在本地运行终端命令前总是会征求您的许可，并且在进行更改时总是会请求审查。\""
+    ],
+    [
+        "label:\"Allow List Terminal Commands\"",
+        "label:\"终端命令白名单\""
+    ],
+    [
+        "label:\"Deny List Terminal Commands\"",
+        "label:\"终端命令黑名单\""
+    ],
+    [
+        "label:\"Enable Browser Tools\"",
+        "label:\"启用浏览器工具\""
+    ],
+    [
+        "label:\"Enable Terminal Sandbox\"",
+        "label:\"启用终端沙箱\""
+    ],
+    [
+        "children:\"Terminal execution policy\"",
+        "children:\"终端执行策略\""
+    ],
+    [
+        "label:\"Browser Javascript Execution Policy\"",
+        "label:\"浏览器 JS 执行策略\""
+    ],
+    [
+        "label:\"Always run\"",
+        "label:\"始终运行\""
+    ],
+    [
+        "label:\"Ask every time\"",
+        "label:\"每次都询问\""
+    ],
+    [
+        "label:\"Ask first\"",
+        "label:\"先询问\""
+    ],
+    [
+        "label:\"Allow Once\"",
+        "label:\"允许一次\""
+    ],
+    [
+        "label:\"Deny\"",
+        "label:\"拒绝\""
+    ],
+    [
+        "children:\"Deny\"",
+        "children:\"拒绝\""
+    ],
+    [
+        "children:\"Actual behavior\"",
+        "children:\"实际行为\""
+    ],
+    [
+        "children:\"Expected behavior\"",
+        "children:\"预期行为\""
+    ],
+    [
+        "description:\"Priority action\"",
+        "description:\"优先级操作\""
+    ],
+    [
+        "\"Keyboard Shortcuts Reference\"",
+        "\"键盘快捷键\""
+    ],
+    [
+        "\"Open Default Keyboard Shortcuts (JSON)\"",
+        "\"键盘快捷键\""
+    ]
+]

@@ -22,7 +22,9 @@ BUNDLES = (
     if INSTALL_APP
     else {}
 )
-RULES_PATH = Path("translations/patch_rules.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RULES_ROOT = PROJECT_ROOT / "translations" / "rules"
+RULES_INDEX_PATH = RULES_ROOT / "index.json"
 EXTENSION_TRANSLATIONS = Path("translations/extensions/google.antigravity.i18n.json")
 ANTIGRAVITY_MANIFEST = (
     INSTALL_APP / "extensions/antigravity/package.json" if INSTALL_APP else None
@@ -34,8 +36,20 @@ BACKUP_FILES = (
 )
 
 
+def load_rule_index():
+    return json.loads(RULES_INDEX_PATH.read_text(encoding="utf-8"))
+
+
 def load_rules():
-    return json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    index = load_rule_index()
+    return {
+        module: [
+            pair
+            for shard_rel in shard_paths
+            for pair in json.loads((RULES_ROOT / shard_rel).read_text(encoding="utf-8"))
+        ]
+        for module, shard_paths in index.items()
+    }
 
 
 def flatten_translation(document):
@@ -76,6 +90,23 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rules = load_rules()
+
+    def test_index_reassembles_ordered_shards_without_legacy_aggregate(self):
+        index = load_rule_index()
+        self.assertEqual(set(index), set(BUNDLE_RELS))
+        self.assertFalse((PROJECT_ROOT / "translations" / "patch_rules.json").exists())
+        for module, shard_paths in index.items():
+            self.assertTrue(shard_paths, module)
+            self.assertEqual(len(shard_paths), len(set(shard_paths)), module)
+            recomposed = []
+            for shard_rel in shard_paths:
+                shard_path = RULES_ROOT / shard_rel
+                self.assertTrue(shard_path.is_file(), shard_rel)
+                shard = json.loads(shard_path.read_text(encoding="utf-8"))
+                self.assertIsInstance(shard, list, shard_rel)
+                self.assertTrue(shard, shard_rel)
+                recomposed.extend(shard)
+            self.assertEqual(recomposed, self.rules[module], module)
 
     def test_current_user_visible_gap_seams_are_covered(self):
         expected_fragments = (

@@ -1,0 +1,802 @@
+[
+    [
+        "description:\"URLs the agent can read or open in the browser.\"",
+        "description:\"智能体可以读取或在浏览器中打开的 URL。\""
+    ],
+    [
+        "description:\"URLs the agent can actuate on using the browser.\"",
+        "description:\"智能体可以通过浏览器执行操作的 URL。\""
+    ],
+    [
+        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:I=>I",
+        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:I=>({allow:\"允许\",ask:\"询问\",deny:\"拒绝\"})[I]"
+    ],
+    [
+        "label:\"Allow List Terminal Commands\"",
+        "label:\"终端命令允许列表\""
+    ],
+    [
+        "description:\"Agent auto-executes commands matched by an allow list entry.\"",
+        "description:\"智能体会自动执行与允许列表条目匹配的命令。\""
+    ],
+    [
+        "\" For Unix shells, an allow list entry matches a command if its space-separated tokens form a prefix of the command's tokens. For PowerShell, the entry tokens may match any contiguous subsequence of the command tokens.\"",
+        "\" 对于 Unix Shell，当允许列表条目的空格分隔词元构成命令词元的前缀时即视为匹配。对于 PowerShell，条目词元可以匹配命令词元中的任意连续子序列。\""
+    ],
+    [
+        "label:\"Deny List Terminal Commands\"",
+        "label:\"终端命令拒绝列表\""
+    ],
+    [
+        "description:\"Agent asks for permission before executing commands matched by a deny list entry.\"",
+        "description:\"执行与拒绝列表条目匹配的命令前，智能体会请求您的许可。\""
+    ],
+    [
+        "\" The deny list follows the same matching rules as the allow list and takes precedence over the allow list.\"",
+        "\" 拒绝列表遵循与允许列表相同的匹配规则，并且优先级高于允许列表。\""
+    ],
+    [
+        "children:\"Add\"",
+        "children:\"添加\""
+    ],
+    [
+        "children:\"Agent security mode\"",
+        "children:\"智能体安全模式\""
+    ],
+    [
+        "children:\"Full access\"",
+        "children:\"完全访问\""
+    ],
+    [
+        "children:\"Agents have full access to your machine and external resources.\"",
+        "children:\"智能体可以完全访问您的计算机和外部资源。\""
+    ],
+    [
+        "children:\"Sandboxed\"",
+        "children:\"沙箱模式\""
+    ],
+    [
+        "children:\"Agents run in a secure sandbox that restricts access to external resources outside of your trusted folders.\"",
+        "children:\"智能体在安全沙箱中运行，仅能访问受信任文件夹内的资源，并限制访问外部资源。\""
+    ],
+    [
+        "children:\"Strict\"",
+        "children:\"严格模式\""
+    ],
+    [
+        "children:\"Terminal commands always require review and the agent cannot access files outside of its given workspaces.\"",
+        "children:\"终端命令始终需要审查，并且智能体无法访问指定工作区之外的文件。\""
+    ],
+    [
+        "children:[\"Settings - \",e]",
+        "children:[\"设置 - \",({\"Permissions\":\"操作权限\",\"Customizations\":\"个性化定制\",\"Editor\":\"编辑器\",\"Account\":\"账户信息\",\"Models\":\"模型\",\"Appearance\":\"外观设置\",\"Notifications\":\"通知设置\",\"Browser\":\"浏览器\",\"Tab\":\"Tab 智能补全\",\"App\":\"通用\",\"Best of N\":\"最佳 N\",\"Shortcuts\":\"快捷键\",\"提供反馈\":\"提供反馈\",\"Google Drive\":\"Google 云端硬盘\"}[e]||e)]"
+    ],
+    [
+        "title:\"Account\"",
+        "title:\"账户信息\""
+    ],
+    [
+        "title:\"General\"",
+        "title:\"通用\""
+    ],
+    [
+        "label:\"Enable Telemetry\"",
+        "label:\"启用遥测\""
+    ],
+    [
+        "description:`When toggled on, ${r.product.nameShort} collects usage data to help Google enhance performance and features.`",
+        "description:`开启后，${r.product.nameShort} 将收集使用数据，帮助 Google 改进性能和功能。`"
+    ],
+    [
+        "description:`Receive product updates, tips, and promotions from Google ${r.product.nameShort} via email.`",
+        "description:`通过电子邮件接收 Google ${r.product.nameShort} 的产品更新、提示和推广信息。`"
+    ],
+    [
+        "description:G,rightElement:n.userTier?.upgradeSubscriptionUri",
+        "description:typeof _agZhModelText===\"function\"?_agZhModelText(G):G,rightElement:n.userTier?.upgradeSubscriptionUri"
+    ],
+    [
+        "children:n.userTier?.upgradeButtonText||\"Upgrade\"",
+        "children:_agZhModelText(n.userTier?.upgradeButtonText||\"Upgrade\")"
+    ],
+    [
+        "label:\"Email\"",
+        "label:\"电子邮箱\""
+    ],
+    [
+        "children:r.userTier.upgradeButtonText||\"Upgrade\"",
+        "children:_agZhModelText(r.userTier.upgradeButtonText||\"Upgrade\")"
+    ],
+    [
+        "children:\"Model\"",
+        "children:\"模型\""
+    ],
+    [
+        "children:\"Sign Out\"",
+        "children:\"退出登录\""
+    ],
+    [
+        "children:\"History\"",
+        "children:\"历史记录\""
+    ],
+    [
+        "label:\"Conversation History\"",
+        "label:\"对话历史\""
+    ],
+    [
+        "description:\"When enabled, the agent will be able to access past conversations to inform its responses.\"",
+        "description:\"启用后，智能体可以访问历史对话，以辅助生成响应。\""
+    ],
+    [
+        "label:\"Knowledge\"",
+        "label:\"知识库\""
+    ],
+    [
+        "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background.\"",
+        "description:\"启用后，智能体可以访问知识库以辅助生成响应，并在后台自动生成知识条目。\""
+    ],
+    [
+        "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background. Disabling this will prevent the agent from accessing existing knowledge items, but will not delete them.\"",
+        "description:\"启用后，智能体可以访问知识库以辅助生成响应，并在后台自动生成知识条目。禁用后将无法访问现有知识条目，但不会删除它们。\""
+    ],
+    [
+        "label:\"Open Agent on Reload\"",
+        "label:\"重新加载时打开智能体\""
+    ],
+    [
+        "description:\"Open Agent panel on window reload\"",
+        "description:\"窗口重新加载时打开智能体面板。\""
+    ],
+    [
+        "label:\"Enable Sounds for Agent\"",
+        "label:\"启用智能体声音提示\""
+    ],
+    [
+        "label:\"Auto-Expand Changes Overview\"",
+        "label:\"自动展开变更概览\""
+    ],
+    [
+        "description:\"When enabled, the Changes Overview toolbar will automatically expand when Agent finishes generating a response.\"",
+        "description:\"启用后，当智能体完成响应生成时，变更概览工具栏将自动展开。\""
+    ],
+    [
+        "label:\"[Dev] GCP Project ID\"",
+        "label:\"[开发] GCP 项目 ID\""
+    ],
+    [
+        "description:\"GCP Project ID for enterprise features.\"",
+        "description:\"用于企业功能的 GCP 项目 ID。\""
+    ],
+    [
+        "title:\"Notifications\"",
+        "title:\"通知设置\""
+    ],
+    [
+        "description:\"Manage your notification preferences.\"",
+        "description:\"管理您的通知偏好设置。\""
+    ],
+    [
+        "tooltip:()=>`Terminal (${r})`",
+        "tooltip:()=>`终端（${r}）`"
+    ],
+    [
+        "n=`Artifacts (${r.length} Files for Conversation)`",
+        "n=`交付件（${r.length} 个对话文件）`"
+    ],
+    [
+        "children:i?\"Auto-proceeded with\":\"Proceeded with\"",
+        "children:i?\"自动执行\":\"已执行\""
+    ],
+    [
+        "children:\"Review\"",
+        "children:\"审查\""
+    ],
+    [
+        "children:\"No file changes\"",
+        "children:\"无文件变更\""
+    ],
+    [
+        "description:\"Show suggestions when typing in the editor\"",
+        "description:\"在编辑器中键入时显示智能建议。\""
+    ],
+    [
+        "description:\"Set the speed of tab suggestions\"",
+        "description:\"设置 Tab 智能建议的速度。\""
+    ],
+    [
+        "description:\"Quickly add and update imports with a tab keypress.\"",
+        "description:\"通过 Tab 键快速添加和更新导入。\""
+    ],
+    [
+        "description:\"Predict the location of your next edit and navigates you there with a tab keypress.\"",
+        "description:\"预测您下一次编辑的位置，并按 Tab 键导航至该处。\""
+    ],
+    [
+        "children:\"General\"",
+        "children:\"通用\""
+    ],
+    [
+        "children:\"Workspaces\"",
+        "children:\"工作区列表\""
+    ],
+    [
+        "children:\"Projects\"",
+        "children:\"项目列表\""
+    ],
+    [
+        "children:\"Show all\"",
+        "children:\"显示全部\""
+    ],
+    [
+        "title:\"Suggestions\"",
+        "title:\"智能建议\""
+    ],
+    [
+        "label:\"Suggestions in Editor\"",
+        "label:\"编辑器中的智能建议\""
+    ],
+    [
+        "label:\"Tab Speed\"",
+        "label:\"Tab 补全速度\""
+    ],
+    [
+        "label:\"Highlight After Accept\"",
+        "label:\"接受后高亮新文本\""
+    ],
+    [
+        "description:\"Highlight newly inserted text after accepting a Tab completion.\"",
+        "description:\"接受 Tab 自动补全后，高亮显示新插入的文本。\""
+    ],
+    [
+        "label:\"Tab to Import\"",
+        "label:\"Tab 导入依赖\""
+    ],
+    [
+        "title:\"Navigation\"",
+        "title:\"快捷导航\""
+    ],
+    [
+        "label:\"Tab to Jump\"",
+        "label:\"Tab 智能跳转\""
+    ],
+    [
+        "title:\"Context\"",
+        "title:\"上下文感知\""
+    ],
+    [
+        "label:\"Tab Gitignore Access\"",
+        "label:\"Tab 访问 Gitignore 文件\""
+    ],
+    [
+        "description:\"Allow Tab to view and edit the files in .gitignore. Use with caution if your .gitignore lists files containing credentials, secrets, or other sensitive information.\"",
+        "description:\"允许 Tab 补全查看和编辑 .gitignore 中的文件。如果您的 .gitignore 中列出了包含凭据、密钥或其他敏感信息的文件，请谨慎开启。\""
+    ],
+    [
+        "label:\"Marketplace Item URL\"",
+        "label:\"市场项目 URL\""
+    ],
+    [
+        "description:`Changes the base URL on each extension page. You must restart ${t.nameShort} to use the new marketplace after changing this value.`",
+        "description:`修改插件主页的基础服务 URL。修改此值后必须重启 ${t.nameShort} 才能使用新市场。`"
+    ],
+    [
+        "label:\"Marketplace Gallery URL\"",
+        "label:\"插件市场检索接口\""
+    ],
+    [
+        "description:`Changes the base URL for marketplace search results. You must restart ${t.nameShort} to use the new marketplace after changing this value.`",
+        "description:`修改插件市场检索结果的基础服务 URL。修改此值后必须重启 ${t.nameShort} 才能使用新市场。`"
+    ],
+    [
+        "description:\"Configure editor-specific behaviors and shortcuts.\"",
+        "description:\"配置编辑器专属行为和快捷键。\""
+    ],
+    [
+        "title:\"Selection Actions\"",
+        "title:\"选区快捷操作\""
+    ],
+    [
+        "label:\"Show Selection Actions\"",
+        "label:\"选中文本显示快捷操作\""
+    ],
+    [
+        "description:'Show \"Edit\" and \"Chat\" buttons when selecting text in the editor.'",
+        "description:\"在编辑器中选择文本时，显示“编辑”和“聊天”悬浮操作按钮。\""
+    ],
+    [
+        "\"Configure the browser subagent. It requires\"",
+        "\"配置浏览器子代理。它要求系统已安装\""
+    ],
+    [
+        "\"to be installed.\"",
+        "\"。\""
+    ],
+    [
+        "label:\"Enable Browser Tools\"",
+        "label:\"启用浏览器辅助工具\""
+    ],
+    [
+        "description:\"When enabled, Agent can use browser tools to open URLs, read web pages, and interact with browser content. This allows the Agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.\"",
+        "description:\"启用后，智能体将能够使用浏览器工具打开 URL、读取网页并与网页内容交互。这使得智能体能够访问验证的必要（且通常是关键）知识和手段。然而，任何浏览器集成都会增加暴露给外部恶意程序的风险。\""
+    ],
+    [
+        "label:\"Sandbox Allow Network\"",
+        "label:\"允许沙箱网络访问\""
+    ],
+    [
+        "description:\"When enabled, sandboxed commands are allowed to make network requests.\"",
+        "description:\"启用后，沙箱终端命令将被允许发起网络请求。\""
+    ],
+    [
+        "description:\"When enabled, Agent will use IDE's shell integration to detect and report terminal command execution.\"",
+        "description:\"启用后，智能体将使用 IDE 的 Shell 集成来检测并报告终端命令的执行情况。\""
+    ],
+    [
+        "label:\"Terminal Command Auto Execution\"",
+        "label:\"终端命令自动执行\""
+    ],
+    [
+        "description:\"Allows the agent to access files outside of your current workspace.\"",
+        "description:\"允许智能体访问当前工作区之外的文件。\""
+    ],
+    [
+        "label:\"Auto-Open Edited Files\"",
+        "label:\"自动打开编辑的文件\""
+    ],
+    [
+        "description:\"Open files in the background if Agent creates or edits them\"",
+        "description:\"如果智能体创建或编辑了文件，则在后台自动打开它们。\""
+    ],
+    [
+        "label:\"Agent Auto-Fix Lints\"",
+        "label:\"智能体自动修复 Lint 错误\""
+    ],
+    [
+        "description:\"When enabled, Agent is given awareness of lint errors created by its edits and may fix them without explicit user prompting.\"",
+        "description:\"启用后，智能体将能够感知其编辑所产生的 Lint 错误，并尝试在不提示用户的情况下自动进行修复。\""
+    ],
+    [
+        "children:\"Antigravity would like to use the browser.\"",
+        "children:\"反重力智能编程\""
+    ],
+    [
+        "children:\"When Turbo mode is on, the agent will automatically capture screenshots in the Browser without explicit user input. You can toggle this setting in Antigravity's settings.\"",
+        "children:\"当开启极速(Turbo)模式时，智能体将在浏览器中自动截图而无需用户显式输入。您可以在 Antigravity 的设置中切换此项配置。\""
+    ],
+    [
+        "description:\"When enabled, Antigravity will play a sound when Agent finishes generating a response.\"",
+        "description:\"启用后，当 Agent 完成生成响应时，Antigravity 会播放声音。\""
+    ],
+    [
+        "label:\"Open Settings\"",
+        "label:\"设置\""
+    ],
+    [
+        "\"Select workspace...\"",
+        "\"选择工作区\""
+    ],
+    [
+        "\"Select workspace to send message\"",
+        "\"选择工作区\""
+    ],
+    [
+        "label:\"Open Workspace Selector\"",
+        "label:\"打开工作区选择器\""
+    ],
+    [
+        "title:\"Conversations\"",
+        "title:\"会话列表\""
+    ],
+    [
+        "label:\"New Conversation\"",
+        "label:\"新建对话\""
+    ],
+    [
+        "\"New Conversation\"",
+        "\"新建对话\""
+    ],
+    [
+        "children:\"New Conversation\"",
+        "children:\"新建对话\""
+    ],
+    [
+        "text:\"New Conversation\"",
+        "text:\"新建对话\""
+    ],
+    [
+        "title:\"Search conversations (by name or Cascade ID)\"",
+        "title:\"搜索对话（按名称或 Cascade ID）\""
+    ],
+    [
+        "title:\"Background Tasks\"",
+        "title:\"后台任务\""
+    ],
+    [
+        "title:\"Marketplace\"",
+        "title:\"市场\""
+    ],
+    [
+        "label:\"Toggle Sidebar\"",
+        "label:\"切换侧边栏\""
+    ],
+    [
+        "children:\"Toggle Sidebar\"",
+        "children:\"切换侧边栏\""
+    ],
+    [
+        "label:\"Open Folder\"",
+        "label:\"打开文件夹\""
+    ],
+    [
+        "label:\"About\"",
+        "label:\"关于\""
+    ],
+    [
+        "label:\"Check for Updates\"",
+        "label:\"检查更新\""
+    ],
+    [
+        "children:\"License:\"",
+        "children:\"许可证\""
+    ],
+    [
+        "label:\"Scheduled Tasks\"",
+        "label:\"计划任务\""
+    ],
+    [
+        "label:\"Create Project\"",
+        "label:\"创建项目\""
+    ],
+    [
+        "label:\"Open Command Palette\"",
+        "label:\"打开命令面板\""
+    ],
+    [
+        "label:\"Command Palette\"",
+        "label:\"命令面板\""
+    ],
+    [
+        "label:\"Minimize\"",
+        "label:\"最小化\""
+    ],
+    [
+        "label:\"Maximize\"",
+        "label:\"最大化\""
+    ],
+    [
+        "description:\"Window mode (0=Maximized, 1=Normal, 2=Fullscreen)\"",
+        "description:\"最大化\""
+    ],
+    [
+        "label:\"Zoom In\"",
+        "label:\"放大\""
+    ],
+    [
+        "label:\"Zoom Out\"",
+        "label:\"缩小\""
+    ],
+    [
+        "label:\"Reset Zoom\"",
+        "label:\"重置缩放\""
+    ],
+    [
+        "label:\"Close Tab\"",
+        "label:\"关闭标签页\""
+    ],
+    [
+        "label:\"New Editor Window\"",
+        "label:\"新建编辑器窗口\""
+    ],
+    [
+        "label:\"Open Conversation History\"",
+        "label:\"打开会话历史\""
+    ],
+    [
+        "label:\"Open Launchpad\"",
+        "label:\"打开启动台\""
+    ],
+    [
+        "label:\"Open Keyboard Shortcuts\"",
+        "label:\"打开键盘快捷键\""
+    ],
+    [
+        "label:\"Copy conversation markdown\"",
+        "label:\"复制会话 Markdown\""
+    ],
+    [
+        "title:\"Projects\"",
+        "title:\"项目列表\""
+    ],
+    [
+        "children:\"No items found\"",
+        "children:\"未找到项\""
+    ],
+    [
+        "children:\"No matching results\"",
+        "children:\"没有匹配的结果\""
+    ],
+    [
+        "children:\"Something went wrong!\"",
+        "children:\"出错了！\""
+    ],
+    [
+        "children:\"Something went wrong\"",
+        "children:\"出错了\""
+    ],
+    [
+        "children:\"Confirmation required to execute this step\"",
+        "children:\"确认\""
+    ],
+    [
+        "label:\"Confirm Window Reload\"",
+        "label:\"确认\""
+    ],
+    [
+        "children:\"Rename\"",
+        "children:\"重命名\""
+    ],
+    [
+        "children:\"Refresh\"",
+        "children:\"刷新\""
+    ],
+    [
+        "children:\"Try Again\"",
+        "children:\"重试\""
+    ],
+    [
+        "children:\"Dismiss\"",
+        "children:\"忽略\""
+    ],
+    [
+        "label:\"Toggle Fullscreen\"",
+        "label:\"切换全屏\""
+    ],
+    [
+        "children:\"Open Editor Settings\"",
+        "children:\"打开编辑器设置\""
+    ],
+    [
+        "children:\"Configure\"",
+        "children:\"配置\""
+    ],
+    [
+        "title:\"Configure Branches\"",
+        "title:\"配置\""
+    ],
+    [
+        "children:\"Configure Branches\"",
+        "children:\"配置\""
+    ],
+    [
+        "description:\"Configure allowed and denied paths for file reads and writes.\"",
+        "description:\"配置允许和禁止读取、写入的文件路径。\""
+    ],
+    [
+        "description:\"Configure allowed and denied URLs for reading.\"",
+        "description:\"配置允许和禁止读取的 URL。\""
+    ],
+    [
+        "description:\"Configure allowed terminal commands.\"",
+        "description:\"配置允许执行的终端命令。\""
+    ],
+    [
+        "description:\"Configure allowed commands outside the sandbox.\"",
+        "description:\"配置允许在沙箱外执行的命令。\""
+    ],
+    [
+        "description:\"Configure external tools via Model Context Protocol.\"",
+        "description:\"通过模型上下文协议（MCP）配置外部工具。\""
+    ],
+    [
+        "description:\"Configures how the agent tries to access files outside of its working folders.\"",
+        "description:\"配置智能体尝试访问其工作文件夹外文件的方式。\""
+    ],
+    [
+        "children:\"Learn more\"",
+        "children:\"了解更多\""
+    ],
+    [
+        "children:\"Learn more.\"",
+        "children:\"了解更多\""
+    ],
+    [
+        "placeholder:\"Search by name or Cascade ID...\"",
+        "placeholder:\"按名称或 Cascade ID 搜索...\""
+    ],
+    [
+        "children:\"Approve\"",
+        "children:\"批准\""
+    ],
+    [
+        "label:\"Accept Step\"",
+        "label:\"接受\""
+    ],
+    [
+        "children:\"Reject all\"",
+        "children:\"全部驳回\""
+    ],
+    [
+        "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
+        "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
+    ],
+    [
+        "label:\"Go Back\"",
+        "label:\"后退\""
+    ],
+    [
+        "children:\"Go Back\"",
+        "children:\"后退\""
+    ],
+    [
+        "description:\"Terminal point\"",
+        "description:\"终端\""
+    ],
+    [
+        "label:\"Toggle Editor\"",
+        "label:\"切换编辑器\""
+    ],
+    [
+        "children:\"Output:\"",
+        "children:\"输出：\""
+    ],
+    [
+        "title:\"Files Changed\"",
+        "title:\"文件已更改\""
+    ],
+    [
+        "label:\"Code Search\"",
+        "label:\"代码搜索\""
+    ],
+    [
+        "tooltip:\"Code Search\"",
+        "tooltip:\"代码搜索\""
+    ],
+    [
+        "children:\"Artifacts are created when the agent performs more complex, longer running tasks while in Planning mode.\"",
+        "children:\"在规划模式下，智能体执行更复杂、耗时更长的任务时会创建交付件。\""
+    ],
+    [
+        "title:\"Artifacts\"",
+        "title:\"交付件列表(Artifacts)\""
+    ],
+    [
+        "title:\"Action required\"",
+        "title:\"需要操作\""
+    ],
+    [
+        "description:\"Encountered an error\"",
+        "description:\"遇到错误\""
+    ],
+    [
+        "children:\"Error Details:\"",
+        "children:\"错误详情\""
+    ],
+    [
+        "children:\"An error was thrown.\"",
+        "children:\"抛出了一个错误。\""
+    ],
+    [
+        "\"Failed to load image frame\"",
+        "\"加载图片失败\""
+    ],
+    [
+        "children:\"Failed to load image\"",
+        "children:\"加载图片失败\""
+    ],
+    [
+        "label:\"Getting scripts...\"",
+        "label:\"正在获取脚本...\""
+    ],
+    [
+        "\"No results found\"",
+        "\"未找到结果\""
+    ],
+    [
+        "children:\"Review Changes\"",
+        "children:\"审查更改\""
+    ],
+    [
+        "children:\"Build with Google\"",
+        "children:\"基于 Google 构建\""
+    ],
+    [
+        "title:\"Build With Google Plugins\"",
+        "title:\"基于 Google 构建\""
+    ],
+    [
+        "label:\"Build With Google Plugins\"",
+        "label:\"基于 Google 构建\""
+    ],
+    [
+        "children:\"Build With Google Plugins\"",
+        "children:\"基于 Google 构建\""
+    ],
+    [
+        "description:\"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222).\"",
+        "description:\"Chrome DevTools Protocol 远程调试的端口号。留空使用默认值（9222）。\""
+    ],
+    [
+        "children:\"Security Notice & Data Use\"",
+        "children:\"安全告示与数据使用\""
+    ],
+    [
+        "children:\"AI coding agents are known to have certain security limitations. Users should be aware of potential risks, including data exfiltration and possible code execution. Avoid processing highly sensitive data and verify all the actions taken by the agent.\"",
+        "children:\"已知的 AI 编程智能体存在某些安全局限。用户应当意识到潜在的风险，包括数据外泄和可能的代码执行。请避免处理高度敏感的数据，并验证智能体所采取的所有操作。\""
+    ],
+    [
+        "\"Yes, I agree to help improve \"",
+        "\"是的，我同意协助改进 \""
+    ],
+    [
+        "Google Privacy Policy",
+        "Google 隐私政策"
+    ],
+    [
+        "children:\"Google Privacy Policy\"",
+        "children:\"Google 隐私政策\""
+    ],
+    [
+        "\". I understand I can choose to opt out later whenever I want via my settings.\"",
+        "\"。我理解我随时可以根据需要通过设置选择退出。\""
+    ],
+    [
+        "description:\"Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more.\"",
+        "description:\"一种用于生成流程图、思维导图、时序图、类图、甘特图、Git 图等的类 Markdown 语法。\""
+    ],
+    [
+        "\"Success, Continuing...\"",
+        "\"登录成功，正在跳转...\""
+    ],
+    [
+        "children:\"Use Google Cloud project instead\"",
+        "children:\"改用 Google Cloud 项目\""
+    ],
+    [
+        "\"Awaiting Authentication...\"",
+        "\"正在等待身份验证...\""
+    ],
+    [
+        "\"Continue with Google\"",
+        "\"通过 Google 继续\""
+    ],
+    [
+        "\"Yes, allow this time\"",
+        "\"是，仅允许本次执行\""
+    ],
+    [
+        "\"Yes, and always allow in this workspace\"",
+        "\"是，且始终允许在此工作区中执行\""
+    ],
+    [
+        "\"Yes, and always allow\"",
+        "\"是，且始终允许\""
+    ],
+    [
+        "children:\"Sign In\"",
+        "children:\"登录\""
+    ],
+    [
+        "children:\"There was an unexpected issue setting up your account.\"",
+        "children:\"设置您的账号时遇到了意外问题。\""
+    ],
+    [
+        "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+        "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+    ],
+    [
+        "children:n?o:\"Verify\"",
+        "children:n?o:\"验证\""
+    ],
+    [
+        "children:n?\"Continue with different account\":\"Sign in again\"",
+        "children:n?\"使用其他账号继续\":\"重新登录\""
+    ],
+    [
+        "children:\"Continue with different account\"",
+        "children:\"使用其他账号继续\""
+    ],
+    [
+        "\"Continue with different account\"",
+        "\"使用其他账号继续\""
+    ]
+]

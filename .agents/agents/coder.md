@@ -43,7 +43,7 @@
 ## 实现规则
 
 1. 只修改任务明确允许的文件。
-2. 优先沿用现有项目模式：bundle 规则只写入 `translations/patch_rules.json`，由 `patch_core.js` / `patch_cli.js` 消费；内置扩展资产按当前 manifest 精确原文维护。
+2. 优先沿用现有项目模式：bundle 规则只写入 `translations/rules/index.json` 声明的有序分片，由 `rules_loader.js` 加载后供 `patch_core.js` / `patch_cli.js` 消费；内置扩展资产按当前 manifest 精确原文维护。
 3. 改动必须小、可审查，并对应任务清单。
 4. 汉化内容发生新增、删除、修改时，必须保证唯一规则源和当前 2.5.2+ 原文、预期命中数一致，不建立 VSIX/Python 平行逻辑。
 5. 运行任务文件列出的验证命令。
@@ -88,7 +88,7 @@
 - 是否满足任务验收标准？
 - 每条验收标准是否都有对应证据？
 - 测试是否覆盖正向、负向、边界和原始故障路径？
-- bundle 汉化是否只来自 `translations/patch_rules.json`，内置扩展资产是否与当前 manifest 精确原文一致？
+- bundle 汉化是否只来自 `translations/rules/index.json` 声明的有序分片，内置扩展资产是否与当前 manifest 精确原文一致？
 - 版本/commit、进程状态、临时候选、marker 和外部版本绑定备份是否全部 fail-closed，且只结束了与目标安装路径精确匹配的 IDE 进程？
 - 是否只修复了审查给出的示例，而遗漏了其代表的完整契约？
 - 是否对 `product.json` 进行了非破坏性的解析修改？

@@ -2,13 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-
-const MODULE_PATHS = {
-    out_main: 'out/main.js',
-    jetski_main: 'out/jetskiAgent/main.js',
-    workbench: 'out/vs/workbench/workbench.desktop.main.js',
-    antigravity_extension: 'extensions/antigravity/dist/extension.js',
-};
+const { MODULE_PATHS, loadRuleSet, validateRuleDocument } = require('../rules_loader');
 
 function countOccurrences(content, source) {
     if (!source) return 0;
@@ -21,48 +15,7 @@ function countOccurrences(content, source) {
     return count;
 }
 
-function validateRuleDocument(rules) {
-    if (!rules || typeof rules !== 'object' || Array.isArray(rules)) {
-        return ['规则文件顶层必须是模块对象'];
-    }
-    const errors = [];
-    const expectedModules = new Set(Object.keys(MODULE_PATHS));
-    for (const moduleName of Object.keys(rules)) {
-        if (!expectedModules.has(moduleName)) errors.push(`未知规则模块: ${moduleName}`);
-    }
-    for (const moduleName of expectedModules) {
-        if (!Object.hasOwn(rules, moduleName)) {
-            errors.push(`缺少规则模块: ${moduleName}`);
-            continue;
-        }
-        const moduleRules = rules[moduleName];
-        if (!Array.isArray(moduleRules)) {
-            errors.push(`${moduleName}: 规则列表不是数组`);
-            continue;
-        }
-        const seenSources = new Map();
-        moduleRules.forEach((pair, index) => {
-            if (!Array.isArray(pair) || pair.length !== 2
-                || typeof pair[0] !== 'string' || typeof pair[1] !== 'string') {
-                errors.push(`${moduleName}: 第 ${index + 1} 条规则必须是二元字符串数组`);
-                return;
-            }
-            const source = pair[0];
-            if (source.length === 0) {
-                errors.push(`${moduleName}: 第 ${index + 1} 条规则的 source 不能为空`);
-                return;
-            }
-            if (seenSources.has(source)) {
-                errors.push(`${moduleName}: 第 ${index + 1} 条规则重复 source（首次为第 ${seenSources.get(source) + 1} 条）: ${preview(source)}`);
-                return;
-            }
-            seenSources.set(source, index);
-        });
-    }
-    return errors;
-}
-
-function auditRules(sampleDir, rules) {
+function auditRules(sampleDir, rules, locations = {}) {
     const modules = {};
     const errors = validateRuleDocument(rules);
     if (!rules || typeof rules !== 'object' || Array.isArray(rules)) {
@@ -88,7 +41,14 @@ function auditRules(sampleDir, rules) {
                 || typeof pair[0] !== 'string' || typeof pair[1] !== 'string'
                 || pair[0].length === 0 || seenSources.has(pair[0])) return [];
             seenSources.add(pair[0]);
-            return [{ index, source: pair[0], occurrences: countOccurrences(content, pair[0]) }];
+            const location = locations[moduleName]?.[index];
+            return [{
+                index,
+                file: location?.file || null,
+                ruleIndex: location?.ruleIndex || null,
+                source: pair[0],
+                occurrences: countOccurrences(content, pair[0]),
+            }];
         });
         const zeroMatches = sources.filter(item => item.occurrences === 0);
         const multiMatches = sources.filter(item => item.occurrences > 1);
@@ -125,11 +85,16 @@ function preview(source) {
     return JSON.stringify(source.length > 120 ? `${source.slice(0, 117)}...` : source);
 }
 
+function locationLabel(item) {
+    if (!item.file || !item.ruleIndex) return `#${item.index + 1}`;
+    return `#${item.index + 1} (${item.file}#${item.ruleIndex})`;
+}
+
 function printText(result) {
     for (const [moduleName, report] of Object.entries(result.modules)) {
         console.log(`${moduleName}: rules=${report.ruleCount}, source_occurrences=${report.sourceOccurrences}, zero_matches=${report.zeroMatchCount}, multi_matches=${report.multiMatchCount}`);
-        for (const item of report.zeroMatches) console.log(`  zero #${item.index + 1}: ${preview(item.source)}`);
-        for (const item of report.multiMatches) console.log(`  multi #${item.index + 1} (${item.occurrences}): ${preview(item.source)}`);
+        for (const item of report.zeroMatches) console.log(`  zero ${locationLabel(item)}: ${preview(item.source)}`);
+        for (const item of report.multiMatches) console.log(`  multi ${locationLabel(item)} (${item.occurrences}): ${preview(item.source)}`);
     }
     for (const error of result.errors) console.error(`error: ${error}`);
     console.log('说明: 这是规则源文本的静态出现次数审计，不是 UI 汉化覆盖率或真实界面验收。');
@@ -155,11 +120,16 @@ function main() {
 
     const projectRoot = path.resolve(__dirname, '..');
     const sampleDir = path.resolve(sampleValue);
-    const rulesPath = path.resolve(options.rulesPath || path.join(projectRoot, 'translations', 'patch_rules.json'));
     let result;
     try {
-        const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
-        result = auditRules(sampleDir, rules);
+        if (options.rulesPath) {
+            const rulesPath = path.resolve(options.rulesPath);
+            const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
+            result = auditRules(sampleDir, rules);
+        } else {
+            const ruleSet = loadRuleSet(projectRoot);
+            result = auditRules(sampleDir, ruleSet.rules, ruleSet.locations);
+        }
     } catch (error) {
         result = { ok: false, errors: [error.message], modules: {} };
     }
@@ -170,4 +140,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { MODULE_PATHS, auditRules, countOccurrences, validateRuleDocument };
+module.exports = { MODULE_PATHS, auditRules, countOccurrences, loadRuleSet, validateRuleDocument };

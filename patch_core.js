@@ -5,6 +5,7 @@ const childProcess = require('node:child_process');
 const defaultFs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { loadRuleSet } = require('./rules_loader');
 
 const TARGET_IDE_VERSION = '2.5.5';
 const TARGET_COMMIT = 'ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8';
@@ -239,7 +240,7 @@ function inspectInstallation(options = {}) {
 }
 
 function loadRules(options, fsApi) {
-    return readJson(fsApi, path.join(packageDir(options), 'translations', 'patch_rules.json'));
+    return loadRuleSet(packageDir(options), fsApi).rules;
 }
 
 function literalPattern(values) {
@@ -424,9 +425,9 @@ function buildCandidates(options = {}) {
         const ruleResults = {};
         for (const [name, relative] of Object.entries(BUNDLE_PATHS)) {
             const sourceText = getSourceContent(options, fsApi, installDir, relative, existingManifest).toString('utf8');
-            const result = replaceExact(sourceText, rules[name] || []);
+            const result = replaceExact(sourceText, rules[name]);
             files[relative] = Buffer.from(result.content, 'utf8');
-            ruleResults[name] = { matched: result.matched, total: (rules[name] || []).length, missing: result.missing };
+            ruleResults[name] = { matched: result.matched, total: rules[name].length, missing: result.missing };
         }
         const incompleteRules = Object.entries(ruleResults).filter(([, result]) => result.missing.length > 0);
         if (incompleteRules.length) {

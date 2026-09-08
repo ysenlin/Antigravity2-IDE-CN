@@ -1,0 +1,802 @@
+[
+    [
+        "label:\"Open Folder\"",
+        "label:\"打开文件夹\""
+    ],
+    [
+        "title:\"Open Folder\"",
+        "title:\"打开文件夹\""
+    ],
+    [
+        "tooltip:()=>`Terminal (${r})`",
+        "tooltip:()=>`终端（${r}）`"
+    ],
+    [
+        "n=`Artifacts (${r.length} Files for Conversation)`",
+        "n=`交付件（${r.length} 个对话文件）`"
+    ],
+    [
+        "children:\"Review\"",
+        "children:\"审查更改\""
+    ],
+    [
+        "children:\"No file changes\"",
+        "children:\"无文件变更\""
+    ],
+    [
+        "label:\"About\"",
+        "label:\"关于\""
+    ],
+    [
+        "title:\"About\"",
+        "title:\"关于\""
+    ],
+    [
+        "label:`About ${this.productService.nameLong}`",
+        "label:`关于 ${this.productService.nameLong}`"
+    ],
+    [
+        "label:\"Check for Updates\"",
+        "label:\"检查更新\""
+    ],
+    [
+        "children:\"License:\"",
+        "children:\"许可证\""
+    ],
+    [
+        "label:\"Scheduled Tasks\"",
+        "label:\"计划任务\""
+    ],
+    [
+        "label:\"Create Project\"",
+        "label:\"创建项目\""
+    ],
+    [
+        "label:\"Command Palette\"",
+        "label:\"命令面板\""
+    ],
+    [
+        "label:\"Open Command Palette\"",
+        "label:\"打开命令面板\""
+    ],
+    [
+        "label:\"Zoom In\"",
+        "label:\"放大\""
+    ],
+    [
+        "label:\"Zoom Out\"",
+        "label:\"缩小\""
+    ],
+    [
+        "label:\"Reset Zoom\"",
+        "label:\"重置缩放\""
+    ],
+    [
+        "label:\"Close Tab\"",
+        "label:\"关闭标签页\""
+    ],
+    [
+        "label:\"Open Conversation History\"",
+        "label:\"打开会话历史\""
+    ],
+    [
+        "label:\"Open Keyboard Shortcuts\"",
+        "label:\"打开键盘快捷键\""
+    ],
+    [
+        "label:\"Copy conversation markdown\"",
+        "label:\"复制会话 Markdown\""
+    ],
+    [
+        "children:\"Loading...\"",
+        "children:\"加载中...\""
+    ],
+    [
+        "title:\"Projects\"",
+        "title:\"项目列表\""
+    ],
+    [
+        "children:\"Projects\"",
+        "children:\"项目列表\""
+    ],
+    [
+        "children:\"No items found\"",
+        "children:\"未找到项\""
+    ],
+    [
+        "children:\"No matching results\"",
+        "children:\"没有匹配的结果\""
+    ],
+    [
+        "children:\"Something went wrong!\"",
+        "children:\"出错了！\""
+    ],
+    [
+        "children:\"Confirmation required to execute this step\"",
+        "children:\"确认\""
+    ],
+    [
+        "label:\"Confirm Window Reload\"",
+        "label:\"确认\""
+    ],
+    [
+        "children:\"Rename\"",
+        "children:\"重命名\""
+    ],
+    [
+        "children:\"Try Again\"",
+        "children:\"重试\""
+    ],
+    [
+        "children:\"Dismiss\"",
+        "children:\"忽略\""
+    ],
+    [
+        "label:\"Toggle Fullscreen\"",
+        "label:\"切换全屏\""
+    ],
+    [
+        "children:\"Configure\"",
+        "children:\"配置\""
+    ],
+    [
+        "title:\"Configure Branches\"",
+        "title:\"配置\""
+    ],
+    [
+        "children:\"Configure Branches\"",
+        "children:\"配置\""
+    ],
+    [
+        "children:\"Learn more\"",
+        "children:\"了解更多\""
+    ],
+    [
+        "children:\"Learn more.\"",
+        "children:\"了解更多\""
+    ],
+    [
+        "children:\"Approve\"",
+        "children:\"批准\""
+    ],
+    [
+        "label:\"Accept Step\"",
+        "label:\"接受\""
+    ],
+    [
+        "children:\"Accept all\"",
+        "children:\"全部接受\""
+    ],
+    [
+        "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
+        "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
+    ],
+    [
+        "children:\"Reject all\"",
+        "children:\"全部驳回\""
+    ],
+    [
+        "label:\"Go Back\"",
+        "label:\"后退\""
+    ],
+    [
+        "children:\"Go Back\"",
+        "children:\"后退\""
+    ],
+    [
+        "label:\"Toggle Editor\"",
+        "label:\"切换编辑器\""
+    ],
+    [
+        "children:\"Output:\"",
+        "children:\"输出：\""
+    ],
+    [
+        "title:\"Files Changed\"",
+        "title:\"文件已更改\""
+    ],
+    [
+        "tooltip:\"Code Search\"",
+        "tooltip:\"代码搜索\""
+    ],
+    [
+        "label:\"Code Search\"",
+        "label:\"代码搜索\""
+    ],
+    [
+        "children:\"Artifacts are created when the agent performs more complex, longer running tasks while in Planning mode.\"",
+        "children:\"在规划模式下，智能体执行更复杂、耗时更长的任务时会创建交付件。\""
+    ],
+    [
+        "children:\"Artifacts are files the agent creates during a conversation to help perform longer running tasks and allow the user to provide high-level feedback. Click to open in editor.\"",
+        "children:\"交付件是智能体在对话中创建的文件，用于协助完成长期任务，并让您提供高层反馈。点击即可在编辑器中打开。\""
+    ],
+    [
+        "title:\"Artifacts\"",
+        "title:\"交付件列表(Artifacts)\""
+    ],
+    [
+        "children:\"Artifact Name\"",
+        "children:\"交付件名称\""
+    ],
+    [
+        "title:\"Action required\"",
+        "title:\"需要操作\""
+    ],
+    [
+        "description:\"Encountered an error\"",
+        "description:\"遇到错误\""
+    ],
+    [
+        "children:\"Error Details:\"",
+        "children:\"错误详情\""
+    ],
+    [
+        "children:\"An error was thrown.\"",
+        "children:\"抛出了一个错误。\""
+    ],
+    [
+        "\"Failed to load image frame\"",
+        "\"加载图片失败\""
+    ],
+    [
+        "children:\"Failed to load image\"",
+        "children:\"加载图片失败\""
+    ],
+    [
+        "label:\"Getting scripts...\"",
+        "label:\"正在获取脚本...\""
+    ],
+    [
+        "label:\"Auto-Expand Changes Overview\"",
+        "label:\"自动展开更改概览\""
+    ],
+    [
+        "description:\"When enabled, the Changes Overview toolbar will automatically expand when Agent finishes generating a response.\"",
+        "description:\"启用后，智能体完成生成响应时将自动展开“更改概览”工具栏。\""
+    ],
+    [
+        "children:\"Review Changes\"",
+        "children:\"审查更改\""
+    ],
+    [
+        "children:\"Build with Google\"",
+        "children:\"基于 Google 构建\""
+    ],
+    [
+        "description:\"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222).\"",
+        "description:\"Chrome DevTools Protocol 远程调试端口号。留空则使用默认值（9222）。\""
+    ],
+    [
+        "children:\"Security Notice & Data Use\"",
+        "children:\"安全告示与数据使用\""
+    ],
+    [
+        "children:\"AI coding agents are known to have certain security limitations. Users should be aware of potential risks, including data exfiltration and possible code execution. Avoid processing highly sensitive data and verify all the actions taken by the agent.\"",
+        "children:\"已知的 AI 编程智能体存在某些安全局限。用户应当意识到潜在的风险，包括数据外泄和可能的代码执行。请避免处理高度敏感的数据，并验证智能体所采取的所有操作。\""
+    ],
+    [
+        "\"Yes, I agree to help improve \"",
+        "\"是的，我同意协助改进 \""
+    ],
+    [
+        "Google Privacy Policy",
+        "Google 隐私政策"
+    ],
+    [
+        "children:\"Google Privacy Policy\"",
+        "children:\"Google 隐私政策\""
+    ],
+    [
+        "\". I understand I can choose to opt out later whenever I want via my settings.\"",
+        "\"。我理解我随时可以根据需要通过设置选择退出。\""
+    ],
+    [
+        "\"Success, Continuing...\"",
+        "\"登录成功，正在跳转...\""
+    ],
+    [
+        "children:\"Use Google Cloud project instead\"",
+        "children:\"改用 Google Cloud 项目\""
+    ],
+    [
+        "\"Awaiting Authentication...\"",
+        "\"正在等待身份验证...\""
+    ],
+    [
+        "\"Continue with Google\"",
+        "\"通过 Google 继续\""
+    ],
+    [
+        "\"Yes, allow this time\"",
+        "\"是，仅允许本次执行\""
+    ],
+    [
+        "\"Yes, and always allow in this workspace\"",
+        "\"是，且始终允许在此工作区中执行\""
+    ],
+    [
+        "\"Yes, and always allow\"",
+        "\"是，且始终允许\""
+    ],
+    [
+        "label:\"Open Settings\"",
+        "label:\"打开设置\""
+    ],
+    [
+        "children:\"There was an unexpected issue setting up your account.\"",
+        "children:\"设置您的账号时遇到了意外问题。\""
+    ],
+    [
+        "Error(\"There was an unexpected issue creating your account, or you do not have access to Antigravity on this project\")",
+        "Error(\"创建账号时出现意外问题，或者您没有此项目的 Antigravity 访问权限。\")"
+    ],
+    [
+        "\"Please verify your account, then sign in again to continue. Learn more by visiting our\"",
+        "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
+    ],
+    [
+        "children:n?o:\"Verify\"",
+        "children:n?o:\"验证\""
+    ],
+    [
+        "children:n?\"Continue with different account\":\"Sign in again\"",
+        "children:n?\"使用其他账号继续\":\"重新登录\""
+    ],
+    [
+        "children:\"Continue with different account\"",
+        "children:\"使用其他账号继续\""
+    ],
+    [
+        "\"Continue with different account\"",
+        "\"使用其他账号继续\""
+    ],
+    [
+        "children:\"Having trouble? Let us know\"",
+        "children:\"遇到问题？告诉我们\""
+    ],
+    [
+        "\"No conversations yet\"",
+        "\"暂无会话\""
+    ],
+    [
+        "children:\"No models available\"",
+        "children:\"没有可用的模型\""
+    ],
+    [
+        "\"Auth and Billing\"",
+        "\"身份验证与计费\""
+    ],
+    [
+        "\"General Feedback\"",
+        "\"常规反馈\""
+    ],
+    [
+        "\"Please describe the issue in detail. The more actionable your feedback, the quicker our team can address your request. Some helpful information includes:\"",
+        "\"请详细描述您遇到的问题。您的反馈越具体，我们的团队就能越快处理您的请求。一些有帮助的信息包括：\""
+    ],
+    [
+        "children:\"Steps to reproduce the issue\"",
+        "children:\"重现问题的步骤\""
+    ],
+    [
+        "children:\"Any error messages\"",
+        "children:\"任何错误信息\""
+    ],
+    [
+        "children:\"Any error messages seen when trying to log in\"",
+        "children:\"任何错误信息\""
+    ],
+    [
+        "children:\"Any relevant information\"",
+        "children:\"任何相关信息\""
+    ],
+    [
+        "title:\"Commands\"",
+        "title:\"命令\""
+    ],
+    [
+        "label:\"Allow List Terminal Commands\"",
+        "label:\"终端命令允许列表\""
+    ],
+    [
+        "label:\"Deny List Terminal Commands\"",
+        "label:\"终端命令拒绝列表\""
+    ],
+    [
+        "title:\"Terminal Commands\"",
+        "title:\"命令\""
+    ],
+    [
+        "children:\"to navigate\"",
+        "children:\"进行导航\""
+    ],
+    [
+        "children:\"to select\"",
+        "children:\"进行选择\""
+    ],
+    [
+        "children:\"Add Folder\"",
+        "children:\"添加文件夹\""
+    ],
+    [
+        "children:\"Display Options\"",
+        "children:\"显示选项\""
+    ],
+    [
+        "title:\"Project Settings\"",
+        "title:\"项目设置\""
+    ],
+    [
+        "placeholder:\"Search conversations...\"",
+        "placeholder:\"搜索会话...\""
+    ],
+    [
+        "children:\"Daily\"",
+        "children:\"每天\""
+    ],
+    [
+        "label:\"Daily\"",
+        "label:\"每天\""
+    ],
+    [
+        "title:\"New Worktree\"",
+        "title:\"新建工作区树\""
+    ],
+    [
+        "\"Worktrees are available for Git repositories\"",
+        "\"工作区树仅适用于 Git 仓库\""
+    ],
+    [
+        "children:\"No Project\"",
+        "children:\"无项目\""
+    ],
+    [
+        "children:\"Add Context\"",
+        "children:\"添加上下文\""
+    ],
+    [
+        "label:\"Mentions\"",
+        "label:\"提及\""
+    ],
+    [
+        "children:\"No resources available\"",
+        "children:\"无可用的资源\""
+    ],
+    [
+        "title:\"MCP Servers\"",
+        "title:\"MCP 服务器\""
+    ],
+    [
+        "label:\"MCP Servers\"",
+        "label:\"MCP 服务器\""
+    ],
+    [
+        "children:\"Knowledge Generation\"",
+        "children:\"知识生成\""
+    ],
+    [
+        "children:\"Conversation History\"",
+        "children:\"对话历史\""
+    ],
+    [
+        "text:\"Conversation History\"",
+        "text:\"对话历史\""
+    ],
+    [
+        "children:\"Loading models...\"",
+        "children:\"正在加载模型...\""
+    ],
+    [
+        "children:\"Loading skills...\"",
+        "children:\"正在加载技能...\""
+    ],
+    [
+        "title:\"Advanced\"",
+        "title:\"高级\""
+    ],
+    [
+        "children:\"Models Tab\"",
+        "children:\"模型选项卡\""
+    ],
+    [
+        "children:\"Select Model\"",
+        "children:\"选择模型\""
+    ],
+    [
+        "title:\"Select Model to Send Message\"",
+        "title:\"选择模型\""
+    ],
+    [
+        "label:\"Select Model\"",
+        "label:\"选择模型\""
+    ],
+    [
+        "children:\"Max Tokens\"",
+        "children:\"最大 Token 数\""
+    ],
+    [
+        "label:\"Strict Mode\"",
+        "label:\"严格模式\""
+    ],
+    [
+        "label:\"Always Allow\"",
+        "label:\"始终允许\""
+    ],
+    [
+        "label:\"Enable Browser Tools\"",
+        "label:\"启用浏览器工具\""
+    ],
+    [
+        "label:\"Enable Terminal Sandbox\"",
+        "label:\"启用终端沙箱\""
+    ],
+    [
+        "label:\"Review Policy\"",
+        "label:\"审查策略\""
+    ],
+    [
+        "label:\"Browser Javascript Execution Policy\"",
+        "label:\"浏览器 JS 执行策略\""
+    ],
+    [
+        "label:\"Always run\"",
+        "label:\"始终运行\""
+    ],
+    [
+        "label:\"Ask every time\"",
+        "label:\"每次都询问\""
+    ],
+    [
+        "label:\"Ask first\"",
+        "label:\"先询问\""
+    ],
+    [
+        "label:\"Allow Once\"",
+        "label:\"允许一次\""
+    ],
+    [
+        "label:\"Deny\"",
+        "label:\"拒绝\""
+    ],
+    [
+        "children:\"Deny\"",
+        "children:\"拒绝\""
+    ],
+    [
+        "children:\"Actual behavior\"",
+        "children:\"实际行为\""
+    ],
+    [
+        "children:\"Expected behavior\"",
+        "children:\"预期行为\""
+    ],
+    [
+        "description:\"Priority action\"",
+        "description:\"优先级操作\""
+    ],
+    [
+        "label:\"Enable Shell Integration\"",
+        "label:\"Shell 集成\""
+    ],
+    [
+        "label:\"Enable Demo Mode (Beta)\"",
+        "label:\"演示模式 (Beta)\""
+    ],
+    [
+        "description:'When enabled, your UI will be slightly modified to ensure more consistent demos. This is only recommended for demo purposes. In most cases, you can run \"Antigravity: Start Demo Mode\" and \"Antigravity: Stop Demo Mode\" to control this switch and update your ~/.gemini/antigravity data directory.'",
+        "description:'启用后，您的 UI 将进行微调，以确保演示效果的一致性。仅建议用于演示目的。在大多数情况下，您可以运行 \"Antigravity: Start Demo Mode\" 和 \"Antigravity: Stop Demo Mode\" 命令来控制此开关并更新您的数据目录。'"
+    ],
+    [
+        "label:\"Purchase Credits\"",
+        "label:\"购买额度\""
+    ],
+    [
+        "title:\"Insufficient AI Credits\"",
+        "title:\"AI 额度不足\""
+    ],
+    [
+        "title:\"Model quota reached\"",
+        "title:\"模型配额已用完\""
+    ],
+    [
+        "label:\"Include Jetski Default Customizations\"",
+        "label:\"个性化定制\""
+    ],
+    [
+        "title:\"Default Customizations\"",
+        "title:\"个性化定制\""
+    ],
+    [
+        "description:\"When enabled, enforces settings that prevent the agent from autonomously running targeted exploits and requires human review for all agent actions. Visit antigravity.google/docs/strict-mode for details.\"",
+        "description:\"启用后，将强制执行相关设置，防止智能体自主运行针对性漏洞利用，并要求对所有操作进行人工审查。访问 antigravity.google/docs/strict-mode 了解详情。\""
+    ],
+    [
+        "description:\"Specifies Agent's behavior when asking for review on artifacts, which are documents it creates to enable a richer conversation experience.\"",
+        "description:\"指定智能体在请求审查交付件时的行为。交付件(Artifact)是智能体为提供更丰富的对话体验而创建的文档。\""
+    ],
+    [
+        "label:\"Terminal Command Auto Execution\"",
+        "label:\"命令自动执行\""
+    ],
+    [
+        "writeInLabel:\"No\",writeInPlaceholder:\"(tell the agent what to do instead)\"",
+        "writeInLabel:\"否\",writeInPlaceholder:\"（转而告知智能体该怎么做）\""
+    ],
+    [
+        "description:\"When enabled, Agent can use browser tools to open URLs, read web pages, and interact with browser content. This allows the Agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.\"",
+        "description:\"启用后可使用浏览器工具互动网页。提供验证知识途径，但也加大了遭遇外部网站页面挂马和网络越权等各路安全劫持风险口子。\""
+    ],
+    [
+        "label:\"Suggestions in Editor\"",
+        "label:\"编辑器内建议\""
+    ],
+    [
+        "label:\"Tab Speed\"",
+        "label:\"Tab 建议速度\""
+    ],
+    [
+        "description:\"Highlight newly inserted text after accepting a Tab completion.\"",
+        "description:\"高亮接受 Tab 补全后新插入的文本\""
+    ],
+    [
+        "label:\"Highlight After Accept\"",
+        "label:\"接受后高亮\""
+    ],
+    [
+        "label:\"Tab to Import\"",
+        "label:\"通过 Tab 快速导入\""
+    ],
+    [
+        "label:\"Tab to Jump\"",
+        "label:\"按 Tab 键实现快速跳转\""
+    ],
+    [
+        "label:\"Tab Gitignore Access\"",
+        "label:\"Tab 访问 .gitignore\""
+    ],
+    [
+        "description:\"Allow Tab to view and edit the files in .gitignore. Use with caution if your .gitignore lists files containing credentials, secrets, or other sensitive information.\"",
+        "description:\"允许使用 Tab 键查看和编辑 .gitignore 文件。如果您的 .gitignore 文件列出了包含凭证、密钥或其他敏感信息的文件，请谨慎使用\""
+    ],
+    [
+        "description:\"When enabled, Agent will use IDE's shell integration to detect and report terminal command execution. When disabled, the agent will use its own shell. Restart the application for this to take effect.\"",
+        "description:\"开启后，智能体将利用 IDE 的 Shell 集成来探测并上报终端命令的执行情况。禁用后，智能体将使用其自带的 Shell 环境。重新启动应用程序后方可生效。\""
+    ],
+    [
+        "label:\"Agent Non-Workspace File Access\"",
+        "label:\"智能体非工作区文件访问权限\""
+    ],
+    [
+        "label:\"Auto-Open Edited Files\"",
+        "label:\"自动打开编辑过的文件\""
+    ],
+    [
+        "`Controls whether terminal commands require your approval before running.\n\nNote: A change to this setting will only apply to new messages sent to Agent. In-progress responses will use the previous setting value.`",
+        "`控制终端命令在运行前是否需要您的批准。\n\n注意：对于此项设置的更改，仅对之后新发送给智能体的消息生效。正在进行的响应将沿用此前的设置规则。`"
+    ],
+    [
+        "title:\"Customize Global Skills\"",
+        "title:\"自定义全局技能\""
+    ],
+    [
+        "description:\"Allow Agent to view and edit files outside of the current workspace automatically. Use with caution: this provides the Agent access to additional potentially-relevant information, but also allows the Agent to access credential files, secrets, and other files outside of the workspace that could be targeted in prompt injection attacks or other exploits by malicious actors.\"",
+        "description:\"允许代理自动查看和编辑当前工作区之外的文件。请谨慎使用：这使代理能够访问更多可能相关的信息，但也可能让代理接触到凭证文件、密钥和其他工作区外的文件，这些文件可能被恶意行为者利用进行提示注入攻击或其他形式的利用。\""
+    ],
+    [
+        "description:\"Open files in the background if Agent creates or edits them\"",
+        "description:\"若智能体在运转中创建了新文档或编辑改写了现有代码，系统将自动于后台将其打开以备您即时审阅。\""
+    ],
+    [
+        "description:\"When enabled, Agent is given awareness of lint errors created by its edits and may fix them without explicit user prompting.\"",
+        "description:\"开启后，智能体将能感知到其修改产生的代码检查(Lint)错误，并可能在不询问用户的情况下自动修复它们。\""
+    ],
+    [
+        "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background. Disabling this will prevent the agent from accessing existing knowledge items, but will not delete them.\"",
+        "description:\"启用后，代理将能够访问其知识库以辅助生成响应，并在后台自动创建知识条目。禁用此功能将阻止代理访问现有知识条目，但不会将其删除。\""
+    ],
+    [
+        "label:\"Explain and Fix in Current Conversation\"",
+        "label:\"解释并修复当前对话\""
+    ],
+    [
+        "description:'When enabled, \"Explain and Fix\" actions will continue in the current conversation instead of starting a new one.'",
+        "description:'启用后，\"解释并修复\"操作将在当前对话中继续，而不是开启一个新的对话。'"
+    ],
+    [
+        "description:\"When enabled, Antigravity will play a sound when Agent finishes generating a response.\"",
+        "description:\"启用后，当 Agent 完成生成响应时，Antigravity 会播放声音。\""
+    ],
+    [
+        "description:\"GCP Project ID for enterprise features.\"",
+        "description:\"用于连接 Google Cloud Platform 企业级特性的项目 ID。\""
+    ],
+    [
+        "text:\"AI Credits Used to Generate Response\"",
+        "text:\"AI 额度\""
+    ],
+    [
+        "label:\"Show Selection Actions\"",
+        "label:\"显示选择操作\""
+    ],
+    [
+        "description:'Show \"Edit\" and \"Chat\" buttons when selecting text in the editor.'",
+        "description:'在编辑器中选择文本时，显示“编辑”和“聊天”按钮。'"
+    ],
+    [
+        "label:\"Chrome Binary Path\"",
+        "label:\"Chrome 程序路径\""
+    ],
+    [
+        "description:\"Path to the Chrome/Chromium executable. Leave empty for auto-detection.\"",
+        "description:\"Chrome/Chromium 可执行文件的路径。留空则启用自动检测。\""
+    ],
+    [
+        "placeholder:\"Absolute path to the Chrome/Chromium executable\"",
+        "placeholder:\"Chrome/Chromium 可执行文件的绝对路径\""
+    ],
+    [
+        "label:\"Browser User Profile Path\"",
+        "label:\"浏览器用户配置路径\""
+    ],
+    [
+        "description:\"Custom path for the browser user profile directory. Leave empty for default (~/.gemini/antigravity-browser-profile).\"",
+        "description:\"自定义浏览器用户配置文件目录的路径。留空则使用默认路径 (~/.gemini/antigravity-browser-profile)。\""
+    ],
+    [
+        "label:\"Browser CDP Port\"",
+        "label:\"浏览器 CDP 端口\""
+    ],
+    [
+        "children:\"Terms of Service & Data Use\"",
+        "children:\"服务条款\""
+    ],
+    [
+        "children:\"Terms of Service\"",
+        "children:\"服务条款\""
+    ],
+    [
+        "\" Terms of Service\"",
+        "\"服务条款\""
+    ],
+    [
+        "\"Provide Feedback\"",
+        "\"提供反馈\""
+    ],
+    [
+        "text:\"Provide Feedback\"",
+        "text:\"提供反馈\""
+    ],
+    [
+        "description:\"Run a server that displays the editor UI in browsers.\"",
+        "description:\"运行一个在浏览器中显示编辑器界面的服务器。\""
+    ],
+    [
+        "description:\"When enabled, the agent will include default customizations, including default skills.\"",
+        "description:\"启用后，智能体将包含默认自定义项，其中包括默认技能。\""
+    ],
+    [
+        "label:\"Agent Auto-Fix Lints\"",
+        "label:\"智能体自动修复 Lint 错误\""
+    ],
+    [
+        "title:\"Chat Settings\"",
+        "title:\"会话设置\""
+    ],
+    [
+        "label:\"Email\"",
+        "label:\"电子邮箱\""
+    ],
+    [
+        "label:\"Prevent Sleep\"",
+        "label:\"防止休眠\""
+    ],
+    [
+        "description:\"Prevent the computer from sleeping while the app is running.\"",
+        "description:\"防止计算机在应用程序运行时进入休眠状态。\""
+    ],
+    [
+        "label:\"Keep In Menu Bar\"",
+        "label:\"常驻系统菜单栏/托盘\""
+    ]
+]

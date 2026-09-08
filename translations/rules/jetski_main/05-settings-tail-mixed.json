@@ -1,0 +1,770 @@
+[
+    [
+        "label:\"Default\"",
+        "label:\"默认\""
+    ],
+    [
+        "label:\"Actions\"",
+        "label:\"操作\""
+    ],
+    [
+        "label:\"Browser\"",
+        "label:\"浏览器\""
+    ],
+    [
+        "label:\"Running\"",
+        "label:\"正在运行\""
+    ],
+    [
+        "label:\"Stopped\"",
+        "label:\"已停止\""
+    ],
+    [
+        "label:\"Command\"",
+        "label:\"命令\""
+    ],
+    [
+        "title:\"Plugins\"",
+        "title:\"插件\""
+    ],
+    [
+        "title:\"Folders\"",
+        "title:\"文件夹\""
+    ],
+    [
+        "title:\"Deleted\"",
+        "title:\"已删除\""
+    ],
+    [
+        "title:\"Uploads\"",
+        "title:\"上传文件\""
+    ],
+    [
+        "title:\"Browser\"",
+        "title:\"浏览器\""
+    ],
+    [
+        "children:\"New\"",
+        "children:\"新建\""
+    ],
+    [
+        "children:\"Raw\"",
+        "children:\"源码\""
+    ],
+    [
+        "label:\"Search\"",
+        "label:\"搜索\""
+    ],
+    [
+        "label:\"Delete\"",
+        "label:\"删除\""
+    ],
+    [
+        "label:\"Skills\"",
+        "label:\"技能预设\""
+    ],
+    [
+        "label:\"Agents\"",
+        "label:\"智能体列表\""
+    ],
+    [
+        "label:\"Rename\"",
+        "label:\"重命名\""
+    ],
+    [
+        "label:\"Global\"",
+        "label:\"全局应用\""
+    ],
+    [
+        "label:\"Custom\"",
+        "label:\"自定义 (Custom)\""
+    ],
+    [
+        "label:\"Status\"",
+        "label:\"状态\""
+    ],
+    [
+        "title:\"Skills\"",
+        "title:\"技能预设\""
+    ],
+    [
+        "title:\"Copied\"",
+        "title:\"已复制\""
+    ],
+    [
+        "title:\"Window\"",
+        "title:\"窗口\""
+    ],
+    [
+        "title:\"Tokens\"",
+        "title:\"Token 消耗\""
+    ],
+    [
+        "tooltip:\"Edit\"",
+        "tooltip:\"编辑\""
+    ],
+    [
+        "tooltip:\"Copy\"",
+        "tooltip:\"复制\""
+    ],
+    [
+        "label:\"Rules\"",
+        "label:\"规则\""
+    ],
+    [
+        "label:\"Local\"",
+        "label:\"本地\""
+    ],
+    [
+        "label:\"Media\"",
+        "label:\"媒体\""
+    ],
+    [
+        "label:\"Close\"",
+        "label:\"关闭\""
+    ],
+    [
+        "label:\"Allow\"",
+        "label:\"允许\""
+    ],
+    [
+        "title:\"Rules\"",
+        "title:\"规则\""
+    ],
+    [
+        "title:\"Setup\"",
+        "title:\"初始设置\""
+    ],
+    [
+        "title:\"Files\"",
+        "title:\"文件\""
+    ],
+    [
+        "title:\"Local\"",
+        "title:\"本地\""
+    ],
+    [
+        "title:\"Model\"",
+        "title:\"模型\""
+    ],
+    [
+        "label:\"Edit\"",
+        "label:\"编辑\""
+    ],
+    [
+        "label:\"Undo\"",
+        "label:\"撤销\""
+    ],
+    [
+        "label:\"Idle\"",
+        "label:\"空闲\""
+    ],
+    [
+        "label:\"Read\"",
+        "label:\"已读取\""
+    ],
+    [
+        "label:\"Find\"",
+        "label:\"查找\""
+    ],
+    [
+        "title:\"Plan\"",
+        "title:\"订阅计划\""
+    ],
+    [
+        "title:\"Copy\"",
+        "title:\"复制\""
+    ],
+    [
+        "title:\"File\"",
+        "title:\"文件\""
+    ],
+    [
+        "title:\"View\"",
+        "title:\"视图\""
+    ],
+    [
+        "title:\"Next\"",
+        "title:\"下一步\""
+    ],
+    [
+        "title:\"Tab\"",
+        "title:\"Tab 键补全\""
+    ],
+    [
+        "children:\"Active Tasks & Conversations:\"",
+        "children:\"活动任务和会话：\""
+    ],
+    [
+        "children:\"A project with this name already exists.\"",
+        "children:\"已存在同名项目。\""
+    ],
+    [
+        "children:\"Agent Settings (For Project)\"",
+        "children:\"智能体设置（项目）\""
+    ],
+    [
+        "title:\"Agent Terminal Customizations\"",
+        "title:\"智能体终端自定义\""
+    ],
+    [
+        "description:\"Always allow commands and file access (unrestricted).\"",
+        "description:\"始终允许命令和文件访问（不受限制）。\""
+    ],
+    [
+        "description:\"Choose a permission preset. 'Turbo' allows the agent to run commands and access files without asking. 'Default' will ask for permissions when needed.\"",
+        "description:\"选择权限预设。“极速”允许智能体直接运行命令和访问文件；“默认”会在需要时请求权限。\""
+    ],
+    [
+        "title:\"Conversation copied as Markdown to clipboard\"",
+        "title:\"已将会话以 Markdown 格式复制到剪贴板\""
+    ],
+    [
+        "label:\"Copy File Name\"",
+        "label:\"复制文件名\""
+    ],
+    [
+        "label:\"Copy File Path\"",
+        "label:\"复制文件路径\""
+    ],
+    [
+        "label:\"Current Workspace\"",
+        "label:\"当前工作区\""
+    ],
+    [
+        "children:\"No active terminals. Click + to create one.\"",
+        "children:\"没有活动终端。点击 + 创建终端。\""
+    ],
+    [
+        "children:\"No browser pages open\"",
+        "children:\"没有打开的浏览器页面\""
+    ],
+    [
+        "children:\"No workspaces open.\"",
+        "children:\"没有打开的工作区。\""
+    ],
+    [
+        "title:\"Open project settings\"",
+        "title:\"打开项目设置\""
+    ],
+    [
+        "label:\"Permission Preset\"",
+        "label:\"权限预设\""
+    ],
+    [
+        "title:\"Permission Settings\"",
+        "title:\"权限设置\""
+    ],
+    [
+        "children:\"Read URL content?\"",
+        "children:\"读取 URL 内容？\""
+    ],
+    [
+        "children:\"The Agent attempted to interact with some sites that are not allowlisted\"",
+        "children:\"智能体尝试与不在允许列表中的网站交互\""
+    ],
+    [
+        "description:\"The browser subagent has been disabled by your administrator.\"",
+        "description:\"浏览器子智能体已被管理员禁用。\""
+    ],
+    [
+        "children:\"Use business account\"",
+        "children:\"使用企业账号\""
+    ],
+    [
+        "label:\"Agent Edits\"",
+        "label:\"智能体编辑\""
+    ],
+    [
+        "title:\"Update Available\"",
+        "title:\"有可用更新\""
+    ],
+    [
+        "title:\"Branch Changes\"",
+        "title:\"分支更改\""
+    ],
+    [
+        "title:\"Personal Customizations\"",
+        "title:\"个人自定义\""
+    ],
+    [
+        "title:\"Staged Changes\"",
+        "title:\"已暂存的更改\""
+    ],
+    [
+        "title:\"Sync and Upload Failed\"",
+        "title:\"同步和上传失败\""
+    ],
+    [
+        "children:\"Manage permissions\"",
+        "children:\"管理权限\""
+    ],
+    [
+        "children:\"New Workspace\"",
+        "children:\"新建工作区\""
+    ],
+    [
+        "label:\"New Workspace\"",
+        "label:\"新建工作区\""
+    ],
+    [
+        "label:\"Group By Workspace\"",
+        "label:\"按工作区分组\""
+    ],
+    [
+        "label:\"See Plans\"",
+        "label:\"查看方案\""
+    ],
+    [
+        "label:\"Split Down\"",
+        "label:\"向下拆分\""
+    ],
+    [
+        "label:\"Split Right\"",
+        "label:\"向右拆分\""
+    ],
+    [
+        "label:\"New Terminal Tab\"",
+        "label:\"新建终端标签页\""
+    ],
+    [
+        "label:\"Provide feedback\"",
+        "label:\"提供反馈\""
+    ],
+    [
+        "label:\"Restart Main Language Server\"",
+        "label:\"重启主语言服务器\""
+    ],
+    [
+        "label:\"Toggle Environment Selector\"",
+        "label:\"切换环境选择器\""
+    ],
+    [
+        "label:\"Toggle Terminal\"",
+        "label:\"切换终端\""
+    ],
+    [
+        "children:\"Add to Chat\"",
+        "children:\"添加到对话\""
+    ],
+    [
+        "label:\"Add to Chat\"",
+        "label:\"添加到对话\""
+    ],
+    [
+        "label:\"Auto (detected)\"",
+        "label:\"自动（已检测）\""
+    ],
+    [
+        "label:\"Terminal Setup Script\"",
+        "label:\"终端初始化脚本\""
+    ],
+    [
+        "children:\"Feature Disabled\"",
+        "children:\"功能已禁用\""
+    ],
+    [
+        "children:\"Your administrator has disabled MCP servers for this workspace.\"",
+        "children:\"您的管理员已为此工作区禁用 MCP 服务器。\""
+    ],
+    [
+        "placeholder:\"Enter URL pattern...\"",
+        "placeholder:\"输入 URL 模式...\""
+    ],
+    [
+        "description:\"URLs the agent can read or open in this workspace.\"",
+        "description:\"智能体可以读取或在此工作区中打开的 URL。\""
+    ],
+    [
+        "children:\"Contact your administrator to set up Gemini Enterprise for this project\"",
+        "children:\"请联系管理员为此项目设置 Gemini Enterprise\""
+    ],
+    [
+        "children:\"Google3 projects are being deprecated. Select a CitC workspace instead.\"",
+        "children:\"Google3 项目即将弃用，请改选 CitC 工作区。\""
+    ],
+    [
+        "children:\"Customization Profile [Beta]\"",
+        "children:\"个性化配置文件 [Beta]\""
+    ],
+    [
+        "title:\"Experimental Features\"",
+        "title:\"实验性功能\""
+    ],
+    [
+        "children:\"No custom agents configured in this plugin.\"",
+        "children:\"此插件未配置自定义智能体。\""
+    ],
+    [
+        "children:\"No hooks configured in this plugin.\"",
+        "children:\"此插件未配置钩子。\""
+    ],
+    [
+        "children:\"No MCP servers configured in this plugin.\"",
+        "children:\"此插件未配置 MCP 服务器。\""
+    ],
+    [
+        "children:\"No plugins installed. Go to the Marketplace to discover and install plugins.\"",
+        "children:\"未安装插件。前往市场以发现并安装插件。\""
+    ],
+    [
+        "label:\"Manage Hooks\"",
+        "label:\"管理钩子\""
+    ],
+    [
+        "title:\"Manage Hooks\"",
+        "title:\"管理钩子\""
+    ],
+    [
+        "title:\"CitC Settings\"",
+        "title:\"CitC 设置\""
+    ],
+    [
+        "label:\"CitC Workspace\"",
+        "label:\"CitC 工作区\""
+    ],
+    [
+        "label:\"CitC Workspace Type\"",
+        "label:\"CitC 工作区类型\""
+    ],
+    [
+        "\"Ask anything, @ to mention\"+(gt?\", / for actions\":\"\")",
+        "\"输入消息，@ 提及上下文\"+(gt?\"，/ 调用操作\":\"\")"
+    ],
+    [
+        "\"aria-label\":\"Add context\"",
+        "\"aria-label\":\"添加上下文\""
+    ],
+    [
+        "\"aria-label\":`Select model, current: ${y}${S?` ${S}`:\"\"}`",
+        "\"aria-label\":`选择模型，当前：${y}${S?` ${S}`:\"\"}`"
+    ],
+    [
+        "\"aria-label\":\"Send message\"",
+        "\"aria-label\":\"发送消息\""
+    ],
+    [
+        "return`Send message ${Fe}`",
+        "return`发送消息 ${Fe}`"
+    ],
+    [
+        "[Ae?\"Send message\":\"Queue message\",\" \",Fe]",
+        "[Ae?\"发送消息\":\"将消息加入队列\",\" \",Fe]"
+    ],
+    [
+        "[Ae?\"Queue message\":\"Send immediately\",\" (\",ye,\")\"]",
+        "[Ae?\"将消息加入队列\":\"立即发送\",\" (\",ye,\")\"]"
+    ],
+    [
+        "gSt={low:\"Low\",medium:\"Medium\",high:\"High\"}",
+        "gSt={low:\"低\",medium:\"中\",high:\"高\"}"
+    ],
+    [
+        "a?.label??\"No Model Selected\"",
+        "a?.label??\"未选择模型\""
+    ],
+    [
+        "children:e?.userTier?.upgradeSubscriptionText",
+        "children:_agZhModelText(e?.userTier?.upgradeSubscriptionText)"
+    ],
+    [
+        "title:\"Usage\"",
+        "title:\"用量\""
+    ],
+    [
+        "label:\"Enable Personal Customizations\"",
+        "label:\"启用个人自定义\""
+    ],
+    [
+        "description:\"Layer your personal customizations (skills, rules, etc.) from your config on top of the active profile.\"",
+        "description:\"将配置中的个人自定义项（技能、规则等）叠加到当前配置之上。\""
+    ],
+    [
+        "description:\"A shell setup script run before every command the agent executes.\"",
+        "description:\"在智能体执行每条命令前运行的 Shell 初始化脚本。\""
+    ],
+    [
+        "description:\"If enabled, you can manage your conversations from the companion website.\"",
+        "description:\"启用后，您可以通过配套网站管理您的对话。\""
+    ],
+    [
+        "label:\"Nickname\"",
+        "label:\"昵称\""
+    ],
+    [
+        "description:\"A nickname for identifying this application in the companion website. Changing this will restart the connection.\"",
+        "description:\"用于在配套网站中识别此应用的昵称。更改后将重启连接。\""
+    ],
+    [
+        "placeholder:\"Enter nickname...\"",
+        "placeholder:\"输入昵称...\""
+    ],
+    [
+        "children:\"Default Branch\"",
+        "children:\"默认分支\""
+    ],
+    [
+        "\"aria-label\":\"Select Default Branch\"",
+        "\"aria-label\":\"选择默认分支\""
+    ],
+    [
+        "children:E||\"Select branch\"",
+        "children:E||\"选择分支\""
+    ],
+    [
+        "children:t||\"Select branch\"",
+        "children:t||\"选择分支\""
+    ],
+    [
+        "label:\"Terminal: Add to Chat\"",
+        "label:\"终端：添加到对话\""
+    ],
+    [
+        "title:\"Files modified by the agent in this conversation\"",
+        "title:\"此对话中由智能体修改的文件\""
+    ],
+    [
+        "title:\"Uncommitted changes in working directory\"",
+        "title:\"工作目录中的未提交更改\""
+    ],
+    [
+        "label:\"Reject Step\"",
+        "label:\"拒绝步骤\""
+    ],
+    [
+        "description:\"A shell setup script run before every command the agent executes in this project. Overrides the global script.\"",
+        "description:\"在此项目中智能体执行每条命令前运行的 Shell 初始化脚本。它会覆盖全局脚本。\""
+    ],
+    [
+        "return\"Default Branch\"",
+        "return\"默认分支\""
+    ],
+    [
+        "description:'Toggle if a confirmation is shown when using the \"Reload Window\" button.'",
+        "description:'切换使用“重新加载窗口”按钮时是否显示确认提示。'"
+    ],
+    [
+        "description:\"When enabled, terminal commands run with sandbox restrictions.\"",
+        "description:\"启用后，终端命令将在沙箱限制下运行。\""
+    ],
+    [
+        "description:\"When enabled, Agent will show browser notifications when user action is needed or execution finishes.\"",
+        "description:\"启用后，当需要用户操作或执行完成时，智能体会显示浏览器通知。\""
+    ],
+    [
+        "description:\"Ask for permission for sensitive operations.\"",
+        "description:\"对敏感操作请求权限。\""
+    ],
+    [
+        "children:\"There are no customizations enabled.\"",
+        "children:\"未启用任何自定义项。\""
+    ],
+    [
+        "description:\"Configure GitHub access policies.\"",
+        "description:\"配置 GitHub 访问策略。\""
+    ],
+    [
+        "children:\"Screenshot must be under 10 MB\"",
+        "children:\"截图必须小于 10 MB\""
+    ],
+    [
+        "Sas=e=>OIn(e).filter(t=>t.numTokens>0).map((t,r)=>({label:t.name,tokens:t.numTokens,color:YIn[r%YIn.length]}))",
+        "Sas=e=>OIn(e).filter(t=>t.numTokens>0).map((t,r)=>({label:({\"Rule\":\"规则\",\"Rules\":\"规则\",\"Skill\":\"技能\",\"Skills\":\"技能\",\"Mcp Tool\":\"MCP 工具\",\"Mcp Tools\":\"MCP 工具\",\"MCP Tool\":\"MCP 工具\",\"MCP Tools\":\"MCP 工具\"}[t.name]??t.name),tokens:t.numTokens,color:YIn[r%YIn.length]}))"
+    ],
+    [
+        "title:`${n.label}: ${dCe(n.tokens)} tokens`",
+        "title:`${n.label}：${dCe(n.tokens)} Token`"
+    ],
+    [
+        "children:[f(is,{className:\"w-3.5 h-3.5\"}),\"Loading token usage...\"]",
+        "children:[f(is,{className:\"w-3.5 h-3.5\"}),\"正在加载 Token 用量...\"]"
+    ],
+    [
+        "children:[f(xe,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"Customization token budget exceeded. Large customizations will be truncated.\"]",
+        "children:[f(xe,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"个性化 Token 预算已超出，大型自定义项将被截断。\"]"
+    ],
+    [
+        "children:[f(xe,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"Loading plugins...\"]",
+        "children:[f(xe,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"正在加载插件...\"]"
+    ],
+    [
+        "children:\"Loading plugins...\"",
+        "children:\"正在加载插件...\""
+    ],
+    [
+        "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"Refreshing...\":\"Refresh\",f(xe,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]",
+        "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"正在刷新...\":\"刷新\",f(xe,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]"
+    ],
+    [
+        "children:\"No Plugins Available\"",
+        "children:\"暂无可用插件\""
+    ],
+    [
+        "children:I.plugin?.description||\"No description available.\"",
+        "children:I.plugin?.description||\"暂无说明。\""
+    ],
+    [
+        "children:Z?f(Er,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>N(T),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"Deleting...\":\"Delete\"}):f(Er,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(T),children:D?\"Downloading...\":\"Download\"})",
+        "children:Z?f(Er,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>N(T),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"正在删除...\":\"删除\"}):f(Er,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(T),children:D?\"正在下载...\":\"下载\"})"
+    ],
+    [
+        "subtitle:t&&t.length>0&&`Shared with: ${t.join(\", \")}`",
+        "subtitle:t&&t.length>0&&`共享模型：${t.join(\", \")}`"
+    ],
+    [
+        "children:[\"For Antigravity Business consumption options, see\",\" \",f(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"documentation\"}),\".\"]",
+        "children:[\"有关 Antigravity Business 的用量选项，请参阅\",\" \",f(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"文档\"}),\"。\"]"
+    ],
+    [
+        "\"aria-label\":\"Refresh quota and credits data\"",
+        "\"aria-label\":\"刷新配额和额度数据\""
+    ],
+    [
+        "function h8i(e){switch(e){case\"available for download\":return\"Update Available\";case\"downloading\":return\"Downloading Update\";case\"downloaded\":return\"Install Update\";case\"updating\":return\"Installing Update\";case\"ready\":return\"Restart to Update\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}",
+        "function h8i(e){switch(e){case\"available for download\":return\"有可用更新\";case\"downloading\":return\"正在下载更新\";case\"downloaded\":return\"安装更新\";case\"updating\":return\"正在安装更新\";case\"ready\":return\"重启以更新\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}"
+    ],
+    [
+        "children:n.length>0?\"Update Anyway\":\"Update\"",
+        "children:n.length>0?\"仍然更新\":\"更新\""
+    ],
+    [
+        "f(cn,{id:s,delayShow:300,place:\"bottom-end\",children:\"Open Antigravity IDE\"})",
+        "f(cn,{id:s,delayShow:300,place:\"bottom-end\",children:\"打开 Antigravity IDE\"})"
+    ],
+    [
+        "Akn=({paneId:e})=>f(a7,{text:\"Background Task Output\"})",
+        "Akn=({paneId:e})=>f(a7,{text:\"后台任务输出\"})"
+    ],
+    [
+        "accessibilityLabel:\"Background Task Output\"",
+        "accessibilityLabel:\"后台任务输出\""
+    ],
+    [
+        "getTabTitle:e=>e.type===\"backgroundTaskView\"&&e.backgroundTaskView.commandText||\"Background Task Output\"",
+        "getTabTitle:e=>e.type===\"backgroundTaskView\"&&e.backgroundTaskView.commandText||\"后台任务输出\""
+    ],
+    [
+        "case\"backgroundTaskView\":return\"Background Task Output\"",
+        "case\"backgroundTaskView\":return\"后台任务输出\""
+    ],
+    [
+        "\"aria-label\":\"Agent response\"",
+        "\"aria-label\":\"智能体回复\""
+    ],
+    [
+        "\"aria-label\":\"User message\"",
+        "\"aria-label\":\"用户消息\""
+    ],
+    [
+        "children:m.description||\"No description available.\"",
+        "children:m.description||\"暂无说明。\""
+    ],
+    [
+        "children:p.plugin?.description||\"No description available.\"",
+        "children:p.plugin?.description||\"暂无说明。\""
+    ],
+    [
+        "Z=h.description||\"No description available.\"",
+        "Z=h.description||\"暂无说明。\""
+    ],
+    [
+        "if(m!==void 0&&!l(h,m)||s(h))return\"Disabled by organization policy\"",
+        "if(m!==void 0&&!l(h,m)||s(h))return\"已被组织策略禁用\""
+    ],
+    [
+        "getOptionTooltip:an=>yCn(an,w,m)?void 0:\"Disabled by organization policy\"",
+        "getOptionTooltip:an=>yCn(an,w,m)?void 0:\"已被组织策略禁用\""
+    ],
+    [
+        "getOptionTooltip:an=>ACn(an,G,m)?void 0:\"Disabled by organization policy\"",
+        "getOptionTooltip:an=>ACn(an,G,m)?void 0:\"已被组织策略禁用\""
+    ],
+    [
+        "disabledReason:r(Tr.BROWSER_JS_EXECUTION_POLICY,a)??\"Disabled by organization policy\"",
+        "disabledReason:r(Tr.BROWSER_JS_EXECUTION_POLICY,a)??\"已被组织策略禁用\""
+    ],
+    [
+        "lUn={files:[\"file\",\"files\"],folders:[\"folder\",\"folders\"],edits:[\"file\",\"files\"],searches:[\"search\",\"searches\"],terminal:[\"command\",\"commands\"],tasks:[\"task\",\"tasks\"],web:[\"page\",\"pages\"],browser:[\"browser\",\"browsers\"],images:[\"image\",\"images\"],actions:[\"action\",\"actions\"],artifacts:[\"artifact\",\"artifacts\"]}",
+        "lUn={files:[\"个文件\",\"个文件\"],folders:[\"个文件夹\",\"个文件夹\"],edits:[\"个文件\",\"个文件\"],searches:[\"次搜索\",\"次搜索\"],terminal:[\"条命令\",\"条命令\"],tasks:[\"个任务\",\"个任务\"],web:[\"个页面\",\"个页面\"],browser:[\"个浏览器\",\"个浏览器\"],images:[\"张图像\",\"张图像\"],actions:[\"个操作\",\"个操作\"],artifacts:[\"个产物\",\"个产物\"]}"
+    ],
+    [
+        "children:[\"Show \",n,\" more...\"]}",
+        "children:[\"显示另外 \",n,\" 项...\"]}"
+    ],
+    [
+        "?`Comment (${d})`:\"Comment\";return n?f(Dt,{children:[f(Die,{className:\"absolute left-0.5 z-30\",style:{left:\"auto\",right:8,top:n.localRect.top},\"data-comment-button\":\"true\"",
+        "?`评论 (${d})`:\"评论\";return n?f(Dt,{children:[f(Die,{className:\"absolute left-0.5 z-30\",style:{left:\"auto\",right:8,top:n.localRect.top},\"data-comment-button\":\"true\""
+    ],
+    [
+        "placeholder:s=\"Leave a comment\",submitLabel:o=\"Add Comment\",cancelLabel:l=\"Cancel\"",
+        "placeholder:s=\"留下评论\",submitLabel:o=\"添加评论\",cancelLabel:l=\"取消\""
+    ],
+    [
+        "placeholder:a?\"Edit comment\":\"Leave a comment\",submitLabel:a?\"Save Comment\":",
+        "placeholder:a?\"编辑评论\":\"留下评论\",submitLabel:a?\"保存评论\":"
+    ],
+    [
+        "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:h?\"Best of N Models\":\"Model\"}",
+        "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:h?\"Best of N 模型\":\"模型\"}"
+    ],
+    [
+        "resolveOptionToString:t=>y9t.find(r=>r.value===t)?.label||\"Request Review\"",
+        "resolveOptionToString:t=>t===Fh.TURBO?\"始终运行\":t===Fh.ALWAYS?\"始终询问\":\"请求审查\""
+    ],
+    [
+        "overrides:{label:\"Add to Chat/Quote\",icon:\"forum\"}",
+        "overrides:{label:\"添加到对话/引用\",icon:\"forum\"}"
+    ],
+    [
+        "title:\"Layout Controls\"",
+        "title:\"布局控件\""
+    ],
+    [
+        "title:\"Recommended\"",
+        "title:\"推荐\""
+    ],
+    [
+        "i.retrieveUserQuotaSummary?.(n,G)?.then(w=>{F(w.response?.groups||[]),C(w.response?.description)})",
+        "i.retrieveUserQuotaSummary?.(n,G)?.then(w=>{F(w.response?.groups||[]),C(_agZhModelText(w.response?.description))})"
+    ],
+    [
+        "isLast:r,onEdit:a?()=>t(e.path):void 0,editTitle:`Edit ${e.name}`})",
+        "isLast:r,onEdit:a?()=>t(e.path):void 0,editTitle:`编辑 ${e.name}`})"
+    ],
+    [
+        "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"Edit config\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"Delete plugin\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})",
+        "disabled:e.disabled,isLast:a,onEdit:t?()=>t(e):void 0,editTitle:\"编辑配置\",onDelete:!i&&n?()=>n(e):void 0,deleteTitle:\"删除插件\",onToggle:r?s=>r(e,s):void 0,toggleChecked:!e.disabled})"
+    ],
+    [
+        "Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:\"Invalid Media\",description:e,onDismiss:t})",
+        "Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:\"无效媒体\",description:e,onDismiss:t})"
+    ],
+    [
+        "return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?\"Semantic searching\":\"Semantic searched\",numResults:e.numItemsScored})",
+        "return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?\"语义搜索中\":\"已完成语义搜索\",numResults:e.numItemsScored})"
+    ],
+    [
+        "children:r?\"Copied!\":\"Copy Command\"",
+        "children:r?\"已复制！\":\"复制命令\""
+    ],
+    [
+        "aria-label\":\"At mention code block\"",
+        "aria-label\":\"使用 @ 提及代码块\""
+    ],
+    [
+        "children:\"Open Diff\"",
+        "children:\"查看差异\""
+    ],
+    [
+        "children:[E?\"Compacting\":kms,f(vNe,{})]",
+        "children:[E?\"正在压缩上下文\":kms,f(vNe,{})]"
+    ],
+    [
+        "id:\"status-blocked\",label:\"Blocked\",items:pe,icon:f(xe,{name:\"error\",size:16,className:\"text-muted-foreground\"})",
+        "id:\"status-blocked\",label:\"已阻塞\",items:pe,icon:f(xe,{name:\"error\",size:16,className:\"text-muted-foreground\"})"
+    ],
+    [
+        "e.skipped&&f(PC,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"Skipped\"})",
+        "e.skipped&&f(PC,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"已跳过\"})"
+    ]
+]

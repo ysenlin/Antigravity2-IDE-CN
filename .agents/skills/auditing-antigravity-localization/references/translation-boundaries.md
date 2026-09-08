@@ -10,7 +10,7 @@
 
 ## 规则检查
 
-每条规则应能回答：当前版本哪个文件、哪段足够长的 source、预期命中几次、翻译后哪些占位符保持不变。拒绝裸词、全局模糊正则、跨模块重复 source 和依赖旧版本的 fallback。将规则放入当前 `translations/patch_rules.json`；不要复制一次性的服务器 payload。
+每条规则应能回答：当前版本哪个文件、哪段足够长的 source、预期命中几次、翻译后哪些占位符保持不变。拒绝裸词、全局模糊正则、同模块重复 source 和依赖旧版本的 fallback；跨模块按各自 bundle 保留精确规则。将规则放入 `translations/rules/index.json` 声明的对应模块分片；不要复制一次性的服务器 payload。
 
 ## 最小验证矩阵
 

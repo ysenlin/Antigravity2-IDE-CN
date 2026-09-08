@@ -1,0 +1,874 @@
+[
+    [
+        "title:\"Plan\"",
+        "title:\"订阅计划\""
+    ],
+    [
+        "title:\"Copy\"",
+        "title:\"复制\""
+    ],
+    [
+        "title:\"File\"",
+        "title:\"文件\""
+    ],
+    [
+        "title:\"View\"",
+        "title:\"视图\""
+    ],
+    [
+        "title:\"Tab\"",
+        "title:\"Tab 键补全\""
+    ],
+    [
+        "children:\"Active Tasks & Conversations:\"",
+        "children:\"活动任务和会话：\""
+    ],
+    [
+        "children:\"A project with this name already exists.\"",
+        "children:\"已存在同名项目。\""
+    ],
+    [
+        "children:\"Agent Settings (For Project)\"",
+        "children:\"智能体设置（项目）\""
+    ],
+    [
+        "title:\"Agent Terminal Customizations\"",
+        "title:\"智能体终端自定义\""
+    ],
+    [
+        "description:\"Always allow commands and file access (unrestricted).\"",
+        "description:\"始终允许命令和文件访问（不受限制）。\""
+    ],
+    [
+        "description:\"Choose a permission preset. 'Turbo' allows the agent to run commands and access files without asking. 'Default' will ask for permissions when needed.\"",
+        "description:\"选择权限预设。“极速”允许智能体直接运行命令和访问文件；“默认”会在需要时请求权限。\""
+    ],
+    [
+        "title:\"Conversation copied as Markdown to clipboard\"",
+        "title:\"已将会话以 Markdown 格式复制到剪贴板\""
+    ],
+    [
+        "label:\"Copy File Name\"",
+        "label:\"复制文件名\""
+    ],
+    [
+        "label:\"Copy File Path\"",
+        "label:\"复制文件路径\""
+    ],
+    [
+        "label:\"Current Workspace\"",
+        "label:\"当前工作区\""
+    ],
+    [
+        "children:\"No active terminals. Click + to create one.\"",
+        "children:\"没有活动终端。点击 + 创建终端。\""
+    ],
+    [
+        "children:\"No browser pages open\"",
+        "children:\"没有打开的浏览器页面\""
+    ],
+    [
+        "children:\"No quota information available.\"",
+        "children:\"暂无配额信息。\""
+    ],
+    [
+        "children:\"No workspaces open.\"",
+        "children:\"没有打开的工作区。\""
+    ],
+    [
+        "title:\"Open project settings\"",
+        "title:\"打开项目设置\""
+    ],
+    [
+        "label:\"Permission Preset\"",
+        "label:\"权限预设\""
+    ],
+    [
+        "title:\"Permission Settings\"",
+        "title:\"权限设置\""
+    ],
+    [
+        "children:\"Read URL content?\"",
+        "children:\"读取 URL 内容？\""
+    ],
+    [
+        "children:\"The Agent attempted to interact with some sites that are not allowlisted\"",
+        "children:\"智能体尝试与不在允许列表中的网站交互\""
+    ],
+    [
+        "description:\"The browser subagent has been disabled by your administrator.\"",
+        "description:\"浏览器子智能体已被管理员禁用。\""
+    ],
+    [
+        "children:\"Use business account\"",
+        "children:\"使用企业账号\""
+    ],
+    [
+        "label:\"Agent Edits\"",
+        "label:\"智能体编辑\""
+    ],
+    [
+        "title:\"Update Available\"",
+        "title:\"有可用更新\""
+    ],
+    [
+        "title:\"Branch Changes\"",
+        "title:\"分支更改\""
+    ],
+    [
+        "title:\"Personal Customizations\"",
+        "title:\"个人自定义\""
+    ],
+    [
+        "title:\"Staged Changes\"",
+        "title:\"已暂存的更改\""
+    ],
+    [
+        "title:\"Sync and Upload Failed\"",
+        "title:\"同步和上传失败\""
+    ],
+    [
+        "children:\"Manage permissions\"",
+        "children:\"管理权限\""
+    ],
+    [
+        "children:\"New Workspace\"",
+        "children:\"新建工作区\""
+    ],
+    [
+        "label:\"New Workspace\"",
+        "label:\"新建工作区\""
+    ],
+    [
+        "label:\"Group By Workspace\"",
+        "label:\"按工作区分组\""
+    ],
+    [
+        "label:\"See Plans\"",
+        "label:\"查看方案\""
+    ],
+    [
+        "label:\"Split Down\"",
+        "label:\"向下拆分\""
+    ],
+    [
+        "label:\"Split Right\"",
+        "label:\"向右拆分\""
+    ],
+    [
+        "label:\"New Terminal Tab\"",
+        "label:\"新建终端标签页\""
+    ],
+    [
+        "label:\"Provide feedback\"",
+        "label:\"提供反馈\""
+    ],
+    [
+        "label:\"Restart Main Language Server\"",
+        "label:\"重启主语言服务器\""
+    ],
+    [
+        "label:\"Toggle Environment Selector\"",
+        "label:\"切换环境选择器\""
+    ],
+    [
+        "label:\"Toggle Terminal\"",
+        "label:\"切换终端\""
+    ],
+    [
+        "children:\"Add to Chat\"",
+        "children:\"添加到对话\""
+    ],
+    [
+        "label:\"Add to Chat\"",
+        "label:\"添加到对话\""
+    ],
+    [
+        "label:\"Auto (detected)\"",
+        "label:\"自动（已检测）\""
+    ],
+    [
+        "label:\"Terminal Setup Script\"",
+        "label:\"终端初始化脚本\""
+    ],
+    [
+        "children:\"Feature Disabled\"",
+        "children:\"功能已禁用\""
+    ],
+    [
+        "children:\"Your administrator has disabled MCP servers.\"",
+        "children:\"您的管理员已禁用 MCP 服务器。\""
+    ],
+    [
+        "children:\"Your administrator has disabled MCP servers for this workspace.\"",
+        "children:\"您的管理员已为此工作区禁用 MCP 服务器。\""
+    ],
+    [
+        "title:\"Workspace Command Access\"",
+        "title:\"工作区命令访问权限\""
+    ],
+    [
+        "title:\"Workspace File Access\"",
+        "title:\"工作区文件访问权限\""
+    ],
+    [
+        "title:\"Workspace Web Access\"",
+        "title:\"工作区网页访问权限\""
+    ],
+    [
+        "children:\"Advanced Command Access\"",
+        "children:\"高级命令访问权限\""
+    ],
+    [
+        "children:\"Advanced File Access\"",
+        "children:\"高级文件访问权限\""
+    ],
+    [
+        "children:\"Advanced Web Access\"",
+        "children:\"高级网页访问权限\""
+    ],
+    [
+        "label:\"Read Files\"",
+        "label:\"读取文件\""
+    ],
+    [
+        "label:\"Write Files\"",
+        "label:\"写入文件\""
+    ],
+    [
+        "description:\"Paths the agent can read.\"",
+        "description:\"智能体可以读取的路径。\""
+    ],
+    [
+        "description:\"Paths the agent can modify.\"",
+        "description:\"智能体可以修改的路径。\""
+    ],
+    [
+        "placeholder:\"Enter file or directory path...\"",
+        "placeholder:\"输入文件或目录路径...\""
+    ],
+    [
+        "placeholder:\"Enter command (e.g., git, blaze)...\"",
+        "placeholder:\"输入命令（例如 git、blaze）...\""
+    ],
+    [
+        "placeholder:\"Enter URL pattern...\"",
+        "placeholder:\"输入 URL 模式...\""
+    ],
+    [
+        "description:\"URLs the agent can read or open in the browser.\"",
+        "description:\"智能体可以读取或在浏览器中打开的 URL。\""
+    ],
+    [
+        "description:\"URLs the agent can read or open in this workspace.\"",
+        "description:\"智能体可以读取或在此工作区中打开的 URL。\""
+    ],
+    [
+        "description:\"Terminal commands the agent can execute.\"",
+        "description:\"智能体可以执行的终端命令。\""
+    ],
+    [
+        "description:\"Terminal commands the agent can execute in this workspace.\"",
+        "description:\"智能体可以在此工作区执行的终端命令。\""
+    ],
+    [
+        "description:\"Commands the agent can run outside the sandbox.\"",
+        "description:\"智能体可以在沙箱外运行的命令。\""
+    ],
+    [
+        "description:\"Commands the agent can run outside the sandbox in this workspace.\"",
+        "description:\"智能体可以在此工作区的沙箱外运行的命令。\""
+    ],
+    [
+        "children:\"Full access\"",
+        "children:\"完全访问\""
+    ],
+    [
+        "children:\"Sandboxed\"",
+        "children:\"沙箱模式\""
+    ],
+    [
+        "children:\"Strict\"",
+        "children:\"严格模式\""
+    ],
+    [
+        "children:\"The agent will frequently ask for review.\"",
+        "children:\"智能体将频繁请求审查。\""
+    ],
+    [
+        "children:\"The agent will never request for review.\"",
+        "children:\"智能体不会请求审查。\""
+    ],
+    [
+        "children:\"Contact your administrator to set up Gemini Enterprise for this project\"",
+        "children:\"请联系管理员为此项目设置 Gemini Enterprise\""
+    ],
+    [
+        "children:\"Google3 projects are being deprecated. Select a CitC workspace instead.\"",
+        "children:\"Google3 项目即将弃用，请改选 CitC 工作区。\""
+    ],
+    [
+        "children:\"Customization Profile [Beta]\"",
+        "children:\"个性化配置文件 [Beta]\""
+    ],
+    [
+        "title:\"Experimental Features\"",
+        "title:\"实验性功能\""
+    ],
+    [
+        "label:\"Enable Tab Sounds (Beta)\"",
+        "label:\"启用 Tab 声音（Beta）\""
+    ],
+    [
+        "children:\"No custom agents configured in this plugin.\"",
+        "children:\"此插件未配置自定义智能体。\""
+    ],
+    [
+        "children:\"No hooks configured in this plugin.\"",
+        "children:\"此插件未配置钩子。\""
+    ],
+    [
+        "children:\"No MCP servers configured in this plugin.\"",
+        "children:\"此插件未配置 MCP 服务器。\""
+    ],
+    [
+        "children:\"No plugins installed. Go to the Marketplace to discover and install plugins.\"",
+        "children:\"未安装插件。前往市场以发现并安装插件。\""
+    ],
+    [
+        "children:\"Agent Hooks Configuration\"",
+        "children:\"智能体钩子配置\""
+    ],
+    [
+        "label:\"Manage Hooks\"",
+        "label:\"管理钩子\""
+    ],
+    [
+        "title:\"Manage Hooks\"",
+        "title:\"管理钩子\""
+    ],
+    [
+        "children:\"Manage Hooks\"",
+        "children:\"管理钩子\""
+    ],
+    [
+        "label:\"Add Hook Card\"",
+        "label:\"添加钩子卡片\""
+    ],
+    [
+        "title:\"CitC Settings\"",
+        "title:\"CitC 设置\""
+    ],
+    [
+        "label:\"CitC Workspace\"",
+        "label:\"CitC 工作区\""
+    ],
+    [
+        "label:\"CitC Workspace Type\"",
+        "label:\"CitC 工作区类型\""
+    ],
+    [
+        "children:\"Agents have full access to your machine and external resources.\"",
+        "children:\"智能体可以完全访问您的计算机和外部资源。\""
+    ],
+    [
+        "children:\"Agents run in a secure sandbox that restricts access to external resources outside of your trusted folders.\"",
+        "children:\"智能体在安全沙箱中运行，仅能访问受信任文件夹内的资源，并限制访问外部资源。\""
+    ],
+    [
+        "children:\"Terminal commands always require review and the agent cannot access files outside of its given workspaces.\"",
+        "children:\"终端命令始终需要审查，并且智能体无法访问指定工作区之外的文件。\""
+    ],
+    [
+        "children:\"Agent will always ask to review in strict mode.\"",
+        "children:\"严格模式下，智能体始终会请求审查。\""
+    ],
+    [
+        "description:\"Allows the agent to access files outside of your current workspace.\"",
+        "description:\"允许智能体访问当前工作区之外的文件。\""
+    ],
+    [
+        "description:\"URLs the agent can actuate on using the browser.\"",
+        "description:\"智能体可以通过浏览器执行操作的 URL。\""
+    ],
+    [
+        "description:\"Agent auto-executes commands matched by an allow list entry.\"",
+        "description:\"智能体会自动执行与允许列表条目匹配的命令。\""
+    ],
+    [
+        "label:\"Delete Hook\"",
+        "label:\"删除钩子\""
+    ],
+    [
+        "label:\"Delete Handler\"",
+        "label:\"删除处理程序\""
+    ],
+    [
+        "\"Ask anything, @ to mention\"+(Qt?\", / for actions\":\"\")",
+        "\"输入消息，@ 提及上下文\"+(Qt?\"，/ 调用操作\":\"\")"
+    ],
+    [
+        "\"aria-label\":\"Add context\"",
+        "\"aria-label\":\"添加上下文\""
+    ],
+    [
+        "\"aria-label\":`Select model, current: ${m}${y?` ${y}`:\"\"}`",
+        "\"aria-label\":`选择模型，当前：${m}${y?` ${y}`:\"\"}`"
+    ],
+    [
+        "\"aria-label\":\"Send message\"",
+        "\"aria-label\":\"发送消息\""
+    ],
+    [
+        "return`Send message ${Oe}`",
+        "return`发送消息 ${Oe}`"
+    ],
+    [
+        "[Me?\"Send message\":\"Queue message\",\" \",Oe]",
+        "[Me?\"发送消息\":\"将消息加入队列\",\" \",Oe]"
+    ],
+    [
+        "[Me?\"Queue message\":\"Send immediately\",\" (\",Le,\")\"]",
+        "[Me?\"将消息加入队列\":\"立即发送\",\" (\",Le,\")\"]"
+    ],
+    [
+        "U5n={low:\"Low\",medium:\"Medium\",high:\"High\"}",
+        "U5n={low:\"低\",medium:\"中\",high:\"高\"}"
+    ],
+    [
+        "r?.label??\"No Model Selected\"",
+        "r?.label??\"未选择模型\""
+    ],
+    [
+        "children:t?.userTier?.upgradeSubscriptionText",
+        "children:_agZhModelText(t?.userTier?.upgradeSubscriptionText)"
+    ],
+    [
+        "title:\"Usage\"",
+        "title:\"用量\""
+    ],
+    [
+        "label:\"Enable Personal Customizations\"",
+        "label:\"启用个人自定义\""
+    ],
+    [
+        "description:\"Layer your personal customizations (skills, rules, etc.) from your config on top of the active profile.\"",
+        "description:\"将配置中的个人自定义项（技能、规则等）叠加到当前配置之上。\""
+    ],
+    [
+        "description:\"A shell setup script run before every command the agent executes.\"",
+        "description:\"在智能体执行每条命令前运行的 Shell 初始化脚本。\""
+    ],
+    [
+        "description:\"If enabled, you can manage your conversations from the companion website.\"",
+        "description:\"启用后，您可以通过配套网站管理您的对话。\""
+    ],
+    [
+        "label:\"Nickname\"",
+        "label:\"昵称\""
+    ],
+    [
+        "description:\"A nickname for identifying this application in the companion website. Changing this will restart the connection.\"",
+        "description:\"用于在配套网站中识别此应用的昵称。更改后将重启连接。\""
+    ],
+    [
+        "placeholder:\"Enter nickname...\"",
+        "placeholder:\"输入昵称...\""
+    ],
+    [
+        "'\\u26A0\\uFE0F Warning: \"Always Proceed\" is enabled without sandbox protection. This is very dangerous and we do not recommend doing this.'",
+        "'\\u26A0\\uFE0F 警告：已启用“始终运行”且未启用沙箱保护。这是非常危险的，我们不建议这样做。'"
+    ],
+    [
+        "children:\"Default Branch\"",
+        "children:\"默认分支\""
+    ],
+    [
+        "\"aria-label\":\"Select Default Branch\"",
+        "\"aria-label\":\"选择默认分支\""
+    ],
+    [
+        "children:g||\"Select branch\"",
+        "children:g||\"选择分支\""
+    ],
+    [
+        "children:e||\"Select branch\"",
+        "children:e||\"选择分支\""
+    ],
+    [
+        "label:\"Terminal: Add to Chat\"",
+        "label:\"终端：添加到对话\""
+    ],
+    [
+        "title:\"Files modified by the agent in this conversation\"",
+        "title:\"此对话中由智能体修改的文件\""
+    ],
+    [
+        "title:\"Uncommitted changes in working directory\"",
+        "title:\"工作目录中的未提交更改\""
+    ],
+    [
+        "label:\"Accept Step\"",
+        "label:\"接受步骤\""
+    ],
+    [
+        "label:\"Reject Step\"",
+        "label:\"拒绝步骤\""
+    ],
+    [
+        "children:\"1. Report Issue\"",
+        "children:\"1. 报告问题\""
+    ],
+    [
+        "children:[\"If you are having difficulty using \",d,\", please report the issue using our feedback form.\"]",
+        "children:[\"如果使用 \",d,\" 时遇到困难，请通过反馈表单报告问题。\"]"
+    ],
+    [
+        "children:\"Report Issue\"",
+        "children:\"报告问题\""
+    ],
+    [
+        "children:\"2. Resetting Agent\"",
+        "children:\"2. 重置智能体\""
+    ],
+    [
+        "children:\"After reporting the issue, reload your window to resume Agent use.\"",
+        "children:\"报告问题后，请重新加载窗口以继续使用智能体。\""
+    ],
+    [
+        "children:\"Reload IDE\"",
+        "children:\"重新加载 IDE\""
+    ],
+    [
+        "description:\"A shell setup script run before every command the agent executes in this project. Overrides the global script.\"",
+        "description:\"在此项目中智能体执行每条命令前运行的 Shell 初始化脚本。它会覆盖全局脚本。\""
+    ],
+    [
+        "return\"Default Branch\"",
+        "return\"默认分支\""
+    ],
+    [
+        "description:'Toggle if a confirmation is shown when using the \"Reload Window\" button.'",
+        "description:'切换使用“重新加载窗口”按钮时是否显示确认提示。'"
+    ],
+    [
+        "description:\"When enabled, terminal commands run with sandbox restrictions.\"",
+        "description:\"启用后，终端命令将在沙箱限制下运行。\""
+    ],
+    [
+        "description:\"When enabled, Agent will show browser notifications when user action is needed or execution finishes.\"",
+        "description:\"启用后，当需要用户操作或执行完成时，智能体会显示浏览器通知。\""
+    ],
+    [
+        "description:\"Ask for permission for sensitive operations.\"",
+        "description:\"对敏感操作请求权限。\""
+    ],
+    [
+        "children:\"There are no customizations enabled.\"",
+        "children:\"未启用任何自定义项。\""
+    ],
+    [
+        "description:\"Configure Google Drive access permissions.\"",
+        "description:\"配置 Google Drive 访问权限。\""
+    ],
+    [
+        "description:\"Configure GitHub access policies.\"",
+        "description:\"配置 GitHub 访问策略。\""
+    ],
+    [
+        "children:\"Screenshot must be under 10 MB\"",
+        "children:\"截图必须小于 10 MB\""
+    ],
+    [
+        "label:\"Send feedback as \"+t.email",
+        "label:\"以 \"+t.email+\" 身份发送反馈\""
+    ],
+    [
+        "z$o=t=>cVn(t).filter(e=>e.numTokens>0).map((e,i)=>({label:e.name,tokens:e.numTokens,color:K$o[i%K$o.length]}))",
+        "z$o=t=>cVn(t).filter(e=>e.numTokens>0).map((e,i)=>({label:({\"Rule\":\"规则\",\"Rules\":\"规则\",\"Skill\":\"技能\",\"Skills\":\"技能\",\"Mcp Tool\":\"MCP 工具\",\"Mcp Tools\":\"MCP 工具\",\"MCP Tool\":\"MCP 工具\",\"MCP Tools\":\"MCP 工具\"}[e.name]??e.name),tokens:e.numTokens,color:K$o[i%K$o.length]}))"
+    ],
+    [
+        "title:`${n.label}: ${Kpt(n.tokens)} tokens`",
+        "title:`${n.label}：${Kpt(n.tokens)} Token`"
+    ],
+    [
+        "children:[E(Fc,{className:\"w-3.5 h-3.5\"}),\"Loading token usage...\"]",
+        "children:[E(Fc,{className:\"w-3.5 h-3.5\"}),\"正在加载 Token 用量...\"]"
+    ],
+    [
+        "children:[E($e,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"Customization token budget exceeded. Large customizations will be truncated.\"]",
+        "children:[E($e,{name:\"warning\",className:\"w-4 h-4 shrink-0\",style:{color:\"var(--vscode-charts-yellow, #b5a642)\"}}),\"个性化 Token 预算已超出，大型自定义项将被截断。\"]"
+    ],
+    [
+        "children:[E($e,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"Loading plugins...\"]",
+        "children:[E($e,{name:\"cached\",className:\"w-3.5 h-3.5 text-muted-foreground animate-spin\"}),\"正在加载插件...\"]"
+    ],
+    [
+        "children:\"Loading plugins...\"",
+        "children:\"正在加载插件...\""
+    ],
+    [
+        "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"Refreshing...\":\"Refresh\",E($e,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]",
+        "className:\"flex items-center whitespace-nowrap bg-muted hover:bg-secondary border border-border\",children:[d?\"正在刷新...\":\"刷新\",E($e,{name:\"cached\",className:`w-3 h-3 ml-1 ${d?\"animate-spin\":\"\"}`})]"
+    ],
+    [
+        "children:\"No Plugins Available\"",
+        "children:\"暂无可用插件\""
+    ],
+    [
+        "children:A.plugin?.description||\"No description available.\"",
+        "children:A.plugin?.description||\"暂无说明。\""
+    ],
+    [
+        "rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:\"Invalid Media\",description:t,onDismiss:e})",
+        "rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:\"无效媒体\",description:t,onDismiss:e})"
+    ],
+    [
+        "return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?\"Semantic searching\":\"Semantic searched\",numResults:t.numItemsScored})",
+        "return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?\"语义搜索中\":\"已完成语义搜索\",numResults:t.numItemsScored})"
+    ],
+    [
+        "children:i?\"Copied!\":\"Copy Command\"",
+        "children:i?\"已复制！\":\"复制命令\""
+    ],
+    [
+        "aria-label\":\"At mention code block\"",
+        "aria-label\":\"使用 @ 提及代码块\""
+    ],
+    [
+        "children:\"Open Diff\"",
+        "children:\"查看差异\""
+    ],
+    [
+        "title:{...re(15090,\"Close Window\"),mnemonicTitle:p(15076,null)",
+        "title:{...re(15090,\"关闭窗口\"),mnemonicTitle:p(15076,null)"
+    ],
+    [
+        "children:[g?\"Compacting\":lxu,E(u$t,{})]",
+        "children:[g?\"正在压缩上下文\":lxu,E(u$t,{})]"
+    ],
+    [
+        "id:\"status-blocked\",label:\"Blocked\",items:we,icon:E($e,{name:\"error\",size:16,className:\"text-muted-foreground\"})",
+        "id:\"status-blocked\",label:\"已阻塞\",items:we,icon:E($e,{name:\"error\",size:16,className:\"text-muted-foreground\"})"
+    ],
+    [
+        "t.skipped&&E(sae,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"Skipped\"})",
+        "t.skipped&&E(sae,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"已跳过\"})"
+    ],
+    [
+        "o<=0?this._lastTaskState.set({...this._task,status:\"cancelled\",statusMessage:\"Task timed out.\"},void 0):n.add(Qu(()=>{const a=this._lastTaskState.get();mlr(a)||this._lastTaskState.set({...a,status:\"cancelled\",statusMessage:\"Task timed out.\"},void 0)},o))",
+        "o<=0?this._lastTaskState.set({...this._task,status:\"cancelled\",statusMessage:\"任务已超时。\"},void 0):n.add(Qu(()=>{const a=this._lastTaskState.get();mlr(a)||this._lastTaskState.set({...a,status:\"cancelled\",statusMessage:\"任务已超时。\"},void 0)},o))"
+    ],
+    [
+        "children:T?E(mn,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>_(F),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"Deleting...\":\"Delete\"}):E(mn,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(F),children:D?\"Downloading...\":\"Download\"})",
+        "children:T?E(mn,{variant:\"secondary\",size:\"sm\",disabled:D,onClick:()=>_(F),className:\"text-red-500 hover:bg-red-500/10 border-red-500/20\",children:D?\"正在删除...\":\"删除\"}):E(mn,{variant:\"primary\",size:\"sm\",disabled:D,onClick:()=>C(F),children:D?\"正在下载...\":\"下载\"})"
+    ],
+    [
+        "subtitle:e&&e.length>0&&`Shared with: ${e.join(\", \")}`",
+        "subtitle:e&&e.length>0&&`共享模型：${e.join(\", \")}`"
+    ],
+    [
+        "label:`Available AI Credits: ${k??\"0\"}`",
+        "label:`可用 AI 额度：${k??\"0\"}`"
+    ],
+    [
+        "children:[\"For Antigravity Business consumption options, see\",\" \",E(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"documentation\"}),\".\"]",
+        "children:[\"有关 Antigravity Business 的用量选项，请参阅\",\" \",E(\"a\",{href:\"https://antigravity.google/docs/enterprise\",className:\"text-link-color hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\",children:\"文档\"}),\"。\"]"
+    ],
+    [
+        "\"aria-label\":\"Refresh quota and credits data\"",
+        "\"aria-label\":\"刷新配额和额度数据\""
+    ],
+    [
+        "function VOo(t){switch(t){case\"available for download\":return\"Update Available\";case\"downloading\":return\"Downloading Update\";case\"downloaded\":return\"Install Update\";case\"updating\":return\"Installing Update\";case\"ready\":return\"Restart to Update\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}",
+        "function VOo(t){switch(t){case\"available for download\":return\"有可用更新\";case\"downloading\":return\"正在下载更新\";case\"downloaded\":return\"安装更新\";case\"updating\":return\"正在安装更新\";case\"ready\":return\"重启以更新\";case\"uninitialized\":case\"idle\":case\"checking for updates\":case\"disabled\":default:return null}}"
+    ],
+    [
+        "children:n.length>0?\"Update Anyway\":\"Update\"",
+        "children:n.length>0?\"仍然更新\":\"更新\""
+    ],
+    [
+        "E(Sr,{id:o,delayShow:300,place:\"bottom-end\",children:\"Open Antigravity IDE\"})",
+        "E(Sr,{id:o,delayShow:300,place:\"bottom-end\",children:\"打开 Antigravity IDE\"})"
+    ],
+    [
+        "lua=({paneId:t})=>E(lXe,{text:\"Background Task Output\"})",
+        "lua=({paneId:t})=>E(lXe,{text:\"后台任务输出\"})"
+    ],
+    [
+        "accessibilityLabel:\"Background Task Output\"",
+        "accessibilityLabel:\"后台任务输出\""
+    ],
+    [
+        "getTabTitle:t=>t.type===\"backgroundTaskView\"&&t.backgroundTaskView.commandText||\"Background Task Output\"",
+        "getTabTitle:t=>t.type===\"backgroundTaskView\"&&t.backgroundTaskView.commandText||\"后台任务输出\""
+    ],
+    [
+        "case\"backgroundTaskView\":return\"Background Task Output\"",
+        "case\"backgroundTaskView\":return\"后台任务输出\""
+    ],
+    [
+        "\"aria-label\":\"Agent response\"",
+        "\"aria-label\":\"智能体回复\""
+    ],
+    [
+        "\"aria-label\":\"User message\"",
+        "\"aria-label\":\"用户消息\""
+    ],
+    [
+        "children:h.description||\"No description available.\"",
+        "children:h.description||\"暂无说明。\""
+    ],
+    [
+        "children:f.plugin?.description||\"No description available.\"",
+        "children:f.plugin?.description||\"暂无说明。\""
+    ],
+    [
+        "T=u.description||\"No description available.\"",
+        "T=u.description||\"暂无说明。\""
+    ],
+    [
+        "getOptionTooltip:Yr=>bQo(Yr,P,h)?void 0:\"Disabled by organization policy\"",
+        "getOptionTooltip:Yr=>bQo(Yr,P,h)?void 0:\"已被组织策略禁用\""
+    ],
+    [
+        "getOptionTooltip:Yr=>vQo(Yr,B,h)?void 0:\"Disabled by organization policy\"",
+        "getOptionTooltip:Yr=>vQo(Yr,B,h)?void 0:\"已被组织策略禁用\""
+    ],
+    [
+        "disabledReason:i(zn.BROWSER_JS_EXECUTION_POLICY,r)??\"Disabled by organization policy\"",
+        "disabledReason:i(zn.BROWSER_JS_EXECUTION_POLICY,r)??\"已被组织策略禁用\""
+    ],
+    [
+        "ksa={files:[\"file\",\"files\"],folders:[\"folder\",\"folders\"],edits:[\"file\",\"files\"],searches:[\"search\",\"searches\"],terminal:[\"command\",\"commands\"],tasks:[\"task\",\"tasks\"],web:[\"page\",\"pages\"],browser:[\"browser\",\"browsers\"],images:[\"image\",\"images\"],actions:[\"action\",\"actions\"],artifacts:[\"artifact\",\"artifacts\"]}",
+        "ksa={files:[\"个文件\",\"个文件\"],folders:[\"个文件夹\",\"个文件夹\"],edits:[\"个文件\",\"个文件\"],searches:[\"次搜索\",\"次搜索\"],terminal:[\"条命令\",\"条命令\"],tasks:[\"个任务\",\"个任务\"],web:[\"个页面\",\"个页面\"],browser:[\"个浏览器\",\"个浏览器\"],images:[\"张图像\",\"张图像\"],actions:[\"个操作\",\"个操作\"],artifacts:[\"个产物\",\"个产物\"]}"
+    ],
+    [
+        "grepSearch:t=>t.query?`Searched for \"${t.query}\"`:\"Searched files\",find:t=>t.pattern?`Searched for files: ${t.pattern}`:\"Searched for files\",codeSearch:t=>t.query?`Code search: \"${t.query}\"`:\"Code search\",internalSearch:t=>t.query?`Internal search: \"${t.query}\"`:\"Internal search\",listDirectory:t=>`Listed directory ${s9n(t.directoryPathUri)}`,browserSubagent:t=>t.taskName?`Browser task: \"${t.taskName}\"`:\"Browser task\",openBrowserUrl:t=>t.url?`Opened browser: ${t.url}`:\"Opened browser\",readUrlContent:t=>t.url?`Read URL: ${t.url}`:\"Read URL\",searchWeb:t=>t.query?`Searched web: \"${t.query}\"`:\"Searched web\",invokeSubagent:t=>t.subagentName?`Invoked subagent: ${t.subagentName}`:\"Invoked subagent\",gitCommit:()=>\"Git commit\"}",
+        "grepSearch:t=>t.query?`已搜索 \"${t.query}\"`:\"已搜索文件\",find:t=>t.pattern?`已搜索文件：${t.pattern}`:\"已搜索文件\",codeSearch:t=>t.query?`代码搜索：\"${t.query}\"`:\"代码搜索\",internalSearch:t=>t.query?`内部搜索：\"${t.query}\"`:\"内部搜索\",listDirectory:t=>`已列出目录 ${s9n(t.directoryPathUri)}`,browserSubagent:t=>t.taskName?`浏览器任务：\"${t.taskName}\"`:\"浏览器任务\",openBrowserUrl:t=>t.url?`已打开浏览器：${t.url}`:\"已打开浏览器\",readUrlContent:t=>t.url?`已读取 URL：${t.url}`:\"已读取 URL\",searchWeb:t=>t.query?`已搜索网络：\"${t.query}\"`:\"已搜索网络\",invokeSubagent:t=>t.subagentName?`已调用子智能体：${t.subagentName}`:\"已调用子智能体\",gitCommit:()=>\"Git 提交\"}"
+    ],
+    [
+        "const o=ie(\"button.keep-changes.primary\",void 0,ie(\"span\",void 0,\"Accept Changes\"),ie(\"span.shortcut\",void 0,i.getKeybindingLabel(zf.CASCADE_ACCEPT_ALL_IN_FILE",
+        "const o=ie(\"button.keep-changes.primary\",void 0,ie(\"span\",void 0,\"接受更改\"),ie(\"span.shortcut\",void 0,i.getKeybindingLabel(zf.CASCADE_ACCEPT_ALL_IN_FILE"
+    ],
+    [
+        "a=ie(\"button.discard-changes.secondary\",void 0,ie(\"span\",void 0,\"Reject\"),ie(\"span.shortcut\",void 0,i.getKeybindingLabel(zf.CASCADE_REJECT_ALL",
+        "a=ie(\"button.discard-changes.secondary\",void 0,ie(\"span\",void 0,\"拒绝\"),ie(\"span.shortcut\",void 0,i.getKeybindingLabel(zf.CASCADE_REJECT_ALL"
+    ],
+    [
+        "this._collapseOrExpandToggle.replaceChildren(this._collapseIcon),this._acceptButton.replaceChildren(\"Accept\"),this._rejectButton.replaceChildren(\"Reject\"),this._shortcutsVisible",
+        "this._collapseOrExpandToggle.replaceChildren(this._collapseIcon),this._acceptButton.replaceChildren(\"接受\"),this._rejectButton.replaceChildren(\"拒绝\"),this._shortcutsVisible"
+    ],
+    [
+        "this._collapseOrExpandToggle.replaceChildren(this._collapseIcon),this._acceptButton.replaceChildren(\"Accept\"),this._rejectButton.replaceChildren(\"Reject\"))}show()",
+        "this._collapseOrExpandToggle.replaceChildren(this._collapseIcon),this._acceptButton.replaceChildren(\"接受\"),this._rejectButton.replaceChildren(\"拒绝\"))}show()"
+    ],
+    [
+        "this._fileNavDisplayText.replaceChildren(`Edited files ${e.index+1}/${i}`)",
+        "this._fileNavDisplayText.replaceChildren(`已编辑文件 ${e.index+1}/${i}`)"
+    ],
+    [
+        "ie(\"span\",void 0,\"All Edited Files Reviewed\")",
+        "ie(\"span\",void 0,\"所有已编辑文件均已审阅\")"
+    ],
+    [
+        "className:\"relative flex-none transition-[transform] group-hover:-translate-x-0.5\"}),\"Back to Agent\"]",
+        "className:\"relative flex-none transition-[transform] group-hover:-translate-x-0.5\"}),\"返回智能体\"]"
+    ],
+    [
+        "children:[\"Show \",n,\" more...\"]}",
+        "children:[\"显示另外 \",n,\" 项...\"]}"
+    ],
+    [
+        "\"aria-label\":P?\"Copied\":\"Copy\",\"data-tooltip-id\":r,className:yi(P?\"text-foreground\":\"text-secondary-",
+        "\"aria-label\":P?\"已复制\":\"复制\",\"data-tooltip-id\":r,className:yi(P?\"text-foreground\":\"text-secondary-"
+    ],
+    [
+        "E(Sr,{id:r,place:\"top-end\",children:P?\"Copied\":\"Copy\"})",
+        "E(Sr,{id:r,place:\"top-end\",children:P?\"已复制\":\"复制\"})"
+    ],
+    [
+        "E(\"button\",{...o,\"aria-label\":e?\"Copied\":\"Copy\",\"data-tooltip-id\":r,className:\"text-muted-foreground hover:text-secon",
+        "E(\"button\",{...o,\"aria-label\":e?\"已复制\":\"复制\",\"data-tooltip-id\":r,className:\"text-muted-foreground hover:text-secon"
+    ],
+    [
+        "E(Sr,{id:r,place:\"top-end\",children:e?\"Copied\":\"Copy\"})]})},Tsa=",
+        "E(Sr,{id:r,place:\"top-end\",children:e?\"已复制\":\"复制\"})]})},Tsa="
+    ],
+    [
+        "?`Comment (${d})`:\"Comment\";return n?E(Ii,{children:[E(Bpt,{className:\"absolute left-0.5 z-30\",style:{left:\"auto\",right:8,top:n.localRect.top},\"data-comment-button\":\"true\"",
+        "?`评论 (${d})`:\"评论\";return n?E(Ii,{children:[E(Bpt,{className:\"absolute left-0.5 z-30\",style:{left:\"auto\",right:8,top:n.localRect.top},\"data-comment-button\":\"true\""
+    ],
+    [
+        "placeholder:o=\"Leave a comment\",submitLabel:a=\"Add Comment\",cancelLabel:l=\"Cancel\"",
+        "placeholder:o=\"留下评论\",submitLabel:a=\"添加评论\",cancelLabel:l=\"取消\""
+    ],
+    [
+        "placeholder:r?\"Edit comment\":\"Leave a comment\",submitLabel:r?\"Save Comment\":",
+        "placeholder:r?\"编辑评论\":\"留下评论\",submitLabel:r?\"保存评论\":"
+    ],
+    [
+        "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:u?\"Best of N Models\":\"Model\"}",
+        "{\"data-testid\":\"model-selector-header\",className:\"text-xs px-2 pb-1 text-muted-foreground font-medium\",children:u?\"Best of N 模型\":\"模型\"}"
+    ],
+    [
+        "this._hintTextContainer=o,l.textContent=\"for Agent\",this._cascadeShortcut=a,this._updateShortcutLabels()",
+        "this._hintTextContainer=o,l.textContent=\"打开智能体\",this._cascadeShortcut=a,this._updateShortcutLabels()"
+    ],
+    [
+        "$setEntry(e,i,n,r,s,o,a,l,d,u,h,f,g,m){const b=a?{markdown:C=>this._proxy.$provideTooltip(e,C),markdownNotSupportedFallback:void 0}:o;this.statusbarService.setOrUpdateEntry(e,i,n,r,s,b,l,d,u,h,f,g,m)",
+        "$setEntry(e,i,n,r,s,o,a,l,d,u,h,f,g,m){const b=a?{markdown:C=>this._proxy.$provideTooltip(e,C),markdownNotSupportedFallback:void 0}:o;s=s===\"Antigravity - Settings\"?\"Antigravity - 设置\":s,this.statusbarService.setOrUpdateEntry(e,i,n,r,s,b,l,d,u,h,f,g,m)"
+    ],
+    [
+        "E(\"div\",{className:\"flex items-center px-2 py-[5.5px] border-b border-border\",children:E(\"span\",{className:\"text-muted-foreground\",children:\"Agent\"})})",
+        "E(\"div\",{className:\"flex items-center px-2 py-[5.5px] border-b border-border\",children:E(\"span\",{className:\"text-muted-foreground\",children:\"智能体\"})})"
+    ],
+    [
+        "{currentModelConfig:A}=wqt(),F=bra(d,\"Agent\"),T=bra(u,\"Parent\"),{getLogs:D}=_uu()",
+        "{currentModelConfig:A}=wqt(),F=bra(d,\"智能体\"),T=bra(u,\"Parent\"),{getLogs:D}=_uu()"
+    ],
+    [
+        "function Vna(t,e,i,n){typeof t!=\"number\"&&(t=t.getTime());let r=Math.round((new Date().getTime()-t)/1e3);if(r<-30)return Je(\"date.fromNow.in\",\"in {0}\",Vna(new Date().getTime()+r*1e3,!1));if(!n&&r<30)return Je(\"date.fromNow.now\",\"now\");let s;return r<Lkn?(s=r,e?s===1?i?Je(\"date.fromNow.seconds.singular.ago.fullWord\",\"{0} second ago\",s):Je(\"date.fromNow.seconds.singular.ago\",\"{0} sec ago\",s):i?Je(\"date.fromNow.seconds.plural.ago.fullWord\",\"{0} seconds ago\",s):Je(\"date.fromNow.seconds.plural.ago\",\"{0} secs ago\",s):s===1?i?Je(\"date.fromNow.seconds.singular.fullWord\",\"{0} second\",s):Je(\"date.fromNow.seconds.singular\",\"{0} sec\",s):i?Je(\"date.fromNow.seconds.plural.fullWord\",\"{0} seconds\",s):Je(\"date.fromNow.seconds.plural\",\"{0} secs\",s)):r<Bkn?(s=Math.floor(r/Lkn),e?s===1?i?Je(\"date.fromNow.minutes.singular.ago.fullWord\",\"{0} minute ago\",s):Je(\"date.fromNow.minutes.singular.ago\",\"{0} min ago\",s):i?Je(\"date.fromNow.minutes.plural.ago.fullWord\",\"{0} minutes ago\",s):Je(\"date.fromNow.minutes.plural.ago\",\"{0} mins ago\",s):s===1?i?Je(\"date.fromNow.minutes.singular.fullWord\",\"{0} minute\",s):Je(\"date.fromNow.minutes.singular\",\"{0} min\",s):i?Je(\"date.fromNow.minutes.plural.fullWord\",\"{0} minutes\",s):Je(\"date.fromNow.minutes.plural\",\"{0} mins\",s)):r<Omt?(s=Math.floor(r/Bkn),e?s===1?i?Je(\"date.fromNow.hours.singular.ago.fullWord\",\"{0} hour ago\",s):Je(\"date.fromNow.hours.singular.ago\",\"{0} hr ago\",s):i?Je(\"date.fromNow.hours.plural.ago.fullWord\",\"{0} hours ago\",s):Je(\"date.fromNow.hours.plural.ago\",\"{0} hrs ago\",s):s===1?i?Je(\"date.fromNow.hours.singular.fullWord\",\"{0} hour\",s):Je(\"date.fromNow.hours.singular\",\"{0} hr\",s):i?Je(\"date.fromNow.hours.plural.fullWord\",\"{0} hours\",s):Je(\"date.fromNow.hours.plural\",\"{0} hrs\",s)):r<Nna?(s=Math.floor(r/Omt),e?s===1?Je(\"date.fromNow.days.singular.ago\",\"{0} day ago\",s):Je(\"date.fromNow.days.plural.ago\",\"{0} days ago\",s):s===1?Je(\"date.fromNow.days.singular\",\"{0} day\",s):Je(\"date.fromNow.days.plural\",\"{0} days\",s)):r<Tna?(s=Math.floor(r/Nna),e?s===1?i?Je(\"date.fromNow.weeks.singular.ago.fullWord\",\"{0} week ago\",s):Je(\"date.fromNow.weeks.singular.ago\",\"{0} wk ago\",s):i?Je(\"date.fromNow.weeks.plural.ago.fullWord\",\"{0} weeks ago\",s):Je(\"date.fromNow.weeks.plural.ago\",\"{0} wks ago\",s):s===1?i?Je(\"date.fromNow.weeks.singular.fullWord\",\"{0} week\",s):Je(\"date.fromNow.weeks.singular\",\"{0} wk\",s):i?Je(\"date.fromNow.weeks.plural.fullWord\",\"{0} weeks\",s):Je(\"date.fromNow.weeks.plural\",\"{0} wks\",s)):r<Dna?(s=Math.floor(r/Tna),e?s===1?i?Je(\"date.fromNow.months.singular.ago.fullWord\",\"{0} month ago\",s):Je(\"date.fromNow.months.singular.ago\",\"{0} mo ago\",s):i?Je(\"date.fromNow.months.plural.ago.fullWord\",\"{0} months ago\",s):Je(\"date.fromNow.months.plural.ago\",\"{0} mos ago\",s):s===1?i?Je(\"date.fromNow.months.singular.fullWord\",\"{0} month\",s):Je(\"date.fromNow.months.singular\",\"{0} mo\",s):i?Je(\"date.fromNow.months.plural.fullWord\",\"{0} months\",s):Je(\"date.fromNow.months.plural\",\"{0} mos\",s)):(s=Math.floor(r/Dna),e?s===1?i?Je(\"date.fromNow.years.singular.ago.fullWord\",\"{0} year ago\",s):Je(\"date.fromNow.years.singular.ago\",\"{0} yr ago\",s):i?Je(\"date.fromNow.years.plural.ago.fullWord\",\"{0} years ago\",s):Je(\"date.fromNow.years.plural.ago\",\"{0} yrs ago\",s):s===1?i?Je(\"date.fromNow.years.singular.fullWord\",\"{0} year\",s):Je(\"date.fromNow.years.singular\",\"{0} yr\",s):i?Je(\"date.fromNow.years.plural.fullWord\",\"{0} years\",s):Je(\"date.fromNow.years.plural\",\"{0} yrs\",s))}",
+        "function Vna(t,e,i,n){typeof t!=\"number\"&&(t=t.getTime());let r=Math.round((new Date().getTime()-t)/1e3);if(r<-30)return Je(\"date.fromNow.in\",\"{0} 后\",Vna(new Date().getTime()+r*1e3,!1));if(!n&&r<30)return Je(\"date.fromNow.now\",\"刚刚\");let s;return r<Lkn?(s=r,e?s===1?i?Je(\"date.fromNow.seconds.singular.ago.fullWord\",\"{0} 秒前\",s):Je(\"date.fromNow.seconds.singular.ago\",\"{0} 秒前\",s):i?Je(\"date.fromNow.seconds.plural.ago.fullWord\",\"{0} 秒前\",s):Je(\"date.fromNow.seconds.plural.ago\",\"{0} 秒前\",s):s===1?i?Je(\"date.fromNow.seconds.singular.fullWord\",\"{0} 秒\",s):Je(\"date.fromNow.seconds.singular\",\"{0} 秒\",s):i?Je(\"date.fromNow.seconds.plural.fullWord\",\"{0} 秒\",s):Je(\"date.fromNow.seconds.plural\",\"{0} 秒\",s)):r<Bkn?(s=Math.floor(r/Lkn),e?s===1?i?Je(\"date.fromNow.minutes.singular.ago.fullWord\",\"{0} 分钟前\",s):Je(\"date.fromNow.minutes.singular.ago\",\"{0} 分钟前\",s):i?Je(\"date.fromNow.minutes.plural.ago.fullWord\",\"{0} 分钟前\",s):Je(\"date.fromNow.minutes.plural.ago\",\"{0} 分钟前\",s):s===1?i?Je(\"date.fromNow.minutes.singular.fullWord\",\"{0} 分钟\",s):Je(\"date.fromNow.minutes.singular\",\"{0} 分钟\",s):i?Je(\"date.fromNow.minutes.plural.fullWord\",\"{0} 分钟\",s):Je(\"date.fromNow.minutes.plural\",\"{0} 分钟\",s)):r<Omt?(s=Math.floor(r/Bkn),e?s===1?i?Je(\"date.fromNow.hours.singular.ago.fullWord\",\"{0} 小时前\",s):Je(\"date.fromNow.hours.singular.ago\",\"{0} 小时前\",s):i?Je(\"date.fromNow.hours.plural.ago.fullWord\",\"{0} 小时前\",s):Je(\"date.fromNow.hours.plural.ago\",\"{0} 小时前\",s):s===1?i?Je(\"date.fromNow.hours.singular.fullWord\",\"{0} 小时\",s):Je(\"date.fromNow.hours.singular\",\"{0} 小时\",s):i?Je(\"date.fromNow.hours.plural.fullWord\",\"{0} 小时\",s):Je(\"date.fromNow.hours.plural\",\"{0} 小时\",s)):r<Nna?(s=Math.floor(r/Omt),e?s===1?Je(\"date.fromNow.days.singular.ago\",\"{0} 天前\",s):Je(\"date.fromNow.days.plural.ago\",\"{0} 天前\",s):s===1?Je(\"date.fromNow.days.singular\",\"{0} 天\",s):Je(\"date.fromNow.days.plural\",\"{0} 天\",s)):r<Tna?(s=Math.floor(r/Nna),e?s===1?i?Je(\"date.fromNow.weeks.singular.ago.fullWord\",\"{0} 周前\",s):Je(\"date.fromNow.weeks.singular.ago\",\"{0} 周前\",s):i?Je(\"date.fromNow.weeks.plural.ago.fullWord\",\"{0} 周前\",s):Je(\"date.fromNow.weeks.plural.ago\",\"{0} 周前\",s):s===1?i?Je(\"date.fromNow.weeks.singular.fullWord\",\"{0} 周\",s):Je(\"date.fromNow.weeks.singular\",\"{0} 周\",s):i?Je(\"date.fromNow.weeks.plural.fullWord\",\"{0} 周\",s):Je(\"date.fromNow.weeks.plural\",\"{0} 周\",s)):r<Dna?(s=Math.floor(r/Tna),e?s===1?i?Je(\"date.fromNow.months.singular.ago.fullWord\",\"{0} 个月前\",s):Je(\"date.fromNow.months.singular.ago\",\"{0} 个月前\",s):i?Je(\"date.fromNow.months.plural.ago.fullWord\",\"{0} 个月前\",s):Je(\"date.fromNow.months.plural.ago\",\"{0} 个月前\",s):s===1?i?Je(\"date.fromNow.months.singular.fullWord\",\"{0} 个月\",s):Je(\"date.fromNow.months.singular\",\"{0} 个月\",s):i?Je(\"date.fromNow.months.plural.fullWord\",\"{0} 个月\",s):Je(\"date.fromNow.months.plural\",\"{0} 个月\",s)):(s=Math.floor(r/Dna),e?s===1?i?Je(\"date.fromNow.years.singular.ago.fullWord\",\"{0} 年前\",s):Je(\"date.fromNow.years.singular.ago\",\"{0} 年前\",s):i?Je(\"date.fromNow.years.plural.ago.fullWord\",\"{0} 年前\",s):Je(\"date.fromNow.years.plural.ago\",\"{0} 年前\",s):s===1?i?Je(\"date.fromNow.years.singular.fullWord\",\"{0} 年\",s):Je(\"date.fromNow.years.singular\",\"{0} 年\",s):i?Je(\"date.fromNow.years.plural.fullWord\",\"{0} 年\",s):Je(\"date.fromNow.years.plural\",\"{0} 年\",s))}"
+    ],
+    [
+        "this._text.replaceChildren(ie(\"span.text\",void 0,\"Tab to Jump\"),ie(\"span.line-number\",void 0,`Line ${i}`))",
+        "this._text.replaceChildren(ie(\"span.text\",void 0,\"Tab 智能跳转\"),ie(\"span.line-number\",void 0,`第 ${i} 行`))"
+    ],
+    [
+        "this._centerButton.text.textContent=`View ${e} edited file${e===1?\"\":\"s\"}`",
+        "this._centerButton.text.textContent=`查看 ${e} 个已编辑文件`"
+    ],
+    [
+        "overrides:{label:\"Add to Chat/Quote\",icon:\"forum\"}",
+        "overrides:{label:\"添加到对话/引用\",icon:\"forum\"}"
+    ],
+    [
+        "title:\"Layout Controls\"",
+        "title:\"布局控件\""
+    ],
+    [
+        "title:\"Navigation\"",
+        "title:\"快捷导航\""
+    ],
+    [
+        "title:\"Recommended\"",
+        "title:\"推荐\""
+    ],
+    [
+        "renderMarketplaceMessage(){if(this.marketplaceMessage)if(Qs(this.marketplaceMessage),this.productService.isGoogleInternal)this.marketplaceMessage.appendChild(document.createTextNode(\"Extensions are drawn from a Google-internal allowlist.\"));else if(this.workspaceTrustManagementService.isWorkspaceTrusted())if(this.extensionGalleryService.galleryUrl===void 0){this.marketplaceMessage.appendChild(document.createTextNode(`By default, ${this.productService.nameLong} uses `));const e=document.createElement(\"a\");e.textContent=\"Open VSX\",e.href=\"https://open-vsx.org\",e.target=\"_blank\",this.marketplaceMessage.appendChild(e),this.marketplaceMessage.appendChild(document.createTextNode(\" as a marketplace. This can be changed in \"));const i=ie(\"a\",{href:\"#\"},`${this.productService.nameShort} settings`);i.onclick=()=>this.commandService.executeCommand(\"workbench.action.openAntigravitySettingsWithId\",\"antigravity.marketplaceExtensionGalleryServiceURL\",\"Editor\"),this.marketplaceMessage.appendChild(i),this.marketplaceMessage.appendChild(document.createTextNode(\".\"))}else{const e=new URL(this.extensionGalleryService.galleryUrl);this.marketplaceMessage.appendChild(document.createTextNode(\"Using \"));const i=ie(\"a\",{href:e.origin,target:\"_blank\"},e.hostname);this.marketplaceMessage.appendChild(i),this.marketplaceMessage.appendChild(document.createTextNode(\". Change in \"));const n=ie(\"a\",{href:\"#\"},`${this.productService.nameShort} settings`);n.onclick=()=>this.commandService.executeCommand(\"workbench.action.openAntigravitySettingsWithId\",\"antigravity.marketplaceExtensionGalleryServiceURL\"),this.marketplaceMessage.appendChild(n),this.marketplaceMessage.appendChild(document.createTextNode(\".\"))}else{this.marketplaceMessage.appendChild(document.createTextNode(`In untrusted workspaces, ${this.productService.nameLong} uses `));const e=document.createElement(\"a\");e.textContent=\"Open VSX\",e.href=\"https://open-vsx.org\",e.target=\"_blank\",this.marketplaceMessage.appendChild(e),this.marketplaceMessage.appendChild(document.createTextNode(\" as a marketplace.\"))}}",
+        "renderMarketplaceMessage(){if(this.marketplaceMessage)if(Qs(this.marketplaceMessage),this.productService.isGoogleInternal)this.marketplaceMessage.appendChild(document.createTextNode(\"扩展源自 Google 内部允许列表。\"));else if(this.workspaceTrustManagementService.isWorkspaceTrusted())if(this.extensionGalleryService.galleryUrl===void 0){this.marketplaceMessage.appendChild(document.createTextNode(`默认情况下，${this.productService.nameLong} 使用 `));const e=document.createElement(\"a\");e.textContent=\"Open VSX\",e.href=\"https://open-vsx.org\",e.target=\"_blank\",this.marketplaceMessage.appendChild(e),this.marketplaceMessage.appendChild(document.createTextNode(\" 作为应用商店。这可以在 \"));const i=ie(\"a\",{href:\"#\"},`${this.productService.nameShort} 设置`);i.onclick=()=>this.commandService.executeCommand(\"workbench.action.openAntigravitySettingsWithId\",\"antigravity.marketplaceExtensionGalleryServiceURL\",\"Editor\"),this.marketplaceMessage.appendChild(i),this.marketplaceMessage.appendChild(document.createTextNode(\" 中更改。\"))}else{const e=new URL(this.extensionGalleryService.galleryUrl);this.marketplaceMessage.appendChild(document.createTextNode(\"正在使用 \"));const i=ie(\"a\",{href:e.origin,target:\"_blank\"},e.hostname);this.marketplaceMessage.appendChild(i),this.marketplaceMessage.appendChild(document.createTextNode(\"。在 \"));const n=ie(\"a\",{href:\"#\"},`${this.productService.nameShort} 设置`);n.onclick=()=>this.commandService.executeCommand(\"workbench.action.openAntigravitySettingsWithId\",\"antigravity.marketplaceExtensionGalleryServiceURL\"),this.marketplaceMessage.appendChild(n),this.marketplaceMessage.appendChild(document.createTextNode(\" 中更改。\"))}else{this.marketplaceMessage.appendChild(document.createTextNode(`在不受信任的工作区中，${this.productService.nameLong} 使用 `));const e=document.createElement(\"a\");e.textContent=\"Open VSX\",e.href=\"https://open-vsx.org\",e.target=\"_blank\",this.marketplaceMessage.appendChild(e),this.marketplaceMessage.appendChild(document.createTextNode(\" 作为应用商店。\"))}}"
+    ],
+    [
+        "s.retrieveUserQuotaSummary?.(n,B)?.then(P=>{b(P.response?.groups||[]),C(P.response?.description)})",
+        "s.retrieveUserQuotaSummary?.(n,B)?.then(P=>{b(P.response?.groups||[]),C(_agZhModelText(P.response?.description))})"
+    ],
+    [
+        "isLast:i,onEdit:r?()=>e(t.path):void 0,editTitle:`Edit ${t.name}`})",
+        "isLast:i,onEdit:r?()=>e(t.path):void 0,editTitle:`编辑 ${t.name}`})"
+    ],
+    [
+        "disabled:t.disabled,isLast:r,onEdit:e?()=>e(t):void 0,editTitle:\"Edit config\",onDelete:!s&&n?()=>n(t):void 0,deleteTitle:\"Delete plugin\",onToggle:i?o=>i(t,o):void 0,toggleChecked:!t.disabled})",
+        "disabled:t.disabled,isLast:r,onEdit:e?()=>e(t):void 0,editTitle:\"编辑配置\",onDelete:!s&&n?()=>n(t):void 0,deleteTitle:\"删除插件\",onToggle:i?o=>i(t,o):void 0,toggleChecked:!t.disabled})"
+    ]
+]

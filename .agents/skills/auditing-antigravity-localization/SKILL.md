@@ -7,7 +7,7 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 
 ## 核心原则
 
-以当前明确版本的干净 bundle、NLS 文件、内置扩展 manifest 和用户截图为唯一事实源。旧版本规则、对比项目和历史报告只能提供候选线索；不要按“对方覆盖了多少”直接复制。2.5.2 起 `translations/patch_rules.json` 是唯一规则源，不再要求 `extension.js` 与 `patch_zh.py` 双向同步。
+以当前明确版本的干净 bundle、NLS 文件、内置扩展 manifest 和用户截图为唯一事实源。旧版本规则、对比项目和历史报告只能提供候选线索；不要按“对方覆盖了多少”直接复制。当前 bundle 唯一规则源是 `translations/rules/index.json` 声明的有序分片，不再要求 `extension.js` 与 `patch_zh.py` 双向同步。
 
 ## 先判定范围
 
@@ -30,7 +30,7 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 
 ## 常见错误
 
-- 继续维护旧 `extension.js`/`patch_zh.py` 双同步：改为更新当前 `patch_rules.json`。
+- 继续维护旧 `extension.js`/`patch_zh.py` 双同步：改为更新当前索引声明的规则分片。
 - 用裸词替换 `Model`、`Settings`、`On` 等：补齐父节点/长上下文并检查命中数。
 - 把 `unsupported protocol version: "..."` 或 MCP 工具输出翻译成固定文本：只翻译稳定外壳（如“查看 MCP 设置”），原样保留 detail。
 - 因用户明确授权仍再次询问范围：记录授权后直接执行，不扩大到发布或真实 E2E。

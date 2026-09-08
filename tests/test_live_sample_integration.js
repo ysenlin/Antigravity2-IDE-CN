@@ -8,8 +8,6 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 
-const { applyPatch, buildCandidates, revertPatch } = require('../patch_core');
-
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const SAMPLE_DIR = process.env.ANTIGRAVITY_SAMPLE_DIR || process.env.ANTIGRAVITY_252_SAMPLE_DIR;
 const REQUIRED_FILES = [
@@ -49,6 +47,25 @@ function copyTranslatedExtensionManifests(sourceRoot, targetRoot) {
     }
 }
 
+function extractRuntimePackage(root) {
+    const zipPath = path.join(root, 'runtime-package.zip');
+    childProcess.execFileSync('powershell.exe', [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+        '-File', path.join(PROJECT_ROOT, 'scripts', 'package_release.ps1'),
+        '-OutputPath', zipPath,
+    ], { stdio: 'pipe', windowsHide: true });
+    const packageDir = path.join(root, 'extracted-package');
+    childProcess.execFileSync('powershell.exe', [
+        '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+        'Expand-Archive -LiteralPath $env:AG_ZIP -DestinationPath $env:AG_EXTRACTED -Force',
+    ], {
+        env: { ...process.env, AG_ZIP: zipPath, AG_EXTRACTED: packageDir },
+        stdio: 'pipe',
+        windowsHide: true,
+    });
+    return packageDir;
+}
+
 test('explicit 2.5.5 clean sample completes install, idempotency, syntax, and exact revert in a temporary copy', (t) => {
     if (!SAMPLE_DIR) {
         t.skip('set ANTIGRAVITY_SAMPLE_DIR to run; npm test has not performed clean-sample integration');
@@ -68,12 +85,54 @@ test('explicit 2.5.5 clean sample completes install, idempotency, syntax, and ex
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag252-live-sample-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const installDir = path.join(root, 'resources', 'app');
+    let packageDir = PROJECT_ROOT;
+    let runtimeCore = require('../patch_core');
+    if (process.platform === 'win32') {
+        packageDir = extractRuntimePackage(root);
+        runtimeCore = require(path.join(packageDir, 'patch_core.js'));
+    }
+    const { applyPatch, buildCandidates, revertPatch } = runtimeCore;
     for (const relative of REQUIRED_FILES) copyFile(sourceRoot, installDir, relative);
     copyTranslatedExtensionManifests(sourceRoot, installDir);
 
+    if (process.platform === 'win32') {
+        const independentCwd = path.join(root, 'independent-cwd');
+        fs.mkdirSync(independentCwd, { recursive: true });
+        const probeScript = [
+            'const { buildCandidates } = require(process.env.AG_RUNTIME_CORE);',
+            'const result = buildCandidates({',
+            'installDir: process.env.AG_INSTALL_DIR,',
+            'packageDir: process.env.AG_PACKAGE_DIR,',
+            'backupRoot: process.env.AG_BACKUP_ROOT,',
+            'languagePacksPath: process.env.AG_LANGUAGE_PACKS,',
+            'isProcessRunning: () => false,',
+            '});',
+            'if (!result.ok) { console.error(result.reason); process.exit(1); }',
+            'console.log(JSON.stringify({ ok: result.ok, modules: Object.keys(result.ruleResults) }));',
+        ].join('');
+        const probe = childProcess.execFileSync(process.execPath, ['-e', probeScript], {
+            cwd: independentCwd,
+            env: {
+                ...process.env,
+                AG_RUNTIME_CORE: path.join(packageDir, 'patch_core.js'),
+                AG_INSTALL_DIR: installDir,
+                AG_PACKAGE_DIR: packageDir,
+                AG_BACKUP_ROOT: path.join(root, 'backups'),
+                AG_LANGUAGE_PACKS: path.join(root, 'no-languagepacks.json'),
+            },
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'pipe'],
+            windowsHide: true,
+        });
+        assert.deepEqual(JSON.parse(probe), {
+            ok: true,
+            modules: ['out_main', 'jetski_main', 'workbench', 'antigravity_extension'],
+        });
+    }
+
     const options = {
         installDir,
-        packageDir: PROJECT_ROOT,
+        packageDir,
         backupRoot: path.join(root, 'backups'),
         languagePacksPath: path.join(root, 'no-languagepacks.json'),
         isProcessRunning: () => false,
