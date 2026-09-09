@@ -594,6 +594,14 @@ class PatchRegressionTests(unittest.TestCase):
                     'e.skipped&&p(JI,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"Skipped"})',
                     'e.skipped&&p(JI,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"已跳过"})',
                 ),
+                (
+                    'font-semibold",children:"Document Answers"',
+                    'font-semibold",children:"文档回答"',
+                ),
+                (
+                    'font-semibold",children:"Image Answers"',
+                    'font-semibold",children:"图片回答"',
+                ),
             ),
             "jetski_main": (
                 (
@@ -616,6 +624,14 @@ class PatchRegressionTests(unittest.TestCase):
                 (
                     'e.skipped&&f(PC,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"Skipped"})',
                     'e.skipped&&f(PC,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"已跳过"})',
+                ),
+                (
+                    'font-semibold",children:"Document Answers"',
+                    'font-semibold",children:"文档回答"',
+                ),
+                (
+                    'font-semibold",children:"Image Answers"',
+                    'font-semibold",children:"图片回答"',
                 ),
             ),
             "workbench": (
@@ -643,6 +659,14 @@ class PatchRegressionTests(unittest.TestCase):
                 (
                     't.skipped&&E(sae,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"Skipped"})',
                     't.skipped&&E(sae,{disabled:!0,className:"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0",children:"已跳过"})',
+                ),
+                (
+                    'font-semibold",children:"Document Answers"',
+                    'font-semibold",children:"文档回答"',
+                ),
+                (
+                    'font-semibold",children:"Image Answers"',
+                    'font-semibold",children:"图片回答"',
                 ),
             ),
         }
@@ -705,6 +729,8 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertIn("Copied!", patched, module)
             self.assertNotIn("At mention code block", patched, module)
             self.assertNotIn("Compacting", patched, module)
+            self.assertNotIn('children:"Document Answers"', patched, module)
+            self.assertNotIn('children:"Image Answers"', patched, module)
 
         self.assertIn('n===ni.RUNNING&&!e.skipped&&p(JI,{onClick:E', apply_rules(self.raw["out_main"], self.rules["out_main"]))
         self.assertIn('n===wn.RUNNING&&!e.skipped&&f(PC,{onClick:E', apply_rules(self.raw["jetski_main"], self.rules["jetski_main"]))
@@ -773,6 +799,28 @@ class PatchRegressionTests(unittest.TestCase):
             "Timed 5 seconds >": "已计时 5 秒 >",
             "Timed 1 minute": "已计时 1 分钟",
             "Schedule timer for tests: Timer is active": "Schedule timer for tests: Timer is active",
+            "Checked Task: Run npm test": "已检查任务：Run npm test",
+            "Checking Task: Run npm test": "正在检查任务：Run npm test",
+            "Killed Task: task-28 >": "已终止任务：task-28 >",
+            "Killing Task: task-28": "正在终止任务：task-28",
+            "Terminated Task: task-28": "已终止任务：task-28",
+            "Terminating Task: task-28": "正在终止任务：task-28",
+            "Stopped Task: task-28": "已停止任务：task-28",
+            "Stopping Task: task-28": "正在停止任务：task-28",
+            "Cancelled Task: task-28": "已取消任务：task-28",
+            "Cancelling Task: task-28": "正在取消任务：task-28",
+            "Ran Task: task-28": "已运行任务：task-28",
+            "Running Task: task-28": "正在运行任务：task-28",
+            "Sent input to Task: task-28": "已向任务发送输入：task-28",
+            "Sending input to Task: task-28": "正在向任务发送输入：task-28",
+            "Listed Tasks": "已列出任务",
+            "Listing Tasks >": "正在列出任务 >",
+            "Checking task status": "正在检查任务状态",
+            "Checking command status": "正在检查命令状态",
+            "Listing tasks >": "正在列出任务 >",
+            "Sending input": "正在发送输入",
+            "Background Task": "后台任务",
+            "Task: Run npm test": "任务：Run npm test",
         }
 
         for module, (function_source, title_source, title_target) in seams.items():
@@ -821,8 +869,8 @@ class PatchRegressionTests(unittest.TestCase):
                 'headerText:`处理了 ${TCe(a)}`',
                 'r=`${t} 个后台进程正在运行`',
                 'this.type===0?"文件":this.type===1?"目录":"代码上下文项"',
-                'return`已创建 ${i}`',
-                'return n?`已编辑 ${i}`:null',
+                'return`已创建 ${a}`',
+                'return n?`已编辑 ${a}`:null',
                 '}[r.description]??r.description',
                 '" 已完成"',
                 '`等待命令完成（最多 ${e.waitDurationSeconds} 秒）`',

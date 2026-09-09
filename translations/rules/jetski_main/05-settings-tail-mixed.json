@@ -766,5 +766,237 @@
     [
         "e.skipped&&f(PC,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"Skipped\"})",
         "e.skipped&&f(PC,{disabled:!0,className:\"px-2 py-1 text-xs bg-secondary text-secondary-foreground text-muted-foreground cursor-not-allowed shrink-0\",children:\"已跳过\"})"
+    ],
+    [
+        "if(!t.domain)return f(\"span\",{className:\"text-secondary-foreground\",children:t.searchType===BFe.IMAGE?\"images\":\"web\"});let l=t.domain.startsWith(\"http\")?t.domain:`https://${t.domain}`;return f(Dt,{children:[f(\"a\",{\"data-tooltip-id\":s,href:l,target:\"_blank\",rel:\"noreferrer\",className:\"underline\",children:t.domain}),f(cn,{id:s,children:f(\"div\",{className:\"max-w-[80vw] space-y-2 whitespace-normal p-2 sm:max-w-[400px]\",children:[\"Web search prioritized results from \",t.domain,\". The LLM decided that this would yield the best results. If this is not desired, you can simply tell the agent to search without a domain filter.\"]})})]})},[t.domain,s,t.searchType]);return f(Xo,{loading:ti(e),status:e,error:r,title:f(Vs,{prefix:ti(e)?\"Searching\":\"Searched\",content:f(Dt,{children:[o,f(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"for\"}),f(\"span\",{children:['\"',t.query,'\"']})]})})",
+        "if(!t.domain)return f(\"span\",{className:\"text-secondary-foreground\",children:t.searchType===BFe.IMAGE?\"图像\":\"网页\"});let l=t.domain.startsWith(\"http\")?t.domain:`https://${t.domain}`;return f(Dt,{children:[f(\"a\",{\"data-tooltip-id\":s,href:l,target:\"_blank\",rel:\"noreferrer\",className:\"underline\",children:t.domain}),f(cn,{id:s,children:f(\"div\",{className:\"max-w-[80vw] space-y-2 whitespace-normal p-2 sm:max-w-[400px]\",children:[\"网页搜索优先返回来自 \",t.domain,\" 的结果。大语言模型判定这能带来最佳结果。如果不希望限定域名，可直接告知智能体在没有域名过滤的情况下进行搜索。\"]})})]})},[t.domain,s,t.searchType]);return f(Xo,{loading:ti(e),status:e,error:r,title:f(Vs,{prefix:ti(e)?\"正在搜索\":\"已搜索\",content:f(Dt,{children:[o,f(\"span\",{className:\"text-secondary-foreground mx-1\",children:\"：\"}),f(\"span\",{children:['\"',t.query,'\"']})]})})"
+    ],
+    [
+        "font-semibold\",children:\"Document Answers\"",
+        "font-semibold\",children:\"文档回答\""
+    ],
+    [
+        "font-semibold\",children:\"Image Answers\"",
+        "font-semibold\",children:\"图片回答\""
+    ],
+    [
+        "children:[\"[Dev Mode] View full search results\",f(\"a\",{href:e.webSearchUrl,target:\"_blank\",rel:\"noopener noreferrer\",title:\"view full search results\"",
+        "children:[\"[开发者模式] 查看完整搜索结果\",f(\"a\",{href:e.webSearchUrl,target:\"_blank\",rel:\"noopener noreferrer\",title:\"查看完整搜索结果\""
+    ],
+    [
+        "placeholder:\"Search workspaces...\"",
+        "placeholder:\"搜索工作区...\""
+    ],
+    [
+        "placeholder:\"Enter directory path...\"",
+        "placeholder:\"输入目录路径...\""
+    ],
+    [
+        "placeholder:\"Enter project name...\"",
+        "placeholder:\"输入项目名称...\""
+    ],
+    [
+        "placeholder:\"New hook name\"",
+        "placeholder:\"新钩子名称\""
+    ],
+    [
+        "placeholder:\"Enter document link\"",
+        "placeholder:\"输入文档链接\""
+    ],
+    [
+        "placeholder:\"Paste auth code\"",
+        "placeholder:\"粘贴授权码\""
+    ],
+    [
+        "placeholder:\"Enter bot name (optional)\"",
+        "placeholder:\"输入 Bot 名称 (可选)\""
+    ],
+    [
+        "placeholder:\"Enter avatar URL (optional)\"",
+        "placeholder:\"输入头像 URL (可选)\""
+    ],
+    [
+        "placeholder:\"Paste code here\"",
+        "placeholder:\"在此粘贴代码\""
+    ],
+    [
+        "placeholder:\"Search metrics...\"",
+        "placeholder:\"搜索指标...\""
+    ],
+    [
+        "placeholder:\"(Optional) Tell us more...\"",
+        "placeholder:\"(可选) 告诉我们更多信息...\""
+    ],
+    [
+        "placeholder:\"(Optional) Tell us more or type your reason...\"",
+        "placeholder:\"(可选) 告诉我们更多信息或输入原因...\""
+    ],
+    [
+        "placeholder:\"Enter workspace name (e.g., my-cog-feature)\"",
+        "placeholder:\"输入工作区名称 (例如 my-cog-feature)\""
+    ],
+    [
+        "placeholder:\"Cron expression e.g. 0 */6 * * *\"",
+        "placeholder:\"Cron 表达式，例如 0 */6 * * *\""
+    ],
+    [
+        "placeholder:\"Prompt to execute on schedule...\"",
+        "placeholder:\"按计划执行的提示词...\""
+    ],
+    [
+        "tooltip:\"Discard changes (revert file to last committed state)\"",
+        "tooltip:\"放弃更改 (将文件恢复到上次提交状态)\""
+    ],
+    [
+        "tooltip:\"Dev mode: Localhost server automatically detected\"",
+        "tooltip:\"开发者模式：已自动检测到本地主机服务器\""
+    ],
+    [
+        "tooltip:\"Send Now\"",
+        "tooltip:\"立即发送\""
+    ],
+    [
+        "tooltip:\"Trajectory Debug View\"",
+        "tooltip:\"轨迹调试视图\""
+    ],
+    [
+        "tooltip:\"Share\"",
+        "tooltip:\"分享\""
+    ],
+    [
+        "tooltip:\"Open in Notebook View\"",
+        "tooltip:\"在笔记本视图中打开\""
+    ],
+    [
+        "tooltip:\"Copy Content\"",
+        "tooltip:\"复制内容\""
+    ],
+    [
+        "title:\"Mark all as read\"",
+        "title:\"全部标记为已读\""
+    ],
+    [
+        "title:\"Terminals\"",
+        "title:\"终端列表\""
+    ],
+    [
+        "title:\"Workspace Settings\"",
+        "title:\"工作区设置\""
+    ],
+    [
+        "title:\"Remote Control\"",
+        "title:\"远程控制\""
+    ],
+    [
+        "title:\"Organization Allowed Domains (Read-Only)\"",
+        "title:\"组织允许的域名 (只读)\""
+    ],
+    [
+        "title:\"Refresh skills paths\"",
+        "title:\"刷新技能路径\""
+    ],
+    [
+        "title:\"UI Actions\"",
+        "title:\"界面操作\""
+    ],
+    [
+        "title:\"Nothing to reorganize\"",
+        "title:\"无需重组\""
+    ],
+    [
+        "title:\"Gemini directory backed up\"",
+        "title:\"Gemini 目录已备份\""
+    ],
+    [
+        "title:\"Conversations reorganized\"",
+        "title:\"会话已重组\""
+    ],
+    [
+        "title:\"Failed to save project\"",
+        "title:\"保存项目失败\""
+    ],
+    [
+        "title:\"Duplicate project name\"",
+        "title:\"项目名称重复\""
+    ],
+    [
+        "children:\"Decline\"",
+        "children:\"拒绝\""
+    ],
+    [
+        "children:\"Debug Mode\"",
+        "children:\"调试模式\""
+    ],
+    [
+        "children:\"Timeout:\"",
+        "children:\"超时：\""
+    ],
+    [
+        "children:\"Command:\"",
+        "children:\"命令：\""
+    ],
+    [
+        "children:\"Matcher:\"",
+        "children:\"匹配器：\""
+    ],
+    [
+        "children:\"Open IDE\"",
+        "children:\"打开 IDE\""
+    ],
+    [
+        "children:\"Source:\"",
+        "children:\"来源：\""
+    ],
+    [
+        "children:\"Title:\"",
+        "children:\"标题：\""
+    ],
+    [
+        "children:\"Loading hooks...\"",
+        "children:\"正在加载钩子...\""
+    ],
+    [
+        "children:\"Manage Skills\"",
+        "children:\"管理技能\""
+    ],
+    [
+        "children:\"Path copied!\"",
+        "children:\"路径已复制！\""
+    ],
+    [
+        "children:\"Submitting...\"",
+        "children:\"正在提交...\""
+    ],
+    [
+        "children:\"Submit\"",
+        "children:\"提交\""
+    ],
+    [
+        "children:\"Restart\"",
+        "children:\"重启\""
+    ],
+    [
+        "children:\"Details\"",
+        "children:\"详细信息\""
+    ],
+    [
+        "label:\"Toggle File Viewer\"",
+        "label:\"切换文件查看器\""
+    ],
+    [
+        "label:\"Split Terminal\"",
+        "label:\"拆分终端\""
+    ],
+    [
+        "label:\"Split Conversation Vertically\"",
+        "label:\"垂直拆分会话\""
+    ],
+    [
+        "label:\"Split Conversation Horizontally\"",
+        "label:\"水平拆分会话\""
+    ],
+    [
+        "label:\"Close Terminal Tab\"",
+        "label:\"关闭终端标签页\""
     ]
 ]

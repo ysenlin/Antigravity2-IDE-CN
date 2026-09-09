@@ -3,12 +3,12 @@ chcp 65001 >nul
 setlocal
 call :find_ide
 if defined AG_IDE_AMBIGUOUS (
-  echo [ERROR] Multiple Antigravity IDE installations found. Use patch_cli.js --install-dir to choose one.
+  echo [错误] 找到多个 Antigravity IDE 安装目录，请使用 patch_cli.js --install-dir 指定。
   pause
   exit /b 1
 )
 if not defined AG_IDE_EXE (
-  echo [ERROR] Antigravity IDE not found.
+  echo [错误] 未找到 Antigravity IDE 安装目录。
   pause
   exit /b 1
 )
@@ -20,6 +20,8 @@ if not "%AG_EXIT%"=="0" (
   pause
   exit /b %AG_EXIT%
 )
+echo.
+echo [提示] 正在重新启动 Antigravity IDE...
 start "" "%AG_IDE_EXE%"
 exit /b 0
 

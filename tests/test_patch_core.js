@@ -1260,3 +1260,38 @@ test('rule audit CLI reports source occurrences, zero matches, and multi matches
     assert.equal(failedReport.modules.out_main.zeroMatchCount, 1);
     assert.equal(failedReport.modules.out_main.zeroMatches[0].source, 'Missing');
 });
+
+test('applyPatch and revertPatch report progress and CLI outputs detailed stage logs', (t) => {
+    const fixture = createFixture(t);
+    const progressLogs = [];
+    const onProgress = (event) => progressLogs.push(event);
+
+    const applyResult = applyPatch({
+        ...fixture.options,
+        onProgress,
+    });
+    assert.equal(applyResult.ok, true);
+    assert.ok(progressLogs.length > 0);
+    assert.ok(progressLogs.some(e => e.stage === 'verify'));
+    assert.ok(progressLogs.some(e => e.stage === 'modify' && e.message.includes('out/main.js')));
+    assert.ok(progressLogs.some(e => e.stage === 'modify' && e.message.includes('workbench.desktop.main.js')));
+    assert.ok(progressLogs.some(e => e.stage === 'write'));
+
+    const cliScript = path.resolve(__dirname, '..', 'patch_cli.js');
+    const cliOutput = execFileSync(process.execPath, [cliScript, '--check', '--install-dir', fixture.options.installDir], {
+        encoding: 'utf8',
+    });
+    assert.match(cliOutput, /\[探测\]/);
+    assert.match(cliOutput, /====== 正在检查 Antigravity 汉化状态 ======/);
+    assert.match(cliOutput, /\[校验\]/);
+    assert.match(cliOutput, /\[状态\] 当前已应用中文补丁。/);
+
+    const revertProgress = [];
+    const revertResult = revertPatch({
+        ...fixture.options,
+        onProgress: (event) => revertProgress.push(event),
+    });
+    assert.equal(revertResult.ok, true);
+    assert.ok(revertProgress.some(e => e.stage === 'restore'));
+    assert.ok(revertProgress.some(e => e.stage === 'clean'));
+});

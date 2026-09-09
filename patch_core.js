@@ -412,22 +412,38 @@ function invalidateActiveLanguagePackCache(options, fsApi) {
     if (cachePath && fsApi.existsSync(cachePath)) fsApi.rmSync(cachePath, { recursive: true, force: true });
 }
 
+function reportProgress(options, stage, message, extra = {}) {
+    if (typeof options.onProgress === 'function') {
+        try {
+            options.onProgress({ stage, message, ...extra });
+        } catch (_) {}
+    }
+}
+
 function buildCandidates(options = {}) {
     const fsApi = io(options);
     const inspection = inspectInstallation(options);
     if (!inspection.ok) return inspection;
     try {
         const installDir = inspection.installDir;
+        reportProgress(options, 'verify', '正在校验 Antigravity IDE 版本与环境...');
+        reportProgress(options, 'verify', `目标环境匹配：Antigravity IDE ${inspection.ideVersion} (commit: ${inspection.commit.slice(0, 10)})`);
         const rules = loadRules(options, fsApi);
         const manifestFile = manifestPath(options);
         const existingManifest = fsApi.existsSync(manifestFile) ? readJson(fsApi, manifestFile) : null;
         const files = {};
         const ruleResults = {};
         for (const [name, relative] of Object.entries(BUNDLE_PATHS)) {
+            reportProgress(options, 'modify', `正在向 ${relative} 注入汉化代码...`, { file: relative });
             const sourceText = getSourceContent(options, fsApi, installDir, relative, existingManifest).toString('utf8');
             const result = replaceExact(sourceText, rules[name]);
             files[relative] = Buffer.from(result.content, 'utf8');
             ruleResults[name] = { matched: result.matched, total: rules[name].length, missing: result.missing };
+            reportProgress(options, 'modify', `${relative} 汉化注入成功！(匹配 ${result.matched}/${rules[name].length} 条规则)`, {
+                file: relative,
+                matched: result.matched,
+                total: rules[name].length,
+            });
         }
         const incompleteRules = Object.entries(ruleResults).filter(([, result]) => result.missing.length > 0);
         if (incompleteRules.length) {
@@ -435,23 +451,31 @@ function buildCandidates(options = {}) {
             return { ok: false, reason: `translation rules do not fully match this installation: ${summary}`, ruleResults };
         }
 
+        reportProgress(options, 'modify', '正在更新 out/nls.messages.json 多语言本地化资源...', { file: NLS_PATH });
         const nlsMessages = JSON.parse(getSourceContent(options, fsApi, installDir, NLS_PATH, existingManifest).toString('utf8'));
         files[NLS_PATH] = jsonBuffer(patchNlsMessages(nlsMessages));
+        reportProgress(options, 'modify', 'out/nls.messages.json 本地化资源更新成功！', { file: NLS_PATH });
+
         for (const [relative, content] of discoverExtensionCandidates(options, fsApi, installDir, existingManifest)) {
+            reportProgress(options, 'modify', `正在更新扩展清单 ${relative}...`, { file: relative });
             files[relative] = content;
+            reportProgress(options, 'modify', `扩展清单 ${relative} 更新成功！`, { file: relative });
         }
 
         const externalFiles = {};
         const languagePackPath = activeLanguagePackPath(options, fsApi);
         if (languagePackPath) {
+            reportProgress(options, 'modify', '正在应用语言包补充汉化...', { file: languagePackPath });
             const languagePack = readJson(fsApi, languagePackPath);
             languagePack.contents ||= {};
             for (const [module, translations] of Object.entries(ACTIVE_LANGUAGE_PACK_PATCHES)) {
                 languagePack.contents[module] = { ...(languagePack.contents[module] || {}), ...translations };
             }
             externalFiles[languagePackPath] = jsonBuffer(languagePack);
+            reportProgress(options, 'modify', '语言包补充汉化应用成功！', { file: languagePackPath });
         }
 
+        reportProgress(options, 'verify', '正在同步 product.json 完整性校验和...', { file: PRODUCT_PATH });
         const product = JSON.parse(getSourceContent(options, fsApi, installDir, PRODUCT_PATH, existingManifest).toString('utf8'));
         if (product.checksums && typeof product.checksums === 'object' && !Array.isArray(product.checksums)) {
             for (const [relative, content] of Object.entries(files)) {
@@ -463,6 +487,7 @@ function buildCandidates(options = {}) {
             }
         }
         files[PRODUCT_PATH] = jsonBuffer(product);
+        reportProgress(options, 'verify', 'product.json 校验和已同步！', { file: PRODUCT_PATH });
 
         return { ok: true, files, externalFiles, ruleResults, inspection };
     } catch (error) {
@@ -681,15 +706,22 @@ function applyPatch(options = {}) {
                 patchedSha256: sha256(entry.content),
             };
         }
-        for (const [backupPath, content] of backups) {
-            if (fsApi.existsSync(backupPath)) continue;
-            fsApi.mkdirSync(path.dirname(backupPath), { recursive: true });
-            fsApi.writeFileSync(backupPath, content);
+        if (backups.size > 0) {
+            reportProgress(options, 'backup', '正在创建原始版本绑定备份...');
+            for (const [backupPath, content] of backups) {
+                if (fsApi.existsSync(backupPath)) continue;
+                fsApi.mkdirSync(path.dirname(backupPath), { recursive: true });
+                fsApi.writeFileSync(backupPath, content);
+            }
+            reportProgress(options, 'backup', '原始文件备份完成。');
         }
+        reportProgress(options, 'write', '正在安全写入汉化文件到目标目录...');
         for (const entry of entries) {
             if (!sameBytes(fsApi, entry.target, entry.content)) writeAtomic(fsApi, entry.target, entry.content);
         }
+        reportProgress(options, 'write', '所有汉化文件写入完成！');
         invalidateActiveLanguagePackCache(options, fsApi);
+        reportProgress(options, 'clean', '已清理语言包运行时缓存。');
         writeAtomic(fsApi, manifestFile, jsonBuffer(manifest));
         return { ok: true, changed: true, manifestPath: manifestFile, ruleResults: candidates.ruleResults };
     } catch (error) {
@@ -733,6 +765,7 @@ function revertPatch(options = {}) {
         return { ok: false, reason: 'backup manifest version does not match the current patch' };
     }
 
+    reportProgress(options, 'verify', '正在校验备份清单与文件完整性...');
     const restoreEntries = [];
     const allowedTargets = allowedRestoreTargets(options, fsApi, inspection.installDir);
     const manifestKeys = Object.keys(manifest.files || {}).sort();
@@ -757,13 +790,18 @@ function revertPatch(options = {}) {
         }
         const original = fsApi.readFileSync(backup);
         if (sha256(original) !== record.originalSha256) return { ok: false, reason: `backup hash does not match manifest for ${key}` };
-        restoreEntries.push({ target, content: original });
+        restoreEntries.push({ key, target, content: original });
     }
 
     const patched = new Map(restoreEntries.map(entry => [entry.target, fsApi.readFileSync(entry.target)]));
     try {
-        for (const entry of restoreEntries) writeAtomic(fsApi, entry.target, entry.content);
+        for (const entry of restoreEntries) {
+            reportProgress(options, 'restore', `正在还原 ${entry.key}...`, { file: entry.key });
+            writeAtomic(fsApi, entry.target, entry.content);
+            reportProgress(options, 'restore', `${entry.key} 还原成功！`, { file: entry.key });
+        }
         invalidateActiveLanguagePackCache(options, fsApi);
+        reportProgress(options, 'clean', '已清理语言包运行时缓存。');
         return { ok: true, changed: true, manifestPath: manifestFile };
     } catch (error) {
         const rollbackErrors = [];

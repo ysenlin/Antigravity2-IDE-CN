@@ -247,19 +247,36 @@ function stopTargetProcesses(
     }
 }
 
+const STAGE_PREFIXES = {
+    detect: '[探测]',
+    process: '[进程]',
+    verify: '[校验]',
+    modify: '[修改]',
+    backup: '[备份]',
+    restore: '[还原]',
+    write: '[写入]',
+    clean: '[清理]',
+    info: '[说明]',
+    tip: '[提示]',
+    done: '[√]',
+    error: '[错误]',
+};
+
 function printResult(command, result) {
     if (!result.ok) {
-        console.error(`失败：${result.reason}`);
+        console.error(`\n[错误] 失败：${result.reason}`);
         return;
     }
     if (command === 'check') {
-        console.log(`安装校验通过：Antigravity IDE ${result.ideVersion} (${result.commit})`);
-        console.log(result.patched ? '当前已应用中文补丁。' : '当前未应用中文补丁。');
+        console.log(`\n[校验] 目标版本校验通过：Antigravity IDE ${result.ideVersion} (${result.commit.slice(0, 10)})`);
+        console.log(result.patched ? '[状态] 当前已应用中文补丁。' : '[状态] 当前未应用中文补丁。');
     } else if (!result.changed) {
-        console.log(command === 'revert' ? '无需恢复，当前未应用中文补丁。' : '中文补丁已是当前版本。');
+        console.log(command === 'revert' ? '\n[√] 无需恢复，当前未应用中文补丁。' : '\n[√] 中文补丁已是当前最新版本。');
+        if (result.manifestPath) console.log(`[说明] 备份清单：${result.manifestPath}`);
     } else {
-        console.log(command === 'revert' ? '已恢复官方英文文件。' : '中文补丁安装成功。');
-        console.log(`备份清单：${result.manifestPath}`);
+        console.log(command === 'revert' ? '\n[√] Antigravity IDE 官方英文恢复完成！' : '\n[√] Antigravity IDE 汉化部署完成！');
+        if (result.manifestPath) console.log(`[说明] 备份清单：${result.manifestPath}`);
+        console.log('[提示] 请重新启动 Antigravity IDE。');
     }
 }
 
@@ -268,32 +285,56 @@ function main(argv = process.argv.slice(2)) {
     try {
         args = parseArgs(argv);
     } catch (error) {
-        console.error(`参数错误：${error.message}`);
+        console.error(`[错误] 参数错误：${error.message}`);
         return 1;
     }
     let installDir;
     try {
         installDir = normalizeInstallDir(args.installDir) || findInstallDir();
     } catch (error) {
-        console.error(`失败：${error.message}`);
+        console.error(`[错误] 探测失败：${error.message}`);
         return 1;
     }
     if (!installDir) {
-        console.error('失败：未找到 Antigravity IDE 安装目录，请使用 --install-dir 指定。');
+        console.error('[错误] 未找到 Antigravity IDE 安装目录，请使用 --install-dir 指定。');
         return 1;
     }
-    if (args.stopRunning && args.command !== 'check') {
-        try {
-            if (stopTargetProcesses(installDir)) console.log('已结束正在运行的 Antigravity IDE。');
-        } catch (error) {
-            console.error(`失败：${error.message}`);
-            return 1;
+
+    console.log(`[探测] 成功自动识别到 Antigravity 安装目录: ${installDir}`);
+    if (args.command === 'install') {
+        console.log('====== 正在安装 Antigravity 中文汉化 ======');
+    } else if (args.command === 'revert') {
+        console.log('====== 正在恢复 Antigravity 官方英文 ======');
+    } else if (args.command === 'check') {
+        console.log('====== 正在检查 Antigravity 汉化状态 ======');
+    }
+
+    if (args.command !== 'check') {
+        console.log('[进程] 正在检查 Antigravity 运行进程以解除文件锁...');
+        if (args.stopRunning) {
+            try {
+                if (stopTargetProcesses(installDir)) {
+                    console.log('[进程] 已成功结束运行中的 Antigravity IDE 进程。');
+                } else {
+                    console.log('[进程] 未检测到运行中的 Antigravity IDE 进程。');
+                }
+            } catch (error) {
+                console.error(`[错误] 结束进程失败：${error.message}`);
+                return 1;
+            }
         }
     }
+
+    const onProgress = ({ stage, message }) => {
+        const prefix = STAGE_PREFIXES[stage] || '[进度]';
+        console.log(`${prefix} ${message}`);
+    };
+
     const options = {
         installDir,
         packageDir: __dirname,
         isProcessRunning: () => isTargetProcessRunning(installDir),
+        onProgress,
     };
     let result;
     try {
