@@ -6,6 +6,5 @@
 - `skills/` 定义按场景触发的可复用流程。编辑 Skill 前继续读取 `.agents/skills/AGENTS.md`。
 - 同一规则只保留一个权威位置：跨仓库约束在根 `AGENTS.md`，角色职责在角色文件，具体流程在 Skill。
 - 角色和 Skill 不得引用其他项目概念、已删除入口或不存在的 Skill；修改后运行 `npm run governance:check`。
-- `deep-architect.md` 仅为历史兼容入口，新任务统一路由到 `reviewer.md`。
 
 审查报告统一放在 `docs/reviews/YYYY-MM-DD/`；任务是否要求报告由风险等级决定，L0/L1 不为生成报告而升级流程。

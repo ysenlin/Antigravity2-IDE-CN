@@ -2,7 +2,7 @@
 
 本项目为 Windows 和 macOS 版 **Antigravity IDE 2.5.5** 提供一键简体中文脚本补丁。自 2.5.2 起，发布包不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
 
-项目地址：<https://github.com/antigravity-cn/antigravity-cn>
+项目地址：<http://172.16.254.253:3000/ysenlin/Antigravity-IDE-cn>
 
 > 本项目重点汉化 Antigravity 专属设置、Agent、会话、错误提示和内置扩展文案。VS Code 基础界面仍建议启用微软官方 Chinese (Simplified) Language Pack。
 
