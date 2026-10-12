@@ -199,6 +199,8 @@ class PatchRegressionTests(unittest.TestCase):
             raise unittest.SkipTest(f"缺少 Antigravity IDE 2.5.5 样本: {missing}")
         cls.rules = load_rules()
         cls.raw = {}
+        cls.production_outputs = None
+        cls.original_sample_dir = INSTALL_APP
         for name, path in BUNDLES.items():
             content = path.read_text(encoding="utf-8")
             if content.startswith(PATCH_MARKER):
@@ -210,7 +212,168 @@ class PatchRegressionTests(unittest.TestCase):
                 if not backup.exists():
                     raise unittest.SkipTest(f"当前安装已打补丁且缺少官方备份: {backup}")
                 content = backup.read_text(encoding="utf-8")
+                cls.original_sample_dir = BACKUP_FILES
             cls.raw[name] = content
+
+    @classmethod
+    def production_candidates(cls):
+        if cls.production_outputs is None:
+            with tempfile.TemporaryDirectory(prefix="ag-cn-audit-candidate-") as output:
+                script = """
+const fs = require('node:fs');
+const path = require('node:path');
+const { buildCandidates } = require('./patch_core');
+const output = process.env.AG_TEST_CANDIDATE_DIR;
+const result = buildCandidates({
+    installDir: process.env.AG_TEST_ORIGINAL_SAMPLE,
+    packageDir: process.cwd(),
+    backupRoot: path.join(output, 'backup'),
+    languagePacksPath: path.join(output, 'no-languagepacks.json'),
+    isProcessRunning: () => false,
+});
+if (!result.ok) throw new Error(result.reason);
+for (const [relative, content] of Object.entries(result.files)) {
+    const destination = path.join(output, 'candidate', relative);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, content);
+}
+"""
+                subprocess.run(
+                    ["node", "-e", script],
+                    cwd=PROJECT_ROOT,
+                    env={
+                        **os.environ,
+                        "AG_TEST_CANDIDATE_DIR": output,
+                        "AG_TEST_ORIGINAL_SAMPLE": str(cls.original_sample_dir),
+                    },
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+                cls.production_outputs = {
+                    module: (Path(output) / "candidate" / relative).read_text(
+                        encoding="utf-8"
+                    )
+                    for module, relative in BUNDLE_RELS.items()
+                }
+        return cls.production_outputs
+
+    def test_direct_audit_ui_literals_are_removed_by_production_candidate(self):
+        audited_literals = (
+            "Loading plugin...",
+            "Creating terminal...",
+            "Loading worktrees...",
+            "Creating environment...",
+            "Loading logs...",
+            "Loading events...",
+            "Loading workspace customizations...",
+            "No conversations found",
+            "New Conversation in Workspace",
+            "Sends on next turn",
+            "Sends after agent finishes working",
+            "No more older messages",
+            "No conversations available",
+            "Are you sure you want to mark 1 conversation as read? This action cannot be undone.",
+            "User cancelled agent execution.",
+            "Remove From Split",
+            "Fork in current workspace",
+            "Don't show this for 2 days",
+            "Added to allowlist",
+            "Add to allowlist",
+            "Drop to add to Agent",
+            "Upload to Agent",
+            "Insert in terminal",
+            "Copy code",
+            "Open in Preview Pane",
+            "Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.",
+            "Open preview in embedded pane",
+            "Failed to install plugin. Please try again.",
+            "Failed to load plugins. Please try again.",
+            "Failed to resolve permissions. Please try again.",
+            "Failed to submit comment. Please try again.",
+            "Failed to update permissions. Please try again.",
+            "Command is required",
+            "Configuration saved successfully!",
+            "Hook with this name already exists",
+            "Are you sure you want to delete this hook card?",
+            "Agent execution failed.",
+            "Agent encountered an internal error.",
+        )
+        self.assertEqual(len(audited_literals), 38)
+        outputs = self.production_candidates()
+        for module in CORE_BUNDLES:
+            for literal in audited_literals:
+                with self.subTest(module=module, literal=literal):
+                    self.assertNotIn(json.dumps(literal), outputs[module])
+
+    def test_audit_state_seams_preserve_counts_conditions_and_payloads(self):
+        outputs = self.production_candidates()
+        parameters = {
+            "out_main": ("e", "t", "r", "e", "B", "V(I)", "T", "I"),
+            "jetski_main": ("e", "t", "r", "e", "Z", "S(I)", "T", "I"),
+            "workbench": ("t", "e", "i", "t", "T", "y(A)", "F", "A"),
+        }
+        for module, values in parameters.items():
+            page, shown, total, count, allowed, action, tooltip, detail = values
+            candidate = outputs[module]
+            pagination = (
+                f'"aria-label":{page}?`加载更早的消息，已显示 ${{{shown}}} 条，共 ${{{total}}} 条`'
+                f':`没有更早的消息，已显示 ${{{shown}}} 条，共 ${{{total}}} 条`'
+                f',"aria-disabled":!{page},children:{page}?"加载更早的消息":"没有更早的消息"'
+            )
+            confirmation = (
+                f'children:{count}===1?"确定要将 1 个会话标记为已读吗？此操作无法撤销。"'
+                f':`确定要将全部 ${{{count}}} 个会话标记为已读吗？此操作无法撤销。`'
+            )
+            fallback = f'children:{detail}||"智能体遇到内部错误。"'
+            for context in (
+                pagination,
+                confirmation,
+                f'"aria-label":{allowed}?"已添加到允许列表":"添加到允许列表",onClick:()=>{{{action}}},disabled:{allowed}',
+                f'id:`add-to-allowlist-${{{tooltip}}}`,place:"top",children:{allowed}?"已添加到允许列表":"添加到允许列表"',
+                fallback,
+            ):
+                self.assertEqual(candidate.count(context), 1, (module, context))
+            self.assertNotIn("No more older messages, showing", candidate, module)
+            self.assertNotIn("Are you sure you want to mark all", candidate, module)
+
+            # Execute the expressions read from the production output, including
+            # both branches and a nonempty server detail containing English text.
+            actual_pagination = candidate[
+                candidate.index(pagination):candidate.index(pagination) + len(pagination)
+            ].split(',"aria-disabled":', 1)[0].split(":", 1)[1]
+            actual_confirmation = candidate[
+                candidate.index(confirmation):candidate.index(confirmation) + len(confirmation)
+            ].split(":", 1)[1]
+            actual_fallback = candidate[
+                candidate.index(fallback):candidate.index(fallback) + len(fallback)
+            ].split(":", 1)[1]
+            script = (
+                f"const page=new Function('{page}','{shown}','{total}',"
+                f"'return '+{json.dumps(actual_pagination)});"
+                f"const confirm=new Function('{count}',"
+                f"'return '+{json.dumps(actual_confirmation)});"
+                f"const detail=new Function('{detail}',"
+                f"'return '+{json.dumps(actual_fallback)});"
+                "console.log(JSON.stringify([page(true,3,9),page(false,3,9),"
+                "confirm(1),confirm(7),detail('server/ERROR English payload'),detail('')]))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), [
+                "加载更早的消息，已显示 3 条，共 9 条",
+                "没有更早的消息，已显示 3 条，共 9 条",
+                "确定要将 1 个会话标记为已读吗？此操作无法撤销。",
+                "确定要将全部 7 个会话标记为已读吗？此操作无法撤销。",
+                "server/ERROR English payload",
+                "智能体遇到内部错误。",
+            ], module)
 
     def test_all_rules_are_unique_exact_252_sources(self):
         self.assertEqual(set(self.rules), set(BUNDLES))
@@ -447,6 +610,112 @@ class PatchRegressionTests(unittest.TestCase):
             )
             self.assertIn("_agZhModelText", targets)
 
+    def test_model_description_localizes_only_complete_known_text(self):
+        known = (
+            "Within each group, models share a weekly limit. Quota is consumed "
+            "proportionally to the cost of the tokens. Thus, limits will last "
+            "longer with shorter tasks or using more cost-effective models. "
+            "Your weekly limit is tied directly to your individual tier."
+        )
+        unknown_with_known_prefix = (
+            "Within each group, models share a weekly limit. New service "
+            "wording: supports 3 tiers."
+        )
+        samples = [
+            known,
+            unknown_with_known_prefix,
+            "A new model description  stays unchanged.",
+            "constructor",
+            "toString",
+            "__proto__",
+        ]
+        expected = [
+            "在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。您的周配额与个人套餐等级直接关联。",
+            unknown_with_known_prefix,
+            "A new model description  stays unchanged.",
+            "constructor",
+            "toString",
+            "__proto__",
+        ]
+
+        for module in CORE_BUNDLES:
+            helper_targets = [
+                target
+                for _, target in self.rules[module]
+                if "function _agZhModelText(e){" in target
+            ]
+            self.assertEqual(len(helper_targets), 1, module)
+            target = helper_targets[0]
+            self.assertNotIn(
+                'startsWith("Within each group, models share a weekly limit")',
+                target,
+                module,
+            )
+            start = target.index("function _agZhModelText(e){")
+            end = target.index("}function ", start) + 1
+            helper = target[start:end]
+            script = (
+                f"{helper};"
+                f"console.log(JSON.stringify({json.dumps(samples, ensure_ascii=False)}"
+                ".map(_agZhModelText)))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
+
+
+
+
+
+
+    def test_mcp_server_error_expression_preserves_runtime_payload(self):
+        payloads = [
+            'Connection refused at https://localhost:8080/mcp; CONFIGURATION_ERROR',
+            'failed to get tools for server "x"; calling "tools/list": 2025-03-26',
+            "Rust MCP request failed: unsupported protocol version: v2",
+            "/tmp/CONFIGURATION_ERROR/config.json https://localhost:8080/mcp?failure=Connection%20refused",
+            "/tmp/Connection refused.log  CONFIGURATION_ERROR",
+            '  Rust MCP request failed:  unsupported protocol version: v2  ',
+            {"error": "CONFIGURATION_ERROR", "path": "/private/workspace"},
+            None,
+        ]
+        expected = json.dumps(payloads, ensure_ascii=False)
+
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
+            matching = [
+                (source, target)
+                for source, target in pairs
+                if "View MCP settings" in source
+            ]
+            self.assertEqual(len(matching), 1, module)
+            source, target = matching[0]
+            self.assertIn('children:[": ",n.error]', source)
+            self.assertIn('children:[": ",n.error]', target)
+            self.assertNotIn("n.error.replaceAll(", target)
+            self.assertIn('children:"查看 MCP 设置"', target)
+
+            expression = target.split('children:[": ",', 1)[1].split("]", 1)[0]
+            self.assertEqual(expression, "n.error", module)
+            script = (
+                f"const errors={expected};"
+                f"console.log(JSON.stringify(errors.map(error=>{{const n={{error}};"
+                f"return {expression};}})))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), payloads, module)
+
     def test_both_user_screenshot_batches_are_covered_without_translating_payloads(self):
         all_targets = "\n".join(
             target for pairs in self.rules.values() for _, target in pairs
@@ -496,10 +765,6 @@ class PatchRegressionTests(unittest.TestCase):
             '（推荐）',
             '?"提交":"继续"',
             '更改概览（${',
-            "replaceAll('failed to get tools','获取工具失败')",
-            '获取工具失败',
-            '配置错误',
-            'Rust MCP 请求失败',
             '管理 MCP 服务器',
             '查看原始配置',
             '思考了 ${',
@@ -527,7 +792,8 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertNotIn("_agZhInteractionText", targets, module)
             self.assertNotIn("_agZhMcpErrorText", targets, module)
             self.assertIn('startsWith("(Recommended) ")', targets, module)
-            self.assertIn("replaceAll('failed to get tools','获取工具失败')", targets, module)
+            self.assertIn('children:[": ",n.error]', targets, module)
+            self.assertNotIn('n.error.replaceAll(', targets, module)
             self.assertIn("_agZhQuotaText", targets)
             self.assertNotIn("6 天", targets)
             self.assertNotIn("lato-erp-data", targets)
@@ -684,7 +950,7 @@ class PatchRegressionTests(unittest.TestCase):
         expected = {
             "out_main": (
                 'children:r?"已复制！":"复制命令"',
-                '"aria-label":"Insert in terminal"',
+                'l&&n&&p("button",{onClick:d,className:zje,"aria-label":"插入到终端",children:p(A9,{className:"h-3.5 w-3.5"})',
                 'name:"alternate_email"',
                 '" insertion"',
                 '" deletion"',
@@ -694,7 +960,7 @@ class PatchRegressionTests(unittest.TestCase):
             ),
             "jetski_main": (
                 'children:r?"已复制！":"复制命令"',
-                '"aria-label":"Insert in terminal"',
+                'l&&n&&f("button",{onClick:d,className:ZVt,"aria-label":"插入到终端",children:f(jR,{className:"h-3.5 w-3.5"})',
                 'name:"alternate_email"',
                 '" insertion"',
                 '" deletion"',
@@ -704,7 +970,7 @@ class PatchRegressionTests(unittest.TestCase):
             ),
             "workbench": (
                 'children:i?"已复制！":"复制命令"',
-                '"aria-label":"Insert in terminal"',
+                'l&&n&&E("button",{onClick:d,className:i5n,"aria-label":"插入到终端",children:E(sZ,{className:"h-3.5 w-3.5"})',
                 'name:"alternate_email"',
                 '" insertion"',
                 '" deletion"',
@@ -724,6 +990,7 @@ class PatchRegressionTests(unittest.TestCase):
             patched = apply_rules(self.raw[module], self.rules[module])
             for fragment in fragments:
                 self.assertIn(fragment, patched, f"{module}: {fragment}")
+            self.assertNotIn('"aria-label":"Insert in terminal"', patched, module)
             self.assertNotIn(copy_seams[module], patched, module)
             self.assertNotIn("Copy Command", patched, module)
             self.assertIn("Copied!", patched, module)
@@ -786,6 +1053,9 @@ class PatchRegressionTests(unittest.TestCase):
             "Schedule timer for python tests: Timer has expired >": "为 Python 测试设置定时器：定时器已到期 >",
             "Schedule 60s timer for full python tests: Timer has expired": "为完整 Python 测试设置 60 秒定时器：定时器已到期",
             "Schedule 15s timer for task-686: Timer has expired": "为 task-686 设置 15 秒定时器：定时器已到期",
+            "Schedule timer for constructor: Timer has expired": "为 constructor 设置定时器：定时器已到期",
+            "Schedule timer for __proto__: Timer has expired": "为__proto__设置定时器：定时器已到期",
+            "Schedule timer for toString: Timer has expired": "为 toString 设置定时器：定时器已到期",
             "Wait native:frontend:build: Timer has expired": "等待 native:frontend:build：定时器已到期",
             "Wait for npm test: Timer has expired": "等待 npm test：定时器已到期",
             "Wait for npm test: Timer has expired >": "等待 npm test：定时器已到期 >",
@@ -798,6 +1068,16 @@ class PatchRegressionTests(unittest.TestCase):
             "Timed 10 seconds": "已计时 10 秒",
             "Timed 5 seconds >": "已计时 5 秒 >",
             "Timed 1 minute": "已计时 1 分钟",
+            "Timed 2 seconds while checking widgets": "Timed 2 seconds while checking widgets",
+            "Timed 1 minute 2 seconds": "Timed 1 minute 2 seconds",
+            "Timed 1.5 seconds": "Timed 1.5 seconds",
+            "Timed 5 seconds trailing": "Timed 5 seconds trailing",
+            " Timed 2 seconds": " Timed 2 seconds",
+            "Timed 2 seconds ": "Timed 2 seconds ",
+            " Timed": " Timed",
+            "Timed ": "Timed ",
+            " 10 seconds ": " 10 seconds ",
+            " Timer Cancelled ": " Timer Cancelled ",
             "Schedule timer for tests: Timer is active": "Schedule timer for tests: Timer is active",
             "Checked Task: Run npm test": "已检查任务：Run npm test",
             "Checking Task: Run npm test": "正在检查任务：Run npm test",

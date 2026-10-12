@@ -196,6 +196,49 @@ test('buildCandidates patches all supported artifacts without touching the insta
     assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
 });
 
+test('buildCandidates translates notification settings in NLS and active language pack', (t) => {
+    const fixture = createFixture(t);
+    const chatDescription = 'Controls whether a chat session should present the user with an OS notification when a response is received while the window is not in focus. This includes a window badge as well as notification toast.';
+    const taskDescription = 'Controls the minimum task runtime in milliseconds before showing an OS notification when the task finishes while the window is not in focus. Set to -1 to disable notifications. Set to 0 to always show notifications. This includes a window badge as well as notification toast.';
+    const chatTranslation = '控制窗口未聚焦时，会话收到回复是否向用户显示操作系统通知。包括窗口徽标和通知横幅。';
+    const taskTranslation = '控制窗口未聚焦时，任务完成后显示操作系统通知所需的最短任务运行时间（毫秒）。设为 -1 禁用通知；设为 0 始终显示通知。包括窗口徽标和通知横幅。';
+    const nlsPath = path.join(fixture.installDir, 'out/nls.messages.json');
+    const messages = JSON.parse(fs.readFileSync(nlsPath, 'utf8'));
+    messages.push(chatDescription, taskDescription);
+    fs.writeFileSync(nlsPath, JSON.stringify(messages));
+
+    const candidates = buildCandidates(fixture.options);
+    assert.equal(candidates.ok, true, candidates.reason);
+    assert.deepEqual(
+        JSON.parse(candidates.files['out/nls.messages.json'].toString('utf8')).slice(-2),
+        [chatTranslation, taskTranslation],
+    );
+    assert.match(taskTranslation, /毫秒/);
+    assert.match(taskTranslation, /-1 禁用通知/);
+    assert.match(taskTranslation, /0 始终显示通知/);
+
+    const activeLanguagePack = JSON.parse(candidates.externalFiles[fixture.activeTranslation].toString('utf8'));
+    assert.deepEqual(activeLanguagePack.contents['vs/workbench/contrib/chat/browser/chat.contribution'], {
+        'chat.notifyWindowOnResponseReceived': chatTranslation,
+    });
+    assert.deepEqual(activeLanguagePack.contents['vs/workbench/contrib/tasks/browser/task.contribution'], {
+        'task.NotifyWindowOnTaskCompletion': taskTranslation,
+    });
+    assert.equal(Object.hasOwn(
+        activeLanguagePack.contents['vs/workbench/contrib/chat/browser/chat.contribution'],
+        'notifyWindowOnResponseReceived',
+    ), false);
+    assert.equal(Object.hasOwn(
+        activeLanguagePack.contents['vs/workbench/contrib/tasks/browser/task.contribution'],
+        'NotifyWindowOnTaskCompletion',
+    ), false);
+    assert.deepEqual(activeLanguagePack.contents.existing, { key: '保留' });
+    assert.deepEqual(activeLanguagePack.contents[SETTINGS_MODULE], {
+        existingKey: '保留设置',
+        openAntigravitySettings: '打开 {0} 用户设置',
+    });
+});
+
 test('buildCandidates translates media and semantic search seams without altering dynamic details', (t) => {
     const fixture = createFixture(t);
     const actualRules = loadRuleSet(path.resolve(__dirname, '..')).rules;
@@ -295,6 +338,29 @@ test('buildCandidates fails closed when any exact translation rule is missing', 
     assert.equal(result.ok, false);
     assert.match(result.reason, /fully match|out_main/i);
     assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
+});
+
+test('buildCandidates does not count a shared target as raw source coverage', (t) => {
+    const fixture = createFixture(t);
+    writeRuleSet(fixture.packageDir, {
+        out_main: [
+            ['"Alpha settings"', '"设置"'],
+            ['"Missing settings"', '"设置"'],
+        ],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    });
+
+    const result = buildCandidates(fixture.options);
+    assert.equal(result.ok, false);
+    assert.deepEqual(result.ruleResults.out_main, {
+        matched: 1,
+        total: 2,
+        missing: ['"Missing settings"'],
+    });
+    assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
+    assert.equal(fs.existsSync(fixture.backupRoot), false);
 });
 
 test('buildCandidates fails closed when the required extension manifest or translated source drifts', (t) => {
@@ -481,6 +547,25 @@ test('buildCandidates uses the longest source first without cascading replacemen
     assert.match(output, /const long = "Alpha";/);
     assert.match(output, /const short = "短目标";/);
     assert.doesNotMatch(output, /const long = "短目标";/);
+});
+
+test('buildCandidates counts nested sources from raw input while preserving longest-match replacement', (t) => {
+    const fixture = createFixture(t);
+    writeRuleSet(fixture.packageDir, {
+        out_main: [
+            ['Alpha settings', '长标签'],
+            ['Alpha', '短标签'],
+        ],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    });
+    fs.writeFileSync(path.join(fixture.installDir, fixture.files.out_main), 'const label = "Alpha settings";\n');
+
+    const result = buildCandidates(fixture.options);
+    assert.equal(result.ok, true, result.reason);
+    assert.deepEqual(result.ruleResults.out_main, { matched: 2, total: 2, missing: [] });
+    assert.equal(result.files[fixture.files.out_main].toString('utf8'), `${PATCH_MARKER}\nconst label = "长标签";\n`);
 });
 
 test('applyPatch creates a version-bound external backup manifest', (t) => {

@@ -1,7 +1,7 @@
 [
     [
         "function zDu(t){",
-        "function _agZhTimerTitle(e){if(typeof e!==\"string\")return e;if(e===\"Timer has expired\")return\"定时器已到期\";if(e===\"Timer has expired.\")return\"定时器已到期。\";let s=e.trim();if(s===\"Timer Cancelled\"||s===\"Timer Cancelled.\"||s===\"Timer canceled\"||s===\"Timer canceled.\")return\"定时器已取消\"+(s.endsWith(\".\")?\".\":\"\");if(s===\"Timed\")return\"已计时\";if(s===\"Timed:\")return\"已计时：\";let m=e.match(/^Timed\\s+(.+?)(?:\\s*([>›˅∨^]))?$/i);if(m){let d=m[1].replace(/(\\d+(?:\\.\\d+)?)\\s*seconds?\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*minutes?\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*hours?\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\");return\"已计时 \"+d+(m[2]?\" \"+m[2]:\"\")}let t=e.match(/^(.+?):\\s*Timer\\s+(has expired|expired|Cancelled|canceled)(?:\\s*([>›˅∨^]))?$/i);if(t){let r=t[1],status=t[2].toLowerCase();let n=r.match(/^Wait\\s+(?:for\\s+)?(.+)$/i);if(n)r=\"等待 \"+n[1];else if(/^Schedule wake-up timer$/i.test(r))r=\"设置唤醒定时器\";else{let e=r.match(/^Schedule(?:\\s+(?:a\\s+)?(.+?))?\\s+timer\\s+for\\s+(.+)$/i);if(e){let t=e[1]?e[1].replace(/(\\d+(?:\\.\\d+)?)\\s*ms\\b/gi,\"$1 毫秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*d\\b/gi,\"$1 天\"):\"\",n=e[2],i={tests:\"测试\",\"python tests\":\"Python 测试\",\"full python tests\":\"完整 Python 测试\",\"final tests\":\"最终测试\"}[n.toLowerCase()]||n;r=\"为\"+(/^[a-z0-9]/i.test(i)?\" \":\"\")+i+(/[a-z0-9]$/i.test(i)?\" \":\"\")+\"设置\"+(t?\" \"+t:\"\")+\"定时器\"}}let stZh=(status===\"cancelled\"||status===\"canceled\")?\"定时器已取消\":\"定时器已到期\";return r+\"：\"+stZh+(t[3]?\" \"+t[3]:\"\")}let durOnly=s.match(/^(\\d+(?:\\.\\d+)?)\\s*(seconds?|minutes?|hours?|s|m|h)(?:\\s*([>›˅∨^]))?$/i);if(durOnly){let num=durOnly[1],unit=durOnly[2].toLowerCase();let unitZh=unit.startsWith(\"sec\")||unit===\"s\"?\"秒\":unit.startsWith(\"min\")||unit===\"m\"?\"分钟\":\"小时\";return num+\" \"+unitZh+(durOnly[3]?\" \"+durOnly[3]:\"\")}let tm=s.match(/^(Checked|Checking|Killed|Killing|Stopped|Stopping|Terminated|Terminating|Cancelled|Cancelling|Canceled|Canceling|Ran|Running)\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(tm){let act=tm[1].toLowerCase(),actZh=act===\"checked\"?\"已检查任务\":act===\"checking\"?\"正在检查任务\":act===\"killed\"||act===\"terminated\"?\"已终止任务\":act===\"killing\"||act===\"terminating\"?\"正在终止任务\":act===\"stopped\"?\"已停止任务\":act===\"stopping\"?\"正在停止任务\":act===\"cancelled\"||act===\"canceled\"?\"已取消任务\":act===\"cancelling\"||act===\"canceling\"?\"正在取消任务\":act===\"ran\"?\"已运行任务\":\"正在运行任务\";return actZh+\"：\"+tm[2]+(tm[3]?\" \"+tm[3]:\"\")}let sm=s.match(/^(Sent|Sending|Send)\\s+input\\s+to\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(sm){let act=sm[1].toLowerCase(),actZh=act===\"sent\"?\"已向任务发送输入\":act===\"sending\"?\"正在向任务发送输入\":\"向任务发送输入\";return actZh+\"：\"+sm[2]+(sm[3]?\" \"+sm[3]:\"\")}let lm=s.match(/^(Listed|Listing|List)\\s+Tasks(?:\\s*([>›˅∨^]))?$/i);if(lm){let act=lm[1].toLowerCase(),actZh=act===\"listed\"?\"已列出任务\":act===\"listing\"?\"正在列出任务\":\"列出任务\";return actZh+(lm[2]?\" \"+lm[2]:\"\")}let actm=s.match(/^(Checking|Listing|Cancelling|Canceling|Terminating|Killing|Stopping|Sending)\\s+(task\\s+status|command\\s+status|tasks|task|input)(?:\\s*([>›˅∨^]))?$/i);if(actm){let act=actm[1].toLowerCase(),obj=actm[2].toLowerCase();let actZh=act===\"checking\"?\"正在检查\":act===\"listing\"?\"正在列出\":act.startsWith(\"cancel\")?\"正在取消\":act===\"terminating\"||act===\"killing\"?\"正在终止\":act===\"stopping\"?\"正在停止\":\"正在发送\";let objZh=obj===\"task status\"?\"任务状态\":obj===\"command status\"?\"命令状态\":obj===\"tasks\"?\"任务\":obj===\"task\"?\"任务\":\"输入\";return actZh+objZh+(actm[3]?\" \"+actm[3]:\"\")}let bgm=s.match(/^Background\\s+Task(?:\\s*([>›˅∨^]))?$/i);if(bgm)return\"后台任务\"+(bgm[1]?\" \"+bgm[1]:\"\");let taskOnly=s.match(/^Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(taskOnly)return\"任务：\"+taskOnly[1]+(taskOnly[2]?\" \"+taskOnly[2]:\"\");return e}function zDu(t){"
+        "function _agZhTimerTitle(e){if(typeof e!==\"string\")return e;if(e===\"Timer has expired\")return\"定时器已到期\";if(e===\"Timer has expired.\")return\"定时器已到期。\";let s=e.trim();if(e===\"Timer Cancelled\"||e===\"Timer Cancelled.\"||e===\"Timer canceled\"||e===\"Timer canceled.\")return\"定时器已取消\"+(e.endsWith(\".\")?\".\":\"\");if(e===\"Timed\")return\"已计时\";if(e===\"Timed:\")return\"已计时：\";let m=e.match(/^Timed\\s+(\\d+)\\s+(seconds?|minutes?|hours?)(?:\\s*([>›˅∨^]))?$/i);if(m){let unit=m[2].toLowerCase(),unitZh=unit.startsWith(\"sec\")?\"秒\":unit.startsWith(\"min\")?\"分钟\":\"小时\";return\"已计时 \"+m[1]+\" \"+unitZh+(m[3]?\" \"+m[3]:\"\")}let t=e.match(/^(.+?):\\s*Timer\\s+(has expired|expired|Cancelled|canceled)(?:\\s*([>›˅∨^]))?$/i);if(t){let r=t[1],status=t[2].toLowerCase();let n=r.match(/^Wait\\s+(?:for\\s+)?(.+)$/i);if(n)r=\"等待 \"+n[1];else if(/^Schedule wake-up timer$/i.test(r))r=\"设置唤醒定时器\";else{let e=r.match(/^Schedule(?:\\s+(?:a\\s+)?(.+?))?\\s+timer\\s+for\\s+(.+)$/i);if(e){let t=e[1]?e[1].replace(/(\\d+(?:\\.\\d+)?)\\s*ms\\b/gi,\"$1 毫秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*d\\b/gi,\"$1 天\"):\"\",n=e[2],taskNames={tests:\"测试\",\"python tests\":\"Python 测试\",\"full python tests\":\"完整 Python 测试\",\"final tests\":\"最终测试\"},i=Object.prototype.hasOwnProperty.call(taskNames,n.toLowerCase())?taskNames[n.toLowerCase()]:n;r=\"为\"+(/^[a-z0-9]/i.test(i)?\" \":\"\")+i+(/[a-z0-9]$/i.test(i)?\" \":\"\")+\"设置\"+(t?\" \"+t:\"\")+\"定时器\"}}let stZh=(status===\"cancelled\"||status===\"canceled\")?\"定时器已取消\":\"定时器已到期\";return r+\"：\"+stZh+(t[3]?\" \"+t[3]:\"\")}let durOnly=e.match(/^(\\d+(?:\\.\\d+)?)\\s*(seconds?|minutes?|hours?|s|m|h)(?:\\s*([>›˅∨^]))?$/i);if(durOnly){let num=durOnly[1],unit=durOnly[2].toLowerCase();let unitZh=unit.startsWith(\"sec\")||unit===\"s\"?\"秒\":unit.startsWith(\"min\")||unit===\"m\"?\"分钟\":\"小时\";return num+\" \"+unitZh+(durOnly[3]?\" \"+durOnly[3]:\"\")}let tm=s.match(/^(Checked|Checking|Killed|Killing|Stopped|Stopping|Terminated|Terminating|Cancelled|Cancelling|Canceled|Canceling|Ran|Running)\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(tm){let act=tm[1].toLowerCase(),actZh=act===\"checked\"?\"已检查任务\":act===\"checking\"?\"正在检查任务\":act===\"killed\"||act===\"terminated\"?\"已终止任务\":act===\"killing\"||act===\"terminating\"?\"正在终止任务\":act===\"stopped\"?\"已停止任务\":act===\"stopping\"?\"正在停止任务\":act===\"cancelled\"||act===\"canceled\"?\"已取消任务\":act===\"cancelling\"||act===\"canceling\"?\"正在取消任务\":act===\"ran\"?\"已运行任务\":\"正在运行任务\";return actZh+\"：\"+tm[2]+(tm[3]?\" \"+tm[3]:\"\")}let sm=s.match(/^(Sent|Sending|Send)\\s+input\\s+to\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(sm){let act=sm[1].toLowerCase(),actZh=act===\"sent\"?\"已向任务发送输入\":act===\"sending\"?\"正在向任务发送输入\":\"向任务发送输入\";return actZh+\"：\"+sm[2]+(sm[3]?\" \"+sm[3]:\"\")}let lm=s.match(/^(Listed|Listing|List)\\s+Tasks(?:\\s*([>›˅∨^]))?$/i);if(lm){let act=lm[1].toLowerCase(),actZh=act===\"listed\"?\"已列出任务\":act===\"listing\"?\"正在列出任务\":\"列出任务\";return actZh+(lm[2]?\" \"+lm[2]:\"\")}let actm=s.match(/^(Checking|Listing|Cancelling|Canceling|Terminating|Killing|Stopping|Sending)\\s+(task\\s+status|command\\s+status|tasks|task|input)(?:\\s*([>›˅∨^]))?$/i);if(actm){let act=actm[1].toLowerCase(),obj=actm[2].toLowerCase();let actZh=act===\"checking\"?\"正在检查\":act===\"listing\"?\"正在列出\":act.startsWith(\"cancel\")?\"正在取消\":act===\"terminating\"||act===\"killing\"?\"正在终止\":act===\"stopping\"?\"正在停止\":\"正在发送\";let objZh=obj===\"task status\"?\"任务状态\":obj===\"command status\"?\"命令状态\":obj===\"tasks\"?\"任务\":obj===\"task\"?\"任务\":\"输入\";return actZh+objZh+(actm[3]?\" \"+actm[3]:\"\")}let bgm=s.match(/^Background\\s+Task(?:\\s*([>›˅∨^]))?$/i);if(bgm)return\"后台任务\"+(bgm[1]?\" \"+bgm[1]:\"\");let taskOnly=s.match(/^Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(taskOnly)return\"任务：\"+taskOnly[1]+(taskOnly[2]?\" \"+taskOnly[2]:\"\");return e}function zDu(t){"
     ],
     [
         "V=F?.titlePrefix||void 0,k=F?.title||e.args?.toolAction||_",
@@ -890,5 +890,165 @@
     [
         "jVu=({step:t})=>E(Ff,{title:E(\"span\",{children:[\"Wait for\",\" \",E(\"span\",{className:\"font-medium\",children:[Math.round(Number(t.durationMs)/1e3).toString(),\"s\"]})]}),supplementaryView:null,cta:null,loading:!1})",
         "jVu=({step:t})=>E(Ff,{title:E(\"span\",{children:[\"等待 \",\" \",E(\"span\",{className:\"font-medium\",children:[Math.round(Number(t.durationMs)/1e3).toString(),\" 秒\"]})]}),supplementaryView:null,cta:null,loading:!1})"
+    ],
+    [
+        "className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"",
+        "className:\"text-sm text-muted-foreground py-12 text-center\",children:\"正在加载插件...\""
+    ],
+    [
+        "\"data-testid\":\"terminal-creating\",className:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"",
+        "\"data-testid\":\"terminal-creating\",className:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"正在创建终端...\""
+    ],
+    [
+        "className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"",
+        "className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"正在加载工作树...\""
+    ],
+    [
+        "className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"",
+        "className:\"text-muted-foreground text-xs select-none\",children:\"正在加载日志...\""
+    ],
+    [
+        "className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"",
+        "className:\"text-muted-foreground text-sm px-3\",children:\"正在加载事件...\""
+    ],
+    [
+        "label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"",
+        "label:\"2 天内不再显示\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\""
+    ],
+    [
+        "className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"",
+        "className:\"text-foreground text-sm font-medium\",children:\"拖拽以添加到智能体\""
+    ],
+    [
+        "value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0",
+        "value:\"preview\",label:\"在预览面板中打开\",isAllowed:!0"
+    ],
+    [
+        "tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\"",
+        "tooltip:\"在应用内预览面板中打开。部分网站不支持 iframe 嵌入，可能无法加载。\",tooltipPlace:\"bottom\",ariaLabel:\"在嵌入面板中打开预览\""
+    ],
+    [
+        "alert(\"Configuration saved successfully!\")",
+        "alert(\"配置保存成功！\")"
+    ],
+    [
+        "alert(\"Hook with this name already exists\");return",
+        "alert(\"已存在同名 Hook\");return"
+    ],
+    [
+        "window.confirm(\"Are you sure you want to delete this hook card?\")",
+        "window.confirm(\"确定要删除此 Hook 卡片吗？\")"
+    ],
+    [
+        "\"aria-label\":s?\"Creating environment...\":`Environment: ${y}`",
+        "\"aria-label\":s?\"正在创建环境...\":`Environment: ${y}`"
+    ],
+    [
+        "children:[E(Fc,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]",
+        "children:[E(Fc,{className:\"w-4 h-4\"}),\"正在加载工作区自定义项...\"]"
+    ],
+    [
+        "emptyMessage:a=\"No conversations found\",scrollElementRef:l",
+        "emptyMessage:a=\"未找到会话\",scrollElementRef:l"
+    ],
+    [
+        "r===\"environment\"?\"New Conversation in Workspace\":void 0",
+        "r===\"environment\"?\"在工作区中新建会话\":void 0"
+    ],
+    [
+        "a===z1.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\"",
+        "a===z1.NEXT_INVOCATION?\"在下一轮发送\":\"在智能体完成工作后发送\""
+    ],
+    [
+        "\"aria-label\":t?`Load older messages, showing ${e} of ${i}`:`No more older messages, showing ${e} of ${i}`,\"aria-disabled\":!t,children:t?\"Load older messages\":\"No more older messages\"",
+        "\"aria-label\":t?`加载更早的消息，已显示 ${e} 条，共 ${i} 条`:`没有更早的消息，已显示 ${e} 条，共 ${i} 条`,\"aria-disabled\":!t,children:t?\"加载更早的消息\":\"没有更早的消息\""
+    ],
+    [
+        "className:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:t===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${t} conversations as read? This action cannot be undone.`",
+        "className:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:t===1?\"确定要将 1 个会话标记为已读吗？此操作无法撤销。\":`确定要将全部 ${t} 个会话标记为已读吗？此操作无法撤销。`"
+    ],
+    [
+        "if(V)k3(\"User cancelled agent execution.\");",
+        "if(V)k3(\"用户已取消智能体执行。\");"
+    ],
+    [
+        "label:\"Remove From Split\",onClick:()=>n(vpt(a))",
+        "label:\"从分栏中移除\",onClick:()=>n(vpt(a))"
+    ],
+    [
+        "dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"",
+        "dataTestId:\"close-pane-button\",\"aria-label\":\"从分栏中移除\""
+    ],
+    [
+        "id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"",
+        "id:k,delayShow:300,place:\"bottom\",children:\"从分栏中移除\""
+    ],
+    [
+        "[{label:\"Fork in current workspace\",onClick:()=>{(async()=>",
+        "[{label:\"在当前工作区创建分支\",onClick:()=>{(async()=>"
+    ],
+    [
+        "children:E(\"span\",{children:\"Fork in current workspace\"})",
+        "children:E(\"span\",{children:\"在当前工作区创建分支\"})"
+    ],
+    [
+        "\"aria-label\":T?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{y(A)},disabled:T",
+        "\"aria-label\":T?\"已添加到允许列表\":\"添加到允许列表\",onClick:()=>{y(A)},disabled:T"
+    ],
+    [
+        "id:`add-to-allowlist-${F}`,place:\"top\",children:T?\"Added to allowlist\":\"Add to allowlist\"",
+        "id:`add-to-allowlist-${F}`,place:\"top\",children:T?\"已添加到允许列表\":\"添加到允许列表\""
+    ],
+    [
+        "ie(\"div.drop-into-prompt\",void 0,\"Drop to add to Agent\")",
+        "ie(\"div.drop-into-prompt\",void 0,\"拖拽以添加到智能体\")"
+    ],
+    [
+        "children:[E($e,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]",
+        "children:[E($e,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"上传至智能体\"]"
+    ],
+    [
+        "className:i5n,\"aria-label\":\"Insert in terminal\",children:E(sZ,{className:\"h-3.5 w-3.5\"})",
+        "className:i5n,\"aria-label\":\"插入到终端\",children:E(sZ,{className:\"h-3.5 w-3.5\"})"
+    ],
+    [
+        "className:i5n,\"aria-label\":r?\"Copied\":\"Copy code\",children:r?",
+        "className:i5n,\"aria-label\":r?\"已复制\":\"复制代码\",children:r?"
+    ],
+    [
+        "catch(D){return console.error(\"Failed to install plugin:\",D),f(\"Failed to install plugin. Please try again.\"),!1}",
+        "catch(D){return console.error(\"Failed to install plugin:\",D),f(\"安装插件失败，请重试。\"),!1}"
+    ],
+    [
+        "catch(T){console.error(\"Failed to fetch plugins:\",T),f(\"Failed to load plugins. Please try again.\")}finally{u(!1)}",
+        "catch(T){console.error(\"Failed to fetch plugins:\",T),f(\"加载插件失败，请重试。\")}finally{u(!1)}"
+    ],
+    [
+        "catch(Y){u(po.SIDECAR_SAVE_FAILED,Y),k(\"Failed to resolve permissions. Please try again.\")}",
+        "catch(Y){u(po.SIDECAR_SAVE_FAILED,Y),k(\"解析权限失败，请重试。\")}"
+    ],
+    [
+        "catch{A(\"Failed to submit comment. Please try again.\")}",
+        "catch{A(\"提交评论失败，请重试。\")}"
+    ],
+    [
+        "catch(Z){u(po.SIDECAR_SAVE_FAILED,Z),k(\"Failed to update permissions. Please try again.\")}",
+        "catch(Z){u(po.SIDECAR_SAVE_FAILED,Z),k(\"更新权限失败，请重试。\")}"
+    ],
+    [
+        "s.command.trim()||(f.command=\"Command is required\")",
+        "s.command.trim()||(f.command=\"命令为必填项\")"
+    ],
+    [
+        "if(!y.trim()){alert(\"Command is required\");return}",
+        "if(!y.trim()){alert(\"命令为必填项\");return}"
+    ],
+    [
+        "else if(D===J2e.ERROR)k3(\"Agent execution failed.\");",
+        "else if(D===J2e.ERROR)k3(\"智能体执行失败。\");"
+    ],
+    [
+        "className:\"overflow-hidden text-ellipsis\",children:A||\"Agent encountered an internal error.\"",
+        "className:\"overflow-hidden text-ellipsis\",children:A||\"智能体遇到内部错误。\""
     ]
 ]
