@@ -1,0 +1,2391 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-11",
+  "scope": "read-only direct translation reuse shortlist; no repository code or install changes",
+  "target": {
+    "ideVersion": "2.5.5",
+    "ideHead": "0f8e3e5e09e66ba671bf874a5d1bd33196e8b57e",
+    "sampleEvidence": "version-bound original backup; 13 originalSha256 values and no patch markers verified"
+  },
+  "donor": {
+    "project": "antigravity2-cn",
+    "head": "da44c8df401fb4f8dd8a82c15f110d2fe5f31a28"
+  },
+  "candidateSourceReport": {
+    "method": "Dictionary keys searched as complete single/double quoted literals in original and production buildCandidates output; residuals include internal code and do not establish UI gaps.",
+    "summary": {
+      "donorKeys": 2908,
+      "rawPresent": 1390,
+      "residual": 766,
+      "covered": 624,
+      "noLiteralMatch": 1518
+    },
+    "summaryInterpretation": "covered means the original complete literal is absent from current candidate; residual means it remains, including non-UI and already translated matcher keys; neither is UI coverage."
+  },
+  "selection": {
+    "count": 38,
+    "criteria": "residual records with direct UI children/labels/tooltips or concrete state/error/alert seams; excludes NLS fallback, enum/internal-only contexts, identifiers, and strings whose visible output is already localized",
+    "uiInteractionPerformed": false,
+    "countBySeam": {
+      "direct_literal": 19,
+      "state_branch": 11,
+      "notification_call": 2,
+      "error_state": 5,
+      "validation_state": 1
+    }
+  },
+  "interpretation": {
+    "directLiteral": "The donor dictionary has an exact source-to-Chinese value pair; the fixed UI literal can be reused at the matching target seam.",
+    "stateBranch": "The translation is reusable, but preserve the target condition/alternate state or dynamic variables around the literal.",
+    "notificationCall": "Only reuse the message text; keep the target notification trigger and delivery path.",
+    "errorState": "Only reuse the displayed error text; keep target error-state/catch behavior.",
+    "validationState": "One translation appears in multiple validation/UI paths; cover every exact target occurrence without altering validation logic.",
+    "visualAcceptance": "Not performed; these are source-level candidates, not confirmed visible UI gaps."
+  },
+  "candidates": [
+    {
+      "id": 1,
+      "source": "Loading plugin...",
+      "reusableTranslation": "正在加载插件...",
+      "translationPairVerified": true,
+      "category": "加载态",
+      "seamDescription": "JSX children 文本：插件区域初始加载空态。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "整段固定子节点，没有插值或分支。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.02-agent-progress.json",
+        "line": 83,
+        "value": "正在加载插件..."
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…,p(\"div\",{className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"})]}));if(d&&a.length===0)return I(p(jt,{children:[N,p(\"div\",{className:\"mt-4 p-3 bg-destructive/10…",
+        "contextsByModule": {
+          "out_main": [
+            "===0)return I(p(jt,{children:[N,p(\"div\",{className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"})]}));if(d&&a.length===0)return I(p(jt,{children:[N,p(\"div\",{className:\"mt-4 p-3 bg-destructive/10 border border-destructive/20 text-destructive text"
+          ],
+          "jetski_main": [
+            "===0)return I(f(Dt,{children:[N,f(\"div\",{className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"})]}));if(d&&i.length===0)return I(f(Dt,{children:[N,f(\"div\",{className:\"mt-4 p-3 bg-destructive/10 border border-destructive/20 text-destructive text"
+          ],
+          "workbench": [
+            "===0)return A(E(Ii,{children:[_,E(\"div\",{className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"})]}));if(d&&s.length===0)return A(E(Ii,{children:[_,E(\"div\",{className:\"mt-4 p-3 bg-destructive/10 border border-destructive/20 text-destructive text"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…,p(\"div\",{className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"})]}));if(d&&a.length===0)return I(p(jt,{children:[N,p(\"div\",{className:\"mt-4 p-3 bg-destructive/10…"
+          ],
+          "jetski_main": [
+            "…,f(\"div\",{className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"})]}));if(d&&i.length===0)return I(f(Dt,{children:[N,f(\"div\",{className:\"mt-4 p-3 bg-destructive/10…"
+          ],
+          "workbench": [
+            "…,E(\"div\",{className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"})]}));if(d&&s.length===0)return A(E(Ii,{children:[_,E(\"div\",{className:\"mt-4 p-3 bg-destructive/10…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 2,
+      "source": "Creating terminal...",
+      "reusableTranslation": "正在创建终端...",
+      "translationPairVerified": true,
+      "category": "加载态",
+      "seamDescription": "JSX children，节点带 data-testid=\"terminal-creating\"。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "整段固定子节点；可直接借用译文。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.02-agent-progress.json",
+        "line": 94,
+        "value": "正在创建终端..."
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…lassName:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"})]}),sidebarContent:p(\"div\",{className:\"flex flex-col gap-2 overflow-y-auto h-full w-full bg-backg…",
+        "contextsByModule": {
+          "out_main": [
+            "a-testid\":\"terminal-creating\",className:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"})]}),sidebarContent:p(\"div\",{className:\"flex flex-col gap-2 overflow-y-auto h-full w-full bg-background py-2\",children:m===\"project\"&&f?p(jt,{childre"
+          ],
+          "jetski_main": [
+            "a-testid\":\"terminal-creating\",className:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"})]}),sidebarContent:f(\"div\",{className:\"flex flex-col gap-2 overflow-y-auto h-full w-full bg-background py-2\",children:p===\"project\"&&m?f(Dt,{childre"
+          ],
+          "workbench": [
+            "a-testid\":\"terminal-creating\",className:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"})]}),sidebarContent:E(\"div\",{className:\"flex flex-col gap-2 overflow-y-auto h-full w-full bg-background py-2\",children:f===\"project\"&&h?E(Ii,{childre"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…lassName:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"})]}),sidebarContent:p(\"div\",{className:\"flex flex-col gap-2 overflow-y-auto h-full w-full bg-backg…"
+          ],
+          "jetski_main": [
+            "…lassName:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"})]}),sidebarContent:f(\"div\",{className:\"flex flex-col gap-2 overflow-y-auto h-full w-full bg-backg…"
+          ],
+          "workbench": [
+            "…lassName:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"})]}),sidebarContent:E(\"div\",{className:\"flex flex-col gap-2 overflow-y-auto h-full w-full bg-backg…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 3,
+      "source": "Loading worktrees...",
+      "reusableTranslation": "正在加载工作树...",
+      "translationPairVerified": true,
+      "category": "加载态",
+      "seamDescription": "工作树选择区的 children，加载中分支。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定状态子节点；只替换文本，不改变空态分支。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.02-agent-progress.json",
+        "line": 97,
+        "value": "正在加载工作树..."
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…p(\"div\",{className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"}):_.length===0?p(\"div\",{className:\"text-xs px-2 py-1 text-muted-foreground\",children:\"No previous …",
+        "contextsByModule": {
+          "out_main": [
+            "space-pre-wrap\",children:C}):v?p(\"div\",{className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"}):_.length===0?p(\"div\",{className:\"text-xs px-2 py-1 text-muted-foreground\",children:\"No previous worktrees\"}):_.map(U=>{let G=U.uri,k=I4(U.uri)??U.u"
+          ],
+          "jetski_main": [
+            "space-pre-wrap\",children:C}):F?f(\"div\",{className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"}):D.length===0?f(\"div\",{className:\"text-xs px-2 py-1 text-muted-foreground\",children:\"No previous worktrees\"}):D.map(k=>{let W=k.uri,G=FT(k.uri)??k.u"
+          ],
+          "workbench": [
+            "space-pre-wrap\",children:C}):b?E(\"div\",{className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"}):D.length===0?E(\"div\",{className:\"text-xs px-2 py-1 text-muted-foreground\",children:\"No previous worktrees\"}):D.map(k=>{let M=k.uri,B=Kme(k.uri)??k."
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…p(\"div\",{className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"}):_.length===0?p(\"div\",{className:\"text-xs px-2 py-1 text-muted-foreground\",children:\"No previous …"
+          ],
+          "jetski_main": [
+            "…f(\"div\",{className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"}):D.length===0?f(\"div\",{className:\"text-xs px-2 py-1 text-muted-foreground\",children:\"No previous …"
+          ],
+          "workbench": [
+            "…E(\"div\",{className:\"text-xs px-2 py-1.5 text-muted-foreground italic\",children:\"Loading worktrees...\"}):D.length===0?E(\"div\",{className:\"text-xs px-2 py-1 text-muted-foreground\",children:\"No previous …"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 4,
+      "source": "Creating environment...",
+      "reusableTranslation": "正在创建环境...",
+      "translationPairVerified": true,
+      "category": "可访问名称/加载态",
+      "seamDescription": "环境选择按钮 aria-label 的 a ? \"Creating environment...\" : ... 条件分支。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "词条可直接借用；需保留状态分支及另一个动态环境名分支。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.02-agent-progress.json",
+        "line": 98,
+        "value": "正在创建环境..."
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…p(Lo.Trigger,{asChild:!0,children:p(IM,{\"data-tooltip-id\":I?N:m,\"aria-label\":a?\"Creating environment...\":`Environment: ${V}`,children:[a?p(Cs,{size:14}):p(Ye,{name:v.icon,size:14}),!i&&p(\"span\",{classNam…",
+        "contextsByModule": {
+          "out_main": [
+            "r,openOnMouseDown:!0,children:[p(Lo.Trigger,{asChild:!0,children:p(IM,{\"data-tooltip-id\":I?N:m,\"aria-label\":a?\"Creating environment...\":`Environment: ${V}`,children:[a?p(Cs,{size:14}):p(Ye,{name:v.icon,size:14}),!i&&p(\"span\",{className:\"select-none\",children:V}),r?.includes(\"top\")?p(Y"
+          ],
+          "jetski_main": [
+            "r,openOnMouseDown:!0,children:[f(ho.Trigger,{asChild:!0,children:f(zM,{\"data-tooltip-id\":I?N:p,\"aria-label\":i?\"Creating environment...\":`Environment: ${S}`,children:[i?f(is,{size:14}):f(xe,{name:F.icon,size:14}),!a&&f(\"span\",{className:\"select-none\",children:S}),r?.includes(\"top\")?f(x"
+          ],
+          "workbench": [
+            ",openOnMouseDown:!0,children:[E(Uu.Trigger,{asChild:!0,children:E(eZe,{\"data-tooltip-id\":A?_:f,\"aria-label\":s?\"Creating environment...\":`Environment: ${y}`,children:[s?E(Fc,{size:14}):E($e,{name:b.icon,size:14}),!r&&E(\"span\",{className:\"select-none\",children:y}),i?.includes(\"top\")?E($"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…p(Lo.Trigger,{asChild:!0,children:p(IM,{\"data-tooltip-id\":I?N:m,\"aria-label\":a?\"Creating environment...\":`Environment: ${V}`,children:[a?p(Cs,{size:14}):p(Ye,{name:v.icon,size:14}),!i&&p(\"span\",{classNam…"
+          ],
+          "jetski_main": [
+            "…f(ho.Trigger,{asChild:!0,children:f(zM,{\"data-tooltip-id\":I?N:p,\"aria-label\":i?\"Creating environment...\":`Environment: ${S}`,children:[i?f(is,{size:14}):f(xe,{name:F.icon,size:14}),!a&&f(\"span\",{classNam…"
+          ],
+          "workbench": [
+            "…(Uu.Trigger,{asChild:!0,children:E(eZe,{\"data-tooltip-id\":A?_:f,\"aria-label\":s?\"Creating environment...\":`Environment: ${y}`,children:[s?E(Fc,{size:14}):E($e,{name:b.icon,size:14}),!r&&E(\"span\",{classNam…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 5,
+      "source": "Loading logs...",
+      "reusableTranslation": "正在加载日志...",
+      "translationPairVerified": true,
+      "category": "加载态",
+      "seamDescription": "日志弹层中条件渲染的 p.children。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定加载文案。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.02-agent-progress.json",
+        "line": 101,
+        "value": "正在加载日志..."
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…en:a&&!n?p(\"p\",{className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"}):p(\"pre\",{className:\"whitespace-pre-wrap select-text\",children:n||\"No logs available.\"})})]})},MK…",
+        "contextsByModule": {
+          "out_main": [
+            "ex-grow overflow-y-auto\",children:a&&!n?p(\"p\",{className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"}):p(\"pre\",{className:\"whitespace-pre-wrap select-text\",children:n||\"No logs available.\"})})]})},MKa=({isOpen:e,sidecarId:t,onClose:r,subscribeToLogs:"
+          ],
+          "jetski_main": [
+            "ex-grow overflow-y-auto\",children:i&&!n?f(\"p\",{className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"}):f(\"pre\",{className:\"whitespace-pre-wrap select-text\",children:n||\"No logs available.\"})})]})},$6s=({isOpen:e,sidecarId:t,onClose:r,subscribeToLogs:"
+          ],
+          "workbench": [
+            "ex-grow overflow-y-auto\",children:s&&!n?E(\"p\",{className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"}):E(\"pre\",{className:\"whitespace-pre-wrap select-text\",children:n||\"No logs available.\"})})]})},BXu=({isOpen:t,sidecarId:e,onClose:i,subscribeToLogs:"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…en:a&&!n?p(\"p\",{className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"}):p(\"pre\",{className:\"whitespace-pre-wrap select-text\",children:n||\"No logs available.\"})})]})},MK…"
+          ],
+          "jetski_main": [
+            "…en:i&&!n?f(\"p\",{className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"}):f(\"pre\",{className:\"whitespace-pre-wrap select-text\",children:n||\"No logs available.\"})})]})},$6…"
+          ],
+          "workbench": [
+            "…en:s&&!n?E(\"p\",{className:\"text-muted-foreground text-xs select-none\",children:\"Loading logs...\"}):E(\"pre\",{className:\"whitespace-pre-wrap select-text\",children:n||\"No logs available.\"})})]})},BX…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 6,
+      "source": "Loading events...",
+      "reusableTranslation": "正在加载事件...",
+      "translationPairVerified": true,
+      "category": "加载态",
+      "seamDescription": "事件面板空列表加载态的 p.children。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定加载文案；邻接的无事件文案是另一个词条。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.02-agent-progress.json",
+        "line": 102,
+        "value": "正在加载事件..."
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…s&&i.length===0?p(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"}):i.length===0?p(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"No events recorded.…",
+        "contextsByModule": {
+          "out_main": [
+            "lect-none\",children:\"Events\"}),s&&i.length===0?p(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"}):i.length===0?p(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"No events recorded.\"}):i.slice(0,l).map((h,f)=>{let m,E=h.payload?.eve"
+          ],
+          "jetski_main": [
+            "lect-none\",children:\"Events\"}),s&&a.length===0?f(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"}):a.length===0?f(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"No events recorded.\"}):a.slice(0,l).map((h,m)=>{let p,E=h.payload?.eve"
+          ],
+          "workbench": [
+            "lect-none\",children:\"Events\"}),o&&r.length===0?E(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"}):r.length===0?E(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"No events recorded.\"}):r.slice(0,l).map((u,h)=>{let f,g=u.payload?.eve"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…s&&i.length===0?p(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"}):i.length===0?p(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"No events recorded.…"
+          ],
+          "jetski_main": [
+            "…s&&a.length===0?f(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"}):a.length===0?f(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"No events recorded.…"
+          ],
+          "workbench": [
+            "…o&&r.length===0?E(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"Loading events...\"}):r.length===0?E(\"p\",{className:\"text-muted-foreground text-sm px-3\",children:\"No events recorded.…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 7,
+      "source": "Loading workspace customizations...",
+      "reusableTranslation": "正在加载工作区自定义项...",
+      "translationPairVerified": true,
+      "category": "加载态",
+      "seamDescription": "自定义项面板 children 数组中的文本节点。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定加载短语。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.02-agent-progress.json",
+        "line": 111,
+        "value": "正在加载工作区自定义项..."
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…ms-center gap-2 py-4 text-sm opacity-60\",children:[p(Cs,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]}):v?p(\"div\",{className:\"flex items-center gap-2 text-sm text-red-400 py-2\",children:[p(Ye,{name:\"…",
+        "contextsByModule": {
+          "out_main": [
+            " A?p(\"div\",{className:\"flex items-center gap-2 py-4 text-sm opacity-60\",children:[p(Cs,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]}):v?p(\"div\",{className:\"flex items-center gap-2 text-sm text-red-400 py-2\",children:[p(Ye,{name:\"error\",className:\"w-4 h-4 shrink-0\"}),v]}):Z===0?nu"
+          ],
+          "jetski_main": [
+            " y?f(\"div\",{className:\"flex items-center gap-2 py-4 text-sm opacity-60\",children:[f(is,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]}):F?f(\"div\",{className:\"flex items-center gap-2 text-sm text-red-400 py-2\",children:[f(xe,{name:\"error\",className:\"w-4 h-4 shrink-0\"}),F]}):U===0?nu"
+          ],
+          "workbench": [
+            " m?E(\"div\",{className:\"flex items-center gap-2 py-4 text-sm opacity-60\",children:[E(Fc,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]}):b?E(\"div\",{className:\"flex items-center gap-2 text-sm text-red-400 py-2\",children:[E($e,{name:\"error\",className:\"w-4 h-4 shrink-0\"}),b]}):V===0?nu"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…ms-center gap-2 py-4 text-sm opacity-60\",children:[p(Cs,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]}):v?p(\"div\",{className:\"flex items-center gap-2 text-sm text-red-400 py-2\",children:[p(Ye,{name:\"…"
+          ],
+          "jetski_main": [
+            "…ms-center gap-2 py-4 text-sm opacity-60\",children:[f(is,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]}):F?f(\"div\",{className:\"flex items-center gap-2 text-sm text-red-400 py-2\",children:[f(xe,{name:\"…"
+          ],
+          "workbench": [
+            "…ms-center gap-2 py-4 text-sm opacity-60\",children:[E(Fc,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]}):b?E(\"div\",{className:\"flex items-center gap-2 text-sm text-red-400 py-2\",children:[E($e,{name:\"…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 8,
+      "source": "No conversations found",
+      "reusableTranslation": "未找到会话",
+      "translationPairVerified": true,
+      "category": "会话空态",
+      "seamDescription": "侧边栏列表组件 emptyMessage 默认值。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定默认文案；留意同 key 在目标模块里有其他已覆盖使用点。",
+      "rawCountByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 103,
+        "value": "未找到会话"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…on:n,onToggleCollapseSection:i,onTogglePagination:a,className:s,emptyMessage:o=\"No conversations found\",scrollElementRef:l,stickyTopOffset:d=0,customHeaderRenderer:h,getItemProps:f,draggedSectionId:m,dr…",
+        "contextsByModule": {
+          "out_main": [
+            "urface:r=\"sidebar\",subtitleOption:n,onToggleCollapseSection:i,onTogglePagination:a,className:s,emptyMessage:o=\"No conversations found\",scrollElementRef:l,stickyTopOffset:d=0,customHeaderRenderer:h,getItemProps:f,draggedSectionId:m,draggedPinnedId:E,pinnedPlaceholderHeight:A,hoveredGr"
+          ],
+          "jetski_main": [
+            "urface:r=\"sidebar\",subtitleOption:n,onToggleCollapseSection:a,onTogglePagination:i,className:s,emptyMessage:o=\"No conversations found\",scrollElementRef:l,stickyTopOffset:d=0,customHeaderRenderer:h,getItemProps:m,draggedSectionId:p,draggedPinnedId:E,pinnedPlaceholderHeight:y,hoveredGr"
+          ],
+          "workbench": [
+            "urface:i=\"sidebar\",subtitleOption:n,onToggleCollapseSection:r,onTogglePagination:s,className:o,emptyMessage:a=\"No conversations found\",scrollElementRef:l,stickyTopOffset:d=0,customHeaderRenderer:u,getItemProps:h,draggedSectionId:f,draggedPinnedId:g,pinnedPlaceholderHeight:m,hoveredGr"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…on:n,onToggleCollapseSection:i,onTogglePagination:a,className:s,emptyMessage:o=\"No conversations found\",scrollElementRef:l,stickyTopOffset:d=0,customHeaderRenderer:h,getItemProps:f,draggedSectionId:m,dr…"
+          ],
+          "jetski_main": [
+            "…on:n,onToggleCollapseSection:a,onTogglePagination:i,className:s,emptyMessage:o=\"No conversations found\",scrollElementRef:l,stickyTopOffset:d=0,customHeaderRenderer:h,getItemProps:m,draggedSectionId:p,dr…"
+          ],
+          "workbench": [
+            "…on:n,onToggleCollapseSection:r,onTogglePagination:s,className:o,emptyMessage:a=\"No conversations found\",scrollElementRef:l,stickyTopOffset:d=0,customHeaderRenderer:u,getItemProps:h,draggedSectionId:f,dr…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 9,
+      "source": "New Conversation in Workspace",
+      "reusableTranslation": "在工作区中新建会话",
+      "translationPairVerified": true,
+      "category": "会话菜单",
+      "seamDescription": "按 project/environment/status 选择的条件菜单标签；environment 分支保留英文。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "译文直接复用；需只替换对应环境分支，不覆盖已中文化的 project 分支。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 104,
+        "value": "在工作区中新建会话"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…environment\"||i===\"status\"){let Je=i===\"project\"?\"在此项目中新建对话\":i===\"environment\"?\"New Conversation in Workspace\":void 0,at=i===\"environment\"?r.find(ct=>ct.id===ce)?.items??[]:[],It=i===\"environment\"?B7o(at,ce,n,…",
+        "contextsByModule": {
+          "out_main": [
+            "):we.id;if(i===\"project\"||i===\"environment\"||i===\"status\"){let Je=i===\"project\"?\"在此项目中新建对话\":i===\"environment\"?\"New Conversation in Workspace\":void 0,at=i===\"environment\"?r.find(ct=>ct.id===ce)?.items??[]:[],It=i===\"environment\"?B7o(at,ce,n,V):void 0;return p(Gta,{item:we,sectionId:Vs(ce),pr"
+          ],
+          "jetski_main": [
+            "):ct.id;if(a===\"project\"||a===\"environment\"||a===\"status\"){let st=a===\"project\"?\"在此项目中新建对话\":a===\"environment\"?\"New Conversation in Workspace\":void 0,ut=a===\"environment\"?r.find(it=>it.id===Ee)?.items??[]:[],Gt=a===\"environment\"?jgs(ut,Ee,n,S):void 0;return f(YXn,{item:ct,sectionId:rs(Ee),pr"
+          ],
+          "workbench": [
+            "):qe.id;if(r===\"project\"||r===\"environment\"||r===\"status\"){let dt=r===\"project\"?\"在此项目中新建对话\":r===\"environment\"?\"New Conversation in Workspace\":void 0,Tt=r===\"environment\"?i.find(Lt=>Lt.id===ye)?.items??[]:[],ai=r===\"environment\"?b2u(Tt,ye,n,y):void 0;return E(Nda,{item:qe,sectionId:dd(ye),pr"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…environment\"||i===\"status\"){let Je=i===\"project\"?\"在此项目中新建对话\":i===\"environment\"?\"New Conversation in Workspace\":void 0,at=i===\"environment\"?r.find(ct=>ct.id===ce)?.items??[]:[],It=i===\"environment\"?B7o(at,ce,n,…"
+          ],
+          "jetski_main": [
+            "…environment\"||a===\"status\"){let st=a===\"project\"?\"在此项目中新建对话\":a===\"environment\"?\"New Conversation in Workspace\":void 0,ut=a===\"environment\"?r.find(it=>it.id===Ee)?.items??[]:[],Gt=a===\"environment\"?jgs(ut,Ee,n,…"
+          ],
+          "workbench": [
+            "…environment\"||r===\"status\"){let dt=r===\"project\"?\"在此项目中新建对话\":r===\"environment\"?\"New Conversation in Workspace\":void 0,Tt=r===\"environment\"?i.find(Lt=>Lt.id===ye)?.items??[]:[],ai=r===\"environment\"?b2u(Tt,ye,n,…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 10,
+      "source": "Sends on next turn",
+      "reusableTranslation": "在下一轮发送",
+      "translationPairVerified": true,
+      "category": "会话过程",
+      "seamDescription": "待发送消息卡片状态说明，与另一条字符串构成 NEXT_INVOCATION ? A : B 分支。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "固定分支文本；要保留枚举条件和另一分支。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 113,
+        "value": "在下一轮发送"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…(B),N.current=_}},[]);if(f.length===0)return null;let T=o===Ph.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return p(\"div\",{className:Qt(\"flex flex-col p-2.5 pl-3 rounde…",
+        "contextsByModule": {
+          "out_main": [
+            "Rect().height;C(G)}});_.observe(B),N.current=_}},[]);if(f.length===0)return null;let T=o===Ph.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return p(\"div\",{className:Qt(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] overflow-y-auto "
+          ],
+          "jetski_main": [
+            "Rect().height;C(W)}});D.observe(Z),N.current=D}},[]);if(m.length===0)return null;let T=o===Nu.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return f(\"div\",{className:Lt(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] overflow-y-auto "
+          ],
+          "workbench": [
+            "Rect().height;C(M)}});D.observe(T),_.current=D}},[]);if(h.length===0)return null;let F=a===z1.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return E(\"div\",{className:yi(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] overflow-y-auto "
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…(B),N.current=_}},[]);if(f.length===0)return null;let T=o===Ph.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return p(\"div\",{className:Qt(\"flex flex-col p-2.5 pl-3 rounde…"
+          ],
+          "jetski_main": [
+            "…(Z),N.current=D}},[]);if(m.length===0)return null;let T=o===Nu.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return f(\"div\",{className:Lt(\"flex flex-col p-2.5 pl-3 rounde…"
+          ],
+          "workbench": [
+            "…(T),_.current=D}},[]);if(h.length===0)return null;let F=a===z1.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return E(\"div\",{className:yi(\"flex flex-col p-2.5 pl-3 rounde…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 11,
+      "source": "Sends after agent finishes working",
+      "reusableTranslation": "在智能体完成工作后发送",
+      "translationPairVerified": true,
+      "category": "会话过程",
+      "seamDescription": "同一待发送消息卡片的 else 状态说明。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "固定分支文本；需与 Sends on next turn 成对检查。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 114,
+        "value": "在智能体完成工作后发送"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…;if(f.length===0)return null;let T=o===Ph.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return p(\"div\",{className:Qt(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] ov…",
+        "contextsByModule": {
+          "out_main": [
+            ";_.observe(B),N.current=_}},[]);if(f.length===0)return null;let T=o===Ph.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return p(\"div\",{className:Qt(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] overflow-y-auto shadow-md\",v?\"gap-0.5\":\"gap-0\"),\"data"
+          ],
+          "jetski_main": [
+            ";D.observe(Z),N.current=D}},[]);if(m.length===0)return null;let T=o===Nu.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return f(\"div\",{className:Lt(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] overflow-y-auto shadow-md\",F?\"gap-0.5\":\"gap-0\"),\"data"
+          ],
+          "workbench": [
+            ";D.observe(T),_.current=D}},[]);if(h.length===0)return null;let F=a===z1.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return E(\"div\",{className:yi(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] overflow-y-auto shadow-md\",b?\"gap-0.5\":\"gap-0\"),\"data"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…;if(f.length===0)return null;let T=o===Ph.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return p(\"div\",{className:Qt(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] ov…"
+          ],
+          "jetski_main": [
+            "…;if(m.length===0)return null;let T=o===Nu.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return f(\"div\",{className:Lt(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] ov…"
+          ],
+          "workbench": [
+            "…;if(h.length===0)return null;let F=a===z1.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\";return E(\"div\",{className:yi(\"flex flex-col p-2.5 pl-3 rounded-2xl border bg-card max-h-[300px] ov…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 12,
+      "source": "No more older messages",
+      "reusableTranslation": "没有更早的消息",
+      "translationPairVerified": true,
+      "category": "会话历史",
+      "seamDescription": "历史分页按钮 children 的 else 分支；另有带计数的 sibling 文案。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "本条译文可复用；带计数的 showing ${...} 文案需单独处理，不能做模糊替换。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 247,
+        "value": "没有更早的消息"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "} of ${r}`:`No more older messages, showing ${t} of ${r}`,\"aria-disabled\":!e,children:e?\"Load older messages\":\"No more older messages\"…",
+        "contextsByModule": {
+          "out_main": [
+            "} of ${r}`:`No more older messages, showing ${t} of ${r}`,\"aria-disabled\":!e,children:e?\"Load older messages\":\"No more older messages\"})}function Kjo(e,t){let r=e?.trajectorySlice?.generatorMetadatasInSlice?.at(-1),n=r?.plannerConfig?.modelName,i=r?.plannerConfig?.requestedModel,a=t?"
+          ],
+          "jetski_main": [
+            "} of ${r}`:`No more older messages, showing ${t} of ${r}`,\"aria-disabled\":!e,children:e?\"Load older messages\":\"No more older messages\"})}var zVs=({sectionRefsMap:e,viewportRef:t,requestPageUpdate:r,trajectorySlice:n,...a})=>{let[i,s]=ve(!1),o=ie(async F=>{r&&await r(ht(uM,F))},[r]),{"
+          ],
+          "workbench": [
+            "} of ${i}`:`No more older messages, showing ${e} of ${i}`,\"aria-disabled\":!t,children:t?\"Load older messages\":\"No more older messages\"})}var _la=({sectionRefsMap:t,viewportRef:e,requestPageUpdate:i,trajectorySlice:n,...r})=>{let[s,o]=We(!1),a=me(async b=>{i&&await i(Ut(Q2e,b))},[i]),"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "} of ${r}`:`No more older messages, showing ${t} of ${r}`,\"aria-disabled\":!e,children:e?\"Load older messages\":\"No more older messages\"…"
+          ],
+          "jetski_main": [
+            "} of ${r}`:`No more older messages, showing ${t} of ${r}`,\"aria-disabled\":!e,children:e?\"Load older messages\":\"No more older messages\"…"
+          ],
+          "workbench": [
+            "} of ${i}`:`No more older messages, showing ${e} of ${i}`,\"aria-disabled\":!t,children:t?\"Load older messages\":\"No more older messages\"…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 13,
+      "source": "No conversations available",
+      "reusableTranslation": "暂无可用会话",
+      "translationPairVerified": true,
+      "category": "会话搜索空态",
+      "seamDescription": "搜索结果空态 children 的 else 分支；同一三元表达式另一支已是“未找到结果”。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "只补英文分支，保留已存在的中文搜索结果分支。",
+      "rawCountByModule": {
+        "out_main": 0,
+        "jetski_main": 1,
+        "workbench": 0,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 0,
+        "jetski_main": 1,
+        "workbench": 0,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 1,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 71,
+        "value": "暂无可用会话"
+      },
+      "sourceSeam": {
+        "representativeModule": "jetski_main",
+        "representativeContext": "…{className:\"px-4 py-8 text-center text-sm text-gray-500/50\",children:i?\"未找到结果\":\"No conversations available\"}):d.map((C,N)=>f(FDs,{result:C,isFocused:N===p,isSelected:C.cascadeId===a,onClick:()=>{m(N)},onMou…",
+        "contextsByModule": {
+          "jetski_main": [
+            ",children:d.length===0?f(\"div\",{className:\"px-4 py-8 text-center text-sm text-gray-500/50\",children:i?\"未找到结果\":\"No conversations available\"}):d.map((C,N)=>f(FDs,{result:C,isFocused:N===p,isSelected:C.cascadeId===a,onClick:()=>{m(N)},onMouseEnter:()=>{E(N)}},C.cascadeId))}),f(VDs,{})]})}):"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "jetski_main": [
+            "…{className:\"px-4 py-8 text-center text-sm text-gray-500/50\",children:i?\"未找到结果\":\"No conversations available\"}):d.map((C,N)=>f(FDs,{result:C,isFocused:N===p,isSelected:C.cascadeId===a,onClick:()=>{m(N)},onMou…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 14,
+      "source": "Are you sure you want to mark 1 conversation as read? This action cannot be undone.",
+      "reusableTranslation": "确定要将 1 个会话标记为已读吗？此操作无法撤销。",
+      "translationPairVerified": true,
+      "category": "会话确认框",
+      "seamDescription": "确认对话框说明 children，e===1 分支；else 文案插入 ${e} 会话数。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "单数文案可直接借译；批量确认分支含运行时计数，需单独核对。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 189,
+        "value": "确定要将 1 个会话标记为已读吗？此操作无法撤销。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:e===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${e} conversations as read? This action cannot be undone.`})]})…",
+        "contextsByModule": {
+          "out_main": [
+            "nk-0 mt-0.5\"}),p(\"p\",{className:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:e===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${e} conversations as read? This action cannot be undone.`})]}),p(\"div\",{className:\"flex justify-end gap-3 mt-5\",c"
+          ],
+          "jetski_main": [
+            "nk-0 mt-0.5\"}),f(\"p\",{className:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:e===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${e} conversations as read? This action cannot be undone.`})]}),f(\"div\",{className:\"flex justify-end gap-3 mt-5\",c"
+          ],
+          "workbench": [
+            "nk-0 mt-0.5\"}),E(\"p\",{className:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:t===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${t} conversations as read? This action cannot be undone.`})]}),E(\"div\",{className:\"flex justify-end gap-3 mt-5\",c"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:e===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${e} conversations as read? This action cannot be undone.`})]})…"
+          ],
+          "jetski_main": [
+            "…:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:e===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${e} conversations as read? This action cannot be undone.`})]})…"
+          ],
+          "workbench": [
+            "…:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:t===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${t} conversations as read? This action cannot be undone.`})]})…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 15,
+      "source": "User cancelled agent execution.",
+      "reusableTranslation": "用户已取消智能体执行。",
+      "translationPairVerified": true,
+      "category": "会话通知",
+      "seamDescription": "会话状态转为空闲后的通知调用参数 aR(...) / 同族 notifier。",
+      "seamFit": "notification_call",
+      "implementationBoundary": "译文短语可直接借；需适配当前 bundle 的通知入口与重复调用位置。",
+      "rawCountByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 117,
+        "value": "用户已取消智能体执行。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…rent=!0)},[o]),ot(()=>{if(o===po.IDLE&&U.current!==po.IDLE&&G.current){if(Z)aR(\"User cancelled agent execution.\");else if(_===iM.ERROR)aR(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(re=>{if…",
+        "contextsByModule": {
+          "out_main": [
+            ";ot(()=>{o===po.RUNNING&&(G.current=!0)},[o]),ot(()=>{if(o===po.IDLE&&U.current!==po.IDLE&&G.current){if(Z)aR(\"User cancelled agent execution.\");else if(_===iM.ERROR)aR(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(re=>{if(re.step.case!==\"plannerResponse\")return!1;let se=r"
+          ],
+          "jetski_main": [
+            ";ze(()=>{o===qi.RUNNING&&(W.current=!0)},[o]),ze(()=>{if(o===qi.IDLE&&k.current!==qi.IDLE&&W.current){if(U)kp(\"User cancelled agent execution.\");else if(D===Qx.ERROR)kp(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(q=>{if(q.step.case!==\"plannerResponse\")return!1;let ne=q.s"
+          ],
+          "workbench": [
+            ";yt(()=>{a===yc.RUNNING&&(M.current=!0)},[a]),yt(()=>{if(a===yc.IDLE&&k.current!==yc.IDLE&&M.current){if(V)k3(\"User cancelled agent execution.\");else if(D===J2e.ERROR)k3(\"Agent execution failed.\");else if(t.isLatest){let $=t.steps.find(ne=>{if(ne.step.case!==\"plannerResponse\")return!1;let ue="
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…rent=!0)},[o]),ot(()=>{if(o===po.IDLE&&U.current!==po.IDLE&&G.current){if(Z)aR(\"User cancelled agent execution.\");else if(_===iM.ERROR)aR(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(re=>{if…"
+          ],
+          "jetski_main": [
+            "…rent=!0)},[o]),ze(()=>{if(o===qi.IDLE&&k.current!==qi.IDLE&&W.current){if(U)kp(\"User cancelled agent execution.\");else if(D===Qx.ERROR)kp(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(q=>{if(…"
+          ],
+          "workbench": [
+            "…rent=!0)},[a]),yt(()=>{if(a===yc.IDLE&&k.current!==yc.IDLE&&M.current){if(V)k3(\"User cancelled agent execution.\");else if(D===J2e.ERROR)k3(\"Agent execution failed.\");else if(t.isLatest){let $=t.steps.find(ne=>{i…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 16,
+      "source": "Remove From Split",
+      "reusableTranslation": "从分栏中移除",
+      "translationPairVerified": true,
+      "category": "工具/窗格菜单",
+      "seamDescription": "菜单项对象的 label。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定菜单标签。",
+      "rawCountByModule": {
+        "out_main": 3,
+        "jetski_main": 3,
+        "workbench": 3,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 3,
+        "jetski_main": 3,
+        "workbench": 3,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 9,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 86,
+        "value": "从分栏中移除"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "… New\",onClick:()=>n(Xur({paneId:o,cascadeId:oB}))}];return l&&r&&d.push({label:\"Remove From Split\",onClick:()=>n(qre(o))}),d},[n,i,a,s,e,t,r])}function TPo({cascadeId:e}){let t=pqi({cascadeId:e});r…",
+        "contextsByModule": {
+          "out_main": [
+            "tical\"}))},{label:\"Replace With New\",onClick:()=>n(Xur({paneId:o,cascadeId:oB}))}];return l&&r&&d.push({label:\"Remove From Split\",onClick:()=>n(qre(o))}),d},[n,i,a,s,e,t,r])}function TPo({cascadeId:e}){let t=pqi({cascadeId:e});return t.length===0?null:p(jt,{children:[p(Wn.Separa",
+            "&p(jt,{children:[p(Mp,{iconName:\"close\",onClick:L,dataTooltipId:U,dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),p(mn,{id:U,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&p(Oea,{cascadeId:o,isPane:r,paneId:n}),W&&O&&p(O,{}),o&&p(jt,{children",
+            "estId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),p(mn,{id:U,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&p(Oea,{cascadeId:o,isPane:r,paneId:n}),W&&O&&p(O,{}),o&&p(jt,{children:E&&V&&l&&p(jt,{children:[p(\"div\",{onClick:()=>{N(\"open_cider_from_titl"
+          ],
+          "jetski_main": [
+            "tical\"}))},{label:\"Replace With New\",onClick:()=>n(zvn({paneId:o,cascadeId:yT}))}];return l&&r&&d.push({label:\"Remove From Split\",onClick:()=>n(yie(o))}),d},[n,a,i,s,e,t,r])}var Lfs=({cascadeId:e})=>{let t=tZn(e);return t.length===0?null:f(Dt,{children:[f(Bn.Separator,{}),f(rZn,",
+            "&f(Dt,{children:[f(Gf,{iconName:\"close\",onClick:w,dataTooltipId:k,dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),f(cn,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&f(N4n,{cascadeId:o,isPane:r,paneId:n}),_&&L&&f(L,{}),o&&f(Dt,{children",
+            "estId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),f(cn,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&f(N4n,{cascadeId:o,isPane:r,paneId:n}),_&&L&&f(L,{}),o&&f(Dt,{children:E&&S&&l&&f(Dt,{children:[f(\"div\",{onClick:()=>{N(\"open_cider_from_titl"
+          ],
+          "workbench": [
+            "ical\"}))},{label:\"Replace With New\",onClick:()=>n(zYo({paneId:a,cascadeId:jme}))}];return l&&i&&d.push({label:\"Remove From Split\",onClick:()=>n(vpt(a))}),d},[n,r,s,o,t,e,i])}var rAu=({cascadeId:t})=>{let e=pna(t);return e.length===0?null:E(Ii,{children:[E(bs.Separator,{}),E(mna,",
+            "&E(Ii,{children:[E(fx,{iconName:\"close\",onClick:P,dataTooltipId:k,dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),E(Sr,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),A&&E(sla,{cascadeId:a,isPane:i,paneId:n}),U&&G&&E(G,{}),a&&E(Ii,{children",
+            "estId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),E(Sr,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),A&&E(sla,{cascadeId:a,isPane:i,paneId:n}),U&&G&&E(G,{}),a&&E(Ii,{children:g&&y&&l&&E(Ii,{children:[E(\"div\",{onClick:()=>{_(\"open_cider_from_titl"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "… New\",onClick:()=>n(Xur({paneId:o,cascadeId:oB}))}];return l&&r&&d.push({label:\"Remove From Split\",onClick:()=>n(qre(o))}),d},[n,i,a,s,e,t,r])}function TPo({cascadeId:e}){let t=pqi({cascadeId:e});r…",
+            "…:\"close\",onClick:L,dataTooltipId:U,dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),p(mn,{id:U,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&p(Oea,{cascadeId:o,…",
+            "estId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),p(mn,{id:U,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&p(Oea,{cascadeId:o,…"
+          ],
+          "jetski_main": [
+            "… New\",onClick:()=>n(zvn({paneId:o,cascadeId:yT}))}];return l&&r&&d.push({label:\"Remove From Split\",onClick:()=>n(yie(o))}),d},[n,a,i,s,e,t,r])}var Lfs=({cascadeId:e})=>{let t=tZn(e);return t.length…",
+            "…:\"close\",onClick:w,dataTooltipId:k,dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),f(cn,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&f(N4n,{cascadeId:o,…",
+            "estId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),f(cn,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),I&&f(N4n,{cascadeId:o,…"
+          ],
+          "workbench": [
+            "…New\",onClick:()=>n(zYo({paneId:a,cascadeId:jme}))}];return l&&i&&d.push({label:\"Remove From Split\",onClick:()=>n(vpt(a))}),d},[n,r,s,o,t,e,i])}var rAu=({cascadeId:t})=>{let e=pna(t);return e.length…",
+            "…:\"close\",onClick:P,dataTooltipId:k,dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),E(Sr,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),A&&E(sla,{cascadeId:a,…",
+            "estId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),E(Sr,{id:k,delayShow:300,place:\"bottom\",children:\"Remove From Split\"})]}),A&&E(sla,{cascadeId:a,…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 17,
+      "source": "Fork in current workspace",
+      "reusableTranslation": "在当前工作区创建分支",
+      "translationPairVerified": true,
+      "category": "会话菜单",
+      "seamDescription": "会话上下文菜单项对象的 label。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定菜单标签；不要翻译 worktree/branch 等标识符。",
+      "rawCountByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 6,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 102,
+        "value": "在当前工作区创建分支"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…{forkConversation:r}=Na(),n=Vm(),i=Ls(),a=Zu();return Ee(()=>!t||!e?[]:[{label:\"Fork in current workspace\",onClick:()=>{(async()=>{try{let s=await r({sourceCascadeId:e,forkAtStepIndex:-1,targetForkWorkspac…",
+        "contextsByModule": {
+          "out_main": [
+            "ersationForking\")?.enabled??!1,{forkConversation:r}=Na(),n=Vm(),i=Ls(),a=Zu();return Ee(()=>!t||!e?[]:[{label:\"Fork in current workspace\",onClick:()=>{(async()=>{try{let s=await r({sourceCascadeId:e,forkAtStepIndex:-1,targetForkWorkspace:JMe.CURRENT_WORKSPACE});s?.newCascadeId&&n(s.newC",
+            "assName:\"w-52 py-1\",children:p(Lo.Close,{asChild:!0,children:p(Lo.Item,{onClick:r,children:p(\"span\",{children:\"Fork in current workspace\"})})})})]})},vGa=e=>Ee(()=>{let t=(e.find(s=>s.step.case!==\"userInput\")||e[0])?.metadata?.createdAt;if(!t)return null;let r=T0(t),n=r.toLocaleTimeStri"
+          ],
+          "jetski_main": [
+            "ersationForking\")?.enabled??!1,{forkConversation:r}=ii(),n=A1(),a=ps(),i=Rc();return oe(()=>!t||!e?[]:[{label:\"Fork in current workspace\",onClick:()=>{(async()=>{try{let s=await r({sourceCascadeId:e,forkAtStepIndex:-1,targetForkWorkspace:sVe.CURRENT_WORKSPACE});s?.newCascadeId&&n(s.newC",
+            "assName:\"w-52 py-1\",children:f(ho.Close,{asChild:!0,children:f(ho.Item,{onClick:r,children:f(\"span\",{children:\"Fork in current workspace\"})})})})]})},Mms=e=>oe(()=>{let t=(e.find(s=>s.step.case!==\"userInput\")||e[0])?.metadata?.createdAt;if(!t)return null;let r=Cu(t),n=r.toLocaleTimeStri"
+          ],
+          "workbench": [
+            "ersationForking\")?.enabled??!1,{forkConversation:i}=Wa(),n=nN(),r=Xd(),s=Jv();return Re(()=>!e||!t?[]:[{label:\"Fork in current workspace\",onClick:()=>{(async()=>{try{let o=await i({sourceCascadeId:t,forkAtStepIndex:-1,targetForkWorkspace:QJt.CURRENT_WORKSPACE});o?.newCascadeId&&n(o.newC",
+            "assName:\"w-52 py-1\",children:E(Uu.Close,{asChild:!0,children:E(Uu.Item,{onClick:i,children:E(\"span\",{children:\"Fork in current workspace\"})})})})]})},gxu=t=>Re(()=>{let e=(t.find(o=>o.step.case!==\"userInput\")||t[0])?.metadata?.createdAt;if(!e)return null;let i=kb(e),n=i.toLocaleTimeStri"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…{forkConversation:r}=Na(),n=Vm(),i=Ls(),a=Zu();return Ee(()=>!t||!e?[]:[{label:\"Fork in current workspace\",onClick:()=>{(async()=>{try{let s=await r({sourceCascadeId:e,forkAtStepIndex:-1,targetForkWorkspac…",
+            "…Lo.Close,{asChild:!0,children:p(Lo.Item,{onClick:r,children:p(\"span\",{children:\"Fork in current workspace\"})})})})]})},vGa=e=>Ee(()=>{let t=(e.find(s=>s.step.case!==\"userInput\")||e[0])?.metadata?.createdAt…"
+          ],
+          "jetski_main": [
+            "…{forkConversation:r}=ii(),n=A1(),a=ps(),i=Rc();return oe(()=>!t||!e?[]:[{label:\"Fork in current workspace\",onClick:()=>{(async()=>{try{let s=await r({sourceCascadeId:e,forkAtStepIndex:-1,targetForkWorkspac…",
+            "…ho.Close,{asChild:!0,children:f(ho.Item,{onClick:r,children:f(\"span\",{children:\"Fork in current workspace\"})})})})]})},Mms=e=>oe(()=>{let t=(e.find(s=>s.step.case!==\"userInput\")||e[0])?.metadata?.createdAt…"
+          ],
+          "workbench": [
+            "…{forkConversation:i}=Wa(),n=nN(),r=Xd(),s=Jv();return Re(()=>!e||!t?[]:[{label:\"Fork in current workspace\",onClick:()=>{(async()=>{try{let o=await i({sourceCascadeId:t,forkAtStepIndex:-1,targetForkWorkspac…",
+            "…Uu.Close,{asChild:!0,children:E(Uu.Item,{onClick:i,children:E(\"span\",{children:\"Fork in current workspace\"})})})})]})},gxu=t=>Re(()=>{let e=(t.find(o=>o.step.case!==\"userInput\")||t[0])?.metadata?.createdAt…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 18,
+      "source": "Don't show this for 2 days",
+      "reusableTranslation": "2 天内不再显示",
+      "translationPairVerified": true,
+      "category": "通知偏好",
+      "seamDescription": "反馈/通知弹层复选框的 label。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定复选框标签。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 148,
+        "value": "2 天内不再显示"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…s:!0})}),p(\"div\",{className:\"px-1.5\",children:p(lC,{checked:a,onChange:s,label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"})}),p(\"div\",{className:\"flex items…",
+        "contextsByModule": {
+          "out_main": [
+            "(可选) 告诉我们更多信息或输入原因...\",autoFocus:!0})}),p(\"div\",{className:\"px-1.5\",children:p(lC,{checked:a,onChange:s,label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"})}),p(\"div\",{className:\"flex items-center justify-end gap-1.5 px-1 pt-1\",children:[p("
+          ],
+          "jetski_main": [
+            "(可选) 告诉我们更多信息或输入原因...\",autoFocus:!0})}),f(\"div\",{className:\"px-1.5\",children:f(KF,{checked:i,onChange:s,label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"})}),f(\"div\",{className:\"flex items-center justify-end gap-1.5 px-1 pt-1\",children:[f("
+          ],
+          "workbench": [
+            "(可选) 告诉我们更多信息或输入原因...\",autoFocus:!0})}),E(\"div\",{className:\"px-1.5\",children:E(NW,{checked:s,onChange:o,label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"})}),E(\"div\",{className:\"flex items-center justify-end gap-1.5 px-1 pt-1\",children:[E("
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…s:!0})}),p(\"div\",{className:\"px-1.5\",children:p(lC,{checked:a,onChange:s,label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"})}),p(\"div\",{className:\"flex items…"
+          ],
+          "jetski_main": [
+            "…s:!0})}),f(\"div\",{className:\"px-1.5\",children:f(KF,{checked:i,onChange:s,label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"})}),f(\"div\",{className:\"flex items…"
+          ],
+          "workbench": [
+            "…s:!0})}),E(\"div\",{className:\"px-1.5\",children:E(NW,{checked:s,onChange:o,label:\"Don't show this for 2 days\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\"})}),E(\"div\",{className:\"flex items…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 19,
+      "source": "Added to allowlist",
+      "reusableTranslation": "已添加到允许列表",
+      "translationPairVerified": true,
+      "category": "权限/无障碍标签",
+      "seamDescription": "按钮 aria-label 与 tooltip children 的完成态分支。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "文本值可直接借；两个呈现属性和完成态都需覆盖。",
+      "rawCountByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 6,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 169,
+        "value": "已添加到允许列表"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…ext-xs\"}),p(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":B?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{V(I)},disabled:B,className:Qt(\"rounded border px-2 py-1 text-xs tr…",
+        "contextsByModule": {
+          "out_main": [
+            "},className:\"flex-1 px-2 py-1 text-xs\"}),p(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":B?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{V(I)},disabled:B,className:Qt(\"rounded border px-2 py-1 text-xs transition-colors\",B?\"cursor-default border-green-600",
+            ":\"h-3 w-3\"}):p(Ye,{name:\"add\",className:\"h-3 w-3\"})}),p(mn,{id:`add-to-allowlist-${T}`,place:\"top\",children:B?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),p(oWa,{generationStatus:t.recordingGenerationStatus,recordingPath:t.recordingPath})]}):null]})},Gbr=\"capture-brows"
+          ],
+          "jetski_main": [
+            "},className:\"flex-1 px-2 py-1 text-xs\"}),f(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":Z?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{S(I)},disabled:Z,className:Lt(\"rounded border px-2 py-1 text-xs transition-colors\",Z?\"cursor-default border-green-600",
+            ":\"h-3 w-3\"}):f(xe,{name:\"add\",className:\"h-3 w-3\"})}),f(cn,{id:`add-to-allowlist-${T}`,place:\"top\",children:Z?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),f(xbs,{generationStatus:t.recordingGenerationStatus,recordingPath:t.recordingPath})]}):null]})},GUn=\"capture-brows"
+          ],
+          "workbench": [
+            "},className:\"flex-1 px-2 py-1 text-xs\"}),E(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${F}`,\"aria-label\":T?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{y(A)},disabled:T,className:yi(\"rounded border px-2 py-1 text-xs transition-colors\",T?\"cursor-default border-green-600",
+            ":\"h-3 w-3\"}):E($e,{name:\"add\",className:\"h-3 w-3\"})}),E(Sr,{id:`add-to-allowlist-${F}`,place:\"top\",children:T?\"Added to allowlist\":\"Add to allowlist\"})]},F)})})})]}),E(tDu,{generationStatus:e.recordingGenerationStatus,recordingPath:e.recordingPath})]}):null]})},soa=\"capture-brows"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…ext-xs\"}),p(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":B?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{V(I)},disabled:B,className:Qt(\"rounded border px-2 py-1 text-xs tr…",
+            "…lassName:\"h-3 w-3\"})}),p(mn,{id:`add-to-allowlist-${T}`,place:\"top\",children:B?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),p(oWa,{generationStatus:t.recordingGenerationStatus,recordingPa…"
+          ],
+          "jetski_main": [
+            "…ext-xs\"}),f(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":Z?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{S(I)},disabled:Z,className:Lt(\"rounded border px-2 py-1 text-xs tr…",
+            "…lassName:\"h-3 w-3\"})}),f(cn,{id:`add-to-allowlist-${T}`,place:\"top\",children:Z?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),f(xbs,{generationStatus:t.recordingGenerationStatus,recordingPa…"
+          ],
+          "workbench": [
+            "…ext-xs\"}),E(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${F}`,\"aria-label\":T?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{y(A)},disabled:T,className:yi(\"rounded border px-2 py-1 text-xs tr…",
+            "…lassName:\"h-3 w-3\"})}),E(Sr,{id:`add-to-allowlist-${F}`,place:\"top\",children:T?\"Added to allowlist\":\"Add to allowlist\"})]},F)})})})]}),E(tDu,{generationStatus:e.recordingGenerationStatus,recordingPa…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 20,
+      "source": "Add to allowlist",
+      "reusableTranslation": "添加到允许列表",
+      "translationPairVerified": true,
+      "category": "权限/无障碍标签",
+      "seamDescription": "与 Added to allowlist 共用的按钮 aria-label/tooltip 未完成态分支。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "文本值可直接借；需和完成态成对处理，避免仅翻译视觉或无障碍其中一处。",
+      "rawCountByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 6,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 170,
+        "value": "添加到允许列表"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":B?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{V(I)},disabled:B,className:Qt(\"rounded border px-2 py-1 text-xs transition-colors\",B?…",
+        "contextsByModule": {
+          "out_main": [
+            "x-2 py-1 text-xs\"}),p(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":B?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{V(I)},disabled:B,className:Qt(\"rounded border px-2 py-1 text-xs transition-colors\",B?\"cursor-default border-green-600 bg-green-600 text-",
+            "me:\"add\",className:\"h-3 w-3\"})}),p(mn,{id:`add-to-allowlist-${T}`,place:\"top\",children:B?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),p(oWa,{generationStatus:t.recordingGenerationStatus,recordingPath:t.recordingPath})]}):null]})},Gbr=\"capture-browser-console-logs-lea"
+          ],
+          "jetski_main": [
+            "x-2 py-1 text-xs\"}),f(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":Z?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{S(I)},disabled:Z,className:Lt(\"rounded border px-2 py-1 text-xs transition-colors\",Z?\"cursor-default border-green-600 bg-green-600 text-",
+            "me:\"add\",className:\"h-3 w-3\"})}),f(cn,{id:`add-to-allowlist-${T}`,place:\"top\",children:Z?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),f(xbs,{generationStatus:t.recordingGenerationStatus,recordingPath:t.recordingPath})]}):null]})},GUn=\"capture-browser-console-logs-lea"
+          ],
+          "workbench": [
+            "x-2 py-1 text-xs\"}),E(\"button\",{\"data-tooltip-id\":`add-to-allowlist-${F}`,\"aria-label\":T?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{y(A)},disabled:T,className:yi(\"rounded border px-2 py-1 text-xs transition-colors\",T?\"cursor-default border-green-600 bg-green-600 text-",
+            "me:\"add\",className:\"h-3 w-3\"})}),E(Sr,{id:`add-to-allowlist-${F}`,place:\"top\",children:T?\"Added to allowlist\":\"Add to allowlist\"})]},F)})})})]}),E(tDu,{generationStatus:e.recordingGenerationStatus,recordingPath:e.recordingPath})]}):null]})},soa=\"capture-browser-console-logs-lea"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":B?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{V(I)},disabled:B,className:Qt(\"rounded border px-2 py-1 text-xs transition-colors\",B?…",
+            "…),p(mn,{id:`add-to-allowlist-${T}`,place:\"top\",children:B?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),p(oWa,{generationStatus:t.recordingGenerationStatus,recordingPath:t.recordingPath}…"
+          ],
+          "jetski_main": [
+            "…{\"data-tooltip-id\":`add-to-allowlist-${T}`,\"aria-label\":Z?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{S(I)},disabled:Z,className:Lt(\"rounded border px-2 py-1 text-xs transition-colors\",Z?…",
+            "…),f(cn,{id:`add-to-allowlist-${T}`,place:\"top\",children:Z?\"Added to allowlist\":\"Add to allowlist\"})]},T)})})})]}),f(xbs,{generationStatus:t.recordingGenerationStatus,recordingPath:t.recordingPath}…"
+          ],
+          "workbench": [
+            "…{\"data-tooltip-id\":`add-to-allowlist-${F}`,\"aria-label\":T?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{y(A)},disabled:T,className:yi(\"rounded border px-2 py-1 text-xs transition-colors\",T?…",
+            "…),E(Sr,{id:`add-to-allowlist-${F}`,place:\"top\",children:T?\"Added to allowlist\":\"Add to allowlist\"})]},F)})})})]}),E(tDu,{generationStatus:e.recordingGenerationStatus,recordingPath:e.recordingPath}…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 21,
+      "source": "Drop to add to Agent",
+      "reusableTranslation": "拖拽以添加到智能体",
+      "translationPairVerified": true,
+      "category": "工具/拖放提示",
+      "seamDescription": "拖放遮罩 p.children。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定提示文本。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 4,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.04-editor-tools.json",
+        "line": 167,
+        "value": "拖拽以添加到智能体"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "… rounded-lg\"}),p(\"p\",{className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"})]})]}),document.body)},dJa=({step:e,status:t,stepIndex:r})=>{let{stepHandler:{setTerminalAutoExec…",
+        "contextsByModule": {
+          "out_main": [
+            "bg-editor-background opacity-60 rounded-lg\"}),p(\"p\",{className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"})]})]}),document.body)},dJa=({step:e,status:t,stepIndex:r})=>{let{stepHandler:{setTerminalAutoExecutionPolicy:n,terminalAutoExecutionPolicy:i,secureM"
+          ],
+          "jetski_main": [
+            "bg-editor-background opacity-60 rounded-lg\"}),f(\"p\",{className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"})]})]}),document.body)};function nXn(e){if(e)return{top:e.top,left:e.left,width:e.width,height:e.height}}function PNs(e,t){return oe(()=>[{value:zi.O"
+          ],
+          "workbench": [
+            "bg-editor-background opacity-60 rounded-lg\"}),E(\"p\",{className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"})]})]}),document.body)};function Gca(t){if(t)return{top:t.top,left:t.left,width:t.width,height:t.height}}function xUu(t,e){return Re(()=>[{value:sd.O",
+            "rybar\");e&&(this._dropOverlay=le(e,ie(\"div.auxiliarybar-drop-overlay\",void 0,ie(\"div.drop-into-prompt\",void 0,\"Drop to add to Agent\"))))}this._dropOverlay?.classList.add(\"overlay-visible\")}hideDropOverlay(){this._dropOverlay?.classList.remove(\"overlay-visible\")}};LYe=_hh([Exa(0,Se)"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "… rounded-lg\"}),p(\"p\",{className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"})]})]}),document.body)},dJa=({step:e,status:t,stepIndex:r})=>{let{stepHandler:{setTerminalAutoExec…"
+          ],
+          "jetski_main": [
+            "… rounded-lg\"}),f(\"p\",{className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"})]})]}),document.body)};function nXn(e){if(e)return{top:e.top,left:e.left,width:e.width,height:e.h…"
+          ],
+          "workbench": [
+            "… rounded-lg\"}),E(\"p\",{className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"})]})]}),document.body)};function Gca(t){if(t)return{top:t.top,left:t.left,width:t.width,height:t.h…",
+            "…e(e,ie(\"div.auxiliarybar-drop-overlay\",void 0,ie(\"div.drop-into-prompt\",void 0,\"Drop to add to Agent\"))))}this._dropOverlay?.classList.add(\"overlay-visible\")}hideDropOverlay(){this._dropOverlay?.class…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 22,
+      "source": "Upload to Agent",
+      "reusableTranslation": "上传至智能体",
+      "translationPairVerified": true,
+      "category": "工具/上传提示",
+      "seamDescription": "上传遮罩 CTA 的 children 文本。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定提示文本；仅在对应拖放/上传状态显示。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.04-editor-tools.json",
+        "line": 168,
+        "value": "上传至智能体"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…white\",children:[p(Ye,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]})}):null,spr=({value:e,className:t,...r})=>p(\"code\",{...r,className:Qt(\"whitespace-pre-wrap\",t),s…",
+        "contextsByModule": {
+          "out_main": [
+            "ed-sm text-lg font-medium text-white\",children:[p(Ye,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]})}):null,spr=({value:e,className:t,...r})=>p(\"code\",{...r,className:Qt(\"whitespace-pre-wrap\",t),style:{wordBreak:\"break-word\"},children:e}),v3a=Cl(("
+          ],
+          "jetski_main": [
+            "ed-sm text-lg font-medium text-white\",children:[f(xe,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]})}):null,g3n=({value:e,className:t,...r})=>f(\"code\",{...r,className:Lt(\"whitespace-pre-wrap\",t),style:{wordBreak:\"break-word\"},children:e}),uts=Uo(("
+          ],
+          "workbench": [
+            "ed-sm text-lg font-medium text-white\",children:[E($e,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]})}):null,hDn=({value:t,className:e,...i})=>E(\"code\",{...i,className:yi(\"whitespace-pre-wrap\",e),style:{wordBreak:\"break-word\"},children:t}),Ogu=xf(("
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…white\",children:[p(Ye,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]})}):null,spr=({value:e,className:t,...r})=>p(\"code\",{...r,className:Qt(\"whitespace-pre-wrap\",t),s…"
+          ],
+          "jetski_main": [
+            "…white\",children:[f(xe,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]})}):null,g3n=({value:e,className:t,...r})=>f(\"code\",{...r,className:Lt(\"whitespace-pre-wrap\",t),s…"
+          ],
+          "workbench": [
+            "…white\",children:[E($e,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]})}):null,hDn=({value:t,className:e,...i})=>E(\"code\",{...i,className:yi(\"whitespace-pre-wrap\",e),s…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 23,
+      "source": "Insert in terminal",
+      "reusableTranslation": "插入到终端",
+      "translationPairVerified": true,
+      "category": "工具/无障碍标签",
+      "seamDescription": "代码块操作按钮 aria-label。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定无障碍名称；操作可见性仍由原条件控制。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.04-editor-tools.json",
+        "line": 169,
+        "value": "插入到终端"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "… justify-end\",children:[l&&n&&p(\"button\",{onClick:d,className:zje,\"aria-label\":\"Insert in terminal\",children:p(A9,{className:\"h-3.5 w-3.5\"})}),r&&p(\"button\",{onClick:o,className:zje,\"aria-label\":\"使用…",
+        "contextsByModule": {
+          "out_main": [
+            "{className:\"flex flex-row gap-2 justify-end\",children:[l&&n&&p(\"button\",{onClick:d,className:zje,\"aria-label\":\"Insert in terminal\",children:p(A9,{className:\"h-3.5 w-3.5\"})}),r&&p(\"button\",{onClick:o,className:zje,\"aria-label\":\"使用 @ 提及代码块\",children:p(Ye,{name:\"alternate_email\",cla"
+          ],
+          "jetski_main": [
+            "{className:\"flex flex-row gap-2 justify-end\",children:[l&&n&&f(\"button\",{onClick:d,className:ZVt,\"aria-label\":\"Insert in terminal\",children:f(jR,{className:\"h-3.5 w-3.5\"})}),r&&f(\"button\",{onClick:o,className:ZVt,\"aria-label\":\"使用 @ 提及代码块\",children:f(xe,{name:\"alternate_email\",cla"
+          ],
+          "workbench": [
+            "{className:\"flex flex-row gap-2 justify-end\",children:[l&&n&&E(\"button\",{onClick:d,className:i5n,\"aria-label\":\"Insert in terminal\",children:E(sZ,{className:\"h-3.5 w-3.5\"})}),i&&E(\"button\",{onClick:a,className:i5n,\"aria-label\":\"使用 @ 提及代码块\",children:E($e,{name:\"alternate_email\",cla"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "… justify-end\",children:[l&&n&&p(\"button\",{onClick:d,className:zje,\"aria-label\":\"Insert in terminal\",children:p(A9,{className:\"h-3.5 w-3.5\"})}),r&&p(\"button\",{onClick:o,className:zje,\"aria-label\":\"使用…"
+          ],
+          "jetski_main": [
+            "… justify-end\",children:[l&&n&&f(\"button\",{onClick:d,className:ZVt,\"aria-label\":\"Insert in terminal\",children:f(jR,{className:\"h-3.5 w-3.5\"})}),r&&f(\"button\",{onClick:o,className:ZVt,\"aria-label\":\"使用…"
+          ],
+          "workbench": [
+            "… justify-end\",children:[l&&n&&E(\"button\",{onClick:d,className:i5n,\"aria-label\":\"Insert in terminal\",children:E(sZ,{className:\"h-3.5 w-3.5\"})}),i&&E(\"button\",{onClick:a,className:i5n,\"aria-label\":\"使用…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 24,
+      "source": "Copy code",
+      "reusableTranslation": "复制代码",
+      "translationPairVerified": true,
+      "category": "工具/无障碍标签",
+      "seamDescription": "代码块按钮 aria-label 的 Copied ? ... : \"Copy code\" 分支。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "译文直接借用；需保留复制成功时已处理的状态文案。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 172,
+        "value": "复制代码"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…:\"h-3.5 w-3.5\"})}),p(\"button\",{onClick:s,className:zje,\"aria-label\":i?\"Copied\":\"Copy code\",children:i?p(Ye,{name:\"check\",className:\"h-3.5 w-3.5\"}):p(Ye,{name:\"content_copy\",className:\"h-3.5…",
+        "contextsByModule": {
+          "out_main": [
+            "ame:\"alternate_email\",className:\"h-3.5 w-3.5\"})}),p(\"button\",{onClick:s,className:zje,\"aria-label\":i?\"Copied\":\"Copy code\",children:i?p(Ye,{name:\"check\",className:\"h-3.5 w-3.5\"}):p(Ye,{name:\"content_copy\",className:\"h-3.5 w-3.5\"})})]})]})},K8a=e=>`\n        <script nonce=\""
+          ],
+          "jetski_main": [
+            "ame:\"alternate_email\",className:\"h-3.5 w-3.5\"})}),f(\"button\",{onClick:s,className:ZVt,\"aria-label\":a?\"Copied\":\"Copy code\",children:a?f(xe,{name:\"check\",className:\"h-3.5 w-3.5\"}):f(xe,{name:\"content_copy\",className:\"h-3.5 w-3.5\"})})]})]})},s9s=e=>`\n        <script nonce=\""
+          ],
+          "workbench": [
+            "ame:\"alternate_email\",className:\"h-3.5 w-3.5\"})}),E(\"button\",{onClick:o,className:i5n,\"aria-label\":r?\"Copied\":\"Copy code\",children:r?E($e,{name:\"check\",className:\"h-3.5 w-3.5\"}):E($e,{name:\"content_copy\",className:\"h-3.5 w-3.5\"})})]})]})},L9u=t=>`\n        <script nonce=\""
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…:\"h-3.5 w-3.5\"})}),p(\"button\",{onClick:s,className:zje,\"aria-label\":i?\"Copied\":\"Copy code\",children:i?p(Ye,{name:\"check\",className:\"h-3.5 w-3.5\"}):p(Ye,{name:\"content_copy\",className:\"h-3.5…"
+          ],
+          "jetski_main": [
+            "…:\"h-3.5 w-3.5\"})}),f(\"button\",{onClick:s,className:ZVt,\"aria-label\":a?\"Copied\":\"Copy code\",children:a?f(xe,{name:\"check\",className:\"h-3.5 w-3.5\"}):f(xe,{name:\"content_copy\",className:\"h-3.5…"
+          ],
+          "workbench": [
+            "…:\"h-3.5 w-3.5\"})}),E(\"button\",{onClick:o,className:i5n,\"aria-label\":r?\"Copied\":\"Copy code\",children:r?E($e,{name:\"check\",className:\"h-3.5 w-3.5\"}):E($e,{name:\"content_copy\",className:\"h-3.5…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 25,
+      "source": "Open in Preview Pane",
+      "reusableTranslation": "在预览面板中打开",
+      "translationPairVerified": true,
+      "category": "预览菜单",
+      "seamDescription": "预览 artifact 配置的 label 字段。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定动作标签。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.03-conversation-actions.json",
+        "line": 92,
+        "value": "在预览面板中打开"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…-8\",n),children:[E?\"正在压缩上下文\":hGa,p(wye,{})]}):null},Kne={value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0},gGa=({artifactUris:e,isLatest:t=!1,modifiedFileUris:r=[]})=>{let{cascadeContext:n,st…",
+        "contextsByModule": {
+          "out_main": [
+            "text-secondary-foreground min-h-8\",n),children:[E?\"正在压缩上下文\":hGa,p(wye,{})]}):null},Kne={value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0},gGa=({artifactUris:e,isLatest:t=!1,modifiedFileUris:r=[]})=>{let{cascadeContext:n,stepHandler:i,sendMessage:a,isBrowserPaneAvailable:s="
+          ],
+          "jetski_main": [
+            "text-secondary-foreground min-h-8\",n),children:[E?\"正在压缩上下文\":kms,f(vNe,{})]}):null},jse={value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0},Lms=({artifactUris:e,isLatest:t=!1,modifiedFileUris:r=[]})=>{let{cascadeContext:n,stepHandler:a,sendMessage:i,isBrowserPaneAvailable:s="
+          ],
+          "workbench": [
+            "text-secondary-foreground min-h-8\",n),children:[g?\"正在压缩上下文\":lxu,E(u$t,{})]}):null},Jmt={value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0},uxu=({artifactUris:t,isLatest:e=!1,modifiedFileUris:i=[]})=>{let{cascadeContext:n,stepHandler:r,sendMessage:s,isBrowserPaneAvailable:o="
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…-8\",n),children:[E?\"正在压缩上下文\":hGa,p(wye,{})]}):null},Kne={value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0},gGa=({artifactUris:e,isLatest:t=!1,modifiedFileUris:r=[]})=>{let{cascadeContext:n,st…"
+          ],
+          "jetski_main": [
+            "…-8\",n),children:[E?\"正在压缩上下文\":kms,f(vNe,{})]}):null},jse={value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0},Lms=({artifactUris:e,isLatest:t=!1,modifiedFileUris:r=[]})=>{let{cascadeContext:n,st…"
+          ],
+          "workbench": [
+            "…-8\",n),children:[g?\"正在压缩上下文\":lxu,E(u$t,{})]}):null},Jmt={value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0},uxu=({artifactUris:t,isLatest:e=!1,modifiedFileUris:i=[]})=>{let{cascadeContext:n,st…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 26,
+      "source": "Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.",
+      "reusableTranslation": "在应用内预览面板中打开。部分网站不支持 iframe 嵌入，可能无法加载。",
+      "translationPairVerified": true,
+      "category": "预览 tooltip",
+      "seamDescription": "预览 action 对象的 tooltip 字段。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定 tooltip；iframe 是保留技术术语。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.04-editor-tools.json",
+        "line": 201,
+        "value": "在应用内预览面板中打开。部分网站不支持 iframe 嵌入，可能无法加载。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…,uri:i.sourceUri,title:f?void 0:I,action:f&&E&&o?{label:\"Open Preview\",tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:V}:void 0})},nja=({})=>p(\"…",
+        "contextsByModule": {
+          "out_main": [
+            "e:f?I:void 0,descriptionTitle:B,uri:i.sourceUri,title:f?void 0:I,action:f&&E&&o?{label:\"Open Preview\",tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:V}:void 0})},nja=({})=>p(\"li\",{className:\"flex justify-between px-1.5 py-1 ga"
+          ],
+          "jetski_main": [
+            "e:m?I:void 0,descriptionTitle:Z,uri:a.sourceUri,title:m?void 0:I,action:m&&E&&o?{label:\"Open Preview\",tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:S}:void 0})},yTs=({})=>f(\"li\",{className:\"flex justify-between px-1.5 py-1 ga"
+          ],
+          "workbench": [
+            "e:h?A:void 0,descriptionTitle:T,uri:r.sourceUri,title:h?void 0:A,action:h&&g&&a?{label:\"Open Preview\",tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:y}:void 0})},s4u=({})=>E(\"li\",{className:\"flex justify-between px-1.5 py-1 ga"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…,uri:i.sourceUri,title:f?void 0:I,action:f&&E&&o?{label:\"Open Preview\",tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:V}:void 0})},nja=({})=>p(\"…"
+          ],
+          "jetski_main": [
+            "…,uri:a.sourceUri,title:m?void 0:I,action:m&&E&&o?{label:\"Open Preview\",tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:S}:void 0})},yTs=({})=>f(\"…"
+          ],
+          "workbench": [
+            "…,uri:r.sourceUri,title:h?void 0:A,action:h&&g&&a?{label:\"Open Preview\",tooltip:\"Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:y}:void 0})},s4u=({})=>E(\"…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 27,
+      "source": "Open preview in embedded pane",
+      "reusableTranslation": "在嵌入面板中打开预览",
+      "translationPairVerified": true,
+      "category": "预览无障碍标签",
+      "seamDescription": "同一 preview action 对象的 ariaLabel 字段。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定可访问名称；与 tooltip 是两个独立属性。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.04-editor-tools.json",
+        "line": 202,
+        "value": "在嵌入面板中打开预览"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…'t support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:V}:void 0})},nja=({})=>p(\"li\",{className:\"flex justify-between px-1.5 py-1 gap-2 h-6 bg-mu…",
+        "contextsByModule": {
+          "out_main": [
+            "pp preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:V}:void 0})},nja=({})=>p(\"li\",{className:\"flex justify-between px-1.5 py-1 gap-2 h-6 bg-muted rounded-md animate-pulse\"}),ija=({count:e})=>{l"
+          ],
+          "jetski_main": [
+            "pp preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:S}:void 0})},yTs=({})=>f(\"li\",{className:\"flex justify-between px-1.5 py-1 gap-2 h-6 bg-muted rounded-md animate-pulse\"}),vTs=({count:e})=>{l"
+          ],
+          "workbench": [
+            "pp preview pane. Some sites don't support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:y}:void 0})},s4u=({})=>E(\"li\",{className:\"flex justify-between px-1.5 py-1 gap-2 h-6 bg-muted rounded-md animate-pulse\"}),o4u=({count:t})=>{l"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…'t support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:V}:void 0})},nja=({})=>p(\"li\",{className:\"flex justify-between px-1.5 py-1 gap-2 h-6 bg-mu…"
+          ],
+          "jetski_main": [
+            "…'t support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:S}:void 0})},yTs=({})=>f(\"li\",{className:\"flex justify-between px-1.5 py-1 gap-2 h-6 bg-mu…"
+          ],
+          "workbench": [
+            "…'t support iframe embedding and may not load.\",tooltipPlace:\"bottom\",ariaLabel:\"Open preview in embedded pane\",onClick:y}:void 0})},s4u=({})=>E(\"li\",{className:\"flex justify-between px-1.5 py-1 gap-2 h-6 bg-mu…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 28,
+      "source": "Failed to install plugin. Please try again.",
+      "reusableTranslation": "安装插件失败，请重试。",
+      "translationPairVerified": true,
+      "category": "插件错误",
+      "seamDescription": "安装失败 catch 中设置插件面板错误状态的字符串参数。",
+      "seamFit": "error_state",
+      "implementationBoundary": "短语可直接借；需沿目标错误状态 setter 展示，不改 catch/重试行为。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 96,
+        "value": "安装插件失败，请重试。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…l plugin.\"),!1)}catch(_){return console.error(\"Failed to install plugin:\",_),m(\"Failed to install plugin. Please try again.\"),!1}finally{C(B)}},[r,v]),I=le(async B=>{if(!n)return!1;V(B),m(null);try{return await n({pluginId:…",
+        "contextsByModule": {
+          "out_main": [
+            "(m(_.message||\"Failed to install plugin.\"),!1)}catch(_){return console.error(\"Failed to install plugin:\",_),m(\"Failed to install plugin. Please try again.\"),!1}finally{C(B)}},[r,v]),I=le(async B=>{if(!n)return!1;V(B),m(null);try{return await n({pluginId:B}),await v(),!0}catch(_){return console.error(\"Fai"
+          ],
+          "jetski_main": [
+            "(p(D.message||\"Failed to install plugin.\"),!1)}catch(D){return console.error(\"Failed to install plugin:\",D),p(\"Failed to install plugin. Please try again.\"),!1}finally{C(Z)}},[r,F]),I=ie(async Z=>{if(!n)return!1;S(Z),p(null);try{return await n({pluginId:Z}),await F(),!0}catch(D){return console.error(\"Fai"
+          ],
+          "workbench": [
+            "(f(D.message||\"Failed to install plugin.\"),!1)}catch(D){return console.error(\"Failed to install plugin:\",D),f(\"Failed to install plugin. Please try again.\"),!1}finally{C(T)}},[i,b]),A=me(async T=>{if(!n)return!1;y(T),f(null);try{return await n({pluginId:T}),await b(),!0}catch(D){return console.error(\"Fai"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…l plugin.\"),!1)}catch(_){return console.error(\"Failed to install plugin:\",_),m(\"Failed to install plugin. Please try again.\"),!1}finally{C(B)}},[r,v]),I=le(async B=>{if(!n)return!1;V(B),m(null);try{return await n({pluginId:…"
+          ],
+          "jetski_main": [
+            "…l plugin.\"),!1)}catch(D){return console.error(\"Failed to install plugin:\",D),p(\"Failed to install plugin. Please try again.\"),!1}finally{C(Z)}},[r,F]),I=ie(async Z=>{if(!n)return!1;S(Z),p(null);try{return await n({pluginId:…"
+          ],
+          "workbench": [
+            "…l plugin.\"),!1)}catch(D){return console.error(\"Failed to install plugin:\",D),f(\"Failed to install plugin. Please try again.\"),!1}finally{C(T)}},[i,b]),A=me(async T=>{if(!n)return!1;y(T),f(null);try{return await n({pluginId:…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 29,
+      "source": "Failed to load plugins. Please try again.",
+      "reusableTranslation": "加载插件失败，请重试。",
+      "translationPairVerified": true,
+      "category": "插件错误",
+      "seamDescription": "插件加载失败 catch 中的错误状态字符串。",
+      "seamFit": "error_state",
+      "implementationBoundary": "短语可直接借；保留 fetch 错误和状态更新路径。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 97,
+        "value": "加载插件失败，请重试。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…),s(_),l(B.plugins||[])}catch(B){console.error(\"Failed to fetch plugins:\",B),m(\"Failed to load plugins. Please try again.\")}finally{h(!1)}},[t,e]);ot(()=>{v()},[v]);let V=B=>{A(_=>{let Z=new Set(_);return Z.add(B),Z})},C=…",
+        "contextsByModule": {
+          "out_main": [
+            "];e&&(_=(await e()).plugins||[]),s(_),l(B.plugins||[])}catch(B){console.error(\"Failed to fetch plugins:\",B),m(\"Failed to load plugins. Please try again.\")}finally{h(!1)}},[t,e]);ot(()=>{v()},[v]);let V=B=>{A(_=>{let Z=new Set(_);return Z.add(B),Z})},C=B=>{A(_=>{let Z=new Set(_);return Z.delete(B),Z})},"
+          ],
+          "jetski_main": [
+            "];e&&(D=(await e()).plugins||[]),s(D),l(Z.plugins||[])}catch(Z){console.error(\"Failed to fetch plugins:\",Z),p(\"Failed to load plugins. Please try again.\")}finally{h(!1)}},[t,e]);ze(()=>{F()},[F]);let S=Z=>{y(D=>{let U=new Set(D);return U.add(Z),U})},C=Z=>{y(D=>{let U=new Set(D);return U.delete(Z),U})},"
+          ],
+          "workbench": [
+            "];t&&(D=(await t()).plugins||[]),o(D),l(T.plugins||[])}catch(T){console.error(\"Failed to fetch plugins:\",T),f(\"Failed to load plugins. Please try again.\")}finally{u(!1)}},[e,t]);yt(()=>{b()},[b]);let y=T=>{m(D=>{let V=new Set(D);return V.add(T),V})},C=T=>{m(D=>{let V=new Set(D);return V.delete(T),V})},"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…),s(_),l(B.plugins||[])}catch(B){console.error(\"Failed to fetch plugins:\",B),m(\"Failed to load plugins. Please try again.\")}finally{h(!1)}},[t,e]);ot(()=>{v()},[v]);let V=B=>{A(_=>{let Z=new Set(_);return Z.add(B),Z})},C=…"
+          ],
+          "jetski_main": [
+            "…),s(D),l(Z.plugins||[])}catch(Z){console.error(\"Failed to fetch plugins:\",Z),p(\"Failed to load plugins. Please try again.\")}finally{h(!1)}},[t,e]);ze(()=>{F()},[F]);let S=Z=>{y(D=>{let U=new Set(D);return U.add(Z),U})},C=…"
+          ],
+          "workbench": [
+            "…),o(D),l(T.plugins||[])}catch(T){console.error(\"Failed to fetch plugins:\",T),f(\"Failed to load plugins. Please try again.\")}finally{u(!1)}},[e,t]);yt(()=>{b()},[b]);let y=T=>{m(D=>{let V=new Set(D);return V.add(T),V})},C=…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 30,
+      "source": "Failed to resolve permissions. Please try again.",
+      "reusableTranslation": "解析权限失败，请重试。",
+      "translationPairVerified": true,
+      "category": "权限错误",
+      "seamDescription": "权限解析失败 catch 中写入表单错误状态。",
+      "seamFit": "error_state",
+      "implementationBoundary": "短语可直接借；不改变权限解析或保存逻辑。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 99,
+        "value": "解析权限失败，请重试。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…issions?.accessGrants??[]),m(\"confirm\")}catch(J){h(ti.SIDECAR_SAVE_FAILED,J),U(\"Failed to resolve permissions. Please try again.\")}finally{T(!1)}},[s,t.sidecarId,t.config,h]);ot(()=>{if(e&&!k.current){V([]),N([]),U(null),T(!1),_…",
+        "contextsByModule": {
+          "out_main": [
+            "rkspaceUris??[]),N(j?.agentPermissions?.accessGrants??[]),m(\"confirm\")}catch(J){h(ti.SIDECAR_SAVE_FAILED,J),U(\"Failed to resolve permissions. Please try again.\")}finally{T(!1)}},[s,t.sidecarId,t.config,h]);ot(()=>{if(e&&!k.current){V([]),N([]),U(null),T(!1),_(!1);let M={},J=t.userConfig?.argumentValues??{};fo"
+          ],
+          "jetski_main": [
+            "rkspaceUris??[]),N(j?.agentPermissions?.accessGrants??[]),p(\"confirm\")}catch(J){h(On.SIDECAR_SAVE_FAILED,J),k(\"Failed to resolve permissions. Please try again.\")}finally{T(!1)}},[s,t.sidecarId,t.config,h]);ze(()=>{if(e&&!G.current){S([]),N([]),k(null),T(!1),D(!1);let M={},J=t.userConfig?.argumentValues??{};fo"
+          ],
+          "workbench": [
+            "rkspaceUris??[]),_(J?.agentPermissions?.accessGrants??[]),f(\"confirm\")}catch(Y){u(po.SIDECAR_SAVE_FAILED,Y),k(\"Failed to resolve permissions. Please try again.\")}finally{F(!1)}},[o,e.sidecarId,e.config,u]);yt(()=>{if(t&&!B.current){y([]),_([]),k(null),F(!1),D(!1);let Z={},Y=e.userConfig?.argumentValues??{};fo"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…issions?.accessGrants??[]),m(\"confirm\")}catch(J){h(ti.SIDECAR_SAVE_FAILED,J),U(\"Failed to resolve permissions. Please try again.\")}finally{T(!1)}},[s,t.sidecarId,t.config,h]);ot(()=>{if(e&&!k.current){V([]),N([]),U(null),T(!1),_…"
+          ],
+          "jetski_main": [
+            "…issions?.accessGrants??[]),p(\"confirm\")}catch(J){h(On.SIDECAR_SAVE_FAILED,J),k(\"Failed to resolve permissions. Please try again.\")}finally{T(!1)}},[s,t.sidecarId,t.config,h]);ze(()=>{if(e&&!G.current){S([]),N([]),k(null),T(!1),D…"
+          ],
+          "workbench": [
+            "…issions?.accessGrants??[]),f(\"confirm\")}catch(Y){u(po.SIDECAR_SAVE_FAILED,Y),k(\"Failed to resolve permissions. Please try again.\")}finally{F(!1)}},[o,e.sidecarId,e.config,u]);yt(()=>{if(t&&!B.current){y([]),_([]),k(null),F(!1),D…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 31,
+      "source": "Failed to submit comment. Please try again.",
+      "reusableTranslation": "提交评论失败，请重试。",
+      "translationPairVerified": true,
+      "category": "评论错误",
+      "seamDescription": "提交评论异常 catch 中传入错误状态 setter。",
+      "seamFit": "error_state",
+      "implementationBoundary": "短语可直接借；保留评论提交和异常处理边界。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 100,
+        "value": "提交评论失败，请重试。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…is from closed set of view types\")),XI(o.current),B.current=null,t(!1)}catch{I(\"Failed to submit comment. Please try again.\")}},[U,_,n,Z,t,a]),k=le(H=>{H.shiftKey||(H.preventDefault(),H.stopPropagation(),G())},[G]),L=le((H,…",
+        "contextsByModule": {
+          "out_main": [
+            "\"comment count is safe, screen is from closed set of view types\")),XI(o.current),B.current=null,t(!1)}catch{I(\"Failed to submit comment. Please try again.\")}},[U,_,n,Z,t,a]),k=le(H=>{H.shiftKey||(H.preventDefault(),H.stopPropagation(),G())},[G]),L=le((H,z)=>{GM(z.getEditorState())?(H.preventDefault(),t(!"
+          ],
+          "jetski_main": [
+            "\"comment count is safe, screen is from closed set of view types\")),wC(o.current),Z.current=null,t(!1)}catch{I(\"Failed to submit comment. Please try again.\")}},[k,D,n,U,t,i]),G=ie(K=>{K.shiftKey||(K.preventDefault(),K.stopPropagation(),W())},[W]),w=ie((K,z)=>{hP(z.getEditorState())?(K.preventDefault(),t(!"
+          ],
+          "workbench": [
+            "\"comment count is safe, screen is from closed set of view types\")),Z$(a.current),T.current=null,e(!1)}catch{A(\"Failed to submit comment. Please try again.\")}},[k,D,n,V,e,s]),B=me(z=>{z.shiftKey||(z.preventDefault(),z.stopPropagation(),M())},[M]),P=me((z,$)=>{vZe($.getEditorState())?(z.preventDefault(),e("
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…is from closed set of view types\")),XI(o.current),B.current=null,t(!1)}catch{I(\"Failed to submit comment. Please try again.\")}},[U,_,n,Z,t,a]),k=le(H=>{H.shiftKey||(H.preventDefault(),H.stopPropagation(),G())},[G]),L=le((H,…"
+          ],
+          "jetski_main": [
+            "…is from closed set of view types\")),wC(o.current),Z.current=null,t(!1)}catch{I(\"Failed to submit comment. Please try again.\")}},[k,D,n,U,t,i]),G=ie(K=>{K.shiftKey||(K.preventDefault(),K.stopPropagation(),W())},[W]),w=ie((K,…"
+          ],
+          "workbench": [
+            "…is from closed set of view types\")),Z$(a.current),T.current=null,e(!1)}catch{A(\"Failed to submit comment. Please try again.\")}},[k,D,n,V,e,s]),B=me(z=>{z.shiftKey||(z.preventDefault(),z.stopPropagation(),M())},[M]),P=me((z,…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 32,
+      "source": "Failed to update permissions. Please try again.",
+      "reusableTranslation": "更新权限失败，请重试。",
+      "translationPairVerified": true,
+      "category": "权限错误",
+      "seamDescription": "更新权限失败 catch 中写入确认框错误状态。",
+      "seamFit": "error_state",
+      "implementationBoundary": "短语可直接借；保留权限更新和对话框状态。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 101,
+        "value": "更新权限失败，请重试。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…&await o(t.sidecarId,E),await n?.(),r()}catch(M){h(ti.SIDECAR_SAVE_FAILED,M),U(\"Failed to update permissions. Please try again.\")}finally{_(!1)}};return p(Jh,{isOpen:e,onClose:r,onSubmit:f===\"form\"?O:D,title:f===\"form\"?\"Automat…",
+        "contextsByModule": {
+          "out_main": [
+            "=async()=>{_(!0),U(null);try{o&&await o(t.sidecarId,E),await n?.(),r()}catch(M){h(ti.SIDECAR_SAVE_FAILED,M),U(\"Failed to update permissions. Please try again.\")}finally{_(!1)}};return p(Jh,{isOpen:e,onClose:r,onSubmit:f===\"form\"?O:D,title:f===\"form\"?\"Automation Arguments\":\"Review Permissions\",className:\"w-[6"
+          ],
+          "jetski_main": [
+            "=async()=>{D(!0),k(null);try{o&&await o(t.sidecarId,E),await n?.(),r()}catch(M){h(On.SIDECAR_SAVE_FAILED,M),k(\"Failed to update permissions. Please try again.\")}finally{D(!1)}};return f(Ed,{isOpen:e,onClose:r,onSubmit:m===\"form\"?L:X,title:m===\"form\"?\"Automation Arguments\":\"Review Permissions\",className:\"w-[6"
+          ],
+          "workbench": [
+            "=async()=>{D(!0),k(null);try{a&&await a(e.sidecarId,g),await n?.(),i()}catch(Z){u(po.SIDECAR_SAVE_FAILED,Z),k(\"Failed to update permissions. Please try again.\")}finally{D(!1)}};return E(z0,{isOpen:t,onClose:i,onSubmit:h===\"form\"?G:O,title:h===\"form\"?\"Automation Arguments\":\"Review Permissions\",className:\"w-[6"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…&await o(t.sidecarId,E),await n?.(),r()}catch(M){h(ti.SIDECAR_SAVE_FAILED,M),U(\"Failed to update permissions. Please try again.\")}finally{_(!1)}};return p(Jh,{isOpen:e,onClose:r,onSubmit:f===\"form\"?O:D,title:f===\"form\"?\"Automat…"
+          ],
+          "jetski_main": [
+            "…&await o(t.sidecarId,E),await n?.(),r()}catch(M){h(On.SIDECAR_SAVE_FAILED,M),k(\"Failed to update permissions. Please try again.\")}finally{D(!1)}};return f(Ed,{isOpen:e,onClose:r,onSubmit:m===\"form\"?L:X,title:m===\"form\"?\"Automat…"
+          ],
+          "workbench": [
+            "…&await a(e.sidecarId,g),await n?.(),i()}catch(Z){u(po.SIDECAR_SAVE_FAILED,Z),k(\"Failed to update permissions. Please try again.\")}finally{D(!1)}};return E(z0,{isOpen:t,onClose:i,onSubmit:h===\"form\"?G:O,title:h===\"form\"?\"Automat…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 33,
+      "source": "Command is required",
+      "reusableTranslation": "命令为必填项",
+      "translationPairVerified": true,
+      "category": "工具校验",
+      "seamDescription": "Hook 命令字段校验对象的 command 错误值；另有 alert(\"Command is required\") 路径。",
+      "seamFit": "validation_state",
+      "implementationBoundary": "译文可直接借；审计记录每个主模块余留 2 次，须同时覆盖字段校验和 alert。",
+      "rawCountByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 2,
+        "jetski_main": 2,
+        "workbench": 2,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 6,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 127,
+        "value": "命令为必填项"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…s]=Ne({...e}),[o,l]=Ne({}),d=()=>{let m={};return a.command.trim()||(m.command=\"Command is required\"),a.timeout!==void 0&&(isNaN(a.timeout)||a.timeout<0)&&(m.timeout=\"Must be positive\"),l(m),Object.k…",
+        "contextsByModule": {
+          "out_main": [
+            "r}){let[n,i]=Ne(!e.command),[a,s]=Ne({...e}),[o,l]=Ne({}),d=()=>{let m={};return a.command.trim()||(m.command=\"Command is required\"),a.timeout!==void 0&&(isNaN(a.timeout)||a.timeout<0)&&(m.timeout=\"Must be positive\"),l(m),Object.keys(m).length===0},h=()=>{d()&&(t(a),i(!1))},f=()=>",
+            "d}){let[h,f]=Ne(\"PreToolUse\"),[m,E]=Ne(!1),[A,v]=Ne(\"*\"),[V,C]=Ne(\"\"),[N,I]=Ne(30),T=()=>{if(!V.trim()){alert(\"Command is required\");return}a(e,h,{matcher:A,hooks:[{type:\"command\",command:V,timeout:N}]}),v(\"*\"),C(\"\"),I(30),E(!1)},B=h,_=t[B]&&t[B].length>0;return p(\"div\",{className"
+          ],
+          "jetski_main": [
+            "r}){let[n,a]=ve(!e.command),[i,s]=ve({...e}),[o,l]=ve({}),d=()=>{let p={};return i.command.trim()||(p.command=\"Command is required\"),i.timeout!==void 0&&(isNaN(i.timeout)||i.timeout<0)&&(p.timeout=\"Must be positive\"),l(p),Object.keys(p).length===0},h=()=>{d()&&(t(i),a(!1))},m=()=>",
+            "d}){let[h,m]=ve(\"PreToolUse\"),[p,E]=ve(!1),[y,F]=ve(\"*\"),[S,C]=ve(\"\"),[N,I]=ve(30),T=()=>{if(!S.trim()){alert(\"Command is required\");return}i(e,h,{matcher:y,hooks:[{type:\"command\",command:S,timeout:N}]}),F(\"*\"),C(\"\"),I(30),E(!1)},Z=h,D=t[Z]&&t[Z].length>0;return f(\"div\",{className"
+          ],
+          "workbench": [
+            "i}){let[n,r]=We(!t.command),[s,o]=We({...t}),[a,l]=We({}),d=()=>{let f={};return s.command.trim()||(f.command=\"Command is required\"),s.timeout!==void 0&&(isNaN(s.timeout)||s.timeout<0)&&(f.timeout=\"Must be positive\"),l(f),Object.keys(f).length===0},u=()=>{d()&&(e(s),r(!1))},h=()=>",
+            "d}){let[u,h]=We(\"PreToolUse\"),[f,g]=We(!1),[m,b]=We(\"*\"),[y,C]=We(\"\"),[_,A]=We(30),F=()=>{if(!y.trim()){alert(\"Command is required\");return}s(t,u,{matcher:m,hooks:[{type:\"command\",command:y,timeout:_}]}),b(\"*\"),C(\"\"),A(30),g(!1)},T=u,D=e[T]&&e[T].length>0;return E(\"div\",{className"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…s]=Ne({...e}),[o,l]=Ne({}),d=()=>{let m={};return a.command.trim()||(m.command=\"Command is required\"),a.timeout!==void 0&&(isNaN(a.timeout)||a.timeout<0)&&(m.timeout=\"Must be positive\"),l(m),Object.k…",
+            "…m,E]=Ne(!1),[A,v]=Ne(\"*\"),[V,C]=Ne(\"\"),[N,I]=Ne(30),T=()=>{if(!V.trim()){alert(\"Command is required\");return}a(e,h,{matcher:A,hooks:[{type:\"command\",command:V,timeout:N}]}),v(\"*\"),C(\"\"),I(30),E(!1)},…"
+          ],
+          "jetski_main": [
+            "…s]=ve({...e}),[o,l]=ve({}),d=()=>{let p={};return i.command.trim()||(p.command=\"Command is required\"),i.timeout!==void 0&&(isNaN(i.timeout)||i.timeout<0)&&(p.timeout=\"Must be positive\"),l(p),Object.k…",
+            "…p,E]=ve(!1),[y,F]=ve(\"*\"),[S,C]=ve(\"\"),[N,I]=ve(30),T=()=>{if(!S.trim()){alert(\"Command is required\");return}i(e,h,{matcher:y,hooks:[{type:\"command\",command:S,timeout:N}]}),F(\"*\"),C(\"\"),I(30),E(!1)},…"
+          ],
+          "workbench": [
+            "…o]=We({...t}),[a,l]=We({}),d=()=>{let f={};return s.command.trim()||(f.command=\"Command is required\"),s.timeout!==void 0&&(isNaN(s.timeout)||s.timeout<0)&&(f.timeout=\"Must be positive\"),l(f),Object.k…",
+            "…f,g]=We(!1),[m,b]=We(\"*\"),[y,C]=We(\"\"),[_,A]=We(30),F=()=>{if(!y.trim()){alert(\"Command is required\");return}s(t,u,{matcher:m,hooks:[{type:\"command\",command:y,timeout:_}]}),b(\"*\"),C(\"\"),A(30),g(!1)},…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 34,
+      "source": "Configuration saved successfully!",
+      "reusableTranslation": "配置保存成功！",
+      "translationPairVerified": true,
+      "category": "工具/保存反馈",
+      "seamDescription": "保存 hooks.json 成功后的 alert(...) 文案。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定 alert 字符串。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 128,
+        "value": "配置保存成功！"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…extEncoder().encode(L);await A({uri:v,content:W,overwrite:!0}),await V(),alert(\"Configuration saved successfully!\")}catch(L){h(\"Failed to save hooks.json: \"+L),console.error(\"Failed to write hooks.json:\",L)}finall…",
+        "contextsByModule": {
+          "out_main": [
+            "SON.stringify(t,null,2),W=new TextEncoder().encode(L);await A({uri:v,content:W,overwrite:!0}),await V(),alert(\"Configuration saved successfully!\")}catch(L){h(\"Failed to save hooks.json: \"+L),console.error(\"Failed to write hooks.json:\",L)}finally{l(!1)}}},[v,A,V,t]),N=L=>{r(W=>{let O=W[L],D=O.en"
+          ],
+          "jetski_main": [
+            "SON.stringify(t,null,2),_=new TextEncoder().encode(w);await y({uri:F,content:_,overwrite:!0}),await S(),alert(\"Configuration saved successfully!\")}catch(w){h(\"Failed to save hooks.json: \"+w),console.error(\"Failed to write hooks.json:\",w)}finally{l(!1)}}},[F,y,S,t]),N=w=>{r(_=>{let L=_[w],X=L.en"
+          ],
+          "workbench": [
+            "SON.stringify(e,null,2),U=new TextEncoder().encode(P);await m({uri:b,content:U,overwrite:!0}),await y(),alert(\"Configuration saved successfully!\")}catch(P){u(\"Failed to save hooks.json: \"+P),console.error(\"Failed to write hooks.json:\",P)}finally{l(!1)}}},[b,m,y,e]),_=P=>{i(U=>{let G=U[P],O=G.en"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…extEncoder().encode(L);await A({uri:v,content:W,overwrite:!0}),await V(),alert(\"Configuration saved successfully!\")}catch(L){h(\"Failed to save hooks.json: \"+L),console.error(\"Failed to write hooks.json:\",L)}finall…"
+          ],
+          "jetski_main": [
+            "…extEncoder().encode(w);await y({uri:F,content:_,overwrite:!0}),await S(),alert(\"Configuration saved successfully!\")}catch(w){h(\"Failed to save hooks.json: \"+w),console.error(\"Failed to write hooks.json:\",w)}finall…"
+          ],
+          "workbench": [
+            "…extEncoder().encode(P);await m({uri:b,content:U,overwrite:!0}),await y(),alert(\"Configuration saved successfully!\")}catch(P){u(\"Failed to save hooks.json: \"+P),console.error(\"Failed to write hooks.json:\",P)}finall…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 35,
+      "source": "Hook with this name already exists",
+      "reusableTranslation": "已存在同名 Hook",
+      "translationPairVerified": true,
+      "category": "工具/校验反馈",
+      "seamDescription": "重复 Hook 名称校验中的 alert(...)。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定 alert 字符串；Hook 是产品术语，沿用词典译文。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 129,
+        "value": "已存在同名 Hook"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…!==!1;return{...W,[L]:{...O,enabled:!D}}})},I=()=>{if(n.trim()){if(t[n]){alert(\"Hook with this name already exists\");return}r(L=>({...L,[n]:{enabled:!0}})),i(\"\"),s(!1)}},T=L=>{window.confirm(`Are you sure you want …",
+        "contextsByModule": {
+          "out_main": [
+            "=>{r(W=>{let O=W[L],D=O.enabled!==!1;return{...W,[L]:{...O,enabled:!D}}})},I=()=>{if(n.trim()){if(t[n]){alert(\"Hook with this name already exists\");return}r(L=>({...L,[n]:{enabled:!0}})),i(\"\"),s(!1)}},T=L=>{window.confirm(`Are you sure you want to delete the hook \"${L}\"?`)&&r(W=>{let O={...W};re"
+          ],
+          "jetski_main": [
+            "=>{r(_=>{let L=_[w],X=L.enabled!==!1;return{..._,[w]:{...L,enabled:!X}}})},I=()=>{if(n.trim()){if(t[n]){alert(\"Hook with this name already exists\");return}r(w=>({...w,[n]:{enabled:!0}})),a(\"\"),s(!1)}},T=w=>{window.confirm(`Are you sure you want to delete the hook \"${w}\"?`)&&r(_=>{let L={..._};re"
+          ],
+          "workbench": [
+            "=>{i(U=>{let G=U[P],O=G.enabled!==!1;return{...U,[P]:{...G,enabled:!O}}})},A=()=>{if(n.trim()){if(e[n]){alert(\"Hook with this name already exists\");return}i(P=>({...P,[n]:{enabled:!0}})),r(\"\"),o(!1)}},F=P=>{window.confirm(`Are you sure you want to delete the hook \"${P}\"?`)&&i(U=>{let G={...U};re"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…!==!1;return{...W,[L]:{...O,enabled:!D}}})},I=()=>{if(n.trim()){if(t[n]){alert(\"Hook with this name already exists\");return}r(L=>({...L,[n]:{enabled:!0}})),i(\"\"),s(!1)}},T=L=>{window.confirm(`Are you sure you want …"
+          ],
+          "jetski_main": [
+            "…!==!1;return{..._,[w]:{...L,enabled:!X}}})},I=()=>{if(n.trim()){if(t[n]){alert(\"Hook with this name already exists\");return}r(w=>({...w,[n]:{enabled:!0}})),a(\"\"),s(!1)}},T=w=>{window.confirm(`Are you sure you want …"
+          ],
+          "workbench": [
+            "…!==!1;return{...U,[P]:{...G,enabled:!O}}})},A=()=>{if(n.trim()){if(e[n]){alert(\"Hook with this name already exists\");return}i(P=>({...P,[n]:{enabled:!0}})),r(\"\"),o(!1)}},F=P=>{window.confirm(`Are you sure you want …"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 36,
+      "source": "Are you sure you want to delete this hook card?",
+      "reusableTranslation": "确定要删除此 Hook 卡片吗？",
+      "translationPairVerified": true,
+      "category": "工具/确认框",
+      "seamDescription": "删除 Hook 卡片前的 window.confirm(...)。",
+      "seamFit": "direct_literal",
+      "implementationBoundary": "固定确认文案；不要复制邻近含变量的 Hook 名称确认逻辑。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 131,
+        "value": "确定要删除此 Hook 卡片吗？"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…]=M,H[O]={...H[O],hooks:z},j[Q]=H,{...J,[L]:j}})},k=(L,W,O,D)=>{window.confirm(\"Are you sure you want to delete this hook card?\")&&r(M=>{let J={...M[L]},j=W,Q=[...J[j]],H=[...Q[O].hooks];return H.splice(D,1),Q[O]={...Q[O],hooks…",
+        "contextsByModule": {
+          "out_main": [
+            "]],z=[...H[O].hooks];return z[D]=M,H[O]={...H[O],hooks:z},j[Q]=H,{...J,[L]:j}})},k=(L,W,O,D)=>{window.confirm(\"Are you sure you want to delete this hook card?\")&&r(M=>{let J={...M[L]},j=W,Q=[...J[j]],H=[...Q[O].hooks];return H.splice(D,1),Q[O]={...Q[O],hooks:H},J[j]=Q,{...M,[L]:J}})};return f?p(\"div\",{classN"
+          ],
+          "jetski_main": [
+            "]],z=[...K[L].hooks];return z[X]=M,K[L]={...K[L],hooks:z},j[Q]=K,{...J,[w]:j}})},G=(w,_,L,X)=>{window.confirm(\"Are you sure you want to delete this hook card?\")&&r(M=>{let J={...M[w]},j=_,Q=[...J[j]],K=[...Q[L].hooks];return K.splice(X,1),Q[L]={...Q[L],hooks:K},J[j]=Q,{...M,[w]:J}})};return m?f(\"div\",{classN"
+          ],
+          "workbench": [
+            "]],$=[...z[G].hooks];return $[O]=Z,z[G]={...z[G],hooks:$},J[j]=z,{...Y,[P]:J}})},B=(P,U,G,O)=>{window.confirm(\"Are you sure you want to delete this hook card?\")&&i(Z=>{let Y={...Z[P]},J=U,j=[...Y[J]],z=[...j[G].hooks];return z.splice(O,1),j[G]={...j[G],hooks:z},Y[J]=j,{...Z,[P]:Y}})};return h?E(\"div\",{classN"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…]=M,H[O]={...H[O],hooks:z},j[Q]=H,{...J,[L]:j}})},k=(L,W,O,D)=>{window.confirm(\"Are you sure you want to delete this hook card?\")&&r(M=>{let J={...M[L]},j=W,Q=[...J[j]],H=[...Q[O].hooks];return H.splice(D,1),Q[O]={...Q[O],hooks…"
+          ],
+          "jetski_main": [
+            "…]=M,K[L]={...K[L],hooks:z},j[Q]=K,{...J,[w]:j}})},G=(w,_,L,X)=>{window.confirm(\"Are you sure you want to delete this hook card?\")&&r(M=>{let J={...M[w]},j=_,Q=[...J[j]],K=[...Q[L].hooks];return K.splice(X,1),Q[L]={...Q[L],hooks…"
+          ],
+          "workbench": [
+            "…]=Z,z[G]={...z[G],hooks:$},J[j]=z,{...Y,[P]:J}})},B=(P,U,G,O)=>{window.confirm(\"Are you sure you want to delete this hook card?\")&&i(Z=>{let Y={...Z[P]},J=U,j=[...Y[J]],z=[...j[G].hooks];return z.splice(O,1),j[G]={...j[G],hooks…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 37,
+      "source": "Agent execution failed.",
+      "reusableTranslation": "智能体执行失败。",
+      "translationPairVerified": true,
+      "category": "会话错误通知",
+      "seamDescription": "会话结束状态分支调用 notifier aR(...) / 同族通知入口。",
+      "seamFit": "notification_call",
+      "implementationBoundary": "译文可直接借；只迁移提示文案，通知触发条件需按当前目标实现适配。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 86,
+        "value": "智能体执行失败。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…&G.current){if(Z)aR(\"User cancelled agent execution.\");else if(_===iM.ERROR)aR(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(re=>{if(re.step.case!==\"plannerResponse\")return!1;let se=r…",
+        "contextsByModule": {
+          "out_main": [
+            "==po.IDLE&&U.current!==po.IDLE&&G.current){if(Z)aR(\"User cancelled agent execution.\");else if(_===iM.ERROR)aR(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(re=>{if(re.step.case!==\"plannerResponse\")return!1;let se=re.step.value;return!!(se.modifiedResponse||se.respo"
+          ],
+          "jetski_main": [
+            "==qi.IDLE&&k.current!==qi.IDLE&&W.current){if(U)kp(\"User cancelled agent execution.\");else if(D===Qx.ERROR)kp(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(q=>{if(q.step.case!==\"plannerResponse\")return!1;let ne=q.step.value;return!!(ne.modifiedResponse||ne.response"
+          ],
+          "workbench": [
+            "=yc.IDLE&&k.current!==yc.IDLE&&M.current){if(V)k3(\"User cancelled agent execution.\");else if(D===J2e.ERROR)k3(\"Agent execution failed.\");else if(t.isLatest){let $=t.steps.find(ne=>{if(ne.step.case!==\"plannerResponse\")return!1;let ue=ne.step.value;return!!(ue.modifiedResponse||ue.respo"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…&G.current){if(Z)aR(\"User cancelled agent execution.\");else if(_===iM.ERROR)aR(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(re=>{if(re.step.case!==\"plannerResponse\")return!1;let se=r…"
+          ],
+          "jetski_main": [
+            "…&W.current){if(U)kp(\"User cancelled agent execution.\");else if(D===Qx.ERROR)kp(\"Agent execution failed.\");else if(e.isLatest){let z=e.steps.find(q=>{if(q.step.case!==\"plannerResponse\")return!1;let ne=q.s…"
+          ],
+          "workbench": [
+            "…M.current){if(V)k3(\"User cancelled agent execution.\");else if(D===J2e.ERROR)k3(\"Agent execution failed.\");else if(t.isLatest){let $=t.steps.find(ne=>{if(ne.step.case!==\"plannerResponse\")return!1;let ue=n…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    },
+    {
+      "id": 38,
+      "source": "Agent encountered an internal error.",
+      "reusableTranslation": "智能体遇到内部错误。",
+      "translationPairVerified": true,
+      "category": "会话错误详情",
+      "seamDescription": "错误条目 span.children 的空详情 fallback：I || \"...\"。",
+      "seamFit": "state_branch",
+      "implementationBoundary": "译文可直接借；保留服务端错误详情优先，只有缺失时才显示 fallback。",
+      "rawCountByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "remainingByModule": {
+        "out_main": 1,
+        "jetski_main": 1,
+        "workbench": 1,
+        "antigravity_extension": 0
+      },
+      "totalRemaining": 3,
+      "donorDictionary": {
+        "repo": "antigravity2-cn",
+        "file": "dicts/common.06-diagnostics-errors.json",
+        "line": 84,
+        "value": "智能体遇到内部错误。"
+      },
+      "sourceSeam": {
+        "representativeModule": "out_main",
+        "representativeContext": "…oke-red-600\"}),p(\"span\",{className:\"overflow-hidden text-ellipsis\",children:I||\"Agent encountered an internal error.\"})]})},\"error\"))}return V.length===0?null:p(\"div\",{className:\"flex flex-col gap-1\",children:V})},aL…",
+        "contextsByModule": {
+          "out_main": [
+            " w-4 flex-none fill-red-200 stroke-red-600\"}),p(\"span\",{className:\"overflow-hidden text-ellipsis\",children:I||\"Agent encountered an internal error.\"})]})},\"error\"))}return V.length===0?null:p(\"div\",{className:\"flex flex-col gap-1\",children:V})},aLa=(e,t,r)=>{let n=e.toolCall,i=n?.argumentsJson?zYe"
+          ],
+          "jetski_main": [
+            " w-4 flex-none fill-red-200 stroke-red-600\"}),f(\"span\",{className:\"overflow-hidden text-ellipsis\",children:I||\"Agent encountered an internal error.\"})]})},\"error\"))}return S.length===0?null:f(\"div\",{className:\"flex flex-col gap-1\",children:S})},XRs=(e,t,r)=>{let n=e.toolCall,a=n?.argumentsJson?E5e"
+          ],
+          "workbench": [
+            " w-4 flex-none fill-red-200 stroke-red-600\"}),E(\"span\",{className:\"overflow-hidden text-ellipsis\",children:A||\"Agent encountered an internal error.\"})]})},\"error\"))}return y.length===0?null:E(\"div\",{className:\"flex flex-col gap-1\",children:y})},cVu=(t,e,i)=>{let n=t.toolCall,r=n?.argumentsJson?oKt"
+          ]
+        },
+        "contextSnippetsByModule": {
+          "out_main": [
+            "…oke-red-600\"}),p(\"span\",{className:\"overflow-hidden text-ellipsis\",children:I||\"Agent encountered an internal error.\"})]})},\"error\"))}return V.length===0?null:p(\"div\",{className:\"flex flex-col gap-1\",children:V})},aL…"
+          ],
+          "jetski_main": [
+            "…oke-red-600\"}),f(\"span\",{className:\"overflow-hidden text-ellipsis\",children:I||\"Agent encountered an internal error.\"})]})},\"error\"))}return S.length===0?null:f(\"div\",{className:\"flex flex-col gap-1\",children:S})},XR…"
+          ],
+          "workbench": [
+            "…oke-red-600\"}),E(\"span\",{className:\"overflow-hidden text-ellipsis\",children:A||\"Agent encountered an internal error.\"})]})},\"error\"))}return y.length===0?null:E(\"div\",{className:\"flex flex-col gap-1\",children:y})},cV…"
+          ]
+        }
+      },
+      "evidence": {
+        "recordStatus": "residual",
+        "fromCandidateReport": "T01 临时候选扫描（历史审计证据）",
+        "uiOperated": false,
+        "claim": "源码 literal residual with a UI-shaped seam; actual rendered UI and reachability not tested"
+      }
+    }
+  ]
+}
