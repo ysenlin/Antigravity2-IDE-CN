@@ -107,6 +107,15 @@ const NLS_TRANSLATIONS = new Map([
     ['{0} - Working...', '{0} - 正在处理...'],
     ['Send Terminal to Chat', '将终端内容发送到智能体'],
     ['Code with Agent', '与智能体编写代码'],
+    ['Chat: {0}', '会话：{0}'],
+    ['Untitled Chat', '未命名会话'],
+    ['New chat response.', '收到新的会话回复。'],
+    ['Approval needed to continue.', '需要批准才能继续。'],
+    ['Task "{0}" finished in {1}.', '任务“{0}”已完成，耗时 {1}。'],
+    ['Task finished in {0}.', '任务已完成，耗时 {0}。'],
+    ['{0}m {1}s', '{0} 分 {1} 秒'],
+    ['{0}m', '{0} 分'],
+    ['{0}s', '{0} 秒'],
     ['Controls whether a chat session should present the user with an OS notification when a response is received while the window is not in focus. This includes a window badge as well as notification toast.', '控制窗口未聚焦时，会话收到回复是否向用户显示操作系统通知。包括窗口徽标和通知横幅。'],
     ['Controls the minimum task runtime in milliseconds before showing an OS notification when the task finishes while the window is not in focus. Set to -1 to disable notifications. Set to 0 to always show notifications. This includes a window badge as well as notification toast.', '控制窗口未聚焦时，任务完成后显示操作系统通知所需的最短任务运行时间（毫秒）。设为 -1 禁用通知；设为 0 始终显示通知。包括窗口徽标和通知横幅。'],
 ]);
@@ -148,6 +157,23 @@ const ACTIVE_LANGUAGE_PACK_PATCHES = {
     },
     'vs/workbench/contrib/chat/browser/chat.contribution': {
         'chat.notifyWindowOnResponseReceived': '控制窗口未聚焦时，会话收到回复是否向用户显示操作系统通知。包括窗口徽标和通知横幅。',
+    },
+    'vs/workbench/contrib/chat/browser/chatAccessibilityService': {
+        chatTitle: '会话：{0}',
+        'chat.untitledChat': '未命名会话',
+        notificationDetail: '收到新的会话回复。',
+    },
+    'vs/workbench/contrib/chat/browser/chatContentParts/chatConfirmationWidget': {
+        chatTitle: '会话：{0}',
+        'chat.untitledChat': '未命名会话',
+        notificationDetail: '需要批准才能继续。',
+    },
+    'vs/workbench/contrib/tasks/browser/abstractTaskService': {
+        'task.longRunningTaskCompletedWithLabel': '任务“{0}”已完成，耗时 {1}。',
+        'task.longRunningTaskCompleted': '任务已完成，耗时 {0}。',
+        'task.longRunningTaskDurationMinutesSeconds': '{0} 分 {1} 秒',
+        'task.longRunningTaskDurationMinutes': '{0} 分',
+        'task.longRunningTaskDurationSeconds': '{0} 秒',
     },
     'vs/workbench/contrib/tasks/browser/task.contribution': {
         'task.NotifyWindowOnTaskCompletion': '控制窗口未聚焦时，任务完成后显示操作系统通知所需的最短任务运行时间（毫秒）。设为 -1 禁用通知；设为 0 始终显示通知。包括窗口徽标和通知横幅。',

@@ -798,5 +798,21 @@
     [
         "title:\"App Settings\"",
         "title:\"应用设置\""
+    ],
+    [
+        "children:e.tagTitle",
+        "children:_agZhModelText(e.tagTitle)"
+    ],
+    [
+        "children:e.tagDescription",
+        "children:_agZhModelText(e.tagDescription)"
+    ],
+    [
+        "className:Qt(\"max-w-[240px] whitespace-normal\",r),children:e",
+        "className:Qt(\"max-w-[240px] whitespace-normal\",r),children:_agZhModelText(e)"
+    ],
+    [
+        "AQe=e=>{let t=sOo(e);if(t.endsWith(\"second\")||t.endsWith(\"seconds\"))return\"now\";let r={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,i]of Object.entries(r))if(t.endsWith(` ${n}s`)||t.endsWith(` ${n}`))return t.replace(new RegExp(`\\\\s*${n}s?$`),i);return t}",
+    "AQe=e=>{let _agZhRecentTimeText=e=>{if(typeof e!==\"string\")return e;if(e===\"now\")return\"刚刚\";let t=e.match(/^(\\d+)(mo|m|h|d|w|y)$/);if(!t)return e;let r={m:\"分钟\",h:\"小时\",d:\"天\",w:\"周\",mo:\"个月\",y:\"年\"};return t[1]+\" \"+r[t[2]]+\"前\"};return _agZhRecentTimeText((()=>{let t=sOo(e);if(t.endsWith(\"second\")||t.endsWith(\"seconds\"))return\"now\";let r={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,i]of Object.entries(r))if(t.endsWith(` ${n}s`)||t.endsWith(` ${n}`))return t.replace(new RegExp(`\\\\s*${n}s?$`),i);return t})())}"
     ]
 ]

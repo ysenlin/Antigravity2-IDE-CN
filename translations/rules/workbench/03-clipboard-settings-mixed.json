@@ -878,5 +878,17 @@
     [
         "children:\"global settings\"",
         "children:\"全局设置\""
+    ],
+    [
+        "className:yi(\"max-w-[240px] whitespace-normal\",i),children:t",
+        "className:yi(\"max-w-[240px] whitespace-normal\",i),children:_agZhModelText(t)"
+    ],
+    [
+        "r.length>0&&l.push({label:\"Current\",cascadeIds:r})",
+        "r.length>0&&l.push({label:\"当前会话\",cascadeIds:r})"
+    ],
+    [
+        "bzt=t=>{let e=Syu(t);if(e.endsWith(\"second\")||e.endsWith(\"seconds\"))return\"now\";let i={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,r]of Object.entries(i))if(e.endsWith(` ${n}s`)||e.endsWith(` ${n}`))return e.replace(new RegExp(`\\\\s*${n}s?$`),r);return e}",
+        "_agZhRecentTimeText=e=>{if(typeof e!==\"string\")return e;if(e===\"now\")return\"刚刚\";let t=e.match(/^(\\d+)(mo|m|h|d|w|y)$/);if(!t)return e;let r={m:\"分钟\",h:\"小时\",d:\"天\",w:\"周\",mo:\"个月\",y:\"年\"};return t[1]+\" \"+r[t[2]]+\"前\"},bzt=t=>_agZhRecentTimeText((()=>{let e=Syu(t);if(e.endsWith(\"second\")||e.endsWith(\"seconds\"))return\"now\";let i={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,r]of Object.entries(i))if(e.endsWith(` ${n}s`)||e.endsWith(` ${n}`))return e.replace(new RegExp(`\\\\s*${n}s?$`),r);return e})())"
     ]
 ]

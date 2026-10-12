@@ -668,10 +668,261 @@ for (const [relative, content] of Object.entries(result.files)) {
             )
             self.assertEqual(json.loads(result.stdout), expected, module)
 
+    def test_model_menu_notice_render_seams_use_exact_known_text_helper(self):
+        outputs = self.production_candidates()
+        render_seams = {
+            "out_main": (
+                ("children:_agZhModelText(e.tagTitle)", 2),
+                ("children:_agZhModelText(e.tagDescription)", 1),
+                (
+                    'className:Qt("max-w-[240px] whitespace-normal",r),'
+                    "children:_agZhModelText(e)",
+                    1,
+                ),
+            ),
+            "jetski_main": (
+                ("children:_agZhModelText(e.tagTitle)", 2),
+                ("children:_agZhModelText(e.tagDescription)", 1),
+                (
+                    'className:Lt("max-w-[240px] whitespace-normal",r),'
+                    "children:_agZhModelText(e)",
+                    1,
+                ),
+            ),
+            "workbench": (
+                ("children:_agZhModelText(t.tagTitle)", 2),
+                ("children:_agZhModelText(t.tagDescription)", 1),
+                (
+                    'className:yi("max-w-[240px] whitespace-normal",i),'
+                    "children:_agZhModelText(t)",
+                    1,
+                ),
+            ),
+        }
+        known_description = (
+            "Within each group, models share a weekly limit. Quota is consumed "
+            "proportionally to the cost of the tokens. Thus, limits will last "
+            "longer with shorter tasks or using more cost-effective models. "
+            "Your weekly limit is tied directly to your individual tier."
+        )
+        known_model_warning = (
+            "Use Gemini 3.8 Flash! As a newer model, it delivers more intelligence "
+            "at 2x the speed for 70% less cost than Gemini 3.1 Pro."
+        )
+        unknown_model_warning = (
+            "Use Gemini 3.9 Flash! As a newer model, it delivers more intelligence "
+            "at 2x the speed for 70% less cost than Gemini 3.1 Pro."
+        )
+        samples = [
+            "Leaving Soon",
+            "Notice",
+            "Leaving Soon for gemini-next",
+            "Notice: service-specific details",
+            known_description,
+            known_model_warning,
+            known_model_warning + " Updated model terms.",
+            unknown_model_warning,
+            known_description + " Updated service wording.",
+            "gemini-3.1-pro",
+            "https://example.test/model?notice=Notice",
+            {"modelId": "unknown-model", "description": "Notice"},
+            None,
+        ]
+        expected = [
+            "即将下线",
+            "提示",
+            "Leaving Soon for gemini-next",
+            "Notice: service-specific details",
+            "在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。您的周配额与个人套餐等级直接关联。",
+            "推荐使用 Gemini 3.8 Flash！作为更新的模型，相比 Gemini 3.1 Pro，它更智能，速度提升至 2 倍，成本降低 70%。",
+            known_model_warning + " Updated model terms.",
+            unknown_model_warning,
+            known_description + " Updated service wording.",
+            "gemini-3.1-pro",
+            "https://example.test/model?notice=Notice",
+            {"modelId": "unknown-model", "description": "Notice"},
+            None,
+        ]
 
+        for module, fragments in render_seams.items():
+            candidate = outputs[module]
+            for fragment, count in fragments:
+                with self.subTest(module=module, fragment=fragment):
+                    self.assertEqual(candidate.count(fragment), count)
+            helper_start = candidate.index("function _agZhModelText(e){")
+            helper_end = candidate.index("}function ", helper_start) + 1
+            script = (
+                f"{candidate[helper_start:helper_end]};"
+                f"console.log(JSON.stringify({json.dumps(samples, ensure_ascii=False)}"
+                ".map(_agZhModelText)))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
 
+    def test_out_main_recent_time_formatter_initializes_in_strict_esm_context(self):
+        source, target = next(
+            pair for pair in self.rules["out_main"] if "_agZhRecentTimeText" in pair[1]
+        )
+        self.assertEqual(self.raw["out_main"].count(source), 1)
+        self.assertEqual(self.production_candidates()["out_main"].count(target), 1)
+        script = (
+            "let AQe;let calls=0;const sOo=value=>{calls++;return value;};"
+            f"function initialize(){{{target};}}initialize();"
+            'console.log(JSON.stringify({outputs:["2 minutes","0 seconds",'
+            '"2 hours","about 2 hours"].map(AQe),calls,'
+            'leaked:Object.hasOwn(globalThis,"_agZhRecentTimeText")}));'
+        )
+        result = subprocess.run(
+            ["node", "--input-type=module", "-e", script],
+            check=False,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            json.loads(result.stdout),
+            {
+                "outputs": ["2 分钟前", "刚刚", "2 小时前", "about 2h"],
+                "calls": 4,
+                "leaked": False,
+            },
+        )
 
+    def test_welcome_recent_items_translate_only_exact_relative_time_labels(self):
+        outputs = self.production_candidates()
+        workbench = outputs["workbench"]
+        self.assertEqual(workbench.count("k5u=({cascadeId:t,onClick:e})=>"), 1)
+        self.assertIn(
+            "h=a?.lastModifiedTime?bzt(new Date(kb(a.lastModifiedTime))):void 0",
+            workbench,
+        )
+        self.assertIn(
+            'className:"text-nowrap overflow-hidden text-left text-sm text-foreground opacity-60 flex-none",children:h',
+            workbench,
+        )
+        self.assertIn('title:a.summary', workbench)
 
+        samples = [
+            "now",
+            "1m",
+            "21m",
+            "2h",
+            "3d",
+            "4w",
+            "2mo",
+            "1y",
+            "21mx",
+            "now (UTC)",
+            "about 2h",
+            {"time": "21m"},
+            None,
+        ]
+        expected = [
+            "刚刚",
+            "1 分钟前",
+            "21 分钟前",
+            "2 小时前",
+            "3 天前",
+            "4 周前",
+            "2 个月前",
+            "1 年前",
+            "21mx",
+            "now (UTC)",
+            "about 2h",
+            {"time": "21m"},
+            None,
+        ]
+        formatter_names = {
+            "out_main": ("AQe", "e"),
+            "jetski_main": ("xCe", "e"),
+            "workbench": ("bzt", "t"),
+        }
+        for module, (formatter_name, formatter_param) in formatter_names.items():
+            candidate = outputs[module]
+            self.assertEqual(candidate.count("_agZhRecentTimeText((()=>{"), 1, module)
+            self.assertTrue("_agZhRecentTimeText=e=>{" in candidate, module)
+            if module == "out_main":
+                self.assertIn("AQe=e=>{let _agZhRecentTimeText=", candidate)
+            else:
+                self.assertIn(
+                    "," + formatter_name + "=" + formatter_param + "=>_agZhRecentTimeText((()=>{",
+                    candidate,
+                    f"{module}: formatter must remain a variable-list assignment",
+                )
+            self.assertFalse("function _agZhRecentTimeText" in candidate, module)
+            helper_start = candidate.index("_agZhRecentTimeText=e=>{")
+            helper_end = (
+                candidate.index(";return _agZhRecentTimeText", helper_start)
+                if module == "out_main"
+                else candidate.index(f"}},{formatter_name}=", helper_start) + 1
+            )
+            helper_expression = candidate[helper_start:helper_end].split("=", 1)[1]
+            script = (
+                f"const _agZhRecentTimeText={helper_expression};"
+                f"console.log(JSON.stringify({json.dumps(samples, ensure_ascii=False)}"
+                ".map(_agZhRecentTimeText)))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
+
+    def test_search_history_current_group_translates_only_its_label(self):
+        source = 'r.length>0&&l.push({label:"Current",cascadeIds:r})'
+        target = 'r.length>0&&l.push({label:"当前会话",cascadeIds:r})'
+        self.assertEqual(self.raw["workbench"].count(source), 1)
+        for module in ("out_main", "jetski_main"):
+            self.assertEqual(self.raw[module].count(source), 0, module)
+
+        patched = apply_rules(self.raw["workbench"], self.rules["workbench"])
+        self.assertFalse(source in patched)
+        self.assertEqual(patched.count(target), 1)
+        self.assertTrue("cascadeIds:r" in patched)
+        production = self.production_candidates()["workbench"]
+        self.assertEqual(production.count(target), 1)
+
+    def test_fixed_agent_notification_bodies_localize_without_changing_contract(self):
+        for module in ("out_main", "jetski_main"):
+            self.assertEqual(
+                self.raw[module].count('body:"User input is needed."'), 0, module
+            )
+            self.assertEqual(
+                self.raw[module].count('body:"Agent response finished."'), 0, module
+            )
+        raw = self.raw["workbench"]
+        self.assertEqual(raw.count('body:"User input is needed."'), 1)
+        self.assertEqual(raw.count('body:"Agent response finished."'), 1)
+
+        candidate = self.production_candidates()["workbench"]
+        self.assertNotIn('body:"User input is needed."', candidate)
+        self.assertNotIn('body:"Agent response finished."', candidate)
+        self.assertEqual(candidate.count('body:"需要用户输入。"'), 1)
+        self.assertEqual(candidate.count('body:"智能体回复已完成。"'), 1)
+        self.assertEqual(candidate.count('title:"Gemini Coder"'), 2)
+        self.assertIn(
+            'y&&n?.dismissNotification?.(`agent-finished-responding-${s}`),'
+            '_&&C?n?.sendNotification({id:`agent-input-needed-${s}`,'
+            'title:"Gemini Coder",body:"需要用户输入。"}):'
+            'A&&n?.dismissNotification?.(`agent-input-needed-${s}`),'
+            '_&&b&&!l&&n?.sendNotification({id:`agent-finished-responding-${s}`,'
+            'title:"Gemini Coder",body:"智能体回复已完成。"})',
+            candidate,
+        )
+        self.assertIn("e?.enableNotificationsForSpecialEvents??!1", candidate)
+        self.assertIn("document.hasFocus()&&n?.dismissNotification?.(f)", candidate)
+        self.assertIn('window.addEventListener("focus",g)', candidate)
+        self.assertIn('window.removeEventListener("focus",g)', candidate)
 
     def test_mcp_server_error_expression_preserves_runtime_payload(self):
         payloads = [
@@ -1286,16 +1537,42 @@ for (const [relative, content] of Object.entries(result.files)) {
             self.assertEqual(translations.get(source), target)
 
     def test_rules_apply_idempotently_to_temporary_copies_and_parse(self):
+        formatter_names = {
+            "out_main": ("AQe", "e"),
+            "jetski_main": ("xCe", "e"),
+            "workbench": ("bzt", "t"),
+        }
+        production = self.production_candidates()
         with tempfile.TemporaryDirectory() as temp_dir:
             for module, source_path in BUNDLES.items():
                 patched = apply_rules(self.raw[module], self.rules[module])
                 self.assertEqual(patched.count(PATCH_MARKER), 1)
+                if module in formatter_names:
+                    formatter_name, formatter_param = formatter_names[module]
+                    self.assertTrue("_agZhRecentTimeText=e=>{" in patched, module)
+                    if module == "out_main":
+                        self.assertIn("AQe=e=>{let _agZhRecentTimeText=", patched)
+                    else:
+                        self.assertIn(
+                            "," + formatter_name + "=" + formatter_param + "=>_agZhRecentTimeText((()=>{",
+                            patched,
+                            f"{module}: formatter must remain a variable-list assignment",
+                        )
+                    self.assertFalse("function _agZhRecentTimeText" in patched, module)
                 second = apply_rules(patched, self.rules[module])
                 self.assertEqual(second, patched)
                 target = Path(temp_dir) / f"{module}.js"
                 target.write_text(patched, encoding="utf-8")
                 subprocess.run(
                     ["node", "--check", str(target)],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                production_target = Path(temp_dir) / f"production-{module}.js"
+                production_target.write_text(production[module], encoding="utf-8")
+                subprocess.run(
+                    ["node", "--check", str(production_target)],
                     check=True,
                     capture_output=True,
                     text=True,

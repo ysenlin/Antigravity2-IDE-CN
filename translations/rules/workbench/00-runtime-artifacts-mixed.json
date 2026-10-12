@@ -1050,5 +1050,13 @@
     [
         "className:\"overflow-hidden text-ellipsis\",children:A||\"Agent encountered an internal error.\"",
         "className:\"overflow-hidden text-ellipsis\",children:A||\"智能体遇到内部错误。\""
+    ],
+    [
+        "body:\"User input is needed.\"",
+        "body:\"需要用户输入。\""
+    ],
+    [
+        "body:\"Agent response finished.\"",
+        "body:\"智能体回复已完成。\""
     ]
 ]

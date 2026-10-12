@@ -9,7 +9,7 @@
     "url": "https://github.com/antigravity-cn/antigravity-cn.git"
   },
   "scripts": {
-    "test": "node --test tests/test_patch_core.js tests/test_live_sample_integration.js && python -X utf8 -m unittest discover -s tests -v",
+    "test": "node --test tests/test_patch_core.js tests/test_live_sample_integration.js tests/test_runtime_flow_contracts.js && python -X utf8 -m unittest discover -s tests -v",
     "governance:check": "node scripts/validate_governance.js",
     "rules:audit": "node scripts/audit_patch_rules.js"
   }
