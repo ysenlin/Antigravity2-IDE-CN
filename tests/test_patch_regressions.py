@@ -713,6 +713,22 @@ for (const [relative, content] of Object.entries(result.files)) {
             "Use Gemini 3.9 Flash! As a newer model, it delivers more intelligence "
             "at 2x the speed for 70% less cost than Gemini 3.1 Pro."
         )
+        screenshot_warnings = [
+            (
+                "Start using Gemini 3.8 Flash, our best Flash model.",
+                "开始使用 Gemini 3.8 Flash，这是我们最出色的 Flash 模型。",
+            ),
+            (
+                "Sonnet 5.5 is now available on paid Pro and Ultra plans. "
+                "Third-party model access will no longer be available on your "
+                "current plan starting on November 2, 2026.",
+                "Sonnet 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。",
+            ),
+            (
+                "GPT-OSS will be removed from Antigravity on November 2, 2026.",
+                "GPT-OSS 将于 2026 年 11 月 2 日从 Antigravity 移除。",
+            ),
+        ]
         samples = [
             "Leaving Soon",
             "Notice",
@@ -743,6 +759,15 @@ for (const [relative, content] of Object.entries(result.files)) {
             {"modelId": "unknown-model", "description": "Notice"},
             None,
         ]
+
+        for text, translation in screenshot_warnings:
+            samples.extend([text, text + " Updated service wording."])
+            expected.extend([translation, text + " Updated service wording."])
+        unknown_removal_date = screenshot_warnings[-1][0].replace(
+            "November 2, 2026", "November 3, 2026"
+        )
+        samples.append(unknown_removal_date)
+        expected.append(unknown_removal_date)
 
         for module, fragments in render_seams.items():
             candidate = outputs[module]
