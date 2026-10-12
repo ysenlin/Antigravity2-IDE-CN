@@ -111,7 +111,7 @@ Skill 按工作触发，不固定打包加载：
 - L2/L3 实现或高风险返修：`.agents/skills/implementation-verification/SKILL.md`
 - 实际代码审查：`.agents/skills/code-review-checklist/SKILL.md`
 - 查看 diff、提交、分支或推送：`.agents/skills/git-workflow/SKILL.md`
-- 翻译覆盖审计、打包/安装/发布等工作再加载对应领域 Skill。
+- 翻译覆盖审计、安装/发布等工作再加载对应领域 Skill。
 
 ## 禁止事项
 

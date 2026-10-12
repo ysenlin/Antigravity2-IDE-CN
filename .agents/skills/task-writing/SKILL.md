@@ -76,7 +76,7 @@ command
 - `L0`：文档、格式、机械修改，不要求任务文件或 reviewer。
 - `L1`：局部功能或低耦合修复，任务文件可选，coder 自检并按风险选择快速复核。
 - `L2`：跨文件行为、补丁核心、规则/测试架构或工作区会话逻辑，独立 reviewer 审查。
-- `L3`：真实安装/回滚、进程与备份门禁、`product.json` 校验机制、打包发布、Git/tag 迁移或安全边界，独立 reviewer 加 architect 三审。
+- `L3`：真实安装/回滚、进程与备份门禁、`product.json` 校验机制、Git 发布/tag 迁移或安全边界，独立 reviewer 加 architect 三审。
 
 不得为了流程形式把简单任务升级为 L2/L3。
 

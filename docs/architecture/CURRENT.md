@@ -1,12 +1,12 @@
 # 当前架构事实
 
-> 更新日期：2026-09-07。本文只描述当前仓库，不替代测试、安装结果或发布记录。
+> 更新日期：2026-10-11。本文只描述当前仓库，不替代测试、安装结果或发布记录。
 
 ## 交付形态
 
-- 当前包面向 Antigravity IDE `2.5.5`，内部 commit `ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8`，补丁标记 `2.5.5.1`。
+- 当前脚本面向 Antigravity IDE `2.5.5`，内部 commit `ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8`，补丁标记 `2.5.5.1`。
 - 2.5.2 起只交付脚本补丁。Windows/macOS 入口调用 IDE 自带运行时执行 `patch_cli.js`，核心事务在 `patch_core.js`；历史 VSIX/Python 路径只存在于历史记录。
-- `scripts/package_release.ps1` 从显式白名单构建 `dist/antigravity-ide-cn-2.5.5.zip`，不上传、不安装。
+- 对外交付仓库源码，tag 发布使用平台自动提供的源码归档；不再维护自定义运行时 ZIP 构建入口。
 
 ## 真相源与数据流
 
@@ -19,7 +19,7 @@ Windows/macOS 包装入口 ────────┘
 
 - `rules/index.json` 分别声明 `out_main`、`jetski_main`、`workbench`、`antigravity_extension` 模块的有序分片，对应原来的四个 bundle 目标。分片只改变存储和导航，`patch_core.js` 保持最长精确字面量单次替换。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回原四模块规则对象及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。
-- 打包从同一索引派生规则白名单，包含 loader、索引及全部声明分片；解压包必须从自身目录加载，不能借用工作区文件。
+- 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。
 - `out/nls.messages.json` 和当前活动语言包的少量补充映射仍由 `patch_core.js` 内的 `NLS_TRANSLATIONS` / `ACTIVE_LANGUAGE_PACK_PATCHES` 维护；修改时必须同步相应测试。
 - `antigravity_extension` 的规则同时承载当前版本的跨工作区会话恢复补丁，因此该模块的行为改动不是普通补词。
@@ -29,7 +29,7 @@ Windows/macOS 包装入口 ────────┘
 
 - 修改真实安装前先在临时副本生成并验证全部候选；版本、commit、进程、文件、marker 或备份状态不明时拒绝写入。
 - 只允许结束可执行路径与目标安装精确匹配的进程。`product.json` 只更新已有 checksum 项。
-- 当前离线测试和打包结果不证明真实安装、真实 UI 或 Git 发布完成。
+- 当前离线测试和源码归档不证明真实安装、真实 UI 或 Git 发布完成。
 
 ## 开发与治理入口
 

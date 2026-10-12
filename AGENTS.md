@@ -25,7 +25,7 @@
 | L0 | 文档、拼写、纯格式或可证明的机械修改 | 不要求任务文件、子智能体或 reviewer | diff/格式定向检查 |
 | L1 | 一两个精确补词、局部低耦合修复、现有测试小改 | 任务文件可选；coder 自检，按风险决定快速复核 | 受影响模块定向测试 |
 | L2 | 跨文件行为、补丁核心、会话/工作区逻辑、规则或测试架构 | 任务文件 + 独立 reviewer | 正向、负向、回归及完整离线测试 |
-| L3 | 真实安装/回滚、进程与备份门禁、`product.json` 校验机制、打包发布、Git/tag 迁移或安全边界 | L2 要求 + architect 最终验收；外部写入逐项授权 | 临时候选/真实链路/回滚及发布门禁（按授权执行） |
+| L3 | 真实安装/回滚、进程与备份门禁、`product.json` 校验机制、Git 发布/tag 迁移或安全边界 | L2 要求 + architect 最终验收；外部写入逐项授权 | 临时候选/真实链路/回滚及发布门禁（按授权执行） |
 
 - 连续两轮返修仍不收敛时停止机械打回，重新检查根因、范围和验证契约。
 - P0/P1 真实正确性、安全、构建或关键验收问题阻塞；P2/P3 默认快速修复或记录，不为流程元数据单独返工。
@@ -37,12 +37,12 @@
 - 写任务时使用 `.agents/skills/task-writing/SKILL.md`；实现或审查 L2/L3、修复高风险缺陷时使用 `.agents/skills/implementation-verification/SKILL.md`。
 - 实际代码审查使用 `.agents/skills/code-review-checklist/SKILL.md`；涉及 Git 状态、diff、提交、分支或推送时使用 `.agents/skills/git-workflow/SKILL.md`。
 - 缺陷根因调查使用 `.agents/skills/defect-investigation/SKILL.md`；代码图仅在 `.codegraph/` 存在且工具可用时按 `.agents/skills/codegraph-navigation/SKILL.md` 使用。
-- 版本升级或明确的全量覆盖审计使用 `.agents/skills/auditing-antigravity-localization/SKILL.md`；打包、真实安装、回滚或 Git/tag 发布使用 `.agents/skills/releasing-antigravity-localization/SKILL.md`。
+- 版本升级或明确的全量覆盖审计使用 `.agents/skills/auditing-antigravity-localization/SKILL.md`；真实安装、回滚或 Git/tag 发布使用 `.agents/skills/releasing-antigravity-localization/SKILL.md`。
 - Skill 按任务渐进加载，不再要求每个编码任务固定加载三项流程 Skill。
 
 ## 当前交付不变量
 
-- 2.5.2 起只交付脚本补丁；历史 VSIX 是归档，不得恢复为当前实现路径。
+- 2.5.2 起只交付脚本补丁；对外提供仓库源码，tag 发布使用平台自动提供的源码归档；历史 VSIX 是归档，不得恢复为当前实现路径。
 - `translations/rules/index.json` 声明四个 bundle 模块的有序分片，所列 JSON 分片是精确替换唯一规则源，由 `rules_loader.js` 加载、`patch_core.js` / `patch_cli.js` 消费；不得恢复旧聚合表或双源回退。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
 - 保留第三方动态 payload、命令/模型 ID、URL、路径、变量和占位符；禁止短裸词或模糊替换。规则声明数、源码命中数和真实 UI 覆盖率是三种不同证据。
 - `product.json` 只能 JSON 解析后更新已存在的 `checksums` 键并保留其他字段；不得整体覆盖，也不默认屏蔽官方更新。
