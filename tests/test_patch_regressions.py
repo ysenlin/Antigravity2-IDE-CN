@@ -199,6 +199,8 @@ class PatchRegressionTests(unittest.TestCase):
             raise unittest.SkipTest(f"缺少 Antigravity IDE 2.5.5 样本: {missing}")
         cls.rules = load_rules()
         cls.raw = {}
+        cls.production_outputs = None
+        cls.original_sample_dir = INSTALL_APP
         for name, path in BUNDLES.items():
             content = path.read_text(encoding="utf-8")
             if content.startswith(PATCH_MARKER):
@@ -210,7 +212,168 @@ class PatchRegressionTests(unittest.TestCase):
                 if not backup.exists():
                     raise unittest.SkipTest(f"当前安装已打补丁且缺少官方备份: {backup}")
                 content = backup.read_text(encoding="utf-8")
+                cls.original_sample_dir = BACKUP_FILES
             cls.raw[name] = content
+
+    @classmethod
+    def production_candidates(cls):
+        if cls.production_outputs is None:
+            with tempfile.TemporaryDirectory(prefix="ag-cn-audit-candidate-") as output:
+                script = """
+const fs = require('node:fs');
+const path = require('node:path');
+const { buildCandidates } = require('./patch_core');
+const output = process.env.AG_TEST_CANDIDATE_DIR;
+const result = buildCandidates({
+    installDir: process.env.AG_TEST_ORIGINAL_SAMPLE,
+    packageDir: process.cwd(),
+    backupRoot: path.join(output, 'backup'),
+    languagePacksPath: path.join(output, 'no-languagepacks.json'),
+    isProcessRunning: () => false,
+});
+if (!result.ok) throw new Error(result.reason);
+for (const [relative, content] of Object.entries(result.files)) {
+    const destination = path.join(output, 'candidate', relative);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, content);
+}
+"""
+                subprocess.run(
+                    ["node", "-e", script],
+                    cwd=PROJECT_ROOT,
+                    env={
+                        **os.environ,
+                        "AG_TEST_CANDIDATE_DIR": output,
+                        "AG_TEST_ORIGINAL_SAMPLE": str(cls.original_sample_dir),
+                    },
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+                cls.production_outputs = {
+                    module: (Path(output) / "candidate" / relative).read_text(
+                        encoding="utf-8"
+                    )
+                    for module, relative in BUNDLE_RELS.items()
+                }
+        return cls.production_outputs
+
+    def test_direct_audit_ui_literals_are_removed_by_production_candidate(self):
+        audited_literals = (
+            "Loading plugin...",
+            "Creating terminal...",
+            "Loading worktrees...",
+            "Creating environment...",
+            "Loading logs...",
+            "Loading events...",
+            "Loading workspace customizations...",
+            "No conversations found",
+            "New Conversation in Workspace",
+            "Sends on next turn",
+            "Sends after agent finishes working",
+            "No more older messages",
+            "No conversations available",
+            "Are you sure you want to mark 1 conversation as read? This action cannot be undone.",
+            "User cancelled agent execution.",
+            "Remove From Split",
+            "Fork in current workspace",
+            "Don't show this for 2 days",
+            "Added to allowlist",
+            "Add to allowlist",
+            "Drop to add to Agent",
+            "Upload to Agent",
+            "Insert in terminal",
+            "Copy code",
+            "Open in Preview Pane",
+            "Opens in the in-app preview pane. Some sites don't support iframe embedding and may not load.",
+            "Open preview in embedded pane",
+            "Failed to install plugin. Please try again.",
+            "Failed to load plugins. Please try again.",
+            "Failed to resolve permissions. Please try again.",
+            "Failed to submit comment. Please try again.",
+            "Failed to update permissions. Please try again.",
+            "Command is required",
+            "Configuration saved successfully!",
+            "Hook with this name already exists",
+            "Are you sure you want to delete this hook card?",
+            "Agent execution failed.",
+            "Agent encountered an internal error.",
+        )
+        self.assertEqual(len(audited_literals), 38)
+        outputs = self.production_candidates()
+        for module in CORE_BUNDLES:
+            for literal in audited_literals:
+                with self.subTest(module=module, literal=literal):
+                    self.assertNotIn(json.dumps(literal), outputs[module])
+
+    def test_audit_state_seams_preserve_counts_conditions_and_payloads(self):
+        outputs = self.production_candidates()
+        parameters = {
+            "out_main": ("e", "t", "r", "e", "B", "V(I)", "T", "I"),
+            "jetski_main": ("e", "t", "r", "e", "Z", "S(I)", "T", "I"),
+            "workbench": ("t", "e", "i", "t", "T", "y(A)", "F", "A"),
+        }
+        for module, values in parameters.items():
+            page, shown, total, count, allowed, action, tooltip, detail = values
+            candidate = outputs[module]
+            pagination = (
+                f'"aria-label":{page}?`加载更早的消息，已显示 ${{{shown}}} 条，共 ${{{total}}} 条`'
+                f':`没有更早的消息，已显示 ${{{shown}}} 条，共 ${{{total}}} 条`'
+                f',"aria-disabled":!{page},children:{page}?"加载更早的消息":"没有更早的消息"'
+            )
+            confirmation = (
+                f'children:{count}===1?"确定要将 1 个会话标记为已读吗？此操作无法撤销。"'
+                f':`确定要将全部 ${{{count}}} 个会话标记为已读吗？此操作无法撤销。`'
+            )
+            fallback = f'children:{detail}||"智能体遇到内部错误。"'
+            for context in (
+                pagination,
+                confirmation,
+                f'"aria-label":{allowed}?"已添加到允许列表":"添加到允许列表",onClick:()=>{{{action}}},disabled:{allowed}',
+                f'id:`add-to-allowlist-${{{tooltip}}}`,place:"top",children:{allowed}?"已添加到允许列表":"添加到允许列表"',
+                fallback,
+            ):
+                self.assertEqual(candidate.count(context), 1, (module, context))
+            self.assertNotIn("No more older messages, showing", candidate, module)
+            self.assertNotIn("Are you sure you want to mark all", candidate, module)
+
+            # Execute the expressions read from the production output, including
+            # both branches and a nonempty server detail containing English text.
+            actual_pagination = candidate[
+                candidate.index(pagination):candidate.index(pagination) + len(pagination)
+            ].split(',"aria-disabled":', 1)[0].split(":", 1)[1]
+            actual_confirmation = candidate[
+                candidate.index(confirmation):candidate.index(confirmation) + len(confirmation)
+            ].split(":", 1)[1]
+            actual_fallback = candidate[
+                candidate.index(fallback):candidate.index(fallback) + len(fallback)
+            ].split(":", 1)[1]
+            script = (
+                f"const page=new Function('{page}','{shown}','{total}',"
+                f"'return '+{json.dumps(actual_pagination)});"
+                f"const confirm=new Function('{count}',"
+                f"'return '+{json.dumps(actual_confirmation)});"
+                f"const detail=new Function('{detail}',"
+                f"'return '+{json.dumps(actual_fallback)});"
+                "console.log(JSON.stringify([page(true,3,9),page(false,3,9),"
+                "confirm(1),confirm(7),detail('server/ERROR English payload'),detail('')]))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), [
+                "加载更早的消息，已显示 3 条，共 9 条",
+                "没有更早的消息，已显示 3 条，共 9 条",
+                "确定要将 1 个会话标记为已读吗？此操作无法撤销。",
+                "确定要将全部 7 个会话标记为已读吗？此操作无法撤销。",
+                "server/ERROR English payload",
+                "智能体遇到内部错误。",
+            ], module)
 
     def test_all_rules_are_unique_exact_252_sources(self):
         self.assertEqual(set(self.rules), set(BUNDLES))
@@ -447,6 +610,401 @@ class PatchRegressionTests(unittest.TestCase):
             )
             self.assertIn("_agZhModelText", targets)
 
+    def test_model_description_localizes_only_complete_known_text(self):
+        known = (
+            "Within each group, models share a weekly limit. Quota is consumed "
+            "proportionally to the cost of the tokens. Thus, limits will last "
+            "longer with shorter tasks or using more cost-effective models. "
+            "Your weekly limit is tied directly to your individual tier."
+        )
+        unknown_with_known_prefix = (
+            "Within each group, models share a weekly limit. New service "
+            "wording: supports 3 tiers."
+        )
+        samples = [
+            known,
+            unknown_with_known_prefix,
+            "A new model description  stays unchanged.",
+            "constructor",
+            "toString",
+            "__proto__",
+        ]
+        expected = [
+            "在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。您的周配额与个人套餐等级直接关联。",
+            unknown_with_known_prefix,
+            "A new model description  stays unchanged.",
+            "constructor",
+            "toString",
+            "__proto__",
+        ]
+
+        for module in CORE_BUNDLES:
+            helper_targets = [
+                target
+                for _, target in self.rules[module]
+                if "function _agZhModelText(e){" in target
+            ]
+            self.assertEqual(len(helper_targets), 1, module)
+            target = helper_targets[0]
+            self.assertNotIn(
+                'startsWith("Within each group, models share a weekly limit")',
+                target,
+                module,
+            )
+            start = target.index("function _agZhModelText(e){")
+            end = target.index("}function ", start) + 1
+            helper = target[start:end]
+            script = (
+                f"{helper};"
+                f"console.log(JSON.stringify({json.dumps(samples, ensure_ascii=False)}"
+                ".map(_agZhModelText)))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
+
+    def test_model_menu_notice_render_seams_use_exact_known_text_helper(self):
+        outputs = self.production_candidates()
+        render_seams = {
+            "out_main": (
+                ("children:_agZhModelText(e.tagTitle)", 2),
+                ("children:_agZhModelText(e.tagDescription)", 1),
+                (
+                    'className:Qt("max-w-[240px] whitespace-normal",r),'
+                    "children:_agZhModelText(e)",
+                    1,
+                ),
+            ),
+            "jetski_main": (
+                ("children:_agZhModelText(e.tagTitle)", 2),
+                ("children:_agZhModelText(e.tagDescription)", 1),
+                (
+                    'className:Lt("max-w-[240px] whitespace-normal",r),'
+                    "children:_agZhModelText(e)",
+                    1,
+                ),
+            ),
+            "workbench": (
+                ("children:_agZhModelText(t.tagTitle)", 2),
+                ("children:_agZhModelText(t.tagDescription)", 1),
+                (
+                    'className:yi("max-w-[240px] whitespace-normal",i),'
+                    "children:_agZhModelText(t)",
+                    1,
+                ),
+            ),
+        }
+        known_description = (
+            "Within each group, models share a weekly limit. Quota is consumed "
+            "proportionally to the cost of the tokens. Thus, limits will last "
+            "longer with shorter tasks or using more cost-effective models. "
+            "Your weekly limit is tied directly to your individual tier."
+        )
+        known_model_warning = (
+            "Use Gemini 3.8 Flash! As a newer model, it delivers more intelligence "
+            "at 2x the speed for 70% less cost than Gemini 3.1 Pro."
+        )
+        unknown_model_warning = (
+            "Use Gemini 3.9 Flash! As a newer model, it delivers more intelligence "
+            "at 2x the speed for 70% less cost than Gemini 3.1 Pro."
+        )
+        screenshot_warnings = [
+            (
+                "Start using Gemini 3.8 Flash, our best Flash model.",
+                "开始使用 Gemini 3.8 Flash，这是我们最出色的 Flash 模型。",
+            ),
+            (
+                "Sonnet 5.5 is now available on paid Pro and Ultra plans. "
+                "Third-party model access will no longer be available on your "
+                "current plan starting on November 2, 2026.",
+                "Sonnet 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。",
+            ),
+            (
+                "Opus 5.5 is now available on paid Pro and Ultra plans. "
+                "Third-party model access will no longer be available on your "
+                "current plan starting on November 2, 2026.",
+                "Opus 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。",
+            ),
+            (
+                "GPT-OSS will be removed from Antigravity on November 2, 2026.",
+                "GPT-OSS 将于 2026 年 11 月 2 日从 Antigravity 移除。",
+            ),
+        ]
+        samples = [
+            "Leaving Soon",
+            "Notice",
+            "Leaving Soon for gemini-next",
+            "Notice: service-specific details",
+            known_description,
+            known_model_warning,
+            known_model_warning + " Updated model terms.",
+            unknown_model_warning,
+            known_description + " Updated service wording.",
+            "gemini-3.1-pro",
+            "https://example.test/model?notice=Notice",
+            {"modelId": "unknown-model", "description": "Notice"},
+            None,
+        ]
+        expected = [
+            "即将下线",
+            "提示",
+            "Leaving Soon for gemini-next",
+            "Notice: service-specific details",
+            "在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。您的周配额与个人套餐等级直接关联。",
+            "推荐使用 Gemini 3.8 Flash！作为更新的模型，相比 Gemini 3.1 Pro，它更智能，速度提升至 2 倍，成本降低 70%。",
+            known_model_warning + " Updated model terms.",
+            unknown_model_warning,
+            known_description + " Updated service wording.",
+            "gemini-3.1-pro",
+            "https://example.test/model?notice=Notice",
+            {"modelId": "unknown-model", "description": "Notice"},
+            None,
+        ]
+
+        for text, translation in screenshot_warnings:
+            samples.extend([text, text + " Updated service wording."])
+            expected.extend([translation, text + " Updated service wording."])
+            for changed in (
+                text.replace("November 2, 2026", "November 3, 2026"),
+                text.replace("5.5", "5.6"),
+            ):
+                if changed != text:
+                    samples.append(changed)
+                    expected.append(changed)
+        unknown_removal_date = screenshot_warnings[-1][0].replace(
+            "November 2, 2026", "November 3, 2026"
+        )
+        samples.append(unknown_removal_date)
+        expected.append(unknown_removal_date)
+
+        for module, fragments in render_seams.items():
+            candidate = outputs[module]
+            for fragment, count in fragments:
+                with self.subTest(module=module, fragment=fragment):
+                    self.assertEqual(candidate.count(fragment), count)
+            helper_start = candidate.index("function _agZhModelText(e){")
+            helper_end = candidate.index("}function ", helper_start) + 1
+            script = (
+                f"{candidate[helper_start:helper_end]};"
+                f"console.log(JSON.stringify({json.dumps(samples, ensure_ascii=False)}"
+                ".map(_agZhModelText)))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
+
+    def test_out_main_recent_time_formatter_initializes_in_strict_esm_context(self):
+        source, target = next(
+            pair for pair in self.rules["out_main"] if "_agZhRecentTimeText" in pair[1]
+        )
+        self.assertEqual(self.raw["out_main"].count(source), 1)
+        self.assertEqual(self.production_candidates()["out_main"].count(target), 1)
+        script = (
+            "let AQe;let calls=0;const sOo=value=>{calls++;return value;};"
+            f"function initialize(){{{target};}}initialize();"
+            'console.log(JSON.stringify({outputs:["2 minutes","0 seconds",'
+            '"2 hours","about 2 hours"].map(AQe),calls,'
+            'leaked:Object.hasOwn(globalThis,"_agZhRecentTimeText")}));'
+        )
+        result = subprocess.run(
+            ["node", "--input-type=module", "-e", script],
+            check=False,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            json.loads(result.stdout),
+            {
+                "outputs": ["2 分钟前", "刚刚", "2 小时前", "about 2h"],
+                "calls": 4,
+                "leaked": False,
+            },
+        )
+
+    def test_welcome_recent_items_translate_only_exact_relative_time_labels(self):
+        outputs = self.production_candidates()
+        workbench = outputs["workbench"]
+        self.assertEqual(workbench.count("k5u=({cascadeId:t,onClick:e})=>"), 1)
+        self.assertIn(
+            "h=a?.lastModifiedTime?bzt(new Date(kb(a.lastModifiedTime))):void 0",
+            workbench,
+        )
+        self.assertIn(
+            'className:"text-nowrap overflow-hidden text-left text-sm text-foreground opacity-60 flex-none",children:h',
+            workbench,
+        )
+        self.assertIn('title:a.summary', workbench)
+
+        samples = [
+            "now",
+            "1m",
+            "21m",
+            "2h",
+            "3d",
+            "4w",
+            "2mo",
+            "1y",
+            "21mx",
+            "now (UTC)",
+            "about 2h",
+            {"time": "21m"},
+            None,
+        ]
+        expected = [
+            "刚刚",
+            "1 分钟前",
+            "21 分钟前",
+            "2 小时前",
+            "3 天前",
+            "4 周前",
+            "2 个月前",
+            "1 年前",
+            "21mx",
+            "now (UTC)",
+            "about 2h",
+            {"time": "21m"},
+            None,
+        ]
+        formatter_names = {
+            "out_main": ("AQe", "e"),
+            "jetski_main": ("xCe", "e"),
+            "workbench": ("bzt", "t"),
+        }
+        for module, (formatter_name, formatter_param) in formatter_names.items():
+            candidate = outputs[module]
+            self.assertEqual(candidate.count("_agZhRecentTimeText((()=>{"), 1, module)
+            self.assertTrue("_agZhRecentTimeText=e=>{" in candidate, module)
+            if module == "out_main":
+                self.assertIn("AQe=e=>{let _agZhRecentTimeText=", candidate)
+            else:
+                self.assertIn(
+                    "," + formatter_name + "=" + formatter_param + "=>_agZhRecentTimeText((()=>{",
+                    candidate,
+                    f"{module}: formatter must remain a variable-list assignment",
+                )
+            self.assertFalse("function _agZhRecentTimeText" in candidate, module)
+            helper_start = candidate.index("_agZhRecentTimeText=e=>{")
+            helper_end = (
+                candidate.index(";return _agZhRecentTimeText", helper_start)
+                if module == "out_main"
+                else candidate.index(f"}},{formatter_name}=", helper_start) + 1
+            )
+            helper_expression = candidate[helper_start:helper_end].split("=", 1)[1]
+            script = (
+                f"const _agZhRecentTimeText={helper_expression};"
+                f"console.log(JSON.stringify({json.dumps(samples, ensure_ascii=False)}"
+                ".map(_agZhRecentTimeText)))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
+
+    def test_search_history_current_group_translates_only_its_label(self):
+        source = 'r.length>0&&l.push({label:"Current",cascadeIds:r})'
+        target = 'r.length>0&&l.push({label:"当前会话",cascadeIds:r})'
+        self.assertEqual(self.raw["workbench"].count(source), 1)
+        for module in ("out_main", "jetski_main"):
+            self.assertEqual(self.raw[module].count(source), 0, module)
+
+        patched = apply_rules(self.raw["workbench"], self.rules["workbench"])
+        self.assertFalse(source in patched)
+        self.assertEqual(patched.count(target), 1)
+        self.assertTrue("cascadeIds:r" in patched)
+        production = self.production_candidates()["workbench"]
+        self.assertEqual(production.count(target), 1)
+
+    def test_fixed_agent_notification_bodies_localize_without_changing_contract(self):
+        for module in ("out_main", "jetski_main"):
+            self.assertEqual(
+                self.raw[module].count('body:"User input is needed."'), 0, module
+            )
+            self.assertEqual(
+                self.raw[module].count('body:"Agent response finished."'), 0, module
+            )
+        raw = self.raw["workbench"]
+        self.assertEqual(raw.count('body:"User input is needed."'), 1)
+        self.assertEqual(raw.count('body:"Agent response finished."'), 1)
+
+        candidate = self.production_candidates()["workbench"]
+        self.assertNotIn('body:"User input is needed."', candidate)
+        self.assertNotIn('body:"Agent response finished."', candidate)
+        self.assertEqual(candidate.count('body:"需要用户输入。"'), 1)
+        self.assertEqual(candidate.count('body:"智能体回复已完成。"'), 1)
+        self.assertEqual(candidate.count('title:"Gemini Coder"'), 2)
+        self.assertIn(
+            'y&&n?.dismissNotification?.(`agent-finished-responding-${s}`),'
+            '_&&C?n?.sendNotification({id:`agent-input-needed-${s}`,'
+            'title:"Gemini Coder",body:"需要用户输入。"}):'
+            'A&&n?.dismissNotification?.(`agent-input-needed-${s}`),'
+            '_&&b&&!l&&n?.sendNotification({id:`agent-finished-responding-${s}`,'
+            'title:"Gemini Coder",body:"智能体回复已完成。"})',
+            candidate,
+        )
+        self.assertIn("e?.enableNotificationsForSpecialEvents??!1", candidate)
+        self.assertIn("document.hasFocus()&&n?.dismissNotification?.(f)", candidate)
+        self.assertIn('window.addEventListener("focus",g)', candidate)
+        self.assertIn('window.removeEventListener("focus",g)', candidate)
+
+    def test_mcp_server_error_expression_preserves_runtime_payload(self):
+        payloads = [
+            'Connection refused at https://localhost:8080/mcp; CONFIGURATION_ERROR',
+            'failed to get tools for server "x"; calling "tools/list": 2025-03-26',
+            "Rust MCP request failed: unsupported protocol version: v2",
+            "/tmp/CONFIGURATION_ERROR/config.json https://localhost:8080/mcp?failure=Connection%20refused",
+            "/tmp/Connection refused.log  CONFIGURATION_ERROR",
+            '  Rust MCP request failed:  unsupported protocol version: v2  ',
+            {"error": "CONFIGURATION_ERROR", "path": "/private/workspace"},
+            None,
+        ]
+        expected = json.dumps(payloads, ensure_ascii=False)
+
+        for module in CORE_BUNDLES:
+            pairs = self.rules[module]
+            matching = [
+                (source, target)
+                for source, target in pairs
+                if "View MCP settings" in source
+            ]
+            self.assertEqual(len(matching), 1, module)
+            source, target = matching[0]
+            self.assertIn('children:[": ",n.error]', source)
+            self.assertIn('children:[": ",n.error]', target)
+            self.assertNotIn("n.error.replaceAll(", target)
+            self.assertIn('children:"查看 MCP 设置"', target)
+
+            expression = target.split('children:[": ",', 1)[1].split("]", 1)[0]
+            self.assertEqual(expression, "n.error", module)
+            script = (
+                f"const errors={expected};"
+                f"console.log(JSON.stringify(errors.map(error=>{{const n={{error}};"
+                f"return {expression};}})))"
+            )
+            result = subprocess.run(
+                ["node", "-e", script],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), payloads, module)
+
     def test_both_user_screenshot_batches_are_covered_without_translating_payloads(self):
         all_targets = "\n".join(
             target for pairs in self.rules.values() for _, target in pairs
@@ -496,10 +1054,6 @@ class PatchRegressionTests(unittest.TestCase):
             '（推荐）',
             '?"提交":"继续"',
             '更改概览（${',
-            "replaceAll('failed to get tools','获取工具失败')",
-            '获取工具失败',
-            '配置错误',
-            'Rust MCP 请求失败',
             '管理 MCP 服务器',
             '查看原始配置',
             '思考了 ${',
@@ -527,7 +1081,8 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertNotIn("_agZhInteractionText", targets, module)
             self.assertNotIn("_agZhMcpErrorText", targets, module)
             self.assertIn('startsWith("(Recommended) ")', targets, module)
-            self.assertIn("replaceAll('failed to get tools','获取工具失败')", targets, module)
+            self.assertIn('children:[": ",n.error]', targets, module)
+            self.assertNotIn('n.error.replaceAll(', targets, module)
             self.assertIn("_agZhQuotaText", targets)
             self.assertNotIn("6 天", targets)
             self.assertNotIn("lato-erp-data", targets)
@@ -684,7 +1239,7 @@ class PatchRegressionTests(unittest.TestCase):
         expected = {
             "out_main": (
                 'children:r?"已复制！":"复制命令"',
-                '"aria-label":"Insert in terminal"',
+                'l&&n&&p("button",{onClick:d,className:zje,"aria-label":"插入到终端",children:p(A9,{className:"h-3.5 w-3.5"})',
                 'name:"alternate_email"',
                 '" insertion"',
                 '" deletion"',
@@ -694,7 +1249,7 @@ class PatchRegressionTests(unittest.TestCase):
             ),
             "jetski_main": (
                 'children:r?"已复制！":"复制命令"',
-                '"aria-label":"Insert in terminal"',
+                'l&&n&&f("button",{onClick:d,className:ZVt,"aria-label":"插入到终端",children:f(jR,{className:"h-3.5 w-3.5"})',
                 'name:"alternate_email"',
                 '" insertion"',
                 '" deletion"',
@@ -704,7 +1259,7 @@ class PatchRegressionTests(unittest.TestCase):
             ),
             "workbench": (
                 'children:i?"已复制！":"复制命令"',
-                '"aria-label":"Insert in terminal"',
+                'l&&n&&E("button",{onClick:d,className:i5n,"aria-label":"插入到终端",children:E(sZ,{className:"h-3.5 w-3.5"})',
                 'name:"alternate_email"',
                 '" insertion"',
                 '" deletion"',
@@ -724,6 +1279,7 @@ class PatchRegressionTests(unittest.TestCase):
             patched = apply_rules(self.raw[module], self.rules[module])
             for fragment in fragments:
                 self.assertIn(fragment, patched, f"{module}: {fragment}")
+            self.assertNotIn('"aria-label":"Insert in terminal"', patched, module)
             self.assertNotIn(copy_seams[module], patched, module)
             self.assertNotIn("Copy Command", patched, module)
             self.assertIn("Copied!", patched, module)
@@ -786,6 +1342,9 @@ class PatchRegressionTests(unittest.TestCase):
             "Schedule timer for python tests: Timer has expired >": "为 Python 测试设置定时器：定时器已到期 >",
             "Schedule 60s timer for full python tests: Timer has expired": "为完整 Python 测试设置 60 秒定时器：定时器已到期",
             "Schedule 15s timer for task-686: Timer has expired": "为 task-686 设置 15 秒定时器：定时器已到期",
+            "Schedule timer for constructor: Timer has expired": "为 constructor 设置定时器：定时器已到期",
+            "Schedule timer for __proto__: Timer has expired": "为__proto__设置定时器：定时器已到期",
+            "Schedule timer for toString: Timer has expired": "为 toString 设置定时器：定时器已到期",
             "Wait native:frontend:build: Timer has expired": "等待 native:frontend:build：定时器已到期",
             "Wait for npm test: Timer has expired": "等待 npm test：定时器已到期",
             "Wait for npm test: Timer has expired >": "等待 npm test：定时器已到期 >",
@@ -798,6 +1357,16 @@ class PatchRegressionTests(unittest.TestCase):
             "Timed 10 seconds": "已计时 10 秒",
             "Timed 5 seconds >": "已计时 5 秒 >",
             "Timed 1 minute": "已计时 1 分钟",
+            "Timed 2 seconds while checking widgets": "Timed 2 seconds while checking widgets",
+            "Timed 1 minute 2 seconds": "Timed 1 minute 2 seconds",
+            "Timed 1.5 seconds": "Timed 1.5 seconds",
+            "Timed 5 seconds trailing": "Timed 5 seconds trailing",
+            " Timed 2 seconds": " Timed 2 seconds",
+            "Timed 2 seconds ": "Timed 2 seconds ",
+            " Timed": " Timed",
+            "Timed ": "Timed ",
+            " 10 seconds ": " 10 seconds ",
+            " Timer Cancelled ": " Timer Cancelled ",
             "Schedule timer for tests: Timer is active": "Schedule timer for tests: Timer is active",
             "Checked Task: Run npm test": "已检查任务：Run npm test",
             "Checking Task: Run npm test": "正在检查任务：Run npm test",
@@ -847,6 +1416,52 @@ class PatchRegressionTests(unittest.TestCase):
             patched = apply_rules(self.raw[module], self.rules[module])
             self.assertIn(title_target, patched, module)
             self.assertNotIn(title_source, patched, module)
+
+    def test_conversation_elapsed_time_uses_chinese_units_at_all_ui_callers(self):
+        outputs = self.production_candidates()
+        milliseconds = [
+            -1000, 0, 999, 1000, 1999, 8000, 59999, 60000, 65000,
+            3599999, 3600000, 3660000, 7200000, 86400000,
+        ]
+        expected = [
+            "1 秒", "1 秒", "1 秒", "1 秒", "1 秒", "8 秒", "59 秒",
+            "1 分钟", "1 分钟", "59 分钟", "1 小时", "1 小时 1 分钟",
+            "2 小时", "24 小时",
+        ]
+        for module, formatter in (
+            ("out_main", "tye"),
+            ("jetski_main", "TCe"),
+            ("workbench", "Ezt"),
+        ):
+            source, target = next(
+                pair for pair in self.rules[module]
+                if pair[0].startswith(f"{formatter}=")
+            )
+            candidate = outputs[module]
+            self.assertEqual(self.raw[module].count(source), 1, module)
+            self.assertEqual(candidate.count(target), 1, module)
+            script = (
+                f"const {target};"
+                f"console.log(JSON.stringify({json.dumps(milliseconds)}.map({formatter})))"
+            )
+            result = subprocess.run(
+                ["node", "--input-type=module", "-e", script],
+                check=True, capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
+            for flag in ("killed", "terminatedEarly"):
+                prefix = f'l.{flag}?"Stopped after":"Worked for"'
+                prefix_zh = f'l.{flag}?"停止前运行了":"处理了"'
+                seam = next(
+                    pair for pair in self.rules[module]
+                    if prefix in pair[0] and f"{formatter}(" in pair[0]
+                )
+                self.assertEqual(self.raw[module].count(seam[0]), 1, module)
+                self.assertEqual(candidate.count(seam[1]), 1, module)
+                self.assertIn(prefix_zh, seam[1], module)
+                self.assertEqual(seam[0].replace(prefix, prefix_zh), seam[1], module)
+                self.assertNotIn(seam[0], candidate, module)
+            self.assertNotIn('"Stopped after":"Worked for"', candidate, module)
 
     def test_common_interaction_statuses_and_slash_descriptions_are_localized(self):
         expected = {
@@ -1006,16 +1621,42 @@ class PatchRegressionTests(unittest.TestCase):
             self.assertEqual(translations.get(source), target)
 
     def test_rules_apply_idempotently_to_temporary_copies_and_parse(self):
+        formatter_names = {
+            "out_main": ("AQe", "e"),
+            "jetski_main": ("xCe", "e"),
+            "workbench": ("bzt", "t"),
+        }
+        production = self.production_candidates()
         with tempfile.TemporaryDirectory() as temp_dir:
             for module, source_path in BUNDLES.items():
                 patched = apply_rules(self.raw[module], self.rules[module])
                 self.assertEqual(patched.count(PATCH_MARKER), 1)
+                if module in formatter_names:
+                    formatter_name, formatter_param = formatter_names[module]
+                    self.assertTrue("_agZhRecentTimeText=e=>{" in patched, module)
+                    if module == "out_main":
+                        self.assertIn("AQe=e=>{let _agZhRecentTimeText=", patched)
+                    else:
+                        self.assertIn(
+                            "," + formatter_name + "=" + formatter_param + "=>_agZhRecentTimeText((()=>{",
+                            patched,
+                            f"{module}: formatter must remain a variable-list assignment",
+                        )
+                    self.assertFalse("function _agZhRecentTimeText" in patched, module)
                 second = apply_rules(patched, self.rules[module])
                 self.assertEqual(second, patched)
                 target = Path(temp_dir) / f"{module}.js"
                 target.write_text(patched, encoding="utf-8")
                 subprocess.run(
                     ["node", "--check", str(target)],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                production_target = Path(temp_dir) / f"production-{module}.js"
+                production_target.write_text(production[module], encoding="utf-8")
+                subprocess.run(
+                    ["node", "--check", str(production_target)],
                     check=True,
                     capture_output=True,
                     text=True,

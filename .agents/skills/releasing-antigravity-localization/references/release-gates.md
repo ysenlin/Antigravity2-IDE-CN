@@ -1,6 +1,6 @@
 # Antigravity release gates
 
-Use this checklist as evidence, not as a substitute for user authorization. Keep separate rows for source, artifact, temporary copy, real install, UI, and Git.
+Use this checklist as evidence, not as a substitute for user authorization. Keep separate rows for source, temporary copy, real install, UI, and Git.
 
 ## Preflight and identity
 
@@ -11,14 +11,14 @@ Use this checklist as evidence, not as a substitute for user authorization. Keep
 - [ ] The executable path, install path, version, commit, and original SHA-256 inventory are recorded.
 - [ ] The install is unpacked `resources/app`; `app.asar`, unknown versions, foreign markers, partial markers, and uncertain process state fail closed.
 
-## Candidate and ZIP
+## Candidate and source delivery
 
 - [ ] Build and test in a temporary copy; do not modify the live install during offline work.
 - [ ] All exact translation rules match; no fuzzy or broad replacement is accepted.
 - [ ] JSON parses, `node --check` passes, marker appears exactly once per patched bundle, and a second run is byte-identical.
 - [ ] Existing `product.json.checksums` keys are updated only for their existing targets; unrelated keys and fields remain unchanged.
-- [ ] ZIP inventory is only the runtime allowlist and contains no VSIX, legacy extension/Python patch, tests, docs, `.agents`, cache, backup, or temp sample.
-- [ ] Extracted ZIP paths stay inside the extraction root and each file has a recorded SHA-256.
+- [ ] The reviewed source revision contains the wrappers, CLI, loader, indexed rule shards, and extension translations needed for direct script installation.
+- [ ] Delivery uses the tag's platform-provided source archive or checkout; no custom runtime ZIP build or upload is required.
 
 ## Install, backup, and rollback
 
@@ -32,8 +32,8 @@ Use this checklist as evidence, not as a substitute for user authorization. Keep
 
 ## Runtime and release evidence
 
-- [ ] BAT and macOS `.command` wrappers use package-relative paths, handle spaces, set/clear `ELECTRON_RUN_AS_NODE`, and propagate the CLI exit code; macOS process detection matches the exact app executable and fails closed if `ps` cannot be trusted.
-- [ ] `node --test`, syntax/JSON checks, and inventory are labeled artifact evidence only.
+- [ ] BAT and macOS `.command` wrappers use source-directory-relative paths, handle spaces, set/clear `ELECTRON_RUN_AS_NODE`, and propagate the CLI exit code; macOS process detection matches the exact app executable and fails closed if `ps` cannot be trusted.
+- [ ] `node --test` and syntax/JSON checks are labeled offline evidence only.
 - [ ] Real launch observes window, background processes, crash/black-screen symptoms, and user-visible settings/chat/errors/MCP shell separately.
 - [ ] Git staging is task-only; `git diff --check` is clean; annotated tag peeled commit equals the intended release HEAD.
-- [ ] Commit/tag/push are individually authorized. Historical `v2.1.1` remains untouched; a user-uploaded ZIP is not uploaded by the agent.
+- [ ] Commit/tag/push are individually authorized. Historical `v2.1.1` remains untouched.

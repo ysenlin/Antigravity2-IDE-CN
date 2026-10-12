@@ -1,6 +1,6 @@
 # Antigravity IDE 简体中文补丁
 
-本项目为 Windows 和 macOS 版 **Antigravity IDE 2.5.5** 提供一键简体中文脚本补丁。自 2.5.2 起，发布包不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
+本项目为 Windows 和 macOS 版 **Antigravity IDE 2.5.5** 提供一键简体中文脚本补丁。自 2.5.2 起，不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
 
 项目地址：<http://172.16.254.253:3000/ysenlin/Antigravity-IDE-cn>
 
@@ -8,14 +8,14 @@
 
 ## Windows 安装
 
-1. 下载并解压 `antigravity-ide-cn-2.5.5.zip`。
+1. 在项目发布页下载对应 tag 的 `Source code (zip)` 并解压，保留完整源码目录。
 2. 保存当前工作进度。
 3. 双击 `安装中文汉化.bat`；脚本会结束与目标安装路径完全匹配的 Antigravity IDE 进程。
 4. 脚本只有在全部文件写入和校验成功后才会自动启动 IDE；若出现错误，请保留窗口中的完整提示。
 
 ## macOS 安装
 
-1. 下载并解压 `antigravity-ide-cn-2.5.5.zip`。
+1. 在项目发布页下载对应 tag 的 `Source code (zip)` 并解压，保留完整源码目录。
 2. 保存当前工作进度。
 3. 打开“终端”，进入解压目录后运行：
 
@@ -25,7 +25,7 @@
 
 4. 脚本会在 `/Applications` 和 `~/Applications` 中定位唯一的 IDE，成功后自动启动。若安装在其他目录，请直接用 IDE 自带运行时执行 `patch_cli.js --install-dir <app/Contents/Resources/app>`。
 
-脚本修改应用包后会移除下载隔离属性，并使用 macOS 自带 `codesign` 做本地 ad-hoc 重签名；签名失败时不会启动 IDE，安装入口会先尝试恢复本次补丁。Windows 生成的 ZIP 不保证保留可执行位，因此发布包统一建议使用上面的 `bash` 命令，不承诺双击 `.command` 可用。
+脚本修改应用包后会移除下载隔离属性，并使用 macOS 自带 `codesign` 做本地 ad-hoc 重签名；签名失败时不会启动 IDE，安装入口会先尝试恢复本次补丁。macOS 统一使用上面的 `bash` 命令运行安装脚本。
 
 安装脚本仅接受以下官方版本：
 
@@ -57,15 +57,9 @@ macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/
 
 官方升级过 IDE、当前文件被其他程序修改或备份清单不一致时，恢复会拒绝执行，避免把旧文件覆盖到新版本。
 
-## 发布包
+## 源码发布
 
-发布人员在仓库根目录运行：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1
-```
-
-产物为 `dist/antigravity-ide-cn-2.5.5.zip`。打包脚本使用临时目录和运行时白名单，包内包含补丁核心、CLI、规则加载器、Windows/macOS 安装与恢复入口，以及索引声明的全部规则分片和内置扩展翻译；测试、文档、Skill、旧 VSIX/Python/扩展入口、缓存和备份均不会进入 ZIP。发布者核对清单和 SHA-256 后自行上传，脚本不会上传文件。
+对外提供仓库源码。发布 tag 后，用户下载平台自动提供的 `Source code (zip)`，解压后直接运行根目录的安装或恢复脚本；也可以从对应 tag 检出源码。仓库不再单独构建或上传运行时 ZIP。
 
 ## 翻译规则维护
 
@@ -81,14 +75,13 @@ python -m unittest discover -s tests -v
 node --check patch_core.js
 node --check patch_cli.js
 node --check rules_loader.js
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package_release.ps1
 ```
 
-自动化测试与 ZIP 清单只能证明离线补丁和发布产物正确，不能代替真实安装和界面汉化验收。
+自动化测试只能证明离线补丁行为，不能代替真实安装和界面汉化验收。
 
 ## 历史版本
 
-2.1.1 及更早版本曾通过 VSIX/Python 双路径发布，仅保留在历史 Changelog 和 Git 标签中；2.5.2+ 发布包不再保留或执行这些旧路径。
+2.1.1 及更早版本曾通过 VSIX/Python 双路径发布，仅保留在历史 Changelog 和 Git 标签中；当前源码不再保留或执行这些旧路径。
 
 ## 许可证
 

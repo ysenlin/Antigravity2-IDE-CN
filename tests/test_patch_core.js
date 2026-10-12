@@ -196,6 +196,49 @@ test('buildCandidates patches all supported artifacts without touching the insta
     assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
 });
 
+test('buildCandidates translates notification settings in NLS and active language pack', (t) => {
+    const fixture = createFixture(t);
+    const chatDescription = 'Controls whether a chat session should present the user with an OS notification when a response is received while the window is not in focus. This includes a window badge as well as notification toast.';
+    const taskDescription = 'Controls the minimum task runtime in milliseconds before showing an OS notification when the task finishes while the window is not in focus. Set to -1 to disable notifications. Set to 0 to always show notifications. This includes a window badge as well as notification toast.';
+    const chatTranslation = '控制窗口未聚焦时，会话收到回复是否向用户显示操作系统通知。包括窗口徽标和通知横幅。';
+    const taskTranslation = '控制窗口未聚焦时，任务完成后显示操作系统通知所需的最短任务运行时间（毫秒）。设为 -1 禁用通知；设为 0 始终显示通知。包括窗口徽标和通知横幅。';
+    const nlsPath = path.join(fixture.installDir, 'out/nls.messages.json');
+    const messages = JSON.parse(fs.readFileSync(nlsPath, 'utf8'));
+    messages.push(chatDescription, taskDescription);
+    fs.writeFileSync(nlsPath, JSON.stringify(messages));
+
+    const candidates = buildCandidates(fixture.options);
+    assert.equal(candidates.ok, true, candidates.reason);
+    assert.deepEqual(
+        JSON.parse(candidates.files['out/nls.messages.json'].toString('utf8')).slice(-2),
+        [chatTranslation, taskTranslation],
+    );
+    assert.match(taskTranslation, /毫秒/);
+    assert.match(taskTranslation, /-1 禁用通知/);
+    assert.match(taskTranslation, /0 始终显示通知/);
+
+    const activeLanguagePack = JSON.parse(candidates.externalFiles[fixture.activeTranslation].toString('utf8'));
+    assert.deepEqual(activeLanguagePack.contents['vs/workbench/contrib/chat/browser/chat.contribution'], {
+        'chat.notifyWindowOnResponseReceived': chatTranslation,
+    });
+    assert.deepEqual(activeLanguagePack.contents['vs/workbench/contrib/tasks/browser/task.contribution'], {
+        'task.NotifyWindowOnTaskCompletion': taskTranslation,
+    });
+    assert.equal(Object.hasOwn(
+        activeLanguagePack.contents['vs/workbench/contrib/chat/browser/chat.contribution'],
+        'notifyWindowOnResponseReceived',
+    ), false);
+    assert.equal(Object.hasOwn(
+        activeLanguagePack.contents['vs/workbench/contrib/tasks/browser/task.contribution'],
+        'NotifyWindowOnTaskCompletion',
+    ), false);
+    assert.deepEqual(activeLanguagePack.contents.existing, { key: '保留' });
+    assert.deepEqual(activeLanguagePack.contents[SETTINGS_MODULE], {
+        existingKey: '保留设置',
+        openAntigravitySettings: '打开 {0} 用户设置',
+    });
+});
+
 test('buildCandidates translates media and semantic search seams without altering dynamic details', (t) => {
     const fixture = createFixture(t);
     const actualRules = loadRuleSet(path.resolve(__dirname, '..')).rules;
@@ -295,6 +338,29 @@ test('buildCandidates fails closed when any exact translation rule is missing', 
     assert.equal(result.ok, false);
     assert.match(result.reason, /fully match|out_main/i);
     assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
+});
+
+test('buildCandidates does not count a shared target as raw source coverage', (t) => {
+    const fixture = createFixture(t);
+    writeRuleSet(fixture.packageDir, {
+        out_main: [
+            ['"Alpha settings"', '"设置"'],
+            ['"Missing settings"', '"设置"'],
+        ],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    });
+
+    const result = buildCandidates(fixture.options);
+    assert.equal(result.ok, false);
+    assert.deepEqual(result.ruleResults.out_main, {
+        matched: 1,
+        total: 2,
+        missing: ['"Missing settings"'],
+    });
+    assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
+    assert.equal(fs.existsSync(fixture.backupRoot), false);
 });
 
 test('buildCandidates fails closed when the required extension manifest or translated source drifts', (t) => {
@@ -481,6 +547,25 @@ test('buildCandidates uses the longest source first without cascading replacemen
     assert.match(output, /const long = "Alpha";/);
     assert.match(output, /const short = "短目标";/);
     assert.doesNotMatch(output, /const long = "短目标";/);
+});
+
+test('buildCandidates counts nested sources from raw input while preserving longest-match replacement', (t) => {
+    const fixture = createFixture(t);
+    writeRuleSet(fixture.packageDir, {
+        out_main: [
+            ['Alpha settings', '长标签'],
+            ['Alpha', '短标签'],
+        ],
+        jetski_main: [['"Beta quick settings"', '"快速设置"']],
+        workbench: [['"Gamma workbench"', '"工作台"']],
+        antigravity_extension: [['"Delta extension"', '"扩展"']],
+    });
+    fs.writeFileSync(path.join(fixture.installDir, fixture.files.out_main), 'const label = "Alpha settings";\n');
+
+    const result = buildCandidates(fixture.options);
+    assert.equal(result.ok, true, result.reason);
+    assert.deepEqual(result.ruleResults.out_main, { matched: 2, total: 2, missing: [] });
+    assert.equal(result.files[fixture.files.out_main].toString('utf8'), `${PATCH_MARKER}\nconst label = "长标签";\n`);
 });
 
 test('applyPatch creates a version-bound external backup manifest', (t) => {
@@ -856,168 +941,6 @@ test('macOS process detection matches the exact app executable and fails closed 
         return '';
     }, 'darwin', resolveMacExecutable), true);
     assert.equal(queries, 3);
-});
-
-function listFiles(root) {
-    const files = [];
-    function visit(current) {
-        for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
-            const full = path.join(current, entry.name);
-            if (entry.isDirectory()) visit(full);
-            else files.push(path.relative(root, full).split(path.sep).join('/'));
-        }
-    }
-    visit(root);
-    return files.sort();
-}
-
-test('release package contains only the script runtime allowlist', (t) => {
-    if (process.platform !== 'win32') {
-        t.skip('PowerShell release packaging is Windows-only');
-        return;
-    }
-    const repoRoot = path.resolve(__dirname, '..');
-    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-release-package-'));
-    t.after(() => fs.rmSync(tempRoot, { recursive: true, force: true }));
-    const zipPath = path.join(tempRoot, 'antigravity-ide-cn-2.5.5.zip');
-    execFileSync('powershell.exe', [
-        '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-        '-File', path.join(repoRoot, 'scripts', 'package_release.ps1'),
-        '-OutputPath', zipPath,
-    ], { stdio: 'pipe', windowsHide: true });
-
-    const extracted = path.join(tempRoot, 'extracted');
-    execFileSync('powershell.exe', [
-        '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
-        'Expand-Archive -LiteralPath $env:AG_ZIP -DestinationPath $env:AG_EXTRACTED -Force',
-    ], {
-        env: { ...process.env, AG_ZIP: zipPath, AG_EXTRACTED: extracted },
-        stdio: 'pipe',
-        windowsHide: true,
-    });
-
-    const extensionFiles = fs.readdirSync(path.join(repoRoot, 'translations', 'extensions'))
-        .filter(name => name.endsWith('.i18n.json'))
-        .map(name => `translations/extensions/${name}`);
-    const ruleIndex = JSON.parse(fs.readFileSync(
-        path.join(repoRoot, 'translations', 'rules', 'index.json'),
-        'utf8',
-    ));
-    const ruleFiles = Object.values(ruleIndex)
-        .flat()
-        .map(relative => `translations/rules/${relative.replaceAll('\\', '/')}`);
-    const expected = [
-        'patch_cli.js',
-        'patch_core.js',
-        'rules_loader.js',
-        'translations/rules/index.json',
-        ...ruleFiles,
-        '安装中文汉化.bat',
-        '安装中文汉化.command',
-        '恢复官方英文.bat',
-        '恢复官方英文.command',
-        ...extensionFiles,
-    ].sort();
-    assert.deepEqual(listFiles(extracted), expected);
-    assert.deepEqual(loadRuleSet(extracted).rules, loadRuleSet(repoRoot).rules);
-    assert.equal(listFiles(extracted).some(relative => relative === 'translations/patch_rules.json'), false);
-    for (const filename of ['安装中文汉化.command', '恢复官方英文.command']) {
-        assert.doesNotMatch(fs.readFileSync(path.join(extracted, filename), 'utf8'), /\r/);
-    }
-});
-
-test('release package rejects legacy and unsafe indexed rule layouts', (t) => {
-    if (process.platform !== 'win32') {
-        t.skip('PowerShell release packaging is Windows-only');
-        return;
-    }
-    const sourceRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-release-layout-'));
-    t.after(() => fs.rmSync(sourceRoot, { recursive: true, force: true }));
-    const index = {
-        out_main: ['out_main/01-fixture.json'],
-        jetski_main: ['jetski_main/01-fixture.json'],
-        workbench: ['workbench/01-fixture.json'],
-        antigravity_extension: ['antigravity_extension/01-fixture.json'],
-    };
-    const files = {
-        'patch_core.js': '',
-        'patch_cli.js': '',
-        'rules_loader.js': '',
-        '安装中文汉化.bat': '',
-        '安装中文汉化.command': '',
-        '恢复官方英文.bat': '',
-        '恢复官方英文.command': '',
-        'translations/extensions/google.antigravity.i18n.json': '{}',
-        'translations/rules/index.json': JSON.stringify(index),
-        'translations/rules/out_main/01-fixture.json': JSON.stringify([['a', '甲']]),
-        'translations/rules/jetski_main/01-fixture.json': JSON.stringify([['b', '乙']]),
-        'translations/rules/workbench/01-fixture.json': JSON.stringify([['c', '丙']]),
-        'translations/rules/antigravity_extension/01-fixture.json': JSON.stringify([['d', '丁']]),
-    };
-    for (const [relative, content] of Object.entries(files)) {
-        const filepath = path.join(sourceRoot, relative);
-        fs.mkdirSync(path.dirname(filepath), { recursive: true });
-        fs.writeFileSync(filepath, content);
-    }
-    const run = () => spawnSync('powershell.exe', [
-        '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-        '-File', path.join(path.resolve(__dirname, '..'), 'scripts', 'package_release.ps1'),
-        '-SourceRoot', sourceRoot,
-        '-OutputPath', path.join(sourceRoot, 'candidate.zip'),
-    ], { encoding: 'utf8', windowsHide: true });
-    const candidate = path.join(sourceRoot, 'candidate.zip');
-    let result = run();
-    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
-    fs.unlinkSync(candidate);
-
-    fs.writeFileSync(path.join(sourceRoot, 'translations', 'patch_rules.json'), '{}');
-    result = run();
-    assert.notEqual(result.status, 0);
-    assert.equal(fs.existsSync(candidate), false);
-    fs.rmSync(path.join(sourceRoot, 'translations', 'patch_rules.json'));
-
-    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), {
-        ...index,
-        out_main: 'out_main/01-fixture.json',
-    });
-    result = run();
-    assert.notEqual(result.status, 0);
-    assert.equal(fs.existsSync(candidate), false);
-
-    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), {
-        ...index,
-        out_main: ['out_main/01-fixture.json', 'out_main/01-FIXTURE.json'],
-    });
-    result = run();
-    assert.notEqual(result.status, 0);
-    assert.equal(fs.existsSync(candidate), false);
-
-    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), {
-        ...index,
-        out_main: ['out_main/bad:name.json'],
-    });
-    result = run();
-    assert.notEqual(result.status, 0);
-    assert.equal(fs.existsSync(candidate), false);
-
-    writeJson(path.join(sourceRoot, 'translations', 'rules', 'index.json'), index);
-    const linkedModule = path.join(sourceRoot, 'translations', 'rules', 'out_main');
-    const externalModule = path.join(sourceRoot, 'external-rules', 'out_main');
-    fs.mkdirSync(externalModule, { recursive: true });
-    fs.copyFileSync(
-        path.join(sourceRoot, 'translations', 'rules', 'out_main', '01-fixture.json'),
-        path.join(externalModule, '01-fixture.json'),
-    );
-    fs.rmSync(linkedModule, { recursive: true, force: true });
-    const junction = spawnSync('cmd.exe', ['/d', '/c', 'mklink', '/J', linkedModule, externalModule], {
-        encoding: 'utf8',
-        windowsHide: true,
-    });
-    assert.equal(junction.status, 0, `${junction.stdout}\n${junction.stderr}`);
-    result = run();
-    assert.notEqual(result.status, 0);
-    assert.equal(fs.existsSync(candidate), false);
-    fs.rmdirSync(linkedModule);
 });
 
 test('Windows batch wrappers select UTF-8 before launching the patch CLI', () => {
