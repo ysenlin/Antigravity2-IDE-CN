@@ -68,6 +68,18 @@
         "headerText:`处理了 ${Ezt(r)}`"
     ],
     [
+        "Ezt=t=>{let e=Math.max(1,Math.floor(t/1e3));if(e<60)return`${e}s`;let i=Math.floor(e/60);if(i<60)return`${i}m`;let n=Math.floor(i/60),r=i%60;return r>0?`${n}h ${r}m`:`${n}h`}",
+        "Ezt=t=>{let e=Math.max(1,Math.floor(t/1e3));if(e<60)return`${e} 秒`;let i=Math.floor(e/60);if(i<60)return`${i} 分钟`;let n=Math.floor(i/60),r=i%60;return r>0?`${n} 小时 ${r} 分钟`:`${n} 小时`}"
+    ],
+    [
+        "`${l.killed?\"Stopped after\":\"Worked for\"} ${Ezt(kb(l.lastModifiedTime).getTime()-kb(l.createdTime).getTime())}`",
+        "`${l.killed?\"停止前运行了\":\"处理了\"} ${Ezt(kb(l.lastModifiedTime).getTime()-kb(l.createdTime).getTime())}`"
+    ],
+    [
+        "`${l.terminatedEarly?\"Stopped after\":\"Worked for\"} ${Ezt(l.completedAtMs-l.createdAtMs)}`",
+        "`${l.terminatedEarly?\"停止前运行了\":\"处理了\"} ${Ezt(l.completedAtMs-l.createdAtMs)}`"
+    ],
+    [
         "i=`${e} Background Process${e===1?\"\":\"es\"} Running`",
         "i=`${e} 个后台进程正在运行`"
     ],

@@ -24,6 +24,18 @@
         "headerText:`处理了 ${TCe(a)}`"
     ],
     [
+        "TCe=e=>{let t=Math.max(1,Math.floor(e/1e3));if(t<60)return`${t}s`;let r=Math.floor(t/60);if(r<60)return`${r}m`;let n=Math.floor(r/60),a=r%60;return a>0?`${n}h ${a}m`:`${n}h`}",
+        "TCe=e=>{let t=Math.max(1,Math.floor(e/1e3));if(t<60)return`${t} 秒`;let r=Math.floor(t/60);if(r<60)return`${r} 分钟`;let n=Math.floor(r/60),a=r%60;return a>0?`${n} 小时 ${a} 分钟`:`${n} 小时`}"
+    ],
+    [
+        "`${l.killed?\"Stopped after\":\"Worked for\"} ${TCe(Cu(l.lastModifiedTime).getTime()-Cu(l.createdTime).getTime())}`",
+        "`${l.killed?\"停止前运行了\":\"处理了\"} ${TCe(Cu(l.lastModifiedTime).getTime()-Cu(l.createdTime).getTime())}`"
+    ],
+    [
+        "`${l.terminatedEarly?\"Stopped after\":\"Worked for\"} ${TCe(l.completedAtMs-l.createdAtMs)}`",
+        "`${l.terminatedEarly?\"停止前运行了\":\"处理了\"} ${TCe(l.completedAtMs-l.createdAtMs)}`"
+    ],
+    [
         "r=`${t} Background Process${t===1?\"\":\"es\"} Running`",
         "r=`${t} 个后台进程正在运行`"
     ],

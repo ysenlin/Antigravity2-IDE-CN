@@ -725,6 +725,12 @@ for (const [relative, content] of Object.entries(result.files)) {
                 "Sonnet 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。",
             ),
             (
+                "Opus 5.5 is now available on paid Pro and Ultra plans. "
+                "Third-party model access will no longer be available on your "
+                "current plan starting on November 2, 2026.",
+                "Opus 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。",
+            ),
+            (
                 "GPT-OSS will be removed from Antigravity on November 2, 2026.",
                 "GPT-OSS 将于 2026 年 11 月 2 日从 Antigravity 移除。",
             ),
@@ -763,6 +769,13 @@ for (const [relative, content] of Object.entries(result.files)) {
         for text, translation in screenshot_warnings:
             samples.extend([text, text + " Updated service wording."])
             expected.extend([translation, text + " Updated service wording."])
+            for changed in (
+                text.replace("November 2, 2026", "November 3, 2026"),
+                text.replace("5.5", "5.6"),
+            ):
+                if changed != text:
+                    samples.append(changed)
+                    expected.append(changed)
         unknown_removal_date = screenshot_warnings[-1][0].replace(
             "November 2, 2026", "November 3, 2026"
         )
@@ -1403,6 +1416,52 @@ for (const [relative, content] of Object.entries(result.files)) {
             patched = apply_rules(self.raw[module], self.rules[module])
             self.assertIn(title_target, patched, module)
             self.assertNotIn(title_source, patched, module)
+
+    def test_conversation_elapsed_time_uses_chinese_units_at_all_ui_callers(self):
+        outputs = self.production_candidates()
+        milliseconds = [
+            -1000, 0, 999, 1000, 1999, 8000, 59999, 60000, 65000,
+            3599999, 3600000, 3660000, 7200000, 86400000,
+        ]
+        expected = [
+            "1 秒", "1 秒", "1 秒", "1 秒", "1 秒", "8 秒", "59 秒",
+            "1 分钟", "1 分钟", "59 分钟", "1 小时", "1 小时 1 分钟",
+            "2 小时", "24 小时",
+        ]
+        for module, formatter in (
+            ("out_main", "tye"),
+            ("jetski_main", "TCe"),
+            ("workbench", "Ezt"),
+        ):
+            source, target = next(
+                pair for pair in self.rules[module]
+                if pair[0].startswith(f"{formatter}=")
+            )
+            candidate = outputs[module]
+            self.assertEqual(self.raw[module].count(source), 1, module)
+            self.assertEqual(candidate.count(target), 1, module)
+            script = (
+                f"const {target};"
+                f"console.log(JSON.stringify({json.dumps(milliseconds)}.map({formatter})))"
+            )
+            result = subprocess.run(
+                ["node", "--input-type=module", "-e", script],
+                check=True, capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(json.loads(result.stdout), expected, module)
+            for flag in ("killed", "terminatedEarly"):
+                prefix = f'l.{flag}?"Stopped after":"Worked for"'
+                prefix_zh = f'l.{flag}?"停止前运行了":"处理了"'
+                seam = next(
+                    pair for pair in self.rules[module]
+                    if prefix in pair[0] and f"{formatter}(" in pair[0]
+                )
+                self.assertEqual(self.raw[module].count(seam[0]), 1, module)
+                self.assertEqual(candidate.count(seam[1]), 1, module)
+                self.assertIn(prefix_zh, seam[1], module)
+                self.assertEqual(seam[0].replace(prefix, prefix_zh), seam[1], module)
+                self.assertNotIn(seam[0], candidate, module)
+            self.assertNotIn('"Stopped after":"Worked for"', candidate, module)
 
     def test_common_interaction_statuses_and_slash_descriptions_are_localized(self):
         expected = {
