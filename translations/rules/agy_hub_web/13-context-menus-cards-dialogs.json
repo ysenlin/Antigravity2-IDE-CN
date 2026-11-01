@@ -93,7 +93,7 @@
   ],
   [
     "return c>0?c+d===1?\"file\":\"files\":d>0?d===1?\"artifact\":\"artifacts\":\"\"}function R4b",
-    "return c>0?c+d===1?\"1 个文件\":`${c+d} 个文件`:d>0?d===1?\"1 个工件\":`${d} 个工件`:\"}function R4b"
+    "return c>0?(c+d===1?\"1 个文件\":(c+d)+\" 个文件\"):d>0?(d===1?\"1 个工件\":d+\" 个工件\"):\"\"}function R4b"
   ],
   [
     "var Nxc=[{id:\"subagents\",title:\"Subagents\",defaultEnabled:!0},{id:\"backgroundTasks\",title:\"Background Tasks\",defaultEnabled:!0},{id:\"goals\",title:\"Goals\",defaultEnabled:!0},{id:\"documents\",title:\"Documents\",defaultEnabled:!0},{id:\"artifacts\",title:\"Artifacts\",defaultEnabled:!0},{id:\"links\",title:\"Links\",defaultEnabled:!0},{id:\"modifiedFiles\",title:\"Modified Files\",defaultEnabled:!1},{id:\"uploads\",title:\"Uploads\",defaultEnabled:!1}];",
