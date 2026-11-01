@@ -23,7 +23,16 @@ const BUNDLE_PATHS = {
 const HUB_IDENTITY = Object.freeze({
     expectedIdeVersion: TARGET_IDE_VERSION,
     expectedIdeCommit: TARGET_COMMIT,
-    expectedAgySha512: '6f44299b3b2f8ddb349f1e21bf07962c602a117adb62d7e81a4b041ede2067ec77ed26059f8636cb94295bfc9dd9f8ca9bf9ca4f4b4159ee6171a17a082c4082',
+    expectedAgySha512: {
+        win32: [
+            '6f44299b3b2f8ddb349f1e21bf07962c602a117adb62d7e81a4b041ede2067ec77ed26059f8636cb94295bfc9dd9f8ca9bf9ca4f4b4159ee6171a17a082c4082',
+        ],
+        darwin: [
+            'ca1c6241a315dd6d00bd0ca32d7f2e92e5949292a125146ac62f65bf13bf7d2eb113b8a8ae7de5f54b3f100d31dcc9207d4c1e3d6425973f10dca4aab8da3080',
+            '58aee813cb585cd031737eaf288d4e30d4c1208bc429c3ee1ce3c4553ff4d0d655485423da2ff91f4db4f6c10908e6a6776d71fdf679cb676769cd1294022da4',
+            '6a888f4df28bd4d582780a7c5d03a3b915fca47bf82d70c1983bd83981fc18c8fa19da9aa546259a8c6255c532e0370808c3314e71f89e87f4ddeb667b69963f',
+        ],
+    },
     expectedSourceSha256: 'c30421a32a0c473db20fc5fb1a6b5b644242684689dc6283ce701d7581df5913',
 });
 const HUB_REQUEST_SEAM = 'E.path.endsWith(".svg")&&!s.has(E.scheme)?g({cancel:!l(m)}):g({cancel:!1})}),$P.defaultSession.webRequest.onHeadersReceived';
@@ -391,16 +400,26 @@ function literalPattern(values) {
 }
 
 function replaceExact(content, rules) {
+    const isCRLF = content.includes('\r\n');
+    const normalizedRules = rules.map(([source, replacement]) => {
+        if (!isCRLF && source.includes('\r\n')) {
+            return [source.replace(/\r\n/g, '\n'), replacement.replace(/\r\n/g, '\n')];
+        }
+        if (isCRLF && !source.includes('\r\n') && source.includes('\n')) {
+            return [source.replace(/\n/g, '\r\n'), replacement.replace(/\n/g, '\r\n')];
+        }
+        return [source, replacement];
+    });
     const sourceContent = content.replace(/^\/\* zh-hans-patched[^*]*\*\/\r?\n?/, '');
     let output = sourceContent;
-    const replacements = new Map(rules);
-    const presentSources = new Set(rules
+    const replacements = new Map(normalizedRules);
+    const presentSources = new Set(normalizedRules
         .filter(([source]) => sourceContent.includes(source))
         .map(([source]) => source));
     if (replacements.size) {
         output = output.replace(literalPattern(replacements.keys()), source => replacements.get(source));
     }
-    const missing = rules
+    const missing = normalizedRules
         .filter(([source]) => !presentSources.has(source))
         .map(([source]) => source);
     return { content: `${PATCH_MARKER}\n${output}`, matched: presentSources.size, missing };
@@ -585,10 +604,8 @@ function buildCandidates(options = {}) {
         reportProgress(options, 'modify', '正在更新 out/nls.messages.json 多语言本地化资源...', { file: NLS_PATH });
         if (rules.agy_hub_web) {
             files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web), 'utf8');
-            if ((options.platform || process.platform) === 'win32') {
-                const watcherPath = BUNDLE_PATHS.agy_vscode_extension;
-                files[watcherPath] = Buffer.from(preserveHubNavigation(files[watcherPath].toString('utf8')), 'utf8');
-            }
+            const watcherPath = BUNDLE_PATHS.agy_vscode_extension;
+            files[watcherPath] = Buffer.from(preserveHubNavigation(files[watcherPath].toString('utf8')), 'utf8');
             reportProgress(options, 'verify',
                 `已配置 ${rules.agy_hub_web.length} 条 agy 前端规则；实际源文哈希与规则消费将在 IDE 加载时验证。`);
         }

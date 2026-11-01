@@ -9,6 +9,41 @@ const {
     inspectInstallation,
     revertPatch,
 } = require('./patch_core');
+const { resignMacApp } = require('./scripts/resign_macos_app');
+const {
+    inspectBinaryTitlePrompt,
+    patchBinaryTitlePrompt,
+    revertBinaryTitlePrompt
+} = require('./title_prompt_patch');
+
+function ensureLocaleConfigured() {
+    const candidateDirs = [
+        path.join(os.homedir(), '.antigravity-ide'),
+        process.platform === 'darwin'
+            ? path.join(os.homedir(), 'Library', 'Application Support', 'Antigravity IDE')
+            : (process.env.APPDATA ? path.join(process.env.APPDATA, 'Antigravity IDE') : null)
+    ].filter(Boolean);
+
+    for (const dir of candidateDirs) {
+        try {
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+            const argvPath = path.join(dir, 'argv.json');
+            let content = {};
+            if (fs.existsSync(argvPath)) {
+                try {
+                    const raw = fs.readFileSync(argvPath, 'utf8');
+                    const stripped = raw.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '');
+                    content = JSON.parse(stripped);
+                } catch {}
+            }
+            if (content.locale !== 'zh-cn') {
+                content.locale = 'zh-cn';
+                fs.writeFileSync(argvPath, JSON.stringify(content, null, '\t') + '\n', 'utf8');
+                console.log(`[语言配置] 已在 ${argvPath} 中配置 "locale": "zh-cn"`);
+            }
+        } catch {}
+    }
+}
 
 function parseArgs(argv) {
     let command = 'install';
@@ -347,6 +382,47 @@ function main(argv = process.argv.slice(2)) {
         result = { ok: false, reason: error.message, partial: true };
     }
     printResult(args.command, result);
+
+    if (result.ok && args.command === 'install') {
+        ensureLocaleConfigured();
+        if (process.platform === 'darwin') {
+            const appIndex = installDir.indexOf('.app');
+            if (appIndex !== -1) {
+                const appPath = installDir.slice(0, appIndex + 4);
+                resignMacApp(appPath);
+            }
+        }
+        // 自动探测并补丁 agy 会话标题 Prompt
+        const candidateAgyPaths = [
+            path.join(os.homedir(), '.gemini', 'bin', process.platform === 'win32' ? 'agy.exe' : 'agy'),
+            path.join(os.homedir(), '.local', 'bin', 'agy'),
+        ];
+        for (const agyP of candidateAgyPaths) {
+            if (fs.existsSync(agyP)) {
+                const pRes = patchBinaryTitlePrompt(agyP);
+                if (pRes.ok) {
+                    console.log(`[会话标题] 成功对 ${agyP} 应用中文会话命名提示词补丁！`);
+                    if (process.platform === 'darwin') {
+                        childProcess.spawnSync('/usr/bin/codesign', ['--force', '--sign', '-', agyP]);
+                    }
+                }
+            }
+        }
+    } else if (result.ok && args.command === 'revert') {
+        const candidateAgyPaths = [
+            path.join(os.homedir(), '.gemini', 'bin', process.platform === 'win32' ? 'agy.exe' : 'agy'),
+            path.join(os.homedir(), '.local', 'bin', 'agy'),
+        ];
+        for (const agyP of candidateAgyPaths) {
+            if (fs.existsSync(agyP)) {
+                revertBinaryTitlePrompt(agyP);
+                if (process.platform === 'darwin') {
+                    childProcess.spawnSync('/usr/bin/codesign', ['--force', '--sign', '-', agyP]);
+                }
+            }
+        }
+    }
+
     return result.ok ? 0 : result.partial ? 2 : 1;
 }
 

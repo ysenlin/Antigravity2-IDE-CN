@@ -35,7 +35,7 @@ function get(url, options = {}) {
 test('synthetic fixture: exact script redirects, static GET revalidates and exposes no credentials', async t => {
     const { loader, state } = fixture(); t.after(() => loader.dispose());
     const result = await redirect(loader);
-    assert.match(result.redirectURL, /^http:\/\/127\.0\.0\.2:\d+\/[a-f0-9]{48}\/main\.js$/);
+    assert.match(result.redirectURL, /^http:\/\/127\.0\.0\.[12]:\d+\/[a-f0-9]{48}\/main\.js$/);
     const response = await get(result.redirectURL, { headers: { cookie: 'synthetic-secret', authorization: 'synthetic-secret' } });
     assert.equal(response.status, 200);
     assert.equal(response.body, 'const label="打开 Agent 设置";');
@@ -399,4 +399,14 @@ test('actual HTTP source fetch rejects oversized resources', async t => {
     t.after(() => loader.dispose());
     const origin = 'http://127.0.0.1:' + backend.address().port;
     assert.deepEqual(await redirect(loader, { ...details, url: origin + '/main.js', frame: { url: origin } }), { cancel: false });
+});
+
+test('macOS owner probe trace and binary identity contract', async t => {
+    if (process.platform !== 'darwin') return t.skip('macOS process probe contract');
+    const { config } = fixture();
+    const loader = createHubLoader(config, require);
+    t.after(() => loader.dispose());
+    // Non-listening port fails closed
+    const invalidOrigin = 'http://127.0.0.1:1';
+    assert.deepEqual(await redirect(loader, { ...details, url: invalidOrigin + '/main.js', frame: { url: invalidOrigin } }), { cancel: false });
 });

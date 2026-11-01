@@ -51,7 +51,9 @@ test('explicit invalid clean samples fail instead of skipping in Node and Python
         const node = spawnSync(process.execPath, ['--test',
             path.join(__dirname, 'test_live_sample_integration.js'),
             path.join(__dirname, 'test_runtime_flow_contracts.js')], { env, encoding: 'utf8' });
-        const python = spawnSync('python', [path.join(__dirname, 'test_patch_regressions.py'),
+        const pythonBin = process.env.PYTHON || (process.platform === 'win32' ? 'python' :
+            (spawnSync('python3', ['--version']).status === 0 ? 'python3' : 'python'));
+        const python = spawnSync(pythonBin, [path.join(__dirname, 'test_patch_regressions.py'),
             'PatchRegressionTests.test_mcp_server_error_expression_preserves_runtime_payload'], { env, encoding: 'utf8' });
         t.diagnostic(`sample gate ${mode}: Node exit=${node.status}, Python exit=${python.status}`);
         for (const [runtime, result] of [['Node', node], ['Python', python]]) {

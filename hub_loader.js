@@ -10,7 +10,12 @@ function createHubLoader(config, requireFn, testAdapters) {
     const cp = requireFn('node:child_process');
     const adapters = testAdapters || {};
     const timeout = adapters.timeoutMs || 12000;
-    const agyPath = path.join(os.homedir(), '.gemini', 'bin', 'agy.exe');
+    const loopbackHost = adapters.loopbackHost || (process.platform === 'win32' ? '127.0.0.2' : '127.0.0.1');
+    const defaultAgyName = process.platform === 'win32' ? 'agy.exe' : 'agy';
+    const agyCandidate = path.join(os.homedir(), '.gemini', 'bin', defaultAgyName);
+    const agyFallback = path.join(os.homedir(), '.local', 'bin', defaultAgyName);
+    const agyPath = (typeof fs.existsSync === 'function' && fs.existsSync(agyCandidate)) || typeof fs.existsSync !== 'function'
+        ? agyCandidate : agyFallback;
     const jobs = new Map();
     const routes = new Map();
     let server, starting, translated, disposed = false, announced = false;
@@ -56,20 +61,78 @@ if(!$ok){throw 'root'}
     function checkOwner(origin) {
         if (adapters.checkOwner) return adapters.checkOwner(origin);
         return new Promise((resolve, reject) => {
-            if (process.platform !== 'win32' || !process.env.SystemRoot) return reject(Error('owner'));
-            cp.execFile(path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
-                ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], {
-                    windowsHide: true, timeout: 8000, maxBuffer: 65536,
-                    env: { ...process.env, AGY_CN_PORT: new URL(origin).port, AGY_CN_IDE_PID: String(process.pid),
-                        AGY_CN_IDE_EXE: process.execPath, AGY_CN_BINARY: agyPath },
-                }, (error, output) => {
-                    if (error) return reject(Error('owner'));
-                    try {
-                        const result = JSON.parse(output);
-                        if (typeof result.identity !== 'string' || !result.identity) throw Error('owner');
-                        resolve(result.identity);
-                    } catch { reject(Error('owner')); }
+            const parsedUrl = new URL(origin);
+            if (parsedUrl.hostname !== '127.0.0.1' && parsedUrl.hostname !== 'localhost') return reject(Error('owner'));
+            const port = parsedUrl.port;
+            if (!port) return reject(Error('owner'));
+
+            if (process.platform === 'win32') {
+                if (!process.env.SystemRoot) return reject(Error('owner'));
+                cp.execFile(path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
+                    ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], {
+                        windowsHide: true, timeout: 8000, maxBuffer: 65536,
+                        env: { ...process.env, AGY_CN_PORT: port, AGY_CN_IDE_PID: String(process.pid),
+                            AGY_CN_IDE_EXE: process.execPath, AGY_CN_BINARY: agyPath },
+                    }, (error, output) => {
+                        if (error) return reject(Error('owner'));
+                        try {
+                            const result = JSON.parse(output);
+                            if (typeof result.identity !== 'string' || !result.identity) throw Error('owner');
+                            resolve(result.identity);
+                        } catch { reject(Error('owner')); }
+                    });
+            } else if (process.platform === 'darwin') {
+                const rootPid = process.pid;
+                const execPath = process.execPath;
+                const appBundle = execPath.includes('.app/') ? execPath.slice(0, execPath.indexOf('.app/') + 4) : execPath;
+
+                cp.execFile('/usr/sbin/lsof', ['-n', '-P', `-iTCP:${port}`, '-sTCP:LISTEN', '-Fp'], { timeout: 3000 }, (err, stdout) => {
+                    if (err || !stdout) return reject(Error('owner'));
+                    const pids = stdout.trim().split('\n').filter(line => line.startsWith('p'))
+                        .map(line => parseInt(line.slice(1), 10)).filter(Number.isSafeInteger);
+                    if (pids.length !== 1) return reject(Error('owner'));
+                    const listenerPid = pids[0];
+
+                    let currentPid = listenerPid;
+                    const chain = [];
+                    const seen = new Set();
+                    let isFirst = true;
+
+                    function step(stepsLeft) {
+                        if (stepsLeft <= 0 || seen.has(currentPid)) return reject(Error('owner'));
+                        seen.add(currentPid);
+
+                        cp.execFile('/bin/ps', ['-ww', '-p', String(currentPid), '-o', 'ppid=,lstart=,command='], { timeout: 2000 }, (psErr, psStdout) => {
+                            if (psErr || !psStdout) return reject(Error('owner'));
+                            const match = psStdout.trim().match(/^(\d+)\s+([A-Za-z]{3}\s+[A-Za-z]{3}\s+\d+\s+\d+:\d+:\d+\s+\d{4})\s+(.+)$/);
+                            if (!match) return reject(Error('owner'));
+                            const ppid = parseInt(match[1], 10);
+                            const lstart = match[2];
+                            const command = match[3];
+
+                            if (isFirst) {
+                                if (!command.startsWith(agyPath)) return reject(Error('owner'));
+                                isFirst = false;
+                            } else {
+                                if (!command.startsWith(appBundle) && !command.startsWith(execPath)) return reject(Error('owner'));
+                            }
+
+                            chain.push(`${currentPid}:${lstart}`);
+
+                            if (currentPid === rootPid) {
+                                return resolve(chain.join('/'));
+                            }
+                            if (ppid <= 1) return reject(Error('owner'));
+                            currentPid = ppid;
+                            step(stepsLeft - 1);
+                        });
+                    }
+
+                    step(8);
                 });
+            } else {
+                return reject(Error('owner'));
+            }
         });
     }
     function fetchSource(origin) {
@@ -126,8 +189,11 @@ if(!$ok){throw 'root'}
         if (config.expectedIdeVersion !== undefined || config.expectedIdeCommit !== undefined) {
             if (typeof config.expectedIdeVersion !== 'string' || !config.expectedIdeVersion ||
                 typeof config.expectedIdeCommit !== 'string' || !config.expectedIdeCommit) throw Error('IDE configuration');
+            const productPath = process.platform === 'darwin' && process.execPath.includes('.app/')
+                ? path.join(path.dirname(process.execPath), '..', 'Resources', 'app', 'product.json')
+                : path.join(path.dirname(process.execPath), 'resources', 'app', 'product.json');
             const product = adapters.readProduct ? await adapters.readProduct() :
-                JSON.parse(await fs.promises.readFile(path.join(path.dirname(process.execPath), 'resources', 'app', 'product.json'), 'utf8'));
+                JSON.parse(await fs.promises.readFile(productPath, 'utf8'));
             if (!product || product.ideVersion !== config.expectedIdeVersion || product.commit !== config.expectedIdeCommit) {
                 throw Error('IDE identity');
             }
@@ -139,7 +205,11 @@ if(!$ok){throw 'root'}
             (async () => {
                 const binary = await (adapters.readBinary ? adapters.readBinary() : fs.promises.readFile(agyPath));
                 const hash = Buffer.from(await crypto.webcrypto.subtle.digest('SHA-512', binary)).toString('hex');
-                if (hash !== config.expectedAgySha512) throw Error('binary identity');
+                const expected = (typeof config.expectedAgySha512 === 'object' && config.expectedAgySha512 !== null)
+                    ? (config.expectedAgySha512[process.platform] || config.expectedAgySha512)
+                    : config.expectedAgySha512;
+                const allowedShas = Array.isArray(expected) ? expected : [expected];
+                if (!allowedShas.includes(hash)) throw Error('binary identity');
             })(),
             (async () => {
                 const source = await fetchSource(origin);
@@ -190,7 +260,7 @@ if(!$ok){throw 'root'}
                 }
             });
             service.once('error', reject);
-            service.listen(0, '127.0.0.2', () => {
+            service.listen(0, loopbackHost, () => {
                 if (disposed) { service.close(); reject(Error('disposed')); return; }
                 server = service; server.unref(); resolve();
             });
@@ -205,7 +275,7 @@ if(!$ok){throw 'root'}
         for (const [key, route] of routes) if (route.expires < Date.now()) routes.delete(key);
         const endpoint = '/' + crypto.randomBytes(24).toString('hex') + '/main.js';
         routes.set(endpoint, { origin, owner: result.owner, expires: Date.now() + 30000 });
-        return 'http://127.0.0.2:' + server.address().port + endpoint;
+        return 'http://' + loopbackHost + ':' + server.address().port + endpoint;
     }
     function redirect(details, callback) {
         let url;

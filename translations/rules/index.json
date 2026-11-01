@@ -5,7 +5,8 @@
     "out_main/02-app-browser-mixed.json",
     "out_main/03-lifecycle-settings-mixed.json",
     "out_main/04-conversation-permissions-mixed.json",
-    "out_main/05-sandbox-artifacts-mixed.json"
+    "out_main/05-sandbox-artifacts-mixed.json",
+    "out_main/06-session-dialogs-verbs.json"
   ],
   "jetski_main": [
     "jetski_main/00-runtime-status-mixed.json",
@@ -14,7 +15,8 @@
     "jetski_main/03-conversation-permissions-mixed.json",
     "jetski_main/04-access-editing-mixed.json",
     "jetski_main/05-settings-tail-mixed.json",
-    "jetski_main/06-task-execution-status.json"
+    "jetski_main/06-task-execution-status.json",
+    "jetski_main/07-session-dialogs-verbs.json"
   ],
   "workbench": [
     "workbench/00-runtime-artifacts-mixed.json",
@@ -23,7 +25,8 @@
     "workbench/03-clipboard-settings-mixed.json",
     "workbench/04-mcp-permissions-mixed.json",
     "workbench/05-plan-settings-mixed.json",
-    "workbench/06-task-flow-status.json"
+    "workbench/06-task-flow-status.json",
+    "workbench/07-session-dialogs-verbs.json"
   ],
   "antigravity_extension": [
     "antigravity_extension/00-dist-ui.json"

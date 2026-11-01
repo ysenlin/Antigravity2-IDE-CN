@@ -46,6 +46,7 @@ if [ "$AG_EXIT" -ne 0 ]; then
 fi
 
 if ! /usr/bin/xattr -dr com.apple.quarantine "$AG_APP" 2>/dev/null || \
+   ! node "$AG_SCRIPT_DIR/scripts/resign_macos_app.js" "$AG_APP" || \
    ! /usr/bin/codesign --force --deep --sign - --timestamp=none "$AG_APP"; then
     echo "[ERROR] macOS 应用重签名失败，正在恢复本次补丁。"
     ELECTRON_RUN_AS_NODE=1 "$AG_EXE" "$AG_SCRIPT_DIR/patch_cli.js" --revert \
