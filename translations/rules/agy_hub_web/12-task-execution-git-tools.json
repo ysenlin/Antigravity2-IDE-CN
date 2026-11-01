@@ -1,486 +1,474 @@
 [
-    [
-        "B.createElement(YQ.Item,{value:\"preview\",\"data-testid\":\"code-block-preview-button\"},\"Preview\"),B.createElement(YQ.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"Raw\")",
-        "B.createElement(YQ.Item,{value:\"preview\",\"data-testid\":\"code-block-preview-button\"},\"预览\"),B.createElement(YQ.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"源码\")"
-    ],
-    [
-        "\"The files below were changed by the agent and will be reverted, but other files may also be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\"",
-        "\"以下文件已被智能体修改，将被还原；但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件也可能受到影响。\""
-    ],
-    [
-        "k=h?\"This subagent was killed and can no longer be messaged.\":!g||Q||k?l?m:null:\"Messaging subagents isn't supported in remote conversations yet.\";",
-        "k=h?\"此子智能体已终止，无法再向其发送消息。\":!g||Q||k?l?m:null:\"远程会话中暂不支持向子智能体发送消息。\";"
-    ],
-    [
-        "\"The agent made no code changes, but other files may still be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\"",
-        "\"智能体未修改代码，但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件仍可能受到影响。\""
-    ],
-    [
-        "f=d?\"Amend staged changes into the current commit\":\"Stage and amend all changes into the current commit\"",
-        "f=d?\"将已暂存更改追加到当前提交中\":\"暂存并追加所有更改到当前提交中\""
-    ],
-    [
-        "ble\":return{id:c,icon:d,title:\"Agent terminated due to error\",message:a.customMessage??\"Thi",
-        "ble\":return{id:c,icon:d,title:\"智能体因错误而终止\",message:a.customMessage??\"Thi"
-    ],
-    [
-        "\"Resume it to open a new terminal. Anything that was running in this one has stopped.\"",
-        "\"恢复环境以打开新终端。当前终端中正在运行的所有任务均已停止。\""
-    ],
-    [
-        "ax-w-xs\"},\"Your administrator has disabled MCP servers for this workspace.\"))))):B.cr",
-        "ax-w-xs\"},\"你的管理员已为此工作区禁用了 MCP 服务器。\"))))):B.cr"
-    ],
-    [
-        "B.createElement(\"span\",null,\"Commit \",c,\" file\",\" \",c===1?\"change\":\"changes\",\" to\")",
-        "B.createElement(\"span\",null,\"提交 \",c,\" 个文件更改至\")"
-    ],
-    [
-        "tooltipContent:\"Stop Subagent\",labelTooltipId:`label-subagent-${J.conversationId}`",
-        "tooltipContent:\"停止子智能体\",labelTooltipId:`label-subagent-${J.conversationId}`"
-    ],
-    [
-        "label:\"Uncommitted\",subtitle:\"Staged index changes and working tree changes\"",
-        "label:\"未提交\",subtitle:\"暂存区索引更改与工作区更改\""
-    ],
-    [
-        "ix:`${c?\"Failed to execute\":b?\"Executing\":\"Executed\"} notebook`,content",
-        "ix:`${c?\"Failed to execute\":b?\"正在执行\":\"Executed\"} notebook`,content"
-    ],
-    [
-        "tooltipContent:\"Stop Task\",labelTooltipId:`label-task-${M?.stepIndex}`",
-        "tooltipContent:\"停止任务\",labelTooltipId:`label-task-${M?.stepIndex}`"
-    ],
-    [
-        "\"Lost connection to the language server. Agent features may not work.\"",
-        "\"与语言服务器断开连接。智能体功能可能无法正常工作。\""
-    ],
-    [
-        "):w?w+(v||\"The agent has encountered an internal error.\"):v,[x,v,w",
-        "):w?w+(v||\"智能体遇到内部错误。\"):v,[x,v,w"
-    ],
-    [
-        "\"Cannot start best-of-N mode: background tasks are still running.\"",
-        "\"仍有后台任务在运行，无法启动 N 选优模式。\""
-    ],
-    [
-        "tooltip:d?\"Commit staged changes\":\"Stage and commit all changes\"",
-        "tooltip:d?\"提交已暂存更改\":\"暂存并提交所有更改\""
-    ],
-    [
-        "\"Cannot start best-of-N mode: some subagents are still running.\"",
-        "\"仍有部分子智能体在运行，无法启动 N 选优模式。\""
-    ],
-    [
-        "ateElement(pU,{text:\"Background Task Output\"});\nfunction xec(){r",
-        "ateElement(pU,{text:\"后台任务输出\"});\nfunction xec(){r"
-    ],
-    [
-        "B.createElement(AB,{id:m,place:\"top\"},\"At Mention Code Block\")",
-        "B.createElement(AB,{id:m,place:\"top\"},\"@ 提及代码块\")"
-    ],
-    [
-        "E=l(\"Generating commit message...\",\"generate-commit-message\")",
-        "E=l(\"正在生成提交信息…\",\"generate-commit-message\")"
-    ],
-    [
-        "B.createElement(AB,{id:n,place:\"top\"},h?\"Copied\":\"Copy code\")",
-        "B.createElement(AB,{id:n,place:\"top\"},h?\"已复制\":\"复制代码\")"
-    ],
-    [
-        "urn{error:\"Diff contents are no longer available.\"}}return a",
-        "urn{error:\"差异内容已不可用。\"}}return a"
-    ],
-    [
-        "B.createElement(AB,{id:l,place:\"top\"},\"Insert in Terminal\")",
-        "B.createElement(AB,{id:l,place:\"top\"},\"在终端中插入\")"
-    ],
-    [
-        "title:\"Commit succeeded\",message:y?`Committed to ${y}.`:\"\"",
-        "title:\"提交成功\",message:y?`已提交至 ${y}。`:\"\""
-    ],
-    [
-        "ia-label\":\"This command ran in the sandbox.\"},B.create",
-        "ia-label\":\"此命令在沙箱中运行。\"},B.create"
-    ],
-    [
-        "_CANCELED?\"User cancelled agent execution.\":\n\"Agent e",
-        "_CANCELED?\"用户已取消智能体执行。\":\n\"Agent e"
-    ],
-    [
-        "or?{error:\"Failed to load diff contents.\"}:{}}\nfunc",
-        "or?{error:\"加载差异内容失败。\"}:{}}\nfunc"
-    ],
-    [
-        "ent)return\"Agent data is not available\";try{let n",
-        "ent)return\"智能体数据不可用\";try{let n"
-    ],
-    [
-        "tooltip:\"Discard unstaged changes\",run:async()=>",
-        "tooltip:\"放弃未暂存更改\",run:async()=>"
-    ],
-    [
-        "-only\"},a?\"Artifact updated by agent\":\"\"),B.cre",
-        "-only\"},a?\"智能体已更新制品\":\"\"),B.cre"
-    ],
-    [
-        "eating\":b?\"Canceled creation of\":\"Created\"",
-        "eating\":b?\"已取消创建\":\"Created\""
-    ],
-    [
-        "leting\":b?\"Canceled deletion of\":\"Deleted\"",
-        "leting\":b?\"已取消删除\":\"Deleted\""
-    ],
-    [
-        "title:\"Failed to Generate Commit Message\"",
-        "title:\"生成提交信息失败\""
-    ],
-    [
-        "t(i3,null,\"No background tasks\"):a.slice(",
-        "t(i3,null,\"没有后台任务\"):a.slice("
-    ],
-    [
-        "?\"Copied\":\"Copy error messages\",title:n?\"",
-        "?\"Copied\":\"复制错误消息\",title:n?\""
-    ],
-    [
-        "r.length,\" subagent\",r.length===1?\"\":\"s\"",
-        "r.length,\" 个子智能体\""
-    ],
-    [
-        "qT,{title:\"MCP Install Error:\",message:J",
-        "qT,{title:\"MCP 安装错误：\",message:J"
-    ],
-    [
-        "\"Failed to fetch available MCP servers:\"",
-        "\"获取可用的 MCP 服务器失败：\""
-    ],
-    [
-        "-label\":D?\"Added to allowlist\":\"Add to a",
-        "-label\":D?\"已添加到允许列表\":\"Add to a"
-    ],
-    [
-        "tooltip:\"Unstage change\",run:async()=>",
-        "tooltip:\"取消暂存更改\",run:async()=>"
-    ],
-    [
-        "diting\":b?\"Canceled edit to\":\"Edited\";",
-        "diting\":b?\"已取消编辑\":\"Edited\";"
-    ],
-    [
-        "\"Agent encountered an internal error.\"",
-        "\"智能体遇到内部错误。\""
-    ],
-    [
-        "onds))}s`:\"Thought Process\";b=(r,u)=>",
-        "onds))}s`:\"思维过程\";b=(r,u)=>"
-    ],
-    [
-        "t(i3,null,\"No file changes\"):B.create",
-        "t(i3,null,\"无文件更改\"):B.create"
-    ],
-    [
-        "alogTitle:\"Export Artifact\"});h=(0,B.",
-        "alogTitle:\"导出交付件\"});h=(0,B."
-    ],
-    [
-        "tooltip:\"Stage change\",run:async()=>",
-        "tooltip:\"暂存更改\",run:async()=>"
-    ],
-    [
-        "es\",title:\"Modified Files\",defaultEn",
-        "es\",title:\"已修改的文件\",defaultEn"
-    ],
-    [
-        "\"Sends after agent finishes working\"",
-        "\"在智能体完成工作后发送\""
-    ],
-    [
-        "ts\",title:\"Files Changed\",diffInfoM",
-        "ts\",title:\"文件已更改\",diffInfoM"
-    ],
-    [
-        "ia-label\":\"User message\",className",
-        "ia-label\":\"用户消息\",className"
-    ],
-    [
-        "\"Error while searching filesystem\"",
-        "\"搜索文件系统时出错\""
-    ],
-    [
-        "ia-label\":\"Cancel Task\",\"data-too",
-        "ia-label\":\"取消任务\",\"data-too"
-    ],
-    [
-        "ss\",label:\"In Progress\",items:ka,",
-        "ss\",label:\"进行中\",items:ka,"
-    ],
-    [
-        "-pulse\"},\n\"Thinking...\"),f.error&",
-        "-pulse\"},\n\"正在思考...\"),f.error&"
-    ],
-    [
-        "label:\"Include unstaged changes\"",
-        "label:\"包含未暂存的更改\""
-    ],
-    [
-        "t_summary:\"Compacting\"};function",
-        "t_summary:\"正在压缩\"};function"
-    ],
-    [
-        "\"Dismiss artifact update notice\"",
-        "\"关闭制品更新通知\""
-    ],
-    [
-        "g3,{title:\"Artifacts\",count:h?.",
-        "g3,{title:\"交付件\",count:h?."
-    ],
-    [
-        "thinking\"?\"Thinking\":void 0:d&",
-        "thinking\"?\"思考中\":void 0:d&"
-    ],
-    [
-        "_,{prefix:\"Analyzed\",content:k",
-        "_,{prefix:\"已分析\",content:k"
-    ],
-    [
-        "||rla)(k||\"Rejected\"),meta:{..",
-        "||rla)(k||\"已拒绝\"),meta:{.."
-    ],
-    [
-        "election\":\"Continue\"))))};func",
-        "election\":\"继续\"))))};func"
-    ],
-    [
-        "e(Ff(a))||\"Artifact\":\"Artifact",
-        "e(Ff(a))||\"交付件\":\"交付件"
-    ],
-    [
-        "\"Resume it to load this file.\"",
-        "\"恢复环境以加载此文件。\""
-    ],
-    [
-        "={pending:\"Pending\",in_review",
-        "={pending:\"等待中\",in_review"
-    ],
-    [
-        "ed\",label:\"Blocked\",items:V,i",
-        "ed\",label:\"已受阻\",items:V,i"
-    ],
-    [
-        "};var d=a(\"Skipped\")===\"true\"",
-        "};var d=a(\"已跳过\")===\"true\""
-    ],
-    [
-        "\"Error during tool execution\"",
-        "\"工具执行时出错\""
-    ],
-    [
-        "\"Error while running command\"",
-        "\"运行命令时出错\""
-    ],
-    [
-        "nd\"},`${c?\"Reading\":\"Read\"} t",
-        "nd\"},`${c?\"正在读取\":\"Read\"} t"
-    ],
-    [
-        "nClick:c},\"Decline\"),B.create",
-        "nClick:c},\"拒绝\"),B.create"
-    ],
-    [
-        "-nowrap\"},\"Proceed\",d.length>",
-        "-nowrap\"},\"继续\",d.length>"
-    ],
-    [
-        "\"Connecting to terminal...\"",
-        "\"正在连接到终端...\""
-    ],
-    [
-        "\"Error fetching MCP prompt\"",
-        "\"获取 MCP 提示词失败\""
-    ],
-    [
-        "\"Failed to load some diffs\"",
-        "\"部分差异加载失败\""
-    ],
-    [
-        "\"Collapse queued messages\"",
-        "\"收起排队消息\""
-    ],
-    [
-        "nClick:f},\"Skip\"),B.create",
-        "nClick:f},\"跳过\"),B.create"
-    ],
-    [
-        "title:\"Failed to Commit\"",
-        "title:\"提交失败\""
-    ],
-    [
-        "\"Expand queued messages\"",
-        "\"展开排队消息\""
-    ],
-    [
-        "\"Full output written to\"",
-        "\"完整输出已写入\""
-    ],
-    [
-        "\"Waiting for user input\"",
-        "\"正在等待用户输入\""
-    ],
-    [
-        "title:\"Failed to Amend\"",
-        "title:\"追加提交失败\""
-    ],
-    [
-        "\"Subagent Conversation\"",
-        "\"子智能体会话\""
-    ],
-    [
-        "\"Failed to fetch diffs\"",
-        "\"获取差异失败\""
-    ],
-    [
-        "\"Trajectory Debug View\"",
-        "\"轨迹调试视图\""
-    ],
-    [
-        "\"Loading trajectory...\"",
-        "\"正在加载轨迹...\""
-    ],
-    [
-        "title:\"Failed to Push\"",
-        "title:\"推送失败\""
-    ],
-    [
-        "\"Harness per Response\"",
-        "\"每次响应使用的智能体运行框架\""
-    ],
-    [
-        "\"MCP Servers Disabled\"",
-        "\"MCP 服务器已禁用\""
-    ],
-    [
-        "\"Cancel questionnaire\"",
-        "\"取消问卷\""
-    ],
-    [
-        "\"Stop All Subagents\"",
-        "\"停止所有子智能体\""
-    ],
-    [
-        "\"Collapse subagents\"",
-        "\"折叠子智能体\""
-    ],
-    [
-        "\"Error viewing file\"",
-        "\"查看文件时出错\""
-    ],
-    [
-        "\"Error editing file\"",
-        "\"编辑文件时出错\""
-    ],
-    [
-        "\"Semantic searching\"",
-        "\"语义搜索中\""
-    ],
-    [
-        "\"Searched for files\"",
-        "\"已搜索文件\""
-    ],
-    [
-        "\"Idle Guard Warning\"",
-        "\"空闲保护警告\""
-    ],
-    [
-        "\"Resume environment\"",
-        "\"恢复环境\""
-    ],
-    [
-        "label:\"Accept Step\"",
-        "label:\"接受步骤\""
-    ],
-    [
-        "label:\"Reject Step\"",
-        "label:\"驳回步骤\""
-    ],
-    [
-        "\"Continue Response\"",
-        "\"继续生成回复\""
-    ],
-    [
-        "\"Proceed with Plan\"",
-        "\"按方案继续\""
-    ],
-    [
-        "\"Command execution\"",
-        "\"命令执行\""
-    ],
-    [
-        "\"Show full command\"",
-        "\"展开完整命令\""
-    ],
-    [
-        "\"Goal Verification\"",
-        "\"目标验证\""
-    ],
-    [
-        "p=l(\"Amending...\")",
-        "p=l(\"正在追加提交…\")"
-    ],
-    [
-        "\"Cancel All Tasks\"",
-        "\"取消所有任务\""
-    ],
-    [
-        "\"Invoked subagent\"",
-        "\"已调用子智能体\""
-    ],
-    [
-        "\"Expand subagents\"",
-        "\"展开子智能体\""
-    ],
-    [
-        "\"Collapse command\"",
-        "\"折叠命令\""
-    ],
-    [
-        "v=l(\"Pushing...\")",
-        "v=l(\"正在推送…\")"
-    ],
-    [
-        "\"Initializing...\"",
-        "\"正在初始化...\""
-    ],
-    [
-        "\"Running command\"",
-        "\"正在运行命令\""
-    ],
-    [
-        "\"Agent finished\"",
-        "\"智能体已完成\""
-    ],
-    [
-        "\"Agent response\"",
-        "\"智能体回复\""
-    ],
-    [
-        "\"Stop Execution\"",
-        "\"停止执行\""
-    ],
-    [
-        "\"Proceeded with\"",
-        "\"已继续执行\""
-    ],
-    [
-        "\"Searched files\"",
-        "\"已搜索文件\""
-    ],
-    [
-        "\"Opened browser\"",
-        "\"已打开浏览器\""
-    ],
-    [
-        "\"Proceed Anyway\"",
-        "\"仍然继续\""
-    ]
+  [
+    "B.createElement(YQ.Item,{value:\"preview\",\"data-testid\":\"code-block-preview-button\"},\"Preview\"),B.createElement(YQ.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"Raw\")",
+    "B.createElement(YQ.Item,{value:\"preview\",\"data-testid\":\"code-block-preview-button\"},\"预览\"),B.createElement(YQ.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"源码\")"
+  ],
+  [
+    "\"The files below were changed by the agent and will be reverted, but other files may also be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\"",
+    "\"以下文件已被智能体修改，将被还原；但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件也可能受到影响。\""
+  ],
+  [
+    "k=h?\"This subagent was killed and can no longer be messaged.\":!g||Q||k?l?m:null:\"Messaging subagents isn't supported in remote conversations yet.\";",
+    "k=h?\"此子智能体已终止，无法再向其发送消息。\":!g||Q||k?l?m:null:\"远程会话中暂不支持向子智能体发送消息。\";"
+  ],
+  [
+    "\"The agent made no code changes, but other files may still be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\"",
+    "\"智能体未修改代码，但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件仍可能受到影响。\""
+  ],
+  [
+    "f=d?\"Amend staged changes into the current commit\":\"Stage and amend all changes into the current commit\"",
+    "f=d?\"将已暂存更改追加到当前提交中\":\"暂存并追加所有更改到当前提交中\""
+  ],
+  [
+    "ble\":return{id:c,icon:d,title:\"Agent terminated due to error\",message:a.customMessage??\"Thi",
+    "ble\":return{id:c,icon:d,title:\"智能体因错误而终止\",message:a.customMessage??\"Thi"
+  ],
+  [
+    "\"Resume it to open a new terminal. Anything that was running in this one has stopped.\"",
+    "\"恢复环境以打开新终端。当前终端中正在运行的所有任务均已停止。\""
+  ],
+  [
+    "ax-w-xs\"},\"Your administrator has disabled MCP servers for this workspace.\"))))):B.cr",
+    "ax-w-xs\"},\"你的管理员已为此工作区禁用了 MCP 服务器。\"))))):B.cr"
+  ],
+  [
+    "B.createElement(\"span\",null,\"Commit \",c,\" file\",\" \",c===1?\"change\":\"changes\",\" to\")",
+    "B.createElement(\"span\",null,\"提交 \",c,\" 个文件更改至\")"
+  ],
+  [
+    "tooltipContent:\"Stop Subagent\",labelTooltipId:`label-subagent-${J.conversationId}`",
+    "tooltipContent:\"停止子智能体\",labelTooltipId:`label-subagent-${J.conversationId}`"
+  ],
+  [
+    "label:\"Uncommitted\",subtitle:\"Staged index changes and working tree changes\"",
+    "label:\"未提交\",subtitle:\"暂存区索引更改与工作区更改\""
+  ],
+  [
+    "ix:`${c?\"Failed to execute\":b?\"Executing\":\"Executed\"} notebook`,content",
+    "ix:`${c?\"Failed to execute\":b?\"正在执行\":\"Executed\"} notebook`,content"
+  ],
+  [
+    "tooltipContent:\"Stop Task\",labelTooltipId:`label-task-${M?.stepIndex}`",
+    "tooltipContent:\"停止任务\",labelTooltipId:`label-task-${M?.stepIndex}`"
+  ],
+  [
+    "\"Lost connection to the language server. Agent features may not work.\"",
+    "\"与语言服务器断开连接。智能体功能可能无法正常工作。\""
+  ],
+  [
+    "):w?w+(v||\"The agent has encountered an internal error.\"):v,[x,v,w",
+    "):w?w+(v||\"智能体遇到内部错误。\"):v,[x,v,w"
+  ],
+  [
+    "\"Cannot start best-of-N mode: background tasks are still running.\"",
+    "\"仍有后台任务在运行，无法启动 N 选优模式。\""
+  ],
+  [
+    "tooltip:d?\"Commit staged changes\":\"Stage and commit all changes\"",
+    "tooltip:d?\"提交已暂存更改\":\"暂存并提交所有更改\""
+  ],
+  [
+    "\"Cannot start best-of-N mode: some subagents are still running.\"",
+    "\"仍有部分子智能体在运行，无法启动 N 选优模式。\""
+  ],
+  [
+    "ateElement(pU,{text:\"Background Task Output\"});\nfunction xec(){r",
+    "ateElement(pU,{text:\"后台任务输出\"});\nfunction xec(){r"
+  ],
+  [
+    "B.createElement(AB,{id:m,place:\"top\"},\"At Mention Code Block\")",
+    "B.createElement(AB,{id:m,place:\"top\"},\"@ 提及代码块\")"
+  ],
+  [
+    "E=l(\"Generating commit message...\",\"generate-commit-message\")",
+    "E=l(\"正在生成提交信息…\",\"generate-commit-message\")"
+  ],
+  [
+    "B.createElement(AB,{id:n,place:\"top\"},h?\"Copied\":\"Copy code\")",
+    "B.createElement(AB,{id:n,place:\"top\"},h?\"已复制\":\"复制代码\")"
+  ],
+  [
+    "urn{error:\"Diff contents are no longer available.\"}}return a",
+    "urn{error:\"差异内容已不可用。\"}}return a"
+  ],
+  [
+    "B.createElement(AB,{id:l,place:\"top\"},\"Insert in Terminal\")",
+    "B.createElement(AB,{id:l,place:\"top\"},\"在终端中插入\")"
+  ],
+  [
+    "title:\"Commit succeeded\",message:y?`Committed to ${y}.`:\"\"",
+    "title:\"提交成功\",message:y?`已提交至 ${y}。`:\"\""
+  ],
+  [
+    "ia-label\":\"This command ran in the sandbox.\"},B.create",
+    "ia-label\":\"此命令在沙箱中运行。\"},B.create"
+  ],
+  [
+    "_CANCELED?\"User cancelled agent execution.\":\n\"Agent e",
+    "_CANCELED?\"用户已取消智能体执行。\":\n\"Agent e"
+  ],
+  [
+    "or?{error:\"Failed to load diff contents.\"}:{}}\nfunc",
+    "or?{error:\"加载差异内容失败。\"}:{}}\nfunc"
+  ],
+  [
+    "ent)return\"Agent data is not available\";try{let n",
+    "ent)return\"智能体数据不可用\";try{let n"
+  ],
+  [
+    "tooltip:\"Discard unstaged changes\",run:async()=>",
+    "tooltip:\"放弃未暂存更改\",run:async()=>"
+  ],
+  [
+    "-only\"},a?\"Artifact updated by agent\":\"\"),B.cre",
+    "-only\"},a?\"智能体已更新制品\":\"\"),B.cre"
+  ],
+  [
+    "eating\":b?\"Canceled creation of\":\"Created\"",
+    "eating\":b?\"已取消创建\":\"Created\""
+  ],
+  [
+    "leting\":b?\"Canceled deletion of\":\"Deleted\"",
+    "leting\":b?\"已取消删除\":\"Deleted\""
+  ],
+  [
+    "title:\"Failed to Generate Commit Message\"",
+    "title:\"生成提交信息失败\""
+  ],
+  [
+    "t(i3,null,\"No background tasks\"):a.slice(",
+    "t(i3,null,\"没有后台任务\"):a.slice("
+  ],
+  [
+    "?\"Copied\":\"Copy error messages\",title:n?\"",
+    "?\"Copied\":\"复制错误消息\",title:n?\""
+  ],
+  [
+    "r.length,\" subagent\",r.length===1?\"\":\"s\"",
+    "r.length,\" 个子智能体\""
+  ],
+  [
+    "qT,{title:\"MCP Install Error:\",message:J",
+    "qT,{title:\"MCP 安装错误：\",message:J"
+  ],
+  [
+    "\"Failed to fetch available MCP servers:\"",
+    "\"获取可用的 MCP 服务器失败：\""
+  ],
+  [
+    "-label\":D?\"Added to allowlist\":\"Add to a",
+    "-label\":D?\"已添加到允许列表\":\"Add to a"
+  ],
+  [
+    "tooltip:\"Unstage change\",run:async()=>",
+    "tooltip:\"取消暂存更改\",run:async()=>"
+  ],
+  [
+    "diting\":b?\"Canceled edit to\":\"Edited\";",
+    "diting\":b?\"已取消编辑\":\"Edited\";"
+  ],
+  [
+    "\"Agent encountered an internal error.\"",
+    "\"智能体遇到内部错误。\""
+  ],
+  [
+    "onds))}s`:\"Thought Process\";b=(r,u)=>",
+    "onds))}s`:\"思维过程\";b=(r,u)=>"
+  ],
+  [
+    "t(i3,null,\"No file changes\"):B.create",
+    "t(i3,null,\"无文件更改\"):B.create"
+  ],
+  [
+    "alogTitle:\"Export Artifact\"});h=(0,B.",
+    "alogTitle:\"导出交付件\"});h=(0,B."
+  ],
+  [
+    "tooltip:\"Stage change\",run:async()=>",
+    "tooltip:\"暂存更改\",run:async()=>"
+  ],
+  [
+    "\"Sends after agent finishes working\"",
+    "\"在智能体完成工作后发送\""
+  ],
+  [
+    "ia-label\":\"User message\",className",
+    "ia-label\":\"用户消息\",className"
+  ],
+  [
+    "\"Error while searching filesystem\"",
+    "\"搜索文件系统时出错\""
+  ],
+  [
+    "ia-label\":\"Cancel Task\",\"data-too",
+    "ia-label\":\"取消任务\",\"data-too"
+  ],
+  [
+    "ss\",label:\"In Progress\",items:ka,",
+    "ss\",label:\"进行中\",items:ka,"
+  ],
+  [
+    "-pulse\"},\n\"Thinking...\"),f.error&",
+    "-pulse\"},\n\"正在思考...\"),f.error&"
+  ],
+  [
+    "label:\"Include unstaged changes\"",
+    "label:\"包含未暂存的更改\""
+  ],
+  [
+    "t_summary:\"Compacting\"};function",
+    "t_summary:\"正在压缩\"};function"
+  ],
+  [
+    "\"Dismiss artifact update notice\"",
+    "\"关闭制品更新通知\""
+  ],
+  [
+    "g3,{title:\"Artifacts\",count:h?.",
+    "g3,{title:\"交付件\",count:h?."
+  ],
+  [
+    "thinking\"?\"Thinking\":void 0:d&",
+    "thinking\"?\"思考中\":void 0:d&"
+  ],
+  [
+    "_,{prefix:\"Analyzed\",content:k",
+    "_,{prefix:\"已分析\",content:k"
+  ],
+  [
+    "||rla)(k||\"Rejected\"),meta:{..",
+    "||rla)(k||\"已拒绝\"),meta:{.."
+  ],
+  [
+    "election\":\"Continue\"))))};func",
+    "election\":\"继续\"))))};func"
+  ],
+  [
+    "e(Ff(a))||\"Artifact\":\"Artifact",
+    "e(Ff(a))||\"交付件\":\"交付件"
+  ],
+  [
+    "\"Resume it to load this file.\"",
+    "\"恢复环境以加载此文件。\""
+  ],
+  [
+    "={pending:\"Pending\",in_review",
+    "={pending:\"等待中\",in_review"
+  ],
+  [
+    "ed\",label:\"Blocked\",items:V,i",
+    "ed\",label:\"已受阻\",items:V,i"
+  ],
+  [
+    "};var d=a(\"Skipped\")===\"true\"",
+    "};var d=a(\"已跳过\")===\"true\""
+  ],
+  [
+    "\"Error during tool execution\"",
+    "\"工具执行时出错\""
+  ],
+  [
+    "\"Error while running command\"",
+    "\"运行命令时出错\""
+  ],
+  [
+    "nd\"},`${c?\"Reading\":\"Read\"} t",
+    "nd\"},`${c?\"正在读取\":\"Read\"} t"
+  ],
+  [
+    "nClick:c},\"Decline\"),B.create",
+    "nClick:c},\"拒绝\"),B.create"
+  ],
+  [
+    "-nowrap\"},\"Proceed\",d.length>",
+    "-nowrap\"},\"继续\",d.length>"
+  ],
+  [
+    "\"Connecting to terminal...\"",
+    "\"正在连接到终端...\""
+  ],
+  [
+    "\"Error fetching MCP prompt\"",
+    "\"获取 MCP 提示词失败\""
+  ],
+  [
+    "\"Failed to load some diffs\"",
+    "\"部分差异加载失败\""
+  ],
+  [
+    "\"Collapse queued messages\"",
+    "\"收起排队消息\""
+  ],
+  [
+    "nClick:f},\"Skip\"),B.create",
+    "nClick:f},\"跳过\"),B.create"
+  ],
+  [
+    "title:\"Failed to Commit\"",
+    "title:\"提交失败\""
+  ],
+  [
+    "\"Expand queued messages\"",
+    "\"展开排队消息\""
+  ],
+  [
+    "\"Full output written to\"",
+    "\"完整输出已写入\""
+  ],
+  [
+    "\"Waiting for user input\"",
+    "\"正在等待用户输入\""
+  ],
+  [
+    "title:\"Failed to Amend\"",
+    "title:\"追加提交失败\""
+  ],
+  [
+    "\"Subagent Conversation\"",
+    "\"子智能体会话\""
+  ],
+  [
+    "\"Failed to fetch diffs\"",
+    "\"获取差异失败\""
+  ],
+  [
+    "\"Trajectory Debug View\"",
+    "\"轨迹调试视图\""
+  ],
+  [
+    "\"Loading trajectory...\"",
+    "\"正在加载轨迹...\""
+  ],
+  [
+    "title:\"Failed to Push\"",
+    "title:\"推送失败\""
+  ],
+  [
+    "\"Harness per Response\"",
+    "\"每次响应使用的智能体运行框架\""
+  ],
+  [
+    "\"MCP Servers Disabled\"",
+    "\"MCP 服务器已禁用\""
+  ],
+  [
+    "\"Cancel questionnaire\"",
+    "\"取消问卷\""
+  ],
+  [
+    "\"Stop All Subagents\"",
+    "\"停止所有子智能体\""
+  ],
+  [
+    "\"Collapse subagents\"",
+    "\"折叠子智能体\""
+  ],
+  [
+    "\"Error viewing file\"",
+    "\"查看文件时出错\""
+  ],
+  [
+    "\"Error editing file\"",
+    "\"编辑文件时出错\""
+  ],
+  [
+    "\"Semantic searching\"",
+    "\"语义搜索中\""
+  ],
+  [
+    "\"Searched for files\"",
+    "\"已搜索文件\""
+  ],
+  [
+    "\"Idle Guard Warning\"",
+    "\"空闲保护警告\""
+  ],
+  [
+    "\"Resume environment\"",
+    "\"恢复环境\""
+  ],
+  [
+    "label:\"Accept Step\"",
+    "label:\"接受步骤\""
+  ],
+  [
+    "label:\"Reject Step\"",
+    "label:\"驳回步骤\""
+  ],
+  [
+    "\"Continue Response\"",
+    "\"继续生成回复\""
+  ],
+  [
+    "\"Proceed with Plan\"",
+    "\"按方案继续\""
+  ],
+  [
+    "\"Command execution\"",
+    "\"命令执行\""
+  ],
+  [
+    "\"Show full command\"",
+    "\"展开完整命令\""
+  ],
+  [
+    "\"Goal Verification\"",
+    "\"目标验证\""
+  ],
+  [
+    "p=l(\"Amending...\")",
+    "p=l(\"正在追加提交…\")"
+  ],
+  [
+    "\"Cancel All Tasks\"",
+    "\"取消所有任务\""
+  ],
+  [
+    "\"Invoked subagent\"",
+    "\"已调用子智能体\""
+  ],
+  [
+    "\"Expand subagents\"",
+    "\"展开子智能体\""
+  ],
+  [
+    "\"Collapse command\"",
+    "\"折叠命令\""
+  ],
+  [
+    "v=l(\"Pushing...\")",
+    "v=l(\"正在推送…\")"
+  ],
+  [
+    "\"Initializing...\"",
+    "\"正在初始化...\""
+  ],
+  [
+    "\"Agent finished\"",
+    "\"智能体已完成\""
+  ],
+  [
+    "\"Agent response\"",
+    "\"智能体回复\""
+  ],
+  [
+    "\"Stop Execution\"",
+    "\"停止执行\""
+  ],
+  [
+    "\"Proceeded with\"",
+    "\"已继续执行\""
+  ],
+  [
+    "\"Searched files\"",
+    "\"已搜索文件\""
+  ],
+  [
+    "\"Opened browser\"",
+    "\"已打开浏览器\""
+  ],
+  [
+    "\"Proceed Anyway\"",
+    "\"仍然继续\""
+  ]
 ]

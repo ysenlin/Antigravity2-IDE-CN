@@ -100,8 +100,8 @@
     "var Nxc=[{id:\"subagents\",title:\"子智能体\",defaultEnabled:!0},{id:\"backgroundTasks\",title:\"后台任务\",defaultEnabled:!0},{id:\"goals\",title:\"目标\",defaultEnabled:!0},{id:\"documents\",title:\"文档\",defaultEnabled:!0},{id:\"artifacts\",title:\"工件\",defaultEnabled:!0},{id:\"links\",title:\"链接\",defaultEnabled:!0},{id:\"modifiedFiles\",title:\"已修改文件\",defaultEnabled:!1},{id:\"uploads\",title:\"上传文件\",defaultEnabled:!1}];"
   ],
   [
-    "pl-2 text-left transition-colors\"},\nn?\"See less\":\"See all\"))};var Nxc=",
-    "pl-2 text-left transition-colors\"},\nn?\"收起\":\"查看全部\"))};var Nxc="
+    "pl-2 text-left transition-colors\"},\nn?\"See less\":\"See all\"))",
+    "pl-2 text-left transition-colors\"},\nn?\"收起\":\"查看全部\"))"
   ],
   [
     "dataTooltipId:`${qa}-${T}`,dataTestId:\"toggle-maximize-pane\",\"aria-label\":T?\"Restore Pane\":\"Maximize Pane\",className:\"bg-background\"}),B.createElement(AB,{id:`${qa}-${T}`,delayShow:300,place:\"bottom-end\"},T?\"Restore Pane\":\"Maximize Pane\"",
@@ -114,10 +114,6 @@
   [
     "dataTooltipId:ia,dataTestId:\"toggle-aux-sidebar\",\"aria-label\":\"Toggle Side Panel\",\"aria-expanded\":la,className:\"bg-background\"}),B.createElement(AB,{id:ia,delayShow:300,place:\"bottom-end\"},\"Toggle Side Panel\"",
     "dataTooltipId:ia,dataTestId:\"toggle-aux-sidebar\",\"aria-label\":\"切换侧面板\",\"aria-expanded\":la,className:\"bg-background\"}),B.createElement(AB,{id:ia,delayShow:300,place:\"bottom-end\"},\"切换侧面板\""
-  ],
-  [
-    "B.createElement(gQ,{title:\"Add MCP Servers\",onBack:T},B.createElement(\"div\",\n{className:\"agy-card",
-    "B.createElement(gQ,{title:\"添加 MCP 服务器\",onBack:T},B.createElement(\"div\",\n{className:\"agy-card"
   ],
   [
     "title:\"Add MCP Server\",className:\"max-w-2xl\",innerContentClassName:",
