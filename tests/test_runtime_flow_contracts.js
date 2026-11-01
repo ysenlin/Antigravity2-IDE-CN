@@ -18,7 +18,8 @@ const REQUIRED_FILES = [
     'out/jetskiAgent/main.js',
     WORKBENCH_PATH,
     NLS_PATH,
-    'extensions/antigravity/dist/extension.js',
+    'extensions/agy/dist/extension.js',
+    'extensions/agy/vscode/extension.js',
 ];
 
 function isChinese(value) {
@@ -110,9 +111,13 @@ function createNotificationRuntime() {
     const disposable = dispose => ({ dispose });
     const context = {
         Notification: MockNotification,
+        ae: DisposableStore,
         ge: DisposableStore,
+        H: Emitter,
         te: Emitter,
+        Fe: listen,
         Ze: listen,
+        bt: disposable,
         Pt: disposable,
     };
 
@@ -124,19 +129,18 @@ function createNotificationRuntime() {
 
 test('production notification candidate preserves localization and browser notification contracts', async (t) => {
     if (!SAMPLE_DIR) {
-        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.5.5 source sample');
+        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.6.0 source sample');
         return;
     }
 
     const sampleRoot = path.resolve(SAMPLE_DIR);
-    if (!REQUIRED_FILES.every(relative => fs.existsSync(path.join(sampleRoot, relative)))) {
-        t.skip('ANTIGRAVITY_SAMPLE_DIR is missing required 2.5.5 files');
-        return;
+    for (const relative of REQUIRED_FILES) {
+        assert.ok(fs.statSync(path.join(sampleRoot, relative)).isFile(), `sample file missing: ${relative}`);
+        assert.doesNotMatch(fs.readFileSync(path.join(sampleRoot, relative), 'utf8'), /zh-hans-patched/, `sample is contaminated: ${relative}`);
     }
-    if (fs.readFileSync(path.join(sampleRoot, 'out/main.js'), 'utf8').startsWith('/* zh-hans-patched')) {
-        t.skip('ANTIGRAVITY_SAMPLE_DIR is already patched; use a clean source sample');
-        return;
-    }
+    const product = JSON.parse(fs.readFileSync(path.join(sampleRoot, 'product.json'), 'utf8'));
+    assert.equal(product.ideVersion, '2.6.0', 'sample version');
+    assert.equal(product.commit, '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', 'sample commit');
 
     const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-runtime-flow-contracts-'));
     t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
@@ -163,27 +167,181 @@ test('production notification candidate preserves localization and browser notif
     assert.equal(candidate.ok, true, candidate.reason);
     assert.deepEqual(
         Object.fromEntries(Object.entries(candidate.ruleResults).map(([name, result]) => [name, result.missing.length])),
-        { out_main: 0, jetski_main: 0, workbench: 0, antigravity_extension: 0 },
+        { out_main: 0, jetski_main: 0, workbench: 0, antigravity_extension: 0, agy_vscode_extension: 0 },
     );
 
     const workbench = candidate.files[WORKBENCH_PATH].toString('utf8');
     const jetski = candidate.files[JETSKI_PATH].toString('utf8');
     const messages = JSON.parse(candidate.files[NLS_PATH].toString('utf8'));
 
+    await t.test('artifact policy resolves actual 2.6.0 option values without changing unknown semantics', () => {
+        const { rules } = require('../rules_loader').loadRuleSet(PROJECT_ROOT);
+        for (const [module, relative, optionsName, enumName] of [
+            ['out_main', 'out/main.js', 'sYe', 'qh'],
+            ['jetski_main', JETSKI_PATH, 'Rct', 'Lu'],
+            ['workbench', WORKBENCH_PATH, 'Qgn', 'm_'],
+        ]) {
+            const raw = fs.readFileSync(path.join(sampleRoot, relative), 'utf8');
+            const patched = candidate.files[relative].toString('utf8');
+            const enumInit = raw.match(new RegExp(`function\\(([et])\\)\\{([^{}]*)\\}\\)?\\(${enumName}\\|\\|\\(${enumName}=\\{\\}\\)\\)`));
+            assert.ok(enumInit, `${module} real enum initialization`);
+            const [source, target] = rules[module].find(([source]) => source.startsWith('resolveOptionToString:') && source.includes(`${optionsName}.find`));
+            const sourceOptions = raw.match(new RegExp(`${optionsName}=(\\[\\{value:${enumName}\\.TURBO,[\\s\\S]*?\\}\\])`));
+            const targetOptions = patched.match(new RegExp(`${optionsName}=(\\[\\{value:${enumName}\\.TURBO,[\\s\\S]*?\\}\\])`));
+            assert.ok(sourceOptions && targetOptions, `${module} real options`);
+            assert.ok(raw.includes(source) && patched.includes(target), `${module} production resolver`);
+            const evaluate = (options, resolver) => vm.runInNewContext(`var ${enumName};(function(${enumInit[1]}){${enumInit[2]}})(${enumName}||(${enumName}={}));const ${optionsName}=${options};({options:${optionsName},resolve:({${resolver}}).resolveOptionToString})`);
+            const before = evaluate(sourceOptions[1], source);
+            const after = evaluate(targetOptions[1], target);
+            assert.deepEqual(Array.from(before.options, option => option.value), [2, 1]);
+            assert.deepEqual(Array.from(after.options, option => option.value), [2, 1]);
+            assert.equal(before.resolve(2), 'Always Proceed');
+            assert.equal(before.resolve(1), 'Always Ask');
+            assert.equal(after.resolve(2), after.options[0].label, module);
+            assert.ok(['始终继续', '始终运行'].includes(after.resolve(2)), module);
+            assert.equal(after.resolve(1), after.options[1].label, module);
+            assert.ok(['请求审查', '始终询问'].includes(after.resolve(1)), module);
+            for (const value of [0, 3, 99, null, undefined, '2']) {
+                assert.equal(before.resolve(value), 'Request Review');
+                assert.equal(after.resolve(value), '请求审查', `${module} unknown ${value}`);
+            }
+        }
+    });
+
+    await t.test('permission prompts translate all official actions and preserve custom verbatim reasons', () => {
+        for (const [relative, mapName, formatter] of [
+            ['out/main.js', 'aNa', 'sNa'],
+            [JETSKI_PATH, 'Oja', 'Yja'],
+            [WORKBENCH_PATH, 'RYd', 'AYd'],
+        ]) {
+            const raw = fs.readFileSync(path.join(sampleRoot, relative), 'utf8');
+            const patched = candidate.files[relative].toString('utf8');
+            const extract = content => {
+                const start = content.indexOf(`${mapName}={read_file:`);
+                assert.ok(start > 0, `${relative} permission action map`);
+                const match = content.slice(start, start + 3000).match(new RegExp(`^(${mapName}=\\{[^{}]*\\},${formatter}=[\\s\\S]*?\\}),\\w+=new Map`));
+                assert.ok(match, `${relative} actual map and prompt formatter`);
+                return vm.runInNewContext(`const ${match[1]};({actions:${mapName},prompt:${formatter}})`);
+            };
+            const before = extract(raw), after = extract(patched);
+            assert.deepEqual(Object.keys(after.actions), Object.keys(before.actions));
+            assert.equal(Object.keys(after.actions).length, 8);
+            for (const action of Object.keys(before.actions)) {
+                assert.ok(isChinese(after.actions[action]), `${relative} ${action}`);
+                for (const always of [false, true]) {
+                    const prompt = after.prompt(action, always);
+                    assert.ok(isChinese(prompt), `${relative} ${action} ${always}`);
+                    assert.ok(prompt.includes(after.actions[action]));
+                    assert.equal(prompt.includes('保存规则'), always);
+                    assert.doesNotMatch(prompt, /read access|write access|running this command|administrator \(UAC\) elevation/);
+                }
+            }
+            for (const always of [false, true]) {
+                assert.ok(isChinese(after.prompt('unknown-action', always)));
+                const reason = 'Keep C:\\private\\report.txt https://example.test/?q=%2F#fragment.';
+                for (const action of ['command', 'unsandboxed', 'custom']) {
+                    assert.equal(after.prompt(action, false, reason, { verbatim: true }), reason);
+                    const normalized = reason.charAt(0).toLowerCase() + reason.slice(1, -1);
+                    assert.ok(after.prompt(action, always, reason).includes(normalized));
+                    assert.ok(before.prompt(action, always, reason).includes(normalized));
+                }
+            }
+        }
+    });
+
+    await t.test('extension notification buttons preserve all actions, cancellation, and dynamic arguments', async () => {
+        const relative = 'extensions/agy/vscode/extension.js';
+        const raw = fs.readFileSync(path.join(sampleRoot, relative), 'utf8');
+        const patched = candidate.files[relative].toString('utf8');
+        const uri = { fsPath: 'C:\\workspace\\report.txt', toString: () => 'file:///C:/workspace/report.txt' };
+        const dynamicPath = 'C:\\workspace\\report.txt https://example.test/?q=%2F#payload';
+        const extract = content => ({
+            auto: content.match(/var g=b\(await c\(n\.window\.showInformationMessage\("(?:Inline diffs|内联差异)[\s\S]*?(?=\}\}\}finally)/)?.[0],
+            port: content.match(/xa\(await Pa\(n\.window\.showInformationMessage\("(?:Changing the Antigravity|更改 Antigravity)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
+            disk: content.match(/Promise\.resolve\(n\.window\.showWarningMessage\(b\?`\$\{d\}[\s\S]*?\.catch\(g=>\{console\.warn\("\[Antigravity\] Error handling the file change notice:",g\)\}\)/)?.[0],
+            portFallback: content.match(/this\.notifiedPortFallbackFor!==a&&[\s\S]*?\)\)(?=\}async resolveStartupPort)/)?.[0],
+            diagnostics: content.match(/g\(await h\(n\.window\.showInformationMessage\("(?:A diagnostics report|过去 24 小时)[\s\S]*?g\(await h\(\$d\(a,b,c,\{force:!0\}\)\)\)/)?.[0],
+            review: content.match(/try\{var g=n\.window\.showInformationMessage\(b,[\s\S]*?\}\)\(\)(?=\}\}async onChatSent)/)?.[0],
+        });
+        const original = extract(raw), translated = extract(patched);
+        for (const kind of ['auto', 'port', 'disk', 'portFallback', 'diagnostics', 'review']) {
+            assert.ok(original[kind] && translated[kind], `${kind} actual notification branch`);
+            const choices = kind === 'auto' ? [0, 1, 2, undefined] : kind === 'disk' ? [0, 1, undefined] : [0, undefined];
+            for (const choice of choices) {
+                const run = async snippet => {
+                    const calls = [], notices = [];
+                    const identity = value => value;
+                    const context = {
+                        a: kind === 'auto' ? { hasActiveDiffs: () => true } : uri,
+                        b: kind === 'auto' ? identity : true, c: identity, d: kind === 'auto' ? uri : dynamicPath,
+                        xa: identity, Pa: identity,
+                        g: identity, h: identity,
+                        $d: (a, b, c, options) => {
+                            assert.deepEqual(Object.keys(options), ['force']);
+                            calls.push(['diagnostics', a, b, c, options.force]);
+                        },
+                        ja: document => calls.push(['autoSaveOff', document]),
+                        f: { asyncContextStart: () => function resume(value) { return arguments.length === 0 || value === 1 ? resume : value; } },
+                        n: {
+                            ConfigurationTarget: { Global: 1 },
+                            window: {
+                                showInformationMessage: (...args) => { notices.push(args); return Promise.resolve(args[choice === undefined ? -1 : choice + 1]); },
+                                showWarningMessage: (...args) => { notices.push(args); return Promise.resolve(args[choice === undefined ? -1 : choice + 1]); },
+                            },
+                            workspace: {
+                                getConfiguration: section => ({ update: (...args) => calls.push(['config', section, ...args]) }),
+                                openTextDocument: document => { calls.push(['open', document]); return { isDirty: true, uri: document }; },
+                            },
+                            commands: { executeCommand: (...args) => calls.push(['command', ...args]) },
+                        },
+                    };
+                    const receiver = {
+                        globalState: { update: (...args) => calls.push(['globalState', ...args]) },
+                        forceReloadFromFile: document => calls.push(['reload', document]),
+                        safeSaveDocument: document => calls.push(['save', document.uri]),
+                        revealDocument: (...args) => calls.push(['reveal', ...args]),
+                        renderer: { focusExistingZone: document => calls.push(['focus', document]) },
+                    };
+                    if (kind === 'portFallback') Object.assign(context, { a: 42100, b: 42101 });
+                    if (kind === 'diagnostics') Object.assign(context, { b: dynamicPath, c: 'report-id-unchanged' });
+                    if (kind === 'review') Object.assign(context, { b: dynamicPath, d: uri });
+                    const awaitedSnippet = kind === 'disk' || kind === 'portFallback' ? `await (${snippet})`
+                        : kind === 'review' ? snippet.replace('}(async()=>', '}await (async()=>') : snippet;
+                    await vm.runInNewContext(`(async function(){${awaitedSnippet}})`, context).call(receiver);
+                    return { calls, notices };
+                };
+                const before = await run(original[kind]), after = await run(translated[kind]);
+                assert.deepEqual(after.calls, before.calls, `${kind} choice ${choice}`);
+                assert.equal(after.calls.length > 0, choice !== undefined, `${kind} cancel/action`);
+                assert.ok(after.notices[0].slice(kind === 'review' ? 1 : 0).every(isChinese), `${kind} displayed message and buttons`);
+                if (kind === 'disk') assert.ok(after.notices[0][0].includes(dynamicPath));
+                if (kind === 'portFallback') {
+                    assert.ok(after.notices[0][0].includes('42100') && after.notices[0][0].includes('42101'));
+                    if (choice !== undefined) assert.deepEqual(after.calls, [['command', 'workbench.action.openSettings', 'antigravity.serverPort']]);
+                }
+                if (kind === 'diagnostics' && choice !== undefined) assert.deepEqual(after.calls, [['diagnostics', uri, dynamicPath, 'report-id-unchanged', true]]);
+                if (kind === 'review') {
+                    assert.equal(after.notices[0][0], dynamicPath);
+                    if (choice !== undefined) assert.deepEqual(after.calls, [['reveal', uri, false], ['focus', uri]]);
+                }
+            }
+        }
+    });
+
     await t.test('session and terminal notification fixed text is Chinese with format arguments preserved', () => {
         const sourceMessages = JSON.parse(fs.readFileSync(path.join(sampleRoot, NLS_PATH), 'utf8'));
         const expectedMessages = new Map([
-            [5668, ['Chat: {0}', '会话：{0}']],
-            [5669, ['Untitled Chat', '未命名会话']],
-            [5670, ['New chat response.', '收到新的会话回复。']],
-            [5719, ['Chat: {0}', '会话：{0}']],
-            [5720, ['Untitled Chat', '未命名会话']],
-            [5721, ['Approval needed to continue.', '需要批准才能继续。']],
-            [12378, ['Task "{0}" finished in {1}.', '任务“{0}”已完成，耗时 {1}。']],
-            [12379, ['Task finished in {0}.', '任务已完成，耗时 {0}。']],
-            [12380, ['{0}m {1}s', '{0} 分 {1} 秒']],
-            [12381, ['{0}m', '{0} 分']],
-            [12382, ['{0}s', '{0} 秒']],
+            [5669, ['Chat: {0}', '会话：{0}']],
+            [5670, ['Untitled Chat', '未命名会话']],
+            [5671, ['New chat response.', '收到新的会话回复。']],
+            [5720, ['Chat: {0}', '会话：{0}']],
+            [5721, ['Untitled Chat', '未命名会话']],
+            [5722, ['Approval needed to continue.', '需要批准才能继续。']],
+            [12381, ['Task "{0}" finished in {1}.', '任务“{0}”已完成，耗时 {1}。']],
+            [12382, ['Task finished in {0}.', '任务已完成，耗时 {0}。']],
+            [12383, ['{0}m {1}s', '{0} 分 {1} 秒']],
+            [12384, ['{0}m', '{0} 分']],
+            [12385, ['{0}s', '{0} 秒']],
         ]);
 
         for (const [index, [source, translated]] of expectedMessages) {
@@ -242,15 +400,15 @@ test('production notification candidate preserves localization and browser notif
             assert.ok(isChinese(body), `fixed notification body is not Chinese: ${body}`);
         }
         assert.match(workbench, /e\?\.enableNotificationsForSpecialEvents\?\?!1/);
-        assert.match(workbench, /_&&C\?n\?\.sendNotification\(\{id:`agent-input-needed-\$\{s\}`/);
-        assert.match(workbench, /_&&b&&!l&&n\?\.sendNotification\(\{id:`agent-finished-responding-\$\{s\}`/);
+        assert.match(workbench, /C&&S\?n\?\.sendNotification\(\{id:`agent-input-needed-\$\{s\}`/);
+        assert.match(workbench, /C&&b&&!l&&n\?\.sendNotification\(\{id:`agent-finished-responding-\$\{s\}`/);
         assert.match(workbench, /dismissNotification\?\.\(`agent-input-needed-\$\{s\}`\)/);
         assert.match(workbench, /dismissNotification\?\.\(`agent-finished-responding-\$\{s\}`\)/);
         assert.match(workbench, /document\.hasFocus\(\)&&n\?\.dismissNotification\?\.\(f\)/);
     });
 
     await t.test('tool summary production mapping keeps unknown notification details and URL payloads intact', () => {
-        const toolMap = jetski.match(/Pms=(\{plannerResponse:e=>e\.modifiedResponse\|\|null,[\s\S]*?gitCommit:\(\)=>"[^"]+"\})/);
+        const toolMap = jetski.match(/RPa=(\{plannerResponse:e=>e\.response\|\|null,[\s\S]*?gitCommit:\(\)=>"[^"]+"\})/);
         assert.ok(toolMap, 'production tool-summary mapping was not found in the candidate');
         const summarize = vm.runInNewContext(`(${toolMap[1]})`, {});
         const dynamicDetail = 'Open /workspace/private/report.txt and https://example.test/path?q=unchanged#section';
@@ -263,12 +421,12 @@ test('production notification candidate preserves localization and browser notif
     });
 
     await t.test('production browser notification helper gates permission and preserves options, payload, click, and disposal', async () => {
-        const helper = workbench.match(/function hjs\(t\)\{[^{}]*\}async function Aan\(t,e\)\{[\s\S]*?\}var fjs;/);
+        const helper = workbench.match(/function XEs\(t\)\{[^{}]*\}async function cUi\(t,e\)\{[\s\S]*?\}var HEs;/);
         assert.ok(helper, 'production Notification.requestPermission helper was not found');
         const runtime = createNotificationRuntime();
         let notify;
         assert.doesNotThrow(() => {
-            notify = vm.runInNewContext(`${helper[0].replace(/var fjs;$/, '')}; Aan`, runtime.context);
+            notify = vm.runInNewContext(`${helper[0].replace(/var HEs;$/, '')}; cUi`, runtime.context);
         });
         assert.equal(typeof notify, 'function');
 

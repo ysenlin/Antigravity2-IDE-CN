@@ -1,0 +1,114 @@
+[
+  [
+    "lation:null,onSeeked:null,onSeek",
+    "lation:null,on跳转ed:null,onSeek"
+  ],
+  [
+    ",title:\"Playback speed (< / >)\",\"aria-",
+    ",title:\"播放速度 (< / >)\",\"aria-"
+  ],
+  [
+    "s:!1,hideEmptyMembersBox:!1},state:",
+    "s:!1,hideEmpty成员Box:!1},state:"
+  ],
+  [
+    "perimentSentryPayloa",
+    "periment已发送ryPayloa"
+  ],
+  [
+    "0],L.getOwner()]),F=!",
+    "0],L.get所有者()]),F=!"
+  ],
+  [
+    "}return!1}basenameOrAuthority(e){return HHi(e)",
+    "}return!1}basenameOr作者ity(e){return HHi(e)"
+  ],
+  [
+    "{label:\"Sample GDoc\",url:m0",
+    "{label:\"示例 Google 文档\",url:m0"
+  ],
+  [
+    "iption:\"Standard process shape\",aliase",
+    "iption:\"标准处理形状\",aliase"
+  ],
+  [
+    "iption:\"Represents an event\",aliase",
+    "iption:\"表示一个事件\",aliase"
+  ],
+  [
+    "icName:\"Subprocess\",name:\"",
+    "icName:\"子流程\",name:\""
+  ],
+  [
+    "iption:\"Database storage\",aliase",
+    "iption:\"数据库存储\",aliase"
+  ],
+  [
+    "iption:\"Starting point\",aliase",
+    "iption:\"起点\",aliase"
+  ],
+  [
+    "iption:\"Decision-making step\",aliase",
+    "iption:\"决策步骤\",aliase"
+  ],
+  [
+    "iption:\"Preparation or condition step\",aliase",
+    "iption:\"准备或条件步骤\",aliase"
+  ],
+  [
+    "iption:\"Represents input or output\",aliase",
+    "iption:\"表示输入或输出\",aliase"
+  ],
+  [
+    "iption:\"Represents output or input\",aliase",
+    "iption:\"表示输出或输入\",aliase"
+  ],
+  [
+    "iption:\"Represents a manual task\",aliase",
+    "iption:\"表示手动任务\",aliase"
+  ],
+  [
+    "iption:\"Represents a stop point\",aliase",
+    "iption:\"表示终止点\",aliase"
+  ],
+  [
+    "iption:\"Text block\",handle",
+    "iption:\"文本块\",handle"
+  ],
+  [
+    "iption:\"Represents a card\",aliase",
+    "iption:\"表示卡片\",aliase"
+  ],
+  [
+    "iption:\"Lined process shape\",aliase",
+    "iption:\"有衬线处理形状\",aliase"
+  ],
+  [
+    "iption:\"Small starting point\",aliase",
+    "iption:\"小型起点\",aliase"
+  ],
+  [
+    "iption:\"Stop point\",aliase",
+    "iption:\"终止点\",aliase"
+  ],
+  [
+    "iption:\"Fork or join in process flow\",aliase",
+    "iption:\"流程分支或汇合\",aliase"
+  ],
+  [
+    "iption:\"Determines the markup language of the output.\",cli:\"-",
+    "iption:\"决定输出的标记语言。\",cli:\"-"
+  ],
+  [
+    "iption:\"Render display math in leqno style (left-justified tags).\"},fleqn",
+    "iption:\"使用 leqno 样式渲染块级数学公式（编号标签左对齐）。\"},fleqn"
+  ],
+  [
+    "iption:\"Render display math flush left.\"},throw",
+    "iption:\"块级数学公式居左对齐渲染。\"},throw"
+  ],
+  [
+    "iption:\"Turn on strict / LaTeX faithfulness mode, which throws an error if the input uses features that are not supported by LaTeX.\",cli:\"-",
+    "iption:\"开启严格/LaTeX 真实保真模式，若输入包含不受 LaTeX 支持的特性则抛出错误。\",cli:\"-"
+  ]
+]

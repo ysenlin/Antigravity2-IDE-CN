@@ -1,9 +1,5 @@
 [
     [
-        "description:\"The app will be accessible from the menu bar and will keep running in the background when all windows are closed.\"",
-        "description:\"当所有窗口都关闭时，依然可以通过菜单栏/系统托盘访问应用程序，且保持后台运行。\""
-    ],
-    [
         "description:\"Controls whether the agent can run custom JavaScript to automate complex browser actions.\"",
         "description:\"控制智能体是否可以在浏览器中运行自定义 JavaScript 以自动执行复杂的浏览器操作。\""
     ],
@@ -22,10 +18,6 @@
     [
         "children:\"Subtitles\"",
         "children:\"副标题\""
-    ],
-    [
-        "children:\"Delete Project\"",
-        "children:\"删除项目\""
     ],
     [
         "\"Block all browser JavaScript execution.\"",
@@ -128,20 +120,12 @@
         "children:\"暂无子智能体\""
     ],
     [
-        "description:`When toggled on, ${r.product.nameShort} collects usage data to help Google enhance performance and features.`",
-        "description:`开启后，${r.product.nameShort} 将收集使用情况数据，以帮助 Google 提升性能和功能。`"
-    ],
-    [
-        "description:`Receive product updates, tips, and promotions from Google ${r.product.nameShort} via email.`",
-        "description:`通过电子邮件接收来自 Google ${r.product.nameShort} 的产品更新、提示和促销活动信息。`"
-    ],
-    [
         "children:n.userTier?.upgradeButtonText||\"Upgrade\"",
         "children:_agZhModelText(n.userTier?.upgradeButtonText||\"Upgrade\")"
     ],
     [
-        "children:\"Sign Out\"",
-        "children:\"退出登录\""
+        "children:R?\"Signing Out...\":\"Sign Out\"",
+        "children:R?\"正在退出...\":\"退出登录\""
     ],
     [
         "children:\"Sign In\"",
@@ -162,14 +146,6 @@
     [
         "description:\"When enabled, the agent will be able to access past conversations to inform its responses.\"",
         "description:\"启用后，智能体将能够访问历史会话以辅助生成响应。\""
-    ],
-    [
-        "label:\"Knowledge\"",
-        "label:\"知识库\""
-    ],
-    [
-        "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background.\"",
-        "description:\"启用后，智能体将能够访问其知识库以辅助生成响应，并在后台自动生成知识库条目。\""
     ],
     [
         "label:\"Open Agent on Reload\"",
@@ -204,10 +180,6 @@
         "description:\"按 Tab 键可快速添加并更新导入。\""
     ],
     [
-        "description:\"Predict the location of your next edit and navigates you there with a tab keypress.\"",
-        "description:\"预测您下一次编辑的位置，按 Tab 键可自动跳转至该处。\""
-    ],
-    [
         "children:\"Editor Settings\"",
         "children:\"编辑器设置\""
     ],
@@ -230,10 +202,6 @@
     [
         "\"Automatic Check for Updates\"",
         "\"自动检查更新\""
-    ],
-    [
-        "\"When enabled, you will be automatically prompted to restart the app when there is a new update available. When disabled, you can check for updates manually from the app menu.\"",
-        "\"启用后，如有新版本可用，系统会自动提示您重启应用。禁用后，您仍可从应用菜单手动检查更新。\""
     ],
     [
         "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
@@ -272,10 +240,6 @@
         "\"您此模型的配额已不多。\""
     ],
     [
-        "\"Experimental model. Click to provide feedback or opt out.\"",
-        "\"实验性模型。点击以提供反馈或选择退出。\""
-    ],
-    [
         "\"Confirm the command is safe to run outside of the sandbox with full network and disk access.\"",
         "\"确认该命令在沙箱外运行是安全的（将拥有完整的网络和磁盘访问权限）。\""
     ],
@@ -288,16 +252,8 @@
         "\"此技能已安装在您的工作区\""
     ],
     [
-        "\"Would you like to grant the agent access to google drive?\"",
-        "\"您是否想授予智能体访问 Google 云端硬盘的权限？\""
-    ],
-    [
         "\"No agent client available to start conversation\"",
         "\"没有可用的智能体客户端来启动对话\""
-    ],
-    [
-        "\"Create or select a CitC workspace to use in this conversation\"",
-        "\"创建或选择一个要在当前对话中使用的 CitC 工作区\""
     ],
     [
         "\"Clone current workspace into a new independent workspace\"",
@@ -308,28 +264,12 @@
         "\"该项目无可用工作区\""
     ],
     [
-        "\"Overwrites changes in the target workspace.\"",
-        "\"覆盖目标工作区中的更改。\""
-    ],
-    [
-        "\"Undo changes up to this point\"",
-        "\"撤销到此处之前的更改\""
-    ],
-    [
-        "\"MCP Error\"",
-        "\"MCP 错误\""
-    ],
-    [
         "\"Are you sure you want to delete this conversation? This action cannot be undone.\"",
         "\"确定要删除此对话吗？此操作无法撤销。\""
     ],
     [
         "\"Your model does not support this media. Please select a different model to send this message, or remove the media.\"",
         "\"您的模型不支持此媒体类型。请选择其他模型发送此消息，或移除该媒体文件。\""
-    ],
-    [
-        "\"Cancel the current battle mode session and return to the main conversation without applying any changes.\"",
-        "\"取消当前对战模式会话，返回主对话且不应用任何更改。\""
     ],
     [
         "\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\"",
@@ -404,10 +344,6 @@
         "\"收起\""
     ],
     [
-        "\"Install Antigravity IDE to run and edit your workspace scripts.\"",
-        "\"安装 Antigravity IDE 以运行和编辑您的工作区脚本。\""
-    ],
-    [
         "\"No model specified for Battle Mode, falling back to use current selected model\"",
         "\"未为对战模式指定模型，正在回退到当前选定的模型\""
     ],
@@ -434,14 +370,6 @@
     [
         "\"Copy Content\"",
         "\"复制内容\""
-    ],
-    [
-        "\"Next match (Enter)\"",
-        "\"下一个匹配项 (Enter)\""
-    ],
-    [
-        "\"Previous match (Shift+Enter)\"",
-        "\"上一个匹配项 (Shift+Enter)\""
     ],
     [
         "\"Collapse All\"",
@@ -504,10 +432,6 @@
         "\"回答无帮助\""
     ],
     [
-        "\"Submit (Enter)\"",
-        "\"提交 (Enter)\""
-    ],
-    [
         "\"Working...\"",
         "\"正在运行...\""
     ],
@@ -540,20 +464,20 @@
         "title:\"确认撤销\""
     ],
     [
-        "children:[\"Submit comment\",n.length<=1?\"\":\"s\"]",
+        "children:[\"Submit comment\",r.length<=1?\"\":\"s\"]",
         "children:\"提交评论\""
     ],
     [
-        "children:[\"Review \",n.length,\" comment\",n.length===1?\"\":\"s\"]",
-        "children:[\"评论 \",n.length,\" 条\"]"
+        "children:[\"Review \",r.length,\" comment\",r.length===1?\"\":\"s\"]",
+        "children:[\"评论 \",r.length,\" 条\"]"
     ],
     [
         "children:\"Select text in the artifact to add a comment\"",
         "children:\"选择交付件中的文本以添加评论\""
     ],
     [
-        "children:[\"Proceed\",n.length>0&&",
-        "children:[\"继续\",n.length>0&&"
+        "children:[\"Proceed\",r.length>0&&",
+        "children:[\"继续\",r.length>0&&"
     ],
     [
         "content:\"Copy to clipboard\"",
@@ -640,20 +564,8 @@
         "children:\"查看网络请求列表\""
     ],
     [
-        "children:\"Google Drive Access\"",
-        "children:\"Google Drive 访问权限\""
-    ],
-    [
-        "children:\"Encountered and error while running the sidecar.\"",
-        "children:\"运行 Sidecar 时遇到错误。\""
-    ],
-    [
         "children:\"Needs Attention\"",
         "children:\"需要注意\""
-    ],
-    [
-        "children:\"Cannot send message to subagent.\"",
-        "children:\"无法向子智能体发送消息。\""
     ],
     [
         "children:\"Blocked, needs input\"",
@@ -670,14 +582,6 @@
     [
         "children:\"Sidecar feature is not available.\"",
         "children:\"Sidecar 功能不可用。\""
-    ],
-    [
-        "\"Failed to approve execution\"",
-        "\"批准执行失败\""
-    ],
-    [
-        "\"Failed to reject execution\"",
-        "\"拒绝执行失败\""
     ],
     [
         "\"Failed to send command input\"",
@@ -728,20 +632,8 @@
         "`URL：${o.url}`"
     ],
     [
-        "children:\"Transpilation Error:\"",
-        "children:\"转译错误：\""
-    ],
-    [
-        "children:\"Access\"",
-        "children:\"访问权限\""
-    ],
-    [
         "label:\"Errors\"",
         "label:\"错误\""
-    ],
-    [
-        "description:\"Agent asks for permission before executing commands matched by a deny list entry.\"",
-        "description:\"智能体在执行匹配拒绝列表条目的命令前会请求权限。\""
     ],
     [
         "label:\"Sandbox Allow Network\"",

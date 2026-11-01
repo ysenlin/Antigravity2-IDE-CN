@@ -1,0 +1,18 @@
+[
+    [
+        "\"aria-label\":\"Search Conversations\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"",
+        "\"aria-label\":\"搜索会话\",dataTooltipId:k,dataTestId:\"sidebar-search-button\""
+    ],
+    [
+        "B.createElement(AB,{id:k,delayShow:300,place:\"bottom\"},\"Search Conversations\",",
+        "B.createElement(AB,{id:k,delayShow:300,place:\"bottom\"},\"搜索会话\","
+    ],
+    [
+        "\"aria-label\":\"Search Conversations\",dataTooltipId:na,dataTestId:\"sidebar-search-button\"",
+        "\"aria-label\":\"搜索会话\",dataTooltipId:na,dataTestId:\"sidebar-search-button\""
+    ],
+    [
+        "B.createElement(AB,{id:na,delayShow:300,place:\"bottom\"},\"Search Conversations\",",
+        "B.createElement(AB,{id:na,delayShow:300,place:\"bottom\"},\"搜索会话\","
+    ]
+]

@@ -1,0 +1,174 @@
+[
+    [
+        "ion}`}},QX;(function(t){t[t.Accepted=0]=\"Accepted\",t[t.Rejected=1]=\"Rejected\",t[t.Ignored=",
+        "ion}`}},QX;(function(t){t[t.已接受=0]=\"已接受\",t[t.Rejected=1]=\"Rejected\",t[t.Ignored="
+    ],
+    [
+        "\"Cannot start best-of-N mode: background tasks are still running.\"",
+        "\"仍有后台任务在运行，无法启动 N 选优模式。\""
+    ],
+    [
+        "\"Cannot start best-of-N mode: some subagents are still running.\"",
+        "\"仍有部分子智能体在运行，无法启动 N 选优模式。\""
+    ],
+    [
+        "\"This subagent was killed and can no longer be messaged.\"",
+        "\"此子智能体已终止，无法再向其发送消息。\""
+    ],
+    [
+        "ble tool\":\"Blocked by organization policy\",D=`tool-$",
+        "ble tool\":\"被组织策略拦截\",D=`tool-$"
+    ],
+    [
+        "cute\":r?\"Executing\":\"Executed\"} notebook`,content:",
+        "cute\":r?\"Executing\":\"已执行\"} notebook`,content:"
+    ],
+    [
+        "ive\",r[r.Pending=2]=\"Pending\"})(e=t.Type||(t.Type",
+        "ive\",r[r.等待中=2]=\"等待中\"})(e=t.Type||(t.Type"
+    ],
+    [
+        "ent)return\"Agent data is not available\";try{let g",
+        "ent)return\"智能体数据不可用\";try{let g"
+    ],
+    [
+        "on(t){t[t.Queued=1]=\"Queued\",t[t.Running=2]=\"Run",
+        "on(t){t[t.已排队=1]=\"已排队\",t[t.Running=2]=\"Run"
+    ],
+    [
+        "?\"Copied\":\"Copy error messages\",title:u?\"",
+        "?\"Copied\":\"复制错误消息\",title:u?\""
+    ],
+    [
+        "_Y,{title:\"MCP Install Error:\",message:J",
+        "_Y,{title:\"MCP 安装错误：\",message:J"
+    ],
+    [
+        "\"Failed to fetch available MCP servers:\"",
+        "\"获取可用的 MCP 服务器失败：\""
+    ],
+    [
+        "es\",title:\"Modified Files\",defaultEn",
+        "es\",title:\"已修改的文件\",defaultEn"
+    ],
+    [
+        "\"Sends after agent finishes working\"",
+        "\"在智能体完成工作后发送\""
+    ],
+    [
+        "\"Message subagent, @ to mention\"",
+        "\"向子智能体发送消息，使用 @ 提及\""
+    ],
+    [
+        "t_summary:\"Compacting\"},iPd=5e3,",
+        "t_summary:\"正在压缩\"},iPd=5e3,"
+    ],
+    [
+        "\"Dismiss artifact update notice\"",
+        "\"关闭制品更新通知\""
+    ],
+    [
+        "(i))return\"Scratchpad\";let n=i.m",
+        "(i))return\"便签\";let n=i.m"
+    ],
+    [
+        "pleted=2]=\"Completed\"})(Dce||(D",
+        "pleted=2]=\"已完成\"})(Dce||(D"
+    ],
+    [
+        "\"Agent terminated due to error\"",
+        "\"智能体因错误而终止\""
+    ],
+    [
+        ",children:\"Step Type\"}),v(\"th\",",
+        ",children:\"步骤类型\"}),v(\"th\","
+    ],
+    [
+        "E=K(14212,\"Timeline\")}construc",
+        "E=K(14212,\"时间线\")}construc"
+    ],
+    [
+        ",children:\"Blocked\"}):u.disab",
+        ",children:\"已受阻\"}):u.disab"
+    ],
+    [
+        "\"Error during tool execution\"",
+        "\"工具执行时出错\""
+    ],
+    [
+        "\"Click to copy full command\"",
+        "\"点击复制完整命令\""
+    ],
+    [
+        "\"Artifact updated by agent\"",
+        "\"智能体已更新制品\""
+    ],
+    [
+        "\"Collapse queued messages\"",
+        "\"收起排队消息\""
+    ],
+    [
+        "\"Expand queued messages\"",
+        "\"展开排队消息\""
+    ],
+    [
+        "\"Subagent Conversation\"",
+        "\"子智能体会话\""
+    ],
+    [
+        "\"Harness per Response\"",
+        "\"每次响应使用的智能体运行框架\""
+    ],
+    [
+        "\"Cancel questionnaire\"",
+        "\"取消问卷\""
+    ],
+    [
+        "children:\"Tool Calls\"",
+        "children:\"工具调用\""
+    ],
+    [
+        "\"Collapse subagents\"",
+        "\"折叠子智能体\""
+    ],
+    [
+        "\"Searched for files\"",
+        "\"已搜索文件\""
+    ],
+    [
+        "\"Idle Guard Warning\"",
+        "\"空闲保护警告\""
+    ],
+    [
+        "\"Goal Verification\"",
+        "\"目标验证\""
+    ],
+    [
+        "\"Invoked subagent\"",
+        "\"已调用子智能体\""
+    ],
+    [
+        "\"Expand subagents\"",
+        "\"展开子智能体\""
+    ],
+    [
+        "\"Initializing...\"",
+        "\"正在初始化...\""
+    ],
+    [
+        "\"Running command\"",
+        "\"正在运行命令\""
+    ],
+    [
+        "\"Searched files\"",
+        "\"已搜索文件\""
+    ],
+    [
+        "\"Opened browser\"",
+        "\"已打开浏览器\""
+    ],
+    [
+        "\"Proceed Anyway\"",
+        "\"仍然继续\""
+    ]
+]

@@ -1,0 +1,74 @@
+[
+    [
+        "var g=b(await c(n.window.showInformationMessage(\"Inline diffs work best with Auto Save off. Turn off Auto Save, or switch to side-by-side diffs.\",\"Turn Off Auto Save\",\"Use Side-by-Side\",\r\n\"Don't Show Again\")));g===\"Turn Off Auto Save\"?b(await c(ja(d))):g===\"Use Side-by-Side\"",
+        "var g=b(await c(n.window.showInformationMessage(\"内联差异在关闭自动保存时效果最佳。关闭自动保存，或切换为并排差异。\",\"关闭自动保存\",\"使用并排差异\",\r\n\"不再显示\")));g===\"关闭自动保存\"?b(await c(ja(d))):g===\"使用并排差异\""
+    ],
+    [
+        "a.hasActiveDiffs()&&n.window.showInformationMessage(\"Side-by-side diffs will be used once the open inline reviews are done.\")):g===\"Don't Show Again\"",
+        "a.hasActiveDiffs()&&n.window.showInformationMessage(\"当前打开的内联审查完成后，将使用并排差异。\")):g===\"不再显示\""
+    ],
+    [
+        "this.notifiedPortFallbackFor!==a&&(this.notifiedPortFallbackFor=a,Promise.resolve(n.window.showInformationMessage(`Antigravity: Port ${a} (antigravity.serverPort) is already in use by another window or process. Using port ${b} for this window.`,\"Open Settings\")).then(g=>{if(g===\r\n\"Open Settings\")return n.commands.executeCommand(\"workbench.action.openSettings\",",
+        "this.notifiedPortFallbackFor!==a&&(this.notifiedPortFallbackFor=a,Promise.resolve(n.window.showInformationMessage(`Antigravity: 端口 ${a} (antigravity.serverPort) 已被其他窗口或进程占用。当前窗口改用端口 ${b}。`,\"打开设置\")).then(g=>{if(g===\r\n\"打开设置\")return n.commands.executeCommand(\"workbench.action.openSettings\","
+    ],
+    [
+        "xa(await Pa(n.window.showInformationMessage(\"Changing the Antigravity server port requires reloading the window to take effect.\",\"Reload Window\")))===\"Reload Window\"&&n.commands.executeCommand(\"workbench.action.reloadWindow\")",
+        "xa(await Pa(n.window.showInformationMessage(\"更改 Antigravity 服务器端口需要重新加载窗口才能生效。\",\"重新加载窗口\")))===\"重新加载窗口\"&&n.commands.executeCommand(\"workbench.action.reloadWindow\")"
+    ],
+    [
+        "g(await h(n.window.showInformationMessage(\"A diagnostics report for this Antigravity version was already sent in the last 24 hours, so it was not sent again.\",\"Send anyway\")))===\"Send anyway\"&&g(await h($d(a,b,c,{force:!0})))",
+        "g(await h(n.window.showInformationMessage(\"过去 24 小时内已为此 Antigravity 版本发送过诊断报告，因此未重复发送。\",\"仍然发送\")))===\"仍然发送\"&&g(await h($d(a,b,c,{force:!0})))"
+    ],
+    [
+        "n.window.showInformationMessage(\"Thank you! Your feedback has been submitted successfully.\")",
+        "n.window.showInformationMessage(\"感谢！您的反馈已成功提交。\")"
+    ],
+    [
+        "n.window.showErrorMessage(`Failed to submit feedback: ${p instanceof Error?p.message:String(p)}`)",
+        "n.window.showErrorMessage(`提交反馈失败: ${p instanceof Error?p.message:String(p)}`)"
+    ],
+    [
+        "n.window.showInformationMessage(\"Antigravity conversation state reset.\")",
+        "n.window.showInformationMessage(\"Antigravity 会话状态已重置。\")"
+    ],
+    [
+        "n.window.showInformationMessage(`Antigravity Inline Diff ${pb?\"disabled\":\"enabled\"}.`)",
+        "n.window.showInformationMessage(`Antigravity 内联差异已${pb?\"禁用\":\"启用\"}。`)"
+    ],
+    [
+        "n.window.showErrorMessage(`Failed to open ThirdPartyNotices.txt: ${pb instanceof\r\nError?pb.message:pb}`)",
+        "n.window.showErrorMessage(`打开 ThirdPartyNotices.txt 失败: ${pb instanceof\r\nError?pb.message:pb}`)"
+    ],
+    [
+        "n.window.showWarningMessage(`Unable to open ${a.fileUri}: ${m instanceof Error?m.message:String(m)}`)",
+        "n.window.showWarningMessage(`无法打开 ${a.fileUri}: ${m instanceof Error?m.message:String(m)}`)"
+    ],
+    [
+        "n.window.setStatusBarMessage(\"Antigravity: Sign-in successful\",3E3)",
+        "n.window.setStatusBarMessage(\"Antigravity: 登录成功\",3E3)"
+    ],
+    [
+        "n.window.setStatusBarMessage(\"Use Reject to undo the agent's change\",4E3)",
+        "n.window.setStatusBarMessage(\"使用“拒绝”撤销智能体的更改\",4E3)"
+    ],
+    [
+        "n.window.showWarningMessage(b?`${d} changed on disk, so its inline review was ended. The editor still has the unsaved agent version.`:`${d} changed on disk, so its inline review was ended.`,...(b?[\"Reload from disk\",\"Save agent version\"]:[]))).then(async g=>{var h=f.asyncContextStart",
+        "n.window.showWarningMessage(b?`${d} 已在磁盘上更改，因此内联审查已结束。编辑器仍保留未保存的智能体版本。`:`${d} 已在磁盘上更改，因此内联审查已结束。`,...(b?[\"从磁盘重新加载\",\"保存智能体版本\"]:[]))).then(async g=>{var h=f.asyncContextStart"
+    ],
+    [
+        "try{if(g===\"Reload from disk\")h(await m(this.forceReloadFromFile(a)));else if(g===\"Save agent version\")",
+        "try{if(g===\"从磁盘重新加载\")h(await m(this.forceReloadFromFile(a)));else if(g===\"保存智能体版本\")"
+    ],
+    [
+        "var g=n.window.showInformationMessage(b,\r\n\"Open review\")",
+        "var g=n.window.showInformationMessage(b,\r\n\"打开审查\")"
+    ],
+    [
+        "if(h(await m(g))===\"Open review\"){h(await m(this.revealDocument(d,!1)))",
+        "if(h(await m(g))===\"打开审查\"){h(await m(this.revealDocument(d,!1)))"
+    ],
+    [
+        "n.window.showInformationMessage(`The agent's change in ${c} replaces a line you edited. Reject that change to keep your line.`)",
+        "n.window.showInformationMessage(`智能体在 ${c} 中的更改替换了您编辑过的行。拒绝该更改以保留您的行。`)"
+    ]
+]

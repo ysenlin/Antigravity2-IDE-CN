@@ -1,9 +1,5 @@
 [
     [
-        "children:\"Having trouble? Let us know\"",
-        "children:\"遇到问题？告诉我们\""
-    ],
-    [
         "\"No conversations yet\"",
         "\"暂无会话\""
     ],
@@ -76,24 +72,8 @@
         "children:\"获取更多 AI 额度\""
     ],
     [
-        "children:\"to navigate\"",
-        "children:\"进行导航\""
-    ],
-    [
-        "children:\"to select\"",
-        "children:\"进行选择\""
-    ],
-    [
-        "children:\"Add Folder\"",
-        "children:\"添加文件夹\""
-    ],
-    [
         "children:\"Display Options\"",
         "children:\"显示选项\""
-    ],
-    [
-        "title:\"Project Settings\"",
-        "title:\"项目设置\""
     ],
     [
         "placeholder:\"Search conversations...\"",
@@ -152,14 +132,6 @@
         "title:\"已安装的 MCP 服务器\""
     ],
     [
-        "children:\"No MCP Servers\"",
-        "children:\"暂无 MCP 服务器\""
-    ],
-    [
-        "children:\"Add MCP Servers\"",
-        "children:\"添加 MCP 服务器\""
-    ],
-    [
         "children:\"Open MCP Config\"",
         "children:\"打开 MCP 配置\""
     ],
@@ -182,10 +154,6 @@
     [
         "text:\"Conversation History\"",
         "text:\"对话历史\""
-    ],
-    [
-        "title:\"Agent Settings\"",
-        "title:\"智能体设置\""
     ],
     [
         "children:\"Loading custom agents...\"",
@@ -228,8 +196,8 @@
         "label:\"选择模型\""
     ],
     [
-        "children:\"Max Tokens\"",
-        "children:\"最大 Token 数\""
+        "children:\"Max Tokens Until Compaction\"",
+        "children:\"压缩前最大 Token 数\""
     ],
     [
         "title:\"Token Usage\"",
@@ -240,20 +208,12 @@
         "label:\"始终允许\""
     ],
     [
-        "label:\"Artifact Review Policy\"",
-        "label:\"审查策略\""
-    ],
-    [
         "description:\"Browser user profile path\"",
         "description:\"浏览器用户配置文件路径\""
     ],
     [
         "label:\"Always run\"",
         "label:\"始终运行\""
-    ],
-    [
-        "label:\"Ask every time\"",
-        "label:\"每次都询问\""
     ],
     [
         "label:\"Ask first\"",
@@ -278,10 +238,6 @@
     [
         "children:\"Expected behavior\"",
         "children:\"预期行为\""
-    ],
-    [
-        "`\n\nSteps to Reproduce:\n${s}`",
-        "`\n\n重现步骤：\n${s}`"
     ],
     [
         "children:\"Steps to Reproduce\"",
@@ -320,10 +276,6 @@
         "label:\"演示模式 (Beta)\""
     ],
     [
-        "description:'When enabled, your UI will be slightly modified to ensure more consistent demos. This is only recommended for demo purposes. In most cases, you can run \"Antigravity: Start Demo Mode\" and \"Antigravity: Stop Demo Mode\" to control this switch and update your ~/.gemini/antigravity data directory.'",
-        "description:'启用后，您的 UI 将进行微调，以确保演示效果的一致性。仅建议用于演示目的。在大多数情况下，您可以运行 \"Antigravity: Start Demo Mode\" 和 \"Antigravity: Stop Demo Mode\" 命令来控制此开关并更新您的数据目录。'"
-    ],
-    [
         "title:\"Model Credits\"",
         "title:\"模型额度\""
     ],
@@ -360,10 +312,6 @@
         "label:\"启用 AI 额度超量使用\""
     ],
     [
-        "description:\"Specifies Agent's behavior when asking for review on artifacts, which are documents it creates to enable a richer conversation experience.\"",
-        "description:\"指定智能体在请求审查交付件时的行为。交付件(Artifact)是智能体为提供更丰富的对话体验而创建的文档。\""
-    ],
-    [
         "children:\"Terminal Command Auto Execution\"",
         "children:\"命令自动执行\""
     ],
@@ -384,20 +332,12 @@
         "children:\"+ 添加\""
     ],
     [
-        "description:\"When enabled, Agent will use IDE's shell integration to detect and report terminal command execution. When disabled, the agent will use its own shell. Restart the application for this to take effect.\"",
-        "description:\"开启后，智能体将利用 IDE 的 Shell 集成来探测并上报终端命令的执行情况。禁用后，智能体将使用其自带的 Shell 环境。重新启动应用程序后方可生效。\""
-    ],
-    [
         "label:\"Agent Non-Workspace File Access\"",
         "label:\"智能体非工作区文件访问权限\""
     ],
     [
         "children:\"Agent Non-Workspace File Access\"",
         "children:\"智能体非工作区文件访问权限\""
-    ],
-    [
-        "`Controls whether terminal commands require your approval before running.\n\nNote: A change to this setting will only apply to new messages sent to Agent. In-progress responses will use the previous setting value.`",
-        "`控制终端命令在运行前是否需要您的批准。\n\n注意：对于此项设置的更改，仅对之后新发送给智能体的消息生效。正在进行的响应将沿用此前的设置规则。`"
     ],
     [
         "title:\"Customize Global Skills\"",
@@ -424,10 +364,6 @@
         "label:\"解释并修复当前对话\""
     ],
     [
-        "description:'When enabled, \"Explain and Fix\" actions will continue in the current conversation instead of starting a new one.'",
-        "description:'启用后，\"解释并修复\"操作将在当前对话中继续，而不是开启一个新的对话。'"
-    ],
-    [
         "placeholder:\"my-gcp-project-id\"",
         "placeholder:\"我的-GCP-项目-ID\""
     ],
@@ -442,10 +378,6 @@
     [
         "text:\"AI Credits Used to Generate Response\"",
         "text:\"AI 额度\""
-    ],
-    [
-        "label:`Available AI Credits: ${k??\"0\"}`",
-        "label:`可用 AI 额度：${k??\"0\"}`"
     ],
     [
         "title:\"Editor Settings\"",
@@ -488,10 +420,6 @@
         "\"提供反馈\""
     ],
     [
-        "title:\"Provide Feedback\"",
-        "title:\"提供反馈\""
-    ],
-    [
         "children:\"Sign out\"",
         "children:\"退出登录\""
     ],
@@ -500,16 +428,8 @@
         "description:\"启用后，智能体将包含默认自定义项，其中包括默认技能。\""
     ],
     [
-        "children:\"The breakdown below shows token usage from customizations like skills, rules, and MCP. If the budget is exceeded, large customizations will be truncated automatically.\"",
-        "children:\"下方明细显示技能、规则和 MCP 等自定义项的 Token 使用量。若超出预算，大型自定义项将被自动截断。\""
-    ],
-    [
         "description:\"Configure workspace-specific permissions, resources, and customizations.\"",
         "description:\"配置工作区专属的权限、资源和自定义项。\""
-    ],
-    [
-        "children:\"Choose a predefined security preset for the agent. This controls terminal auto-execution policy, and file access policy.\"",
-        "children:\"为智能体选择预定义的安全预设。这控制了终端自动执行策略和文件访问策略。\""
     ],
     [
         "title:\"Local Permissions\"",
@@ -552,26 +472,6 @@
         "\"配置默认行为、技能预设和 MCP 服务器。\""
     ],
     [
-        "children:[d.toFixed(1),\"% of the customization budget is available.\"]",
-        "children:[\"可用个性化预算为 \",d.toFixed(1),\"%。\"]"
-    ],
-    [
-        "\"You currently don't have any MCP Servers installed.\"",
-        "\"您当前尚未安装任何 MCP 服务器。\""
-    ],
-    [
-        "\" Add an MCP server above or add a custom one via the MCP Config.\"",
-        "\"请在上方添加一个 MCP 服务器。\""
-    ],
-    [
-        "\" Add an MCP server above\"",
-        "\"请在上方添加一个 MCP 服务器。\""
-    ],
-    [
-        "\"Manage project folders, agent settings, and permissions.\"",
-        "\"管理项目文件夹、智能体设置和权限。\""
-    ],
-    [
         "children:\"Customize\"",
         "children:\"自定义\""
     ],
@@ -598,14 +498,6 @@
     [
         "description:\"Manage your plan, credentials, and general preferences.\"",
         "description:\"管理您的订阅计划、凭证及常规偏好设置。\""
-    ],
-    [
-        "\"Agent settings and permissions for conversations outside of projects.\"",
-        "\"配置项目之外会话的智能体设置与权限。\""
-    ],
-    [
-        "children:\"global settings\"",
-        "children:\"全局设置\""
     ],
     [
         "title:\"Agent Behavior\"",
@@ -636,23 +528,11 @@
         "label:\"常驻系统菜单栏/托盘\""
     ],
     [
-        "description:\"The app will be accessible from the menu bar and will keep running in the background when all windows are closed.\"",
-        "description:\"当所有窗口都关闭时，依然可以通过菜单栏/系统托盘访问应用程序，且保持后台运行。\""
-    ],
-    [
-        "title:\"Browser Settings\"",
-        "title:\"浏览器设置\""
-    ],
-    [
         "description:\"Controls whether the agent can run custom JavaScript to automate complex browser actions.\"",
         "description:\"控制智能体是否可以在浏览器中运行自定义 JavaScript 以自动执行复杂的浏览器操作。\""
     ],
     [
         "title:\"Browser Actuation Permissions\"",
-        "title:\"操作执行权限\""
-    ],
-    [
-        "title:\"Actuation Permissions\"",
         "title:\"操作执行权限\""
     ],
     [
@@ -726,14 +606,6 @@
     [
         "title:\"Danger Zone\"",
         "title:\"危险区域\""
-    ],
-    [
-        "children:\"Delete Project\"",
-        "children:\"删除项目\""
-    ],
-    [
-        "label:\"Delete Project\"",
-        "label:\"删除项目\""
     ],
     [
         "label:\"Outside of folders file access policy\"",

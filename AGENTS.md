@@ -43,7 +43,7 @@
 ## 当前交付不变量
 
 - 2.5.2 起只交付脚本补丁；对外提供仓库源码，tag 发布使用平台自动提供的源码归档；历史 VSIX 是归档，不得恢复为当前实现路径。
-- `translations/rules/index.json` 声明四个 bundle 模块的有序分片，所列 JSON 分片是精确替换唯一规则源，由 `rules_loader.js` 加载、`patch_core.js` / `patch_cli.js` 消费；不得恢复旧聚合表或双源回退。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
+- `translations/rules/index.json` 声明五个安装内 bundle 模块（含子扩展稳定通知 `agy_vscode_extension`）及实际 HTTP 前端 `agy_hub_web` 的有序分片，所列 JSON 分片是精确替换唯一规则源，由 `rules_loader.js` 加载、`patch_core.js` / `patch_cli.js` 消费；不得恢复旧聚合表或双源回退。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
 - 保留第三方动态 payload、命令/模型 ID、URL、路径、变量和占位符；禁止短裸词或模糊替换。规则声明数、源码命中数和真实 UI 覆盖率是三种不同证据。
 - `product.json` 只能 JSON 解析后更新已存在的 `checksums` 键并保留其他字段；不得整体覆盖，也不默认屏蔽官方更新。
 - 真实安装写入前必须通过版本/commit、进程、临时候选、语法/JSON、marker 和版本绑定备份校验；状态不明即拒绝写入。只能结束与目标安装路径精确匹配的 IDE 进程，禁止按进程名全局强杀。

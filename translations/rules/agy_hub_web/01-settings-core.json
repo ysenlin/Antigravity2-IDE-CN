@@ -1,0 +1,178 @@
+[
+    [
+        "entPermissionPreset.TURBO:return\"turbo\"}}\nfunction t_a(a){switch(a){case C.CascadeCommandsAutoExecution.EAGER:return\"Always Proceed\";case C.CascadeCommandsAutoExecution.AUTO:return\"Auto\";case C.CascadeCommandsAutoExecution.OFF:return\"Require Review\";default:return\"Proceed in Sandbox\"}}function u_a(a,b={}){return a&&(a.sandboxM",
+        "entPermissionPreset.TURBO:return\"turbo\"}}\nfunction t_a(a){switch(a){case C.CascadeCommandsAutoExecution.EAGER:return\"始终执行\";case C.CascadeCommandsAutoExecution.AUTO:return\"自动\";case C.CascadeCommandsAutoExecution.OFF:return\"需要审查\";default:return\"在沙箱中执行\"}}function u_a(a,b={}){return a&&(a.sandboxM"
+    ],
+    [
+        "conName:h,resolveOptionToDescription:k})};var Brb=[{value:C.ArtifactReviewMode.TURBO,label:\"Always Proceed\",description:\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\",disabledInSecureMode:!0},{value:C.ArtifactReviewMode.ALWAYS,label:\"Always Ask\",description:\"Agent always asks for review.\",disabledInSecureMode:!1}];function Crb(a){return a?.some(b=>b.appro",
+        "conName:h,resolveOptionToDescription:k})};var Brb=[{value:C.ArtifactReviewMode.TURBO,label:\"始终执行\",description:\"智能体从不请求审查。这可最大限度地提高智能体的自主性，但处理不安全或被注入的产物内容的风险也最高。\",disabledInSecureMode:!0},{value:C.ArtifactReviewMode.ALWAYS,label:\"始终询问\",description:\"智能体始终请求审查。\",disabledInSecureMode:!1}];function Crb(a){return a?.some(b=>b.appro"
+    ],
+    [
+        "var b=a?.browserPaneEngine===\"iframe\",c=b?\"Side Panel\":\"Built-in Browser\",d=b?\"New Tab\":\"External Browser\";return new Map([[\"useAICredits\",{isProvid",
+        "var b=a?.browserPaneEngine===\"iframe\",c=b?\"侧边面板\":\"内置浏览器\",d=b?\"新标签页\":\"外部浏览器\";return new Map([[\"useAICredits\",{isProvid"
+    ],
+    [
+        "solveOptionToString:f=>f===2?\"Project 4K\":\"Default\",resolveOptionToDescription:f=>f===2?\"Proj",
+        "solveOptionToString:f=>f===2?\"Project 4K\":\"默认\",resolveOptionToDescription:f=>f===2?\"Proj"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Allow List Terminal Commands\",description:\"The agent auto-executes commands matched by an allow list entry. For Unix shells, an allow list entry matches a command if its space-separated tokens form a prefix of the command's tokens. For PowerShell, the entry tokens may match any contiguous subsequence of the command tokens.\",settingType:\"list\",sortAlphabetically:!0}",
+        "ProviderSetting:!0,screen:\"General\",label:\"终端命令允许列表\",description:\"智能体自动执行与允许列表条目匹配的命令。对于 Unix Shell，若条目中以空格分隔的词元构成命令词元的前缀，则匹配成功。对于 PowerShell，条目词元可匹配命令词元中任意连续子序列。\",settingType:\"list\",sortAlphabetically:!0}"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Deny List Terminal Commands\",description:\"The agent asks for permission before executing commands matched by a deny list entry. The deny list follows the same matching rules as the allow list and takes precedence over the allow list.\",settingType:\"list\",sortAlphabetically:!0}",
+        "ProviderSetting:!0,screen:\"General\",label:\"终端命令拒绝列表\",description:\"智能体执行与拒绝列表条目匹配的命令前会请求许可。拒绝列表采用与允许列表相同的匹配规则，且优先于允许列表。\",settingType:\"list\",sortAlphabetically:!0}"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Queued Messages\",description:\"Configure when follow-up messages are sent.\",options:[K.MessageDeliveryStrategy.WHEN_I",
+        "ProviderSetting:!0,screen:\"General\",label:\"排队消息\",description:\"配置后续消息的发送时机。\",options:[K.MessageDeliveryStrategy.WHEN_I"
+    ],
+    [
+        "ageDeliveryStrategy.NEXT_INVOCATION:return\"Send Immediately\";default:return\"Queue\"}},resolveOptionToDescription:f=>{switch(f",
+        "ageDeliveryStrategy.NEXT_INVOCATION:return\"立即发送\";default:return\"排队\"}},resolveOptionToDescription:f=>{switch(f"
+    ],
+    [
+        "ageDeliveryStrategy.NEXT_INVOCATION:return\"Interrupt the agent and send immediately.\";default:return\"Queue until after the current turn.\"}},settingType:\"toggle-group\"}],[\"demoMode",
+        "ageDeliveryStrategy.NEXT_INVOCATION:return\"中断智能体并立即发送。\";default:return\"排队等待当前轮次结束后发送。\"}},settingType:\"toggle-group\"}],[\"demoMode"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Strict Mode\",description:\"Enforce settings that prevent the agent from autonomously running targeted exploits and require human review for all agent actions. Visit antigravity.google/docs/strict-mode for details.\",settingType:\"switch\"}],[\"allowAgentAccess",
+        "ProviderSetting:!0,screen:\"General\",label:\"严格模式\",description:\"强制启用安全设置，防止智能体自主执行定向漏洞利用，并要求人工审查所有智能体操作。详情请访问 antigravity.google/docs/strict-mode。\",settingType:\"switch\"}],[\"allowAgentAccess"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Agent Non-Workspace File Access\",description:\"Allow the agent to automatically view and edit files outside the current workspace. Use with caution: this gives the agent access to additional potentially-relevant information, but also allows the agent to access credential files, secrets, and other files outside of the workspace that could be targeted in prompt injection attacks or other exploits by malicious actors.\",\nsettingType:\"switch\"}],[\"shellSetupScrip",
+        "ProviderSetting:!0,screen:\"General\",label:\"智能体访问工作区外文件\",description:\"允许智能体自动查看和编辑当前工作区之外的文件。请谨慎使用：这可让智能体访问更多潜在相关信息，但也允许其访问工作区外的凭据文件、密钥和其他文件，恶意攻击者可能通过提示词注入或其他漏洞利用攻击这些文件。\",\nsettingType:\"switch\"}],[\"shellSetupScrip"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Command Setup Script\",description:\"A shell setup script run before every command the agent executes.\",settingType:\"command-setup-script\",placeh",
+        "ProviderSetting:!0,screen:\"General\",label:\"命令设置脚本\",description:\"在智能体执行每条命令之前运行的 Shell 初始化脚本。\",settingType:\"command-setup-script\",placeh"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Enable Terminal Sandbox\",description:\"Run terminal commands with sandbox restrictions.\",settingType:\"switch\"}],[\"sandboxAllowNetw",
+        "ProviderSetting:!0,screen:\"General\",label:\"启用终端沙箱\",description:\"在沙箱限制下运行终端命令。\",settingType:\"switch\"}],[\"sandboxAllowNetw"
+    ],
+    [
+        "roviderSetting:!0,\nscreen:\"General\",label:\"Sandbox Allow Network\",description:\"Allow sandboxed commands to make network requests.\",settingType:\"switch\"}],[\"cascadeAutoExecu",
+        "roviderSetting:!0,\nscreen:\"General\",label:\"允许沙箱访问网络\",description:\"允许沙箱中的命令发起网络请求。\",settingType:\"switch\"}],[\"cascadeAutoExecu"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Terminal Command Auto Execution\",description:\"Controls whether terminal commands require your approval before running.\\n\\nNote: A change to this setting will only apply to new messages sent to the agent. In-progress responses will use the previous setting value.\",options:[C.CascadeCommandsAutoExecution.E",
+        "ProviderSetting:!0,screen:\"General\",label:\"终端命令自动执行\",description:\"控制终端命令运行前是否需要您的批准。\\n\\n注意：此设置的更改仅适用于后续发送给智能体的新消息。正在进行的回复仍使用之前的设置值。\",options:[C.CascadeCommandsAutoExecution.E"
+    ],
+    [
+        "resolveOptionToString:f=>{switch(f){case C.CascadeCommandsAutoExecution.EAGER:return\"Always Proceed\";case C.CascadeCommandsAutoExecution.AUTO:return\"Auto\";case C.CascadeCommandsAutoExecution.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}},resolveOptionToDescription:f=>{switch(f",
+        "resolveOptionToString:f=>{switch(f){case C.CascadeCommandsAutoExecution.EAGER:return\"始终执行\";case C.CascadeCommandsAutoExecution.AUTO:return\"自动\";case C.CascadeCommandsAutoExecution.OFF:return\"请求审查\";default:return\"在沙箱中执行\"}},resolveOptionToDescription:f=>{switch(f"
+    ],
+    [
+        ".CascadeCommandsAutoExecution.EAGER:return\"The agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of the agent executing an unsafe terminal command.\";\ncase C.CascadeCommandsAutoExecution.AUTO:return\"Terminal commands automatically proceed inside the sandbox. A command that needs to leave the sandbox proceeds only if an agent judges it reversible, and otherwise requests review.\";case C.CascadeCommandsAutoExecution.OFF:return\"The agent always asks for confirmation before executing terminal commands (except those in the Allow list).\";default:return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"}},\nsettingType:\"dropdown\"}],[\"agentHostAd",
+        ".CascadeCommandsAutoExecution.EAGER:return\"智能体执行终端命令前从不请求确认（拒绝列表中的命令除外）。这可最大限度地让智能体长时间自主运行，但执行不安全终端命令的风险也最高。\";\ncase C.CascadeCommandsAutoExecution.AUTO:return\"终端命令在沙箱内自动执行。需要离开沙箱的命令仅在智能体判断其可逆时执行，否则请求审查。\";case C.CascadeCommandsAutoExecution.OFF:return\"智能体执行终端命令前始终请求确认（允许列表中的命令除外）。\";default:return\"终端命令在沙箱内运行时自动执行，否则请求审查。\"}},\nsettingType:\"dropdown\"}],[\"agentHostAd"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Agent Host Address\",description:'When running commands, the a",
+        "ProviderSetting:!0,screen:\"General\",label:\"智能体主机地址\",description:'When running commands, the a"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Review Policy\",description:\"Specifies the agent's behavior when asking for review on artifacts, which are documents it creates to enable a richer conversation experience.\",\noptions:Brb.map(f=>f.value),resolveOptio",
+        "ProviderSetting:!0,screen:\"General\",label:\"审查策略\",description:\"指定智能体请求审查产物时的行为。产物是智能体为丰富会话体验而创建的文档。\",\noptions:Brb.map(f=>f.value),resolveOptio"
+    ],
+    [
+        "tring:f=>Brb.find(g=>g.value===f)?.label||\"Request Review\",resolveOptionToDescription:f=>{switch(f){case C.ArtifactReviewMode.TURBO:return\"The agent never asks for review. This maximizes the autonomy of the agent, but also has the highest risk of the agent operating over unsafe or injected artifact content.\";case C.ArtifactReviewMode.ALWAYS:return\"The agent always asks for review.\";default:return\"\"}},settingType:\"dropdown\"",
+        "tring:f=>Brb.find(g=>g.value===f)?.label||\"请求审查\",resolveOptionToDescription:f=>{switch(f){case C.ArtifactReviewMode.TURBO:return\"智能体从不请求审查。这可最大限度地提高智能体的自主性，但处理不安全或被注入的产物内容的风险也最高。\";case C.ArtifactReviewMode.ALWAYS:return\"智能体始终请求审查。\";default:return\"\"}},settingType:\"dropdown\""
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Enable Sounds for Agent\",description:\"Play a sound when your action is needed or the agent finishes.\",settingType:\"switch\"}],[\"enableNotificati",
+        "ProviderSetting:!0,screen:\"General\",label:\"启用智能体声音\",description:\"需要您操作或智能体完成任务时播放声音。\",settingType:\"switch\"}],[\"enableNotificati"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Enable Notifications for Agent\",description:\"Show system notifications when your action is needed or the agent finishes.\",settingType:\"switch\"}],[\"verboseConversat",
+        "ProviderSetting:!0,screen:\"General\",label:\"启用智能体通知\",description:\"需要您操作或智能体完成任务时显示系统通知。\",settingType:\"switch\"}],[\"verboseConversat"
+    ],
+    [
+        "viderSetting:!0,screen:\"Appearance\",label:\"Conversation Steps\",description:\"Choose how much detail is shown during a conversation.\",\nsettingType:\"toggle-group\",options:[!1,!0],resolveOptionToString:f=>f?\"Verbose\":\"Default\"}],[\"customContextMenusEnabled\",{isProviderSetting:!0,screen:\"Appearance\",label:\"Custom Context Menus\",description:\"Replace the default browser right-click menu with quick actions.\",settingType:\"switch\"}],[\"screenReaderMode",
+        "viderSetting:!0,screen:\"Appearance\",label:\"会话步骤\",description:\"选择会话过程中显示的详细程度。\",\nsettingType:\"toggle-group\",options:[!1,!0],resolveOptionToString:f=>f?\"详细\":\"默认\"}],[\"customContextMenusEnabled\",{isProviderSetting:!0,screen:\"Appearance\",label:\"自定义右键菜单\",description:\"使用快捷操作替代浏览器默认右键菜单。\",settingType:\"switch\"}],[\"screenReaderMode"
+    ],
+    [
+        "viderSetting:!0,screen:\"Appearance\",label:\"Screen Reader Mode\",description:\"Optimize the interface and terminal output for screen readers.\",settingType:\"switch\"}],[\"conversationWidt",
+        "viderSetting:!0,screen:\"Appearance\",label:\"屏幕阅读器模式\",description:\"为屏幕阅读器优化界面和终端输出。\",settingType:\"switch\"}],[\"conversationWidt"
+    ],
+    [
+        "viderSetting:!0,screen:\"Appearance\",label:\"Conversation Width\",description:\"Configure the maximum width of the conversation panel.\",settingType:\"toggle-group\",options:[2,1,3",
+        "viderSetting:!0,screen:\"Appearance\",label:\"会话宽度\",description:\"配置会话面板的最大宽度。\",settingType:\"toggle-group\",options:[2,1,3"
+    ],
+    [
+        "OptionToString:f=>{switch(f){case 2:return\"Narrow\";case 3:return\"Wide\";case 4:return\"Fill\";default:return\"Default\"}}}],[\"terminalPlacement\",{isProviderSetting:!0,screen:\"Appearance\",label:\"Terminal Placement\",description:\"Choose where terminal sessions appear.\",settingType:\"toggle-group\",options:[\"auxP",
+        "OptionToString:f=>{switch(f){case 2:return\"窄\";case 3:return\"宽\";case 4:return\"填满\";default:return\"默认\"}}}],[\"terminalPlacement\",{isProviderSetting:!0,screen:\"Appearance\",label:\"终端位置\",description:\"选择终端会话的显示位置。\",settingType:\"toggle-group\",options:[\"auxP"
+    ],
+    [
+        "ng:f=>{switch(f){case \"bottomPanel\":return\"Bottom Panel\";default:return\"Side Panel\"}}}],[\"artifactWidth\",{isProviderSetting:!0,screen:\"Appearance\",label:\"Markdown Artifact Width\",description:\"Configure the default width of markdown artifacts.\",settingType:\"toggle-group\",options:[1,2,3",
+        "ng:f=>{switch(f){case \"bottomPanel\":return\"底部面板\";default:return\"侧边面板\"}}}],[\"artifactWidth\",{isProviderSetting:!0,screen:\"Appearance\",label:\"Markdown 产物宽度\",description:\"配置 Markdown 产物的默认宽度。\",settingType:\"toggle-group\",options:[1,2,3"
+    ],
+    [
+        "OptionToString:f=>{switch(f){case 2:return\"Wide\";case 3:return\"Fill\";default:return\"Default\"}}}],[\"contextUsageIndicatorEnabled\",{isPr",
+        "OptionToString:f=>{switch(f){case 2:return\"宽\";case 3:return\"填满\";default:return\"默认\"}}}],[\"contextUsageIndicatorEnabled\",{isPr"
+    ],
+    [
+        "viderSetting:!0,screen:\"Appearance\",label:\"Context and Quota Indicator\",\ndescription:\"Show how full the context window is next to the send button. Click it for a breakdown and to see your model quota.\",settingType:\"switch\"}],[\"defaultLinkOpenT",
+        "viderSetting:!0,screen:\"Appearance\",label:\"上下文与配额指示器\",\ndescription:\"在发送按钮旁显示上下文窗口的使用程度。点击可查看明细和模型配额。\",settingType:\"switch\"}],[\"defaultLinkOpenT"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Open Links In\",description:\"Choose where links open by default when clicked.\",settingType:\"toggle-group\",options:[\"exte",
+        "ProviderSetting:!0,screen:\"General\",label:\"链接打开方式\",description:\"选择点击链接时默认打开的位置。\",settingType:\"toggle-group\",options:[\"exte"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Enable Browser Tools\",description:\"Let the agent use browser tools to open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.\",settingType:\"switch\"}],\n[\"browserJsExecut",
+        "ProviderSetting:!0,screen:\"General\",label:\"启用浏览器工具\",description:\"允许智能体使用浏览器工具打开网址、读取网页并与浏览器内容交互。这可为智能体提供重要（通常至关重要）的知识和验证手段，但任何浏览器集成都可能增加遭受外部恶意攻击者利用安全漏洞的风险。\",settingType:\"switch\"}],\n[\"browserJsExecut"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Browser Javascript Execution Policy\",description:\"Controls whether the agent can run custom JavaScript to automate complex browser actions.\",options:[C.BrowserJsExecutionPolicy.DISAB",
+        "ProviderSetting:!0,screen:\"General\",label:\"浏览器 JavaScript 执行策略\",description:\"控制智能体是否可以运行自定义 JavaScript 来自动完成复杂的浏览器操作。\",options:[C.BrowserJsExecutionPolicy.DISAB"
+    ],
+    [
+        "C.BrowserJsExecutionPolicy.DISABLED:return\"Disabled\";case C.BrowserJsExecutionPolicy.ALWAYS_ASK:return\"Request Review\";case C.BrowserJsExecutionPolicy.TURBO:return\"Always Proceed\";\ndefault:return\"Request Review\"}},resolveOptionToDescription:f=>{switch(f",
+        "C.BrowserJsExecutionPolicy.DISABLED:return\"已禁用\";case C.BrowserJsExecutionPolicy.ALWAYS_ASK:return\"请求审查\";case C.BrowserJsExecutionPolicy.TURBO:return\"始终执行\";\ndefault:return\"请求审查\"}},resolveOptionToDescription:f=>{switch(f"
+    ],
+    [
+        "C.BrowserJsExecutionPolicy.DISABLED:return\"Block all browser JavaScript execution.\";case C.BrowserJsExecutionPolicy.ALWAYS_ASK:return\"Prompt for approval before running browser scripts.\";case C.BrowserJsExecutionPolicy.TURBO:return\"Allow full browser script execution without prompting.\";default:return\"Prompt for approval before running browser scripts.\"}},settingType:\"dropdown\"}],[\"browserChrom",
+        "C.BrowserJsExecutionPolicy.DISABLED:return\"阻止执行所有浏览器 JavaScript。\";case C.BrowserJsExecutionPolicy.ALWAYS_ASK:return\"运行浏览器脚本前请求批准。\";case C.BrowserJsExecutionPolicy.TURBO:return\"允许完整执行浏览器脚本，无需提示。\";default:return\"运行浏览器脚本前请求批准。\"}},settingType:\"dropdown\"}],[\"browserChrom"
+    ],
+    [
+        "roviderSetting:!0,\nscreen:\"General\",label:\"Chrome Binary Path\",description:\"Path to the Chrome/Chromium executable. Leave empty for auto-detection.\",settingType:\"text\",placeholder:\"Absolute path to the Chrome/Chromium executable\",type:\"string\"}],[\"browserUserProfilePath\"",
+        "roviderSetting:!0,\nscreen:\"General\",label:\"Chrome 可执行文件路径\",description:\"Chrome/Chromium 可执行文件的路径。留空则自动检测。\",settingType:\"text\",placeholder:\"Chrome/Chromium 可执行文件的绝对路径\",type:\"string\"}],[\"browserUserProfilePath\""
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Browser User Profile Path\",description:\"Custom path for the browser user profile directory. Leave empty for default (~/.gemini/antigravity-browser-profile).\",settingType:\"text\",placeholder:\"~/.gemini",
+        "ProviderSetting:!0,screen:\"General\",label:\"浏览器用户配置路径\",description:\"浏览器用户配置目录的自定义路径。留空则使用默认值（~/.gemini/antigravity-browser-profile）。\",settingType:\"text\",placeholder:\"~/.gemini"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"General\",label:\"Browser CDP Port\",description:\"Port number for Chrome DevTools Protocol remote debugging. Leave empty for default (9222).\",settingType:\"text\",placeholder:\"9222\",typ",
+        "ProviderSetting:!0,screen:\"General\",label:\"浏览器 CDP 端口\",description:\"Chrome DevTools Protocol 远程调试的端口号。留空则使用默认值（9222）。\",settingType:\"text\",placeholder:\"9222\",typ"
+    ],
+    [
+        ",{isProviderSetting:!0,screen:\"App\",label:\"Prevent Sleep\",description:\"Prevent the computer from sleeping while the app is running.\",settingType:\"switch\"}],[\"runInBackground\"",
+        ",{isProviderSetting:!0,screen:\"App\",label:\"阻止休眠\",description:\"应用运行期间阻止计算机休眠。\",settingType:\"switch\"}],[\"runInBackground\""
+    ],
+    [
+        "{isProviderSetting:!0,\nscreen:\"App\",label:\"Keep In Menu Bar\",description:\"Keep the app accessible from the menu bar and running in the background when all windows are closed.\",settingType:\"switch\"}],[\"autoCheckForUpda",
+        "{isProviderSetting:!0,\nscreen:\"App\",label:\"保留在菜单栏\",description:\"关闭所有窗口后，仍可通过菜单栏访问应用，并使其在后台运行。\",settingType:\"switch\"}],[\"autoCheckForUpda"
+    ],
+    [
+        ",{isProviderSetting:!0,screen:\"App\",label:\"Automatic Check for Updates\",description:\"Automatically prompt you to restart the app when a new update is available. When disabled, you can check for updates manually from the app menu.\",settingType:\"switch\"}],[\"remoteControlEna",
+        ",{isProviderSetting:!0,screen:\"App\",label:\"自动检查更新\",description:\"有新更新时自动提示您重启应用。禁用后，您可通过应用菜单手动检查更新。\",settingType:\"switch\"}],[\"remoteControlEna"
+    ],
+    [
+        "roviderSetting:!0,screen:\"Account\",\nlabel:\"Enable Remote Control\",description:\"Manage your conversations from the companion website.\",settingType:\"switch\"}],[\"remoteControlHos",
+        "roviderSetting:!0,screen:\"Account\",\nlabel:\"启用远程控制\",description:\"通过配套网站管理您的会话。\",settingType:\"switch\"}],[\"remoteControlHos"
+    ],
+    [
+        "ProviderSetting:!0,screen:\"Account\",label:\"Nickname\",description:\"A nickname for identifying this application in the companion website. Changing this will restart the connection.\",settingType:\"text\",type:\"string\"}],[\"inli",
+        "ProviderSetting:!0,screen:\"Account\",label:\"昵称\",description:\"用于在配套网站中识别此应用的昵称。修改后将重新连接。\",settingType:\"text\",type:\"string\"}],[\"inli"
+    ],
+    [
+        "ll),d.length>0&&B.createElement(vQ,{label:\"Advanced Settings\"},d.map(f=>B.createElement(aR,{key:f,setti",
+        "ll),d.length>0&&B.createElement(vQ,{label:\"高级设置\"},d.map(f=>B.createElement(aR,{key:f,setti"
+    ],
+    [
+        "f)),[c]);return B.createElement(gQ,{title:\"Appearance\",description:\"Configure the agent's visual theme and display preferences.\"},B.createElement(bR,{screen:\"Appearance\",",
+        "f)),[c]);return B.createElement(gQ,{title:\"外观\",description:\"配置智能体的视觉主题和显示偏好。\"},B.createElement(bR,{screen:\"Appearance\","
+    ]
+]

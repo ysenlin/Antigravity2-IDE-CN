@@ -7,7 +7,10 @@ const MODULE_PATHS = Object.freeze({
     out_main: 'out/main.js',
     jetski_main: 'out/jetskiAgent/main.js',
     workbench: 'out/vs/workbench/workbench.desktop.main.js',
-    antigravity_extension: 'extensions/antigravity/dist/extension.js',
+    antigravity_extension: 'extensions/agy/dist/extension.js',
+    agy_vscode_extension: 'extensions/agy/vscode/extension.js',
+    // Virtual sample path; the runtime source is served by the bound agy child.
+    agy_hub_web: 'agy_hub_web/main.js',
 });
 
 const INDEX_PATH = 'translations/rules/index.json';
@@ -23,9 +26,11 @@ function validateRuleDocument(rules) {
         return ['规则文件顶层必须是模块对象'];
     }
     const errors = [];
-    const expectedModules = new Set(Object.keys(MODULE_PATHS));
+    const expectedModules = new Set(Object.keys(MODULE_PATHS).filter(name =>
+        name !== 'agy_hub_web' || Object.hasOwn(rules, name)));
+    const knownModules = new Set(Object.keys(MODULE_PATHS));
     for (const moduleName of Object.keys(rules)) {
-        if (!expectedModules.has(moduleName)) errors.push(`未知规则模块: ${moduleName}`);
+        if (!knownModules.has(moduleName)) errors.push(`未知规则模块: ${moduleName}`);
     }
     for (const moduleName of expectedModules) {
         if (!Object.hasOwn(rules, moduleName)) {
@@ -78,9 +83,11 @@ function validateIndex(index) {
         return ['规则索引顶层必须是模块对象'];
     }
     const errors = [];
-    const expectedModules = new Set(Object.keys(MODULE_PATHS));
+    const expectedModules = new Set(Object.keys(MODULE_PATHS).filter(name =>
+        name !== 'agy_hub_web' || Object.hasOwn(index, name)));
+    const knownModules = new Set(Object.keys(MODULE_PATHS));
     for (const moduleName of Object.keys(index)) {
-        if (!expectedModules.has(moduleName)) errors.push(`未知规则索引模块: ${moduleName}`);
+        if (!knownModules.has(moduleName)) errors.push(`未知规则索引模块: ${moduleName}`);
     }
     for (const moduleName of expectedModules) {
         if (!Object.hasOwn(index, moduleName)) {
@@ -199,7 +206,7 @@ function loadRuleSet(packageDir, fsApi = defaultFs) {
     const files = [INDEX_PATH];
     const declaredFiles = new Set();
     const rulesRootPath = path.join(packageRoot, ...RULES_ROOT.split('/'));
-    for (const moduleName of Object.keys(MODULE_PATHS)) {
+    for (const moduleName of Object.keys(index)) {
         rules[moduleName] = [];
         locations[moduleName] = [];
         for (const shardPath of index[moduleName]) {

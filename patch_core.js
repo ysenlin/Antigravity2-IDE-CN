@@ -6,21 +6,60 @@ const defaultFs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { loadRuleSet } = require('./rules_loader');
+const { createHubLoader } = require('./hub_loader');
 
-const TARGET_IDE_VERSION = '2.5.5';
-const TARGET_COMMIT = 'ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8';
-const PATCH_VERSION = '2.5.5.1';
+const TARGET_IDE_VERSION = '2.6.0';
+const TARGET_COMMIT = '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd';
+const PATCH_VERSION = '2.6.0.1';
 const PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 const ANY_PATCH_MARKER = /^\/\* zh-hans-patched[^*]*\*\//;
 const BUNDLE_PATHS = {
     out_main: 'out/main.js',
     jetski_main: 'out/jetskiAgent/main.js',
     workbench: 'out/vs/workbench/workbench.desktop.main.js',
-    antigravity_extension: 'extensions/antigravity/dist/extension.js',
+    antigravity_extension: 'extensions/agy/dist/extension.js',
+    agy_vscode_extension: 'extensions/agy/vscode/extension.js',
 };
+const HUB_IDENTITY = Object.freeze({
+    expectedIdeVersion: TARGET_IDE_VERSION,
+    expectedIdeCommit: TARGET_COMMIT,
+    expectedAgySha512: '6f44299b3b2f8ddb349f1e21bf07962c602a117adb62d7e81a4b041ede2067ec77ed26059f8636cb94295bfc9dd9f8ca9bf9ca4f4b4159ee6171a17a082c4082',
+    expectedSourceSha256: 'c30421a32a0c473db20fc5fb1a6b5b644242684689dc6283ce701d7581df5913',
+});
+const HUB_REQUEST_SEAM = 'E.path.endsWith(".svg")&&!s.has(E.scheme)?g({cancel:!l(m)}):g({cancel:!1})}),$P.defaultSession.webRequest.onHeadersReceived';
+
+function injectHubLoader(content, rules) {
+    if (!rules.length) return content;
+    if (!content.startsWith(PATCH_MARKER + '\n')) throw new Error('hub bundle marker mismatch');
+    if (content.split(HUB_REQUEST_SEAM).length !== 2) throw new Error('hub request safety seam mismatch');
+    const config = { ...HUB_IDENTITY, rules };
+    const bootstrap = 'import { createRequire as zhHubCreateRequire } from "node:module";\n'
+        + `const zhHubRuntime = (${createHubLoader.toString()})(${JSON.stringify(config)}, zhHubCreateRequire(import.meta.url));\n`;
+    const hooked = content.replace(HUB_REQUEST_SEAM,
+        HUB_REQUEST_SEAM.replace(':g({cancel:!1})}),', ':zhHubRuntime.redirect(m,g)}),'));
+    return hooked.replace(PATCH_MARKER + '\n', () => PATCH_MARKER + '\n' + bootstrap);
+}
+
+function preserveHubNavigation(content) {
+    if (!content.startsWith(PATCH_MARKER + '\n')) throw new Error('hub watcher marker mismatch');
+    const newline = content.includes('\r\n') ? '\r\n' : '\n';
+    const reload = [
+        '            if (attempts === Math.floor(MAX_ATTEMPTS / 2)) {',
+        '              iframe.src = IFRAME_URL;',
+        '            }',
+    ].join(newline);
+    if (content.split(reload).length !== 2) throw new Error('hub watcher reload seam mismatch');
+    const attempts = '        const MAX_ATTEMPTS = 6;';
+    if (content.split(attempts).length !== 2) throw new Error('hub watcher attempts seam mismatch');
+    // The early automatic navigation cancels in-flight validation; manual retries remain intact.
+    // Extend timeout from 3.9s (6 attempts) to 6.7s (10 attempts) to eliminate false-positive error flash during cold validation.
+    return content
+        .replace(reload, '            // Keep the current hub navigation while its script is being validated.')
+        .replace(attempts, '        const MAX_ATTEMPTS = 10;');
+}
 const NLS_PATH = 'out/nls.messages.json';
 const PRODUCT_PATH = 'product.json';
-const REQUIRED_EXTENSION_IDS = new Set(['google.antigravity']);
+const REQUIRED_EXTENSION_IDS = new Set(['google.google-antigravity']);
 const NLS_TRANSLATIONS = new Map([
     ['Open {0} User Settings', '打开 {0} 用户设置'],
     ['Provide Feedback', '提供反馈'],
@@ -38,7 +77,7 @@ const NLS_TRANSLATIONS = new Map([
     ['View &&License', '查看许&&可证'], ['View License', '查看许可证'],
     ['Privac&&y Statement', '隐私声&&明'], ['Privacy Statement', '隐私声明'],
     ['Provide &&Feedback', '提供反馈(&&F)'],
-    ['&&Editor Settings', '&&编辑器设置'], ['Editor Settings', '编辑器设置'],
+    ['Editor Settings', '编辑器设置'],
     ['Open Workspace Settings', '打开工作区设置'],
     ['Open Workspace Settings (JSON)', '打开工作区设置 (JSON)'],
     ['Show Welcome', '显示欢迎页'], ['Open Help', '打开帮助'],
@@ -53,7 +92,6 @@ const NLS_TRANSLATIONS = new Map([
     ['Welcome Page', '欢迎页'],
     ['Toggle Agent', '切换智能体'],
     ['Quick Open', '快速打开'],
-    ['Open Browser (Preview)', '打开浏览器（预览）'],
     ['Profile', '个人资料'],
     ['Quick Settings Panel', '快速设置面板'],
     ['Open the {0} quick settings panel.', '打开 {0} 快速设置面板。'],
@@ -105,7 +143,6 @@ const NLS_TRANSLATIONS = new Map([
     ['Working...', '正在运行...'],
     ['Thinking...', '正在思考...'], ['Finished Thinking', '思考完成'],
     ['{0} - Working...', '{0} - 正在处理...'],
-    ['Send Terminal to Chat', '将终端内容发送到智能体'],
     ['Code with Agent', '与智能体编写代码'],
     ['Chat: {0}', '会话：{0}'],
     ['Untitled Chat', '未命名会话'],
@@ -118,10 +155,82 @@ const NLS_TRANSLATIONS = new Map([
     ['{0}s', '{0} 秒'],
     ['Controls whether a chat session should present the user with an OS notification when a response is received while the window is not in focus. This includes a window badge as well as notification toast.', '控制窗口未聚焦时，会话收到回复是否向用户显示操作系统通知。包括窗口徽标和通知横幅。'],
     ['Controls the minimum task runtime in milliseconds before showing an OS notification when the task finishes while the window is not in focus. Set to -1 to disable notifications. Set to 0 to always show notifications. This includes a window badge as well as notification toast.', '控制窗口未聚焦时，任务完成后显示操作系统通知所需的最短任务运行时间（毫秒）。设为 -1 禁用通知；设为 0 始终显示通知。包括窗口徽标和通知横幅。'],
+    ['Finish onboarding to start using the IDE.', '完成新手引导以开始使用 IDE。'],
+    ['Show the welcome screen again.', '再次显示欢迎屏幕。'],
+    ['Welcome to {0}', '欢迎使用 {0}'],
+    ['Failed to open Antigravity settings: {0}', '打开 Antigravity 设置失败：{0}'],
+    ['Antigravity Tab Settings', 'Antigravity Tab 设置'],
+    ['Tab Settings', 'Tab 设置'],
+    ['Open Antigravity Tab Settings', '打开 Antigravity Tab 设置'],
+    ['&&Settings', '设置(&&S)'],
+    ['General editor, workbench, and feature preferences', '通用编辑器、工作台及功能偏好设置'],
+    ['Antigravity Settings', 'Antigravity 设置'],
+    ['Open Antigravity settings panel', '打开 Antigravity 设置面板'],
+    ['Select Settings to Open', '选择要打开的设置'],
+    ['Migrate Old Settings', '迁移旧设置'],
+    ['Migrate Old Conversations', '迁移旧会话'],
 ]);
 const ACTIVE_LANGUAGE_PACK_PATCHES = {
     'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution': {
         openAntigravitySettings: '打开 {0} 用户设置',
+        antigravitySettingsError: '打开 Antigravity 设置失败：{0}',
+        openAntigravitySettingsWithId: '使用设置 ID 打开 {0} 设置页面',
+        showBrowserAllowlist: '显示浏览器允许列表',
+        openIssueReporter: '打开问题报告工具',
+    },
+    'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettings.contribution': {
+        antigravityTabSettings: 'Antigravity Tab 设置',
+        antigravityTabSettingsText: 'Tab 设置',
+        antigravityTabSettingsTooltip: '打开 Antigravity Tab 设置',
+    },
+    'vs/workbench/contrib/antigravityStatusBarSettings/browser/tabs/keybindingTab': {
+        'reset all': '重置为默认快捷键',
+        noKeybinding: '无快捷键',
+    },
+    'vs/workbench/contrib/antigravityAgentSidePanel/browser/agentWorkbenchServiceProvider.contribution': {
+        explainAndFixProblem: '{0}：解释并修复问题',
+        sendPromptToAgentPanel: '{0}：发送提示词到智能体面板',
+    },
+    'vs/workbench/contrib/antigravitySidePanelFocus/browser/antigravitySidePanelFocus.contribution': {
+        toggleChatFocus: '打开与智能体聊天',
+    },
+    'vs/workbench/contrib/antigravityMcpService/browser/antigravityMcp.contribution': {
+        antigravityPluginPage: '{0} 插件页面',
+        antigravityConfigurePluginsPage: '{0} 配置 MCP 页面',
+        openConfigurePluginsPage: '{0}：管理 MCP 服务器',
+    },
+    'vs/workbench/contrib/antigravityOnboarding/browser/antigravityOnboarding.contribution': {
+        finishOnboarding: '完成新手引导以开始使用 IDE。',
+        resetOnboarding: '重置新手引导',
+        resetOnboardingDescription: '再次显示欢迎屏幕。',
+        resetPostOnboarding: '重置引导后设置',
+        resetPostOnboardingDescription: '重置引导后设置状态。',
+        resetManagerOnboarding: '重置管理引导',
+        resetManagerOnboardingDescription: '重置管理引导状态。',
+    },
+    'vs/workbench/contrib/antigravityOnboarding/browser/welcome': {
+        'antigravityWelcome.getStarted': '开始使用',
+        'antigravityWelcome.title': '欢迎使用 {0}',
+    },
+    'vs/workbench/contrib/jetskiEasyReload/browser/jetskiEasyReload.contribution': {
+        reloadWindow: '重新加载窗口',
+        confirmReloadMessage: '确定要重新加载窗口吗？',
+        reloadButton: '重新加载(&&R)',
+    },
+    'vs/workbench/contrib/jetskiArtifactsCustomEditor/browser/jetskiArtifactsCustomEditor.contribution': {
+        jetskiArtifacts: '{0} 工件视图',
+    },
+    'vs/workbench/contrib/jetskiReviewChangesCustomEditor/browser/jetskiReviewChangesEditor.contribution': {
+        antigravityReviewChanges: '{0} 审查更改',
+    },
+    'vs/workbench/contrib/preferences/browser/preferences.contribution': {
+        antigravitySettings: 'Antigravity 设置',
+        antigravitySettingsDescription: '打开 Antigravity 设置面板',
+        selectSettings: '选择要打开的设置',
+    },
+    'vs/workbench/electron-browser/desktop.contribution': {
+        migrateIdeSettings: '迁移旧设置',
+        migrateIdeConversations: '迁移旧会话',
     },
     'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettingsPanel': {
         openQuickSettingsPanel: '快速设置面板',
@@ -130,9 +239,6 @@ const ACTIVE_LANGUAGE_PACK_PATCHES = {
     'vs/workbench/contrib/antigravityFeedback/browser/antigravityFeedback.contribution': {
         openDocs: '文档', reportIssue: '报告问题', AntigravityChangelog: '更新日志',
         AntigravityDiagnostics: '下载诊断信息',
-    },
-    'vs/workbench/contrib/antigravityBrowser/browser/browserToolbarAction': {
-        openBrowser: '打开浏览器（预览）',
     },
     'vs/workbench/contrib/antigravityCascade/browser/antigravityCascade.contribution': {
         openAgent: '切换智能体',
@@ -477,6 +583,15 @@ function buildCandidates(options = {}) {
         }
 
         reportProgress(options, 'modify', '正在更新 out/nls.messages.json 多语言本地化资源...', { file: NLS_PATH });
+        if (rules.agy_hub_web) {
+            files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web), 'utf8');
+            if ((options.platform || process.platform) === 'win32') {
+                const watcherPath = BUNDLE_PATHS.agy_vscode_extension;
+                files[watcherPath] = Buffer.from(preserveHubNavigation(files[watcherPath].toString('utf8')), 'utf8');
+            }
+            reportProgress(options, 'verify',
+                `已配置 ${rules.agy_hub_web.length} 条 agy 前端规则；实际源文哈希与规则消费将在 IDE 加载时验证。`);
+        }
         const nlsMessages = JSON.parse(getSourceContent(options, fsApi, installDir, NLS_PATH, existingManifest).toString('utf8'));
         files[NLS_PATH] = jsonBuffer(patchNlsMessages(nlsMessages));
         reportProgress(options, 'modify', 'out/nls.messages.json 本地化资源更新成功！', { file: NLS_PATH });
@@ -848,6 +963,10 @@ function revertPatch(options = {}) {
 }
 
 module.exports = {
+    injectHubLoader,
+    preserveHubNavigation,
+    HUB_IDENTITY,
+    BUNDLE_PATHS,
     PATCH_MARKER,
     PATCH_VERSION,
     TARGET_COMMIT,

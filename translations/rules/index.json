@@ -1,29 +1,57 @@
 {
-    "out_main": [
-        "out_main/00-runtime-actions-mixed.json",
-        "out_main/01-settings-navigation-mixed.json",
-        "out_main/02-app-browser-mixed.json",
-        "out_main/03-lifecycle-settings-mixed.json",
-        "out_main/04-conversation-permissions-mixed.json",
-        "out_main/05-sandbox-artifacts-mixed.json"
-    ],
-    "jetski_main": [
-        "jetski_main/00-runtime-status-mixed.json",
-        "jetski_main/01-permissions-account-mixed.json",
-        "jetski_main/02-feedback-conversations-mixed.json",
-        "jetski_main/03-conversation-permissions-mixed.json",
-        "jetski_main/04-access-editing-mixed.json",
-        "jetski_main/05-settings-tail-mixed.json"
-    ],
-    "workbench": [
-        "workbench/00-runtime-artifacts-mixed.json",
-        "workbench/01-keyboard-shortcuts-mixed.json",
-        "workbench/02-review-comments-mixed.json",
-        "workbench/03-clipboard-settings-mixed.json",
-        "workbench/04-mcp-permissions-mixed.json",
-        "workbench/05-plan-settings-mixed.json"
-    ],
-    "antigravity_extension": [
-        "antigravity_extension/00-workspace-behavior.json"
-    ]
+  "out_main": [
+    "out_main/00-runtime-actions-mixed.json",
+    "out_main/01-settings-navigation-mixed.json",
+    "out_main/02-app-browser-mixed.json",
+    "out_main/03-lifecycle-settings-mixed.json",
+    "out_main/04-conversation-permissions-mixed.json",
+    "out_main/05-sandbox-artifacts-mixed.json",
+    "out_main/06-plates-session-dialogs-verbs-credentials.json",
+    "out_main/07-residual-diagrams-math-ui.json"
+  ],
+  "jetski_main": [
+    "jetski_main/00-runtime-status-mixed.json",
+    "jetski_main/01-permissions-account-mixed.json",
+    "jetski_main/02-feedback-conversations-mixed.json",
+    "jetski_main/03-conversation-permissions-mixed.json",
+    "jetski_main/04-access-editing-mixed.json",
+    "jetski_main/05-settings-tail-mixed.json",
+    "jetski_main/06-task-execution-status.json",
+    "jetski_main/07-plates-session-dialogs-verbs-credentials.json",
+    "jetski_main/08-residual-diagrams-math-ui.json"
+  ],
+  "workbench": [
+    "workbench/00-runtime-artifacts-mixed.json",
+    "workbench/01-keyboard-shortcuts-mixed.json",
+    "workbench/02-review-comments-mixed.json",
+    "workbench/03-clipboard-settings-mixed.json",
+    "workbench/04-mcp-permissions-mixed.json",
+    "workbench/05-plan-settings-mixed.json",
+    "workbench/06-task-flow-status.json",
+    "workbench/07-plates-session-dialogs-verbs-credentials.json",
+    "workbench/08-residual-diagrams-math-ui.json"
+  ],
+  "antigravity_extension": [
+    "antigravity_extension/00-dist-ui.json"
+  ],
+  "agy_vscode_extension": [
+    "agy_vscode_extension/00-notifications.json"
+  ],
+  "agy_hub_web": [
+    "agy_hub_web/00-navigation-display.json",
+    "agy_hub_web/01-settings-core.json",
+    "agy_hub_web/02-account-models-notifications.json",
+    "agy_hub_web/03-permissions-projects.json",
+    "agy_hub_web/04-agent-core.json",
+    "agy_hub_web/05-model-usage.json",
+    "agy_hub_web/06-search-entry.json",
+    "agy_hub_web/07-worktree-labels.json",
+    "agy_hub_web/08-screenshot-followup.json",
+    "agy_hub_web/09-feedback.json",
+    "agy_hub_web/10-permissions-settings-drilldown.json",
+    "agy_hub_web/11-customizations.json",
+    "agy_hub_web/12-task-execution-git-tools.json",
+    "agy_hub_web/13-plates-session-dialogs-verbs-credentials.json",
+    "agy_hub_web/14-residual-media-feedback-security.json"
+  ]
 }

@@ -4,10 +4,6 @@
         "title:\"会话\""
     ],
     [
-        "placeholder:\"Search\"",
-        "placeholder:\"搜索\""
-    ],
-    [
         "children:\"Disabled\"",
         "children:\"已禁用\""
     ],
@@ -38,10 +34,6 @@
     [
         "children:\"Settings\"",
         "children:\"设置\""
-    ],
-    [
-        "children:\"Show all\"",
-        "children:\"显示全部\""
     ],
     [
         "children:\"Comments\"",
@@ -100,10 +92,6 @@
         "children:\"插件\""
     ],
     [
-        "children:\"Archive\"",
-        "children:\"归档\""
-    ],
-    [
         "children:\"Refresh\"",
         "children:\"刷新\""
     ],
@@ -156,10 +144,6 @@
         "ariaLabel:\"搜索\""
     ],
     [
-        "tooltip:\"Terminal\"",
-        "tooltip:\"终端\""
-    ],
-    [
         "tooltip:\"Settings\"",
         "tooltip:\"设置\""
     ],
@@ -176,16 +160,8 @@
         "children:\"筛选\""
     ],
     [
-        "children:\"Editor\"",
-        "children:\"编辑器\""
-    ],
-    [
         "children:\"Submit\"",
         "children:\"提交\""
-    ],
-    [
-        "children:\"Finish\"",
-        "children:\"完成\""
     ],
     [
         "children:\"Delete\"",
@@ -240,20 +216,12 @@
         "header:\"项目列表\""
     ],
     [
-        "children:\"After\"",
-        "children:\"修改后\""
-    ],
-    [
         "children:\"Email\"",
         "children:\"电子邮箱\""
     ],
     [
         "children:\"Close\"",
         "children:\"关闭\""
-    ],
-    [
-        "children:\"Local\"",
-        "children:\"本地\""
     ],
     [
         "children:\"Setup\"",
@@ -308,10 +276,6 @@
         "children:\"保存\""
     ],
     [
-        "children:\"None\"",
-        "children:\"无\""
-    ],
-    [
         "children:\"Back\"",
         "children:\"返回\""
     ],
@@ -364,10 +328,6 @@
         "label:\"命令\""
     ],
     [
-        "title:\"Folders\"",
-        "title:\"文件夹\""
-    ],
-    [
         "title:\"Deleted\"",
         "title:\"已删除\""
     ],
@@ -412,10 +372,6 @@
         "label:\"删除\""
     ],
     [
-        "label:\"Search\"",
-        "label:\"搜索\""
-    ],
-    [
         "label:\"Skills\"",
         "label:\"技能预设\""
     ],
@@ -454,14 +410,6 @@
     [
         "tooltip:\"Edit\"",
         "tooltip:\"编辑\""
-    ],
-    [
-        "tooltip:\"Copy\"",
-        "tooltip:\"复制\""
-    ],
-    [
-        "label:\"Media\"",
-        "label:\"媒体\""
     ],
     [
         "label:\"Close\"",
@@ -504,10 +452,6 @@
         "label:\"撤销\""
     ],
     [
-        "label:\"Read\"",
-        "label:\"已读取\""
-    ],
-    [
         "label:\"File\"",
         "label:\"文件\""
     ],
@@ -548,22 +492,6 @@
         "children:\"已存在同名项目。\""
     ],
     [
-        "children:\"Agent Settings (For Project)\"",
-        "children:\"智能体设置（项目）\""
-    ],
-    [
-        "title:\"Agent Terminal Customizations\"",
-        "title:\"智能体终端自定义\""
-    ],
-    [
-        "description:\"Always allow commands and file access (unrestricted).\"",
-        "description:\"始终允许命令和文件访问（不受限制）。\""
-    ],
-    [
-        "description:\"Choose a permission preset. 'Turbo' allows the agent to run commands and access files without asking. 'Default' will ask for permissions when needed.\"",
-        "description:\"选择权限预设。“极速”允许智能体直接运行命令和访问文件；“默认”会在需要时请求权限。\""
-    ],
-    [
         "title:\"Conversation copied as Markdown to clipboard\"",
         "title:\"已将会话以 Markdown 格式复制到剪贴板\""
     ],
@@ -576,8 +504,8 @@
         "label:\"复制文件路径\""
     ],
     [
-        "label:\"Current Workspace\"",
-        "label:\"当前工作区\""
+        "s(\"workspace\",\"Current Workspace\",",
+        "s(\"workspace\",\"当前工作区\","
     ],
     [
         "children:\"No active terminals. Click + to create one.\"",
@@ -608,20 +536,12 @@
         "title:\"权限设置\""
     ],
     [
-        "children:\"Read URL content?\"",
-        "children:\"读取 URL 内容？\""
-    ],
-    [
         "children:\"The Agent attempted to interact with some sites that are not allowlisted\"",
         "children:\"智能体尝试与不在允许列表中的网站交互\""
     ],
     [
-        "description:\"The browser subagent has been disabled by your administrator.\"",
-        "description:\"浏览器子智能体已被管理员禁用。\""
-    ],
-    [
-        "children:\"Use business account\"",
-        "children:\"使用企业账号\""
+        "The browser subagent has been disabled by your administrator. Contact your administrator to enable browser use.",
+        "浏览器子智能体已被管理员禁用。请联系管理员以启用浏览器功能。"
     ],
     [
         "label:\"Agent Edits\"",
@@ -636,20 +556,12 @@
         "title:\"分支更改\""
     ],
     [
-        "title:\"Personal Customizations\"",
-        "title:\"个人自定义\""
-    ],
-    [
         "title:\"Staged Changes\"",
         "title:\"已暂存的更改\""
     ],
     [
         "title:\"Sync and Upload Failed\"",
         "title:\"同步和上传失败\""
-    ],
-    [
-        "children:\"Manage permissions\"",
-        "children:\"管理权限\""
     ],
     [
         "children:\"New Workspace\"",
@@ -680,10 +592,6 @@
         "label:\"新建终端标签页\""
     ],
     [
-        "label:\"Provide feedback\"",
-        "label:\"提供反馈\""
-    ],
-    [
         "label:\"Restart Main Language Server\"",
         "label:\"重启主语言服务器\""
     ],
@@ -696,24 +604,12 @@
         "label:\"切换终端\""
     ],
     [
-        "children:\"Add to Chat\"",
-        "children:\"添加到对话\""
-    ],
-    [
         "label:\"Add to Chat\"",
         "label:\"添加到对话\""
     ],
     [
         "label:\"Auto (detected)\"",
         "label:\"自动（已检测）\""
-    ],
-    [
-        "label:\"Terminal Setup Script\"",
-        "label:\"终端初始化脚本\""
-    ],
-    [
-        "children:\"Feature Disabled\"",
-        "children:\"功能已禁用\""
     ],
     [
         "title:\"Chrome installation not found\"",

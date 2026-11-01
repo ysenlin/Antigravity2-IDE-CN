@@ -1,6 +1,10 @@
 # Antigravity IDE 简体中文补丁
 
-本项目为 Windows 和 macOS 版 **Antigravity IDE 2.5.5** 提供一键简体中文脚本补丁。自 2.5.2 起，不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
+本项目为 Windows 和 macOS 版 **Antigravity IDE 2.6.0** 提供一键简体中文脚本补丁。自 2.5.2 起，不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
+
+> 2.6.0 当前仍为适配候选。Windows 已验证真实安装、恢复、重装及新版设置 / Agent 的本批中文 UI；macOS 实机及有副作用的业务流程未验。分层结果见 [T06 实机验收记录](docs/tasks/2026-10-30/task_20261030_T06_upgrade-260-live-acceptance.md)。
+
+> 当前工作区已适配固定版本的 agy 1.4.12 前端，本批 330 条规则覆盖设置、会话、模型与用量等界面；设置加载错误的组合修复已通过真实重开、双窗口与恢复验证。规则数量不代表完整 UI 覆盖，后端更新漂移会拒绝汉化资源，详见 [T08 任务](docs/tasks/2026-10-31/task_20261031_T08_agy-batch-adaptation.md)。尚未发布此候选。
 
 项目地址：<http://172.16.254.253:3000/ysenlin/Antigravity-IDE-cn>
 
@@ -29,9 +33,9 @@
 
 安装脚本仅接受以下官方版本：
 
-- IDE 版本：`2.5.5`
-- 内部提交：`ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8`
-- 中文补丁标记：`2.5.5.1`
+- IDE 版本：`2.6.0`
+- 内部提交：`9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd`
+- 中文补丁标记：`2.6.0.1`
 
 Windows 和 macOS 一键安装入口默认结束与目标安装路径完全匹配的 IDE 进程；不会按进程名全局强杀，也不会结束其他安装路径的实例。版本不符、路径不明确、文件不完整、备份不匹配或进程状态无法确认时，脚本会直接停止且不写入 IDE 文件。直接运行 `patch_cli.js` 时，只有显式传入 `--stop-running` 才会结束目标进程。
 
@@ -50,10 +54,10 @@ bash "./恢复官方英文.command"
 原文件备份保存在 IDE 安装目录之外：
 
 ```text
-%LOCALAPPDATA%\Antigravity IDE Chinese Patch\backups\2.5.5-ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8\
+%LOCALAPPDATA%\Antigravity IDE Chinese Patch\backups\2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd\
 ```
 
-macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/backups/2.5.5-ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8/`。
+macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/backups/2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd/`。
 
 官方升级过 IDE、当前文件被其他程序修改或备份清单不一致时，恢复会拒绝执行，避免把旧文件覆盖到新版本。
 
@@ -63,7 +67,7 @@ macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/
 
 ## 翻译规则维护
 
-`translations/rules/index.json` 按四个 bundle 模块列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。
+`translations/rules/index.json` 按五个安装内 bundle 模块及 `agy_hub_web` HTTP 前端模块列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。HTTP 模块目前绑定 Windows agy 1.4.12 的已核验二进制与前端哈希。
 
 版本更新时先运行 `npm run rules:audit -- --sample-dir <干净样本目录>`，按报告的分片路径和片内序号定位失配规则。新增分片同步更新索引；缺片、多余片或旧新格式混放会被拒绝。规则审计通过不代表所有真实界面已经覆盖。
 

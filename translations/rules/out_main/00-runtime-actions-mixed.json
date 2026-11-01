@@ -1,119 +1,59 @@
 [
     [
-        "function rQo(e){",
-        "function _agZhTimerTitle(e){if(typeof e!==\"string\")return e;if(e===\"Timer has expired\")return\"定时器已到期\";if(e===\"Timer has expired.\")return\"定时器已到期。\";let s=e.trim();if(e===\"Timer Cancelled\"||e===\"Timer Cancelled.\"||e===\"Timer canceled\"||e===\"Timer canceled.\")return\"定时器已取消\"+(e.endsWith(\".\")?\".\":\"\");if(e===\"Timed\")return\"已计时\";if(e===\"Timed:\")return\"已计时：\";let m=e.match(/^Timed\\s+(\\d+)\\s+(seconds?|minutes?|hours?)(?:\\s*([>›˅∨^]))?$/i);if(m){let unit=m[2].toLowerCase(),unitZh=unit.startsWith(\"sec\")?\"秒\":unit.startsWith(\"min\")?\"分钟\":\"小时\";return\"已计时 \"+m[1]+\" \"+unitZh+(m[3]?\" \"+m[3]:\"\")}let t=e.match(/^(.+?):\\s*Timer\\s+(has expired|expired|Cancelled|canceled)(?:\\s*([>›˅∨^]))?$/i);if(t){let r=t[1],status=t[2].toLowerCase();let n=r.match(/^Wait\\s+(?:for\\s+)?(.+)$/i);if(n)r=\"等待 \"+n[1];else if(/^Schedule wake-up timer$/i.test(r))r=\"设置唤醒定时器\";else{let e=r.match(/^Schedule(?:\\s+(?:a\\s+)?(.+?))?\\s+timer\\s+for\\s+(.+)$/i);if(e){let t=e[1]?e[1].replace(/(\\d+(?:\\.\\d+)?)\\s*ms\\b/gi,\"$1 毫秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*d\\b/gi,\"$1 天\"):\"\",n=e[2],taskNames={tests:\"测试\",\"python tests\":\"Python 测试\",\"full python tests\":\"完整 Python 测试\",\"final tests\":\"最终测试\"},i=Object.prototype.hasOwnProperty.call(taskNames,n.toLowerCase())?taskNames[n.toLowerCase()]:n;r=\"为\"+(/^[a-z0-9]/i.test(i)?\" \":\"\")+i+(/[a-z0-9]$/i.test(i)?\" \":\"\")+\"设置\"+(t?\" \"+t:\"\")+\"定时器\"}}let stZh=(status===\"cancelled\"||status===\"canceled\")?\"定时器已取消\":\"定时器已到期\";return r+\"：\"+stZh+(t[3]?\" \"+t[3]:\"\")}let durOnly=e.match(/^(\\d+(?:\\.\\d+)?)\\s*(seconds?|minutes?|hours?|s|m|h)(?:\\s*([>›˅∨^]))?$/i);if(durOnly){let num=durOnly[1],unit=durOnly[2].toLowerCase();let unitZh=unit.startsWith(\"sec\")||unit===\"s\"?\"秒\":unit.startsWith(\"min\")||unit===\"m\"?\"分钟\":\"小时\";return num+\" \"+unitZh+(durOnly[3]?\" \"+durOnly[3]:\"\")}let tm=s.match(/^(Checked|Checking|Killed|Killing|Stopped|Stopping|Terminated|Terminating|Cancelled|Cancelling|Canceled|Canceling|Ran|Running)\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(tm){let act=tm[1].toLowerCase(),actZh=act===\"checked\"?\"已检查任务\":act===\"checking\"?\"正在检查任务\":act===\"killed\"||act===\"terminated\"?\"已终止任务\":act===\"killing\"||act===\"terminating\"?\"正在终止任务\":act===\"stopped\"?\"已停止任务\":act===\"stopping\"?\"正在停止任务\":act===\"cancelled\"||act===\"canceled\"?\"已取消任务\":act===\"cancelling\"||act===\"canceling\"?\"正在取消任务\":act===\"ran\"?\"已运行任务\":\"正在运行任务\";return actZh+\"：\"+tm[2]+(tm[3]?\" \"+tm[3]:\"\")}let sm=s.match(/^(Sent|Sending|Send)\\s+input\\s+to\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(sm){let act=sm[1].toLowerCase(),actZh=act===\"sent\"?\"已向任务发送输入\":act===\"sending\"?\"正在向任务发送输入\":\"向任务发送输入\";return actZh+\"：\"+sm[2]+(sm[3]?\" \"+sm[3]:\"\")}let lm=s.match(/^(Listed|Listing|List)\\s+Tasks(?:\\s*([>›˅∨^]))?$/i);if(lm){let act=lm[1].toLowerCase(),actZh=act===\"listed\"?\"已列出任务\":act===\"listing\"?\"正在列出任务\":\"列出任务\";return actZh+(lm[2]?\" \"+lm[2]:\"\")}let actm=s.match(/^(Checking|Listing|Cancelling|Canceling|Terminating|Killing|Stopping|Sending)\\s+(task\\s+status|command\\s+status|tasks|task|input)(?:\\s*([>›˅∨^]))?$/i);if(actm){let act=actm[1].toLowerCase(),obj=actm[2].toLowerCase();let actZh=act===\"checking\"?\"正在检查\":act===\"listing\"?\"正在列出\":act.startsWith(\"cancel\")?\"正在取消\":act===\"terminating\"||act===\"killing\"?\"正在终止\":act===\"stopping\"?\"正在停止\":\"正在发送\";let objZh=obj===\"task status\"?\"任务状态\":obj===\"command status\"?\"命令状态\":obj===\"tasks\"?\"任务\":obj===\"task\"?\"任务\":\"输入\";return actZh+objZh+(actm[3]?\" \"+actm[3]:\"\")}let bgm=s.match(/^Background\\s+Task(?:\\s*([>›˅∨^]))?$/i);if(bgm)return\"后台任务\"+(bgm[1]?\" \"+bgm[1]:\"\");let taskOnly=s.match(/^Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(taskOnly)return\"任务：\"+taskOnly[1]+(taskOnly[2]?\" \"+taskOnly[2]:\"\");return e}function rQo(e){"
+        "function ZAi(e){",
+        "function _agZhTimerTitle(e){if(typeof e!==\"string\")return e;if(e===\"Timer has expired\")return\"定时器已到期\";if(e===\"Timer has expired.\")return\"定时器已到期。\";let s=e.trim();if(e===\"Timer Cancelled\"||e===\"Timer Cancelled.\"||e===\"Timer canceled\"||e===\"Timer canceled.\")return\"定时器已取消\"+(e.endsWith(\".\")?\".\":\"\");if(e===\"Timed\")return\"已计时\";if(e===\"Timed:\")return\"已计时：\";let m=e.match(/^Timed\\s+(\\d+)\\s+(seconds?|minutes?|hours?)(?:\\s*([>›˅∨^]))?$/i);if(m){let unit=m[2].toLowerCase(),unitZh=unit.startsWith(\"sec\")?\"秒\":unit.startsWith(\"min\")?\"分钟\":\"小时\";return\"已计时 \"+m[1]+\" \"+unitZh+(m[3]?\" \"+m[3]:\"\")}let t=e.match(/^(.+?):\\s*Timer\\s+(has expired|expired|Cancelled|canceled)(?:\\s*([>›˅∨^]))?$/i);if(t){let r=t[1],status=t[2].toLowerCase();let n=r.match(/^Wait\\s+(?:for\\s+)?(.+)$/i);if(n)r=\"等待 \"+n[1];else if(/^Schedule wake-up timer$/i.test(r))r=\"设置唤醒定时器\";else{let e=r.match(/^Schedule(?:\\s+(?:a\\s+)?(.+?))?\\s+timer\\s+for\\s+(.+)$/i);if(e){let t=e[1]?e[1].replace(/(\\d+(?:\\.\\d+)?)\\s*ms\\b/gi,\"$1 毫秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*s\\b/gi,\"$1 秒\").replace(/(\\d+(?:\\.\\d+)?)\\s*m\\b/gi,\"$1 分钟\").replace(/(\\d+(?:\\.\\d+)?)\\s*h\\b/gi,\"$1 小时\").replace(/(\\d+(?:\\.\\d+)?)\\s*d\\b/gi,\"$1 天\"):\"\",n=e[2],taskNames={tests:\"测试\",\"python tests\":\"Python 测试\",\"full python tests\":\"完整 Python 测试\",\"final tests\":\"最终测试\"},i=Object.prototype.hasOwnProperty.call(taskNames,n.toLowerCase())?taskNames[n.toLowerCase()]:n;r=\"为\"+(/^[a-z0-9]/i.test(i)?\" \":\"\")+i+(/[a-z0-9]$/i.test(i)?\" \":\"\")+\"设置\"+(t?\" \"+t:\"\")+\"定时器\"}}let stZh=(status===\"cancelled\"||status===\"canceled\")?\"定时器已取消\":\"定时器已到期\";return r+\"：\"+stZh+(t[3]?\" \"+t[3]:\"\")}let durOnly=e.match(/^(\\d+(?:\\.\\d+)?)\\s*(seconds?|minutes?|hours?|s|m|h)(?:\\s*([>›˅∨^]))?$/i);if(durOnly){let num=durOnly[1],unit=durOnly[2].toLowerCase();let unitZh=unit.startsWith(\"sec\")||unit===\"s\"?\"秒\":unit.startsWith(\"min\")||unit===\"m\"?\"分钟\":\"小时\";return num+\" \"+unitZh+(durOnly[3]?\" \"+durOnly[3]:\"\")}let tm=s.match(/^(Checked|Checking|Killed|Killing|Stopped|Stopping|Terminated|Terminating|Cancelled|Cancelling|Canceled|Canceling|Ran|Running)\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(tm){let act=tm[1].toLowerCase(),actZh=act===\"checked\"?\"已检查任务\":act===\"checking\"?\"正在检查任务\":act===\"killed\"||act===\"terminated\"?\"已终止任务\":act===\"killing\"||act===\"terminating\"?\"正在终止任务\":act===\"stopped\"?\"已停止任务\":act===\"stopping\"?\"正在停止任务\":act===\"cancelled\"||act===\"canceled\"?\"已取消任务\":act===\"cancelling\"||act===\"canceling\"?\"正在取消任务\":act===\"ran\"?\"已运行任务\":\"正在运行任务\";return actZh+\"：\"+tm[2]+(tm[3]?\" \"+tm[3]:\"\")}let sm=s.match(/^(Sent|Sending|Send)\\s+input\\s+to\\s+Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(sm){let act=sm[1].toLowerCase(),actZh=act===\"sent\"?\"已向任务发送输入\":act===\"sending\"?\"正在向任务发送输入\":\"向任务发送输入\";return actZh+\"：\"+sm[2]+(sm[3]?\" \"+sm[3]:\"\")}let lm=s.match(/^(Listed|Listing|List)\\s+Tasks(?:\\s*([>›˅∨^]))?$/i);if(lm){let act=lm[1].toLowerCase(),actZh=act===\"listed\"?\"已列出任务\":act===\"listing\"?\"正在列出任务\":\"列出任务\";return actZh+(lm[2]?\" \"+lm[2]:\"\")}let actm=s.match(/^(Checking|Listing|Cancelling|Canceling|Terminating|Killing|Stopping|Sending)\\s+(task\\s+status|command\\s+status|tasks|task|input)(?:\\s*([>›˅∨^]))?$/i);if(actm){let act=actm[1].toLowerCase(),obj=actm[2].toLowerCase();let actZh=act===\"checking\"?\"正在检查\":act===\"listing\"?\"正在列出\":act.startsWith(\"cancel\")?\"正在取消\":act===\"terminating\"||act===\"killing\"?\"正在终止\":act===\"stopping\"?\"正在停止\":\"正在发送\";let objZh=obj===\"task status\"?\"任务状态\":obj===\"command status\"?\"命令状态\":obj===\"tasks\"?\"任务\":obj===\"task\"?\"任务\":\"输入\";return actZh+objZh+(actm[3]?\" \"+actm[3]:\"\")}let bgm=s.match(/^Background\\s+Task(?:\\s*([>›˅∨^]))?$/i);if(bgm)return\"后台任务\"+(bgm[1]?\" \"+bgm[1]:\"\");let taskOnly=s.match(/^Task:\\s*(.+?)(?:\\s*([>›˅∨^]))?$/i);if(taskOnly)return\"任务：\"+taskOnly[1]+(taskOnly[2]?\" \"+taskOnly[2]:\"\");return e}function ZAi(e){"
     ],
     [
-        "Z=T?.titlePrefix||void 0,U=T?.title||t.args?.toolAction||N",
-        "Z=_agZhTimerTitle(T?.titlePrefix)||void 0,U=_agZhTimerTitle(T?.title||t.args?.toolAction||N)"
-    ],
-    [
-        "CLa=(e,t)=>va(e)?\"Run\":e===ni.DONE?\"Ran\":t?\"Rejected\":e===ni.CANCELED?\"Canceled\":e===ni.ERROR?\"Errored\":\"Terminal\"",
-        "CLa=(e,t)=>va(e)?\"正在运行\":e===ni.DONE?\"已运行\":t?\"已拒绝\":e===ni.CANCELED?\"已取消\":e===ni.ERROR?\"运行出错\":\"终端\""
+        "_=(u&&y===\"Running\"?\"Ran\":y)||(N?\"Rejected\":I?\"Canceled\":void 0)",
+        "_=(u&&y===\"Running\"?\"已运行\":_agZhTimerTitle(y))||(N?\"已拒绝\":I?\"已取消\":void 0)"
     ],
     [
         "children:[o.numLinesAbove,\" \",o.numLinesAbove===1?\"line\":\"lines\",\" above hidden\"]",
         "children:[`已隐藏上方 ${o.numLinesAbove} 行`]"
     ],
     [
-        "function lQo(e,t){let r=e.terminate?\"termination request\":\"input\";return e.userRejected?`Rejected sending ${r} to command`:t===ni.DONE?`Sent ${r} to command`:t===ni.WAITING?`Suggested sending ${r} to command`:t===ni.ERROR?`Error sending ${r} to command`:`Sending ${r} to command`}",
-        "function lQo(e,t){let r=e.terminate?\"终止请求\":\"输入\";return e.userRejected?`向命令发送${r}被拒绝`:t===ni.DONE?`已向命令发送${r}`:t===ni.WAITING?`建议向命令发送${r}`:t===ni.ERROR?`向命令发送${r}失败`:`正在向命令发送${r}`}"
+        "function gro(e,t){let n=e.terminate?\"termination request\":\"input\";return e.userRejected?`Rejected sending ${n} to command`:t===Yn.DONE?`Sent ${n} to command`:t===Yn.WAITING?`Suggested sending ${n} to command`:t===Yn.ERROR?`Error sending ${n} to command`:`Sending ${n} to command`}",
+        "function gro(e,t){let n=e.terminate?\"终止请求\":\"输入\";return e.userRejected?`向命令发送${n}被拒绝`:t===Yn.DONE?`已向命令发送${n}`:t===Yn.WAITING?`建议向命令发送${n}`:t===Yn.ERROR?`向命令发送${n}失败`:`正在向命令发送${n}`}"
     ],
     [
-        "children:[p(\"span\",{className:\"text-secondary-foreground shrink-0\",children:n||(va(e)?\"Searching\":\"Searched\")}),p(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap\",children:r}),i>0&&p(\"span\",{className:\"shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none text-muted-foreground\",children:[i,\" \",i===1?\"result\":\"results\"]})]",
-        "children:[p(\"span\",{className:\"text-secondary-foreground shrink-0\",children:n||(va(e)?\"正在搜索\":\"已搜索\")}),p(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap\",children:r}),i>0&&p(\"span\",{className:\"shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none text-muted-foreground\",children:[`${i} 个结果`]})]"
-    ],
-    [
-        "switch(V){case\"command\":case\"sed\":I=C?\"Editing\":N?\"Canceled edit to\":\"Edited\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?I=C?\"Editing\":N?\"Canceled edit to\":\"Edited\":I=C?\"Creating\":N?\"Canceled creation of\":\"Created\";break;case\"deleteFile\":I=C?\"Deleting\":N?\"Canceled deletion of\":\"Deleted\";break}",
-        "switch(V){case\"command\":case\"sed\":I=C?\"正在编辑\":N?\"已取消编辑\":\"已编辑\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?I=C?\"正在编辑\":N?\"已取消编辑\":\"已编辑\":I=C?\"正在创建\":N?\"已取消创建\":\"已创建\";break;case\"deleteFile\":I=C?\"正在删除\":N?\"已取消删除\":\"已删除\";break}"
+        "switch(g){case\"command\":case\"sed\":b=E?\"Editing\":p?\"Canceled edit to\":\"Edited\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?b=E?\"Editing\":p?\"Canceled edit to\":\"Edited\":b=E?\"Creating\":p?\"Canceled creation of\":\"Created\";break;case\"deleteFile\":b=E?\"Deleting\":p?\"Canceled deletion of\":\"Deleted\";break}",
+        "switch(g){case\"command\":case\"sed\":b=E?\"正在编辑\":p?\"已取消编辑\":\"已编辑\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?b=E?\"正在编辑\":p?\"已取消编辑\":\"已编辑\":b=E?\"正在创建\":p?\"已取消创建\":\"已创建\";break;case\"deleteFile\":b=E?\"正在删除\":p?\"已取消删除\":\"已删除\";break}"
     ],
     [
         "prefix:m?\"Searching Moma for\":\"Searched Moma for\"",
         "prefix:m?\"正在搜索 Moma：\":\"已搜索 Moma：\""
     ],
     [
-        "children:[p(\"span\",{className:\"capitalize\",children:e}),p(Ye,{name:\"keyboard_arrow_down\",className:\"w-3 h-3 opacity-70 ml-auto\"})]",
-        "children:[p(\"span\",{className:\"capitalize\",children:r(e)}),p(Ye,{name:\"keyboard_arrow_down\",className:\"w-3 h-3 opacity-70 ml-auto\"})]"
+        "wRa=\"Working\"",
+        "wRa=\"正在处理\""
     ],
     [
-        "hGa=\"Working\"",
-        "hGa=\"正在处理\""
+        "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let r=xRa(n);return r?`Executing task: ${r}`:\"Working\"}}else return\"Agent Stopped\"",
+        "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"智能体正在分析视频\";case 2:return\"思考中\";default:{let r=xRa(n);return r?`正在执行任务：${r}`:\"正在处理\"}}else return\"智能体已停止\""
     ],
     [
-        "case 4:return\"Running\";case 3:return\"Waiting\";case 5:return\"Agent is analyzing videos\";case 2:return\"Thinking\";default:{let n=VYa(r);return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
-        "case 4:return\"运行中\";case 3:return\"等待中\";case 5:return\"智能体正在分析视频\";case 2:return\"思考中\";default:{let n=VYa(r);return n?`正在执行任务：${n}`:\"正在处理\"}}else return\"智能体已停止\""
+        "headerText:`Worked for ${hq(i)}`",
+        "headerText:`处理了 ${hq(i)}`"
     ],
     [
-        "headerText:`Worked for ${tye(i)}`",
-        "headerText:`处理了 ${tye(i)}`"
-    ],
-    [
-        "tye=e=>{let t=Math.max(1,Math.floor(e/1e3));if(t<60)return`${t}s`;let r=Math.floor(t/60);if(r<60)return`${r}m`;let n=Math.floor(r/60),i=r%60;return i>0?`${n}h ${i}m`:`${n}h`}",
-        "tye=e=>{let t=Math.max(1,Math.floor(e/1e3));if(t<60)return`${t} 秒`;let r=Math.floor(t/60);if(r<60)return`${r} 分钟`;let n=Math.floor(r/60),i=r%60;return i>0?`${n} 小时 ${i} 分钟`:`${n} 小时`}"
-    ],
-    [
-        "`${l.killed?\"Stopped after\":\"Worked for\"} ${tye(T0(l.lastModifiedTime).getTime()-T0(l.createdTime).getTime())}`",
-        "`${l.killed?\"停止前运行了\":\"处理了\"} ${tye(T0(l.lastModifiedTime).getTime()-T0(l.createdTime).getTime())}`"
-    ],
-    [
-        "`${l.terminatedEarly?\"Stopped after\":\"Worked for\"} ${tye(l.completedAtMs-l.createdAtMs)}`",
-        "`${l.terminatedEarly?\"停止前运行了\":\"处理了\"} ${tye(l.completedAtMs-l.createdAtMs)}`"
-    ],
-    [
-        "r=`${t} Background Process${t===1?\"\":\"es\"} Running`",
-        "r=`${t} 个后台进程正在运行`"
+        "n=`${t} Background Process${t===1?\"\":\"es\"} Running`",
+        "n=`${t} 个后台进程正在运行`"
     ],
     [
         "let e=this.type===0?\"Files\":this.type===1?\"Directories\":\"Code Context Items\"",
         "let e=this.type===0?\"文件\":this.type===1?\"目录\":\"代码上下文项\""
     ],
     [
-        "case\"createFile\":return`Created ${i}`;case\"deleteFile\":return`Deleted ${i}`;default:return n?`Edited ${i}`:null",
-        "case\"createFile\":return`已创建 ${i}`;case\"deleteFile\":return`已删除 ${i}`;default:return n?`已编辑 ${i}`:null"
+        "case\"createFile\":return`Created ${i}`;case\"deleteFile\":return`Deleted ${i}`;default:return r?`Edited ${i}`:null",
+        "case\"createFile\":return`已创建 ${i}`;case\"deleteFile\":return`已删除 ${i}`;default:return r?`已编辑 ${i}`:null"
     ],
     [
-        "return r.startLine!=null&&r.endLine!=null&&(r.startLine||r.endLine)?`Viewed ${n}:${r.startLine+1}-${r.endLine+1}`:`Viewed ${n}`",
-        "return r.startLine!=null&&r.endLine!=null&&(r.startLine||r.endLine)?`已查看 ${n}:${r.startLine+1}-${r.endLine+1}`:`已查看 ${n}`"
-    ],
-    [
-        "return r?`Ran command: \\`${r}\\``:\"Ran command\"",
-        "return r?`已运行命令：\\`${r}\\``:\"已运行命令\""
-    ],
-    [
-        "return n&&i?`Used MCP tool: ${n}/${i}`:n?`Used MCP tool: ${n}`:\"Used MCP tool\"",
-        "return n&&i?`已使用 MCP 工具：${n}/${i}`:n?`已使用 MCP 工具：${n}`:\"已使用 MCP 工具\""
-    ],
-    [
-        "return r.prompt?`Generated image: \"${r.prompt}\"`:\"Generated image\"",
-        "return r.prompt?`已生成图像：\"${r.prompt}\"`:\"已生成图像\""
-    ],
-    [
-        "return t?`Used tool: ${t}`:\"Used tool\"",
-        "return t?`已使用工具：${t}`:\"已使用工具\""
-    ],
-    [
-        "void 0,r.description,r.title,r.info?.icon?",
-        "void 0,({\"Run until the specified goal is completely finished.\":\"持续运行，直到指定目标完全完成。\",\"Run an instruction on a recurring schedule or as a one-time timer.\":\"按周期计划或一次性定时器运行指令。\",\"Interview me to align on a plan.\":\"通过访谈与我对齐计划。\",\"Reflect on recent successes or corrections to capture reusable skills or rules.\":\"复盘近期成功经验或修正内容，沉淀可复用的技能或规则。\"}[r.description]??r.description),r.title,r.info?.icon?"
-    ],
-    [
-        "O.map(re=>p(FU,{text:re,onClick:()=>{M(re)},isActive:Q&&i===re},re)),H.map(re=>p(FU,{text:re,onClick:()=>{M(re)},isActive:Q&&i===re},re))",
-        "O.map(re=>p(FU,{text:({Account:\"账户\",Accounts:\"账户\"}[re]??re),onClick:()=>{M(re)},isActive:Q&&i===re},re)),H.map(re=>p(FU,{text:({General:\"通用\",Generals:\"通用\",Appearance:\"外观\",Appearances:\"外观\",Notification:\"通知\",Notifications:\"通知\",Model:\"模型\",Models:\"模型\",Customization:\"个性化\",Customizations:\"个性化\",Browser:\"浏览器\",Browsers:\"浏览器\",Developer:\"开发者\",Developers:\"开发者\",Tab:\"Tab 补全\",Tabs:\"Tab 补全\",Editor:\"编辑器\",Editors:\"编辑器\"}[re]??re),onClick:()=>{M(re)},isActive:Q&&i===re},re))"
-    ],
-    [
-        "N?`Thought for ${Math.max(1,Number(N.seconds))}s`:\"Thought Process\"",
-        "N?`思考了 ${Math.max(1,Number(N.seconds))} 秒`:\"思考过程\""
+        "ndLine!=null&&(n.startLine||n.endLine)?`Viewed ${r}:${bj(n.startLine)}-${bj(n.endLine)}`:`Viewed ${r}`}",
+        "ndLine!=null&&(n.startLine||n.endLine)?`已查看 ${r}:${bj(n.startLine)}-${bj(n.endLine)}`:`已查看 ${r}`}"
     ],
     [
         "t?`Thought for ${Math.max(1,Number(t.seconds))}s`:\"Thought Process\"",
         "t?`思考了 ${Math.max(1,Number(t.seconds))} 秒`:\"思考过程\""
-    ],
-    [
-        "children:[\"Thinking for \",Math.max(1,t),\"s\"]",
-        "children:[\"思考了 \",Math.max(1,t),\" 秒\"]"
-    ],
-    [
-        "children:[\"Thinking\",p(wye,{})]",
-        "children:[\"正在思考\",p(wye,{})]"
     ],
     [
         "children:`Agent needs permission to act on ${l}`",
@@ -154,14 +94,6 @@
     [
         "children:\"Code Change Summary\"",
         "children:\"代码更改摘要\""
-    ],
-    [
-        "children:\"Review file changes between parallel battle arms and the baseline workspace.\"",
-        "children:\"审查并行对战分支与基线工作区之间的文件更改。\""
-    ],
-    [
-        "children:\"Extension is loading\"",
-        "children:\"扩展正在加载\""
     ],
     [
         "children:[\"Error while editing\"",
@@ -232,20 +164,12 @@
         "case\"errorMessage\":return\"错误\""
     ],
     [
-        "default:return\"Error during tool execution\"",
-        "default:return\"工具执行时出错\""
-    ],
-    [
         "children:[\"Error ID: \",",
         "children:[\"错误 ID：\","
     ],
     [
         "\"The agent has encountered an internal error.\"",
         "\"智能体遇到内部错误。\""
-    ],
-    [
-        "h=i?n?\"Editing\":\"Edited\":a?n?\"Running\":\"Ran\":n?\"Exploring\":\"Explored\"",
-        "h=i?n?\"正在编辑\":\"已编辑\":a?n?\"正在运行\":\"已运行\":n?\"正在浏览\":\"已浏览\""
     ],
     [
         "children:\"Multi-select\"",
@@ -272,12 +196,12 @@
         "a.length===0?\"未提供答案\":a.join(\"，\")"
     ],
     [
-        "i=n===\"No answer provided\"",
-        "i=n===\"未提供答案\""
+        "i=r===\"No answer provided\"",
+        "i=r===\"未提供答案\""
     ],
     [
-        "children:[i.length,\" question\",i.length===1?\"\":\"s\"]",
-        "children:[i.length,\" 个问题\"]"
+        "children:[a.length,\" question\",a.length===1?\"\":\"s\"]",
+        "children:[a.length,\" 个问题\"]"
     ],
     [
         "children:[i+1,\" of \",a]",
@@ -292,12 +216,8 @@
         "\"aria-label\":\"下一个问题\""
     ],
     [
-        "h=`${s.length} File${s.length===1?\"\":\"s\"} With Changes`",
-        "h=`${s.length} 个有更改的文件`"
-    ],
-    [
-        "children:`Skip (esc), Skip All (${lM?\"\\u2318esc\":\"Ctrl+esc\"})`",
-        "children:`跳过 (esc)，全部跳过 (${lM?\"\\u2318esc\":\"Ctrl+esc\"})`"
+        "d=`${s.length} File${s.length===1?\"\":\"s\"} With Changes`",
+        "d=`${s.length} 个有更改的文件`"
     ],
     [
         "children:\"Allows the agent to access files outside of your current workspace.\"",
@@ -312,76 +232,20 @@
         "description:\"启用后，智能体将使用 IDE 的 Shell 集成来检测并报告终端命令的执行情况。\""
     ],
     [
-        "description:`When toggled on, ${o} will use your AI credits to fulfill model requests once you're out of model quota. ${o} will always use your model quota first before using AI credits.`",
-        "description:`开启后，当模型配额用尽时，${o} 将使用您的 AI 额度处理模型请求。${o} 始终会优先使用模型配额，然后才使用 AI 额度。`"
-    ],
-    [
-        "nPa={read_file:\"read access to this path\",write_file:\"write access to this path\",read_url:\"reading this URL\",execute_url:\"executing actions on this URL\",command:\"running this command\",unsandboxed:\"running this command outside the sandbox\",mcp:\"using this MCP tool\"}",
-        "nPa={read_file:\"读取此路径\",write_file:\"写入此路径\",read_url:\"读取此 URL\",execute_url:\"在此 URL 上执行操作\",command:\"运行此命令\",unsandboxed:\"在沙箱外运行此命令\",mcp:\"使用此 MCP 工具\"}"
-    ],
-    [
-        "t?`Save rule to always allow ${i}?`:`Allow ${i}?`",
-        "t?`保存规则以始终允许${i}？`:`允许${i}？`"
-    ],
-    [
-        "let n=nPa[e]??\"access to this resource\";return t?`Save rule to always allow ${n}?`:`Allow ${n}?`",
-        "let n=nPa[e]??\"访问此资源\";return t?`保存规则以始终允许${n}？`:`允许${n}？`"
-    ],
-    [
         "\"Yes, and always allow in this conversation\"",
         "\"是，并在本次对话中始终允许\""
     ],
     [
-        "className:Z?\"\":\"text-secondary-foreground\",children:_.text",
-        "className:Z?\"\":\"text-secondary-foreground\",children:typeof _.text===\"string\"&&_.text.startsWith(\"(Recommended) \")?\"（推荐）\"+_.text.slice(14):_.text===\"Other (write your answer)\"?\"其他（请填写答案）\":_.text"
-    ],
-    [
-        "placeholder:m??\"Other (write your answer)\"",
-        "placeholder:m??\"其他（请填写答案）\""
-    ],
-    [
-        "children:[i===a-1?\"Submit\":\"Continue\"",
-        "children:[i===a-1?\"提交\":\"继续\""
-    ],
-    [
-        "children:i===a-1?\"Submit (Enter)\":\"Continue (Enter)\"",
-        "children:i===a-1?\"提交 (Enter)\":\"继续 (Enter)\""
-    ],
-    [
-        "tooltip:()=>`Changes Overview (${h})`",
-        "tooltip:()=>`更改概览（${h}）`"
-    ],
-    [
-        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:I=>I",
-        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:I=>I===\"allow\"?\"允许\":I===\"ask\"?\"询问\":\"拒绝\""
-    ],
-    [
-        "Je&&aR(`MCP error: ${Je}`)",
-        "Je&&aR(`MCP 错误：${Je}`)"
+        "placeholder:g??\"Other (write your answer)\"",
+        "placeholder:g??\"其他（请填写答案）\""
     ],
     [
         "\"Configure global allowed and denied resource permissions.\"",
         "\"配置全局允许和拒绝的资源权限。\""
     ],
     [
-        "children:[\"Also includes\",\" \",p(\"span\",{onClick:ut,className:\"text-link-color hover:underline cursor-pointer font-medium\",children:\"global settings\"}),\" \",\"when working in this project.\",\" \",",
-        "children:[\"在此项目中还包括\",\" \",p(\"span\",{onClick:ut,className:\"text-link-color hover:underline cursor-pointer font-medium\",children:\"全局设置\"}),\"。\",\" \","
-    ],
-    [
-        "value:yU[v??\"default\"]?.label??\"Default\"",
-        "value:yU[v??\"default\"]?.label??\"默认\""
-    ],
-    [
-        "resolveOptionToDescription:pn=>pn===\"use_global\"?\"Inherits your General settings when working in this project.\":yU[pn]?.description??\"\"",
-        "resolveOptionToDescription:pn=>pn===\"use_global\"?\"在此项目中工作时继承常规设置。\":yU[pn]?.description??\"\""
-    ],
-    [
-        "children:[\"Select one of the \",r?\"two\":\"three\",\" options. Agent settings and permissions can be further customized below.\",\" \",",
-        "children:[\"请选择以下\",r?\"两\":\"三\",\"个选项之一。您还可以在下方进一步自定义智能体设置和权限。\",\" \","
-    ],
-    [
-        "Ut=Ee(()=>He===\"use_global\"?\"Inherits your General settings when working in this project.\":He===\"custom\"?\"Manually customize individual settings.\":sB[Ot][He]?.longDescription??\"\",[He,Ot])",
-        "Ut=Ee(()=>He===\"use_global\"?\"在此项目中工作时继承常规设置。\":He===\"custom\"?\"手动自定义各项设置。\":sB[Ot][He]?.longDescription??\"\",[He,Ot])"
+        "children:[\"Select one of the \",o?\"two\":\"three\",\" options. Agent settings and permissions can be further customized below.\",\" \",",
+        "children:[\"请选择以下\",o?\"两\":\"三\",\"个选项之一。您还可以在下方进一步自定义智能体设置和权限。\",\" \","
     ],
     [
         "action:\"read_file\",label:\"Read Files\",description:\"Paths the agent can read inside this workspace.\"",
@@ -392,72 +256,16 @@
         "action:\"write_file\",label:\"写入文件\",description:\"智能体可以在此工作区中修改的路径。\""
     ],
     [
-        "resolveOptionToString:t=>{switch(t){case Mh.DISABLED:return\"Disabled\";case Mh.ALWAYS_ASK:return\"Request Review\";case Mh.TURBO:return\"Always Proceed\";default:return\"Request Review\"}}",
-        "resolveOptionToString:t=>{switch(t){case Mh.DISABLED:return\"禁用\";case Mh.ALWAYS_ASK:return\"请求审查\";case Mh.TURBO:return\"始终执行\";default:return\"请求审查\"}}"
+        "resolveOptionToString:t=>{switch(t){case nd.DISABLED:return\"Disabled\";case nd.ALWAYS_ASK:return\"Request Review\";case nd.TURBO:return\"Always Proceed\";default:return\"Request Review\"}}",
+        "resolveOptionToString:t=>{switch(t){case nd.DISABLED:return\"禁用\";case nd.ALWAYS_ASK:return\"请求审查\";case nd.TURBO:return\"始终执行\";default:return\"请求审查\"}}"
     ],
     [
-        "value:e===\"use_global\"?\"Inherit General\":e===\"turbo\"?\"Always Proceed\":\"Always Ask\"",
-        "value:e===\"use_global\"?\"继承常规设置\":e===\"turbo\"?\"始终执行\":\"始终询问\""
-    ],
-    [
-        "displayResolver:pn=>pn===\"use_global\"?\"Inherit General\":pn===\"turbo\"?\"Always Proceed\":\"Always Ask\"",
-        "displayResolver:pn=>pn===\"use_global\"?\"继承常规设置\":pn===\"turbo\"?\"始终执行\":\"始终询问\""
-    ],
-    [
-        "value:gt===\"use_global\"?\"Inherit General\":gt===\"custom\"?\"Custom\":sB[Ot][gt]?.displayName??\"Custom\"",
-        "value:gt===\"use_global\"?\"继承常规设置\":gt===\"custom\"?\"自定义\":sB[Ot][gt]?.displayName??\"自定义\""
-    ],
-    [
-        "displayResolver:pn=>pn===\"use_global\"?\"Inherit General\":pn===\"custom\"?\"Custom\":sB[Ot][pn]?.displayName??\"Custom\"",
-        "displayResolver:pn=>pn===\"use_global\"?\"继承常规设置\":pn===\"custom\"?\"自定义\":sB[Ot][pn]?.displayName??\"自定义\""
-    ],
-    [
-        "resolveOptionToDescription:pn=>pn===\"use_global\"?\"Inherits your General settings when working in this project.\":pn===\"custom\"?\"Manually customize individual settings.\":sB[Ot][pn]?.shortDescription",
-        "resolveOptionToDescription:pn=>pn===\"use_global\"?\"在此项目中工作时继承常规设置。\":pn===\"custom\"?\"手动自定义各项设置。\":sB[Ot][pn]?.shortDescription"
-    ],
-    [
-        "title:r??\"Workspace Settings\",description:\"Configure workspace-specific permissions, resources, and customizations.\"",
-        "title:r??\"工作区设置\",description:\"配置工作区专属的权限、资源和自定义项。\""
-    ],
-    [
-        "children:\"Sign in\"",
-        "children:\"登录\""
-    ],
-    [
-        "children:\"Sign in with business account\"",
-        "children:\"使用企业账号登录\""
-    ],
-    [
-        "title:s?\"Success, Continuing...\":a?\"Awaiting Authentication...\":\"Continue with Google Cloud\"",
-        "title:s?\"成功，正在继续...\":a?\"等待身份验证...\":\"通过 Google Cloud 继续\""
-    ],
-    [
-        "a&&(!m||m===\"gcp\")?\"Awaiting Authentication...\":\"Continue with Google Cloud\"",
-        "a&&(!m||m===\"gcp\")?\"等待身份验证...\":\"通过 Google Cloud 继续\""
-    ],
-    [
-        "children:\"Use advanced SSO config\"",
-        "children:\"使用高级 SSO 配置\""
-    ],
-    [
-        "children:\"Use this option if your administrator has provided you with advanced login configurations\"",
-        "children:\"如果管理员为您提供了高级登录配置，请使用此选项\""
-    ],
-    [
-        "children:\"Enter the SSO URL provided by your IT admin to connect your work account\"",
-        "children:\"输入 IT 管理员提供的 SSO URL 以连接工作账号\""
-    ],
-    [
-        "\"Sign in with SSO \\u2192\"",
-        "\"使用 SSO 登录 \\u2192\""
+        "title:n??\"Workspace Settings\",description:\"Configure workspace-specific permissions, resources, and customizations.\"",
+        "title:n??\"工作区设置\",description:\"配置工作区专属的权限、资源和自定义项。\""
     ],
     [
         "children:\"WIF Config\"",
         "children:\"WIF 配置\""
-    ],
-    [
-        "children:[p(Cs,{size:16,className:\"flex-shrink-0\"}),\"Signing in...\"]",
-        "children:[p(Cs,{size:16,className:\"flex-shrink-0\"}),\"正在登录...\"]"
     ],
     [
         "title:\"Suggestions\",settings:[",
@@ -476,10 +284,6 @@
         "title:\"更新程序\",settings:["
     ],
     [
-        "title:\"Workspace Settings\",settings:[",
-        "title:\"工作区设置\",settings:["
-    ],
-    [
         "title:\"Selection Actions\",children:",
         "title:\"选区快捷操作\",children:"
     ],
@@ -492,32 +296,12 @@
         "title:\"编辑器设置\",description:\"配置编辑器专属行为和快捷键。\""
     ],
     [
-        "children:[\"Welcome to \",e]",
-        "children:[\"欢迎使用 \",e]"
+        "return\"Interrupt the agent and send immediately.\";case Dc.WHEN_IDLE:default:return\"Queue until after the current turn.\"",
+        "return\"中断智能体并立即发送。\";case Dc.WHEN_IDLE:default:return\"排队，直到当前轮次结束。\""
     ],
     [
-        "return\"Interrupt the agent and send immediately.\";case Ph.WHEN_IDLE:default:return\"Queue until after the current turn.\"",
-        "return\"中断智能体并立即发送。\";case Ph.WHEN_IDLE:default:return\"排队，直到当前轮次结束。\""
-    ],
-    [
-        "s=r===Ph.NEXT_INVOCATION?`${i} Sends immediately`:`${i} Queues after the turn`,o=r===Ph.NEXT_INVOCATION?`${a} Queues after the turn`:`${a} Sends immediately`,l=`${a} On empty prompt, sends next in queue`",
-        "s=r===Ph.NEXT_INVOCATION?`${i} 立即发送`:`${i} 当前轮次结束后排队`,o=r===Ph.NEXT_INVOCATION?`${a} 当前轮次结束后排队`:`${a} 立即发送`,l=`${a} 空提示时发送队列中的下一条`"
-    ],
-    [
-        "value:Vr===vs.UNSPECIFIED?\"Inherit General\":Vr===vs.EAGER?\"Always Proceed\":Vr===vs.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\"",
-        "value:Vr===vs.UNSPECIFIED?\"继承常规设置\":Vr===vs.EAGER?\"始终执行\":Vr===vs.PROCEED_IN_SANDBOX?\"在沙箱中执行\":\"请求审查\""
-    ],
-    [
-        "displayResolver:pn=>pn===vs.UNSPECIFIED?\"Inherit General\":pn===vs.EAGER?\"Always Proceed\":pn===vs.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\"",
-        "displayResolver:pn=>pn===vs.UNSPECIFIED?\"继承常规设置\":pn===vs.EAGER?\"始终执行\":pn===vs.PROCEED_IN_SANDBOX?\"在沙箱中执行\":\"请求审查\""
-    ],
-    [
-        "value:qe===Mo.UNSPECIFIED?\"Inherit General\":qe===Mo.ALLOW?\"Allow\":qe===Mo.DENY?\"Deny\":\"Always Ask\"",
-        "value:qe===Mo.UNSPECIFIED?\"继承常规设置\":qe===Mo.ALLOW?\"允许\":qe===Mo.DENY?\"拒绝\":\"始终询问\""
-    ],
-    [
-        "displayResolver:pn=>pn===Mo.UNSPECIFIED?\"Inherit General\":pn===Mo.ALLOW?\"Allow\":pn===Mo.DENY?\"Deny\":\"Always Ask\"",
-        "displayResolver:pn=>pn===Mo.UNSPECIFIED?\"继承常规设置\":pn===Mo.ALLOW?\"允许\":pn===Mo.DENY?\"拒绝\":\"始终询问\""
+        "s=n===Dc.NEXT_INVOCATION?`${i} Sends immediately`:`${i} Queues after the turn`,o=n===Dc.NEXT_INVOCATION?`${a} Queues after the turn`:`${a} Sends immediately`,l=`${a} On empty prompt, sends next in queue`",
+        "s=n===Dc.NEXT_INVOCATION?`${i} 立即发送`:`${i} 当前轮次结束后排队`,o=n===Dc.NEXT_INVOCATION?`${a} 当前轮次结束后排队`:`${a} 立即发送`,l=`${a} 空提示时发送队列中的下一条`"
     ],
     [
         "children:\"Validating setup script\\u2026\"",
@@ -528,48 +312,32 @@
         "children:\"设置脚本运行成功。\""
     ],
     [
-        "children:[p(\"span\",{children:e.displayName}),e.description&&n&&p(jt,{children:[",
-        "children:[p(\"span\",{children:_agZhQuotaText(e.displayName)}),e.description&&n&&p(jt,{children:["
+        "children:[h(\"span\",{children:e.displayName}),e.description&&r&&h(Je,{children:[",
+        "children:[h(\"span\",{children:_agZhQuotaText(e.displayName)}),e.description&&r&&h(Je,{children:["
     ],
     [
-        "p(mn,{id:r,children:e.description})",
-        "p(mn,{id:r,children:_agZhQuotaText(e.description)})"
+        "h(Ht,{id:n,children:e.description})",
+        "h(Ht,{id:n,children:_agZhQuotaText(e.description)})"
     ],
     [
-        "return p(SYo,{label:i.displayName,remainingFraction:s.remainingFraction,refreshText:s.refreshText,disabled:s.disabled}",
-        "return p(SYo,{label:_agZhQuotaText(i.displayName),remainingFraction:s.remainingFraction,refreshText:_agZhQuotaText(s.refreshText),disabled:s.disabled}"
+        "return h(fKs,{label:i.displayName,remainingFraction:s.remainingFraction,refreshText:s.refreshText,disabled:s.disabled}",
+        "return h(fKs,{label:_agZhQuotaText(i.displayName),remainingFraction:s.remainingFraction,refreshText:_agZhQuotaText(s.refreshText),disabled:s.disabled}"
     ],
     [
-        "function FYo({group:e,sharedModels:t}){",
-        "function _agZhQuotaText(e){if(typeof e!==\"string\")return e;const t={\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit Remaining\":\"剩余周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Five Hour Limit Remaining\":\"剩余 5 小时额度\"}[e];if(t)return t;const n=\"Models within this group: \";if(e.startsWith(n))return\"该组中的模型：\"+e.slice(n.length);const r=e.match(/^You have used some of your (weekly|5-hour) limit, it will fully refresh in (.+)\\.$/);return r?\"您已使用部分\"+(r[1]===\"5-hour\"?\" 5 小时额度\":\"周额度\")+\"，将在 \"+r[2].replace(/days?/g,\"天\").replace(/hours?/g,\"小时\").replace(/minutes?/g,\"分钟\")+\"后完全刷新。\":e}function FYo({group:e,sharedModels:t}){"
+        "function mKs({group:e,sharedModels:t}){",
+        "function _agZhQuotaText(e){if(typeof e!==\"string\")return e;const t={\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit Remaining\":\"剩余周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Five Hour Limit Remaining\":\"剩余 5 小时额度\"}[e];if(t)return t;const n=\"Models within this group: \";if(e.startsWith(n))return\"该组中的模型：\"+e.slice(n.length);const r=e.match(/^You have used some of your (weekly|5-hour) limit, it will fully refresh in (.+)\\.$/);return r?\"您已使用部分\"+(r[1]===\"5-hour\"?\" 5 小时额度\":\"周额度\")+\"，将在 \"+r[2].replace(/days?/g,\"天\").replace(/hours?/g,\"小时\").replace(/minutes?/g,\"分钟\")+\"后完全刷新。\":e}function mKs({group:e,sharedModels:t}){"
     ],
     [
-        "e.Account=\"Account\",e.Permissions=\"Permissions\",e.Agent=\"DoNotUseOneMoment\",e.General=\"General\",e.Drive=\"Google Drive\",e.Appearance=\"Appearance\",e.Tab=\"Tab\",e.Editor=\"Editor\",e.Browser=\"Browser\",e.Notifications=\"Notifications\",e.ProvideFeedback=\"Provide Feedback\",e.Customization=\"Customizations\",e.Models=\"Models\",e.App=\"App\"",
-        "e.Account=\"账户\",e.Permissions=\"权限\",e.Agent=\"DoNotUseOneMoment\",e.General=\"通用\",e.Drive=\"Google Drive\",e.Appearance=\"外观\",e.Tab=\"Tab\",e.Editor=\"编辑器\",e.Browser=\"浏览器\",e.Notifications=\"通知\",e.ProvideFeedback=\"提供反馈\",e.Customization=\"个性化\",e.Models=\"模型\",e.App=\"应用\""
-    ],
-    [
-        "children:C?\"Hide breakdown\":`Show ${N.length} breakdown${N.length===1?\"\":\"s\"}`",
-        "children:C?\"隐藏明细\":`显示 ${N.length} 项明细`"
+        "children:V?\"Hide breakdown\":`Show ${N.length} breakdown${N.length===1?\"\":\"s\"}`",
+        "children:V?\"隐藏明细\":`显示 ${N.length} 项明细`"
     ],
     [
         "children:\"Keyboard shortcuts\"",
         "children:\"键盘快捷键\""
     ],
     [
-        "case Ph.NEXT_INVOCATION:return\"Send Immediately\";case Ph.WHEN_IDLE:default:return\"Queue\"",
-        "case Ph.NEXT_INVOCATION:return\"立即发送\";case Ph.WHEN_IDLE:default:return\"排队\""
-    ],
-    [
-        "case vs.EAGER:return\"Always Proceed\";case vs.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"",
-        "case vs.EAGER:return\"始终执行\";case vs.OFF:return\"请求审查\";default:return\"在沙箱中执行\""
-    ],
-    [
-        "return\"Agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the Agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of an Agent executing an unsafe terminal command.\"",
-        "return\"智能体执行终端命令前不会请求确认（拒绝列表中的命令除外）。这使智能体能够长时间自主运行，但执行不安全终端命令的风险也最高。\""
-    ],
-    [
-        "return\"Agent always asks for confirmation before executing terminal commands (except those in the Allow list).\"",
-        "return\"智能体执行终端命令前总会请求确认（允许列表中的命令除外）。\""
+        "case Dc.NEXT_INVOCATION:return\"Send Immediately\";case Dc.WHEN_IDLE:default:return\"Queue\"",
+        "case Dc.NEXT_INVOCATION:return\"立即发送\";case Dc.WHEN_IDLE:default:return\"排队\""
     ],
     [
         "return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"",
@@ -584,24 +352,16 @@
         "title:\"Tab 键补全\",description:\"配置 Tab 补全、建议和导航行为。\""
     ],
     [
-        "case $O.FAST:return\"Fast\";case $O.SLOW:return\"Slow\";default:return\"Fast\"",
-        "case $O.FAST:return\"快速\";case $O.SLOW:return\"慢速\";default:return\"快速\""
+        "case nO.FAST:return\"Fast\";case nO.SLOW:return\"Slow\";default:return\"Fast\"",
+        "case nO.FAST:return\"快速\";case nO.SLOW:return\"慢速\";default:return\"快速\""
     ],
     [
-        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:f=>f,onSelect:f=>{r(t,e.value,f)}",
-        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:f=>f===\"allow\"?\"允许\":f===\"ask\"?\"询问\":\"拒绝\",onSelect:f=>{r(t,e.value,f)}"
+        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:f=>f,onSelect:f=>{n(t,e.value,f)}",
+        "options:[\"allow\",\"ask\",\"deny\"],displayResolver:f=>f===\"allow\"?\"允许\":f===\"ask\"?\"询问\":\"拒绝\",onSelect:f=>{n(t,e.value,f)}"
     ],
     [
-        "children:[\"Add MCP\",p(Ye,{name:\"add\",size:14})]",
-        "children:[\"添加 MCP\",p(Ye,{name:\"add\",size:14})]"
-    ],
-    [
-        "children:[o?\"Refreshing...\":\"Refresh\",p(Ye,{name:\"cached\",size:14,className:o?\"animate-spin\":\"\"})]",
-        "children:[o?\"正在刷新...\":\"刷新\",p(Ye,{name:\"cached\",size:14,className:o?\"animate-spin\":\"\"})]"
-    ],
-    [
-        "o=`${s} tool${s===1?\"\":\"s\"} ${r?\"disabled\":\"enabled\"}`",
-        "o=`${s} 个工具（${r?\"已禁用\":\"已启用\"}）`"
+        "children:[\"Add MCP\",h(me,{name:\"add\",size:14})]",
+        "children:[\"添加 MCP\",h(me,{name:\"add\",size:14})]"
     ],
     [
         "children:\"Agent security mode\"",
@@ -614,10 +374,6 @@
     [
         "children:\"These MCP allowlist rules are enforced by your organization's administrator.\"",
         "children:\"这些 MCP 允许列表规则由组织管理员强制执行。\""
-    ],
-    [
-        "children:\"No allowed servers specified\"",
-        "children:\"未指定允许的服务器\""
     ],
     [
         "title:\"Agent Edits\"",
@@ -634,14 +390,6 @@
     [
         "children:\"Send Feedback\"",
         "children:\"发送反馈\""
-    ],
-    [
-        "label:\"Find in conversation\"",
-        "label:\"在对话中查找\""
-    ],
-    [
-        "label:\"Archive this conversation\"",
-        "label:\"归档此对话\""
     ],
     [
         "title:\"Close split view and go to forked conversation\"",
@@ -696,52 +444,20 @@
         "children:\"将轨迹 ID 附加到反馈表单\""
     ],
     [
-        "title:\"Capture console logs\"",
-        "title:\"捕获控制台日志\""
-    ],
-    [
-        "title:\"Capture screenshot\"",
-        "title:\"捕获屏幕截图\""
-    ],
-    [
         "children:\"Finalizing transcription...\"",
         "children:\"正在完成转写...\""
-    ],
-    [
-        "\"Record Audio \"",
-        "\"录制语音 \""
     ],
     [
         "prefix:\"Analyzed\"",
         "prefix:\"已分析\""
     ],
     [
-        "m?\"Analyzing Task Log\":\"Analyzed Task Log\"",
-        "m?\"正在分析任务日志\":\"已分析任务日志\""
-    ],
-    [
-        "prefix:m?\"Analyzing\":\"Analyzed\"",
-        "prefix:m?\"正在分析\":\"已分析\""
+        "u?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+        "u?\"正在分析任务日志\":\"已分析任务日志\""
     ],
     [
         "prefix:f?\"Analyzing\":\"Analyzed\"",
         "prefix:f?\"正在分析\":\"已分析\""
-    ],
-    [
-        "children:`${r?\"Reading\":\"Read\"} terminal:`",
-        "children:`${r?\"正在读取\":\"已读取\"}终端：`"
-    ],
-    [
-        "r?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
-        "r?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
-    ],
-    [
-        "r?\"Creating\":n?\"Canceled creation of\":\"Created\"",
-        "r?\"正在创建\":n?\"已取消创建\":\"已创建\""
-    ],
-    [
-        "r?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
-        "r?\"正在删除\":n?\"已取消删除\":\"已删除\""
     ],
     [
         "children:[e?\"Recording\":\"Processing\",\"...\"]",
@@ -753,7 +469,7 @@
     ],
     [
         "label:\"Always Ask\",description:\"Agent always asks for review.\"",
-        "label:\"始终询问\",description:\"智能体在运行前总是请求审查。\""
+        "label:\"始终询问\",description:\"智能体始终会请求审查。\""
     ],
     [
         "\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
@@ -766,10 +482,6 @@
     [
         "children:\"Antigravity would like to use the browser.\"",
         "children:\"反重力智能编程\""
-    ],
-    [
-        "\"Select workspace...\"",
-        "\"选择工作区\""
     ],
     [
         "\"Select workspace to send message\"",
@@ -812,20 +524,12 @@
         "children:\"切换侧边栏\""
     ],
     [
-        "GLa=e=>{let t=e.renderInfo,r=e.eventType,n=e.message;if(t?.title){let i=t.titlePrefix;return i?`${i} ${t.title}`:t.title}if(r)switch(r){case\"goal_stop\":return\"Goal Verification\";case\"idle_no_message\":return\"Idle Guard Warning\";case\"fork_notice\":return\"Fork Environment Notice\";default:return r.split(\"_\").map(i=>i.charAt(0).toUpperCase()+i.slice(1)).join(\" \")}if(n){let i=n.split(`\n`)[0]||\"\";return i.length>60?i.slice(0,57)+\"...\":i||\"System Message\"}return\"System Message\"}",
-        "GLa=e=>{let t=e.renderInfo,r=e.eventType,n=e.message;if(t?.title){let s=_agZhTimerTitle(t.title);typeof s===\"string\"&&(s.endsWith(\" finished\")?s=s.slice(0,-9)+\" 已完成\":s.endsWith(\" failed\")?s=s.slice(0,-7)+\" 失败\":s.endsWith(\" was canceled\")?s=s.slice(0,-13)+\" 已取消\":s.endsWith(\" was cancelled\")?s=s.slice(0,-14)+\" 已取消\":s.endsWith(\" cancelled\")?s=s.slice(0,-10)+\" 已取消\":s.endsWith(\" canceled\")&&(s=s.slice(0,-9)+\" 已取消\"));let i=_agZhTimerTitle(t.titlePrefix);return i?`${i} ${s}`:s}if(r)switch(r){case\"goal_stop\":return\"目标验证\";case\"idle_no_message\":return\"空闲保护警告\";case\"fork_notice\":return\"分叉环境通知\";default:return r.split(\"_\").map(i=>i.charAt(0).toUpperCase()+i.slice(1)).join(\" \")}if(n){let i=n.split(`\n`)[0]||\"\";return i.length>60?i.slice(0,57)+\"...\":i||\"系统消息\"}return\"系统消息\"}"
+        "t===Yn.RUNNING?e.waitDurationSeconds>0?`Waiting for command completion (up to ${e.waitDurationSeconds} seconds)`:\"Checking command status\":\"Checked command status\"",
+        "t===Yn.RUNNING?e.waitDurationSeconds>0?`等待命令完成（最多 ${e.waitDurationSeconds} 秒）`:\"正在检查命令状态\":\"已检查命令状态\""
     ],
     [
-        "t===ni.RUNNING?e.waitDurationSeconds>0?`Waiting for command completion (up to ${e.waitDurationSeconds} seconds)`:\"Checking command status\":\"Checked command status\"",
-        "t===ni.RUNNING?e.waitDurationSeconds>0?`等待命令完成（最多 ${e.waitDurationSeconds} 秒）`:\"正在检查命令状态\":\"已检查命令状态\""
-    ],
-    [
-        "WLa=({step:e})=>p(vl,{title:p(\"span\",{children:[\"Wait for\",\" \",p(\"span\",{className:\"font-medium\",children:[Math.round(Number(e.durationMs)/1e3).toString(),\"s\"]})]}),supplementaryView:null,cta:null,loading:!1})",
-        "WLa=({step:e})=>p(vl,{title:p(\"span\",{children:[\"等待 \",\" \",p(\"span\",{className:\"font-medium\",children:[Math.round(Number(e.durationMs)/1e3).toString(),\" 秒\"]})]}),supplementaryView:null,cta:null,loading:!1})"
-    ],
-    [
-        "className:\"text-sm text-muted-foreground py-12 text-center\",children:\"Loading plugin...\"",
-        "className:\"text-sm text-muted-foreground py-12 text-center\",children:\"正在加载插件...\""
+        "oRa=({step:e})=>h(Fs,{title:h(\"span\",{children:[\"Wait for\",\" \",h(\"span\",{className:\"font-medium\",children:[Math.round(Number(e.durationMs)/1e3).toString(),\"s\"]})]}),supplementaryView:null,cta:null,loading:!1})",
+        "oRa=({step:e})=>h(Fs,{title:h(\"span\",{children:[\"等待 \",\" \",h(\"span\",{className:\"font-medium\",children:[Math.round(Number(e.durationMs)/1e3).toString(),\" 秒\"]})]}),supplementaryView:null,cta:null,loading:!1})"
     ],
     [
         "\"data-testid\":\"terminal-creating\",className:\"flex items-center justify-center h-full text-sm opacity-50\",children:\"Creating terminal...\"",
@@ -848,10 +552,6 @@
         "label:\"2 天内不再显示\",className:\"text-xs !text-muted-foreground [&>div>div]:size-3.5\""
     ],
     [
-        "className:\"text-foreground text-sm font-medium\",children:\"Drop to add to Agent\"",
-        "className:\"text-foreground text-sm font-medium\",children:\"拖拽以添加到智能体\""
-    ],
-    [
         "value:\"preview\",label:\"Open in Preview Pane\",isAllowed:!0",
         "value:\"preview\",label:\"在预览面板中打开\",isAllowed:!0"
     ],
@@ -872,111 +572,71 @@
         "window.confirm(\"确定要删除此 Hook 卡片吗？\")"
     ],
     [
-        "\"aria-label\":a?\"Creating environment...\":`Environment: ${V}`",
-        "\"aria-label\":a?\"正在创建环境...\":`Environment: ${V}`"
+        "children:[h(wr,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]",
+        "children:[h(wr,{className:\"w-4 h-4\"}),\"正在加载工作区自定义项...\"]"
     ],
     [
-        "children:[p(Cs,{className:\"w-4 h-4\"}),\"Loading workspace customizations...\"]",
-        "children:[p(Cs,{className:\"w-4 h-4\"}),\"正在加载工作区自定义项...\"]"
-    ],
-    [
-        "emptyMessage:o=\"No conversations found\",scrollElementRef:l",
-        "emptyMessage:o=\"未找到会话\",scrollElementRef:l"
-    ],
-    [
-        "i===\"environment\"?\"New Conversation in Workspace\":void 0",
-        "i===\"environment\"?\"在工作区中新建会话\":void 0"
-    ],
-    [
-        "o===Ph.NEXT_INVOCATION?\"Sends on next turn\":\"Sends after agent finishes working\"",
-        "o===Ph.NEXT_INVOCATION?\"在下一轮发送\":\"在智能体完成工作后发送\""
-    ],
-    [
-        "\"aria-label\":e?`Load older messages, showing ${t} of ${r}`:`No more older messages, showing ${t} of ${r}`,\"aria-disabled\":!e,children:e?\"Load older messages\":\"No more older messages\"",
-        "\"aria-label\":e?`加载更早的消息，已显示 ${t} 条，共 ${r} 条`:`没有更早的消息，已显示 ${t} 条，共 ${r} 条`,\"aria-disabled\":!e,children:e?\"加载更早的消息\":\"没有更早的消息\""
-    ],
-    [
-        "className:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:e===1?\"Are you sure you want to mark 1 conversation as read? This action cannot be undone.\":`Are you sure you want to mark all ${e} conversations as read? This action cannot be undone.`",
-        "className:\"text-secondary-foreground opacity-80 text-sm leading-relaxed\",children:e===1?\"确定要将 1 个会话标记为已读吗？此操作无法撤销。\":`确定要将全部 ${e} 个会话标记为已读吗？此操作无法撤销。`"
-    ],
-    [
-        "if(Z)aR(\"User cancelled agent execution.\");",
-        "if(Z)aR(\"用户已取消智能体执行。\");"
-    ],
-    [
-        "label:\"Remove From Split\",onClick:()=>n(qre(o))",
-        "label:\"从分栏中移除\",onClick:()=>n(qre(o))"
+        "emptyMessage:l=\"No conversations found\",scrollElementRef:u",
+        "emptyMessage:l=\"未找到会话\",scrollElementRef:u"
     ],
     [
         "dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"",
         "dataTestId:\"close-pane-button\",\"aria-label\":\"从分栏中移除\""
     ],
     [
-        "id:U,delayShow:300,place:\"bottom\",children:\"Remove From Split\"",
-        "id:U,delayShow:300,place:\"bottom\",children:\"从分栏中移除\""
+        "\"aria-label\":e?`Load older messages, showing ${t} of ${n}`:`No more older messages, showing ${t} of ${n}`,\"aria-disabled\":!e,children:e?\"Load older messages\":\"No more older messages\"",
+        "\"aria-label\":e?`加载更早的消息，已显示 ${t} 条，共 ${n} 条`:`没有更早的消息，已显示 ${t} 条，共 ${n} 条`,\"aria-disabled\":!e,children:e?\"加载更早的消息\":\"没有更早的消息\""
     ],
     [
-        "[{label:\"Fork in current workspace\",onClick:()=>{(async()=>",
-        "[{label:\"在当前工作区创建分支\",onClick:()=>{(async()=>"
+        "\"aria-label\":V?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{b(v)},disabled:V",
+        "\"aria-label\":V?\"已添加到允许列表\":\"添加到允许列表\",onClick:()=>{b(v)},disabled:V"
     ],
     [
-        "children:p(\"span\",{children:\"Fork in current workspace\"})",
-        "children:p(\"span\",{children:\"在当前工作区创建分支\"})"
+        "id:`add-to-allowlist-${C}`,place:\"top\",children:V?\"Added to allowlist\":\"Add to allowlist\"",
+        "id:`add-to-allowlist-${C}`,place:\"top\",children:V?\"已添加到允许列表\":\"添加到允许列表\""
     ],
     [
-        "\"aria-label\":B?\"Added to allowlist\":\"Add to allowlist\",onClick:()=>{V(I)},disabled:B",
-        "\"aria-label\":B?\"已添加到允许列表\":\"添加到允许列表\",onClick:()=>{V(I)},disabled:B"
+        "Failed to load plugins. Please try again.",
+        "加载插件失败，请重试。"
     ],
     [
-        "id:`add-to-allowlist-${T}`,place:\"top\",children:B?\"Added to allowlist\":\"Add to allowlist\"",
-        "id:`add-to-allowlist-${T}`,place:\"top\",children:B?\"已添加到允许列表\":\"添加到允许列表\""
+        "catch(k){f(Mt.SIDECAR_SAVE_FAILED,k),_(\"Failed to resolve permissions. Please try again.\")}",
+        "catch(k){f(Mt.SIDECAR_SAVE_FAILED,k),_(\"解析权限失败，请重试。\")}"
     ],
     [
-        "children:[p(Ye,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"Upload to Agent\"]",
-        "children:[p(Ye,{name:\"image\",size:20,className:\"flex-none text-white\"}),\"上传至智能体\"]"
+        "catch{v(\"Failed to submit comment. Please try again.\")}",
+        "catch{v(\"提交评论失败，请重试。\")}"
     ],
     [
-        "className:zje,\"aria-label\":\"Insert in terminal\",children:p(A9,{className:\"h-3.5 w-3.5\"})",
-        "className:zje,\"aria-label\":\"插入到终端\",children:p(A9,{className:\"h-3.5 w-3.5\"})"
-    ],
-    [
-        "className:zje,\"aria-label\":i?\"Copied\":\"Copy code\",children:i?",
-        "className:zje,\"aria-label\":i?\"已复制\":\"复制代码\",children:i?"
-    ],
-    [
-        "catch(_){return console.error(\"Failed to install plugin:\",_),m(\"Failed to install plugin. Please try again.\"),!1}",
-        "catch(_){return console.error(\"Failed to install plugin:\",_),m(\"安装插件失败，请重试。\"),!1}"
-    ],
-    [
-        "catch(B){console.error(\"Failed to fetch plugins:\",B),m(\"Failed to load plugins. Please try again.\")}finally{h(!1)}",
-        "catch(B){console.error(\"Failed to fetch plugins:\",B),m(\"加载插件失败，请重试。\")}finally{h(!1)}"
-    ],
-    [
-        "catch(J){h(ti.SIDECAR_SAVE_FAILED,J),U(\"Failed to resolve permissions. Please try again.\")}",
-        "catch(J){h(ti.SIDECAR_SAVE_FAILED,J),U(\"解析权限失败，请重试。\")}"
-    ],
-    [
-        "catch{I(\"Failed to submit comment. Please try again.\")}",
-        "catch{I(\"提交评论失败，请重试。\")}"
-    ],
-    [
-        "catch(M){h(ti.SIDECAR_SAVE_FAILED,M),U(\"Failed to update permissions. Please try again.\")}",
-        "catch(M){h(ti.SIDECAR_SAVE_FAILED,M),U(\"更新权限失败，请重试。\")}"
+        "catch(D){f(Mt.SIDECAR_SAVE_FAILED,D),_(\"Failed to update permissions. Please try again.\")}",
+        "catch(D){f(Mt.SIDECAR_SAVE_FAILED,D),_(\"更新权限失败，请重试。\")}"
     ],
     [
         "a.command.trim()||(m.command=\"Command is required\")",
         "a.command.trim()||(m.command=\"命令为必填项\")"
     ],
     [
-        "if(!V.trim()){alert(\"Command is required\");return}",
-        "if(!V.trim()){alert(\"命令为必填项\");return}"
+        "if(!b.trim()){alert(\"Command is required\");return}",
+        "if(!b.trim()){alert(\"命令为必填项\");return}"
     ],
     [
-        "else if(_===iM.ERROR)aR(\"Agent execution failed.\");",
-        "else if(_===iM.ERROR)aR(\"智能体执行失败。\");"
+        "else if(F===Y7.ERROR)gl(\"Agent execution failed.\");",
+        "else if(F===Y7.ERROR)gl(\"智能体执行失败。\");"
     ],
     [
-        "className:\"overflow-hidden text-ellipsis\",children:I||\"Agent encountered an internal error.\"",
-        "className:\"overflow-hidden text-ellipsis\",children:I||\"智能体遇到内部错误。\""
+        "className:\"overflow-hidden text-ellipsis\",children:R||\"Agent encountered an internal error.\"",
+        "className:\"overflow-hidden text-ellipsis\",children:R||\"智能体遇到内部错误。\""
+    ],
+    [
+        "children:[`${m}`,\" result\",m===1?\"\":\"s\"]",
+        "children:[`${m} 个结果`]"
+    ],
+    [
+        "hq=e=>{let t=Math.max(1,Math.floor(e/1e3));if(t<60)return`${t}s`;let n=Math.floor(t/60);if(n<60)return`${n}m`;let r=Math.floor(n/60),i=Math.floor(r/24),a=r%24,s=n%60;return i>0?`${i}d ${a}h ${s}m`:s>0?`${r}h ${s}m`:`${r}h`}",
+        "hq=e=>{let t=Math.max(1,Math.floor(e/1e3));if(t<60)return`${t} 秒`;let n=Math.floor(t/60);if(n<60)return`${n} 分钟`;let r=Math.floor(n/60),i=Math.floor(r/24),a=r%24,s=n%60;return i>0?`${i} 天 ${a} 小时 ${s} 分钟`:s>0?`${r} 小时 ${s} 分钟`:`${r} 小时`}"
+    ],
+    [
+        "children:\"No MCP servers installed\"",
+        "children:\"未安装 MCP 服务器\""
     ]
 ]

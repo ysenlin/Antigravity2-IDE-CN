@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0 / 补丁 2.6.0.1 (开发中 / 目标迁移)
+
+- **目标迁移**：以 Antigravity IDE 2.6.0、内部提交 `9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd` 为新基准目标，补丁版本更新为 `2.6.0.1`。
+- **扩展重构与资产同步**：内置 Antigravity 扩展目录同步至 `extensions/agy/dist/extension.js`，必需扩展 ID 变更为 `google.google-antigravity`；建立全命中的最小新 manifest overlay，移除失效的 browser-launcher 资产。
+- **行为补丁与陈旧源清理**：移除官方已重构废弃的跨工作区会话恢复补丁，核减 2.6.0 中已不存在的旧 NLS 词条与失效活动语言包模块。
+- **门禁维持**：维持对版本、commit、进程、备份、哈希与 product.json 的严格一致性校验。
+
 ## 2.5.5 / 补丁 2.5.5.1 (2026-08-14)
 
 - **切换为纯脚本发布**：2.5.2 作为新发布起点，不再构建或安装 VSIX；Windows 一键脚本直接使用 IDE 自带 Electron/Node 运行补丁。

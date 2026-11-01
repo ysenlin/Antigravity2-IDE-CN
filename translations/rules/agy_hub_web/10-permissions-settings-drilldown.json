@@ -1,0 +1,38 @@
+[
+    [
+        "const JS={allow:\"Allow\",ask:\"Ask\",deny:\"Deny\"};",
+        "const JS={allow:\"允许\",ask:\"询问\",deny:\"拒绝\"};"
+    ],
+    [
+        "vE={request_review:{label:\"Request Review\",description:\"Every command requires approval.\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.OFF,nonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ASK,permissionPreset:C.AgentPermissionPreset.REQUEST_REVIEW}},\"default\":{label:\"Default\",description:\"Ask before sensitive operations.\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX,nonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ASK,\npermissionPreset:C.AgentPermissionPreset.DEFAULT}},auto:{label:\"Auto (Preview)\",description:\"Automatically decide if commands run.\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.AUTO,nonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ASK,permissionPreset:C.AgentPermissionPreset.AUTO}},turbo:{label:\"Turbo\",description:\"Run all commands without restrictions.\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.EAGER,\nnonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ALLOW,permissionPreset:C.AgentPermissionPreset.TURBO}}}",
+        "vE={request_review:{label:\"请求审查\",description:\"每条命令都需要批准。\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.OFF,nonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ASK,permissionPreset:C.AgentPermissionPreset.REQUEST_REVIEW}},\"default\":{label:\"默认\",description:\"在敏感操作前询问。\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX,nonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ASK,\npermissionPreset:C.AgentPermissionPreset.DEFAULT}},auto:{label:\"自动 (预览)\",description:\"自动决定命令是否运行。\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.AUTO,nonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ASK,permissionPreset:C.AgentPermissionPreset.AUTO}},turbo:{label:\"极速\",description:\"无限制运行所有命令。\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy:C.CascadeCommandsAutoExecution.EAGER,\nnonWorkspaceFileAccessPolicy:C.AgentSettingPolicy.ALLOW,permissionPreset:C.AgentPermissionPreset.TURBO}}}"
+    ],
+    [
+        "displayName:\"Full machine\",shortDisplayName:\"Machine\",shortDescription:\"All terminal commands require review. The agent can read or write to any file in the machine.\",longDescription:\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+        "displayName:\"整机访问\",shortDisplayName:\"整机\",shortDescription:\"所有终端命令都需要审查。智能体可以读取或写入机器中的任意文件。\",longDescription:\"适用于需要跨整台机器访问文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有提议的终端命令在运行前均需人工审查和批准。\""
+    ],
+    [
+        "displayName:\"Turbo mode\",shortDisplayName:\"Turbo\",shortDescription:\"Disables all safety barriers for maximal iteration velocity.\",longDescription:\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+        "displayName:\"极速模式\",shortDisplayName:\"极速\",shortDescription:\"禁用所有安全屏障，以实现最大的迭代速度。\",longDescription:\"禁用所有安全屏障的高风险模式。智能体以完全的系统权限运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+    ],
+    [
+        "shortDescription:\"Requires manual review for all terminal commands and file accesses outside of the working folders.\",\nlongDescription:\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+        "shortDescription:\"工作文件夹之外的所有终端命令与文件访问均需要人工审查。\",\nlongDescription:\"适用于注重安全性的日常开发。通过要求对所有终端命令以及项目目录之外的文件进行人工批准，将安全性置于速度之上。\""
+    ],
+    [
+        "className:\"text-xs text-muted-foreground mt-2 px-1\"},\"Your agent\\u2019s ability to execute commands is also controlled by enterprise security policies.\",\n\" \",B.createElement(\"a\"",
+        "className:\"text-xs text-muted-foreground mt-2 px-1\"},\"智能体执行命令的能力同样受企业安全策略的控制。\",\n\" \",B.createElement(\"a\""
+    ],
+    [
+        "title:\"MCP Tools\",onBack:()=>{fb(nl)}",
+        "title:\"MCP 工具\",onBack:()=>{fb(nl)}"
+    ],
+    [
+        "disabled:l,onClick:()=>{y(!0)}},\"Add\")",
+        "disabled:l,onClick:()=>{y(!0)}},\"添加\")"
+    ],
+    [
+        "placeholder:h=\"Enter target...\"",
+        "placeholder:h=\"输入目标...\""
+    ]
+]

@@ -17,9 +17,56 @@ const {
 } = require('../patch_core');
 const { loadRuleSet, validateRuleDocument } = require('../rules_loader');
 
-const TARGET_COMMIT = 'ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8';
+const TARGET_COMMIT = '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd';
 const SETTINGS_MODULE = 'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution';
-const RULE_MODULES = ['out_main', 'jetski_main', 'workbench', 'antigravity_extension'];
+const RULE_MODULES = ['out_main', 'jetski_main', 'workbench', 'antigravity_extension', 'agy_vscode_extension'];
+
+test('explicit invalid clean samples fail instead of skipping in Node and Python entry points', (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-sample-validation-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const relatives = ['product.json', 'out/main.js', 'out/jetskiAgent/main.js',
+        'out/vs/workbench/workbench.desktop.main.js', 'out/nls.messages.json',
+        'extensions/agy/dist/extension.js', 'extensions/agy/vscode/extension.js'];
+    for (const mode of ['unset', 'missing', 'missing-file', 'wrong-version', 'wrong-commit', 'current-marker', 'foreign-marker']) {
+        const sample = path.join(root, mode);
+        if (!['unset', 'missing'].includes(mode)) {
+            for (const relative of relatives) {
+                const filepath = path.join(sample, relative);
+                fs.mkdirSync(path.dirname(filepath), { recursive: true });
+                fs.writeFileSync(filepath, relative === 'product.json'
+                    ? JSON.stringify({ ideVersion: mode === 'wrong-version' ? '2.5.5' : '2.6.0', commit: mode === 'wrong-commit' ? 'wrong' : TARGET_COMMIT })
+                    : relative.endsWith('.json') ? '[]' : 'void 0;');
+            }
+            if (mode === 'missing-file') fs.unlinkSync(path.join(sample, 'out/nls.messages.json'));
+            if (mode.endsWith('-marker')) fs.appendFileSync(path.join(sample, 'extensions/agy/vscode/extension.js'), `\n${mode === 'current-marker' ? PATCH_MARKER : '/* zh-hans-patched-v0.0.0 */'}`);
+        }
+        const env = {
+            ...process.env,
+            ANTIGRAVITY_SAMPLE_DIR: mode === 'unset' ? '' : sample,
+            ANTIGRAVITY_252_SAMPLE_DIR: '',
+            ANTIGRAVITY_SAMPLE_BACKUP_DIR: root,
+            PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1',
+        };
+        delete env.NODE_TEST_CONTEXT;
+        const node = spawnSync(process.execPath, ['--test',
+            path.join(__dirname, 'test_live_sample_integration.js'),
+            path.join(__dirname, 'test_runtime_flow_contracts.js')], { env, encoding: 'utf8' });
+        const python = spawnSync('python', [path.join(__dirname, 'test_patch_regressions.py'),
+            'PatchRegressionTests.test_mcp_server_error_expression_preserves_runtime_payload'], { env, encoding: 'utf8' });
+        t.diagnostic(`sample gate ${mode}: Node exit=${node.status}, Python exit=${python.status}`);
+        for (const [runtime, result] of [['Node', node], ['Python', python]]) {
+            assert.ifError(result.error);
+            const output = result.stdout + result.stderr;
+            if (mode === 'unset') {
+                assert.equal(result.status, 0, `${runtime} ${mode}: ${output}`);
+                assert.match(output, /skip/i, `${runtime} must disclose missing configuration`);
+            } else {
+                assert.equal(result.status, 1, `${runtime} ${mode}: ${output}`);
+                assert.doesNotMatch(output, /# SKIP|skipped=1/, `${runtime} invalid explicit sample cannot skip`);
+            }
+        }
+    }
+});
 
 function digest(value) {
     return crypto.createHash('sha256').update(value).digest('hex');
@@ -68,24 +115,26 @@ function createFixture(t, options = {}) {
         out_main: 'out/main.js',
         jetski_main: 'out/jetskiAgent/main.js',
         workbench: 'out/vs/workbench/workbench.desktop.main.js',
-        antigravity_extension: 'extensions/antigravity/dist/extension.js',
+        antigravity_extension: 'extensions/agy/dist/extension.js',
+        agy_vscode_extension: 'extensions/agy/vscode/extension.js',
     };
     const original = {
         'out/main.js': 'const label = "Alpha settings";\n',
         'out/jetskiAgent/main.js': 'const label = "Beta quick settings";\n',
         'out/vs/workbench/workbench.desktop.main.js': 'const label = "Gamma workbench";\n',
-        'extensions/antigravity/dist/extension.js': 'const label = "Delta extension";\n',
+        'extensions/agy/dist/extension.js': 'const label = "Delta extension";\n',
+        'extensions/agy/vscode/extension.js': 'const label = "Epsilon vscode extension";\n',
         'out/nls.messages.json': JSON.stringify([
             'Open {0} User Settings',
             'Provide Feedback',
             'Secondary Activity Bar Position',
             'Move Secondary Side Bar Left',
             'Hide Secondary Side Bar',
-            'Send Terminal to Chat',
+            'Editor Settings',
             'Keep me',
         ]),
-        'extensions/antigravity/package.json': JSON.stringify({
-            name: 'antigravity', publisher: 'google',
+        'extensions/agy/package.json': JSON.stringify({
+            name: 'google-antigravity', publisher: 'google',
             contributes: { commands: [{ title: 'Original command' }] },
         }),
     };
@@ -101,7 +150,7 @@ function createFixture(t, options = {}) {
         'untouched/file.js': 'keep-this',
     };
     const product = {
-        ideVersion: options.ideVersion || '2.5.5',
+        ideVersion: options.ideVersion || '2.6.0',
         commit: options.commit || TARGET_COMMIT,
         customSetting: { preserved: true },
     };
@@ -113,11 +162,12 @@ function createFixture(t, options = {}) {
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
     writeJson(path.join(packageDir, 'translations', 'main.i18n.json'), {
         contents: { workbench: { openAntigravitySettings: '打开 {0} 用户设置' } },
     });
-    writeJson(path.join(packageDir, 'translations', 'extensions', 'google.antigravity.i18n.json'), {
+    writeJson(path.join(packageDir, 'translations', 'extensions', 'google.google-antigravity.i18n.json'), {
         contents: { bundle: { 'Original command': '命令标题' } },
     });
     writeJson(activeTranslation, {
@@ -155,8 +205,8 @@ function createFixture(t, options = {}) {
     };
 }
 
-test('inspectInstallation rejects any version or commit outside the 2.5.5 target', (t) => {
-    for (const [ideVersion, commit] of [['2.5.2', TARGET_COMMIT], ['2.5.5', 'wrong']]) {
+test('inspectInstallation rejects any version or commit outside the 2.6.0 target', (t) => {
+    for (const [ideVersion, commit] of [['2.5.5', TARGET_COMMIT], ['2.6.0', 'wrong']]) {
         const fixture = createFixture(t, { ideVersion, commit });
         const result = inspectInstallation(fixture.options);
         assert.equal(result.ok, false);
@@ -177,7 +227,7 @@ test('applyPatch refuses a running IDE before creating backups or writing files'
 test('buildCandidates patches all supported artifacts without touching the installation', (t) => {
     const fixture = createFixture(t);
     const candidates = buildCandidates(fixture.options);
-    assert.equal(candidates.ok, true);
+    assert.equal(candidates.ok, true, candidates.reason);
     assert.match(candidates.files['out/main.js'].toString(), new RegExp(`^${PATCH_MARKER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
     assert.match(candidates.files['out/main.js'].toString(), /"设置"/);
     assert.deepEqual(JSON.parse(candidates.files['out/nls.messages.json'].toString()), [
@@ -186,11 +236,11 @@ test('buildCandidates patches all supported artifacts without touching the insta
         '辅助活动栏位置',
         '将辅助侧栏移到左侧',
         '隐藏辅助侧栏',
-        '将终端内容发送到智能体',
+        '编辑器设置',
         'Keep me',
     ]);
     assert.deepEqual(
-        JSON.parse(candidates.files['extensions/antigravity/package.json'].toString()).contributes.commands,
+        JSON.parse(candidates.files['extensions/agy/package.json'].toString()).contributes.commands,
         [{ title: '命令标题' }],
     );
     assert.equal(fs.readFileSync(path.join(fixture.installDir, 'out/main.js'), 'utf8'), fixture.original['out/main.js']);
@@ -236,6 +286,10 @@ test('buildCandidates translates notification settings in NLS and active languag
     assert.deepEqual(activeLanguagePack.contents[SETTINGS_MODULE], {
         existingKey: '保留设置',
         openAntigravitySettings: '打开 {0} 用户设置',
+        antigravitySettingsError: '打开 Antigravity 设置失败：{0}',
+        openAntigravitySettingsWithId: '使用设置 ID 打开 {0} 设置页面',
+        showBrowserAllowlist: '显示浏览器允许列表',
+        openIssueReporter: '打开问题报告工具',
     });
 });
 
@@ -247,40 +301,40 @@ test('buildCandidates translates media and semantic search seams without alterin
             relative: 'out/main.js',
             expectedRules: [
                 {
-                    source: 'RAr=({errorMessage:e,onDismiss:t})=>p(rie,{title:"Invalid Media",description:e,onDismiss:t})',
-                    target: 'RAr=({errorMessage:e,onDismiss:t})=>p(rie,{title:"无效媒体",description:e,onDismiss:t})',
+                    source: 'Lt&&h(M8e,{title:"Invalid Media",errorMessage:Lt,onDismiss:()=>pt(null)})',
+                    target: 'Lt&&h(M8e,{title:"无效媒体",errorMessage:Lt,onDismiss:()=>pt(null)})',
                 },
                 {
-                    source: 'return p(eie,{status:t,error:r,query:o,prefixOverride:va(t)?"Semantic searching":"Semantic searched",numResults:e.numItemsScored})',
-                    target: 'return p(eie,{status:t,error:r,query:o,prefixOverride:va(t)?"语义搜索中":"已完成语义搜索",numResults:e.numItemsScored})',
+                    source: 'return h(Tq,{status:t,error:n,query:o,prefixOverride:Gr(t)?"Semantic searching":"Semantic searched",numResults:e.numItemsScored})',
+                    target: 'return h(Tq,{status:t,error:n,query:o,prefixOverride:Gr(t)?"语义搜索中":"已完成语义搜索",numResults:e.numItemsScored})',
                 },
             ],
-            dynamic: ['status:t', 'error:r', 'query:o', 'numResults:e.numItemsScored'],
+            dynamic: ['status:t', 'error:n', 'query:o', 'numResults:e.numItemsScored'],
         },
         jetski_main: {
             relative: 'out/jetskiAgent/main.js',
             expectedRules: [
                 {
-                    source: 'Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:"Invalid Media",description:e,onDismiss:t})',
-                    target: 'Ewn=({errorMessage:e,onDismiss:t})=>f(ioe,{title:"无效媒体",description:e,onDismiss:t})',
+                    source: 'xt&&d(mmt,{title:"Invalid Media",errorMessage:xt,onDismiss:()=>Et(null)})',
+                    target: 'xt&&d(mmt,{title:"无效媒体",errorMessage:xt,onDismiss:()=>Et(null)})',
                 },
                 {
-                    source: 'return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?"Semantic searching":"Semantic searched",numResults:e.numItemsScored})',
-                    target: 'return f(qse,{status:t,error:r,query:o,prefixOverride:ti(t)?"语义搜索中":"已完成语义搜索",numResults:e.numItemsScored})',
+                    source: 'return d(Mee,{status:t,error:r,query:s,prefixOverride:Cn(t)?"Semantic searching":"Semantic searched",numResults:e.numItemsScored})',
+                    target: 'return d(Mee,{status:t,error:r,query:s,prefixOverride:Cn(t)?"语义搜索中":"已完成语义搜索",numResults:e.numItemsScored})',
                 },
             ],
-            dynamic: ['status:t', 'error:r', 'query:o', 'numResults:e.numItemsScored'],
+            dynamic: ['status:t', 'error:r', 'query:s', 'numResults:e.numItemsScored'],
         },
         workbench: {
             relative: 'out/vs/workbench/workbench.desktop.main.js',
             expectedRules: [
                 {
-                    source: 'rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:"Invalid Media",description:t,onDismiss:e})',
-                    target: 'rca=({errorMessage:t,onDismiss:e})=>E(_ve,{title:"无效媒体",description:t,onDismiss:e})',
+                    source: 'We&&v(ZSn,{title:"Invalid Media",errorMessage:We,onDismiss:()=>$e(null)})',
+                    target: 'We&&v(ZSn,{title:"无效媒体",errorMessage:We,onDismiss:()=>$e(null)})',
                 },
                 {
-                    source: 'return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?"Semantic searching":"Semantic searched",numResults:t.numItemsScored})',
-                    target: 'return E($mt,{status:e,error:i,query:a,prefixOverride:El(e)?"语义搜索中":"已完成语义搜索",numResults:t.numItemsScored})',
+                    source: 'return v(pdt,{status:e,error:i,query:a,prefixOverride:To(e)?"Semantic searching":"Semantic searched",numResults:t.numItemsScored})',
+                    target: 'return v(pdt,{status:e,error:i,query:a,prefixOverride:To(e)?"语义搜索中":"已完成语义搜索",numResults:t.numItemsScored})',
                 },
             ],
             dynamic: ['status:e', 'error:i', 'query:a', 'numResults:t.numItemsScored'],
@@ -297,6 +351,7 @@ test('buildCandidates translates media and semantic search seams without alterin
     writeRuleSet(fixture.packageDir, {
         ...Object.fromEntries(Object.entries(seams).map(([module, seam]) => [module, seam.rules])),
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
 
     for (const seam of Object.values(seams)) {
@@ -333,6 +388,7 @@ test('buildCandidates fails closed when any exact translation rule is missing', 
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
     const result = buildCandidates(fixture.options);
     assert.equal(result.ok, false);
@@ -350,6 +406,7 @@ test('buildCandidates does not count a shared target as raw source coverage', (t
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
 
     const result = buildCandidates(fixture.options);
@@ -365,13 +422,13 @@ test('buildCandidates does not count a shared target as raw source coverage', (t
 
 test('buildCandidates fails closed when the required extension manifest or translated source drifts', (t) => {
     const missingManifest = createFixture(t);
-    fs.rmSync(path.join(missingManifest.installDir, 'extensions', 'antigravity', 'package.json'), { force: true });
+    fs.rmSync(path.join(missingManifest.installDir, 'extensions', 'agy', 'package.json'), { force: true });
     const absent = buildCandidates(missingManifest.options);
     assert.equal(absent.ok, false);
     assert.match(absent.reason, /required extension manifest/i);
 
     const missingSource = createFixture(t);
-    writeJson(path.join(missingSource.packageDir, 'translations', 'extensions', 'google.antigravity.i18n.json'), {
+    writeJson(path.join(missingSource.packageDir, 'translations', 'extensions', 'google.google-antigravity.i18n.json'), {
         contents: { bundle: { 'Source no longer in manifest': '漂移文本' } },
     });
     const drifted = buildCandidates(missingSource.options);
@@ -389,6 +446,7 @@ test('indexed rule loader preserves shard order and rejects invalid package layo
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     }, {
         shards: {
             out_main: [
@@ -409,6 +467,7 @@ test('indexed rule loader preserves shard order and rejects invalid package layo
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
     assert.deepEqual(validateRuleDocument(loaded.rules), []);
     assert.deepEqual(loaded.locations.out_main, [
@@ -501,7 +560,7 @@ test('applyPatch rejects malformed indexed rule sets before writing or creating 
         const tracked = [
             ...Object.values(fixture.files),
             'out/nls.messages.json',
-            'extensions/antigravity/package.json',
+            'extensions/agy/package.json',
             'product.json',
         ];
         const before = Object.fromEntries(tracked.map(relative => [
@@ -534,6 +593,7 @@ test('buildCandidates uses the longest source first without cascading replacemen
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
     fs.writeFileSync(
         path.join(fixture.installDir, fixture.files.out_main),
@@ -559,6 +619,7 @@ test('buildCandidates counts nested sources from raw input while preserving long
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
     fs.writeFileSync(path.join(fixture.installDir, fixture.files.out_main), 'const label = "Alpha settings";\n');
 
@@ -574,9 +635,9 @@ test('applyPatch creates a version-bound external backup manifest', (t) => {
     assert.equal(result.ok, true);
     assert.equal(path.relative(fixture.installDir, result.manifestPath).startsWith('..'), true);
     const manifest = JSON.parse(fs.readFileSync(result.manifestPath, 'utf8'));
-    assert.equal(manifest.ideVersion, '2.5.5');
+    assert.equal(manifest.ideVersion, '2.6.0');
     assert.equal(manifest.commit, TARGET_COMMIT);
-    assert.equal(manifest.patchVersion, '2.5.5.1');
+    assert.equal(manifest.patchVersion, '2.6.0.1');
     assert.equal(manifest.files['out/main.js'].originalSha256, digest(fixture.original['out/main.js']));
 });
 
@@ -627,6 +688,7 @@ test('applyPatch validates candidate syntax and marker uniqueness before any bac
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
     const refusedMarker = applyPatch(duplicateMarker.options);
     assert.equal(refusedMarker.ok, false);
@@ -637,7 +699,7 @@ test('applyPatch validates candidate syntax and marker uniqueness before any bac
 test('applyPatch is byte-idempotent on a second run', (t) => {
     const fixture = createFixture(t);
     assert.equal(applyPatch(fixture.options).ok, true);
-    const tracked = [...Object.values(fixture.files), 'out/nls.messages.json', 'extensions/antigravity/package.json', 'product.json'];
+    const tracked = [...Object.values(fixture.files), 'out/nls.messages.json', 'extensions/agy/package.json', 'product.json'];
     const afterFirst = Object.fromEntries(tracked.map(relative => [relative, fs.readFileSync(path.join(fixture.installDir, relative))]));
     const second = applyPatch(fixture.options);
     assert.equal(second.ok, true);
@@ -671,7 +733,7 @@ test('applyPatch rejects foreign or partial markers and a patched state without 
 
 test('applyPatch validates an existing manifest before reusing backups or returning idempotently', (t) => {
     for (const mutate of [
-        manifest => { manifest.patchVersion = '2.5.5.0'; },
+        manifest => { manifest.patchVersion = '2.6.0.0'; },
         manifest => { manifest.schemaVersion = 99; },
         manifest => { manifest.files['out/main.js'].target = path.join(os.tmpdir(), 'outside.js'); },
         manifest => { manifest.files['out/main.js'].patchedSha256 = 'wrong'; },
@@ -728,6 +790,10 @@ test('applyPatch overlays active language-pack contents and revert restores them
     assert.deepEqual(patched.contents[SETTINGS_MODULE], {
         existingKey: '保留设置',
         openAntigravitySettings: '打开 {0} 用户设置',
+        antigravitySettingsError: '打开 Antigravity 设置失败：{0}',
+        openAntigravitySettingsWithId: '使用设置 ID 打开 {0} 设置页面',
+        showBrowserAllowlist: '显示浏览器允许列表',
+        openIssueReporter: '打开问题报告工具',
     });
     assert.deepEqual(
         patched.contents['vs/workbench/browser/actions/helpActions'],
@@ -975,7 +1041,7 @@ test('macOS command wrappers use the bundled Electron runtime and propagate fail
 test('package metadata is script-only and legacy delivery entrypoints are removed', () => {
     const repoRoot = path.resolve(__dirname, '..');
     const metadata = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-    assert.equal(metadata.version, '2.5.5');
+    assert.equal(metadata.version, '2.6.0');
     assert.equal(metadata.private, true);
     for (const key of ['engines', 'main', 'activationEvents', 'contributes', 'localizations']) {
         assert.equal(Object.hasOwn(metadata, key), false, key);
@@ -995,7 +1061,7 @@ test('patch_rules dictionary maps support both singular and plural forms', () =>
     // Verify key pairs are present in dictionary mappings
     assert.ok(outRulesStr.includes('Accounts') && outRulesStr.includes('Account'));
     assert.ok(outRulesStr.includes('Tabs') && outRulesStr.includes('Tab'));
-    assert.ok(outRulesStr.includes('Editors') && outRulesStr.includes('Editor'));
+    assert.ok(outRulesStr.includes('Editor'));
     assert.ok(workbenchRulesStr.includes('Accounts') && workbenchRulesStr.includes('Account'));
     assert.ok(workbenchRulesStr.includes('Tabs') && workbenchRulesStr.includes('Tab'));
     assert.ok(workbenchRulesStr.includes('Editors') && workbenchRulesStr.includes('Editor'));
@@ -1025,10 +1091,8 @@ test('patch_rules includes interactive cards, shortcuts and artifact names', () 
         && target.includes('textContent="打开智能体"')));
     assert.ok(rules.workbench.some(([source, target]) => source.includes('title:{value:"Agent"')
         && target.includes('title:{value:"智能体"')));
-    assert.ok(rules.workbench.some(([source, target]) => source.includes('children:"Agent"')
-        && target.includes('children:"智能体"')));
-    assert.ok(rules.workbench.some(([source, target]) => source.includes('F=bra(d,"Agent")')
-        && target.includes('F=bra(d,"智能体")')));
+    assert.ok(rules.workbench.some(([source, target]) => source.includes('lzo(d,"Agent")')
+        && target.includes('lzo(d,"智能体")')));
     assert.ok(rules.workbench.some(([source, target]) => source.includes('$setEntry(e,i,n,r,s')
         && target.includes('Antigravity - 设置')));
 
@@ -1069,6 +1133,7 @@ test('applyPatch seamlessly upgrades and overwrites previously patched installat
         jetski_main: [['"Beta quick settings"', '"快速设置"']],
         workbench: [['"Gamma workbench"', '"工作台"']],
         antigravity_extension: [['"Delta extension"', '"扩展"']],
+        agy_vscode_extension: [['"Epsilon vscode extension"', '"子扩展"']],
     });
 
     // 3. Re-run applyPatch directly on the patched IDE (upgrade)
@@ -1136,7 +1201,8 @@ test('rule audit CLI reports source occurrences, zero matches, and multi matches
         out_main: ['out/main.js', 'Alpha Repeat Repeat'],
         jetski_main: ['out/jetskiAgent/main.js', 'Beta'],
         workbench: ['out/vs/workbench/workbench.desktop.main.js', 'Gamma'],
-        antigravity_extension: ['extensions/antigravity/dist/extension.js', 'Delta'],
+        antigravity_extension: ['extensions/agy/dist/extension.js', 'Delta'],
+            agy_vscode_extension: ['extensions/agy/vscode/extension.js', 'Epsilon'],
     };
     for (const [relative, content] of Object.values(moduleFiles)) {
         const filepath = path.join(sampleDir, relative);
@@ -1148,6 +1214,7 @@ test('rule audit CLI reports source occurrences, zero matches, and multi matches
         jetski_main: [['Beta', '乙']],
         workbench: [['Gamma', '丙']],
         antigravity_extension: [['Delta', '丁']],
+            agy_vscode_extension: [['Epsilon', '戊']],
     };
     writeJson(rulesPath, rules);
     const script = path.resolve(__dirname, '..', 'scripts', 'audit_patch_rules.js');
@@ -1217,4 +1284,33 @@ test('applyPatch and revertPatch report progress and CLI outputs detailed stage 
     assert.equal(revertResult.ok, true);
     assert.ok(revertProgress.some(e => e.stage === 'restore'));
     assert.ok(revertProgress.some(e => e.stage === 'clean'));
+});
+
+test('native bundle paths match loader paths and the hub source has an explicit HTTP sample path', () => {
+    const { BUNDLE_PATHS } = require('../patch_core');
+    const { MODULE_PATHS } = require('../rules_loader');
+    const { agy_hub_web, ...nativePaths } = MODULE_PATHS;
+    assert.deepEqual(BUNDLE_PATHS, nativePaths);
+    assert.equal(agy_hub_web, 'agy_hub_web/main.js');
+});
+
+test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign Antigravity product directory', (t) => {
+    // 1. Obsolete layout: has extensions/antigravity instead of extensions/agy
+    const obsolete = createFixture(t);
+    fs.rmSync(path.join(obsolete.installDir, 'extensions', 'agy'), { recursive: true, force: true });
+    const legacyExtDir = path.join(obsolete.installDir, 'extensions', 'antigravity');
+    fs.mkdirSync(path.join(legacyExtDir, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(legacyExtDir, 'dist', 'extension.js'), 'legacy');
+    fs.writeFileSync(path.join(legacyExtDir, 'package.json'), JSON.stringify({ name: 'google-antigravity', publisher: 'google' }));
+    const inspectResult = inspectInstallation(obsolete.options);
+    assert.equal(inspectResult.ok, false);
+    assert.match(inspectResult.reason, /missing installation files/i);
+
+    // 2. Foreign product: product.json is missing or not 2.6.0
+    const foreign = createFixture(t);
+    fs.writeFileSync(path.join(foreign.installDir, 'product.json'), JSON.stringify({ name: 'AntigravityNonIDE', version: '1.0.0' }));
+    const foreignResult = inspectInstallation(foreign.options);
+    assert.equal(foreignResult.ok, false);
+    assert.match(foreignResult.reason, /unsupported IDE version/i);
+    assert.equal(fs.existsSync(foreign.backupRoot), false);
 });

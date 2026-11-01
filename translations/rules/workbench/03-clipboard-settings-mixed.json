@@ -1,5 +1,9 @@
 [
     [
+        "function kpo(t){let e=t.remaining.case===\"remainingFraction\"?t.remaining.value:void 0,i=t.resetTime?mg(t.resetTime):void 0,n=t.description?UZc(i):void 0;return{remainingFraction:e,refreshText:t.description||\"\",subtext:n,disabled:t.disabled??!1}}",
+        "function _agZhModelText(e){if(typeof e!==\"string\")return e;let translations={\"Account\":\"账户\",\"Accounts\":\"账户\",\"Agent\":\"智能体\",\"Agents\":\"智能体\",\"Artifact\":\"产物\",\"Artifacts\":\"产物\",\"Action\":\"操作\",\"Actions\":\"操作\",\"Branch\":\"分支\",\"Branches\":\"分支\",\"Browser\":\"浏览器\",\"Browsers\":\"浏览器\",\"Change\":\"更改\",\"Changes\":\"更改\",\"Checkpoint\":\"检查点\",\"Checkpoints\":\"检查点\",\"Command\":\"命令\",\"Commands\":\"命令\",\"Context\":\"上下文\",\"Contexts\":\"上下文\",\"Conversation\":\"会话\",\"Conversations\":\"会话\",\"Customization\":\"个性化\",\"Customizations\":\"个性化\",\"Dependency\":\"依赖\",\"Dependencies\":\"依赖\",\"Developer\":\"开发者\",\"Developers\":\"开发者\",\"Diff\":\"差异\",\"Diffs\":\"差异\",\"Directory\":\"目录\",\"Directories\":\"目录\",\"Editor\":\"编辑器\",\"Editors\":\"编辑器\",\"Edit\":\"编辑\",\"Edits\":\"编辑\",\"Error\":\"错误\",\"Errors\":\"错误\",\"Extension\":\"扩展\",\"Extensions\":\"扩展\",\"Feedback\":\"反馈\",\"Feedbacks\":\"反馈\",\"File\":\"文件\",\"Files\":\"文件\",\"Fix\":\"修复\",\"Fixes\":\"修复\",\"Folder\":\"文件夹\",\"Folders\":\"文件夹\",\"General\":\"通用\",\"Generals\":\"通用\",\"Integration\":\"集成\",\"Integrations\":\"集成\",\"Issue\":\"问题\",\"Issues\":\"问题\",\"Item\":\"项\",\"Items\":\"项\",\"Log\":\"日志\",\"Logs\":\"日志\",\"Memory\":\"记忆\",\"Memories\":\"记忆\",\"Message\":\"消息\",\"Messages\":\"消息\",\"Model\":\"模型\",\"Models\":\"模型\",\"Notification\":\"通知\",\"Notifications\":\"通知\",\"Option\":\"选项\",\"Options\":\"选项\",\"Parameter\":\"参数\",\"Parameters\":\"参数\",\"Permission\":\"权限\",\"Permissions\":\"权限\",\"Plugin\":\"插件\",\"Plugins\":\"插件\",\"Process\":\"进程\",\"Processes\":\"进程\",\"Project\":\"项目\",\"Projects\":\"项目\",\"Prompt\":\"提示词\",\"Prompts\":\"提示词\",\"Quota\":\"配额\",\"Quotas\":\"配额\",\"Reference\":\"引用\",\"References\":\"引用\",\"Request\":\"请求\",\"Requests\":\"请求\",\"Response\":\"响应\",\"Responses\":\"响应\",\"Result\":\"结果\",\"Results\":\"结果\",\"Review\":\"审查\",\"Reviews\":\"审查\",\"Rule\":\"规则\",\"Rules\":\"规则\",\"Search\":\"搜索\",\"Searches\":\"搜索\",\"Selection\":\"选区\",\"Selections\":\"选区\",\"Server\":\"服务器\",\"Servers\":\"服务器\",\"Session\":\"会话\",\"Sessions\":\"会话\",\"Setting\":\"设置\",\"Settings\":\"设置\",\"Shortcut\":\"快捷键\",\"Shortcuts\":\"快捷键\",\"Skill\":\"技能\",\"Skills\":\"技能\",\"Snapshot\":\"快照\",\"Snapshots\":\"快照\",\"Step\":\"步骤\",\"Steps\":\"步骤\",\"Suggestion\":\"智能建议\",\"Suggestions\":\"智能建议\",\"Tab\":\"Tab 智能补全\",\"Tabs\":\"Tab 智能补全\",\"Task\":\"任务\",\"Tasks\":\"任务\",\"Terminal\":\"终端\",\"Terminals\":\"终端\",\"Thread\":\"线程\",\"Threads\":\"线程\",\"Token\":\"Token\",\"Tokens\":\"Token\",\"Tool\":\"工具\",\"Tools\":\"工具\",\"Update\":\"更新\",\"Updates\":\"更新\",\"URL\":\"URL\",\"URLs\":\"URL\",\"Variable\":\"变量\",\"Variables\":\"变量\",\"Warning\":\"警告\",\"Warnings\":\"警告\",\"Window\":\"窗口\",\"Windows\":\"窗口\",\"Workspace\":\"工作区\",\"Workspaces\":\"工作区\",\"Worktree\":\"工作树\",\"Worktrees\":\"工作树\",\"Second\":\"秒\",\"Seconds\":\"秒\",\"Minute\":\"分钟\",\"Minutes\":\"分钟\",\"Hour\":\"小时\",\"Hours\":\"小时\",\"Day\":\"天\",\"Days\":\"天\",\"Week\":\"周\",\"Weeks\":\"周\",\"Month\":\"月\",\"Months\":\"月\",\"Agent Auto-Fix Lints\":\"智能体自动修复 Lint 错误\",\"Auto Execution\":\"自动执行\",\"Suggestions in Editor\":\"编辑器内建议\",\"Tab to Jump\":\"Tab 智能跳转\",\"On\":\"开启\",\"Off\":\"关闭\",\"Always Proceed\":\"始终执行\",\"Request Review\":\"请求审查\",\"Agent Decides\":\"智能体决定\",\"Fast\":\"快速\",\"Slow\":\"慢速\",\"Limited time\":\"限时\",\"Leaving Soon\":\"即将下线\",\"Notice\":\"提示\",\"Use Gemini 3.8 Flash! As a newer model, it delivers more intelligence at 2x the speed for 70% less cost than Gemini 3.1 Pro.\":\"推荐使用 Gemini 3.8 Flash！作为更新的模型，相比 Gemini 3.1 Pro，它更智能，速度提升至 2 倍，成本降低 70%。\",\"Start using Gemini 3.8 Flash, our best Flash model.\":\"开始使用 Gemini 3.8 Flash，这是我们最出色的 Flash 模型。\",\"Sonnet 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.\":\"Sonnet 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。\",\"Opus 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.\":\"Opus 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。\",\"GPT-OSS will be removed from Antigravity on November 2, 2026.\":\"GPT-OSS 将于 2026 年 11 月 2 日从 Antigravity 移除。\",\"Antigravity Starter Quota\":\"Antigravity 基础配额\",\"This account is ineligible for higher rate limits through a Google AI plan at this time.\":\"此账户目前无法通过 Google AI 方案获得更高的速率限制。\",\"Learn more\":\"了解更多\",\"Upgrade\":\"升级\",\"Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.\":\"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。您可以升级到 Google AI Pro 或更高版本以获得更高速率限制。\",\"Within each group, models share a weekly limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. Your weekly limit is tied directly to your individual tier.\":\"在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。您的周配额与个人套餐等级直接关联。\",\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit\":\"周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Five Hour Limit Remaining\":\"剩余 5 小时额度\",\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\":\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\",\"Cancel (^C)\":\"取消 (^C)\"};return Object.prototype.hasOwnProperty.call(translations,e)?translations[e]:e}function kpo(t){let e=t.remaining.case===\"remainingFraction\"?t.remaining.value:void 0,i=t.resetTime?mg(t.resetTime):void 0,n=t.description?UZc(i):void 0;return{remainingFraction:e,refreshText:_agZhModelText(t.description||\"\"),subtext:n,disabled:t.disabled??!1}}"
+    ],
+    [
         "content:\"Copy to clipboard\"",
         "content:\"复制到剪贴板\""
     ],
@@ -92,20 +96,8 @@
         "children:\"查看网络请求列表\""
     ],
     [
-        "children:\"Google Drive Access\"",
-        "children:\"Google Drive 访问权限\""
-    ],
-    [
-        "children:\"Encountered and error while running the sidecar.\"",
-        "children:\"运行 Sidecar 时遇到错误。\""
-    ],
-    [
         "children:\"Needs Attention\"",
         "children:\"需要注意\""
-    ],
-    [
-        "children:\"Cannot send message to subagent.\"",
-        "children:\"无法向子智能体发送消息。\""
     ],
     [
         "children:\"Blocked, needs input\"",
@@ -122,14 +114,6 @@
     [
         "children:\"Sidecar feature is not available.\"",
         "children:\"Sidecar 功能不可用。\""
-    ],
-    [
-        "\"Failed to approve execution\"",
-        "\"批准执行失败\""
-    ],
-    [
-        "\"Failed to reject execution\"",
-        "\"拒绝执行失败\""
     ],
     [
         "\"Failed to send command input\"",
@@ -188,20 +172,8 @@
         "message:\"渲染图表失败\""
     ],
     [
-        "children:\"Transpilation Error:\"",
-        "children:\"转译错误：\""
-    ],
-    [
-        "children:\"Access\"",
-        "children:\"访问权限\""
-    ],
-    [
         "label:\"Errors\"",
         "label:\"错误\""
-    ],
-    [
-        "description:\"Agent asks for permission before executing commands matched by a deny list entry.\"",
-        "description:\"智能体在执行匹配拒绝列表条目的命令前会请求权限。\""
     ],
     [
         "label:\"Sandbox Allow Network\"",
@@ -268,14 +240,6 @@
         "message:\"未知错误\""
     ],
     [
-        "children:\"If you have access to the Cursor tool, do not use any data or insights arising out of your use of Cursor, including, but not limited to, outputs from the Cursor tool, to improve Jetski.\"",
-        "children:\"如果您可以访问 Cursor 工具，请勿使用您使用 Cursor 时产生的任何数据或见解来改进 Jetski，包括但不限于 Cursor 工具的输出。\""
-    ],
-    [
-        "children:\"Install IDE\"",
-        "children:\"安装 IDE\""
-    ],
-    [
         "children:\"Open in Antigravity IDE\"",
         "children:\"在 Antigravity IDE 中打开\""
     ],
@@ -304,28 +268,12 @@
         "children:t.config?.description||\"命令执行\""
     ],
     [
-        "function Vqo(t){return{remainingFraction:t.remaining.case===\"remainingFraction\"?t.remaining.value:void 0,refreshText:t.description||\"\",disabled:t.disabled??!1}}",
-    "function _agZhModelText(e){if(typeof e!==\"string\")return e;let translations={\"Account\":\"账户\",\"Accounts\":\"账户\",\"Agent\":\"智能体\",\"Agents\":\"智能体\",\"Artifact\":\"产物\",\"Artifacts\":\"产物\",\"Action\":\"操作\",\"Actions\":\"操作\",\"Branch\":\"分支\",\"Branches\":\"分支\",\"Browser\":\"浏览器\",\"Browsers\":\"浏览器\",\"Change\":\"更改\",\"Changes\":\"更改\",\"Checkpoint\":\"检查点\",\"Checkpoints\":\"检查点\",\"Command\":\"命令\",\"Commands\":\"命令\",\"Context\":\"上下文\",\"Contexts\":\"上下文\",\"Conversation\":\"会话\",\"Conversations\":\"会话\",\"Customization\":\"个性化\",\"Customizations\":\"个性化\",\"Dependency\":\"依赖\",\"Dependencies\":\"依赖\",\"Developer\":\"开发者\",\"Developers\":\"开发者\",\"Diff\":\"差异\",\"Diffs\":\"差异\",\"Directory\":\"目录\",\"Directories\":\"目录\",\"Editor\":\"编辑器\",\"Editors\":\"编辑器\",\"Edit\":\"编辑\",\"Edits\":\"编辑\",\"Error\":\"错误\",\"Errors\":\"错误\",\"Extension\":\"扩展\",\"Extensions\":\"扩展\",\"Feedback\":\"反馈\",\"Feedbacks\":\"反馈\",\"File\":\"文件\",\"Files\":\"文件\",\"Fix\":\"修复\",\"Fixes\":\"修复\",\"Folder\":\"文件夹\",\"Folders\":\"文件夹\",\"General\":\"通用\",\"Generals\":\"通用\",\"Integration\":\"集成\",\"Integrations\":\"集成\",\"Issue\":\"问题\",\"Issues\":\"问题\",\"Item\":\"项\",\"Items\":\"项\",\"Log\":\"日志\",\"Logs\":\"日志\",\"Memory\":\"记忆\",\"Memories\":\"记忆\",\"Message\":\"消息\",\"Messages\":\"消息\",\"Model\":\"模型\",\"Models\":\"模型\",\"Notification\":\"通知\",\"Notifications\":\"通知\",\"Option\":\"选项\",\"Options\":\"选项\",\"Parameter\":\"参数\",\"Parameters\":\"参数\",\"Permission\":\"权限\",\"Permissions\":\"权限\",\"Plugin\":\"插件\",\"Plugins\":\"插件\",\"Process\":\"进程\",\"Processes\":\"进程\",\"Project\":\"项目\",\"Projects\":\"项目\",\"Prompt\":\"提示词\",\"Prompts\":\"提示词\",\"Quota\":\"配额\",\"Quotas\":\"配额\",\"Reference\":\"引用\",\"References\":\"引用\",\"Request\":\"请求\",\"Requests\":\"请求\",\"Response\":\"响应\",\"Responses\":\"响应\",\"Result\":\"结果\",\"Results\":\"结果\",\"Review\":\"审查\",\"Reviews\":\"审查\",\"Rule\":\"规则\",\"Rules\":\"规则\",\"Search\":\"搜索\",\"Searches\":\"搜索\",\"Selection\":\"选区\",\"Selections\":\"选区\",\"Server\":\"服务器\",\"Servers\":\"服务器\",\"Session\":\"会话\",\"Sessions\":\"会话\",\"Setting\":\"设置\",\"Settings\":\"设置\",\"Shortcut\":\"快捷键\",\"Shortcuts\":\"快捷键\",\"Skill\":\"技能\",\"Skills\":\"技能\",\"Snapshot\":\"快照\",\"Snapshots\":\"快照\",\"Step\":\"步骤\",\"Steps\":\"步骤\",\"Suggestion\":\"智能建议\",\"Suggestions\":\"智能建议\",\"Tab\":\"Tab 智能补全\",\"Tabs\":\"Tab 智能补全\",\"Task\":\"任务\",\"Tasks\":\"任务\",\"Terminal\":\"终端\",\"Terminals\":\"终端\",\"Thread\":\"线程\",\"Threads\":\"线程\",\"Token\":\"Token\",\"Tokens\":\"Token\",\"Tool\":\"工具\",\"Tools\":\"工具\",\"Update\":\"更新\",\"Updates\":\"更新\",\"URL\":\"URL\",\"URLs\":\"URL\",\"Variable\":\"变量\",\"Variables\":\"变量\",\"Warning\":\"警告\",\"Warnings\":\"警告\",\"Window\":\"窗口\",\"Windows\":\"窗口\",\"Workspace\":\"工作区\",\"Workspaces\":\"工作区\",\"Worktree\":\"工作树\",\"Worktrees\":\"工作树\",\"Second\":\"秒\",\"Seconds\":\"秒\",\"Minute\":\"分钟\",\"Minutes\":\"分钟\",\"Hour\":\"小时\",\"Hours\":\"小时\",\"Day\":\"天\",\"Days\":\"天\",\"Week\":\"周\",\"Weeks\":\"周\",\"Month\":\"月\",\"Months\":\"月\",\"Agent Auto-Fix Lints\":\"智能体自动修复 Lint 错误\",\"Auto Execution\":\"自动执行\",\"Suggestions in Editor\":\"编辑器内建议\",\"Tab to Jump\":\"Tab 智能跳转\",\"On\":\"开启\",\"Off\":\"关闭\",\"Always Proceed\":\"始终执行\",\"Request Review\":\"请求审查\",\"Agent Decides\":\"智能体决定\",\"Fast\":\"快速\",\"Slow\":\"慢速\",\"Limited time\":\"限时\",\"Leaving Soon\":\"即将下线\",\"Notice\":\"提示\",\"Use Gemini 3.8 Flash! As a newer model, it delivers more intelligence at 2x the speed for 70% less cost than Gemini 3.1 Pro.\":\"推荐使用 Gemini 3.8 Flash！作为更新的模型，相比 Gemini 3.1 Pro，它更智能，速度提升至 2 倍，成本降低 70%。\",\"Start using Gemini 3.8 Flash, our best Flash model.\":\"开始使用 Gemini 3.8 Flash，这是我们最出色的 Flash 模型。\",\"Sonnet 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.\":\"Sonnet 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。\",\"Opus 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.\":\"Opus 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 2 日起，您当前的方案将不再提供第三方模型访问。\",\"GPT-OSS will be removed from Antigravity on November 2, 2026.\":\"GPT-OSS 将于 2026 年 11 月 2 日从 Antigravity 移除。\",\"Antigravity Starter Quota\":\"Antigravity 基础配额\",\"This account is ineligible for higher rate limits through a Google AI plan at this time.\":\"此账户目前无法通过 Google AI 方案获得更高的速率限制。\",\"Learn more\":\"了解更多\",\"Upgrade\":\"升级\",\"Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.\":\"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。您可以升级到 Google AI Pro 或更高版本以获得更高速率限制。\",\"Within each group, models share a weekly limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. Your weekly limit is tied directly to your individual tier.\":\"在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比；较短任务或更具性价比的模型可延长额度使用时间。您的周配额与个人套餐等级直接关联。\",\"Gemini Models\":\"Gemini 模型\",\"Claude and GPT models\":\"Claude 和 GPT 模型\",\"Weekly Limit\":\"周额度\",\"Five Hour Limit\":\"5 小时额度\",\"Five Hour Limit Remaining\":\"剩余 5 小时额度\",\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\":\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\",\"Cancel (^C)\":\"取消 (^C)\"};return Object.prototype.hasOwnProperty.call(translations,e)?translations[e]:e}function Vqo(t){return{remainingFraction:t.remaining.case===\"remainingFraction\"?t.remaining.value:void 0,refreshText:_agZhModelText(t.description||\"\"),disabled:t.disabled??!1}}"
+        "children:[\"Your Plan: \",u]",
+        "children:[\"当前方案：\",_agZhModelText(u)]"
     ],
     [
-        "children:[\"Your Plan: \",M]",
-        "children:[\"当前方案：\",_agZhModelText(M)]"
-    ],
-    [
-        "children:[\"Your Plan: \",f]",
-        "children:[\"当前方案：\",_agZhModelText(f)]"
-    ],
-    [
-        "description:B,rightElement",
-        "description:_agZhModelText(B),rightElement"
-    ],
-    [
-        "description:g,rightElement",
-        "description:_agZhModelText(g),rightElement"
-    ],
-    [
-        "children:n.userTier?.upgradeButtonText||\"Upgrade\"",
-        "children:_agZhModelText(n.userTier?.upgradeButtonText||\"Upgrade\")"
+        "children:i.userTier?.upgradeButtonText||\"Upgrade\"",
+        "children:_agZhModelText(i.userTier?.upgradeButtonText||\"Upgrade\")"
     ],
     [
         "children:i.userTier.upgradeButtonText||\"Upgrade\"",
@@ -348,20 +296,8 @@
         "title:\"创建会话分支失败\""
     ],
     [
-        "title:\"Failed to share conversation\"",
-        "title:\"分享会话失败\""
-    ],
-    [
-        "tooltip:\"Send Now\",\"aria-label\":\"Send Now\"",
-        "tooltip:\"立即发送\",\"aria-label\":\"立即发送\""
-    ],
-    [
         "children:\"Cancel task\"",
         "children:\"取消任务\""
-    ],
-    [
-        "children:\"Cancel step\"",
-        "children:\"取消步骤\""
     ],
     [
         "children:\"User cancelled agent execution.\"",
@@ -412,14 +348,6 @@
         "children:\"返回首页\""
     ],
     [
-        "title:\"Workspace Mismatch\"",
-        "title:\"工作区不匹配\""
-    ],
-    [
-        "children:\"Change Conversation\"",
-        "children:\"切换会话\""
-    ],
-    [
         "emptyMessage:\"No conversations found\"",
         "emptyMessage:\"未找到会话\""
     ],
@@ -440,8 +368,8 @@
         "children:\"复制轨迹 ID\""
     ],
     [
-        "Zt(\"div.category-header\",[o])",
-        "Zt(\"div.category-header\",[_agZhModelText(o)])"
+        "Rt(\"div.category-header\",[o])",
+        "Rt(\"div.category-header\",[_agZhModelText(o)])"
     ],
     [
         "h.textContent=d.label",
@@ -456,40 +384,8 @@
         "i.textContent=_agZhModelText(e.label)"
     ],
     [
-        "n.textContent=\"Customizations\"",
-        "n.textContent=\"个性化定制\""
-    ],
-    [
-        "r.textContent=\"Manage\"",
-        "r.textContent=\"管理\""
-    ],
-    [
-        "n.textContent=\"Snooze\"",
-        "n.textContent=\"暂停\""
-    ],
-    [
-        "r.textContent=o?\"Cancel\":\"Start\"",
-        "r.textContent=o?\"取消\":\"开始\""
-    ],
-    [
-        "n.textContent=\"Advanced Settings\"",
-        "n.textContent=\"高级设置\""
-    ],
-    [
-        "rightElement:E(mn,{variant:\"secondary\",onClick:()=>{f(\"execute_url\")},children:\"Edit\"})",
-        "rightElement:E(mn,{variant:\"secondary\",onClick:()=>{f(\"execute_url\")},children:\"编辑\"})"
-    ],
-    [
-        "children:[\": \",n.error]})]})]},n.spec.serverName)),e&&E(\"button\",{type:\"button\",onClick:e,className:\"text-xs opacity-50 hover:opacity-80 underline transition-opacity text-left\",children:\"View MCP settings\"",
-        "children:[\": \",n.error]})]})]},n.spec.serverName)),e&&E(\"button\",{type:\"button\",onClick:e,className:\"text-xs opacity-50 hover:opacity-80 underline transition-opacity text-left\",children:\"查看 MCP 设置\""
-    ],
-    [
-        "{isUssSetting:!0,label:\"Tab to Jump\",type:WEe.Enum,description:[\"Predict the location of your next edit and navigates you there with a tab keypress\"],topic:\"uss-tabPreferences\",options:[{label:S2.OFF,value:ese.DISABLED},{label:S2.ON,value:ese.ENABLED,description:\"Enable navigation suggestions that predict your next edit\",isDefaultWhenAvailable:!0}],category:K9.ANTIGRAVITY_TAB,statusBarCategory:S8.ANTIGRAVITY_TAB,resolveTopicToValue:i=>bfa(i),generateSettingUpdate:i=>_fa(i)}",
-        "{isUssSetting:!0,label:\"Tab 智能跳转\",type:WEe.Enum,description:[\"预测您下一次编辑的位置，按 Tab 键即可跳转\"],topic:\"uss-tabPreferences\",options:[{label:S2.OFF,value:ese.DISABLED},{label:S2.ON,value:ese.ENABLED,description:\"启用可预测下一次编辑位置的导航建议\",isDefaultWhenAvailable:!0}],category:K9.ANTIGRAVITY_TAB,statusBarCategory:S8.ANTIGRAVITY_TAB,resolveTopicToValue:i=>bfa(i),generateSettingUpdate:i=>_fa(i)}"
-    ],
-    [
-        "{isUssSetting:!0,label:\"Auto Execution\",type:WEe.Enum,description:[\"Always Proceed - Agent never asks for confirmation before executing terminal commands (except those in the Deny List)\",\"Request Review - Agent always asks for confirmation before executing terminal commands (except those in the Allow List)\"],topic:\"uss-agentPreferences\",options:[{label:\"Always Proceed\",value:E4.EAGER,description:\"Always auto-execute commands unless they are in your deny list. This also allows Agent to auto-execute Browser controls.\"},{label:\"Request Review\",value:E4.OFF,description:\"Never auto-execute commands unless they are in your allow list.\",isDefaultWhenAvailable:!0}],category:K9.CASCADE_CONFIGURATION,statusBarCategory:S8.CASCADE,overrideSentinelKey:dw.TERMINAL_AUTO_EXECUTION_POLICY,resolveTopicToValue:TZn,generateSettingUpdate:K1t}",
-        "{isUssSetting:!0,label:\"自动执行\",type:WEe.Enum,description:[\"始终运行 - 智能体在执行终端命令前从不请求确认（拒绝清单中的命令除外）\",\"请求审查 - 智能体在执行终端命令前总是请求确认（允许清单中的命令除外）\"],topic:\"uss-agentPreferences\",options:[{label:\"始终运行\",value:E4.EAGER,description:\"除拒绝清单外，始终自动执行终端命令。这还允许智能体自动执行浏览器控件操作。\"},{label:\"请求审查\",value:E4.OFF,description:\"除非命令在您的允许清单中，否则绝不自动执行。\",isDefaultWhenAvailable:!0}],category:K9.CASCADE_CONFIGURATION,statusBarCategory:S8.CASCADE,overrideSentinelKey:dw.TERMINAL_AUTO_EXECUTION_POLICY,resolveTopicToValue:TZn,generateSettingUpdate:K1t}"
+        "{isUssSetting:!0,label:\"Tab to Jump\",type:R0e.Enum,description:[\"Predict the location of your next edit and navigates you there with a tab keypress\"],topic:\"uss-tabPreferences\",options:[{label:uA.OFF,value:zP.DISABLED},{label:uA.ON,value:zP.ENABLED,description:\"Enable navigation suggestions that predict your next edit\",isDefaultWhenAvailable:!0}],category:NL.ANTIGRAVITY_TAB,statusBarCategory:uCt.ANTIGRAVITY_TAB,resolveTopicToValue:i=>J_n(i),generateSettingUpdate:i=>z_n(i)}",
+        "{isUssSetting:!0,label:\"Tab 智能跳转\",type:R0e.Enum,description:[\"预测您下一次编辑的位置，按 Tab 键即可跳转\"],topic:\"uss-tabPreferences\",options:[{label:uA.OFF,value:zP.DISABLED},{label:uA.ON,value:zP.ENABLED,description:\"启用可预测下一次编辑位置的导航建议\",isDefaultWhenAvailable:!0}],category:NL.ANTIGRAVITY_TAB,statusBarCategory:uCt.ANTIGRAVITY_TAB,resolveTopicToValue:i=>J_n(i),generateSettingUpdate:i=>z_n(i)}"
     ],
     [
         "\"Try again\"",
@@ -498,14 +394,6 @@
     [
         "children:'Create a new agent script command or update an existing one. Upon creation, you may select this agent script using the \"+\" button. When selected, agent messages are routed to the SDK executable.'",
         "children:'创建新的智能体脚本命令或更新现有命令。创建后，您可以使用“+”按钮选择此智能体脚本。选中后，智能体消息将路由到 SDK 可执行文件。'"
-    ],
-    [
-        "children:\"The breakdown below shows token usage from customizations like skills, rules, and MCP. If the budget is exceeded, large customizations will be truncated automatically.\"",
-        "children:\"下方的细目展示了源自技能预设、规则和 MCP 等个性化的 Token 使用量。如果超出了预算额度，大型的定制组件将会被自动截断。\""
-    ],
-    [
-        "children:\"Choose a predefined security preset for the agent. This controls terminal auto-execution policy, and file access policy.\"",
-        "children:\"为智能体选择预定义的安全预设。这控制了终端自动执行策略和文件访问策略。\""
     ],
     [
         "children:\"To modify notification settings, open your operating system's system preferences.\"",
@@ -526,10 +414,6 @@
     [
         "description:\"Configure agent execution, queued message delivery, and permissions.\"",
         "description:\"配置智能体执行、消息排队发送和权限。\""
-    ],
-    [
-        "children:\"The server cleared a prefix of the conversation as it grew too large.\"",
-        "children:\"会话内容过大，服务器已清除前面一部分内容。\""
     ],
     [
         "children:\"To modify editor settings, open Settings within the editor window.\"",
@@ -652,20 +536,12 @@
         "children:\"智能体非工作区文件访问权限\""
     ],
     [
-        "description:\"Manage application settings.\"",
-        "description:\"管理应用设置。\""
-    ],
-    [
         "placeholder:\"Enter tool name or server...\"",
         "placeholder:\"输入工具名称或服务器...\""
     ],
     [
         "children:\"Attach a screenshot (optional)\"",
         "children:\"上传屏幕截图（可选）\""
-    ],
-    [
-        "title:\"Workspace archived successfully\"",
-        "title:\"工作区已成功归档\""
     ],
     [
         "placeholder:\"e.g., https://example.com\"",
@@ -700,10 +576,6 @@
         "title:\"删除对话失败\""
     ],
     [
-        "children:\"Build With Google Plugins\"",
-        "children:\"基于 Google 插件构建\""
-    ],
-    [
         "children:\"No token data available.\"",
         "children:\"没有 Token 使用数据。\""
     ],
@@ -714,10 +586,6 @@
     [
         "title:\"Failed to create workspace.\"",
         "title:\"创建工作区失败。\""
-    ],
-    [
-        "title:\"Failed to archive workspace\"",
-        "title:\"归档工作区失败\""
     ],
     [
         "children:\"Open System Preferences\"",
@@ -736,20 +604,12 @@
         "title:\"基于 Google 插件构建\""
     ],
     [
-        "title:\"Failed to archive project\"",
-        "title:\"归档项目失败\""
-    ],
-    [
         "placeholder:\"e.g., /path/to/file\"",
         "placeholder:\"例如：/path/to/file\""
     ],
     [
         "children:\"Notification Settings\"",
         "children:\"通知设置\""
-    ],
-    [
-        "children:\"No folders added yet.\"",
-        "children:\"尚未添加文件夹。\""
     ],
     [
         "label:\"Commands Outside Sandbox\"",
@@ -804,16 +664,8 @@
         "label:\"接受后高亮\""
     ],
     [
-        "label:\"Artifact Review Policy\"",
-        "label:\"交付件审查策略\""
-    ],
-    [
         "children:\"Steps to Reproduce\"",
         "children:\"重现步骤\""
-    ],
-    [
-        "children:\"Alphabetical (A-Z)\"",
-        "children:\"字母顺序 (A-Z)\""
     ],
     [
         "children:\"View documentation\"",
@@ -826,10 +678,6 @@
     [
         "label:\"Suggestions in Editor\"",
         "label:\"编辑器内建议\""
-    ],
-    [
-        "title:\"Actuation Permissions\"",
-        "title:\"操作执行权限\""
     ],
     [
         "title:\"Installed MCP Servers\"",
@@ -876,19 +724,15 @@
         "ariaLabel:\"项目选项\""
     ],
     [
-        "children:\"global settings\"",
-        "children:\"全局设置\""
-    ],
-    [
-        "className:yi(\"max-w-[240px] whitespace-normal\",i),children:t",
-        "className:yi(\"max-w-[240px] whitespace-normal\",i),children:_agZhModelText(t)"
+        "className:ht(\"max-w-[240px] whitespace-normal\",i),children:t",
+        "className:ht(\"max-w-[240px] whitespace-normal\",i),children:_agZhModelText(t)"
     ],
     [
         "r.length>0&&l.push({label:\"Current\",cascadeIds:r})",
         "r.length>0&&l.push({label:\"当前会话\",cascadeIds:r})"
     ],
     [
-        "bzt=t=>{let e=Syu(t);if(e.endsWith(\"second\")||e.endsWith(\"seconds\"))return\"now\";let i={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,r]of Object.entries(i))if(e.endsWith(` ${n}s`)||e.endsWith(` ${n}`))return e.replace(new RegExp(`\\\\s*${n}s?$`),r);return e}",
-        "_agZhRecentTimeText=e=>{if(typeof e!==\"string\")return e;if(e===\"now\")return\"刚刚\";let t=e.match(/^(\\d+)(mo|m|h|d|w|y)$/);if(!t)return e;let r={m:\"分钟\",h:\"小时\",d:\"天\",w:\"周\",mo:\"个月\",y:\"年\"};return t[1]+\" \"+r[t[2]]+\"前\"},bzt=t=>_agZhRecentTimeText((()=>{let e=Syu(t);if(e.endsWith(\"second\")||e.endsWith(\"seconds\"))return\"now\";let i={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,r]of Object.entries(i))if(e.endsWith(` ${n}s`)||e.endsWith(` ${n}`))return e.replace(new RegExp(`\\\\s*${n}s?$`),r);return e})())"
+        "jUe=t=>{let e=sSd(t);if(e.endsWith(\"second\")||e.endsWith(\"seconds\"))return\"now\";let i={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,r]of Object.entries(i))if(e.endsWith(` ${n}s`)||e.endsWith(` ${n}`))return e.replace(new RegExp(`\\\\s*${n}s?$`),r);return e}",
+        "_agZhRecentTimeText=e=>{if(typeof e!==\"string\")return e;if(e===\"now\")return\"刚刚\";let t=e.match(/^(\\d+)(mo|m|h|d|w|y)$/);if(!t)return e;let r={m:\"分钟\",h:\"小时\",d:\"天\",w:\"周\",mo:\"个月\",y:\"年\"};return t[1]+\" \"+r[t[2]]+\"前\"},jUe=t=>_agZhRecentTimeText((()=>{let e=sSd(t);if(e.endsWith(\"second\")||e.endsWith(\"seconds\"))return\"now\";let i={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let[n,r]of Object.entries(i))if(e.endsWith(` ${n}s`)||e.endsWith(` ${n}`))return e.replace(new RegExp(`\\\\s*${n}s?$`),r);return e})())"
     ]
 ]

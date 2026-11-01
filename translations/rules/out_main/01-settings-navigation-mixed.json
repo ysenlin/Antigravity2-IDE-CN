@@ -8,14 +8,6 @@
         "title:\"打开文件夹\""
     ],
     [
-        "tooltip:()=>`Terminal (${r})`",
-        "tooltip:()=>`终端（${r}）`"
-    ],
-    [
-        "n=`Artifacts (${r.length} Files for Conversation)`",
-        "n=`交付件（${r.length} 个对话文件）`"
-    ],
-    [
         "children:\"Review\"",
         "children:\"审查更改\""
     ],
@@ -84,10 +76,6 @@
         "label:\"打开键盘快捷键\""
     ],
     [
-        "label:\"Copy conversation markdown\"",
-        "label:\"复制会话 Markdown\""
-    ],
-    [
         "children:\"Loading...\"",
         "children:\"加载中...\""
     ],
@@ -98,10 +86,6 @@
     [
         "children:\"Projects\"",
         "children:\"项目列表\""
-    ],
-    [
-        "children:\"No items found\"",
-        "children:\"未找到项\""
     ],
     [
         "children:\"No matching results\"",
@@ -120,8 +104,8 @@
         "label:\"确认\""
     ],
     [
-        "children:\"Rename\"",
-        "children:\"重命名\""
+        "children:[\"Rename\",h(\"span\",{className:\"opacity-60 text-xs\",children:\"\\u21B5\"})]})]})",
+        "children:[\"重命名\",h(\"span\",{className:\"opacity-60 text-xs\",children:\"\\u21B5\"})]})]})"
     ],
     [
         "children:\"Try Again\"",
@@ -166,10 +150,6 @@
     [
         "children:\"Accept all\"",
         "children:\"全部接受\""
-    ],
-    [
-        "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
-        "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
     ],
     [
         "children:\"Reject all\"",
@@ -292,16 +272,8 @@
         "\"。我理解我随时可以根据需要通过设置选择退出。\""
     ],
     [
-        "\"Success, Continuing...\"",
-        "\"登录成功，正在跳转...\""
-    ],
-    [
         "children:\"Use Google Cloud project instead\"",
         "children:\"改用 Google Cloud 项目\""
-    ],
-    [
-        "\"Awaiting Authentication...\"",
-        "\"正在等待身份验证...\""
     ],
     [
         "\"Continue with Google\"",
@@ -336,12 +308,12 @@
         "\"请验证您的账号，然后重新登录以继续。更多信息请查看我们的\""
     ],
     [
-        "children:n?o:\"Verify\"",
-        "children:n?o:\"验证\""
+        "children:r?o:\"Verify\"",
+        "children:r?o:\"验证\""
     ],
     [
-        "children:n?\"Continue with different account\":\"Sign in again\"",
-        "children:n?\"使用其他账号继续\":\"重新登录\""
+        "children:r?\"Continue with different account\":\"Sign in again\"",
+        "children:r?\"使用其他账号继续\":\"重新登录\""
     ],
     [
         "children:\"Continue with different account\"",
@@ -350,10 +322,6 @@
     [
         "\"Continue with different account\"",
         "\"使用其他账号继续\""
-    ],
-    [
-        "children:\"Having trouble? Let us know\"",
-        "children:\"遇到问题？告诉我们\""
     ],
     [
         "\"No conversations yet\"",
@@ -408,24 +376,16 @@
         "title:\"命令\""
     ],
     [
-        "children:\"to navigate\"",
-        "children:\"进行导航\""
-    ],
-    [
-        "children:\"to select\"",
-        "children:\"进行选择\""
-    ],
-    [
-        "children:\"Add Folder\"",
-        "children:\"添加文件夹\""
+        "l=s?\"Add Resource\":\"Add Folder\"",
+        "l=s?\"添加资源\":\"添加文件夹\""
     ],
     [
         "children:\"Display Options\"",
         "children:\"显示选项\""
     ],
     [
-        "title:\"Project Settings\"",
-        "title:\"项目设置\""
+        "label:\"Project Settings\",position:\"right\"",
+        "label:\"项目设置\",position:\"right\""
     ],
     [
         "placeholder:\"Search conversations...\"",
@@ -512,8 +472,8 @@
         "label:\"选择模型\""
     ],
     [
-        "children:\"Max Tokens\"",
-        "children:\"最大 Token 数\""
+        "children:\"Max Tokens Until Compaction\"",
+        "children:\"压缩前最大 Token 数\""
     ],
     [
         "label:\"Strict Mode\"",
@@ -542,10 +502,6 @@
     [
         "label:\"Always run\"",
         "label:\"始终运行\""
-    ],
-    [
-        "label:\"Ask every time\"",
-        "label:\"每次都询问\""
     ],
     [
         "label:\"Ask first\"",
@@ -584,10 +540,6 @@
         "label:\"演示模式 (Beta)\""
     ],
     [
-        "description:'When enabled, your UI will be slightly modified to ensure more consistent demos. This is only recommended for demo purposes. In most cases, you can run \"Antigravity: Start Demo Mode\" and \"Antigravity: Stop Demo Mode\" to control this switch and update your ~/.gemini/antigravity data directory.'",
-        "description:'启用后，您的 UI 将进行微调，以确保演示效果的一致性。仅建议用于演示目的。在大多数情况下，您可以运行 \"Antigravity: Start Demo Mode\" 和 \"Antigravity: Stop Demo Mode\" 命令来控制此开关并更新您的数据目录。'"
-    ],
-    [
         "label:\"Purchase Credits\"",
         "label:\"购买额度\""
     ],
@@ -608,12 +560,8 @@
         "title:\"个性化定制\""
     ],
     [
-        "description:\"When enabled, enforces settings that prevent the agent from autonomously running targeted exploits and requires human review for all agent actions. Visit antigravity.google/docs/strict-mode for details.\"",
-        "description:\"启用后，将强制执行相关设置，防止智能体自主运行针对性漏洞利用，并要求对所有操作进行人工审查。访问 antigravity.google/docs/strict-mode 了解详情。\""
-    ],
-    [
-        "description:\"Specifies Agent's behavior when asking for review on artifacts, which are documents it creates to enable a richer conversation experience.\"",
-        "description:\"指定智能体在请求审查交付件时的行为。交付件(Artifact)是智能体为提供更丰富的对话体验而创建的文档。\""
+        "Specifies Agent's behavior when asking for review on artifacts, which are documents it creates to enable a richer conversation experience.\n",
+        "指定智能体在请求审查交付件时的行为。交付件(Artifact)是智能体为提供更丰富的对话体验而创建的文档。\n"
     ],
     [
         "label:\"Terminal Command Auto Execution\"",
@@ -622,10 +570,6 @@
     [
         "writeInLabel:\"No\",writeInPlaceholder:\"(tell the agent what to do instead)\"",
         "writeInLabel:\"否\",writeInPlaceholder:\"（转而告知智能体该怎么做）\""
-    ],
-    [
-        "description:\"When enabled, Agent can use browser tools to open URLs, read web pages, and interact with browser content. This allows the Agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.\"",
-        "description:\"启用后可使用浏览器工具互动网页。提供验证知识途径，但也加大了遭遇外部网站页面挂马和网络越权等各路安全劫持风险口子。\""
     ],
     [
         "label:\"Suggestions in Editor\"",
@@ -660,10 +604,6 @@
         "description:\"允许使用 Tab 键查看和编辑 .gitignore 文件。如果您的 .gitignore 文件列出了包含凭证、密钥或其他敏感信息的文件，请谨慎使用\""
     ],
     [
-        "description:\"When enabled, Agent will use IDE's shell integration to detect and report terminal command execution. When disabled, the agent will use its own shell. Restart the application for this to take effect.\"",
-        "description:\"开启后，智能体将利用 IDE 的 Shell 集成来探测并上报终端命令的执行情况。禁用后，智能体将使用其自带的 Shell 环境。重新启动应用程序后方可生效。\""
-    ],
-    [
         "label:\"Agent Non-Workspace File Access\"",
         "label:\"智能体非工作区文件访问权限\""
     ],
@@ -672,16 +612,8 @@
         "label:\"自动打开编辑过的文件\""
     ],
     [
-        "`Controls whether terminal commands require your approval before running.\n\nNote: A change to this setting will only apply to new messages sent to Agent. In-progress responses will use the previous setting value.`",
-        "`控制终端命令在运行前是否需要您的批准。\n\n注意：对于此项设置的更改，仅对之后新发送给智能体的消息生效。正在进行的响应将沿用此前的设置规则。`"
-    ],
-    [
         "title:\"Customize Global Skills\"",
         "title:\"自定义全局技能\""
-    ],
-    [
-        "description:\"Allow Agent to view and edit files outside of the current workspace automatically. Use with caution: this provides the Agent access to additional potentially-relevant information, but also allows the Agent to access credential files, secrets, and other files outside of the workspace that could be targeted in prompt injection attacks or other exploits by malicious actors.\"",
-        "description:\"允许代理自动查看和编辑当前工作区之外的文件。请谨慎使用：这使代理能够访问更多可能相关的信息，但也可能让代理接触到凭证文件、密钥和其他工作区外的文件，这些文件可能被恶意行为者利用进行提示注入攻击或其他形式的利用。\""
     ],
     [
         "description:\"Open files in the background if Agent creates or edits them\"",
@@ -692,16 +624,8 @@
         "description:\"开启后，智能体将能感知到其修改产生的代码检查(Lint)错误，并可能在不询问用户的情况下自动修复它们。\""
     ],
     [
-        "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background. Disabling this will prevent the agent from accessing existing knowledge items, but will not delete them.\"",
-        "description:\"启用后，代理将能够访问其知识库以辅助生成响应，并在后台自动创建知识条目。禁用此功能将阻止代理访问现有知识条目，但不会将其删除。\""
-    ],
-    [
         "label:\"Explain and Fix in Current Conversation\"",
         "label:\"解释并修复当前对话\""
-    ],
-    [
-        "description:'When enabled, \"Explain and Fix\" actions will continue in the current conversation instead of starting a new one.'",
-        "description:'启用后，\"解释并修复\"操作将在当前对话中继续，而不是开启一个新的对话。'"
     ],
     [
         "description:\"When enabled, Antigravity will play a sound when Agent finishes generating a response.\"",
@@ -798,5 +722,13 @@
     [
         "label:\"Keep In Menu Bar\"",
         "label:\"常驻系统菜单栏/托盘\""
+    ],
+    [
+        "children:ain?\"Accounts\":\"Account\"",
+        "children:ain?\"账号\":\"账号\""
+    ],
+    [
+        "group:\"Open Tabs\",label:B(k)",
+        "group:\"打开的标签页\",label:B(k)"
     ]
 ]

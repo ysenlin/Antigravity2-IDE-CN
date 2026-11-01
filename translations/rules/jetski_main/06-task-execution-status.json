@@ -1,0 +1,166 @@
+[
+    [
+        "children:[d(dY,{iconName:\"link_2\"}),d(\"span\",{className:\"truncate\",children:\"Share\"})]",
+        "children:[d(dY,{iconName:\"link_2\"}),d(\"span\",{className:\"truncate\",children:\"分享\"})]"
+    ],
+    [
+        "d(Yt,{id:N,delayShow:300,place:\"bottom\",children:\"Remove from Split\"})",
+        "d(Yt,{id:N,delayShow:300,place:\"bottom\",children:\"从分屏中移除\"})"
+    ],
+    [
+        "\"Cannot start best-of-N mode: background tasks are still running.\"",
+        "\"仍有后台任务在运行，无法启动 N 选优模式。\""
+    ],
+    [
+        "\"Cannot start best-of-N mode: some subagents are still running.\"",
+        "\"仍有部分子智能体在运行，无法启动 N 选优模式。\""
+    ],
+    [
+        "\"This subagent was killed and can no longer be messaged.\"",
+        "\"此子智能体已终止，无法再向其发送消息。\""
+    ],
+    [
+        "ble tool\":\"Blocked by organization policy\",y=`tool-$",
+        "ble tool\":\"被组织策略拦截\",y=`tool-$"
+    ],
+    [
+        "cute\":i?\"Executing\":\"Executed\"} notebook`,content:",
+        "cute\":i?\"Executing\":\"已执行\"} notebook`,content:"
+    ],
+    [
+        "ent)return\"Agent data is not available\";try{let m",
+        "ent)return\"智能体数据不可用\";try{let m"
+    ],
+    [
+        "eating\":i?\"Canceled creation of\":\"Created\"",
+        "eating\":i?\"已取消创建\":\"Created\""
+    ],
+    [
+        "leting\":i?\"Canceled deletion of\":\"Deleted\"",
+        "leting\":i?\"已取消删除\":\"Deleted\""
+    ],
+    [
+        "?\"Copied\":\"Copy error messages\",title:h?\"",
+        "?\"Copied\":\"复制错误消息\",title:h?\""
+    ],
+    [
+        "pR,{title:\"MCP Install Error:\",message:P",
+        "pR,{title:\"MCP 安装错误：\",message:P"
+    ],
+    [
+        "\"Failed to fetch available MCP servers:\"",
+        "\"获取可用的 MCP 服务器失败：\""
+    ],
+    [
+        "diting\":i?\"Canceled edit to\":\"Edited\";",
+        "diting\":i?\"已取消编辑\":\"Edited\";"
+    ],
+    [
+        "es\",title:\"Modified Files\",defaultEn",
+        "es\",title:\"已修改的文件\",defaultEn"
+    ],
+    [
+        "\"Sends after agent finishes working\"",
+        "\"在智能体完成工作后发送\""
+    ],
+    [
+        "\"Message subagent, @ to mention\"",
+        "\"向子智能体发送消息，使用 @ 提及\""
+    ],
+    [
+        "t_summary:\"Compacting\"},xYa=5e3,",
+        "t_summary:\"正在压缩\"},xYa=5e3,"
+    ],
+    [
+        "\"Dismiss artifact update notice\"",
+        "\"关闭制品更新通知\""
+    ],
+    [
+        "TED,label:\"Completed\"}],Hnn=780",
+        "TED,label:\"已完成\"}],Hnn=780"
+    ],
+    [
+        "{prefix:u?\"Analyzing\":\"Analyzed",
+        "{prefix:u?\"正在分析\":\"Analyzed"
+    ],
+    [
+        "\"Agent terminated due to error\"",
+        "\"智能体因错误而终止\""
+    ],
+    [
+        "nding=32]=\"Pending\",e))(Hc||{",
+        "nding=32]=\"等待中\",e))(Hc||{"
+    ],
+    [
+        ",children:\"Blocked\"}):h.disab",
+        ",children:\"已受阻\"}):h.disab"
+    ],
+    [
+        "\"Error during tool execution\"",
+        "\"工具执行时出错\""
+    ],
+    [
+        "\"Click to copy full command\"",
+        "\"点击复制完整命令\""
+    ],
+    [
+        "\"Artifact updated by agent\"",
+        "\"智能体已更新制品\""
+    ],
+    [
+        "\"Collapse queued messages\"",
+        "\"收起排队消息\""
+    ],
+    [
+        "\"Expand queued messages\"",
+        "\"展开排队消息\""
+    ],
+    [
+        "\"Subagent Conversation\"",
+        "\"子智能体会话\""
+    ],
+    [
+        "\"Harness per Response\"",
+        "\"每次响应使用的智能体运行框架\""
+    ],
+    [
+        "\"Cancel questionnaire\"",
+        "\"取消问卷\""
+    ],
+    [
+        "children:\"Tool Calls\"",
+        "children:\"工具调用\""
+    ],
+    [
+        "\"Collapse subagents\"",
+        "\"折叠子智能体\""
+    ],
+    [
+        "\"Idle Guard Warning\"",
+        "\"空闲保护警告\""
+    ],
+    [
+        "children:\"Step Type\"",
+        "children:\"步骤类型\""
+    ],
+    [
+        "\"Goal Verification\"",
+        "\"目标验证\""
+    ],
+    [
+        "\"Expand subagents\"",
+        "\"展开子智能体\""
+    ],
+    [
+        "\"Initializing...\"",
+        "\"正在初始化...\""
+    ],
+    [
+        "\"Running command\"",
+        "\"正在运行命令\""
+    ],
+    [
+        "\"Proceed Anyway\"",
+        "\"仍然继续\""
+    ]
+]

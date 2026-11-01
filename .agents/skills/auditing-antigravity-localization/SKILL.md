@@ -19,6 +19,7 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 
 1. 读取项目 `AGENTS.md`、当前任务和 `git status`。确认目标 IDE 版本、commit、安装根目录和 `patch_core.js` 的版本门禁；无法确认时 fail-closed。
 2. 从未打补丁的当前 bundle/NLS/manifest 建立样本。逐模块记录文件、精确上下文、源字符串、命中数和目标中文；旧规则只做差异报告。
+   - 可直接运行 `npm run audit:ui`（调用 `scripts/audit_untranslated_ui.js`），利用内置的 `isBlockedPseudoPositive` 伪阳性过滤引擎自动筛查四大核心 bundle 的真实界面候选与未覆盖残余。
 3. 按静态 bundle、NLS 消息、内置扩展 manifest、完整 UI 模板、动态渲染 seam、动态 payload 分类。设置、会话、错误、MCP、工作台和权限提示分别覆盖。
 4. 只为稳定且可重复的 render seam 建白名单映射；第三方 MCP 名称、错误 detail、服务器描述、账户/配额实时值不要静态翻译。
 5. 规则必须使用足够长的精确上下文；每个模块 source 唯一、期望命中数明确、无裸词/模糊正则。保留产品名、代码值、命令 ID、URL、路径、变量和占位符。详细边界见 [references/translation-boundaries.md](references/translation-boundaries.md)。

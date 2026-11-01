@@ -1,10 +1,10 @@
 # 当前架构事实
 
-> 更新日期：2026-10-11。本文只描述当前仓库，不替代测试、安装结果或发布记录。
+> 更新日期：2026-10-31。本文记录当前仓库与已观察的运行架构，不替代测试、安装结果或发布记录。
 
 ## 交付形态
 
-- 当前脚本面向 Antigravity IDE `2.5.5`，内部 commit `ecfbad74d93962fc8ca485d93ab9b4f3d4cb6cf8`，补丁标记 `2.5.5.1`。
+- 当前脚本面向 Antigravity IDE `2.6.0`，内部 commit `9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd`，补丁标记 `2.6.0.1`。
 - 2.5.2 起只交付脚本补丁。Windows/macOS 入口调用 IDE 自带运行时执行 `patch_cli.js`，核心事务在 `patch_core.js`；历史 VSIX/Python 路径只存在于历史记录。
 - 对外交付仓库源码，tag 发布使用平台自动提供的源码归档；不再维护自定义运行时 ZIP 构建入口。
 
@@ -17,13 +17,29 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 分别声明 `out_main`、`jetski_main`、`workbench`、`antigravity_extension` 模块的有序分片，对应原来的四个 bundle 目标。分片只改变存储和导航，`patch_core.js` 保持最长精确字面量单次替换。
-- `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回原四模块规则对象及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。
+- `rules/index.json` 声明 `out_main`、`jetski_main`、`workbench`、`antigravity_extension` 与 `agy_vscode_extension` 五个安装内 bundle 模块，以及 `agy_hub_web` HTTP 前端模块的有序分片。`patch_core.js` 保持最长精确字面量单次替换。
+- `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。
 - `out/nls.messages.json` 和当前活动语言包的少量补充映射仍由 `patch_core.js` 内的 `NLS_TRANSLATIONS` / `ACTIVE_LANGUAGE_PACK_PATCHES` 维护；修改时必须同步相应测试。
-- `antigravity_extension` 的规则同时承载当前版本的跨工作区会话恢复补丁，因此该模块的行为改动不是普通补词。
+- `antigravity_extension` 对应 `extensions/agy/dist/extension.js` 的精确 UI 规则；`agy_vscode_extension` 对应 `extensions/agy/vscode/extension.js` 的稳定通知与操作分支规则；原旧版本跨工作区会话恢复补丁因官方后端重构已移除。
 - 备份位于 IDE 安装目录之外，并与安装路径、IDE 版本/commit、补丁版本、文件集和哈希绑定。
+
+## 2.6.0 实机发现与覆盖边界
+
+- Windows 实机的新版 Agent 和 Antigravity 设置页由 `%USERPROFILE%/.gemini/bin/agy.exe` 启动回环 HTTP 服务提供；该进程的父进程是目标 IDE，实际加载的 `/main.js` 不属于上述五个 bundle。
+- 2026-10-31 首次观察的 agy 为 1.4.10，最终启动时 IDE 自身自动更新为 1.4.12；两次实测前端仍有英文 Agent，首次设置页的权限与审阅策略也为英文。仅锁 IDE 版本/commit 不能锁定该动态后端及其前端资源。
+- Windows 真实安装、14 文件恢复、最终重装与启动已验证；T08 已补齐实际 HTTP 资源入口，并观察设置 / Agent 本批中文 UI、重复打开和双窗口。最初“资源未覆盖”P1 已在此固定版本和本批范围解除，其余未触发业务动作与 macOS 实机仍未验，见 [T06 当前结果](../tasks/2026-10-30/task_20261030_T06_upgrade-260-live-acceptance.md)。
+- 外部 agy 不属于补丁写入、备份或恢复范围，二进制保持官方字节和有效签名。资源替换只发生于已校验的 IDE 子后端请求；后端版本或资源漂移时拒绝汉化，不能以源码命中数推导新版 UI 覆盖。
+
+## T08 候选加载方式
+
+- `hub_loader.js` 的自包含工厂和索引规则由 `patch_core.js` 嵌入既有 `out/main.js` 候选，沿用该文件的安装/恢复事务。官方 agy 二进制保持原字节；Windows 1.4.12 的签名保留已在隔离原型观察。
+- 加载器位于 IDE 原有请求安全检查的最终允许分支，仅处理当前 IDE 子后端的经典 `GET /main.js`。校验 IDE 版本/commit、后端文件 SHA-512、监听进程与创建时序、原文 SHA-256 后，将单脚本请求重定向至独立回环 IP 的随机静态路径。页面 origin、其余 API 与 WebSocket 维持官方路径。前端审计样本路径为 `agy_hub_web/main.js`。
+- 重定向前校验失败保留原生资源。重定向后后端消失或身份漂移，静态交付拒绝，当前加载可能失败；正常重载后重新门禁。诊断仅包含固定状态或已知资源哈希和规则数量。
+- Windows owner 查询使用固定系统 netstat 与精确 WMI 进程查询；首次 owner 成功后并行验证新鲜 binary 与 source，最后重验 owner 才交付。仅缓存纯文本翻译结果，每次仍重验原文、二进制和归属；不以 PID/TTL 缓存免除身份检查。
+- 已实证慢交付与外层 1800ms 盲目 iframe 重导航共同触发加载错误。仅 Windows 且启用 hub 模块的生产候选精确移除该次自动重导航，保留原 3900ms 错误、手动 Try again、晚到连接及显式后端恢复。真正首次导航失败时需要使用已有手动重试；原生五模块包及非 Windows watcher 不变。
+- 组合修复经独立源码/离线复核、Windows 真实安装 / 14 文件恢复 / 重装、三次正常重开和隔离双窗口验证。本批最终 330 规则、331 处消费，实际 served 候选 SHA-256 为 `a2cd913f87bebc7b165899b460836c743e3ef94c848670d02bdfb565b89f1994`；完整 UI 覆盖和业务动作不据此推导。macOS 后端加载方式未验，详见 [T08 最终接受](../tasks/2026-10-31/task_20261031_T08_agy-batch-adaptation.md)。
 
 ## 安全边界
 

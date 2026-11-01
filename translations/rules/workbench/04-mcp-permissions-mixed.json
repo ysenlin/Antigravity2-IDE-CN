@@ -4,10 +4,6 @@
         "children:\"打开 MCP 配置\""
     ],
     [
-        "children:\"Add MCP Servers\"",
-        "children:\"添加 MCP 服务器\""
-    ],
-    [
         "children:\"Queued Messages\"",
         "children:\"排队消息\""
     ],
@@ -26,10 +22,6 @@
     [
         "title:\"Add inline comment\"",
         "title:\"添加行内评论\""
-    ],
-    [
-        "children:\"No MCP Servers\"",
-        "children:\"暂无 MCP 服务器\""
     ],
     [
         "children:\"Models & Usage\"",
@@ -112,14 +104,6 @@
         "title:\"文件权限\""
     ],
     [
-        "title:\"Browser Settings\"",
-        "title:\"浏览器设置\""
-    ],
-    [
-        "title:\"Project archived\"",
-        "title:\"项目已归档\""
-    ],
-    [
         "tooltip:\"Command Center\"",
         "tooltip:\"控制中心\""
     ],
@@ -168,28 +152,12 @@
         "children:\"文件访问权限\""
     ],
     [
-        "children:\"Marketplace\"",
-        "children:\"市场\""
-    ],
-    [
-        "children:\"No Subtitle\"",
-        "children:\"无副标题\""
-    ],
-    [
         "children:\"Only Unread\"",
         "children:\"仅未读\""
     ],
     [
-        "children:\"Code Search\"",
-        "children:\"代码搜索\""
-    ],
-    [
         "children:\"Environment\"",
         "children:\"环境\""
-    ],
-    [
-        "children:\"Keybindings\"",
-        "children:\"键位绑定\""
     ],
     [
         "label:\"Open Launchpad\"",
@@ -200,24 +168,12 @@
         "label:\"打开工作区\""
     ],
     [
-        "label:\"Delete Project\"",
-        "label:\"删除项目\""
-    ],
-    [
-        "title:\"Agent Settings\"",
-        "title:\"智能体设置\""
-    ],
-    [
         "title:\"Agent Behavior\"",
         "title:\"智能体行为\""
     ],
     [
         "title:\"Customizations\"",
         "title:\"个性化\""
-    ],
-    [
-        "title:\"Delete Project\"",
-        "title:\"删除项目\""
     ],
     [
         "tooltip:\"More actions\"",
@@ -238,10 +194,6 @@
     [
         "children:\"Workspaces\"",
         "children:\"工作区列表\""
-    ],
-    [
-        "children:\"Date Added\"",
-        "children:\"添加日期\""
     ],
     [
         "children:\"View Usage\"",
@@ -304,16 +256,8 @@
         "label:\"会话\""
     ],
     [
-        "title:\"App Settings\"",
-        "title:\"应用设置\""
-    ],
-    [
         "title:\"Conversation\"",
         "title:\"会话\""
-    ],
-    [
-        "placeholder:\"Search\"",
-        "placeholder:\"搜索\""
     ],
     [
         "children:\"Terminal\"",
@@ -338,10 +282,6 @@
     [
         "children:\"Settings\"",
         "children:\"设置\""
-    ],
-    [
-        "children:\"Show all\"",
-        "children:\"显示全部\""
     ],
     [
         "children:\"Disabled\"",
@@ -448,10 +388,6 @@
         "children:\"恢复\""
     ],
     [
-        "children:\"Archive\"",
-        "children:\"归档\""
-    ],
-    [
         "children:\"Project\"",
         "children:\"项目\""
     ],
@@ -480,20 +416,12 @@
         "ariaLabel:\"搜索\""
     ],
     [
-        "tooltip:\"Terminal\"",
-        "tooltip:\"终端\""
-    ],
-    [
         "tooltip:\"Settings\"",
         "tooltip:\"设置\""
     ],
     [
         "children:\"Cancel\"",
         "children:\"取消\""
-    ],
-    [
-        "children:\"Finish\"",
-        "children:\"完成\""
     ],
     [
         "children:\"Delete\"",
@@ -508,8 +436,8 @@
         "children:\"筛选\""
     ],
     [
-        "children:\"Rename\"",
-        "children:\"重命名\""
+        "children:[\"Rename\",v(\"span\",{className:\"opacity-60 text-xs\",children:\"\\u21B5\"})]})]}",
+        "children:[\"重命名\",v(\"span\",{className:\"opacity-60 text-xs\",children:\"\\u21B5\"})]})]}"
     ],
     [
         "children:\"Prompt\"",
@@ -530,10 +458,6 @@
     [
         "children:\"Custom\"",
         "children:\"自定义 (Custom)\""
-    ],
-    [
-        "children:\"Editor\"",
-        "children:\"编辑器\""
     ],
     [
         "children:\"around\"",
@@ -560,10 +484,6 @@
         "label:\"工作区\""
     ],
     [
-        "label:\"Configure\"",
-        "label:\"配置\""
-    ],
-    [
         "title:\"Execution\"",
         "title:\"执行\""
     ],
@@ -584,14 +504,6 @@
         "header:\"项目列表\""
     ],
     [
-        "children:\"After\"",
-        "children:\"修改后\""
-    ],
-    [
-        "children:\"Local\"",
-        "children:\"本地\""
-    ],
-    [
         "children:\"Email\"",
         "children:\"电子邮箱\""
     ],
@@ -606,10 +518,6 @@
     [
         "children:\"Rules\"",
         "children:\"规则\""
-    ],
-    [
-        "children:\"Agent\"",
-        "children:\"智能体\""
     ],
     [
         "label:\"Disabled\"",
@@ -634,10 +542,6 @@
     [
         "title:\"Modified\"",
         "title:\"已修改\""
-    ],
-    [
-        "title:\"Security\"",
-        "title:\"安全\""
     ],
     [
         "title:\"Terminal\"",
@@ -666,10 +570,6 @@
     [
         "children:\"Save\"",
         "children:\"保存\""
-    ],
-    [
-        "children:\"None\"",
-        "children:\"无\""
     ],
     [
         "children:\"Copy\"",
@@ -736,10 +636,6 @@
         "title:\"插件\""
     ],
     [
-        "title:\"Folders\"",
-        "title:\"文件夹\""
-    ],
-    [
         "title:\"Deleted\"",
         "title:\"已删除\""
     ],
@@ -766,10 +662,6 @@
     [
         "children:\"Raw\"",
         "children:\"源码\""
-    ],
-    [
-        "label:\"Search\"",
-        "label:\"搜索\""
     ],
     [
         "label:\"Delete\"",
@@ -824,10 +716,6 @@
         "tooltip:\"编辑\""
     ],
     [
-        "tooltip:\"Copy\"",
-        "tooltip:\"复制\""
-    ],
-    [
         "label:\"Email\"",
         "label:\"电子邮箱\""
     ],
@@ -838,10 +726,6 @@
     [
         "label:\"Local\"",
         "label:\"本地\""
-    ],
-    [
-        "label:\"Media\"",
-        "label:\"媒体\""
     ],
     [
         "label:\"Close\"",
@@ -876,7 +760,7 @@
         "label:\"空闲\""
     ],
     [
-        "label:\"Read\"",
-        "label:\"已读取\""
+        "children:t5o?\"Accounts\":\"Account\"",
+        "children:t5o?\"账号\":\"账号\""
     ]
 ]

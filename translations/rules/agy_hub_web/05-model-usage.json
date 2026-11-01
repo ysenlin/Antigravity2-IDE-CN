@@ -1,0 +1,166 @@
+[
+    [
+        "lConfigData:{...b,clientModelConfigs:c}}};const Fma={daily:\"Daily limit\",weekly:\"Weekly limit\"};function Ml(a){var b=a.window.trim().toLowerCase();return Fma[b]?Fma[b]:/^\\d+[smhd]$/.test(b)?`${b} limit`:a.displayName}\nfunction Gma(a){var b=a.remaining.case===",
+        "lConfigData:{...b,clientModelConfigs:c}}};const Fma={daily:\"每日额度\",weekly:\"每周额度\"};function Ml(a){var b=a.window.trim().toLowerCase();return Fma[b]?Fma[b]:/^\\d+[smhd]$/.test(b)?`${b} 额度`:a.displayName}\nfunction Gma(a){var b=a.remaining.case==="
+    ],
+    [
+        "})}var {days:d,hours:f,mins:g,diffMs:h}=c;c=h<=0?\"Resets in <1m\":`Resets in ${d>0?f>0?`${d}d ${f}h`:`${d}d`:f>0?g>0?`${f}h ${g}m`:`${f}h`:g>0?`${g}m`:\"<1m\"}`}else c=void 0;else c=void 0;return{remain",
+        "})}var {days:d,hours:f,mins:g,diffMs:h}=c;c=h<=0?\"重置倒计时：<1m\":`重置倒计时：${d>0?f>0?`${d}d ${f}h`:`${d}d`:f>0?g>0?`${f}h ${g}m`:`${f}h`:g>0?`${g}m`:\"<1m\"}`}else c=void 0;else c=void 0;return{remain"
+    ],
+    [
+        "e:\"py-1 pl-2 pr-2 text-right\"},m))))))))};var E0=({option:a,iconOnly:b=!1})=>{var c=pE();return a.tagTitle&&a.tagDescription?B.createElement(B.Fragment,null,B.createElement(\"div\",{\"data-tooltip-id\":c,className:`bg-secondary opacity-70 flex items-center gap-1 rounded-full px-1.5 text-xs${b?\" h-4 flex-none\":\"\"}`},!b&&B.createElement(\"span\",null,a.tagTitle),B.createElement(Us,{name:\"info\",className:\"h-3 w-3 flex-none\"})),B.createElement(AB,{id:c},B.createElement(\"div\",{className:\"max-w-[200px]\"},a.tagDescription))):a.tagTitle?B.createElement(\"div\",\n{className:\"bg-secondary rounded-full px-1.5 text-xs\"},a.tagTitle):null};var W5b=({modelWarning:a})=>{var b=pE();r",
+        "e:\"py-1 pl-2 pr-2 text-right\"},m))))))))};function _agZhHubUsageLabel(a){if(typeof a!==\"string\")return a;const m=/^You have used some of your weekly limit,? ?it will fully refresh in (\\d+) (day|days),? ?(\\d+) (hour|hours)\\.?$/.exec(a);if(m)return `您已使用部分每周额度，将在 ${m[1]} 天 ${m[3]} 小时后完全恢复。`;return new Map([[\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\",\"您可以升级至 Google AI Ultra 套餐，获得更高的使用额度。\"],[\"Rules\",\"规则\"],[\"Skills\",\"技能\"],[\"Subagents\",\"子智能体\"],[\"MCP Tools\",\"MCP 工具\"],[\"Mcp Tools\",\"MCP 工具\"],[\"Customizations\",\"个性化\"],[\"Other Customizations\",\"其他个性化内容\"],[\"Weekly Limit Remaining\",\"每周剩余额度\"],[\"Five Hour Limit Remaining\",\"5 小时剩余额度\"],[\"Gemini 4 Argon Weekly Limit\",\"Gemini 4 Argon 每周额度\"],[\"Controls the actions the agent can take.\",\"控制智能体可以执行的操作。\"],[\"Whether the agent asks you to review its documents.\",\"智能体是否会请您审查其文档。\"],[\"Type / and select plan to have the agent generate a plan.\",\"输入 / 并选择 plan，让智能体生成计划。\"],[\"Manage project folders and settings.\",\"管理项目文件夹与设置。\"],[\"Keyboard shortcuts\",\"快捷键\"],[\"Advanced Settings\",\"高级设置\"],[\"New\",\"新\"],[\"Notice\",\"提示\"],[\"Gemini Models\",\"Gemini 模型\"],[\"Claude and GPT models\",\"Claude 和 GPT 模型\"],[\"Main Agent\",\"主智能体\"]]).get(a)??a};var E0=({option:a,iconOnly:b=!1})=>{var c=pE();return a.tagTitle&&a.tagDescription?B.createElement(B.Fragment,null,B.createElement(\"div\",{\"data-tooltip-id\":c,className:`bg-secondary opacity-70 flex items-center gap-1 rounded-full px-1.5 text-xs${b?\" h-4 flex-none\":\"\"}`},!b&&B.createElement(\"span\",null,_agZhHubUsageLabel(a.tagTitle)),B.createElement(Us,{name:\"info\",className:\"h-3 w-3 flex-none\"})),B.createElement(AB,{id:c},B.createElement(\"div\",{className:\"max-w-[200px]\"},a.tagDescription))):a.tagTitle?B.createElement(\"div\",\n{className:\"bg-secondary rounded-full px-1.5 text-xs\"},_agZhHubUsageLabel(a.tagTitle)):null};var W5b=({modelWarning:a})=>{var b=pE();r"
+    ],
+    [
+        "void 0;Ya=ra===\"project\"&&VY(ob);var ub=A?\"Select Workspace\":\"Select Project\",lb=(()=>{switch(ra){case \"magicWorkspace\":return\"New Workspace\";\ncase \"pseudoProject\":return l??ub;case \"standalone\":return\"No Project\";case \"project\":return ob?.project?.name??",
+        "void 0;Ya=ra===\"project\"&&VY(ob);var ub=A?\"选择工作区\":\"选择项目\",lb=(()=>{switch(ra){case \"magicWorkspace\":return\"新建工作区\";\ncase \"pseudoProject\":return l??ub;case \"standalone\":return\"无项目\";case \"project\":return ob?.project?.name??"
+    ],
+    [
+        "assName:\"truncate min-w-0\",title:nnc(ka)},\"New Workspace\"),B.createElement(E0,{option:w4,iconOnly:!",
+        "assName:\"truncate min-w-0\",title:nnc(ka)},\"新建工作区\"),B.createElement(E0,{option:w4,iconOnly:!"
+    ],
+    [
+        "nt(hT,null,Ta&&B.createElement(Rnc,{title:\"This Computer\",icon:\"monitor\",triggerTestId:\"project-sel",
+        "nt(hT,null,Ta&&B.createElement(Rnc,{title:\"本机\",icon:\"monitor\",triggerTestId:\"project-sel"
+    ],
+    [
+        ",{className:\"truncate flex-grow min-w-0\"},\"No Project\")))))),B.createElement(AB,{id:Ca,place:\"to",
+        ",{className:\"truncate flex-grow min-w-0\"},\"无项目\")))))),B.createElement(AB,{id:Ca,place:\"to"
+    ],
+    [
+        "me:\"text-xs\"},B.createElement(\"span\",null,\"Select Project\"),Qa&&B.createElement(\"span\",{className:\"m",
+        "me:\"text-xs\"},B.createElement(\"span\",null,\"选择项目\"),Qa&&B.createElement(\"span\",{className:\"m"
+    ],
+    [
+        "und\"},\nB.createElement(\"span\",null,b?null:\"Usage\"),B.createElement(\"span\",{role:\"status\",\"a",
+        "und\"},\nB.createElement(\"span\",null,b?null:\"用量\"),B.createElement(\"span\",{role:\"status\",\"a"
+    ],
+    [
+        "reateElement(\"span\",{className:\"sr-only\"},\"Refreshing...\")))),m?B.createElement(\"div\",{className:\"f",
+        "reateElement(\"span\",{className:\"sr-only\"},\"正在刷新…\")))),m?B.createElement(\"div\",{className:\"f"
+    ],
+    [
+        "lement(Znc,{key:n.displayName||p,bucket:r,title:n.displayName||Ml(r),detail:n.displayName?Ml(r):void 0})):B.createElement(hT,{key:n.displayName||p},n.displayName&&B.createElement(iT,{className:\"!pt-1 !pb-0 !text-foreground\"},n.displayName),r.map((u,t)=>B.createElement(Znc,{key:u.b",
+        "lement(Znc,{key:n.displayName||p,bucket:r,title:_agZhHubUsageLabel(n.displayName)||Ml(r),detail:n.displayName?Ml(r):void 0})):B.createElement(hT,{key:n.displayName||p},n.displayName&&B.createElement(iT,{className:\"!pt-1 !pb-0 !text-foreground\"},_agZhHubUsageLabel(n.displayName)),r.map((u,t)=>B.createElement(Znc,{key:u.b"
+    ],
+    [
+        "den\":\"true\"}),B.createElement(\"span\",null,\"Refreshing...\")):B.createElement(\"div\",{className:\"px-3 ",
+        "den\":\"true\"}),B.createElement(\"span\",null,\"正在刷新…\")):B.createElement(\"div\",{className:\"px-3 "
+    ],
+    [
+        "xt-xs text-muted-foreground text-center\"},\"No quota information available.\"))};\nfunction Znc({bucket:a,title:b,detail",
+        "xt-xs text-muted-foreground text-center\"},\"暂无配额信息。\"))};\nfunction Znc({bucket:a,title:b,detail"
+    ],
+    [
+        "className:f>=100?\"text-muted-foreground\":\n\"text-foreground\"},f,\"% left\"),B.createElement(ttb,{remainingFraction:a.remainingFraction,di",
+        "className:f>=100?\"text-muted-foreground\":\n\"text-foreground\"},\"剩余 \",f,\"%\"),B.createElement(ttb,{remainingFraction:a.remainingFraction,di"
+    ],
+    [
+        "`:void 0;return B.createElement(K4,{title:\"Local Checkout\",icon:B.createElement(Us,{name:\"computer\",",
+        "`:void 0;return B.createElement(K4,{title:\"本地工作区\",icon:B.createElement(Us,{name:\"computer\","
+    ],
+    [
+        "void 0;return B.createElement(K4,{title:f?\"New Workspace\":\"New Worktree\",icon:B.createElement(Us,{n",
+        "void 0;return B.createElement(K4,{title:f?\"新建工作区\":\"新建工作树\",icon:B.createElement(Us,{n"
+    ],
+    [
+        "b,c=[])=>{switch(a.type){case \"sot\":return\"Local Checkout\";case \"copy\":return c.some(d=>d.type===2)?\"New Workspace\":\"New Worktree\";case \"environment\":return(",
+        "b,c=[])=>{switch(a.type){case \"sot\":return\"本地工作区\";case \"copy\":return c.some(d=>d.type===2)?\"新建工作区\":\"新建工作树\";case \"environment\":return("
+    ],
+    [
+        "el:z}=(0,B.useMemo)(()=>{var G=\nf?.label??\"No Model Selected\",H=\"\",I=\"\",J=g?.selectedBestOfNModels??[];",
+        "el:z}=(0,B.useMemo)(()=>{var G=\nf?.label??\"未选择模型\",H=\"\",I=\"\",J=g?.selectedBestOfNModels??[];"
+    ],
+    [
+        "ame:\"max-w-[240px] whitespace-normal\"},v||\"Your quota for this model is running low.\")),B.createElement(Us,{name:a?\"keyboard_ar",
+        "ame:\"max-w-[240px] whitespace-normal\"},v||\"此模型的剩余配额已不多。\")),B.createElement(Us,{name:a?\"keyboard_ar"
+    ],
+    [
+        "me:\"text-xs\"},B.createElement(\"span\",null,\"Select Model\"),n&&B.createElement(\"span\",{className:\"ml",
+        "me:\"text-xs\"},B.createElement(\"span\",null,\"选择模型\"),n&&B.createElement(\"span\",{className:\"ml"
+    ],
+    [
+        "Index:-1,\"data-tooltip-id\":h,\"aria-label\":\"Edit Model\",className:\"absolute right-1 top-1/2 -tran",
+        "Index:-1,\"data-tooltip-id\":h,\"aria-label\":\"编辑模型\",className:\"absolute right-1 top-1/2 -tran"
+    ],
+    [
+        "dit\",size:12})),B.createElement(AB,{id:h},\"Edit Model\")))};var Arc=({customModels:a,onAddCustomM",
+        "dit\",size:12})),B.createElement(AB,{id:h},\"编辑模型\")))};var Arc=({customModels:a,onAddCustomM"
+    ],
+    [
+        "teElement(\"span\",{className:\"opacity-50\"},\"Custom\"),b&&(d?B.createElement(B.Fragment,null,B.",
+        "teElement(\"span\",{className:\"opacity-50\"},\"自定义\"),b&&(d?B.createElement(B.Fragment,null,B."
+    ],
+    [
+        "add\",size:12})),B.createElement(AB,{id:f},\"Add Model\")):B.createElement(B.Fragment,null,B.creat",
+        "add\",size:12})),B.createElement(AB,{id:f},\"添加模型\")):B.createElement(B.Fragment,null,B.creat"
+    ],
+    [
+        "ssName:\"max-w-[250px] whitespace-normal\"},\"Custom models are only supported on Linux machines.\")))),\nB.createElement(\"div\",{className:\"fl",
+        "ssName:\"max-w-[250px] whitespace-normal\"},\"自定义模型仅支持 Linux 计算机。\")))),\nB.createElement(\"div\",{className:\"fl"
+    ],
+    [
+        "reateElement(\"span\",{className:\"text-sm\"},\"Loading models...\"),B.createElement(\"button\",{onClick:a,clas",
+        "reateElement(\"span\",{className:\"text-sm\"},\"正在加载模型…\"),B.createElement(\"button\",{onClick:a,clas"
+    ],
+    [
+        "sh\",size:14}),B.createElement(\"span\",null,\"Refresh\")));var Crc=({model:a})=>{var {setSelected",
+        "sh\",size:14}),B.createElement(\"span\",null,\"刷新\")));var Crc=({model:a})=>{var {setSelected"
+    ],
+    [
+        "b-1 text-muted-foreground font-medium\"},p?\"Best of N Models\":\"Model\"),\nr?a.map(u=>u.options.length>0&&B.create",
+        "b-1 text-muted-foreground font-medium\"},p?\"Best of N 模型\":\"模型\"),\nr?a.map(u=>u.options.length>0&&B.create"
+    ],
+    [
+        "className:\"text-xs opacity-50 px-2 py-1\"},\"No models available\"),g&&B.createElement(Arc,{customModels:c,o",
+        "className:\"text-xs opacity-50 px-2 py-1\"},\"没有可用模型\"),g&&B.createElement(Arc,{customModels:c,o"
+    ],
+    [
+        "ol gap-0.5\"},c&&B.createElement(jT,{title:\"Usage\"},B.createElement(kT,null,\nB.createElement",
+        "ol gap-0.5\"},c&&B.createElement(jT,{title:\"用量\"},B.createElement(kT,null,\nB.createElement"
+    ],
+    [
+        "ement(\"span\",{className:\"text-xs flex-1\"},\"View Usage\")),B.createElement(bT,{side:\"right\",align:",
+        "ement(\"span\",{className:\"text-xs flex-1\"},\"查看用量\")),B.createElement(bT,{side:\"right\",align:"
+    ],
+    [
+        "opacity-80 transition-opacity text-link\"},\"View plans\"))))))};var Grc=()=>B.createElement(\"div\",",
+        "opacity-80 transition-opacity text-link\"},\"查看套餐\"))))))};var Grc=()=>B.createElement(\"div\","
+    ],
+    [
+        "et(\"agentScriptsFeature\")?.mainAgentName??\"Main Agent\",r=Sj(),u=r.get(\"agentScriptsFeature\"),t=u",
+        "et(\"agentScriptsFeature\")?.mainAgentName??\"主智能体\",r=Sj(),u=r.get(\"agentScriptsFeature\"),t=u"
+    ],
+    [
+        "hild:!0},B.createElement(fC,{\"aria-label\":\"Select Agent\"},B.createElement(\"span\",{className:\"selec",
+        "hild:!0},B.createElement(fC,{\"aria-label\":\"选择智能体\"},B.createElement(\"span\",{className:\"selec"
+    ],
+    [
+        "e\",\"data-testid\":\"agent-selector-label\"},\nb?.name??p),B.createElement(Us,{name:\"keyboard_arrow_down\",size:14}))),B.createElement(bT,{align:\"end\",className",
+        "e\",\"data-testid\":\"agent-selector-label\"},\nb?.name??_agZhHubUsageLabel(p)),B.createElement(Us,{name:\"keyboard_arrow_down\",size:14}))),B.createElement(bT,{align:\"end\",className"
+    ],
+    [
+        "enter gap-1\"},B.createElement(\"span\",null,\"Agents\"),u&&B.createElement(B.Fragment,null,B.cre",
+        "enter gap-1\"},B.createElement(\"span\",null,\"智能体列表\"),u&&B.createElement(B.Fragment,null,B.cre"
+    ],
+    [
+        "\"custom-agents-docs-tooltip\",place:\"top\"},\"Click to Open Docs\"),B.createElement(\"a\",{href:u,target:\"_bla",
+        "\"custom-agents-docs-tooltip\",place:\"top\"},\"点击打开文档\"),B.createElement(\"a\",{href:u,target:\"_bla"
+    ],
+    [
+        "\"custom-agents-docs-tooltip\",\"aria-label\":\"Click to open docs\",className:\"text-muted-foreground hover:te",
+        "\"custom-agents-docs-tooltip\",\"aria-label\":\"点击打开文档\",className:\"text-muted-foreground hover:te"
+    ],
+    [
+        "reateElement(Us,{name:\"info\",size:13})))),B.createElement(A5,{icon:RCc,label:p,onSelect:()=>{c(void 0)}}),D.map(E=>{var F=E.agent;if(!F)return null",
+        "reateElement(Us,{name:\"info\",size:13})))),B.createElement(A5,{icon:RCc,label:_agZhHubUsageLabel(p),onSelect:()=>{c(void 0)}}),D.map(E=>{var F=E.agent;if(!F)return null"
+    ],
+    [
+        "n:SCc,iconClassNames:\"animate-spin\",label:\"Getting scripts...\",disabled:!0}):h?B.createElement(A5,{icon:",
+        "n:SCc,iconClassNames:\"animate-spin\",label:\"正在获取脚本…\",disabled:!0}):h?B.createElement(A5,{icon:"
+    ],
+    [
+        "v&&!w&&B.createElement(A5,{icon:UCc,label:\"New Agent Script\",onSelect:()=>{m({})}})))):null};\nconst A5",
+        "v&&!w&&B.createElement(A5,{icon:UCc,label:\"新建智能体脚本\",onSelect:()=>{m({})}})))):null};\nconst A5"
+    ]
+]

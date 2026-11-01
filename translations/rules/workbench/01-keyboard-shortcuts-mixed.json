@@ -1,9 +1,5 @@
 [
     [
-        "\"Record Audio \"",
-        "\"录制语音 \""
-    ],
-    [
         "\"AI may make mistakes. Double-check all generated code.\"",
         "\"AI 可能会犯错。请仔细检查所有生成的代码。\""
     ],
@@ -12,12 +8,8 @@
         "prefix:\"已分析\""
     ],
     [
-        "f?\"Analyzing Task Log\":\"Analyzed Task Log\"",
-        "f?\"正在分析任务日志\":\"已分析任务日志\""
-    ],
-    [
-        "prefix:f?\"Analyzing\":\"Analyzed\"",
-        "prefix:f?\"正在分析\":\"已分析\""
+        "d?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+        "d?\"正在分析任务日志\":\"已分析任务日志\""
     ],
     [
         "prefix:h?\"Analyzing\":\"Analyzed\"",
@@ -26,18 +18,6 @@
     [
         "children:`${i?\"Reading\":\"Read\"} terminal:`",
         "children:`${i?\"正在读取\":\"已读取\"}终端：`"
-    ],
-    [
-        "i?\"Editing\":n?\"Canceled edit to\":\"Edited\"",
-        "i?\"正在编辑\":n?\"已取消编辑\":\"已编辑\""
-    ],
-    [
-        "i?\"Creating\":n?\"Canceled creation of\":\"Created\"",
-        "i?\"正在创建\":n?\"已取消创建\":\"已创建\""
-    ],
-    [
-        "i?\"Deleting\":n?\"Canceled deletion of\":\"Deleted\"",
-        "i?\"正在删除\":n?\"已取消删除\":\"已删除\""
     ],
     [
         "children:[t?\"Recording\":\"Processing\",\"...\"]",
@@ -53,7 +33,7 @@
     ],
     [
         "label:\"Always Ask\",description:\"Agent always asks for review.\"",
-        "label:\"始终询问\",description:\"智能体在运行前总是请求审查。\""
+        "label:\"始终询问\",description:\"智能体始终会请求审查。\""
     ],
     [
         "\"Agent never asks for review. This maximizes the autonomy of the Agent, but also has the highest risk of the Agent operating over unsafe or injected Artifact content.\"",
@@ -132,10 +112,6 @@
         "description:\"启用后，智能体将能够访问历史会话以辅助生成响应。\""
     ],
     [
-        "description:\"When enabled, the agent will be able to access its knowledge base to inform its responses and automatically generate knowledge items in the background.\"",
-        "description:\"启用后，智能体将能够访问其知识库以辅助生成响应，并在后台自动生成知识库条目。\""
-    ],
-    [
         "options:[{label:\"Slow\",value:",
         "options:[{label:\"慢\",value:"
     ],
@@ -174,14 +150,6 @@
     [
         "children:\"Setup\"",
         "children:\"初始设置\""
-    ],
-    [
-        "title:\"Agent-driven development\"",
-        "title:\"智能体驱动开发\""
-    ],
-    [
-        "\"Select workspace...\"",
-        "\"选择工作区\""
     ],
     [
         "\"Select workspace to send message\"",
@@ -360,20 +328,12 @@
         "\"打开键盘快捷键\""
     ],
     [
-        "label:\"Copy conversation markdown\"",
-        "label:\"复制会话 Markdown\""
-    ],
-    [
         "title:\"Projects\"",
         "title:\"项目列表\""
     ],
     [
         "children:\"Projects\"",
         "children:\"项目列表\""
-    ],
-    [
-        "children:\"No items found\"",
-        "children:\"未找到项\""
     ],
     [
         "children:\"No matching results\"",
@@ -412,24 +372,12 @@
         "children:\"了解更多\""
     ],
     [
-        "children:\"Proceed\"",
-        "children:\"继续\""
-    ],
-    [
-        "children:\"Always Proceed\"",
-        "children:\"继续\""
-    ],
-    [
         "children:\"Approve\"",
         "children:\"批准\""
     ],
     [
         "children:\"Reject all\"",
         "children:\"全部驳回\""
-    ],
-    [
-        "children:\"Reject all generated responses and revert to the state before triggering battle mode.\"",
-        "children:\"拒绝所有生成的响应，并还原到触发 Battle Mode 前的状态。\""
     ],
     [
         "label:\"Go Back\"",
@@ -548,16 +496,8 @@
         "description:\"一种用于生成流程图、思维导图、时序图、类图、甘特图、Git 图等的类 Markdown 语法。\""
     ],
     [
-        "\"Success, Continuing...\"",
-        "\"登录成功，正在跳转...\""
-    ],
-    [
         "children:\"Use Google Cloud project instead\"",
         "children:\"改用 Google Cloud 项目\""
-    ],
-    [
-        "\"Awaiting Authentication...\"",
-        "\"正在等待身份验证...\""
     ],
     [
         "\"Continue with Google\"",
@@ -604,10 +544,6 @@
         "\"使用其他账号继续\""
     ],
     [
-        "children:\"Having trouble? Let us know\"",
-        "children:\"遇到问题？告诉我们\""
-    ],
-    [
         "\"No conversations yet\"",
         "\"暂无会话\""
     ],
@@ -648,24 +584,8 @@
         "children:\"任何相关信息\""
     ],
     [
-        "children:\"to navigate\"",
-        "children:\"进行导航\""
-    ],
-    [
-        "children:\"to select\"",
-        "children:\"进行选择\""
-    ],
-    [
-        "children:\"Add Folder\"",
-        "children:\"添加文件夹\""
-    ],
-    [
         "children:\"Display Options\"",
         "children:\"显示选项\""
-    ],
-    [
-        "title:\"Project Settings\"",
-        "title:\"项目设置\""
     ],
     [
         "placeholder:\"Search conversations...\"",
@@ -732,18 +652,6 @@
         "children:\"知识生成\""
     ],
     [
-        "label:\"Knowledge\"",
-        "label:\"知识库\""
-    ],
-    [
-        "children:\"Loading conversation...\"",
-        "children:\"正在加载对话...\""
-    ],
-    [
-        "children:\"Failed to load conversation\"",
-        "children:\"加载对话失败\""
-    ],
-    [
         "label:\"Conversation History\"",
         "label:\"对话历史\""
     ],
@@ -788,28 +696,16 @@
         "children:\"聊天模型元数据\""
     ],
     [
-        "children:\"Max Tokens\"",
-        "children:\"最大 Token 数\""
+        "children:\"Max Tokens Until Compaction\"",
+        "children:\"压缩前最大 Token 数\""
     ],
     [
         "label:\"Strict Mode\"",
         "label:\"严格模式\""
     ],
     [
-        "title:\"Strict Mode\"",
-        "title:\"严格模式\""
-    ],
-    [
-        "children:\"Always Ask\"",
-        "children:\"总是询问\""
-    ],
-    [
         "label:\"Always Allow\"",
         "label:\"始终允许\""
-    ],
-    [
-        "description:\"Agent will always ask for your permission before running terminal commands locally and will always request for a review when making changes.\"",
-        "description:\"智能体在本地运行终端命令前总是会征求您的许可，并且在进行更改时总是会请求审查。\""
     ],
     [
         "label:\"Allow List Terminal Commands\"",
@@ -828,20 +724,12 @@
         "label:\"启用终端沙箱\""
     ],
     [
-        "children:\"Terminal execution policy\"",
-        "children:\"终端执行策略\""
-    ],
-    [
         "label:\"Browser Javascript Execution Policy\"",
         "label:\"浏览器 JS 执行策略\""
     ],
     [
         "label:\"Always run\"",
         "label:\"始终运行\""
-    ],
-    [
-        "label:\"Ask every time\"",
-        "label:\"每次都询问\""
     ],
     [
         "label:\"Ask first\"",
@@ -878,5 +766,9 @@
     [
         "\"Open Default Keyboard Shortcuts (JSON)\"",
         "\"键盘快捷键\""
+    ],
+    [
+        "{isUssSetting:!0,label:\"Auto Execution\",type:R0e.Enum,description:[\"Always Proceed - Agent never asks for confirmation before executing terminal commands (except those in the Deny List)\",\"Request Review - Agent always asks for confirmation before executing terminal commands (except those in the Allow List)\"],topic:\"uss-agentPreferences\",options:[{label:\"Always Proceed\",value:yte.EAGER,description:\"Always auto-execute commands unless they are in your deny list. This also allows Agent to auto-execute Browser controls.\"},{label:\"Request Review\",value:yte.OFF,description:\"Never auto-execute commands unless they are in your allow list.\",isDefaultWhenAvailable:!0}],category:NL.CASCADE_CONFIGURATION,overrideSentinelKey:ry.TERMINAL_AUTO_EXECUTION_POLICY,resolveTopicToValue:iVn,generateSettingUpdate:k7t}",
+        "{isUssSetting:!0,label:\"自动执行\",type:R0e.Enum,description:[\"始终运行 - 智能体在执行终端命令前从不请求确认（拒绝清单中的命令除外）\",\"请求审查 - 智能体在执行终端命令前总是请求确认（允许清单中的命令除外）\"],topic:\"uss-agentPreferences\",options:[{label:\"始终运行\",value:yte.EAGER,description:\"除拒绝清单外，始终自动执行终端命令。这还允许智能体自动执行浏览器控件操作。\"},{label:\"请求审查\",value:yte.OFF,description:\"除非命令在您的允许清单中，否则绝不自动执行。\",isDefaultWhenAvailable:!0}],category:NL.CASCADE_CONFIGURATION,overrideSentinelKey:ry.TERMINAL_AUTO_EXECUTION_POLICY,resolveTopicToValue:iVn,generateSettingUpdate:k7t}"
     ]
 ]

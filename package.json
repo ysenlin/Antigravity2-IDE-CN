@@ -1,16 +1,17 @@
 {
   "name": "antigravity-ide-cn",
-  "version": "2.5.5",
+  "version": "2.6.0",
   "private": true,
-  "description": "Antigravity IDE 2.5.5 Windows/macOS 简体中文脚本补丁",
+  "description": "Antigravity IDE 2.6.0 Windows/macOS 简体中文脚本补丁",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "http://172.16.254.253:3000/ysenlin/Antigravity-IDE-cn.git"
   },
   "scripts": {
-    "test": "node --test tests/test_patch_core.js tests/test_live_sample_integration.js tests/test_runtime_flow_contracts.js && python -X utf8 -m unittest discover -s tests -v",
+    "test": "node --test tests/test_patch_core.js tests/test_live_sample_integration.js tests/test_runtime_flow_contracts.js tests/test_hub_loader.js tests/test_hub_integration.js tests/test_hub_followup.js && python -X utf8 -m unittest discover -s tests -v",
     "governance:check": "node scripts/validate_governance.js",
-    "rules:audit": "node scripts/audit_patch_rules.js"
+    "rules:audit": "node scripts/audit_patch_rules.js",
+    "audit:ui": "node scripts/audit_untranslated_ui.js"
   }
 }
