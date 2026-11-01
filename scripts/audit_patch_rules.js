@@ -15,6 +15,28 @@ function countOccurrences(content, source) {
     return count;
 }
 
+function findRuleOverlaps(moduleRules) {
+    const overlaps = [];
+    for (let i = 0; i < moduleRules.length; i += 1) {
+        const longer = moduleRules[i]?.[0];
+        if (typeof longer !== 'string' || longer.length === 0) continue;
+        for (let j = 0; j < moduleRules.length; j += 1) {
+            if (i === j) continue;
+            const shorter = moduleRules[j]?.[0];
+            if (typeof shorter !== 'string' || shorter.length === 0) continue;
+            if (longer.includes(shorter)) {
+                overlaps.push({
+                    longerIndex: i,
+                    shorterIndex: j,
+                    longer,
+                    shorter,
+                });
+            }
+        }
+    }
+    return overlaps;
+}
+
 function auditRules(sampleDir, rules, locations = {}) {
     const modules = {};
     const errors = validateRuleDocument(rules);
@@ -25,6 +47,10 @@ function auditRules(sampleDir, rules, locations = {}) {
         const filepath = path.join(sampleDir, relative);
         const moduleRules = rules[moduleName];
         if (!Array.isArray(moduleRules)) continue;
+        const overlaps = findRuleOverlaps(moduleRules);
+        if (overlaps.length > 0) {
+            errors.push(`${moduleName}: 存在 ${overlaps.length} 处规则子串重叠冲突，会导致 hub_loader 计数校验失败并回退`);
+        }
         if (!fs.existsSync(filepath)) {
             errors.push(`${moduleName}: 缺少样本文件 ${relative}`);
             continue;
@@ -57,12 +83,18 @@ function auditRules(sampleDir, rules, locations = {}) {
             sourceOccurrences: sources.reduce((total, item) => total + item.occurrences, 0),
             zeroMatchCount: zeroMatches.length,
             multiMatchCount: multiMatches.length,
+            overlapCount: overlaps.length,
+            overlaps,
             zeroMatches,
             multiMatches,
             sources,
         };
     }
-    return { ok: errors.length === 0 && Object.values(modules).every(item => item.zeroMatchCount === 0), errors, modules };
+    return {
+        ok: errors.length === 0 && Object.values(modules).every(item => item.zeroMatchCount === 0 && (item.overlapCount || 0) === 0),
+        errors,
+        modules,
+    };
 }
 
 function parseArgs(argv) {
@@ -92,7 +124,8 @@ function locationLabel(item) {
 
 function printText(result) {
     for (const [moduleName, report] of Object.entries(result.modules)) {
-        console.log(`${moduleName}: rules=${report.ruleCount}, source_occurrences=${report.sourceOccurrences}, zero_matches=${report.zeroMatchCount}, multi_matches=${report.multiMatchCount}`);
+        console.log(`${moduleName}: rules=${report.ruleCount}, source_occurrences=${report.sourceOccurrences}, zero_matches=${report.zeroMatchCount}, multi_matches=${report.multiMatchCount}, overlaps=${report.overlapCount || 0}`);
+        for (const item of report.overlaps || []) console.log(`  overlap: #${item.longerIndex + 1} 包含 #${item.shorterIndex + 1}\n    长: ${preview(item.longer)}\n    短: ${preview(item.shorter)}`);
         for (const item of report.zeroMatches) console.log(`  zero ${locationLabel(item)}: ${preview(item.source)}`);
         for (const item of report.multiMatches) console.log(`  multi ${locationLabel(item)} (${item.occurrences}): ${preview(item.source)}`);
     }

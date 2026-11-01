@@ -49,6 +49,8 @@ description: 当需要审查 Antigravity 简体中文补丁代码变更，或 L2
 - 破坏性测试的门禁是否在第一条破坏性操作之前执行，并校验实际目标。
 - 改动是否包含明显无关或高风险范围扩张。
 - 规则索引与有序分片、内置扩展资产、补丁核心和安装脚本的边界是否被破坏。
+- 规则分片是否存在子串包含/重叠冲突（Substring Collision/Overlap）：同模块分片间的规则 target 严禁互为子串；长规则遮蔽短规则会导致 `hub_loader` 的 `rule.consumed !== rule.expected` 计数断言失败，静默回退全英文原生资源。
+- 替换产物 AST 与语法合法性：规则替换（尤其是 JSX、三元运算符、模板字符串与转义引号）后的交付 JS 必须通过 `vm.Script` 完整 AST 解析，严禁因闭合或语法破损导致运行时 `SyntaxError`（表现为界面白屏或 `Couldn't load this view`）。
 - 补丁数据流是否符合 `docs/architecture/CURRENT.md`，且没有产生第二规则源。
 - 错误处理和日志是否安全。
 - 配置和密钥是否存在硬编码。

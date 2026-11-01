@@ -23,7 +23,7 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 3. 按静态 bundle、NLS 消息、内置扩展 manifest、完整 UI 模板、动态渲染 seam、动态 payload 分类。设置、会话、错误、MCP、工作台和权限提示分别覆盖。
 4. 只为稳定且可重复的 render seam 建白名单映射；第三方 MCP 名称、错误 detail、服务器描述、账户/配额实时值不要静态翻译。
 5. 规则必须使用足够长的精确上下文；每个模块 source 唯一、期望命中数明确、无裸词/模糊正则。保留产品名、代码值、命令 ID、URL、路径、变量和占位符。详细边界见 [references/translation-boundaries.md](references/translation-boundaries.md)。
-6. 在临时副本执行 `node --check`、JSON parse、规则全命中/无重复、占位符与 URL 保持、幂等重跑和动态边界检查；不得用真实安装目录做试验。
+6. 在临时副本执行 `node --check`、JSON parse、规则全命中/无重复/无子串重叠包含（0 Overlap）、替换产物 `vm.Script` AST 语法合法性、占位符与 URL 保持、幂等重跑和动态边界检查；不得用真实安装目录做试验。
 
 ## 输出契约
 
@@ -32,6 +32,8 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 ## 常见错误
 
 - 继续维护旧 `extension.js`/`patch_zh.py` 双同步：改为更新当前索引声明的规则分片。
+- 新增更完整长规则时未清理老分片中的残缺短规则：长短规则互相包含会导致运行时 `rules count` 校验失败并静默回退全英文。
+- 在规则替换中破坏 JS 表达式闭合：三元表达式或模板字符串反引号转义错误会导致运行时 `SyntaxError`，前端报错 `Couldn't load this view`。
 - 用裸词替换 `Model`、`Settings`、`On` 等：补齐父节点/长上下文并检查命中数。
 - 把 `unsupported protocol version: "..."` 或 MCP 工具输出翻译成固定文本：只翻译稳定外壳（如“查看 MCP 设置”），原样保留 detail。
 - 因用户明确授权仍再次询问范围：记录授权后直接执行，不扩大到发布或真实 E2E。

@@ -1316,3 +1316,49 @@ test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign An
     assert.match(foreignResult.reason, /unsupported IDE version/i);
     assert.equal(fs.existsSync(foreign.backupRoot), false);
 });
+
+test('agy_hub_web rules have zero substring collisions and preserve valid JS syntax when applied', () => {
+    const vm = require('node:vm');
+    const { loadRuleSet } = require('../rules_loader');
+    const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
+    assert.ok(Array.isArray(rules) && rules.length > 0, 'agy_hub_web rules must be loaded');
+
+    // 1. 无任何长短包含重叠
+    const overlaps = [];
+    for (let i = 0; i < rules.length; i += 1) {
+        const longer = rules[i][0];
+        for (let j = 0; j < rules.length; j += 1) {
+            if (i === j) continue;
+            const shorter = rules[j][0];
+            if (longer.includes(shorter)) {
+                overlaps.push({ longerIndex: i, shorterIndex: j, longer, shorter });
+            }
+        }
+    }
+    assert.deepEqual(overlaps, [], `agy_hub_web 规则中不得存在子串包含重叠，避免 hub_loader 计数校验失败回退英文: ${JSON.stringify(overlaps)}`);
+
+    // 2. 干净或本地样本上的完整 AST 语法解析
+    const rawSamplePath = '/tmp/agy_main_raw.js';
+    if (fs.existsSync(rawSamplePath)) {
+        const source = fs.readFileSync(rawSamplePath, 'utf8');
+        const replacements = new Map();
+        for (const [target, repl] of rules) {
+            const count = source.split(target).length - 1;
+            assert.ok(count >= 1, `规则 target 必须在当前 bundle 中至少出现一次: ${target.slice(0, 60)}`);
+            replacements.set(target, { replacement: repl, count, consumed: 0 });
+        }
+        const literals = Array.from(replacements.keys()).sort((a, b) => b.length - a.length);
+        const pattern = new RegExp(literals.map(v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+        const translated = source.replace(pattern, match => {
+            const rule = replacements.get(match);
+            rule.consumed += 1;
+            return rule.replacement;
+        });
+        for (const [key, rule] of replacements) {
+            assert.equal(rule.consumed, rule.count, `规则消费次数必须等于源文本出现次数: ${key.slice(0, 60)}`);
+        }
+        assert.doesNotThrow(() => {
+            new vm.Script(translated);
+        }, '汉化替换后的 JavaScript 必须保持 100% 合法 AST 语法，不得发生 SyntaxError');
+    }
+});
