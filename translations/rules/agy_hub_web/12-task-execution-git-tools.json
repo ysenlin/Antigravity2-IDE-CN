@@ -172,8 +172,8 @@
     "\"智能体遇到内部错误。\""
   ],
   [
-    "onds))}s`:\"Thought Process\";b=(r,u)=>",
-    "onds))}s`:\"思维过程\";b=(r,u)=>"
+    "var p=b?`Thought for ${Math.max(1,Number(b.seconds))}s`:\"Thought Process\";b=(r,u)=>",
+    "var p=b?`已思考 ${Math.max(1,Number(b.seconds))} 秒`:\"思维过程\";b=(r,u)=>"
   ],
   [
     "t(i3,null,\"No file changes\"):B.create",
@@ -473,7 +473,7 @@
   ],
   [
     "function H_(a,b){var c=a?.titleParts??[];",
-    "function _agZhHubActivityPrefix(a){switch(a){case\"Listing\":return\"正在列出\";case\"Listed\":return\"已列出\";case\"Analyzing\":return\"正在分析\";case\"Analyzed\":return\"已分析\";case\"Running\":return\"正在运行\";case\"Ran\":return\"已运行\";case\"Editing\":return\"正在编辑\";case\"Edited\":return\"已编辑\";case\"Creating\":return\"正在创建\";case\"Created\":return\"已创建\";case\"Deleting\":return\"正在删除\";case\"Deleted\":return\"已删除\";case\"Bookmarking\":return\"正在添加书签\";case\"Bookmarked\":return\"已添加书签\";case\"Removing bookmark\":return\"正在移除书签\";case\"Removed bookmark\":return\"已移除书签\";case\"Canceled bookmark of\":return\"已取消添加书签\";case\"Canceled removal of bookmark\":return\"已取消移除书签\";case\"Canceled edit to\":return\"已取消编辑\";case\"Canceled creation of\":return\"已取消创建\";case\"Canceled deletion of\":return\"已取消删除\";case\"Rejected\":return\"已拒绝\";case\"Canceled\":return\"已取消\";case\"Interrupted\":return\"已中断\";case\"Errored\":return\"出错\";default:return a}}function _agZhHubRunInfo(a){var b=a?.titleParts;if(!b||b.length<2||(a.titlePrefix!==\"Running\"&&a.titlePrefix!==\"Ran\"))return a;var c=b[b.length-1];if(c.part.case!==\"text\"||typeof c.part.value!==\"string\"||!/^· Exited with code -?\\d+$/.test(c.part.value))return a;return{...a,titleParts:[...b.slice(0,-1),{...c,part:{...c.part,value:c.part.value.replace(\"· Exited with code \",\"· 退出码：\")}}]}}function _agZhHubIsPluginAccounts(a,b,c){return a===\"list_plugin_accounts\"&&b?.toolCall?.name===\"list_plugin_accounts\"&&c?.title===\"plugin accounts\"&&(c.titleParts?.length??0)===0&&(c.titlePrefix===\"Listing\"||c.titlePrefix===\"Listed\")}function H_(a,b){var c=a?.titleParts??[];"
+    "function _agZhFormatStepContent(b){if(typeof b!==\"string\")return b;let m;if(m=b.match(/^Checked task\\s+(.+)$/i))return\"已检查任务 \"+m[1];if(m=b.match(/^Checking task\\s+(.+)$/i))return\"正在检查任务 \"+m[1];if(m=b.match(/^Killed task\\s+(.+)$/i))return\"已终止任务 \"+m[1];if(m=b.match(/^Killing task\\s+(.+)$/i))return\"正在终止任务 \"+m[1];if(m=b.match(/^Stopped task\\s+(.+)$/i))return\"已停止任务 \"+m[1];if(m=b.match(/^Stopping task\\s+(.+)$/i))return\"正在停止任务 \"+m[1];if(m=b.match(/^(.+?)\\s+finished$/i))return m[1]+\" 已完成\";return b;}function _agZhHubActivityPrefix(a){switch(a){case\"Listing\":return\"正在列出\";case\"Listed\":return\"已列出\";case\"Analyzing\":return\"正在分析\";case\"Analyzed\":return\"已分析\";case\"Running\":return\"正在运行\";case\"Ran\":return\"已运行\";case\"Editing\":return\"正在编辑\";case\"Edited\":return\"已编辑\";case\"Creating\":return\"正在创建\";case\"Created\":return\"已创建\";case\"Deleting\":return\"正在删除\";case\"Deleted\":return\"已删除\";case\"Bookmarking\":return\"正在添加书签\";case\"Bookmarked\":return\"已添加书签\";case\"Removing bookmark\":return\"正在移除书签\";case\"Removed bookmark\":return\"已移除书签\";case\"Canceled bookmark of\":return\"已取消添加书签\";case\"Canceled removal of bookmark\":return\"已取消移除书签\";case\"Canceled edit to\":return\"已取消编辑\";case\"Canceled creation of\":return\"已取消创建\";case\"Canceled deletion of\":return\"已取消删除\";case\"Rejected\":return\"已拒绝\";case\"Canceled\":return\"已取消\";case\"Interrupted\":return\"已中断\";case\"Errored\":return\"出错\";default:return a}}function _agZhHubRunInfo(a){var b=a?.titleParts;if(!b||b.length<2||(a.titlePrefix!==\"Running\"&&a.titlePrefix!==\"Ran\"))return a;var c=b[b.length-1];if(c.part.case!==\"text\"||typeof c.part.value!==\"string\"||!/^· Exited with code -?\\d+$/.test(c.part.value))return a;return{...a,titleParts:[...b.slice(0,-1),{...c,part:{...c.part,value:c.part.value.replace(\"· Exited with code \",\"· 退出码：\")}}]}}function _agZhHubIsPluginAccounts(a,b,c){return a===\"list_plugin_accounts\"&&b?.toolCall?.name===\"list_plugin_accounts\"&&c?.title===\"plugin accounts\"&&(c.titleParts?.length??0)===0&&(c.titlePrefix===\"Listing\"||c.titlePrefix===\"Listed\")}function H_(a,b){var c=a?.titleParts??[];"
   ],
   [
     "g=H_(n,c===K.CortexStepStatus.DONE?{cascadeId:A,stepIndex:z}:void 0)??g;A=G_(n,h);",
@@ -598,5 +598,17 @@
   [
     "c.commandLine||\"terminal\"",
     "c.commandLine||\"终端\""
+  ],
+  [
+    "function q_({prefix:a,content:b,progressMessage:c,customTitle:d,tooltipText:f}){",
+    "function q_({prefix:a,content:b,progressMessage:c,customTitle:d,tooltipText:f}){a=typeof _agZhHubActivityPrefix===\"function\"&&typeof a===\"string\"?_agZhHubActivityPrefix(a):a;b=typeof _agZhFormatStepContent===\"function\"&&typeof b===\"string\"?_agZhFormatStepContent(b):b;"
+  ],
+  [
+    "text:b??(d>=0?`Thinking for ${Math.max(1,d)}s`:\"Thinking\"),persistKey:",
+    "text:b??(d>=0?`已思考 ${Math.max(1,d)} 秒`:\"正在思考\"),persistKey:"
+  ],
+  [
+    "?`Thought for ${Math.max(1,Number(N.seconds))}s`:\"Thought Process\";var Q=B.createElement(\"span\",{cla",
+    "?`已思考 ${Math.max(1,Number(N.seconds))} 秒`:\"思考过程\";var Q=B.createElement(\"span\",{cla"
   ]
 ]
