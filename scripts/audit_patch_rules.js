@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { MODULE_PATHS, loadRuleSet, validateRuleDocument } = require('../rules_loader');
+const { literalPattern, normalizeExactRules } = require('../patch_core');
 
 function countOccurrences(content, source) {
     if (!source) return 0;
@@ -37,6 +38,23 @@ function findRuleOverlaps(moduleRules) {
     return overlaps;
 }
 
+function traceNativeConsumption(content, moduleRules) {
+    const normalized = normalizeExactRules(content, moduleRules);
+    const consumed = new Map();
+    if (normalized.length) {
+        const pattern = literalPattern(new Map(normalized).keys());
+        content.replace(pattern, source => {
+            consumed.set(source, (consumed.get(source) || 0) + 1);
+            return source;
+        });
+    }
+    return normalized.map(([source], index) => ({
+        index,
+        expected: countOccurrences(content, source),
+        consumed: consumed.get(source) || 0,
+    }));
+}
+
 function auditRules(sampleDir, rules, locations = {}) {
     const modules = {};
     const errors = validateRuleDocument(rules);
@@ -49,7 +67,7 @@ function auditRules(sampleDir, rules, locations = {}) {
         if (!Array.isArray(moduleRules)) continue;
         const overlaps = findRuleOverlaps(moduleRules);
         if (overlaps.length > 0) {
-            errors.push(`${moduleName}: 存在 ${overlaps.length} 处规则子串重叠冲突，会导致 hub_loader 计数校验失败并回退`);
+            errors.push(`${moduleName}: 存在 ${overlaps.length} 处规则子串重叠冲突${moduleName === 'agy_hub_web' ? '，会导致 hub_loader 计数校验失败并回退' : '，须核对原生最长优先匹配的实际消费及替换语义'}`);
         }
         if (!fs.existsSync(filepath)) {
             errors.push(`${moduleName}: 缺少样本文件 ${relative}`);
@@ -78,6 +96,10 @@ function auditRules(sampleDir, rules, locations = {}) {
         });
         const zeroMatches = sources.filter(item => item.occurrences === 0);
         const multiMatches = sources.filter(item => item.occurrences > 1);
+        const consumption = moduleName !== 'agy_hub_web' && moduleRules.every(pair => Array.isArray(pair)
+            && pair.length === 2 && pair.every(value => typeof value === 'string') && pair[0].length > 0)
+            ? traceNativeConsumption(content, moduleRules) : [];
+        const shadowedRules = consumption.filter(item => item.expected > item.consumed);
         modules[moduleName] = {
             ruleCount: moduleRules.length,
             sourceOccurrences: sources.reduce((total, item) => total + item.occurrences, 0),
@@ -85,6 +107,9 @@ function auditRules(sampleDir, rules, locations = {}) {
             multiMatchCount: multiMatches.length,
             overlapCount: overlaps.length,
             overlaps,
+            shadowedRuleCount: shadowedRules.length,
+            fullyShadowedRuleCount: shadowedRules.filter(item => item.consumed === 0).length,
+            shadowedRules,
             zeroMatches,
             multiMatches,
             sources,
@@ -126,6 +151,7 @@ function printText(result) {
     for (const [moduleName, report] of Object.entries(result.modules)) {
         console.log(`${moduleName}: rules=${report.ruleCount}, source_occurrences=${report.sourceOccurrences}, zero_matches=${report.zeroMatchCount}, multi_matches=${report.multiMatchCount}, overlaps=${report.overlapCount || 0}`);
         for (const item of report.overlaps || []) console.log(`  overlap: #${item.longerIndex + 1} 包含 #${item.shorterIndex + 1}\n    长: ${preview(item.longer)}\n    短: ${preview(item.shorter)}`);
+        for (const item of report.shadowedRules || []) console.log(`  shadowed #${item.index + 1}: expected=${item.expected}, consumed=${item.consumed}`);
         for (const item of report.zeroMatches) console.log(`  zero ${locationLabel(item)}: ${preview(item.source)}`);
         for (const item of report.multiMatches) console.log(`  multi ${locationLabel(item)} (${item.occurrences}): ${preview(item.source)}`);
     }
@@ -173,4 +199,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { MODULE_PATHS, auditRules, countOccurrences, loadRuleSet, validateRuleDocument };
+module.exports = { MODULE_PATHS, auditRules, countOccurrences, loadRuleSet, validateRuleDocument, traceNativeConsumption };

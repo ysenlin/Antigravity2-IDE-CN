@@ -1,7 +1,7 @@
 [
     [
         ".useState)(\"local\"),Ea=[{id:\"local\",label:\"This Computer\"},{id:\"cloud\",label:\"Cloud\"}],{cloudPreset",
-        ".useState)(\"local\"),Ea=[{id:\"local\",label:\"本机\"},{id:\"cloud\",label:\"Cloud\"}],{cloudPreset"
+        ".useState)(\"local\"),Ea=[{id:\"local\",label:\"本机\"},{id:\"cloud\",label:\"云端\"}],{cloudPreset"
     ],
     [
         "xd,Dg=(0,B.useMemo)(()=>xd===\"use_global\"?\"Inherit Global\":xd===\"custom\"?\"Custom\":LS[ic][xd]?.displayName??\"Custom\",[xd,ic]),Je=(0,B.useMemo)(()=>xd===\"use_g",
@@ -69,7 +69,7 @@
     ],
     [
         "ction:\"mcp\",label:\"MCP Tools\",description:\"External tools the agent can call via Model Context Protocol.\",grants:Ha,onChangeGrants:k,onItemChange:ia(\"Terminal & Tooling Permissions\",\"MCP Tools\"),placeholder:\"Enter tool name or server...\",borderless:!0}),Uf=B.createElement(kQ,{label:\"File Access Rules\",badge:Ia>0?Ia:void 0,\ndescription:\"Configure allowed and denied paths for file reads and writes.\",rightElement:B.createElement(CB,{variant:",
-        "ction:\"mcp\",label:\"MCP Tools\",description:\"智能体可通过模型上下文协议调用的外部工具。\",grants:Ha,onChangeGrants:k,onItemChange:ia(\"终端与工具权限\",\"MCP Tools\"),placeholder:\"输入工具名称或服务器…\",borderless:!0}),Uf=B.createElement(kQ,{label:\"文件访问规则\",badge:Ia>0?Ia:void 0,\ndescription:\"配置文件读写的允许和拒绝路径。\",rightElement:B.createElement(CB,{variant:"
+        "ction:\"mcp\",label:\"MCP 工具\",description:\"智能体可通过模型上下文协议调用的外部工具。\",grants:Ha,onChangeGrants:k,onItemChange:ia(\"终端与工具权限\",\"MCP Tools\"),placeholder:\"输入工具名称或服务器…\",borderless:!0}),Uf=B.createElement(kQ,{label:\"文件访问规则\",badge:Ia>0?Ia:void 0,\ndescription:\"配置文件读写的允许和拒绝路径。\",rightElement:B.createElement(CB,{variant:"
     ],
     [
         "}},\"Open\")}),Ye=B.createElement(kQ,{label:\"Network Access Rules\",badge:za>0?za:void 0,description:\"Configure allowed and denied URLs for reading.\",rightElement:B.createElement(CB,{variant:",
@@ -177,7 +177,7 @@
     ],
     [
         "tiveOnMobile:!0,label:\"Cloud\",description:\"Controls permissions for cloud conversations.\",disabled:ka,tooltip:V,value:vE[ba.getEffe",
-        "tiveOnMobile:!0,label:\"Cloud\",description:\"控制云端会话的权限。\",disabled:ka,tooltip:V,value:vE[ba.getEffe"
+        "tiveOnMobile:!0,label:\"云端\",description:\"控制云端会话的权限。\",disabled:ka,tooltip:V,value:vE[ba.getEffe"
     ],
     [
         "B.Fragment,null,B.createElement(lQ,{title:\"Network Permissions\"},B.createElement(jQ,null,Ye)),!D&&B.createElement(lQ,{title:\"Terminal & Tooling Permissions\"},B.createElement(jQ,null,$h)))):!Pa||Cc||",

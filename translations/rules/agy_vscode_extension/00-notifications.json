@@ -72,7 +72,7 @@
     "n.window.showInformationMessage(`智能体在 ${c} 中的更改替换了您编辑过的行。拒绝该更改以保留您的行。`)"
   ],
   [
-    "this.controller.options=\n{placeHolder:`Add a comment / instruction for ${this.displayName}...`};",
-    "this.controller.options=\n{placeHolder:`为 ${this.displayName} 添加评论或指令...`};"
+    "this.controller.options=\r\n{placeHolder:`Add a comment / instruction for ${this.displayName}...`};",
+    "this.controller.options=\r\n{placeHolder:`为 ${this.displayName} 添加评论或指令...`};"
   ]
 ]

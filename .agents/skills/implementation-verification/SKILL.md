@@ -30,8 +30,8 @@ description: 设计任务、实现、返修、缺陷分析和审查高风险链�
 
 - 测试应证明契约，而不是仅证明某行代码被调用。
 - 对“只能更新已有 checksum”“不得结束其他安装的进程”“状态不明不得写入”等排他性要求，使用能够排除错误路径的严格断言。
-- 对规则分片（`agy_hub_web` 等），必须断言全量规则不存在长短子串重叠包含（0 Overlap）；长规则遮蔽短规则会导致运行时 `rule.consumed !== rule.expected` 判定失败并静默回退全英文。
-- 对替换后交付的 JavaScript 产物，必须使用 `new vm.Script(candidate)` 校验完整 AST 语法，彻底消除模板字符串/三元运算符/引号破坏语法导致的 `Couldn't load this view` 异常。
+- 对规则分片按实际匹配器验证原文区间、消费次数与显示结果；静态包含报告和完整候选的消费断言分别保留。取证步骤见[词典命中与渲染验证](../auditing-antigravity-localization/references/translation-boundaries.md)。
+- 校验最终 JavaScript 的完整语法。经典 HTTP 脚本可用 `new vm.Script(candidate)`，ES 模块使用模块语法检查。解析通过后仍须验证实际加载与渲染。
 - 对补丁入口和候选事务，验证参数、返回结构、失败阶段和文件未被部分写入。
 - 修复一个审查示例后，检查同类等价输入，避免只针对示例打补丁。
 

@@ -26,6 +26,7 @@ const HUB_IDENTITY = Object.freeze({
     expectedAgySha512: {
         win32: [
             '6f44299b3b2f8ddb349f1e21bf07962c602a117adb62d7e81a4b041ede2067ec77ed26059f8636cb94295bfc9dd9f8ca9bf9ca4f4b4159ee6171a17a082c4082',
+            'c6d2f63ea6f1057c8c0262c977e27d7ddb4d34f8ddd0584efee2fd9145699c790d6e3fdbc6189f557e8e9d5656d40694ee769385b35f947d2f6c1e303bd98afe',
         ],
         darwin: [
             'ca1c6241a315dd6d00bd0ca32d7f2e92e5949292a125146ac62f65bf13bf7d2eb113b8a8ae7de5f54b3f100d31dcc9207d4c1e3d6425973f10dca4aab8da3080',
@@ -399,9 +400,9 @@ function literalPattern(values) {
         .join('|'), 'g');
 }
 
-function replaceExact(content, rules) {
+function normalizeExactRules(content, rules) {
     const isCRLF = content.includes('\r\n');
-    const normalizedRules = rules.map(([source, replacement]) => {
+    return rules.map(([source, replacement]) => {
         if (!isCRLF && source.includes('\r\n')) {
             return [source.replace(/\r\n/g, '\n'), replacement.replace(/\r\n/g, '\n')];
         }
@@ -410,6 +411,10 @@ function replaceExact(content, rules) {
         }
         return [source, replacement];
     });
+}
+
+function replaceExact(content, rules) {
+    const normalizedRules = normalizeExactRules(content, rules);
     const sourceContent = content.replace(/^\/\* zh-hans-patched[^*]*\*\/\r?\n?/, '');
     let output = sourceContent;
     const replacements = new Map(normalizedRules);
@@ -863,6 +868,7 @@ function applyPatch(options = {}) {
                 patchedSha256: sha256(entry.content),
             };
         }
+        options.beforeWrite?.();
         if (backups.size > 0) {
             reportProgress(options, 'backup', '正在创建原始版本绑定备份...');
             for (const [backupPath, content] of backups) {
@@ -879,6 +885,7 @@ function applyPatch(options = {}) {
         reportProgress(options, 'write', '所有汉化文件写入完成！');
         invalidateActiveLanguagePackCache(options, fsApi);
         reportProgress(options, 'clean', '已清理语言包运行时缓存。');
+        options.verifyWrittenFiles?.();
         writeAtomic(fsApi, manifestFile, jsonBuffer(manifest));
         return { ok: true, changed: true, manifestPath: manifestFile, ruleResults: candidates.ruleResults };
     } catch (error) {
@@ -952,6 +959,7 @@ function revertPatch(options = {}) {
 
     const patched = new Map(restoreEntries.map(entry => [entry.target, fsApi.readFileSync(entry.target)]));
     try {
+        options.beforeWrite?.();
         for (const entry of restoreEntries) {
             reportProgress(options, 'restore', `正在还原 ${entry.key}...`, { file: entry.key });
             writeAtomic(fsApi, entry.target, entry.content);
@@ -959,6 +967,7 @@ function revertPatch(options = {}) {
         }
         invalidateActiveLanguagePackCache(options, fsApi);
         reportProgress(options, 'clean', '已清理语言包运行时缓存。');
+        options.verifyWrittenFiles?.();
         return { ok: true, changed: true, manifestPath: manifestFile };
     } catch (error) {
         const rollbackErrors = [];
@@ -980,6 +989,11 @@ function revertPatch(options = {}) {
 }
 
 module.exports = {
+    literalPattern,
+    normalizeExactRules,
+    replaceExact,
+    backupRoot,
+    writeAtomic,
     injectHubLoader,
     preserveHubNavigation,
     HUB_IDENTITY,

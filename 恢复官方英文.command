@@ -45,12 +45,5 @@ if [ "$AG_EXIT" -ne 0 ]; then
     exit "$AG_EXIT"
 fi
 
-if ! /usr/bin/xattr -dr com.apple.quarantine "$AG_APP" 2>/dev/null || \
-   ! /usr/bin/codesign --force --deep --sign - --timestamp=none "$AG_APP"; then
-    echo "[ERROR] 官方文件已经恢复，但 macOS 应用重签名失败，请保留终端输出并不要启动 IDE。"
-    [ -t 0 ] && read -r -p "按回车键关闭..."
-    exit 1
-fi
-
 open "$AG_APP"
 exit $?

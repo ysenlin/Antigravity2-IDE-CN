@@ -860,8 +860,8 @@
         "kedChange:d,disabled:a,children:v(\"span\",{title:l,children:\"启用推荐的技能\"})}"
     ],
     [
-        "sk the agent to diagnose and fix this server\",\"aria-label\":`Fix with Agent: ${i}`,onClick:n,",
-        "sk the agent to diagnose and fix this server\",\"aria-label\":`使用智能体修复: ${i}`,onClick:n,"
+        "\"aria-label\":`Fix with Agent: ${i}`,onClick:n,",
+        "\"aria-label\":`使用智能体修复: ${i}`,onClick:n,"
     ],
     [
         "icon:v(Re,{name:\"auto_awesome\",size:12}),children:\"Fix with Agent\"}",
@@ -2154,5 +2154,13 @@
     [
         "children:[\"Payload: \",r4t(t)]",
         "children:[\"载荷： \",r4t(t)]"
+    ],
+    [
+        "t.FilesChanged=\"Files Changed\",t.SourceControl=\"Source Control\"",
+        "t.FilesChanged=\"文件变更\",t.SourceControl=\"源代码管理\""
+    ],
+    [
+        "children:h?\"See less\":\"See all\"",
+        "children:h?\"收起\":\"查看全部\""
     ]
 ]

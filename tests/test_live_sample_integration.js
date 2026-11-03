@@ -122,6 +122,11 @@ test('explicit 2.6.0 clean sample completes install, idempotency, syntax, and ex
     const first = applyPatch(options);
     assert.equal(first.ok, true, first.reason);
     assert.equal(first.changed, true);
+    const installedMain = fs.readFileSync(path.join(installDir, 'out/main.js'), 'utf8');
+    const indexedRules = require('../rules_loader').loadRuleSet(packageDir).rules.agy_hub_web;
+    const embeddedConfig = JSON.stringify({ ...require('../patch_core').HUB_IDENTITY, rules: indexedRules });
+    assert.equal(installedMain.split(`)(${embeddedConfig}, zhHubCreateRequire(import.meta.url))`).length, 2,
+        'installed bootstrap embeds the exact version pins and ordered rules');
     for (const relative of REQUIRED_FILES.filter(name => name.endsWith('.js'))) {
         childProcess.execFileSync(process.execPath, ['--check', path.join(installDir, relative)], { stdio: 'pipe' });
     }

@@ -310,8 +310,15 @@ test('actual HTTP source fetch follows no redirects and forwards no identity hea
 
 test('production owner probe uses static encoded PowerShell and dedicated environment values', async t => {
     if (process.platform !== 'win32') { t.skip('Windows process probe contract'); return; }
+    const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-owner-'));
+    t.after(() => fs.rmSync(profile, { recursive: true, force: true }));
+    const executablePath = path.join(profile, '.gemini', 'bin', 'agy.exe');
+    fs.mkdirSync(path.dirname(executablePath), { recursive: true });
+    fs.writeFileSync(executablePath, binary);
     const calls = [];
-    const requireFn = name => name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+    const requireFn = name => name === 'node:os' ? { ...os, homedir: () => profile }
+        : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
         calls.push({ executable, args, options }); callback(null, '{"identity":"pid:1/creation:1"}');
     } } : require(name);
     const { config } = fixture();
@@ -331,7 +338,7 @@ test('production owner probe uses static encoded PowerShell and dedicated enviro
     assert.equal(call.options.env.AGY_CN_IDE_EXE, process.execPath);
     assert.equal(call.options.env.AGY_CN_IDE_PID, String(process.pid));
     assert.equal(call.options.env.AGY_CN_PORT, '12345');
-    assert.equal(call.options.env.AGY_CN_BINARY, require('node:path').join(require('node:os').homedir(), '.gemini', 'bin', 'agy.exe'));
+    assert.equal(call.options.env.AGY_CN_BINARY, executablePath);
     assert.equal(call.options.windowsHide, true);
 
     assert.ok(script.includes('"$env:SystemRoot/System32/netstat.exe" -ano'));

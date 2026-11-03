@@ -5,7 +5,7 @@
     ],
     [
         "n=B.useMemo(()=>{if(p===\"recording\")return\"Stop Recording and Send\";if(!a)return`Send Message ${H}`;var J=G==",
-        "n=B.useMemo(()=>{if(p===\"recording\")return\"停止录音并发送\";if(!a)return`Send Message ${H}`;var J=G=="
+        "n=B.useMemo(()=>{if(p===\"recording\")return\"停止录音并发送\";if(!a)return`发送消息 ${H}`;var J=G=="
     ],
     [
         "sageDeliveryStrategy.NEXT_INVOCATION,\nL=J?\"Queue Message\":\"Send Immediately\";return B.createElement(\"div\",{className:\"",
@@ -101,6 +101,26 @@
     ],
     [
         "stify-end gap-3 mt-5\"},B.createElement(CB,{size:\"md\",variant:\"secondary\",onClick:b},\"Cancel\"),B.createElement(CB,{size:\"md\",variant:\"primary\",onClick:c,\"data-autofocus\":\"true\"},d.length>0?\"Update Anyway\":\"Update\"))))};function Pzc(){var {shouldS",
-        "stify-end gap-3 mt-5\"},B.createElement(CB,{size:\"md\",variant:\"secondary\",onClick:b},\"取消\"),B.createElement(CB,{size:\"md\",variant:\"primary\",onClick:c,\"data-autofocus\":\"true\"},d.length>0?\"仍然更新\":\"Update\"))))};function Pzc(){var {shouldS"
+        "stify-end gap-3 mt-5\"},B.createElement(CB,{size:\"md\",variant:\"secondary\",onClick:b},\"取消\"),B.createElement(CB,{size:\"md\",variant:\"primary\",onClick:c,\"data-autofocus\":\"true\"},d.length>0?\"仍然更新\":\"更新\"))))};function Pzc(){var {shouldS"
+    ],
+    [
+        "function zjb(a){return a.map(b=>{if(Rb(b,K.McpPromptSpecSchema))",
+        "function _agZhHubContextDescription(a,b){if(typeof b!==\"string\"||!a?.info)return b;var c=a.info,d=String(c.definitionPath||\"\").replace(/\\\\/g,\"/\"),e;if(c.type===1&&!c.definitionPath&&!c.plugin&&c.name===a.title)e={goal:[\"Run until the specified goal is completely finished.\",\"运行至指定目标彻底完成。\"],compact:[\"Compact the conversation now (summarize history to free up the context window).\",\"立即压缩对话并总结历史记录，以释放上下文窗口空间。\"],schedule:[\"Run an instruction on a recurring schedule or as a one-time timer.\",\"按周期计划运行指令，或设置一次性定时器。\"],browser:[\"Invoke a browser agent for web tasks.\",\"调用浏览器智能体处理网页任务。\"],plan:[\"Plan carefully before executing a task.\",\"执行任务前先周密规划。\"],\"grill-me\":[\"Interview me to align on a plan.\",\"通过访谈与我对齐计划。\"],teamwork:[\"Invoke a team of agents to autonomously tackle large projects.\",\"调用多个团队智能体自主完成大型项目。\"],learn:[\"Reflect on recent successes or corrections to capture reusable skills or rules.\",\"回顾近期成功经验或修正内容，提炼可复用的技能或规则。\"],boost:[\"Invoke the Boost multi-agent orchestrator for complex tasks.\",\"调用 Boost 多智能体编排器处理复杂任务。\"]}[c.name];else if(c.type===2&&!c.plugin&&c.name===a.title){if(c.name===\"agy-customizations\"&&/^(?:[A-Za-z]:\\/Users\\/[^/]+|\\/(?:Users|home)\\/[^/]+)\\/\\.gemini\\/(?:antigravity|antigravity-ide|antigravity-cli)\\/builtin\\/skills\\/agy-customizations\\/SKILL\\.md$/.test(d))e=[\"Comprehensive guide and reference for the Antigravity Customization System. Use to explain how customizations work, their loading priority, discovery mechanisms, and to guide the creation of skills, rules, plugins, hooks, and MCP servers.\",\"Antigravity 自定义系统的综合指南与参考资料。用于说明自定义项的工作方式、加载优先级和发现机制，并指导创建技能、规则、插件、钩子和 MCP 服务器。\"];else if(c.name===\"antigravity-guide\"&&/^(?:[A-Za-z]:\\/Users\\/[^/]+|\\/(?:Users|home)\\/[^/]+)\\/\\.gemini\\/(?:antigravity|antigravity-ide|antigravity-cli)\\/builtin\\/skills\\/antigravity_guide\\/SKILL\\.md$/.test(d))e=[\"Provides a comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), including the Antigravity CLI (agy), Antigravity 2.0, Antigravity IDE, Python SDK, slash commands, keybindings, and customizations (skills, rules, MCP, sidecars). Activate this skill when the user asks questions about how to use, configure, or customize Antigravity, AGY, the agy CLI, the Antigravity IDE, or Antigravity 2.0.\",\"Google Antigravity（AGY）的综合指南、快速参考和站点地图，涵盖 Antigravity CLI（agy）、Antigravity 2.0、Antigravity IDE、Python SDK、斜杠命令、快捷键和自定义项（技能、规则、MCP、sidecar）。当用户询问如何使用、配置或自定义 Antigravity、AGY、agy CLI、Antigravity IDE 或 Antigravity 2.0 时启用此技能。\"]};return e&&e[0]===b?e[1]:b}function zjb(a){return a.map(b=>{if(Rb(b,K.McpPromptSpecSchema))"
+    ],
+    [
+        "b.description,b.title,b.info?.icon||b.info?.logo?B.createElement(aE,",
+        "_agZhHubContextDescription(b,b.description),b.title,b.info?.icon||b.info?.logo?B.createElement(aE,"
+    ],
+    [
+        "description:b.description||b.info?.modelFacingText}:void 0)",
+        "description:_agZhHubContextDescription(b,b.description||b.info?.modelFacingText)}:void 0)"
+    ],
+    [
+        "D&&c&&F.sideQuestion&&ia.unshift({$typeName:\"exa.cortex_pb.WorkflowSpec\",name:\"btw\",description:\"Ask a quick question without interrupting the main conversation.\",path:\"btw\",content:\"\"})",
+        "D&&c&&F.sideQuestion&&ia.unshift(_agZhHubBtw)"
+    ],
+    [
+        "[],void 0,b.description,b.name,c);throw Error(`Unknown SlashCommandItem type: ${b}`);})}",
+        "[],void 0,b===_agZhHubBtw?\"提出一个简短问题，不打断主对话。\":b.description,b.name,c);throw Error(`Unknown SlashCommandItem type: ${b}`);})}const _agZhHubBtw={$typeName:\"exa.cortex_pb.WorkflowSpec\",name:\"btw\",description:\"Ask a quick question without interrupting the main conversation.\",path:\"btw\",content:\"\"};"
     ]
 ]

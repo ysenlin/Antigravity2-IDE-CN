@@ -2,11 +2,9 @@
 
 本项目为 Windows 和 macOS 版 **Antigravity IDE 2.6.0** 提供一键简体中文脚本补丁。自 2.5.2 起，不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
 
-> 2.6.0 当前仍为适配候选。Windows 已验证真实安装、恢复、重装及新版设置 / Agent 的本批中文 UI；macOS 实机及有副作用的业务流程未验。分层结果见 [T06 实机验收记录](docs/tasks/2026-10-30/task_20261030_T06_upgrade-260-live-acceptance.md)。
+> **2.6.0 正在做发布验收。** Windows 真实窗口已核对 67 个插件的列表说明、斜杠命令和历史运行卡片。随后十三图修复在固定前端的实际 HTTP 候选验证，合计 789 条规则、803 处替换。详见 [T11 窗口记录](docs/tasks/2026-11-02/task_20261102_T11_live-ui.md) 和 [T12 候选记录](docs/tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)。
 
-> 当前工作区已适配固定版本的 agy 1.4.12 前端，本批 330 条规则覆盖设置、会话、模型与用量等界面；设置加载错误的组合修复已通过真实重开、双窗口与恢复验证。规则数量不代表完整 UI 覆盖，后端更新漂移会拒绝汉化资源，详见 [T08 任务](docs/tasks/2026-10-31/task_20261031_T08_agy-batch-adaptation.md)。尚未发布此候选。
-
-项目地址：<http://172.16.254.253:3000/ysenlin/Antigravity-IDE-cn>
+> 正式标签待外部后端恢复、原生规则审计及 macOS 真机验收完成。脚本在用户本机执行。Windows 界面汉化修改 IDE 资源；会话标题另行修改受支持的 `agy.exe`。标题改写期间 Windows 将原 Google 签名报告为 `HashMismatch`，恢复原件后为 `Valid`。macOS 使用系统自带工具在本机做 ad-hoc 重签。当前门禁见 [T13](docs/tasks/2026-11-03/task_20261103_T13_prepare-source-tag.md)。
 
 > 本项目重点汉化 Antigravity 专属设置、Agent、会话、错误提示和内置扩展文案。VS Code 基础界面仍建议启用微软官方 Chinese (Simplified) Language Pack。
 

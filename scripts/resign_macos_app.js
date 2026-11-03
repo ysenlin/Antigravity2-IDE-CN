@@ -4,29 +4,12 @@ const cp = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-function run(cmd, args) {
-    try {
-        const res = cp.spawnSync(cmd, args, { encoding: 'utf8' });
-        return { ok: res.status === 0, stdout: res.stdout, stderr: res.stderr, status: res.status };
-    } catch (e) {
-        return { ok: false, error: e.message };
-    }
+function verifyMacApp(appPath, run = cp.execFileSync) {
+    run('/usr/bin/codesign', ['--verify', '--deep', '--strict', appPath]);
 }
 
-function resignMacApp(appPath) {
-    if (process.platform !== 'darwin') {
-        return { ok: true, skipped: true, reason: 'not macOS' };
-    }
-
-    if (!fs.existsSync(appPath)) {
-        return { ok: false, reason: `App not found: ${appPath}` };
-    }
-
-    console.log(`[macOS 签名] 开始对 ${appPath} 执行深度净化与重签名...`);
-
-    // 1. 递归清除所有扩展属性（包括 com.apple.quarantine 和 com.apple.provenance）
-    run('/usr/bin/xattr', ['-cr', appPath]);
-    console.log('[macOS 签名] 隔离标记与扩展属性已递归清除。');
+function resignMacApp(appPath, run = cp.execFileSync) {
+    run('/usr/bin/xattr', ['-dr', 'com.apple.quarantine', appPath]);
 
     const frameworksDir = path.join(appPath, 'Contents', 'Frameworks');
     if (fs.existsSync(frameworksDir)) {
@@ -68,30 +51,14 @@ function resignMacApp(appPath) {
     }
 
     // 4. 签整包
-    const outerRes = run('/usr/bin/codesign', ['--force', '--deep', '--sign', '-', '--timestamp=none', appPath]);
-    if (!outerRes.ok) {
-        console.error('[macOS 签名] 外层重签名失败:', outerRes.stderr);
-        return { ok: false, reason: outerRes.stderr };
-    }
-    console.log('[macOS 签名] 本地 ad-hoc 签名已成功封印。');
-
-    // 5. 校验签名完整性
-    const verifyRes = run('/usr/bin/codesign', ['--verify', '--deep', '--strict', '--verbose=2', appPath]);
-    console.log(`[macOS 签名] 严格验签状态: ${verifyRes.ok ? '通过 (Valid)' : '未通过'}`);
-
-    // 6. 刷新 LaunchServices 缓存
-    const lsregister = '/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister';
-    if (fs.existsSync(lsregister)) {
-        run(lsregister, ['-f', appPath]);
-    }
-
-    return { ok: true, verified: verifyRes.ok };
+    run('/usr/bin/codesign', ['--force', '--deep', '--sign', '-', '--timestamp=none', appPath]);
+    verifyMacApp(appPath, run);
 }
 
 if (require.main === module) {
     const target = process.argv[2] || '/Applications/Antigravity IDE.app';
-    const result = resignMacApp(target);
-    process.exit(result.ok ? 0 : 1);
+    if (process.platform !== 'darwin') throw new Error('requires macOS codesign');
+    resignMacApp(target);
 }
 
-module.exports = { resignMacApp };
+module.exports = { resignMacApp, verifyMacApp };

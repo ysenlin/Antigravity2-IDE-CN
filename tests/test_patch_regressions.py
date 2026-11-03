@@ -142,7 +142,7 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
         )
         for module in CORE_BUNDLES:
             pairs = self.rules[module]
-            targets = "\n".join(target for _, target in pairs)
+            targets = "\n".join(pair[1] for pair in pairs)
             for fragment in expected_fragments:
                 self.assertIn(fragment, targets, f"{module}: {fragment}")
             if module == "workbench":
@@ -152,7 +152,7 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
 
     def test_online_plugin_catalog_payloads_remain_runtime_data(self):
         targets = "\n".join(
-            target for pairs in self.rules.values() for _, target in pairs
+            pair[1] for pairs in self.rules.values() for pair in pairs
         )
         for payload in (
             '"Android":"',
@@ -160,9 +160,9 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
             '"Google Antigravity SDK":"',
             '"Chrome DevTools":"',
             '"Dart and Flutter":"',
-            'Core tools and knowledge required to develop for Android',
         ):
             self.assertNotIn(payload, targets)
+        self.assertTrue(any("_agZhPlugins" in pair[1] for pair in self.rules["jetski_main"]))
 
     def test_dist_extension_rules_translate_git_and_commit_errors(self):
         pairs = self.rules["antigravity_extension"]
@@ -279,7 +279,11 @@ for (const [relative, content] of Object.entries(result.files)) {
         for module in CORE_BUNDLES:
             for literal in audited_literals:
                 with self.subTest(module=module, literal=literal):
-                    self.assertEqual(outputs[module].count(json.dumps(literal)), 0, (module, literal))
+                    candidate = outputs[module]
+                    if literal == "Plugin update required":
+                        # The display lookup needs its exact English input key.
+                        candidate = candidate.replace('["Plugin update required","需要更新插件"]', '')
+                    self.assertEqual(candidate.count(json.dumps(literal)), 0, (module, literal))
 
         for module, jsx, icon, server, click, checked, change, disabled, status in (
             ("out_main", "h", "me", "n", "r", "a", "u", "o", "kY"),
@@ -445,7 +449,7 @@ for (const [relative, content] of Object.entries(result.files)) {
         for source, target in expected.items():
             self.assertEqual(workbench.get(source), target)
 
-        patched = apply_rules(self.raw["workbench"], self.rules["workbench"])
+        patched = self.production_candidates()["workbench"]
         for source, target in expected.items():
             self.assertNotIn(source, patched)
             self.assertIn(target, patched)
@@ -909,7 +913,7 @@ for (const [relative, content] of Object.entries(result.files)) {
         for module in ("out_main", "jetski_main"):
             self.assertEqual(self.raw[module].count(source), 0, module)
 
-        patched = apply_rules(self.raw["workbench"], self.rules["workbench"])
+        patched = self.production_candidates()["workbench"]
         self.assertFalse(source in patched)
         self.assertEqual(patched.count(target), 1)
         self.assertTrue("cascadeIds:r" in patched)
@@ -1194,7 +1198,7 @@ console.log('MCP runtime payload contracts passed');
         self.assertEqual(self.raw["workbench"].count(source), 1)
         self.assertEqual(self.raw["workbench"].count('statusMessage:"Task timed out."'), 2)
 
-        patched = apply_rules(self.raw["workbench"], self.rules["workbench"])
+        patched = self.production_candidates()["workbench"]
         self.assertNotIn(source, patched)
         self.assertNotIn('statusMessage:"Task timed out."', patched)
         self.assertEqual(patched.count('statusMessage:"任务已超时。"'), 2)
@@ -1394,6 +1398,10 @@ console.log('MCP runtime payload contracts passed');
                 self.assertIn(fragment, targets, f"{module}: {fragment}")
 
             patched = self.production_candidates()[module]
+            if module == "out_main":
+                # The bootstrap embeds untranslated Hub search keys as JSON data.
+                _, seam, patched = patched.partition(", zhHubCreateRequire(import.meta.url));\n")
+                self.assertTrue(seam, "expected native bundle after the Hub bootstrap")
             for residual in (
                 'Background Process${',
                 '"Files":this.type===1?"Directories":"Code Context Items"',

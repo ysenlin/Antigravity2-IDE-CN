@@ -48,6 +48,7 @@
     "agy_hub_web/10-permissions-settings-drilldown.json",
     "agy_hub_web/11-customizations.json",
     "agy_hub_web/12-task-execution-git-tools.json",
-    "agy_hub_web/13-context-menus-cards-dialogs.json"
+    "agy_hub_web/13-context-menus-cards-dialogs.json",
+    "agy_hub_web/14-marketplace-descriptions.json"
   ]
 }

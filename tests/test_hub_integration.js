@@ -115,7 +115,7 @@ test('actual hub watcher keeps a valid in-flight load and preserves timeout, ret
     assert.throws(() => preserveHubNavigation(PATCH_MARKER + '\n' + original + original), /seam/);
 });
 
-test('production candidate applies the watcher change only with the Windows hub loader', t => {
+test('production candidate applies the watcher change across platforms', t => {
     const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
     if (!sample) return t.skip('explicit clean sample required for production candidate');
     const isolated = path.join(require('node:os').tmpdir(), 'ag-hub-watcher-' + crypto.randomBytes(8).toString('hex'));
@@ -126,7 +126,8 @@ test('production candidate applies the watcher change only with the Windows hub 
     assert.equal(native.ok, true, native.reason);
     assert.equal(windows.ok, true, windows.reason);
     const watcher = 'extensions/agy/vscode/extension.js';
-    assert.equal(windows.files[watcher].toString(), preserveHubNavigation(native.files[watcher].toString()));
+    assert.equal(windows.files[watcher].toString(), native.files[watcher].toString());
+    assert.equal(watcherHarness(native.files[watcher].toString()).navigations.length, 0);
     assert.equal(watcherHarness(windows.files[watcher].toString()).navigations.length, 0);
     assert.equal(fs.existsSync(isolated), false, 'candidate generation must not write into any profile or backup');
 });
@@ -194,8 +195,9 @@ test('non-script requests never query or fetch a backend', async () => {
 
 test('real HTTP frontend consumes the full batch as a classic script and retains the CSRF identifier', async t => {
     const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
-    if (!sample) return t.skip('explicit HTTP frontend sample required');
-    const source = fs.readFileSync(path.join(sample, 'agy_hub_web/main.js'));
+    const sampleFile = sample ? path.join(sample, 'agy_hub_web/main.js') : null;
+    if (!sampleFile || !fs.existsSync(sampleFile)) return t.skip('explicit HTTP frontend sample required');
+    const source = fs.readFileSync(sampleFile);
     const product = JSON.parse(fs.readFileSync(path.join(sample, 'product.json'), 'utf8'));
     const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
     assert.ok(rules.length > 100, 'exercise the complete batch');
@@ -223,10 +225,23 @@ test('real HTTP frontend consumes the full batch as a classic script and retains
         }).on('error', reject);
     });
     for (const [, target] of rules) assert.ok(body.includes(target), 'effective translated output required');
+    t.diagnostic(JSON.stringify({
+        hubRules: rules.length, responseBytes: Buffer.byteLength(body),
+        responseSha256: crypto.createHash('sha256').update(body).digest('hex'),
+    }));
     new vm.Script(body, { filename: 'agy-hub-main.js' });
     assert.ok(body.includes('"搜索会话"'));
     assert.ok(body.includes('label:"计划审查策略"'));
     assert.ok(body.includes('"查看用量"'));
     assert.ok(body.includes('"新建工作树"'));
     assert.ok(body.includes('"x-codeium-csrf-token"'), 'original CSRF protocol identifier retained');
+    require('./hub_menu_contract')(body);
+    require('./hub_activity_contract')(body);
+    require('./hub_slash_contract')(body);
+    t.diagnostic(JSON.stringify(require('./hub_catalog_contract')(body)));
+    const original = source.toString('utf8');
+    require('./hub_model_group_contract')(body, original);
+    require('./hub_overview_activity_contract')(body, original);
+    require('./hub_customization_actions_contract')(body, original);
+    require('./hub_feedback_navigation_contract')(body, original);
 });

@@ -45,7 +45,7 @@
   ],
   [
     "ix:`${c?\"Failed to execute\":b?\"Executing\":\"Executed\"} notebook`,content",
-    "ix:`${c?\"Failed to execute\":b?\"正在执行\":\"Executed\"} notebook`,content"
+    "ix:`${c?\"执行失败\":b?\"正在执行\":\"已执行\"}笔记本`,content"
   ],
   [
     "tooltipContent:\"Stop Task\",labelTooltipId:`label-task-${M?.stepIndex}`",
@@ -141,7 +141,7 @@
   ],
   [
     "?\"Copied\":\"Copy error messages\",title:n?\"",
-    "?\"Copied\":\"复制错误消息\",title:n?\""
+    "?\"已复制\":\"复制错误消息\",title:n?\""
   ],
   [
     "r.length,\" subagent\",r.length===1?\"\":\"s\"",
@@ -272,8 +272,8 @@
     "\"运行命令时出错\""
   ],
   [
-    "nd\"},`${c?\"Reading\":\"Read\"} t",
-    "nd\"},`${c?\"正在读取\":\"Read\"} t"
+    "nd\"},`${c?\"Reading\":\"Read\"} terminal:`)",
+    "nd\"},`${c?\"正在读取\":\"已读取\"}终端：`)"
   ],
   [
     "nClick:c},\"Decline\"),B.create",
@@ -372,8 +372,8 @@
     "\"编辑文件时出错\""
   ],
   [
-    "\"Semantic searching\"",
-    "\"语义搜索中\""
+    "prefixOverride:HZ(b)?\"Semantic searching\":\"Semantic searched\"",
+    "prefixOverride:HZ(b)?\"语义搜索中\":\"已完成语义搜索\""
   ],
   [
     "\"Searched for files\"",
@@ -470,5 +470,133 @@
   [
     "\"Proceed Anyway\"",
     "\"仍然继续\""
+  ],
+  [
+    "function H_(a,b){var c=a?.titleParts??[];",
+    "function _agZhHubActivityPrefix(a){switch(a){case\"Listing\":return\"正在列出\";case\"Listed\":return\"已列出\";case\"Analyzing\":return\"正在分析\";case\"Analyzed\":return\"已分析\";case\"Running\":return\"正在运行\";case\"Ran\":return\"已运行\";case\"Editing\":return\"正在编辑\";case\"Edited\":return\"已编辑\";case\"Creating\":return\"正在创建\";case\"Created\":return\"已创建\";case\"Deleting\":return\"正在删除\";case\"Deleted\":return\"已删除\";case\"Bookmarking\":return\"正在添加书签\";case\"Bookmarked\":return\"已添加书签\";case\"Removing bookmark\":return\"正在移除书签\";case\"Removed bookmark\":return\"已移除书签\";case\"Canceled bookmark of\":return\"已取消添加书签\";case\"Canceled removal of bookmark\":return\"已取消移除书签\";case\"Canceled edit to\":return\"已取消编辑\";case\"Canceled creation of\":return\"已取消创建\";case\"Canceled deletion of\":return\"已取消删除\";case\"Rejected\":return\"已拒绝\";case\"Canceled\":return\"已取消\";case\"Interrupted\":return\"已中断\";case\"Errored\":return\"出错\";default:return a}}function _agZhHubRunInfo(a){var b=a?.titleParts;if(!b||b.length<2||(a.titlePrefix!==\"Running\"&&a.titlePrefix!==\"Ran\"))return a;var c=b[b.length-1];if(c.part.case!==\"text\"||typeof c.part.value!==\"string\"||!/^· Exited with code -?\\d+$/.test(c.part.value))return a;return{...a,titleParts:[...b.slice(0,-1),{...c,part:{...c.part,value:c.part.value.replace(\"· Exited with code \",\"· 退出码：\")}}]}}function _agZhHubIsPluginAccounts(a,b,c){return a===\"list_plugin_accounts\"&&b?.toolCall?.name===\"list_plugin_accounts\"&&c?.title===\"plugin accounts\"&&(c.titleParts?.length??0)===0&&(c.titlePrefix===\"Listing\"||c.titlePrefix===\"Listed\")}function H_(a,b){var c=a?.titleParts??[];"
+  ],
+  [
+    "g=H_(n,c===K.CortexStepStatus.DONE?{cascadeId:A,stepIndex:z}:void 0)??g;A=G_(n,h);",
+    "g=H_(a===\"run_command\"&&d?.toolCall?.name===\"run_command\"?_agZhHubRunInfo(n):a===\"list_plugin_accounts\"&&_agZhHubIsPluginAccounts(a,d,n)?{...n,title:\"插件账号\"}:n,c===K.CortexStepStatus.DONE?{cascadeId:A,stepIndex:z}:void 0)??g;A=G_(n,h);"
+  ],
+  [
+    "b=gZb(b.actionSpec,c,g);var h=a?.sourceTrajectoryStepInfo?.stepIndex",
+    "b=_agZhHubActivityPrefix(gZb(b.actionSpec,c,g));var h=a?.sourceTrajectoryStepInfo?.stepIndex"
+  ],
+  [
+    "B.createElement(q_,{prefix:w,content:B.createElement(B.Fragment,null,B.createElement(kE,",
+    "B.createElement(q_,{prefix:_agZhHubActivityPrefix(w),content:B.createElement(B.Fragment,null,B.createElement(kE,"
+  ],
+  [
+    "l=(u?\"Rejected\":D?\"Canceled\":E?\"Interrupted\":void 0)||(l&&F===\"Running\"?\"Ran\":F);E=f?.interaction?.case",
+    "l=(u?\"Rejected\":D?\"Canceled\":E?\"Interrupted\":void 0)||(l&&F===\"Running\"?\"Ran\":F);l=a===\"run_command\"&&d?.toolCall?.name===\"run_command\"||a===\"write_file\"&&d?.toolCall?.name===\"write_file\"&&(l===\"Created\"||l===\"Edited\"||u||D||E)&&n?.titleParts?.length===2&&n.titleParts[0].part.case===\"file\"&&n.titleParts[1].part.case===\"fileDiff\"||a===\"read_file\"&&d?.toolCall?.name===\"read_file\"&&(l===\"Analyzing\"||l===\"Analyzed\"||u||D||E)&&n?.titleParts?.length===1&&n.titleParts[0].part.case===\"file\"||a===\"list_plugin_accounts\"&&_agZhHubIsPluginAccounts(a,d,n)?_agZhHubActivityPrefix(l):l;E=f?.interaction?.case"
+  ],
+  [
+    "prefix:`${c?\"Failed to execute\":b?\"Executing\":\"Executed\"} notebook cells`,content",
+    "prefix:`${c?\"执行失败\":b?\"正在执行\":\"已执行\"}笔记本单元格`,content"
+  ],
+  [
+    "function xfc(a,b){var c=qg(KZ(b)[0]);if(LZ(a))return c?`Editing ${c}`:void 0;if(b.step.case===\"viewFile\"||a.metadata?.toolCall?.name===\"read_file\"||og(a)?.aggregationKey===\"files\")return c?`Reading ${c}`:void 0;if(b.step.case===\"listDirectory\")return(a=qg(b.step.value.directoryPathUri))?`Listing ${a}`:void 0;b.step.case===\"codeSearch\"||b.step.case===\"grepSearch\"?a=b.step.value.query||void 0:b.step.case===\"find\"?a=b.step.value.pattern||void 0:(b=a.metadata?.toolCall?.name??\"\",a.step.case===\"generic\"&&\n/search|find|grep/i.test(b)?(a=a.step.value.args,a=a?.Query??a?.query??a?.Pattern,a=typeof a===\"string\"&&a?a:void 0):a=void 0);return a?`Searching ${a}`:void 0}",
+    "function _agZhHubReadInfo(a,b){return a?.metadata?.toolCall?.name===\"read_file\"&&b?.titleParts?.length===1&&b.titleParts[0].part.case===\"file\"&&(b.titlePrefix===\"Analyzing\"||b.titlePrefix===\"Analyzed\")?{...b,titlePrefix:b.titlePrefix===\"Analyzing\"?\"正在分析\":\"已分析\"}:b}function xfc(a,b){var c=qg(KZ(b)[0]);if(LZ(a))return c?`正在编辑 ${c}`:void 0;if(b.step.case===\"viewFile\"||a.metadata?.toolCall?.name===\"read_file\"||og(a)?.aggregationKey===\"files\")return c?`正在读取 ${c}`:void 0;if(b.step.case===\"listDirectory\")return(a=qg(b.step.value.directoryPathUri))?`正在列出 ${a}`:void 0;b.step.case===\"codeSearch\"||b.step.case===\"grepSearch\"?a=b.step.value.query||void 0:b.step.case===\"find\"?a=b.step.value.pattern||void 0:(b=a.metadata?.toolCall?.name??\"\",a.step.case===\"generic\"&&\n/search|find|grep/i.test(b)?(a=a.step.value.args,a=a?.Query??a?.query??a?.Pattern,a=typeof a===\"string\"&&a?a:void 0):a=void 0);return a?`正在搜索 ${a}`:void 0}"
+  ],
+  [
+    "function ggc(a){var b=J_({toolAction:a.metadata?.toolAction,toolSummary:a.metadata?.toolSummary,isRunning:!0});if(b&&!pg(b))return b;var c;if(!(c=rg(og(a))))a:{c=a.completedInteractions??[];for(let d=c.length-1;d>=0;d--){let {request:f,response:g}=c[d],h=f?.interaction,k=g?.interaction;if(k?.case===\"permission\"&&k.value.allow&&h?.case===\"permission\"&&h.value.actionDescription){c=h.value.actionDescription;break a}}c=void 0}return c?c:a.status===K.CortexStepStatus.RUNNING?b||\"Working\":\"\"}",
+    "function ggc(a){var b=J_({toolAction:a.metadata?.toolAction,toolSummary:a.metadata?.toolSummary,isRunning:!0});if(b&&!pg(b))return b;var c;if(!(c=rg(_agZhHubReadInfo(a,og(a)))))a:{c=a.completedInteractions??[];for(let d=c.length-1;d>=0;d--){let {request:f,response:g}=c[d],h=f?.interaction,k=g?.interaction;if(k?.case===\"permission\"&&k.value.allow&&h?.case===\"permission\"&&h.value.actionDescription){c=h.value.actionDescription;break a}}c=void 0}return c?c:a.status===K.CortexStepStatus.RUNNING?b||\"正在处理\":\"\"}"
+  ],
+  [
+    "g??h??(b?\"Compacting\":\"Working\")",
+    "g??h??(b?\"正在压缩\":\"正在处理\")"
+  ],
+  [
+    "f=k?m:l?g?\"Waiting for your approval\":\"Working\":b;m=[];",
+    "f=k?m:l?g?\"等待您批准\":\"正在处理\":b;m=[];"
+  ],
+  [
+    "a=(f=f&&!b)?\"Waiting for your approval\":a.isSubagent?\"Working\":zfc",
+    "a=(f=f&&!b)?\"等待您批准\":a.isSubagent?\"正在处理\":zfc"
+  ],
+  [
+    "D=m&&y===void 0&&!c&&(b||!!g),E=g||\"Working\";",
+    "D=m&&y===void 0&&!c&&(b||!!g),E=g||\"正在处理\";"
+  ],
+  [
+    "subtitle:N?\"Killed\":O?void 0:M?\"Working...\":",
+    "subtitle:N?\"已终止\":O?void 0:M?\"正在处理…\":"
+  ],
+  [
+    "{content:c?.toolSummary||(k?\"Analyzing Task Log\":\"Analyzed Task Log\")}):B.createElement(q_,{prefix:k?\"Analyzing\":\"Analyzed\",content:B.createElement(kE,",
+    "{content:c?.toolSummary||(k?\"正在分析任务日志\":\"已分析任务日志\")}):B.createElement(q_,{prefix:k?\"正在分析\":\"已分析\",content:B.createElement(kE,"
+  ],
+  [
+    "prefix:a===K.CortexStepStatus.ERROR?\"Failed to read\":b?\"Reading\":\"Read\",content:g?B.createElement(kE,{fileUri:g}):\"Notebook\"",
+    "prefix:a===K.CortexStepStatus.ERROR?\"读取失败\":b?\"正在读取\":\"已读取\",content:g?B.createElement(kE,{fileUri:g}):\"笔记本\""
+  ],
+  [
+    "text:d||(HZ(a)?\"Searching\":\"Searched\")",
+    "text:d||(HZ(a)?\"正在搜索\":\"已搜索\")"
+  ],
+  [
+    "{prefix:HZ(a)?\"Searching\":\"Searched\",content:B.createElement(B.Fragment,null,k,B.createElement(\"span\",{className:\"text-secondary-foreground mx-1\"},\"for\")",
+    "{prefix:HZ(a)?\"正在搜索\":\"已搜索\",content:B.createElement(B.Fragment,null,k,B.createElement(\"span\",{className:\"text-secondary-foreground mx-1\"},\"查找\")"
+  ],
+  [
+    "b!==a?.metadata?.toolCall?.name?b:\"Waiting for your approval\"",
+    "b!==a?.metadata?.toolCall?.name?b:\"等待您批准\""
+  ],
+  [
+    "var q4b=(a,b)=>{if(b)return\"Rejected\";if(a===K.CortexStepStatus.CANCELED)return\"Canceled\";if(a===K.CortexStepStatus.INTERRUPTED)return\"Interrupted\";if(a===K.CortexStepStatus.ERROR)return\"Errored\"}",
+    "var q4b=(a,b)=>{if(b)return\"已拒绝\";if(a===K.CortexStepStatus.CANCELED)return\"已取消\";if(a===K.CortexStepStatus.INTERRUPTED)return\"已中断\";if(a===K.CortexStepStatus.ERROR)return\"出错\"}"
+  ],
+  [
+    "prefix:\"Run\",tooltipText:k,content:B.createElement(\"span\"",
+    "prefix:\"运行\",tooltipText:k,content:B.createElement(\"span\""
+  ],
+  [
+    "a.waitDurationSeconds>0?`Waiting for command completion (up to ${a.waitDurationSeconds} seconds)`:\"Checking command status\":\"Checked command status\"",
+    "a.waitDurationSeconds>0?`正在等待命令完成（最长 ${a.waitDurationSeconds} 秒）`:\"正在检查命令状态\":\"已检查命令状态\""
+  ],
+  [
+    "var f=a.terminate?\"termination request\":\"input\";f=a.userRejected?`Rejected sending ${f} to command`:b===K.CortexStepStatus.DONE?`Sent ${f} to command`:b===K.CortexStepStatus.WAITING?`Suggested sending ${f} to command`:b===K.CortexStepStatus.ERROR?`Error sending ${f} to command`:`Sending ${f} to command`;",
+    "var f=a.terminate?\"终止请求\":\"输入\";f=a.userRejected?`已拒绝向命令发送${f}`:b===K.CortexStepStatus.DONE?`已向命令发送${f}`:b===K.CortexStepStatus.WAITING?`建议向命令发送${f}`:b===K.CortexStepStatus.ERROR?`向命令发送${f}时出错`:`正在向命令发送${f}`;"
+  ],
+  [
+    "B.createElement(\"span\",{className:\"text-sm\"},\"Error Details:\")",
+    "B.createElement(\"span\",{className:\"text-sm\"},\"错误详情：\")"
+  ],
+  [
+    "prefix:HZ(a)?\"Editing\":g?\"Failed to edit\":\"Edited\",content:b?B.createElement(kE,{fileUri:b}):\"Unknown Notebook\"",
+    "prefix:HZ(a)?\"正在编辑\":g?\"编辑失败\":\"已编辑\",content:b?B.createElement(kE,{fileUri:b}):\"未知笔记本\""
+  ],
+  [
+    "B.createElement(q_,{content:\"Unknown file edit\"})",
+    "B.createElement(q_,{content:\"未知文件编辑\"})"
+  ],
+  [
+    "foreground\"},\"Found references to\"),B.createElement(kE,",
+    "foreground\"},\"已找到以下位置的引用\"),B.createElement(kE,"
+  ],
+  [
+    "B.createElement(Us,{name:\"add\",className:\"shrink-0 h-4 w-4\"}),\"Show \",n-p,\" more\")",
+    "B.createElement(Us,{name:\"add\",className:\"shrink-0 h-4 w-4\"}),\"再显示 \",n-p,\" 项\")"
+  ],
+  [
+    "d?B.createElement(kE,{fileUri:d}):B.createElement(\"span\",null,\"Unknown Notebook\")",
+    "d?B.createElement(kE,{fileUri:d}):B.createElement(\"span\",null,\"未知笔记本\")"
+  ],
+  [
+    "f?B.createElement(kE,{fileUri:f}):B.createElement(\"span\",null,\"Unknown Notebook\")",
+    "f?B.createElement(kE,{fileUri:f}):B.createElement(\"span\",null,\"未知笔记本\")"
+  ],
+  [
+    "f,\" \",f===1?\"result\":\"results\"",
+    "f,\" 项结果\""
+  ],
+  [
+    "d.length,\" result\",d.length===1?\"\":\"s\"",
+    "d.length,\" 项结果\""
+  ],
+  [
+    "c.commandLine||\"terminal\"",
+    "c.commandLine||\"终端\""
   ]
 ]

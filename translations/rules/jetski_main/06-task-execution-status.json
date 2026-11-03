@@ -1,166 +1,214 @@
 [
-    [
-        "children:[d(dY,{iconName:\"link_2\"}),d(\"span\",{className:\"truncate\",children:\"Share\"})]",
-        "children:[d(dY,{iconName:\"link_2\"}),d(\"span\",{className:\"truncate\",children:\"分享\"})]"
-    ],
-    [
-        "d(Yt,{id:N,delayShow:300,place:\"bottom\",children:\"Remove from Split\"})",
-        "d(Yt,{id:N,delayShow:300,place:\"bottom\",children:\"从分屏中移除\"})"
-    ],
-    [
-        "\"Cannot start best-of-N mode: background tasks are still running.\"",
-        "\"仍有后台任务在运行，无法启动 N 选优模式。\""
-    ],
-    [
-        "\"Cannot start best-of-N mode: some subagents are still running.\"",
-        "\"仍有部分子智能体在运行，无法启动 N 选优模式。\""
-    ],
-    [
-        "\"This subagent was killed and can no longer be messaged.\"",
-        "\"此子智能体已终止，无法再向其发送消息。\""
-    ],
-    [
-        "ble tool\":\"Blocked by organization policy\",y=`tool-$",
-        "ble tool\":\"被组织策略拦截\",y=`tool-$"
-    ],
-    [
-        "cute\":i?\"Executing\":\"Executed\"} notebook`,content:",
-        "cute\":i?\"Executing\":\"已执行\"} notebook`,content:"
-    ],
-    [
-        "ent)return\"Agent data is not available\";try{let m",
-        "ent)return\"智能体数据不可用\";try{let m"
-    ],
-    [
-        "eating\":i?\"Canceled creation of\":\"Created\"",
-        "eating\":i?\"已取消创建\":\"Created\""
-    ],
-    [
-        "leting\":i?\"Canceled deletion of\":\"Deleted\"",
-        "leting\":i?\"已取消删除\":\"Deleted\""
-    ],
-    [
-        "?\"Copied\":\"Copy error messages\",title:h?\"",
-        "?\"Copied\":\"复制错误消息\",title:h?\""
-    ],
-    [
-        "pR,{title:\"MCP Install Error:\",message:P",
-        "pR,{title:\"MCP 安装错误：\",message:P"
-    ],
-    [
-        "\"Failed to fetch available MCP servers:\"",
-        "\"获取可用的 MCP 服务器失败：\""
-    ],
-    [
-        "diting\":i?\"Canceled edit to\":\"Edited\";",
-        "diting\":i?\"已取消编辑\":\"Edited\";"
-    ],
-    [
-        "es\",title:\"Modified Files\",defaultEn",
-        "es\",title:\"已修改的文件\",defaultEn"
-    ],
-    [
-        "\"Sends after agent finishes working\"",
-        "\"在智能体完成工作后发送\""
-    ],
-    [
-        "\"Message subagent, @ to mention\"",
-        "\"向子智能体发送消息，使用 @ 提及\""
-    ],
-    [
-        "t_summary:\"Compacting\"},xYa=5e3,",
-        "t_summary:\"正在压缩\"},xYa=5e3,"
-    ],
-    [
-        "\"Dismiss artifact update notice\"",
-        "\"关闭制品更新通知\""
-    ],
-    [
-        "TED,label:\"Completed\"}],Hnn=780",
-        "TED,label:\"已完成\"}],Hnn=780"
-    ],
-    [
-        "{prefix:u?\"Analyzing\":\"Analyzed",
-        "{prefix:u?\"正在分析\":\"Analyzed"
-    ],
-    [
-        "\"Agent terminated due to error\"",
-        "\"智能体因错误而终止\""
-    ],
-    [
-        "nding=32]=\"Pending\",e))(Hc||{",
-        "nding=32]=\"等待中\",e))(Hc||{"
-    ],
-    [
-        ",children:\"Blocked\"}):h.disab",
-        ",children:\"已受阻\"}):h.disab"
-    ],
-    [
-        "\"Error during tool execution\"",
-        "\"工具执行时出错\""
-    ],
-    [
-        "\"Click to copy full command\"",
-        "\"点击复制完整命令\""
-    ],
-    [
-        "\"Artifact updated by agent\"",
-        "\"智能体已更新制品\""
-    ],
-    [
-        "\"Collapse queued messages\"",
-        "\"收起排队消息\""
-    ],
-    [
-        "\"Expand queued messages\"",
-        "\"展开排队消息\""
-    ],
-    [
-        "\"Subagent Conversation\"",
-        "\"子智能体会话\""
-    ],
-    [
-        "\"Harness per Response\"",
-        "\"每次响应使用的智能体运行框架\""
-    ],
-    [
-        "\"Cancel questionnaire\"",
-        "\"取消问卷\""
-    ],
-    [
-        "children:\"Tool Calls\"",
-        "children:\"工具调用\""
-    ],
-    [
-        "\"Collapse subagents\"",
-        "\"折叠子智能体\""
-    ],
-    [
-        "\"Idle Guard Warning\"",
-        "\"空闲保护警告\""
-    ],
-    [
-        "children:\"Step Type\"",
-        "children:\"步骤类型\""
-    ],
-    [
-        "\"Goal Verification\"",
-        "\"目标验证\""
-    ],
-    [
-        "\"Expand subagents\"",
-        "\"展开子智能体\""
-    ],
-    [
-        "\"Initializing...\"",
-        "\"正在初始化...\""
-    ],
-    [
-        "\"Running command\"",
-        "\"正在运行命令\""
-    ],
-    [
-        "\"Proceed Anyway\"",
-        "\"仍然继续\""
-    ]
+  [
+    "children:[d(dY,{iconName:\"link_2\"}),d(\"span\",{className:\"truncate\",children:\"Share\"})]",
+    "children:[d(dY,{iconName:\"link_2\"}),d(\"span\",{className:\"truncate\",children:\"分享\"})]"
+  ],
+  [
+    "d(Yt,{id:N,delayShow:300,place:\"bottom\",children:\"Remove from Split\"})",
+    "d(Yt,{id:N,delayShow:300,place:\"bottom\",children:\"从分屏中移除\"})"
+  ],
+  [
+    "\"Cannot start best-of-N mode: background tasks are still running.\"",
+    "\"仍有后台任务在运行，无法启动 N 选优模式。\""
+  ],
+  [
+    "\"Cannot start best-of-N mode: some subagents are still running.\"",
+    "\"仍有部分子智能体在运行，无法启动 N 选优模式。\""
+  ],
+  [
+    "\"This subagent was killed and can no longer be messaged.\"",
+    "\"此子智能体已终止，无法再向其发送消息。\""
+  ],
+  [
+    "ble tool\":\"Blocked by organization policy\",y=`tool-$",
+    "ble tool\":\"被组织策略拦截\",y=`tool-$"
+  ],
+  [
+    "cute\":i?\"Executing\":\"Executed\"} notebook`,content:",
+    "cute\":i?\"Executing\":\"已执行\"} notebook`,content:"
+  ],
+  [
+    "ent)return\"Agent data is not available\";try{let m",
+    "ent)return\"智能体数据不可用\";try{let m"
+  ],
+  [
+    "eating\":i?\"Canceled creation of\":\"Created\"",
+    "eating\":i?\"已取消创建\":\"Created\""
+  ],
+  [
+    "leting\":i?\"Canceled deletion of\":\"Deleted\"",
+    "leting\":i?\"已取消删除\":\"Deleted\""
+  ],
+  [
+    "?\"Copied\":\"Copy error messages\",title:h?\"",
+    "?\"Copied\":\"复制错误消息\",title:h?\""
+  ],
+  [
+    "pR,{title:\"MCP Install Error:\",message:P",
+    "pR,{title:\"MCP 安装错误：\",message:P"
+  ],
+  [
+    "\"Failed to fetch available MCP servers:\"",
+    "\"获取可用的 MCP 服务器失败：\""
+  ],
+  [
+    "diting\":i?\"Canceled edit to\":\"Edited\";",
+    "diting\":i?\"已取消编辑\":\"Edited\";"
+  ],
+  [
+    "es\",title:\"Modified Files\",defaultEn",
+    "es\",title:\"已修改的文件\",defaultEn"
+  ],
+  [
+    "\"Sends after agent finishes working\"",
+    "\"在智能体完成工作后发送\""
+  ],
+  [
+    "\"Message subagent, @ to mention\"",
+    "\"向子智能体发送消息，使用 @ 提及\""
+  ],
+  [
+    "t_summary:\"Compacting\"},xYa=5e3,",
+    "t_summary:\"正在压缩\"},xYa=5e3,"
+  ],
+  [
+    "\"Dismiss artifact update notice\"",
+    "\"关闭制品更新通知\""
+  ],
+  [
+    "TED,label:\"Completed\"}],Hnn=780",
+    "TED,label:\"已完成\"}],Hnn=780"
+  ],
+  [
+    "{prefix:u?\"Analyzing\":\"Analyzed",
+    "{prefix:u?\"正在分析\":\"Analyzed"
+  ],
+  [
+    "\"Agent terminated due to error\"",
+    "\"智能体因错误而终止\""
+  ],
+  [
+    "nding=32]=\"Pending\",e))(Hc||{",
+    "nding=32]=\"等待中\",e))(Hc||{"
+  ],
+  [
+    ",children:\"Blocked\"}):h.disab",
+    ",children:\"已受阻\"}):h.disab"
+  ],
+  [
+    "\"Error during tool execution\"",
+    "\"工具执行时出错\""
+  ],
+  [
+    "\"Click to copy full command\"",
+    "\"点击复制完整命令\""
+  ],
+  [
+    "\"Artifact updated by agent\"",
+    "\"智能体已更新制品\""
+  ],
+  [
+    "\"Collapse queued messages\"",
+    "\"收起排队消息\""
+  ],
+  [
+    "\"Expand queued messages\"",
+    "\"展开排队消息\""
+  ],
+  [
+    "\"Subagent Conversation\"",
+    "\"子智能体会话\""
+  ],
+  [
+    "\"Harness per Response\"",
+    "\"每次响应使用的智能体运行框架\""
+  ],
+  [
+    "\"Cancel questionnaire\"",
+    "\"取消问卷\""
+  ],
+  [
+    "children:\"Tool Calls\"",
+    "children:\"工具调用\""
+  ],
+  [
+    "\"Collapse subagents\"",
+    "\"折叠子智能体\""
+  ],
+  [
+    "\"Idle Guard Warning\"",
+    "\"空闲保护警告\""
+  ],
+  [
+    "children:\"Step Type\"",
+    "children:\"步骤类型\""
+  ],
+  [
+    "\"Goal Verification\"",
+    "\"目标验证\""
+  ],
+  [
+    "\"Expand subagents\"",
+    "\"展开子智能体\""
+  ],
+  [
+    "\"Initializing...\"",
+    "\"正在初始化...\""
+  ],
+  [
+    "\"Running command\"",
+    "\"正在运行命令\""
+  ],
+  [
+    "\"Proceed Anyway\"",
+    "\"仍然继续\""
+  ],
+  [
+    "if(a.length>0){let l=s.length===0?\"Ran\":\"ran\",u=a.length===1?\"command\":\"commands\";s.push(`${l} ${u}`)}",
+    "if(a.length>0){let l=s.length===0?\"运行命令\":\"运行命令\",u=a.length===1?\"\":\"\";s.push(`${l}${u}`)}"
+  ],
+  [
+    "if(o.length>0){let l=cEt(o,r),u=s.length===0?\"Edited\":\"edited\";s.push(`${u} ${l}`)}",
+    "if(o.length>0){let l=cEt(o,r),u=s.length===0?\"编辑\":\"编辑\";s.push(`${u} ${l}`)}"
+  ],
+  [
+    "s.push(l?`Explored ${l}`:\"Explored\")",
+    "s.push(l?`探索 ${l}`:\"探索代码\")"
+  ],
+  [
+    "return s.length>0?s.join(\", \"):\"Done\"}var j6a=",
+    "return s.length>0?s.join(\"，\"):\"完成\"}var j6a="
+  ],
+  [
+    "switch(ZB(e)){case\"terminal\":return\"Running command\";case\"edit\":return`Editing ${cEt([e],t)}`;default:return\"Exploring\"}",
+    "switch(ZB(e)){case\"terminal\":return\"正在运行命令\";case\"edit\":return`正在编辑 ${cEt([e],t)}`;default:return\"正在探索\"}"
+  ],
+  [
+    "var XYa=\"Working\";function kYa(",
+    "var XYa=\"正在处理\";function kYa("
+  ],
+  [
+    "return n?`Executing task: ${n}`:\"Working\"}}else return\"Agent Stopped\"",
+    "return n?`正在执行任务: ${n}`:\"正在处理\"}}else return\"智能体已停止\""
+  ],
+  [
+    "let h=l??n[n.length-1];return h?K6a(h,r):\"Working\"}let i=n.filter(",
+    "let h=l??n[n.length-1];return h?K6a(h,r):\"正在处理\"}let i=n.filter("
+  ],
+  [
+    "let o=t??(n>=0?`Thinking for ${Math.max(1,n)}s`:\"Thinking\")",
+    "let o=t??(n>=0?`已思考 ${Math.max(1,n)} 秒`:\"思考中\")"
+  ],
+  [
+    "let R=u>0,v=s>0,V=R&&v?\"subagents/tasks\":R?u>1?\"subagents\":\"subagent\":s>1?\"tasks\":\"task\";p.push(`${A} ${V} running`)}for(let R of l){let v=R.title||R.key||\"accumulated items\",V=R.items?.length??0;p.push(`${V} ${v.toLowerCase()}`)}if(h>0)if(g===0){let R=h>1?\"subagents\":\"subagent\";p.push(`${h} ${R} blocked`)}else p.push(`${h} blocked`)",
+    "let R=u>0,v=s>0,V=R&&v?\"子智能体/任务\":R?\"子智能体\":\"任务\";p.push(`${A} 个${V}正在运行`)}for(let R of l){let v=R.title||R.key||\"累积项\",V=R.items?.length??0;p.push(`${V} 个${v}`)}if(h>0)if(g===0){let R=\"子智能体\";p.push(`${h} 个${R}已受阻`)}else p.push(`${h} 个已受阻`)"
+  ],
+  [
+    "function Gi({prefix:e,content:t,progressMessage:r,customTitle:n,tooltipText:i}){",
+    "var _agZhStepMap={Running:\"正在运行\",Ran:\"已运行\",Analyzing:\"正在分析\",Analyzed:\"已分析\",Reading:\"正在读取\",Read:\"已读取\",Writing:\"正在写入\",Wrote:\"已写入\",Editing:\"正在编辑\",Edited:\"已编辑\",Deleting:\"正在删除\",Deleted:\"已删除\",Creating:\"正在创建\",Created:\"已创建\",Searching:\"正在搜索\",Searched:\"已搜索\",\"Searching Moma for\":\"正在搜索 Moma\",\"Searched Moma for\":\"已搜索 Moma\",Building:\"正在构建\",Built:\"已构建\",\"Failed to build\":\"构建失败\",Testing:\"正在测试\",Tested:\"已测试\",\"Test failed\":\"测试失败\",Executing:\"正在执行\",Executed:\"已执行\",\"Failed to execute\":\"执行失败\",Exploring:\"正在探索\",Explored:\"已探索\",Listing:\"正在列出\",Listed:\"已列出\",Checking:\"正在检查\",Checked:\"已检查\",Verifying:\"正在验证\",Verified:\"已验证\",Asking:\"正在询问\",Asked:\"已询问\",Scrolled:\"已滚动\",Rejected:\"已拒绝\",Canceled:\"已取消\",\"Failed to read\":\"读取失败\",\"Failed to edit\":\"编辑失败\",\"Retrieving findings for\":\"正在获取分析结果\",\"Retrieved findings for\":\"已获取分析结果\",Thinking:\"思考中\",Run:\"运行\",Working:\"正在处理\",\"Mouse button pressed\":\"鼠标键按下\",\"Mouse button released\":\"鼠标键释放\",\"Unknown file edit\":\"未知文件编辑\",\"Unknown edit\":\"未知编辑\"},_agZhBrowserMap={\"Dragging in Browser\":\"正在浏览器中拖拽\",\"Dragged in Browser\":\"已在浏览器中拖拽\",\"Typing into Browser\":\"正在浏览器中输入\",\"Typed into Browser\":\"已在浏览器中输入\",\"Moving Mouse in Browser\":\"正在浏览器中移动鼠标\",\"Moved Mouse in Browser\":\"已在浏览器中移动鼠标\",\"Refreshing Browser page\":\"正在刷新浏览器页面\",\"Refreshed Browser page\":\"已刷新浏览器页面\",\"Resizing Browser window\":\"正在调整浏览器窗口大小\",\"Resized Browser window\":\"已调整浏览器窗口大小\",\"Scrolling in Browser\":\"正在浏览器中滚动\",\"Scrolled in Browser\":\"已在浏览器中滚动\",\"Scrolling down in Browser\":\"正在浏览器中向下滚动\",\"Scrolled down in Browser\":\"已在浏览器中向下滚动\",\"Scrolling up in Browser\":\"正在浏览器中向上滚动\",\"Scrolled up in Browser\":\"已在浏览器中向上滚动\",\"Selecting Option in Browser\":\"正在浏览器中选择选项\",\"Selected Option in Browser\":\"已在浏览器中选择选项\",\"Retrieving Console Logs from Browser\":\"正在获取控制台日志\",\"Retrieved Console Logs from Browser\":\"已获取控制台日志\",\"Retrieving Browser Pages\":\"正在获取浏览器页面\",\"Retrieved Browser Pages\":\"已获取浏览器页面\",\"Opening URL in Browser\":\"正在打开 URL\",\"Opened URL in Browser\":\"已在浏览器中打开 URL\",\"Reading Browser Page in Browser\":\"正在读取浏览器页面\",\"Read Browser Page in Browser\":\"已读取浏览器页面\"},_agZhCmdVerbs={search:\"搜索\",list:\"列出\",read:\"读取\",write:\"写入\",create:\"创建\",delete:\"删除\",check:\"检查\",find:\"查找\",inspect:\"审查\",run:\"运行\",test:\"测试\",build:\"构建\",execute:\"执行\",fetch:\"获取\",get:\"获取\",grep:\"搜索\",start:\"启动\",stop:\"停止\",view:\"查看\",show:\"显示\"};function _agZhFilterStep(p,c,r,n){if(typeof p==\"string\"){p=_agZhStepMap[p]||p.replace(/^Thinking for (\\d+(?:\\.\\d+)?)s$/,\"已思考 $1 秒\").replace(/^Thought for (\\d+(?:\\.\\d+)?)s$/,\"思考了 $1 秒\")}if(typeof c==\"string\"){if(c===\"Working\")c=\"正在处理\";else c=c.replace(/ · Exited with (?:code (-?\\d+)|co\\.\\.\\.)/g,(_,e)=>e!==undefined?\" · 退出代码 \"+e:\" · 退出代码...\").replace(/^Exited with code (-?\\d+)/g,\"退出代码 $1\").replace(/Validation timed out\\.?/g,\"验证超时。\").replace(/^(search|list|read|write|create|delete|check|find|inspect|run|test|build|execute|fetch|get|grep|start|stop|view|show)\\b/i,m=>_agZhCmdVerbs[m.toLowerCase()]||m)}if(typeof r==\"string\"){if(r===\"Working\")r=\"正在处理\";else r=r.replace(/Exited with (?:code (-?\\d+)|co\\.\\.\\.)/g,(_,e)=>e!==undefined?\"退出代码 \"+e:\"退出代码...\")}if(typeof n==\"string\"){n=_agZhBrowserMap[n]||_agZhStepMap[n]||n.replace(/^(Clicking|Clicked) element \"(.+)\"/,(_,v,el)=>(v==\"Clicking\"?\"正在点击元素 \\\"\":\"已点击元素 \\\"\")+el+\"\\\"\")}return{p,c,r,n}}function Gi({prefix:e,content:t,progressMessage:r,customTitle:n,tooltipText:i}){var _s=_agZhFilterStep(e,t,r,n);e=_s.p;t=_s.c;r=_s.r;n=_s.n;"
+  ],
+  [
+    "R?\"Compacting\":XYa",
+    "R?\"正在压缩\":XYa"
+  ]
 ]

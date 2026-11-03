@@ -45,21 +45,5 @@ if [ "$AG_EXIT" -ne 0 ]; then
     exit "$AG_EXIT"
 fi
 
-if ! /usr/bin/xattr -dr com.apple.quarantine "$AG_APP" 2>/dev/null || \
-   ! node "$AG_SCRIPT_DIR/scripts/resign_macos_app.js" "$AG_APP" || \
-   ! /usr/bin/codesign --force --deep --sign - --timestamp=none "$AG_APP"; then
-    echo "[ERROR] macOS 应用重签名失败，正在恢复本次补丁。"
-    ELECTRON_RUN_AS_NODE=1 "$AG_EXE" "$AG_SCRIPT_DIR/patch_cli.js" --revert \
-        --install-dir "$AG_APP/Contents/Resources/app"
-    AG_REVERT_EXIT=$?
-    unset ELECTRON_RUN_AS_NODE
-    /usr/bin/codesign --force --deep --sign - --timestamp=none "$AG_APP" >/dev/null 2>&1 || true
-    if [ "$AG_REVERT_EXIT" -ne 0 ]; then
-        echo "[ERROR] 自动恢复也失败，请保留终端输出并不要启动 IDE。"
-    fi
-    [ -t 0 ] && read -r -p "按回车键关闭..."
-    exit 1
-fi
-
 open "$AG_APP"
 exit $?

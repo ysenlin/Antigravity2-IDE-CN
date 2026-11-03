@@ -77,7 +77,7 @@
   ],
   [
     ",{path:n,label:\"Copy Config File Path\"}),B.createElem",
-    ",{path:n,label:\"MCP 服务器\"}),B.createElem"
+    ",{path:n,label:\"复制配置文件路径\"}),B.createElem"
   ],
   [
     "b??(g?\"See less\":d!==void 0&&d>0?c?`See ${d} more ${c}`:`See ${d} more`:c?`See more ${c}`:\"See more\")",
@@ -136,12 +136,20 @@
     "title:\"已禁用。打开详情以完成配置或启用。\",\"aria-label\":\"已禁用。打开详情以完成配置或启用。\"},\"已禁用\")"
   ],
   [
+    "function Dhc({text:a,className:b}){var c=kWa(\"https://policies.google.com/privacy\"),d=a.indexOf(\"{privacyPolicyLink}\")",
+    "const _agZhHubMarketLabels=new Map([[\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.\",\"连接 Google Workspace 中的文档、表格、幻灯片、云端硬盘和日历等服务。\"],[\"Build with Google\",\"使用 Google 平台开发\"],[\"Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.\",\"使用 Android、Chrome、Gemini 和 Google Cloud 等 Google 开发者平台构建应用。\"],[\"Design, Creative & Media\",\"设计、创意与媒体\"],[\"Design, creative, and media tools.\",\"设计、创意和媒体工具。\"],[\"Productivity & Project Management\",\"效率与项目管理\"],[\"Plan work, track issues, sign documents, and manage your notes and files.\",\"规划工作、跟踪问题、签署文档，并管理笔记和文件。\"],[\"Cloud Hosting & Deployment\",\"云托管与部署\"],[\"Deploy and host your apps, sites, and their backends.\",\"部署并托管应用、网站及其后端服务。\"],[\"Developer Tools\",\"开发者工具\"],[\"APIs, services, and tools to build, test, secure, and run your apps.\",\"用于构建、测试、保护和运行应用的 API、服务和工具。\"],[\"Business\",\"业务\"],[\"Payments, CRM, accounting, data, identity, customer support, marketing, and workflow automation.\",\"支付、CRM、会计、数据、身份管理、客户支持、营销和工作流自动化。\"]]);function _agZhHubMarketLabel(a){return _agZhHubMarketLabels.get(a)??a}function Dhc({text:a,className:b}){const p=\"Google does not control the availability or functionality of third party developer tools. Your data from third party developer tools connected to your Antigravity instance may be shared with Google. Google will protect any such data in accordance with the Google Privacy Policy, found here:\",q=\"Google 不控制第三方开发者工具的可用性或功能。您连接到 Antigravity 实例的第三方开发者工具中的数据可能会与 Google 共享。Google 将根据 Google 隐私政策保护此类数据，政策见：\";if(a===p||a===p+\" \"||a===p+\" {privacyPolicyLink}\")a=q+a.slice(p.length);var c=kWa(\"https://policies.google.com/privacy\"),d=a.indexOf(\"{privacyPolicyLink}\")"
+  ],
+  [
+    "return B.createElement(\"section\",{key:Na.id,\"aria-label\":Na.displayName,className:\"flex flex-col gap-3\"},B.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},B.createElement(\"h2\",{className:\"text-base font-medium text-foreground\"},Na.displayName),Na.description&&B.createElement(\"p\",\n{className:\"text-xs text-muted-foreground\"},Na.description))",
+    "return B.createElement(\"section\",{key:Na.id,\"aria-label\":_agZhHubMarketLabel(Na.displayName),className:\"flex flex-col gap-3\"},B.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},B.createElement(\"h2\",{className:\"text-base font-medium text-foreground\"},_agZhHubMarketLabel(Na.displayName)),Na.description&&B.createElement(\"p\",\n{className:\"text-xs text-muted-foreground\"},_agZhHubMarketLabel(Na.description)))"
+  ],
+  [
     "const Cwc={id:\"more\",displayName:\"More Plugins\",description:\"Explore other marketplace customizations\",items:[],nextPageToken:\"\",isLoadingMore:!1};",
     "const Cwc={id:\"more\",displayName:\"更多插件\",description:\"探索其他插件市场自定义项\",items:[],nextPageToken:\"\",isLoadingMore:!1};"
   ],
   [
-    "(h5,\n{label:aa?\"See less in Bundles\":\"See more in B",
-    "(h5,\n{label:aa?\"插件集\":\"See more in B"
+    "(h5,\n{label:aa?\"See less in Bundles\":\"See more in Bundles\"",
+    "(h5,\n{label:aa?\"在插件集中收起\":\"在插件集中查看更多\""
   ],
   [
     "ab(fa,\"Curated sets of plugins for common workflows and roles.\",!0)",
@@ -149,15 +157,15 @@
   ],
   [
     "label:Xa?`See more in ${Na.displayName}`:`See less in ${Na.displayName}`,isLoading:Na.isLoadingMore",
-    "label:Xa?`在 ${Na.displayName} 中查看更多`:`在 ${Na.displayName} 中收起`,isLoading:Na.isLoadingMore"
+    "label:Xa?`在 ${_agZhHubMarketLabel(Na.displayName)} 中查看更多`:`在 ${_agZhHubMarketLabel(Na.displayName)} 中收起`,isLoading:Na.isLoadingMore"
   ],
   [
     "n&&B.createElement(h5,{label:\"See more results\",isLoading:p,onClick:()=>{ra(Ja);r()}})",
     "n&&B.createElement(h5,{label:\"查看更多结果\",isLoading:p,onClick:()=>{ra(Ja);r()}})"
   ],
   [
-    "t(h5,{label:bb?\"See more in Plugins\":\n\"See less in ",
-    "t(h5,{label:bb?\"在插件中查看更多\":\n\"See less in "
+    "label:bb?\"See more in Plugins\":\n\"See less in Plugins\"",
+    "label:bb?\"在插件中查看更多\":\n\"在插件中收起\""
   ],
   [
     "ib.length>0&&B.createElement(\"section\",{\"aria-label\":\"Skills\",className:\"flex flex-col gap-3\"},B.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},B.createElement(\"h2\",{className:\"text-base font-medium text-foreground\"},\"Skills\"))",
@@ -261,7 +269,7 @@
   ],
   [
     "\",\ndescription:\"Browse and enable plugins from the Build With Google catalog.\",rightElement:B",
-    "\",\ndescription:\"插件\",rightElement:B"
+    "\",\ndescription:\"浏览并启用来自 Build With Google 目录的插件。\",rightElement:B"
   ],
   [
     "vs&&B.createElement(lQ,{title:\"Hooks\"},B.createElement(jQ,null,B.createElement(kQ,{label:\"Manage Hooks\",description:\"Configure hooks that run on agent lifecycle events.\",rightElement:B.createElement(CB,{variant:\"secondary\",size:\"sm\",onClick:()=>{S(\"hooks\")}},\"Customize\")})))",
@@ -301,11 +309,11 @@
   ],
   [
     " 0,deleteTitle:\"Delete server\",onToggle:d?()=",
-    " 0,deleteTitle:\"认证\",onToggle:d?()="
+    " 0,deleteTitle:\"删除服务器\",onToggle:d?()="
   ],
   [
-    "eground mb-4\"},\"Plugins are packaged collections of skills and MCPs to help the Agent in \",\na,\" work with",
-    "eground mb-4\"},\"正在刷新...\",\na,\" work with"
+    "B.createElement(\"p\",{className:\"text-sm text-muted-foreground mb-4\"},\"Plugins are packaged collections of skills and MCPs to help the Agent in \",\na,\" work with Google developer products. You can always change your choices in Settings.\")",
+    "B.createElement(\"p\",{className:\"text-sm text-muted-foreground mb-4\"},\"插件将技能与 MCP 打包在一起，帮助 \",\na,\" 中的智能体使用 Google 开发者产品。您可以随时在设置中更改选择。\")"
   ],
   [
     "p&&B.createElement(\"div\",{className:\"mb-2\"},B.createElement(qT,{title:\"Plugin Operation Error:\",message:p,onDismiss:()=>{r(null)}}))",
@@ -313,7 +321,7 @@
   ],
   [
     "ck:()=>x(A)},E?\"Downloading...\":\"Download\")))}",
-    "ck:()=>x(A)},E?\"正在删除...\":\"Download\")))}"
+    "ck:()=>x(A)},E?\"正在下载...\":\"下载\")))}"
   ],
   [
     "B.createElement(\"div\",{className:\"text-sm font-medium\"},\"No Plugins Available\"),B.createElement(\"div\",{className:\"text-sm text-muted-foreground text-center\"},\"There are currently no Build with \",a,\" plugins available.\")",
@@ -378,5 +386,81 @@
   [
     "nt_copy\",size:16}),\"Copy Path\"),d&&B.createElement(cT,{onClick:d,className:\"tex",
     "nt_copy\",size:16}),\"复制路径\"),d&&B.createElement(cT,{onClick:d,className:\"tex"
+  ],
+  [
+    "function L3({path:a,label:b=\"Copy Path\",iconClassName:c=\"w-4 h-4\",stopPropagation:d=!1,onCopy:f}){var {copied:g,copy:h}=dU();if(!a)return null;b=g?\"Copied\":b;",
+    "function L3({path:a,label:b=\"复制路径\",iconClassName:c=\"w-4 h-4\",stopPropagation:d=!1,onCopy:f}){var {copied:g,copy:h}=dU();if(!a)return null;b=g?\"已复制\":b===\"Copy Path\"?\"复制路径\":b;"
+  ],
+  [
+    "Bvb=({pluginName:a})=>B.createElement(\"span\",{className:\"text-[10px] px-1.5 py-0.5 rounded shrink-0 bg-purple-500/10 text-purple-400\"},\"Plugin: \",a)",
+    "Bvb=({pluginName:a})=>B.createElement(\"span\",{className:\"text-[10px] px-1.5 py-0.5 rounded shrink-0 bg-purple-500/10 text-purple-400\"},\"插件：\",a)"
+  ],
+  [
+    "a?\"Global\":b?b.length>15?b.substring(0,15)+\"\\u2026\":b:\"Workspace\");\nfunction Dvb",
+    "a?\"全局\":b?b.length>15?b.substring(0,15)+\"\\u2026\":b:\"工作区\");\nfunction Dvb"
+  ],
+  [
+    "onDelete:n,deleteTitle:p=\"Delete\",onToggle:r,toggleChecked:u",
+    "onDelete:n,deleteTitle:p=\"删除\",onToggle:r,toggleChecked:u"
+  ],
+  [
+    "onClick:F,\"aria-label\":\"Copy path\",className:\"rounded opacity-20",
+    "onClick:F,\"aria-label\":\"复制路径\",className:\"rounded opacity-20"
+  ],
+  [
+    "B.createElement(AB,{id:E,delayShow:200},\"Copy Path\")",
+    "B.createElement(AB,{id:E,delayShow:200},\"复制路径\")"
+  ],
+  [
+    "pointer-events-none\"},\"Path copied!\")))};",
+    "pointer-events-none\"},\"路径已复制！\")))};"
+  ],
+  [
+    "onCheckedChange:r,disabled:t,tooltip:l??(t?k:void 0),\"aria-label\":`Toggle ${a}`",
+    "onCheckedChange:r,disabled:t,tooltip:l??(t?k:void 0),\"aria-label\":`切换 ${a}`"
+  ],
+  [
+    "deleteTitle:\"Delete agent\",onToggle:b&&h?l=>b(h,l)",
+    "deleteTitle:\"删除智能体\",onToggle:b&&h?l=>b(h,l)"
+  ],
+  [
+    "B.createElement(Us,{name:\"open_in_new\",className:\"w-3 h-3\"}),\"Authenticate\")",
+    "B.createElement(Us,{name:\"open_in_new\",className:\"w-3 h-3\"}),\"认证\")"
+  ],
+  [
+    "window.confirm(\"Sign out of this server?\")&&l?.(x)",
+    "window.confirm(\"要退出此服务器的登录吗？\")&&l?.(x)"
+  ],
+  [
+    "transition-all cursor-pointer\"},\"Sign out\")),isLast:w",
+    "transition-all cursor-pointer\"},\"退出登录\")),isLast:w"
+  ],
+  [
+    "c?c(b):YA(b);$m(\"Copied to clipboard\")},[b,c]);return B.createElement($S,null",
+    "c?c(b):YA(b);$m(\"已复制到剪贴板\")},[b,c]);return B.createElement($S,null"
+  ],
+  [
+    "B.createElement(u3,{variant:\"purple\"},\"Plugin: \",a.spec.pluginName)",
+    "B.createElement(u3,{variant:\"purple\"},\"插件：\",a.spec.pluginName)"
+  ],
+  [
+    "{iconName:\"link_2\",tooltip:\"Copy Path\",onClick:S}",
+    "{iconName:\"link_2\",tooltip:\"复制路径\",onClick:S}"
+  ],
+  [
+    "{iconName:\"content_copy\",tooltip:\"Copy Path\",onClick:I}",
+    "{iconName:\"content_copy\",tooltip:\"复制路径\",onClick:I}"
+  ],
+  [
+    "{iconName:\"content_copy\",tooltip:\"Copy Path\",onClick:k}",
+    "{iconName:\"content_copy\",tooltip:\"复制路径\",onClick:k}"
+  ],
+  [
+    "!!f&&B.createElement(cT,{onClick:r},B.createElement(\"span\",{className:\"flex items-center gap-1.5\"},B.createElement(Us,{name:\"content_copy\",size:16}),\"Copy Path\"))",
+    "!!f&&B.createElement(cT,{onClick:r},B.createElement(\"span\",{className:\"flex items-center gap-1.5\"},B.createElement(Us,{name:\"content_copy\",size:16}),\"复制路径\"))"
+  ],
+  [
+    "f&&(g?g(f):YA(f),$m(\"Copied to clipboard\"))",
+    "f&&(g?g(f):YA(f),$m(\"已复制到剪贴板\"))"
   ]
 ]

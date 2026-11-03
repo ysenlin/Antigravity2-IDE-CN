@@ -732,8 +732,8 @@
         "kedChange:u,disabled:s,children:d(\"span\",{title:l,children:\"启用推荐的技能\"})}"
     ],
     [
-        "sk the agent to diagnose and fix this server\",\"aria-label\":`Fix with Agent: ${r}`,onClick:n,",
-        "sk the agent to diagnose and fix this server\",\"aria-label\":`使用智能体修复: ${r}`,onClick:n,"
+        "\"aria-label\":`Fix with Agent: ${r}`,onClick:n,",
+        "\"aria-label\":`使用智能体修复: ${r}`,onClick:n,"
     ],
     [
         "icon:d(de,{name:\"auto_awesome\",size:12}),children:\"Fix with Agent\"}",
@@ -2018,5 +2018,49 @@
     [
         "children:[\"Payload: \",Mnt(e)]",
         "children:[\"载荷： \",Mnt(e)]"
+    ],
+    [
+        "e.FilesChanged=\"Files Changed\",e.SourceControl=\"Source Control\"",
+        "e.FilesChanged=\"文件变更\",e.SourceControl=\"源代码管理\""
+    ],
+    [
+        "d(um,{title:\"Files Changed\",titleSuffix:s?",
+        "d(um,{title:\"文件变更\",titleSuffix:s?"
+    ],
+    [
+        "title:fe.title??\"Files Changed\",count:fe.error?",
+        "title:fe.title??\"文件变更\",count:fe.error?"
+    ],
+    [
+        "key:\"agentEdits\",title:\"Files Changed\",diffInfoMap:o.data??l",
+        "key:\"agentEdits\",title:\"文件变更\",diffInfoMap:o.data??l"
+    ],
+    [
+        "{id:\"subagents\",title:\"Subagents\",defaultEnabled:!0},{id:\"backgroundTasks\",title:\"Background Tasks\",defaultEnabled:!0}",
+        "{id:\"subagents\",title:\"子智能体\",defaultEnabled:!0},{id:\"backgroundTasks\",title:\"后台任务\",defaultEnabled:!0}"
+    ],
+    [
+        "d(pV,{title:\"Background Tasks\",count:n,runningCount:i",
+        "d(pV,{title:\"后台任务\",count:n,runningCount:i"
+    ],
+    [
+        "d(um,{title:\"Background Tasks\",count:h.length,badgeCount:f",
+        "d(um,{title:\"后台任务\",count:h.length,badgeCount:f"
+    ],
+    [
+        "children:[d(BB,{label:\"Background Tasks\"}),d(GEt,{cascadeId:r.cascadeId,visibleCount:\"all\",activeTabId:t})]",
+        "children:[d(BB,{label:\"后台任务\"}),d(GEt,{cascadeId:r.cascadeId,visibleCount:\"all\",activeTabId:t})]"
+    ],
+    [
+        "e.length===0?d(AV,{children:\"No background tasks\"}):u.map(",
+        "e.length===0?d(AV,{children:\"暂无后台任务\"}):u.map("
+    ],
+    [
+        "tooltip:\"Cancel All Tasks\",onClick:()=>{a(r,E)}",
+        "tooltip:\"取消所有任务\",onClick:()=>{a(r,E)}"
+    ],
+    [
+        "children:f?\"See less\":\"See all\"",
+        "children:f?\"收起\":\"查看全部\""
     ]
 ]

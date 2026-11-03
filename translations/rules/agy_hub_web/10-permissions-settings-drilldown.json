@@ -34,5 +34,17 @@
     [
         "placeholder:h=\"Enter target...\"",
         "placeholder:h=\"输入目标...\""
+    ],
+    [
+        "\"aria-label\":\"Back\"},B.createElement(Us,{name:\"arrow_back\",size:16}),B.createElement(\"span\",{className:\"text-sm font-medium\"},\"Back\"))),B.createElement(\"div\",{className:Qi(\"flex justify-between items-start gap-4 w-full bg-transparent\",h?\"\":\"pr-8 lg:pr-0\")",
+        "\"aria-label\":\"返回\"},B.createElement(Us,{name:\"arrow_back\",size:16}),B.createElement(\"span\",{className:\"text-sm font-medium\"},\"返回\"))),B.createElement(\"div\",{className:Qi(\"flex justify-between items-start gap-4 w-full bg-transparent\",h?\"\":\"pr-8 lg:pr-0\")"
+    ],
+    [
+        "function Mxb({onBack:a}){return B.createElement(\"div\",{className:\"sticky top-0 z-10 flex items-center border-b border-border bg-background px-1 py-1\"},B.createElement(CB,{type:\"button\",variant:\"ghost\",size:\"md\",\"aria-label\":\"Back\",onClick:a},B.createElement(Us,{name:\"chevron_left\",size:20}),\"Back\"))}",
+        "function Mxb({onBack:a}){return B.createElement(\"div\",{className:\"sticky top-0 z-10 flex items-center border-b border-border bg-background px-1 py-1\"},B.createElement(CB,{type:\"button\",variant:\"ghost\",size:\"md\",\"aria-label\":\"返回\",onClick:a},B.createElement(Us,{name:\"chevron_left\",size:20}),\"返回\"))}"
+    ],
+    [
+        "function Jwb({title:a,onBack:b}){return B.createElement(\"div\",{className:\"sticky top-0 z-10 flex items-center gap-1 border-b border-border bg-background px-1 py-1\"},B.createElement(CB,{type:\"button\",variant:\"ghost\",size:\"icon\",\"aria-label\":\"Back\",onClick:b},B.createElement(Us,{name:\"chevron_left\",size:20})),B.createElement(\"span\",{className:\"flex items-center gap-1.5 truncate text-sm font-medium text-secondary-foreground\"",
+        "function Jwb({title:a,onBack:b}){return B.createElement(\"div\",{className:\"sticky top-0 z-10 flex items-center gap-1 border-b border-border bg-background px-1 py-1\"},B.createElement(CB,{type:\"button\",variant:\"ghost\",size:\"icon\",\"aria-label\":\"返回\",onClick:b},B.createElement(Us,{name:\"chevron_left\",size:20})),B.createElement(\"span\",{className:\"flex items-center gap-1.5 truncate text-sm font-medium text-secondary-foreground\""
     ]
 ]

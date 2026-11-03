@@ -2678,5 +2678,261 @@
   [
     "\"Remove All\"",
     "\"全部移除\""
+  ],
+  [
+    "${g} ${g===1?\"file\":\"files\"} changed",
+    "${g} 个文件发生更改"
+  ],
+  [
+    "children:[d(de,{name:\"difference\",className:\"h-3.5 w-3.5 opacity-70\"}),d(\"span\",{children:\"Review\"})]",
+    "children:[d(de,{name:\"difference\",className:\"h-3.5 w-3.5 opacity-70\"}),d(\"span\",{children:\"审查\"})]"
+  ],
+  [
+    "case\"command\":case\"sed\":A=g?\"Editing\":p?\"Canceled edit to\":\"Edited\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?A=g?\"Editing\":p?\"Canceled edit to\":\"Edited\":A=g?\"Creating\":p?\"Canceled creation of\":\"Created\";break;case\"deleteFile\":A=g?\"Deleting\":p?\"Canceled deletion of\":\"Deleted\";break",
+    "case\"command\":case\"sed\":A=g?\"正在编辑\":p?\"已取消编辑\":\"已编辑\";break;case\"createFile\":t.actionSpec?.spec.value?.overwrite?A=g?\"正在编辑\":p?\"已取消编辑\":\"已编辑\":A=g?\"正在创建\":p?\"已取消创建\":\"已创建\";break;case\"deleteFile\":A=g?\"正在删除\":p?\"已取消删除\":\"已删除\";break"
+  ],
+  [
+    "d(Gi,{content:\"Unknown file edit\"})",
+    "d(Gi,{content:\"未知文件编辑\"})"
+  ],
+  [
+    "u?\"Analyzing Task Log\":\"Analyzed Task Log\"",
+    "u?\"正在分析任务日志\":\"已分析任务日志\""
+  ],
+  [
+    "prefix:u?\"Analyzing\":\"Analyzed\",content:d(gu,{className:\"text-muted-foreground\",fileUri:n",
+    "prefix:u?\"正在分析\":\"已分析\",content:d(gu,{className:\"text-muted-foreground\",fileUri:n"
+  ],
+  [
+    "OOa=(e,t)=>{if(t)return\"Rejected\";if(e===xr.CANCELED)return\"Canceled\";if(e===xr.ERROR)return\"Errored\"}",
+    "OOa=(e,t)=>{if(t)return\"已拒绝\";if(e===xr.CANCELED)return\"已取消\";if(e===xr.ERROR)return\"出错\"}"
+  ],
+  [
+    "title:d(Gi,{prefix:\"Run\",tooltipText:Z",
+    "title:d(Gi,{prefix:\"运行\",tooltipText:Z"
+  ],
+  [
+    "grepSearch:e=>e.query?`Searched for \"${e.query}\"`:\"Searched files\",find:e=>e.pattern?`Searched for files: ${e.pattern}`:\"Searched for files\",codeSearch:e=>e.query?`Code search: \"${e.query}\"`:\"Code search\",internalSearch:e=>e.query?`Internal search: \"${e.query}\"`:\"Internal search\",listDirectory:e=>`Listed directory ${ste(e.directoryPathUri)}`,browserSubagent:e=>e.taskName?`Browser task: \"${e.taskName}\"`:\"Browser task\",openBrowserUrl:e=>e.url?`Opened browser: ${e.url}`:\"Opened browser\",readUrlContent:e=>e.url?`Read URL: ${e.url}`:\"Read URL\",searchWeb:e=>e.query?`Searched web: \"${e.query}\"`:\"Searched web\",invokeSubagent:e=>e.subagentName?`Invoked subagent: ${e.subagentName}`:\"Invoked subagent\",gitCommit:()=>\"Git commit\"",
+    "grepSearch:e=>e.query?`搜索: \"${e.query}\"`:\"搜索文件\",find:e=>e.pattern?`搜索文件: ${e.pattern}`:\"搜索文件\",codeSearch:e=>e.query?`代码搜索: \"${e.query}\"`:\"代码搜索\",internalSearch:e=>e.query?`内部搜索: \"${e.query}\"`:\"内部搜索\",listDirectory:e=>`列出目录 ${ste(e.directoryPathUri)}`,browserSubagent:e=>e.taskName?`浏览器任务: \"${e.taskName}\"`:\"浏览器任务\",openBrowserUrl:e=>e.url?`打开浏览器: ${e.url}`:\"打开浏览器\",readUrlContent:e=>e.url?`读取网址: ${e.url}`:\"读取网址\",searchWeb:e=>e.query?`网页搜索: \"${e.query}\"`:\"网页搜索\",invokeSubagent:e=>e.subagentName?`调用子智能体: ${e.subagentName}`:\"调用子智能体\",gitCommit:()=>\"Git 提交\""
+  ],
+  [
+    "case\"createFile\":return`Created ${i}`;case\"deleteFile\":return`Deleted ${i}`;default:return n?`Edited ${i}`:null",
+    "case\"createFile\":return`创建了 ${i}`;case\"deleteFile\":return`删除了 ${i}`;default:return n?`编辑了 ${i}`:null"
+  ],
+  [
+    "return r.startLine!=null&&r.endLine!=null&&(r.startLine||r.endLine)?`Viewed ${n}:${EW(r.startLine)}-${EW(r.endLine)}`:`Viewed ${n}`",
+    "return r.startLine!=null&&r.endLine!=null&&(r.startLine||r.endLine)?`查看了 ${n}:${EW(r.startLine)}-${EW(r.endLine)}`:`查看了 ${n}`"
+  ],
+  [
+    "function SPa(e){let t=vh(e);if(t.step.case!==\"runCommand\")return null;let r=t.step.value.commandLine,n=t.metadata?.toolSummary;return n&&r?`Ran command: ${n} (\\`${r}\\`)`:r?`Ran command: \\`${r}\\``:\"Ran command\"}",
+    "function SPa(e){let t=vh(e);if(t.step.case!==\"runCommand\")return null;let r=t.step.value.commandLine,n=t.metadata?.toolSummary;return n&&r?`运行命令: ${n} (\\`${r}\\`)`:r?`运行命令: \\`${r}\\``:\"运行命令\"}"
+  ],
+  [
+    "return a?n?`${a} (${n})`:a:n&&i?`Used MCP tool: ${n}/${i}`:n?`Used MCP tool: ${n}`:\"Used MCP tool\"",
+    "return a?n?`${a} (${n})`:a:n&&i?`使用 MCP 工具: ${n}/${i}`:n?`使用 MCP 工具: ${n}`:\"使用 MCP 工具\""
+  ],
+  [
+    "T.exitCode===-1?\"Validation timed out.\":y||`Exited with code ${T.exitCode}.`",
+    "T.exitCode===-1?\"验证超时。\":y||`进程退出，代码 ${T.exitCode}。`"
+  ],
+  [
+    "YNa=e=>{let t=lee(e);return t===\"now\"?\"just now\":`${t} ago`}",
+    "YNa=e=>{let t=lee(e);return t===\"now\"?\"刚刚\":`${t}前`}"
+  ],
+  [
+    "onClick:_,\"aria-label\":Z?\"Copied\":\"Copy\",\"data-tooltip-id\":i,className:ke(Z?\"text-foreground\":\"text-secondary-foreground hover:text-foreground\"),children:Z?d(de,{name:\"check\",className:\"h-4 w-4\"}):d(de,{name:\"content_copy\",className:\"h-4 w-4\"})}),d(Yt,{id:i,place:\"top-end\",children:Z?\"Copied\":\"Copy\"})",
+    "onClick:_,\"aria-label\":Z?\"已复制\":\"复制\",\"data-tooltip-id\":i,className:ke(Z?\"text-foreground\":\"text-secondary-foreground hover:text-foreground\"),children:Z?d(de,{name:\"check\",className:\"h-4 w-4\"}):d(de,{name:\"content_copy\",className:\"h-4 w-4\"})}),d(Yt,{id:i,place:\"top-end\",children:Z?\"已复制\":\"复制\"})"
+  ],
+  [
+    "d(Yt,{id:a,place:\"top-end\",children:\"Good Response\"}),d(Yt,{id:o,place:\"top-end\",children:\"Bad Response\"})",
+    "d(Yt,{id:a,place:\"top-end\",children:\"好评\"}),d(Yt,{id:o,place:\"top-end\",children:\"差评\"})"
+  ],
+  [
+    "onClick:()=>{U(\"positive\")},\"aria-label\":\"Good response\"",
+    "onClick:()=>{U(\"positive\")},\"aria-label\":\"好评\""
+  ],
+  [
+    "onClick:()=>{U(\"negative\")},\"aria-label\":\"Bad response\"",
+    "onClick:()=>{U(\"negative\")},\"aria-label\":\"差评\""
+  ],
+  [
+    "children:p?\"Thanks for helping make Gemini better! This is a critical part of evaluating and improving our models.\":\"Thanks for your feedback!\"",
+    "children:p?\"感谢帮助改进 Gemini！这对于评估和改进模型至关重要。\":\"感谢您的反馈！\""
+  ],
+  [
+    "function Nee({name:e,description:t,logo:r,to:n=un.pluginDetail,params:i,search:a,badge:o,action:s,searchQuery:l=\"\",onClick:u,onSelect:h,ariaLabel:f,compact:E=!1}){let m=",
+    "var _agZhPlugins=globalThis._agZhPlugins=globalThis._agZhPlugins||new Map([[\"Build with Antigravity Plugins\",\"使用 Antigravity 插件构建\"],[\"Create a Plugin with the Agent\",\"让智能体创建插件\"],[\"Setup Jetski Chat\",\"设置 Jetski Chat\"],[\"Configure a chat bot so you can use Jetski directly from Google Chat.\",\"配置聊天机器人，以便直接在 Google Chat 中使用 Jetski。\"],[\"Jetski Chat configuration is not available in the current environment.\",\"当前环境下 Jetski Chat 配置不可用。\"],[\"Delete plugin\",\"删除插件\"],[\"Agent Script Command Configuration\",\"智能体脚本命令配置\"],[\"View documentation\",\"查看文档\"],[\"Create a new agent script command or update an existing one. Upon creation, you may select this agent script using the \\\"+\\\" button. When selected, agent messages are routed to the SDK executable.\",\"创建新的智能体脚本命令或更新现有命令。创建后，您可以使用“+”按钮选择此智能体脚本。选中后，智能体消息将路由到 SDK 可执行文件。\"],[\"Command\",\"命令\"],[\"Python Script\",\"Python 脚本\"],[\"Python Coming Soon\",\"Python 功能即将推出\"],[\"Non-google3 python agent scripts are a work in progress. Eventually you can expect to use the SDK pip package in a main.py to run your agent. Please reach out if you have a specific need to run your agent script outside of Cloudtop & Google3.\",\"非 google3 Python 智能体脚本功能仍在开发中。后续您将可以在 main.py 中使用 SDK pip 包来运行智能体。如您确实需要在 Cloudtop 和 Google3 之外运行智能体脚本，请联系我们。\"],[\"File location\",\"文件位置\"],[\"Command Spec (JSON)\",\"命令规范 (JSON)\"],[\"Overwrite if exists\",\"如已存在则覆盖\"],[\"'command' cannot be empty\",\"'command' 不能为空\"],[\"Plugins are packaged collections of skills and MCPs to help the Agent in Antigravity work with Google developer products. You can always change your choices in Settings.\",\"插件是技能与 MCP 的打包集合，用于帮助 Antigravity 中的智能体使用 Google 开发者产品。您随时可以在设置中更改选择。\"],[\"Plugins are packaged collections of skills and MCPs to help the Agent in Antigravity work with Google developer products.\",\"插件是技能与 MCP 的打包集合，用于帮助 Antigravity 中的智能体使用 Google 开发者产品。\"],[\"in Antigravity work with Google developer products. You can always change your choices in Settings.\",\"在 Antigravity 中使用 Google 开发者产品。您随时可以在设置中更改选择。\"],[\"work with Google developer products. You can always change your choices in Settings.\",\"协同 Google 开发者产品工作。您随时可以在设置中更改您的选择。\"],[\"with Google developer products. You can always change your choices in Settings.\",\"与 Google 开发者产品协同工作。您随时可以在设置中更改您的选择。\"],[\"Core tools and knowledge required to develop for Android\",\"开发 Android 所需的核心工具与知识\"],[\"Keep your coding agent up to date with the latest web best practices.\",\"让您的编码智能体紧跟最新的 Web 最佳实践。\"],[\"Using the Antigravity Python SDK to build AI agents\",\"使用 Antigravity Python SDK 构建 AI 智能体\"],[\"Curated collection of agent skills for science.\",\"为科学研究精心挑选的智能体技能集。\"],[\"Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.\",\"利用 Firebase 的后端、AI 和运营基础设施，原型设计、构建和运行用户喜爱的现代化应用。\"],[\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\",\"使用 Chrome DevTools 和 Puppeteer 在 Chrome 中实现可靠的自动化、深度调试和性能分析\"],[\"Skills providing tailored instructions for happy path Dart and Flutter development workflows.\",\"提供针对 Dart 和 Flutter 常用开发流程的定制化说明。\"],[\"Build and prototype location-aware applications with Google Maps Platform. Integrate interactive maps, search and inspect Places details, calculate optimal routes.\",\"构建并原型设计支持位置感知的应用。集成交互式地图、搜索和查看地点详情，并计算最优路线。\"],[\"Specialized suite of skills for data engineers and database practitioners on Google Cloud\",\"面向 Google Cloud 数据工程师和数据库从业者的专业技能套件。\"],[\"Build applications with the Gemini Interactions API and Live API, including text, image, video, and speech generation, managed agents, and real-time multimodal streaming.\",\"使用 Gemini Interactions API 和 Live API 构建应用，包括文本、图像、视频和语音生成、托管智能体以及实时多模态流式传输。\"],[\"Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, and safety-critical validation for gcloud CLI commands. Includes the Google Developer Knowledge MCP server for grounded, up-to-date Google Cloud documentation.\",\"面向编码智能体的 Google Cloud 开发指南：首个项目入门、身份认证与凭据选择，以及 gcloud CLI 关键命令安全校验。包含用于获取可靠、最新 Google Cloud 文档的 Google Developer Knowledge MCP 服务器。\"],[\"Build applications with the Gemini Interaction...\",\"使用 Gemini Interactions API 和 Live API 构建应用，包括文本生成、多轮对话、流式传输、函数调用、托管智能体等……\"],[\"Build applications with the Gemini Interactions API and Live API, including text generation, multi-turn chat, streaming, function calling, managed agents, and real-...\",\"使用 Gemini Interactions API 和 Live API 构建应用，包括文本生成、多轮对话、流式传输、函数调用、托管智能体等……\"],[\"Build applications with the Gemini Interactions API and Live API, including text generation, multi-turn chat, streaming, function calling, managed agents, and real-time audio and video.\",\"使用 Gemini Interactions API 和 Live API 构建应用，包括文本生成、多轮对话、流式传输、函数调用、托管智能体及实时音视频。\"],[\"Search and retrieve official documentation across Google developer products.\",\"检索覆盖 Google 开发者产品的官方权威文档与代码参考。\"],[\"Search and retrieve official documentation acr...\",\"检索覆盖 Google 开发者产品的官方权威文档与代码参考……\"],[\"Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, and safety-critical validation for gcloud CLI commands.\",\"面向编码智能体的 Google Cloud 开发指南：首个项目入门、身份认证与凭据选择，以及 gcloud CLI 关键命令安全校验。\"],[\"Google Cloud guidance for coding agents: firs...\",\"面向编码智能体的 Google Cloud 开发指南：首个项目入门、身份认证与凭据选择……\"],[\"Design, Creative & Media\",\"设计、创意与媒体\"],[\"Design, creative, and media tools.\",\"设计、创意与媒体工具。\"],[\"Productivity & Project Management\",\"效率与项目管理\"],[\"Plan work, track issues, sign documents, and manage your notes and files.\",\"规划工作、跟踪议题、签署文档，并管理您的笔记和文件。\"],[\"Cloud Hosting & Deployment\",\"云托管与部署\"],[\"Deploy and host your apps, sites, and their backends.\",\"部署与托管您的应用程序、站点及其后端。\"],[\"Developer Tools\",\"开发者工具\"],[\"APIs, services, and tools to build, test, secure, and run your apps.\",\"用于构建、测试、保护和运行应用的 API、服务及工具。\"],[\"Business\",\"商业与业务\"],[\"Payments, CRM, accounting, data, identity, customer support, marketing, and workflow automation.\",\"支付、CRM、会计、数据、身份认证、客户支持、营销和工作流自动化。\"],[\"Google Workspace\",\"Google Workspace\"],[\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.\",\"连接到 Google Workspace，包括 Docs、Sheets、Slides、Drive 和 Calendar。\"],[\"Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.\",\"基于 Google 开发者平台（包括 Android、Chrome、Gemini 和 Google Cloud）进行构建。\"],[\"Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.\",\"使用 Canva MCP 服务器创建、编辑、审查、调整尺寸并进行品牌检查。\"],[\"Create, edit, review, resize, and brand-check C...\",\"使用 Canva MCP 服务器创建、编辑、审查、调整尺寸并进行品牌检查……\"],[\"Turn Figma designs into production code, map components with Code Connect, and create or edit Figma files in Antigravity.\",\"将 Figma 设计转换为生产代码，通过 Code Connect 映射组件，并在 Antigravity 中创建或编辑 Figma 文件。\"],[\"Turn Figma designs into production code, map ...\",\"将 Figma 设计转换为生产代码，通过 Code Connect 映射组件……\"],[\"Give your AI agent 600,000+ real app screens, and the skills to use them.\",\"为您的 AI 智能体提供超过 60 万个真实应用界面，以及使用这些界面的技能。\"],[\"Give your AI agent 600,000+ real app screens, ...\",\"为您的 AI 智能体提供超过 60 万个真实应用界面及使用技能……\"],[\"Teamwork Graph CLI is Atlassian's agent-first interface to your entire work context: Jira issues, Confluence pages, Bitbucket PRs, along with your conversation history.\",\"Teamwork Graph CLI 是 Atlassian 专为智能体打造的完整工作上下文接口，覆盖 Jira 议题、Confluence 页面、Bitbucket PR 等。\"],[\"Teamwork Graph CLI is Atlassian's agent-first i...\",\"Teamwork Graph CLI 是 Atlassian 专为智能体打造的完整工作上下文接口……\"],[\"Connect Antigravity to Dropbox to search, inspect, summarize, share, collect uploads, organize folders, and clean up files with confirmation for write operations.\",\"将 Antigravity 连接到 Dropbox，以搜索、检查、总结、共享、收集上传、整理文件夹，并在写入操作时进行确认。\"],[\"Connect Antigravity to Dropbox to search, insp...\",\"将 Antigravity 连接到 Dropbox 以搜索、检查、总结及整理文件……\"],[\"The product development system for teams and agents.\",\"面向团队与智能体的产品研发管理系统。\"],[\"The product development system for teams an...\",\"面向团队与智能体的产品研发管理系统……\"],[\"Plan and track work in monday.com from Antigravity.\",\"在 Antigravity 中规划和跟踪 monday.com 的工作任务。\"],[\"Plan and track work in monday.com from Antig...\",\"在 Antigravity 中规划和跟踪 monday.com 的工作任务……\"],[\"Connect Antigravity to your Notion workspace to search, read, and update pages and databases.\",\"将 Antigravity 连接到您的 Notion 工作区，以搜索、读取和更新页面与数据库。\"],[\"Connect Antigravity to your Notion workspace ...\",\"将 Antigravity 连接到您的 Notion 工作区以搜索、读取和更新页面……\"],[\"Create and send proposals, quotes, and contracts from Antigravity.\",\"在 Antigravity 中创建并发送商业提案、报价单和合同。\"],[\"Create and send proposals, quotes, and contra...\",\"在 Antigravity 中创建并发送商业提案、报价单和合同……\"],[\"Build and deploy on Netlify: functions, edge functions, blobs, database, identity, forms, image CDN, caching, and AI Gateway, plus the Netlify MCP server.\",\"在 Netlify 上构建与部署：云函数、Edge Functions、Blobs、数据库、身份认证、表单及 AI 网关等。\"],[\"Build and deploy on Netlify: functions, edge fu...\",\"在 Netlify 上构建与部署：云函数、Edge Functions、Blobs 及数据库等……\"],[\"Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure on Railway from Antigravity with Railway's agent skill and hosted MCP server.\",\"通过 Railway 的智能体技能和托管 MCP 服务器，在 Railway 上部署、配置、监控和排查应用与数据库。\"],[\"Deploy, configure, monitor, and troubleshoot a...\",\"在 Railway 上部署、配置、监控和排查应用与数据库……\"],[\"Build and deploy web apps and AI agents on Vercel with skills for Next.js, AI SDK, and cloud services, plus the official Vercel MCP server.\",\"在 Vercel 上构建和部署 Web 应用与 AI 智能体，支持 Next.js、AI SDK 与云服务等。\"],[\"Build and deploy web apps and AI agents on V...\",\"在 Vercel 上构建和部署 Web 应用与 AI 智能体……\"],[\"Build Wix apps and headless sites, and manage business workflows with Wix APIs.\",\"构建 Wix 应用和 Headless 站点，并通过 Wix API 管理业务工作流。\"],[\"Build Wix apps and headless sites, and manag...\",\"构建 Wix 应用和 Headless 站点，并通过 Wix API 管理业务工作流……\"],[\"Build, publish, and manage WordPress.com and self-hosted WordPress sites.\",\"构建、发布并管理 WordPress.com 及自托管 WordPress 站点。\"],[\"Build, publish, and manage WordPress.com an...\",\"构建、发布并管理 WordPress.com 及自托管 WordPress 站点……\"],[\"Add Auth0 authentication to any app: login, MFA, SSO, Organizations, RBAC, custom domains, and branding.\",\"为任意应用添加 Auth0 身份验证：登录、MFA、SSO、组织管理、RBAC、自定义域名与品牌定制。\"],[\"Add Auth0 authentication to any app: login, MF...\",\"为任意应用添加 Auth0 身份验证：登录、MFA、SSO 与组织管理……\"],[\"Build and deploy Base44 full-stack apps: CLI project management, JavaScript/TypeScript SDK development, and production troubleshooting skills.\",\"构建和部署 Base44 全栈应用：CLI 项目管理、JS/TS SDK 开发及生产环境故障排查技能。\"],[\"Build and deploy Base44 full-stack apps: CLI p...\",\"构建和部署 Base44 全栈应用：CLI 项目管理、SDK 开发与排错……\"],[\"Give your agent a real browser: navigate, click, type, screenshot, and extract data from any site, locally or on Browserbase cloud browsers.\",\"为您的智能体提供真实的浏览器环境：在本地或 Browserbase 云端浏览器上导航、点击、输入、截图并提取数据。\"],[\"Give your agent a real browser: navigate, cli...\",\"为您的智能体提供真实的浏览器环境：导航、点击、输入、截图与数据提取……\"],[\"AI-powered code review for pull requests and merge requests.\",\"面向 Pull Request 与 Merge Request 的 AI 驱动代码审查。\"],[\"AI-powered code review for pull requests and m...\",\"面向 Pull Request 与 Merge Request 的 AI 驱动代码审查……\"],[\"Up-to-date documentation lookup. Pull version-specific documentation into context.\",\"实时文档检索。将特定版本的官方文档提取到上下文中。\"],[\"Up-to-date documentation lookup. Pull version...\",\"实时文档检索。将特定版本的官方文档提取到上下文中……\"],[\"Use the official CrowdStrike-hosted MCP server to query security telemetry, search Falcon detections, and investigate incidents.\",\"使用官方 CrowdStrike 托管的 MCP 服务器查询安全遥测、搜索 Falcon 检测并调查安全事件。\"],[\"Use the official CrowdStrike-hosted MCP serve...\",\"使用官方 CrowdStrike 托管的 MCP 服务器查询安全遥测并调查安全事件……\"],[\"Manage your Bigin CRM from Antigravity: review pipelines, find contacts and deals, log calls, plan follow-ups, and email customers.\",\"在 Antigravity 中管理您的 Bigin CRM：查看销售漏斗、查找联系人与商机、记录通话及跟进客户。\"],[\"Manage your Bigin CRM from Antigravity: revie...\",\"在 Antigravity 中管理您的 Bigin CRM：查看销售漏斗、联系人与商机……\"],[\"Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and cross-workspace management.\",\"面向 CLI、Apps、Lakebase、模型服务、Lakeflow 任务及 Spark 声明式流水线的 Databricks 技能。\"],[\"Databricks skills for the CLI, Apps, Lakebase, ...\",\"面向 CLI、Apps、Lakebase 及模型服务的 Databricks 技能……\"],[\"Search Intercom conversations, contacts, and companies, spot support trends, and install the Intercom Messenger with secure identity verification.\",\"搜索 Intercom 会话、联系人与公司，洞察支持趋势，并通过安全身份验证安装 Intercom Messenger。\"],[\"Search Intercom conversations, contacts, and ...\",\"搜索 Intercom 会话、联系人与公司，洞察支持趋势……\"],[\"SEO workflows on live Semrush data: keyword research, site audits, and competitive intelligence.\",\"基于 Semrush 实时数据的 SEO 工作流：关键词研究、网站审计与竞争对手情报。\"],[\"SEO workflows on live Semrush data: keyword ...\",\"基于 Semrush 实时数据的 SEO 工作流：关键词研究、网站审计……\"],[\"Accept payments and grow your business. Stripe APIs and developer tools for subscriptions, billing, invoicing, and payouts.\",\"接收付款并拓展业务。用于订阅、计费、发票与提现的 Stripe API 和开发者工具。\"],[\"Accept payments and grow your business. Stri...\",\"接收付款并拓展业务。用于订阅、计费、发票与提现的 Stripe API……\"],[\"Search and read your Wispr Flow meeting notes, summaries, action items, and transcripts.\",\"搜索并查阅您的 Wispr Flow 会议纪要、总结、待办事项与语音转录记录。\"],[\"Search and read your Wispr Flow meeting note...\",\"搜索并查阅您的 Wispr Flow 会议纪要、总结、待办事项与转录记录……\"],[\"Google does not control the availability or functionality of third party developer tools. Your data from third party developer tools connected to your Antigravity instance may be shared with Google. Google will protect any such data in accordance with the Google Privacy Policy, found here: https://policies.google.com/privacy\",\"Google 不控制第三方开发者工具的可用性或功能。连接到您 Antigravity 实例的第三方开发者工具中的数据可能会与 Google 共享。Google 将根据 Google 隐私政策保护任何此类数据，详见：https://policies.google.com/privacy\"],[\"Google does not control the availability or functionality of third party developer tools.\",\"Google 不控制第三方开发者工具的可用性或功能。\"],[\"Your data from third party developer tools connected to your Antigravity instance may be shared with Google.\",\"连接到您 Antigravity 实例的第三方开发者工具中的数据可能会与 Google 共享。\"],[\"Google will protect any such data in accordance with the Google Privacy Policy, found here:\",\"Google 将根据 Google 隐私政策保护任何此类数据，详见：\"],[\"Download\",\"下载\"],[\"Downloading\",\"正在下载\"],[\"Downloading...\",\"正在下载...\"],[\"Installed\",\"已安装\"],[\"Installing\",\"正在安装\"],[\"Installing...\",\"正在安装...\"],[\"Narrow\",\"窄\"],[\"Wide\",\"宽\"],[\"Plan\",\"订阅计划\"],[\"Your Plan: Antigravity Starter Quota\",\"您的套餐：Antigravity 基础配额\"],[\"Free users and Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.\",\"免费用户和 Google AI Plus 用户在 Antigravity 上享有基础速率限制。您可以升级到 Google AI Pro 或更高版本以获取更高速率限制。\"],[\"Within each group, models share a weekly limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. Your weekly limit is tied directly to your individual tier.\",\"在每个分组内，模型共享周配额。配额消耗与 Token 成本成正比。因此，任务简短或使用性价比更高的模型可延长配额使用时长。您的周配额与您的个人套餐等级直接挂钩。\"],[\"View plans\",\"查看订阅计划\"],[\"Model limit reached\",\"已达到模型使用上限\"],[\"Weekly limit reached\",\"已达到本周使用上限\"],[\"Quota exceeded for this period\",\"当前周期配额已用尽\"],[\"You have reached your rate limit. Please try again later.\",\"您已达到速率限制，请稍后重试。\"],[\"Switching to a fallback model\",\"正在切换至备用模型\"],[\"Search extensions...\",\"搜索扩展...\"],[\"Hook will trigger if any tool is executed.\",\"执行任意工具时都会触发此钩子。\"],[\"Enable Plugins\",\"启用插件\"],[\"Disable Plugins\",\"禁用插件\"],[\"Plugin configuration\",\"插件配置\"],[\"Plugin details\",\"插件详情\"],[\"Installed version\",\"已安装版本\"],[\"Latest version\",\"最新版本\"],[\"Check for plugin updates\",\"检查插件更新\"],[\"Plugin permissions\",\"插件权限\"],[\"No plugins installed\",\"未安装任何插件\"],[\"No plugins available\",\"暂无可用插件\"],[\"Browse plugins\",\"浏览插件\"],[\"Search plugins...\",\"搜索插件...\"],[\"No skills found\",\"未找到技能\"],[\"Create new skill\",\"创建新技能\"],[\"Skill blueprints\",\"技能蓝图\"],[\"Skill Name:\",\"技能名称：\"],[\"Skill Description:\",\"技能描述：\"],[\"No rules configured\",\"未配置任何规则\"],[\"Add rule\",\"添加规则\"],[\"Delete rule\",\"删除规则\"],[\"Rule Name:\",\"规则名称：\"],[\"Rule Content:\",\"规则内容：\"],[\"Global rules apply to all workspaces\",\"全局规则适用于所有工作区\"],[\"Workspace rules apply only to this project\",\"工作区规则仅适用于当前项目\"],[\"Lifecycle hooks\",\"生命周期钩子\"],[\"Sidecar processes\",\"Sidecar 进程\"],[\"Configure sidecar tools\",\"配置 Sidecar 工具\"],[\"Choose the right customization type based on your goal:\",\"根据您的目标选择合适的自定义类型：\"],[\"Privacy Control\",\"隐私控制\"],[\"Privacy and Security\",\"隐私与安全\"],[\"Privacy documentation\",\"隐私政策文档\"],[\"Security configuration\",\"安全配置\"],[\"Secure Mode: Enhances privacy and restricts certain data sharing.\",\"安全模式：增强隐私保护并限制特定数据共享。\"],[\"Application\",\"通用\"],[\"Manage Antigravity app settings.\",\"管理 Antigravity 应用程序设置。\"],[\"Manage Antigravity settings.\",\"管理 Antigravity 设置。\"],[\"Remote Control\",\"远程控制\"],[\"Enable Remote Control\",\"启用远程控制\"],[\"Disable Remote Control\",\"禁用远程控制\"],[\"Work with local agents from another device.\",\"从其他设备与本地 Agent 协同工作。\"],[\"Device Name\",\"设备名称\"],[\"Device name\",\"设备名称\"],[\"Scan the code to open this device in Remote Control, or copy link.\",\"扫描二维码以在远程控制中打开此设备，或复制链接。\"],[\"Scan the code to open this device in Remote Control, or \",\"扫描二维码以在远程控制中打开此设备，或\"],[\"Scan the code to open this device in Remote Control, or\",\"扫描二维码以在远程控制中打开此设备，或\"],[\"Scan the code to open this device in Remote Control\",\"扫描二维码以在远程控制中打开此设备\"],[\"copy link\",\"复制链接\"],[\"Copy link\",\"复制链接\"],[\"Copy Link\",\"复制链接\"],[\"Open in Remote Control\",\"在远程控制中打开\"],[\"Connected Devices\",\"已连接设备\"],[\"No connected devices\",\"暂无已连接设备\"],[\"Disconnect\",\"断开连接\"],[\"Disconnect All\",\"断开全部连接\"],[\"Link copied to clipboard\",\"链接已复制到剪贴板\"],[\"Link copied\",\"链接已复制\"],[\"No MCP servers installed\",\"未安装任何 MCP 服务器\"],[\"Use Add MCP to browse the store, or add a custom server via the MCP config.\",\"使用“添加 MCP”浏览商店，或通过 MCP 配置文件添加自定义服务器。\"],[\"Browse and enable plugins from the Build With Google catalog.\",\"从 Build With Google 目录中浏览并启用插件。\"],[\"Browse and enable plugins from the Build with Google catalog.\",\"从 Build With Google 目录中浏览并启用插件。\"],[\"Browse and enable plugins from the Build With Google catalog\",\"从 Build With Google 目录中浏览并启用插件\"],[\"Browse and enable plugins from the Build with Google catalog\",\"从 Build With Google 目录中浏览并启用插件\"],[\"Build With Google catalog\",\"Build With Google 目录\"],[\"Build with Google catalog\",\"Build with Google 目录\"],[\"Enter device name...\",\"输入设备名称…\"],[\"Remote Control link\",\"远程控制链接\"],[\"Show Remote Control QR code\",\"显示远程控制二维码\"],[\"Whether it never connects or is intermittent/flaky\",\"是完全无法连接还是偶尔断连/不稳定\"],[\"Did restarting the desktop app help?\",\"重启桌面应用是否解决了问题？\"],[\"Continue your work from another device with Remote Control. Scan the QR code or open the link below.\",\"使用远程控制从其他设备继续工作。请扫描下方二维码或打开链接。\"],[\"Add an MCP server above or add a custom one via the MCP Config.\",\"在上方添加 MCP 服务器，或通过 MCP 配置文件添加自定义服务器。\"],[\"If enabled, you can manage your conversations from the companion website.\",\"启用后，您可以在配套网站上管理您的会话。\"],[\"Open SSH connection in setup window. When finished, you will be able to select the workspace in the sidebar.\",\"在设置窗口中打开 SSH 连接。完成后，您将能够在侧边栏中选择该工作区。\"],[\"A customization failed to load\",\"个性化配置加载失败\"],[\"Customization token budget exceeded. Large customizations are excluded from context.\",\"个性化配置超出令牌预算。较大的配置将从上下文中排除。\"],[\"Rules token budget exceeded. Large rules are demoted to path pointers.\",\"规则超出令牌预算。较大的规则将改为路径引用。\"],[\"Rules and customization token budgets exceeded. Large rules are demoted to path pointers and large customizations are excluded from context.\",\"规则和个性化配置均超出令牌预算。较大的规则将改为路径引用，较大的个性化配置将从上下文中排除。\"],[\"Include default customizations, such as default skills.\",\"包含默认个性化配置，例如默认技能。\"],[\"Configure hooks that run on agent lifecycle events.\",\"配置在智能体生命周期事件发生时运行的钩子。\"],[\"Refresh skills paths\",\"刷新技能路径\"],[\"Skills Configuration Error:\",\"技能配置错误：\"],[\"Unnamed rule\",\"未命名规则\"],[\"Edit config\",\"编辑配置\"],[\"System Prompt\",\"系统提示词\"],[\"Settings Unavailable\",\"设置不可用\"],[\"Settings for this session are managed by the CLI and can't be changed in the browser.\",\"此会话的设置由命令行管理，无法在浏览器中更改。\"],[\"These settings can only be changed on the computer running the app, not from a remote session.\",\"这些设置只能在运行应用的电脑上更改，无法通过远程会话更改。\"],[\"You cannot sign out from Remote Control. Please sign out on your local application.\",\"无法通过远程控制退出登录。请在本机应用中退出登录。\"],[\"A label for this computer when you connect from another device. Changing it reconnects.\",\"从其他设备连接时用于标识此电脑的名称。更改后会重新连接。\"],[\"A nickname for identifying this application in the companion website. Changing this will restart the connection.\",\"在配套网站中标识此应用的昵称。更改后会重新建立连接。\"],[\"Manage your conversations from the companion website.\",\"从配套网站管理您的会话。\"],[\"Included by\",\"包含来源\"],[\"Installed in\",\"安装位置\"],[\"No description available.\",\"暂无描述。\"],[\"Unnamed skill\",\"未命名技能\"],[\"Find skills, agents, and more in the Marketplace.\",\"在市场中查找技能、智能体及更多扩展。\"],[\"Browse the Marketplace\",\"浏览市场\"],[\"Bundled With the App\",\"随应用附带\"],[\"Listed in Your Config\",\"来自您的配置\"],[\"Found in This Workspace\",\"在此工作区中找到\"],[\"Describe your Remote Control issue...\",\"请描述您的远程控制问题...\"],[\"App update required\",\"需要更新应用\"],[\"Context Providers\",\"上下文提供程序\"],[\"Customizations source\",\"个性化配置来源\"],[\"Go to Accounts\",\"前往账户设置\"],[\"Loading cloud plugins...\",\"正在加载云端插件...\"],[\"Needs reconnect\",\"需要重新连接\"],[\"No cloud plugins available.\",\"没有可用的云端插件。\"],[\"No cloud plugins connected.\",\"尚未连接云端插件。\"],[\"No plugins match your search.\",\"没有匹配搜索条件的插件。\"],[\"Plugin update required\",\"需要更新插件\"],[\"Sign in required\",\"需要登录\"],[\"Sign in required.\",\"需要登录。\"],[\"Cloud plugins error:\",\"云端插件错误：\"],[\"Curated sets of plugins for common workflows and roles.\",\"为常见工作流和角色精选的插件合集。\"],[\"Open Drive bundle\",\"打开 Drive 插件包\"],[\"Paste the code shown after you sign in.\",\"登录后，请粘贴页面上显示的代码。\"],[\"Remove All\",\"全部移除\"],[\"This bundle has no plugins yet.\",\"此插件包中尚无插件。\"],[\"Disabled. Open the plugin page to finish setup.\",\"已禁用。打开插件页面以完成设置。\"],[\"This plugin requires authentication before the agent can use its tools.\",\"此插件需要完成身份验证后智能体才能使用其工具。\"],[\"Explore the plugin marketplace\",\"探索插件市场\"],[\"Show or Hide Plugins\",\"显示或隐藏插件\"],[\"No plugins available.\",\"无可用插件。\"],[\"Open plugin page\",\"打开插件页面\"],[\"Enable this plugin to use this prompt\",\"启用此插件以使用此提示词\"],[\"Failed to toggle plugin. Please try again.\",\"切换插件状态失败。请重试。\"],[\"Encountered an error while running the plugin.\",\"运行插件时遇到错误。\"],[\"Could not determine plugin config file path\",\"无法确定插件配置文件路径\"],[\"What's in this bundle\",\"此插件包包含的内容\"],[\"Loading available plugins...\",\"正在加载可用插件...\"],[\"This is a preview of the plugin's source. Nothing below is active until you install it.\",\"这是插件源内容的预览。安装插件前，下方内容均不会启用。\"],[\"Plugin metadata\",\"插件元数据\"],[\"Extension Is Loading\",\"扩展正在加载中\"],[\"No extensions available\",\"无可用扩展\"],[\"Start Extension\",\"启动扩展\"],[\"Loading installed plugins...\",\"正在加载已安装的插件...\"],[\"No matching plugins found.\",\"未找到匹配的插件。\"],[\"No plugins available in the marketplace.\",\"市场中无可用插件。\"],[\"Plugins, skills and MCP servers installed here. They run locally.\",\"此处安装了插件、技能和 MCP 服务器。它们在本地运行。\"],[\"Removing the bundle removes all of its plugins.\",\"移除该捆绑包将移除其包含的所有插件。\"],[\"Replacing removes the currently installed plugin and installs the new one in its place.\",\"替换操作将移除当前已安装的插件，并在其位置安装新插件。\"],[\"See less in Plugins\",\"在插件中收起\"],[\"See more in Plugins\",\"在插件中查看更多\"],[\"These MCP allowlist rules are enforced by your organization's administrator.\",\"这些 MCP 允许列表规则由您组织的管理员强制执行。\"],[\"Android Compose Preview\",\"Android Compose 预览\"],[\"Android Device Hub\",\"Android 设备中心\"],[\"Sign in to finish setting up this plugin.\",\"登录以完成此插件的配置。\"],[\"Disabled. Open Details to finish setup or enable.\",\"已禁用。打开详情以完成配置或启用。\"],[\"If you add multiple accounts, MCP servers use the one marked Default.\",\"如果添加了多个账号，MCP 服务将使用标记为默认的账号。\"]]);function Nee({name:e,description:t,logo:r,to:n=un.pluginDetail,params:i,search:a,badge:o,action:s,searchQuery:l=\"\",onClick:u,onSelect:h,ariaLabel:f,compact:E=!1}){e=_agZhPlugins.get(e)??e;t=_agZhPlugins.get(t)??t;let m="
+  ],
+  [
+    "className:\"text-base font-medium text-foreground\",children:he.displayName}),he.description&&d(\"p\",{className:\"text-xs text-muted-foreground\",children:he.description})",
+    "className:\"text-base font-medium text-foreground\",children:_agZhPlugins.get(he.displayName)??he.displayName}),he.description&&d(\"p\",{className:\"text-xs text-muted-foreground\",children:_agZhPlugins.get(he.description)??he.description})"
+  ],
+  [
+    "label:fe?`See more in ${he.displayName}`:`See less in ${he.displayName}`",
+    "label:fe?`在 ${_agZhPlugins.get(he.displayName)??he.displayName} 中查看更多`:`在 ${_agZhPlugins.get(he.displayName)??he.displayName} 中收起`"
+  ],
+  [
+    "T?\"See less in Bundles\":\"See more in Bundles\"",
+    "T?\"在插件集中收起\":\"在插件集中查看更多\""
+  ],
+  [
+    "children:\"No background tasks\"",
+    "children:\"暂无后台任务\""
+  ],
+  [
+    "label:s===Ig?\"No pinned conversations\":s.startsWith(yg)?\"Drop to add to group\":\"No conversations yet\"",
+    "label:s===Ig?\"暂无固定会话\":s.startsWith(yg)?\"拖动以添加到分组\":\"暂无会话\""
+  ],
+  [
+    "label:S?`See all (${A.items.length})`:\"See less\"",
+    "label:S?`查看全部 (${A.items.length})`:\"收起\""
+  ],
+  [
+    "children:S?\"See less\":`See all (${r})`",
+    "children:S?\"收起\":`查看全部 (${r})`"
+  ],
+  [
+    "children:[\"See all (\",s.length,\")\"]",
+    "children:[\"查看全部 (\",s.length,\")\"]"
+  ],
+  [
+    "children:l===10?`See all (${i.length})`:\"See less\"",
+    "children:l===10?`查看全部 (${i.length})`:\"收起\""
+  ],
+  [
+    "id:\"rename\",label:\"Rename\"",
+    "id:\"rename\",label:\"重命名\""
+  ],
+  [
+    "id:\"pin\",label:v?\"Unpin\":\"Pin\"",
+    "id:\"pin\",label:v?\"取消固定\":\"固定\""
+  ],
+  [
+    "id:\"mark-read\",label:o?\"Mark Read\":\"Mark Unread\"",
+    "id:\"mark-read\",label:o?\"标记为已读\":\"标记为未读\""
+  ],
+  [
+    "id:\"view-debug\",label:\"View Debug\"",
+    "id:\"view-debug\",label:\"查看调试信息\""
+  ],
+  [
+    "id:\"copy\",type:\"submenu\",label:\"Copy\"",
+    "id:\"copy\",type:\"submenu\",label:\"复制\""
+  ],
+  [
+    "id:\"fork\",type:\"submenu\",label:\"Fork\"",
+    "id:\"fork\",type:\"submenu\",label:\"派生分支\""
+  ],
+  [
+    "id:\"split\",type:\"submenu\",label:\"Split\"",
+    "id:\"split\",type:\"submenu\",label:\"拆分\""
+  ],
+  [
+    "id:\"share\",label:\"Share\"",
+    "id:\"share\",label:\"分享\""
+  ],
+  [
+    "id:\"archive\",label:\"Archive\"",
+    "id:\"archive\",label:\"归档\""
+  ],
+  [
+    "?.label??\"Fork in Current Workspace\"",
+    "?.label??\"在当前工作区中派生\""
+  ],
+  [
+    "label:\"Fork in Shared Workspace\"",
+    "label:\"在共享工作区中派生\""
+  ],
+  [
+    "label:\"Fork in New Workspace\"",
+    "label:\"在新建工作区中派生\""
+  ],
+  [
+    "id:\"move-to-group\",type:\"submenu\",label:\"Move to Group\"",
+    "id:\"move-to-group\",type:\"submenu\",label:\"移动到分组\""
+  ],
+  [
+    "title:\"Delete Conversation\",children:d(\"div\",{children:[d(\"p\",{className:\"text-foreground opacity-80 text-sm leading-relaxed mb-3\",children:\"Are you sure you want to delete this conversation? This action cannot be undone.\"})",
+    "title:\"删除会话\",children:d(\"div\",{children:[d(\"p\",{className:\"text-foreground opacity-80 text-sm leading-relaxed mb-3\",children:\"确定要删除此会话吗？此操作无法撤销。\"})"
+  ],
+  [
+    "\"View archived in the sidebar (![filter](icon://filter_list) menu).\"",
+    "\"可在侧边栏中查看已归档内容 (![filter](icon://filter_list) 菜单)。\""
+  ],
+  [
+    "{Commands:{prefix:[\"commands:\",\">\"],hasSections:!0,title:\"Commands\"},Files:{prefix:[\"files:\"],hasSections:!0,title:\"Files\"},Conversations:{prefix:[\"conversations:\"],hasSections:!1,title:\"Conversations\"},Projects:{prefix:[\"projects:\"],hasSections:!1,title:\"Projects\"},\"Code Search\":{prefix:[\"search:\"],hasSections:!1,title:\"Code Search\"}}",
+    "{Commands:{prefix:[\"commands:\",\">\"],hasSections:!0,title:\"命令\"},Files:{prefix:[\"files:\"],hasSections:!0,title:\"文件\"},Conversations:{prefix:[\"conversations:\"],hasSections:!1,title:\"会话\"},Projects:{prefix:[\"projects:\"],hasSections:!1,title:\"项目\"},\"Code Search\":{prefix:[\"search:\"],hasSections:!1,title:\"代码搜索\"}}"
+  ],
+  [
+    "children:[d(Rt.GroupLabel,{children:\"Type\"})",
+    "children:[d(Rt.GroupLabel,{children:\"类型\"})"
+  ],
+  [
+    "children:[d(Rt.GroupLabel,{children:\"Source\"})",
+    "children:[d(Rt.GroupLabel,{children:\"来源\"})"
+  ],
+  [
+    "var Tee={all:\"All\",skills:\"Skills\",rules:\"Rules\",builtin:\"Built In\",global:\"Global\",google3:\"Google3\"}",
+    "var Tee={all:\"全部\",skills:\"技能\",rules:\"规则\",builtin:\"内置\",global:\"全局\",google3:\"Google3\"}"
+  ],
+  [
+    "?\"Workspace\":\"Project\",status:\"Status\",none:\"None\"",
+    "?\"工作区\":\"项目\",status:\"状态\",none:\"无\""
+  ],
+  [
+    "?\"Sort Workspaces\":\"Sort Projects\"",
+    "?\"工作区排序\":\"项目排序\""
+  ],
+  [
+    "\"group-by-submenu-trigger\",children:\"Group By\"",
+    "\"group-by-submenu-trigger\",children:\"分组方式\""
+  ],
+  [
+    "\"sort-by-submenu-trigger\",children:\"Sort Conversations\"",
+    "\"sort-by-submenu-trigger\",children:\"会话排序\""
+  ],
+  [
+    "title:\"Group By\"",
+    "title:\"分组方式\""
+  ],
+  [
+    "title:\"Sort Conversations\"",
+    "title:\"会话排序\""
+  ],
+  [
+    "last_updated:\"Last Updated\",last_user_prompt:\"Last Prompt\",custom:\"Custom Order\"",
+    "last_updated:\"最近更新\",last_user_prompt:\"最后提问\",custom:\"自定义排序\""
+  ],
+  [
+    "children:Z?\"Copied\":\"Copy\"}),W&&(r||Y)&&d(pPa,{steps:e,isHistorical:!r}),t&&d(Oe,{children:[d(it,{variant:\"ghost\",size:\"icon\",onClick:()=>{U(\"positive\")},\"aria-label\":\"Good response\",\"aria-pressed\":C===\"positive\",\"data-tooltip-id\":a,className:D(\"positive\"),children:d(de,{name:\"thumb_up\",className:\"h-4 w-4\"})}),d(it,{variant:\"ghost\",size:\"icon\",onClick:()=>{U(\"negative\")},\"aria-label\":\"Bad response\",\"aria-pressed\":C===\"negative\",\"data-tooltip-id\":o,className:D(\"negative\"),children:d(de,{name:\"thumb_down\",className:\"h-4 w-4\"})}),d(Yt,{id:a,place:\"top-end\",children:\"Good Response\"}),d(Yt,{id:o,place:\"top-end\",children:\"Bad Response\"})",
+    "children:Z?\"已复制\":\"复制\"}),W&&(r||Y)&&d(pPa,{steps:e,isHistorical:!r}),t&&d(Oe,{children:[d(it,{variant:\"ghost\",size:\"icon\",onClick:()=>{U(\"positive\")},\"aria-label\":\"好评\",\"aria-pressed\":C===\"positive\",\"data-tooltip-id\":a,className:D(\"positive\"),children:d(de,{name:\"thumb_up\",className:\"h-4 w-4\"})}),d(it,{variant:\"ghost\",size:\"icon\",onClick:()=>{U(\"negative\")},\"aria-label\":\"差评\",\"aria-pressed\":C===\"negative\",\"data-tooltip-id\":o,className:D(\"negative\"),children:d(de,{name:\"thumb_down\",className:\"h-4 w-4\"})}),d(Yt,{id:a,place:\"top-end\",children:\"好评\"}),d(Yt,{id:o,place:\"top-end\",children:\"差评\"})"
+  ],
+  [
+    "\"aria-label\":Z?\"Copied\":\"Copy\"",
+    "\"aria-label\":Z?\"已复制\":\"复制\""
+  ],
+  [
+    "let t=lee(e);return t===\"now\"?\"just now\":`${t} ago`}",
+    "let t=lee(e);return t===\"now\"?\"刚刚\":`${t}前`}"
+  ],
+  [
+    "plainTextFallback:\"View archived in the sidebar (Display options menu).\",primaryAction:{label:\"Undo\"},actionCallback:()=>{U({archived:!1},\"restore\")}",
+    "plainTextFallback:\"可在侧边栏中查看已归档会话（显示选项菜单）。\",primaryAction:{label:\"撤销\"},actionCallback:()=>{U({archived:!1},\"restore\")}"
+  ],
+  [
+    "children:\"Are you sure you want to delete this conversation? This action cannot be undone.\"}),d(\"div\",{className:\"flex justify-end gap-3\",children:[d(it,{size:\"md\",variant:\"secondary\",onClick:t,children:\"Cancel\"}),d(it,{size:\"md\",variant:\"primary\",onClick:r,disabled:n,\"data-autofocus\":\"true\",\"data-testid\":\"confirm-delete-conversation\",className:\"flex flex-row items-center gap-2\",children:[\"Delete\"",
+    "children:\"确定要删除此会话吗？此操作无法撤销。\"}),d(\"div\",{className:\"flex justify-end gap-3\",children:[d(it,{size:\"md\",variant:\"secondary\",onClick:t,children:\"取消\"}),d(it,{size:\"md\",variant:\"primary\",onClick:r,disabled:n,\"data-autofocus\":\"true\",\"data-testid\":\"confirm-delete-conversation\",className:\"flex flex-row items-center gap-2\",children:[\"删除\""
+  ],
+  [
+    "deleteTitle:\"Delete plugin\"",
+    "deleteTitle:\"删除插件\""
+  ],
+  [
+    "`Agent settings and permissions for conversations outside of ${C.lowercasePlural}.`",
+    "`项目之外会话的智能体设置与权限。`"
+  ],
+  [
+    "s.startsWith(yg)?\"Drop to add to group\":\"No conversations yet\"",
+    "s.startsWith(yg)?\"拖放以添加到分组\":\"暂无会话\""
   ]
 ]

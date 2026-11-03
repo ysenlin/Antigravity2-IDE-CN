@@ -158,5 +158,85 @@
     [
         "{iconName:\"dock_to_bottom\",onClick:n,\"aria-label\":\"Toggle Side Panel\",dataTestId:\"mobile-toggle-aux-sidebar\"",
         "{iconName:\"dock_to_bottom\",onClick:n,\"aria-label\":\"切换侧面窗格\",dataTestId:\"mobile-toggle-aux-sidebar\""
+    ],
+    [
+        "l?.createdAtMs&&l?.lastModifiedAtMs?`Worked for ${xw(l.lastModifiedAtMs-l.createdAtMs)}`:\"\"",
+        "l?.createdAtMs&&l?.lastModifiedAtMs?`用时 ${xw(l.lastModifiedAtMs-l.createdAtMs).replace(/(\\d+)([dhms])/g,(_,a,b)=>a+({d:\" 天\",h:\" 小时\",m:\" 分钟\",s:\" 秒\"})[b])}`:\"\""
+    ],
+    [
+        "headerText:`Worked for ${xw(d)}`",
+        "headerText:`用时 ${xw(d).replace(/(\\d+)([dhms])/g,(_,a,b)=>a+({d:\" 天\",h:\" 小时\",m:\" 分钟\",s:\" 秒\"})[b])}`"
+    ],
+    [
+        "B.createElement(CB,{variant:\"ghost\",size:\"icon\",onClick:J,\"aria-label\":F?\"Copied\":\"Copy\",\"data-tooltip-id\":f",
+        "B.createElement(CB,{variant:\"ghost\",size:\"icon\",onClick:J,\"aria-label\":F?\"已复制\":\"复制\",\"data-tooltip-id\":f"
+    ],
+    [
+        "B.createElement(AB,{id:f,place:\"top-end\"},F?\"Copied\":\"Copy\")",
+        "B.createElement(AB,{id:f,place:\"top-end\"},F?\"已复制\":\"复制\")"
+    ],
+    [
+        "B.createElement(CB,{variant:\"ghost\",\nsize:\"icon\",onClick:()=>{L(\"positive\")},\"aria-label\":\"Good response\",\"aria-pressed\":x===\"positive\",\"data-tooltip-id\":g",
+        "B.createElement(CB,{variant:\"ghost\",\nsize:\"icon\",onClick:()=>{L(\"positive\")},\"aria-label\":\"好评\",\"aria-pressed\":x===\"positive\",\"data-tooltip-id\":g"
+    ],
+    [
+        "B.createElement(CB,{variant:\"ghost\",size:\"icon\",onClick:()=>{L(\"negative\")},\"aria-label\":\"Bad response\",\"aria-pressed\":x===\"negative\",\"data-tooltip-id\":d",
+        "B.createElement(CB,{variant:\"ghost\",size:\"icon\",onClick:()=>{L(\"negative\")},\"aria-label\":\"差评\",\"aria-pressed\":x===\"negative\",\"data-tooltip-id\":d"
+    ],
+    [
+        "B.createElement(AB,{id:g,place:\"top-end\"},\"Good Response\"),\nB.createElement(AB,{id:d,place:\"top-end\"},\"Bad Response\")",
+        "B.createElement(AB,{id:g,place:\"top-end\"},\"好评\"),\nB.createElement(AB,{id:d,place:\"top-end\"},\"差评\")"
+    ],
+    [
+        "QGa=a=>{a=vw(a);return a===\"now\"?\"just now\":`${a} ago`}",
+        "QGa=a=>{a=vw(a);if(a===\"now\")return\"刚刚\";if(a===\"half am\")return\"半分钟前\";if(a===\"less than am\")return\"不到1分钟前\";return /^(less than |about |over |almost )?\\d+(mo|h|d|w|m|y)( \\d+(h|m)){0,2}$/.test(a)?`${a.replace(/^(less than |about |over |almost )/,b=>({\"less than \":\"不到\",\"about \":\"约\",\"over \":\"超过\",\"almost \":\"接近\"})[b]||\"\").replace(/(\\d+)(mo|h|d|w|m|y)/g,(_,b,c)=>b+({mo:\"个月\",h:\"小时\",d:\"天\",w:\"周\",m:\"分钟\",y:\"年\"})[c])}前`:`${a} ago`}"
+    ],
+    [
+        "p.length===0&&B.createElement(i3,\nnull,\"No subagents\")",
+        "p.length===0&&B.createElement(i3,\nnull,\"无子智能体\")"
+    ],
+    [
+        "\"No subagents\"))};var jfc=",
+        "\"无子智能体\"))};var jfc="
+    ],
+    [
+        "visibleCount:c,emptyText:d=\"No artifacts generated\",cascadeId:f",
+        "visibleCount:c,emptyText:d=\"未生成交付件\",cascadeId:f"
+    ],
+    [
+        "activeTabId:f,emptyText:g=\"No artifacts generated\",onOpened:h",
+        "activeTabId:f,emptyText:g=\"未生成交付件\",onOpened:h"
+    ],
+    [
+        "visibleCount:k,emptyText:\"No documents\"",
+        "visibleCount:k,emptyText:\"无文档\""
+    ],
+    [
+        "h.length===0?B.createElement(i3,null,\"No active terminals\")",
+        "h.length===0?B.createElement(i3,null,\"无活动终端\")"
+    ],
+    [
+        "\"Empty log\");var S=L.getVirtualItems()",
+        "\"日志为空\");var S=L.getVirtualItems()"
+    ],
+    [
+        "foreground\"},\"Task not found\")}",
+        "foreground\"},\"未找到任务\")}"
+    ],
+    [
+        "a=a!==void 0?vw(new Date(Number(a)*1E3)):void 0",
+        "a=a!==void 0?QGa(new Date(Number(a)*1E3)):void 0"
+    ],
+    [
+        "emptyText:\"No documents\",onOpened:d,surface:f,source:f===\"new_tab\"",
+        "emptyText:\"无文档\",onOpened:d,surface:f,source:f===\"new_tab\""
+    ],
+    [
+        "a.length===0?B.createElement(i3,null,\"No background tasks\"):h.map",
+        "a.length===0?B.createElement(i3,null,\"没有后台任务\"):h.map"
+    ],
+    [
+        "B.createElement(\"span\",null,\"No active terminals\"),B.createElement(CB,{variant:\"secondary\",size:\"sm\",\n\"data-testid\":\"bottom-terminal-panel-empty-new\",onClick:()=>{D()}},\"New Terminal\")",
+        "B.createElement(\"span\",null,\"无活动终端\"),B.createElement(CB,{variant:\"secondary\",size:\"sm\",\n\"data-testid\":\"bottom-terminal-panel-empty-new\",onClick:()=>{D()}},\"新建终端\")"
     ]
 ]

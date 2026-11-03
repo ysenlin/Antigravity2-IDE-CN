@@ -6,42 +6,52 @@ const os = require('node:os');
 const path = require('node:path');
 const {
     applyPatch,
+    backupRoot,
     inspectInstallation,
+    PATCH_VERSION,
     revertPatch,
+    writeAtomic,
 } = require('./patch_core');
-const { resignMacApp } = require('./scripts/resign_macos_app');
+const { resignMacApp, verifyMacApp } = require('./scripts/resign_macos_app');
 const {
-    inspectBinaryTitlePrompt,
-    patchBinaryTitlePrompt,
-    revertBinaryTitlePrompt
-} = require('./title_prompt_patch');
+    prepareExternalTitlePromptTransaction,
+    executeTitlePromptTransaction,
+    rollbackTitlePromptTransaction,
+} = require('./external_agy_transaction');
 
-function ensureLocaleConfigured() {
-    const candidateDirs = [
+function ensureLocaleConfigured(installDir, candidateDirs = [
         path.join(os.homedir(), '.antigravity-ide'),
         process.platform === 'darwin'
             ? path.join(os.homedir(), 'Library', 'Application Support', 'Antigravity IDE')
             : (process.env.APPDATA ? path.join(process.env.APPDATA, 'Antigravity IDE') : null)
-    ].filter(Boolean);
-
+    ].filter(Boolean)) {
     for (const dir of candidateDirs) {
+        const argvPath = path.join(dir, 'argv.json');
         try {
-            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-            const argvPath = path.join(dir, 'argv.json');
-            let content = {};
-            if (fs.existsSync(argvPath)) {
-                try {
-                    const raw = fs.readFileSync(argvPath, 'utf8');
-                    const stripped = raw.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '');
-                    content = JSON.parse(stripped);
-                } catch {}
+            fs.mkdirSync(dir, { recursive: true });
+            try {
+                fs.writeFileSync(argvPath, '{\n\t"locale": "zh-cn"\n}\n', { flag: 'wx' });
+            } catch (error) {
+                if (error.code !== 'EEXIST') throw error;
+                if (!fs.lstatSync(argvPath).isFile()) throw new Error('配置目标不是普通文件');
+                const jsonc = require(path.join(installDir, 'node_modules', 'jsonc-parser'));
+                const raw = fs.readFileSync(argvPath, 'utf8');
+                const bom = raw.startsWith('\uFEFF') ? '\uFEFF' : '';
+                const source = raw.slice(bom.length);
+                const errors = [];
+                const root = jsonc.parseTree(source, errors, { allowTrailingComma: true });
+                if (errors.length || root?.type !== 'object') throw new Error('JSONC 内容无效');
+                const locales = root.children.filter(p => p.children[0].value === 'locale');
+                if (locales.length > 1) throw new Error('locale 重复');
+                if (locales[0]?.children[1].value === 'zh-cn') continue;
+                const edits = jsonc.modify(source, ['locale'], 'zh-cn', {});
+                if (fs.readFileSync(argvPath, 'utf8') !== raw) throw new Error('配置已被其他程序修改');
+                writeAtomic(fs, argvPath, bom + jsonc.applyEdits(source, edits));
             }
-            if (content.locale !== 'zh-cn') {
-                content.locale = 'zh-cn';
-                fs.writeFileSync(argvPath, JSON.stringify(content, null, '\t') + '\n', 'utf8');
-                console.log(`[语言配置] 已在 ${argvPath} 中配置 "locale": "zh-cn"`);
-            }
-        } catch {}
+            console.log(`[语言配置] 已在 ${argvPath} 中配置 "locale": "zh-cn"`);
+        } catch (error) {
+            console.warn(`[语言配置] 未设置 ${argvPath}；可手动设置 locale 为 zh-cn（${error.message}）。`);
+        }
     }
 }
 
@@ -305,6 +315,7 @@ function printResult(command, result) {
     if (command === 'check') {
         console.log(`\n[校验] 目标版本校验通过：Antigravity IDE ${result.ideVersion} (${result.commit.slice(0, 10)})`);
         console.log(result.patched ? '[状态] 当前已应用中文补丁。' : '[状态] 当前未应用中文补丁。');
+        console.log('[说明] 此检查仅核对 IDE 版本与标记。外部 agy 在安装或恢复时单独校验。');
     } else if (!result.changed) {
         console.log(command === 'revert' ? '\n[√] 无需恢复，当前未应用中文补丁。' : '\n[√] 中文补丁已是当前最新版本。');
         if (result.manifestPath) console.log(`[说明] 备份清单：${result.manifestPath}`);
@@ -313,6 +324,74 @@ function printResult(command, result) {
         if (result.manifestPath) console.log(`[说明] 备份清单：${result.manifestPath}`);
         console.log('[提示] 请重新启动 Antigravity IDE。');
     }
+}
+
+function runInstallation(command, options) {
+    const inspection = inspectInstallation(options);
+    if (!inspection.ok || command === 'check') return inspection;
+    const appPath = path.resolve(inspection.installDir, '../../..');
+    if (process.platform === 'darwin' && (!appPath.endsWith('.app')
+        || path.join(appPath, 'Contents', 'Resources', 'app') !== inspection.installDir)) {
+        return { ok: false, reason: 'invalid macOS application bundle path' };
+    }
+    const external = prepareExternalTitlePromptTransaction({
+        action: command, backupRoot: backupRoot(options),
+        binding: { ideVersion: inspection.ideVersion, commit: inspection.commit, patchVersion: PATCH_VERSION },
+    });
+    if (!external.ok) return external;
+
+    let externalChanged = false;
+    let externalPartial = false;
+    let signatureAttempted = false;
+    const applyExternal = () => {
+        if (!external.plan) return;
+        const result = executeTitlePromptTransaction(external.plan);
+        externalChanged = !!result.changed;
+        externalPartial = !!result.partial;
+        if (!result.ok) throw new Error(result.reason);
+    };
+    const transaction = {
+        ...options,
+        beforeWrite: applyExternal,
+        verifyWrittenFiles: () => {
+            if (process.platform !== 'darwin') return;
+            signatureAttempted = true;
+            resignMacApp(appPath);
+        },
+    };
+    let result;
+    try {
+        result = command === 'revert' ? revertPatch(transaction) : applyPatch(transaction);
+        if (result.ok && !result.changed) {
+            if (process.platform === 'darwin') verifyMacApp(appPath);
+            applyExternal();
+        }
+    } catch (error) {
+        result = { ok: false, reason: error.message };
+    }
+    if (!result.ok) {
+        if (externalPartial) result.partial = true;
+        if (externalChanged) {
+            const restored = rollbackTitlePromptTransaction(external.plan);
+            if (!restored.ok) {
+                result.reason += `；外部 agy 恢复失败：${restored.reason}`;
+                result.partial = true;
+            }
+        }
+        if (signatureAttempted) {
+            try { resignMacApp(appPath); } catch (error) {
+                result.reason += `；恢复后的 macOS 签名未通过：${error.message}`;
+                result.partial = true;
+            }
+        }
+    } else {
+        result.changed ||= externalChanged;
+        if (external.signatureStatus === 'HashMismatch') {
+            console.log('[会话标题] 已核对本机标题补丁。Windows 显示原发布者签名 HashMismatch；恢复原件后为 Valid。');
+        }
+        if (command === 'install') ensureLocaleConfigured(inspection.installDir);
+    }
+    return result;
 }
 
 function main(argv = process.argv.slice(2)) {
@@ -373,55 +452,11 @@ function main(argv = process.argv.slice(2)) {
     };
     let result;
     try {
-        result = args.command === 'check'
-            ? inspectInstallation(options)
-            : args.command === 'revert'
-                ? revertPatch(options)
-                : applyPatch(options);
+        result = runInstallation(args.command, options);
     } catch (error) {
         result = { ok: false, reason: error.message, partial: true };
     }
     printResult(args.command, result);
-
-    if (result.ok && args.command === 'install') {
-        ensureLocaleConfigured();
-        if (process.platform === 'darwin') {
-            const appIndex = installDir.indexOf('.app');
-            if (appIndex !== -1) {
-                const appPath = installDir.slice(0, appIndex + 4);
-                resignMacApp(appPath);
-            }
-        }
-        // 自动探测并补丁 agy 会话标题 Prompt
-        const candidateAgyPaths = [
-            path.join(os.homedir(), '.gemini', 'bin', process.platform === 'win32' ? 'agy.exe' : 'agy'),
-            path.join(os.homedir(), '.local', 'bin', 'agy'),
-        ];
-        for (const agyP of candidateAgyPaths) {
-            if (fs.existsSync(agyP)) {
-                const pRes = patchBinaryTitlePrompt(agyP);
-                if (pRes.ok) {
-                    console.log(`[会话标题] 成功对 ${agyP} 应用中文会话命名提示词补丁！`);
-                    if (process.platform === 'darwin') {
-                        childProcess.spawnSync('/usr/bin/codesign', ['--force', '--sign', '-', agyP]);
-                    }
-                }
-            }
-        }
-    } else if (result.ok && args.command === 'revert') {
-        const candidateAgyPaths = [
-            path.join(os.homedir(), '.gemini', 'bin', process.platform === 'win32' ? 'agy.exe' : 'agy'),
-            path.join(os.homedir(), '.local', 'bin', 'agy'),
-        ];
-        for (const agyP of candidateAgyPaths) {
-            if (fs.existsSync(agyP)) {
-                revertBinaryTitlePrompt(agyP);
-                if (process.platform === 'darwin') {
-                    childProcess.spawnSync('/usr/bin/codesign', ['--force', '--sign', '-', agyP]);
-                }
-            }
-        }
-    }
 
     return result.ok ? 0 : result.partial ? 2 : 1;
 }
@@ -429,6 +464,7 @@ function main(argv = process.argv.slice(2)) {
 if (require.main === module) process.exitCode = main();
 
 module.exports = {
+    ensureLocaleConfigured,
     defaultInstallCandidates,
     executablePath,
     findInstallDir,

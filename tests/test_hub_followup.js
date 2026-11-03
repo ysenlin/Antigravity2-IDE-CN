@@ -10,6 +10,40 @@ const { loadRuleSet } = require('../rules_loader');
 
 const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
 
+test('project overflow actions keep their callbacks, conditions and supplied archive labels', () => {
+    const [original, translated] = rules.find(([s]) => s.startsWith('c={copyLabel:`Copy ${w.capitalized} Name`'));
+    const action = () => {};
+    for (const [entity, label] of [['Project', '项目'], ['Workspace', '工作区'], ['External', 'External']]) {
+        for (const enabled of [true, false]) {
+            const context = { w: { capitalized: entity }, F: action, N: action, G: action, P: action, O: action,
+                Q: enabled, S: enabled, R: !enabled, m: { label: 'Reveal here', reveal: action } };
+            const menu = (code, custom) => vm.runInNewContext(code + ';c', { ...context, c: custom });
+            const before = menu(original), after = menu(translated);
+            assert.equal(after.copyLabel, '复制' + label + '名称');
+            assert.equal(after.settingsLabel, enabled ? label + '设置' : undefined);
+            assert.equal(after.deleteLabel, enabled ? '删除' + label : undefined);
+            assert.equal(after.archiveLabel, enabled ? '归档' + label : undefined);
+            assert.equal(menu(translated, { label: 'My archive action' }).archiveLabel, enabled ? 'My archive action' : undefined);
+            assert.equal(after.revealLabel, before.revealLabel);
+            for (const key of Object.keys(before).filter(key => key.endsWith('Click'))) assert.equal(after[key], before[key]);
+        }
+    }
+});
+
+test('titlebar settings and idle send tooltip preserve action and platform shortcut', () => {
+    const settings = rules.find(([s]) => s.startsWith('p&&r.push({iconName:"settings"'));
+    let opened = false;
+    const [item] = vm.runInNewContext(settings[1] + ';r', { r: [], p: () => { opened = true; } });
+    assert.equal(item.tooltip, '设置');
+    item.onClick();
+    assert.equal(opened, true);
+    const send = rules.find(([s]) => s.includes('if(!a)return`Send Message ${H}`'))[1];
+    const simple = send.slice(send.indexOf('if(p==='), send.indexOf(';var J='));
+    for (const H of ['Enter', '⏎']) {
+        assert.equal(vm.runInNewContext('(()=>{' + simple + '})()', { a: false, p: 'idle', H }), '发送消息 ' + H);
+    }
+});
+
 test('screenshot display mappings preserve unknown payloads and non-string children', () => {
     const target = rules.find(rule => rule[1].includes('function _agZhHubUsageLabel'))[1];
     const helper = target.slice(target.indexOf('function _agZhHubUsageLabel'), target.indexOf(';var E0='));
@@ -23,10 +57,21 @@ test('screenshot display mappings preserve unknown payloads and non-string child
     assert.equal(translate('You have used some of your weekly limit, it will fully refresh in 1 day, 16 hours.'), '您已使用部分每周额度，将在 1 天 16 小时后完全恢复。');
     assert.equal(translate('You have used some of your weekly limit, it will fully refresh in 5 days, 16 hours.'), '您已使用部分每周额度，将在 5 天 16 小时后完全恢复。');
     assert.equal(translate('You can upgrade to a Google AI Ultra plan to receive higher rate limits.'), '您可以升级至 Google AI Ultra 套餐，获得更高的使用额度。');
+    assert.equal(translate('You have used some of your 5-hour limit, it will fully refresh in 3 minutes.'), '您已使用部分 5 小时额度，将在 3 分钟后完全恢复。');
+    for (const [duration, expected] of [['3 hours, 5 minutes', '3 小时 5 分钟'], ['1 hour, 1 minute', '1 小时 1 分钟']]) {
+        assert.equal(translate(`You have used some of your 5-hour limit, it will fully refresh in ${duration}.`),
+            `您已使用部分 5 小时额度，将在 ${expected}后完全恢复。`);
+    }
+    const unknownDuration = 'You have used some of your 5-hour limit, it will fully refresh in 3 minutes, 5 hours.';
+    assert.equal(translate(unknownDuration), unknownDuration);
+    assert.equal(translate('For paid Pro plans, Argon quota is separate. Higher Argon quota (included as part of the larger Gemini quota bucket) is available on Ultra plans.'), '对于付费 Pro 计划，Argon 配额是独立的。更高额度的 Argon 配额（包含在更大的 Gemini 总体配额中）仅在 Ultra 计划中提供。');
+    assert.equal(translate('Settings for conversations outside of projects.'), '项目之外会话的设置。');
+    assert.equal(translate('Delete plugin'), '删除插件');
     for (const value of [undefined, null, { type: 'span' }, 'Gemini 4 Argon', '/tmp/Low', 'Weekly Limit Remaining unknown', 'You have used some of your weekly limit,it will fully refresh in unknown']) {
         assert.equal(translate(value), value);
     }
 });
+
 
 test('real HTTP sample consumes every rule without overlap and parses as classic JS', t => {
     const sample = process.env.ANTIGRAVITY_HUB_SAMPLE;
@@ -90,4 +135,156 @@ test('real HTTP sample consumes every rule without overlap and parses as classic
     assert.equal(vm.runInNewContext(optionLabel, { v: choices.Conversations, fX: choices }), '会话');
     assert.equal(vm.runInNewContext(optionLabel, { v: { title: '用户项目名' }, fX: choices }), '用户项目名');
     t.diagnostic(JSON.stringify({ rules: rules.length, consumed: matches.length, sourceBytes: Buffer.byteLength(source), candidateBytes: Buffer.byteLength(output) }));
+});
+
+test('activity prefixes translate only at trusted callers and keep third-party display values', () => {
+    const rule = rules.find(([source]) => source.startsWith('function H_(a,b){'));
+    const helper = rule[1].slice(0, rule[1].indexOf('function _agZhHubRunInfo('));
+    const translate = vm.runInNewContext(helper + ';_agZhHubActivityPrefix');
+    const officialPrefixRule = rules.find(([source]) => source.startsWith('l=(u?"Rejected":D?"Canceled"'));
+    const prefixExpression = officialPrefixRule[1].slice(0, officialPrefixRule[1].indexOf(';E=f?.interaction?.case'));
+    for (const [tool, metadataTool, expected] of [['run_command', 'run_command', '已运行'],
+        ['mcp_tool', 'mcp_tool', 'Ran'], ['run_command', 'mcp_tool', 'Ran']]) {
+        assert.equal(vm.runInNewContext(prefixExpression, { a: tool, d: { toolCall: { name: metadataTool } },
+            u: false, D: false, E: false, l: true, F: 'Running', _agZhHubActivityPrefix: translate }), expected);
+    }
+    for (const [source, expected] of Object.entries({ Running: '正在运行', Ran: '已运行', Editing: '正在编辑', Edited: '已编辑',
+        Creating: '正在创建', Created: '已创建', Deleting: '正在删除', Deleted: '已删除', Bookmarking: '正在添加书签',
+        Bookmarked: '已添加书签', 'Removing bookmark': '正在移除书签', 'Removed bookmark': '已移除书签',
+        'Canceled bookmark of': '已取消添加书签', 'Canceled removal of bookmark': '已取消移除书签',
+        'Canceled edit to': '已取消编辑', 'Canceled creation of': '已取消创建', 'Canceled deletion of': '已取消删除',
+        Rejected: '已拒绝', Canceled: '已取消', Interrupted: '已中断' })) assert.equal(translate(source), expected);
+    for (const value of [undefined, null, {}, 'Created file.js', '__proto__', 'constructor', '用户前缀']) assert.equal(translate(value), value);
+    const sample = process.env.ANTIGRAVITY_HUB_SAMPLE;
+    if (!sample) return;
+    const original = fs.readFileSync(sample, 'utf8');
+    const start = original.indexOf('function q_({prefix:a,content:b');
+    const renderer = original.slice(start, original.indexOf(';function pXb', start));
+    const render = vm.runInNewContext(helper + ';' + renderer + ';q_', {
+        B: { createElement: (tag, props, ...children) => ({ tag, props, children }), Fragment: 'fragment' },
+        Qi: (...parts) => parts.join(' '), p_: 'text',
+    });
+    for (const content of ['Created', 'Edited', '· Exited with code 1', 'search "Created"', { fileUri: '/Created/Edited.js' }]) {
+        const result = render({ prefix: translate('Created'), content });
+        assert.equal(result.children[0].children[0].props.text, '已创建');
+        const shown = result.children[1];
+        assert.equal(shown.props.title, typeof content === 'string' ? content : undefined);
+        assert.equal(typeof content === 'string' ? shown.children[0].props.text : shown.children[0], content);
+        assert.equal(render({ prefix: 'Created', content }).children[0].children[0].props.text, 'Created', 'third-party prefix is not a global display mapping');
+    }
+});
+
+test('run_command exit status translates only the structured final title part and keeps original metadata', () => {
+    const rule = rules.find(([source]) => source.startsWith('function H_(a,b){'));
+    const translate = vm.runInNewContext(rule[1].slice(0, rule[1].indexOf('function H_(')) + ';_agZhHubRunInfo');
+    const text = value => ({ part: { case: 'text', value } });
+    for (const code of ['1', '-1', '255', '12345678901234567890']) {
+        const command = text('search "· Exited with code 1" Created Edited');
+        const exit = text('· Exited with code ' + code);
+        const original = { titlePrefix: 'Running', title: 'Created', titleParts: [command, exit], markdown: '· Exited with code 1' };
+        const output = translate(original);
+        assert.equal(output.titleParts[0], command);
+        assert.equal(output.titleParts[1].part.value, '· 退出码：' + code);
+        assert.equal(output.markdown, original.markdown);
+        assert.equal(output.title, original.title);
+        assert.equal(output.titlePrefix, 'Running', 'control comparisons keep the official value');
+        assert.equal(original.titleParts[1], exit);
+        assert.equal(exit.part.value, '· Exited with code ' + code);
+    }
+    for (const input of [undefined, {}, { titlePrefix: 'Running', title: '· Exited with code 1' },
+        { titlePrefix: 'Running', titleParts: [text('· Exited with code 1')] },
+        { titlePrefix: 'Created', titleParts: [text('search'), text('· Exited with code 1')] },
+        ...['Exited with code 1', '· Exited with code x', '· Exited with code 1 extra', '· Exited with code 0.1'].map(value =>
+            ({ titlePrefix: 'Running', titleParts: [text('search'), text(value)] })),
+        { titlePrefix: 'Running', titleParts: [text('search'), { part: { case: 'file', value: { uri: '· Exited with code 1' } } }] },
+    ]) assert.equal(translate(input), input);
+    const call = rules.find(([source]) => source.startsWith('g=H_(n,c===K.CortexStepStatus.DONE'));
+    const expression = call[1].slice(0, call[1].indexOf(';A=G_'));
+    const n = { titlePrefix: 'Running', titleParts: [text('search'), text('· Exited with code 1')] };
+    for (const [tool, metadataTool] of [['run_command', 'run_command'], ['mcp_tool', 'mcp_tool'], ['run_command', 'mcp_tool'], ['execute_browser_javascript', 'run_command']]) {
+        const result = vm.runInNewContext(expression, { a: tool, d: { toolCall: { name: metadataTool } }, n, c: 1, K: { CortexStepStatus: { DONE: 1 } }, A: 'opaque', z: 7,
+            _agZhHubRunInfo: translate, H_: info => info, g: 'fallback' });
+        assert.equal(result.titleParts[1].part.value, tool === 'run_command' && metadataTool === 'run_command' ? '· 退出码：1' : '· Exited with code 1');
+    }
+});
+
+test('activity neighboring notebook, terminal, copy and file edit branches display completed states', t => {
+    const notebook = rules.find(([source]) => source.startsWith('ix:`${c?"Failed to execute"'))[1];
+    const notebookExpression = notebook.slice(notebook.indexOf('`'), notebook.lastIndexOf('`') + 1);
+    for (const [c, b, expected] of [[true, false, '执行失败笔记本'], [false, true, '正在执行笔记本'], [false, false, '已执行笔记本']]) {
+        assert.equal(vm.runInNewContext(notebookExpression, { c, b }), expected);
+        const cells = rules.find(([source]) => source.startsWith('prefix:`${c?"Failed to execute"'))[1];
+        const cellsExpression = cells.slice(cells.indexOf('`'), cells.lastIndexOf('`') + 1);
+        assert.equal(vm.runInNewContext(cellsExpression, { c, b }), expected + '单元格');
+    }
+    const terminal = rules.find(([source]) => source.includes('`${c?"Reading":"Read"} terminal:'))[1];
+    const terminalExpression = terminal.slice(terminal.indexOf('`'), terminal.lastIndexOf('`') + 1);
+    assert.equal(vm.runInNewContext(terminalExpression, { c: true }), '正在读取终端：');
+    assert.equal(vm.runInNewContext(terminalExpression, { c: false }), '已读取终端：');
+    const copy = rules.find(([source]) => source.startsWith('?"Copied":"Copy error messages"'))[1];
+    assert.equal(vm.runInNewContext('n' + copy.slice(0, copy.indexOf(',title:')), { n: true }), '已复制');
+    assert.equal(vm.runInNewContext('n' + copy.slice(0, copy.indexOf(',title:')), { n: false }), '复制错误消息');
+    if (!process.env.ANTIGRAVITY_HUB_SAMPLE) return t.skip('explicit original HTTP frontend path required for file branches');
+    const source = fs.readFileSync(process.env.ANTIGRAVITY_HUB_SAMPLE, 'utf8');
+    const start = source.indexOf('var gZb=(a,b,c)=>');
+    let filePrefix = source.slice(start, source.indexOf(';var hZb=', start));
+    for (const [before, after] of rules) filePrefix = filePrefix.split(before).join(after);
+    const prefixRule = rules.find(([before]) => before.startsWith('function H_(a,b){'));
+    const helper = prefixRule[1].slice(0, prefixRule[1].indexOf('function _agZhHubRunInfo('));
+    const render = vm.runInNewContext(helper + ';' + filePrefix + ';(a,b,c)=>_agZhHubActivityPrefix(gZb(a,b,c))', {
+        HZ: status => status === 'running', K: { CortexStepStatus: { CANCELED: 'canceled' } }, AC: () => true,
+    });
+    for (const [kind, overwrite, expected] of [['command', false, ['正在编辑', '已取消编辑', '已编辑']],
+        ['sed', false, ['正在编辑', '已取消编辑', '已编辑']], ['createFile', true, ['正在编辑', '已取消编辑', '已编辑']],
+        ['createFile', false, ['正在创建', '已取消创建', '已创建']], ['deleteFile', false, ['正在删除', '已取消删除', '已删除']]]) {
+        for (const [index, status] of ['running', 'canceled', 'done'].entries()) {
+            const action = { spec: { case: kind, value: { overwrite } } };
+            assert.equal(render(action, status, false), expected[index]);
+            assert.equal(action.spec.case, kind);
+            assert.equal(render(action, status, true), (kind === 'deleteFile'
+                ? ['正在移除书签', '已取消移除书签', '已移除书签'] : ['正在添加书签', '已取消添加书签', '已添加书签'])[index]);
+        }
+    }
+});
+
+
+test('model badges translate only display fields, including badges without a description', () => {
+    const target = rules.find(([, text]) => text.includes('function _agZhHubUsageLabel'))[1];
+    const renderBadge = vm.runInNewContext(target.slice(target.indexOf('function _agZhHubUsageLabel'), target.indexOf(';var W5b=')) + '; E0', {
+        pE: () => 'tooltip', Us: 'icon', AB: 'tooltip', B: { createElement: (_tag, _props, ...children) => children.flat(Infinity) },
+    });
+    const option = { tagTitle: 'Unavailable', tagDescription: 'Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.' };
+    assert.deepEqual([...renderBadge({ option })], ['不可用', 'Gemini 4 Argon 目前仅供 Ultra 和付费 Pro 套餐订阅者使用。']);
+    assert.deepEqual([...renderBadge({ option: { tagTitle: 'Unavailable' } })], ['不可用']);
+    assert.deepEqual([...renderBadge({ option: { tagTitle: 'Partner', tagDescription: 'Provider message' } })], ['Partner', 'Provider message']);
+    assert.equal(option.tagTitle, 'Unavailable');
+});
+
+test('real-shape generic write_file completion prefixes require trusted name and file/diff parts', () => {
+    const helperRule = rules.find(([source]) => source.startsWith('function H_(a,b){'));
+    const helper = helperRule[1].slice(0, helperRule[1].indexOf('function _agZhHubRunInfo('));
+    const translate = vm.runInNewContext(helper + ';_agZhHubActivityPrefix');
+    const prefixRule = rules.find(([source]) => source.startsWith('l=(u?"Rejected":D?"Canceled"'));
+    const expression = prefixRule[1].slice(0, prefixRule[1].indexOf(';E=f?.interaction?.case'));
+    // Sanitized observed generic.result.stepRenderInfo: file reference followed by file diff.
+    const titleParts = [{ part: { case: 'file', value: { uri: 'file:///redacted/Created.md' } } },
+        { part: { case: 'fileDiff', value: { uri: 'file:///redacted/Created.md', diffStats: { added: 2, removed: 0 } } } }];
+    const render = (prefix, parts = titleParts, tool = 'write_file', metadataTool = tool) => {
+        const info = { titlePrefix: prefix, titleParts: parts };
+        const before = JSON.stringify(info);
+        const result = vm.runInNewContext(expression, { a: tool, d: { toolCall: { name: metadataTool } },
+            u: false, D: false, E: false, l: false, F: info.titlePrefix, n: info, _agZhHubActivityPrefix: translate });
+        assert.equal(JSON.stringify(info), before, 'filename, diff and original prefix are unchanged');
+        return result;
+    };
+    assert.equal(render('Created'), '已创建');
+    assert.equal(render('Edited'), '已编辑');
+    assert.equal(render('Created', titleParts, 'mcp_tool'), 'Created');
+    assert.equal(render('Created', titleParts, 'write_file', 'mcp_tool'), 'Created');
+    assert.equal(render('Created', titleParts, 'mcp_tool', 'write_file'), 'Created');
+    for (const parts of [[], titleParts.slice(0, 1), [...titleParts].reverse(),
+        [{ part: { case: 'text', value: 'Created' } }, titleParts[1]], [...titleParts, titleParts[0]]]) {
+        assert.equal(render('Created', parts), 'Created');
+    }
+    for (const prefix of ['Created user text', 'Unknown', 'Running']) assert.equal(render(prefix), prefix);
 });

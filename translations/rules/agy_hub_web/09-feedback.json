@@ -134,5 +134,13 @@
     [
         "B.createElement(\"span\",{className:\"text-xs text-secondary-foreground truncate\"},\"Ask questions, report issues, and discuss features\")",
         "B.createElement(\"span\",{className:\"text-xs text-secondary-foreground truncate\"},\"提问、报告问题及讨论功能\")"
+    ],
+    [
+        "B.createElement(\"span\",null,\"Submitting...\")):\"Submit\"),!x&&B.createElement(\"p\"",
+        "B.createElement(\"span\",null,\"正在提交…\")):\"提交\"),!x&&B.createElement(\"p\""
+    ],
+    [
+        "B.createElement(\"p\",{className:\"text-sm opacity-70\"},\"Visit\",\" \",B.createElement(\"a\",{href:\"https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658\",target:\"_blank\",rel:\"noopener noreferrer\",\nclassName:\"text-link hover:underline\"},\"Legal Help\"),\" \",\"to ask for content changes for legal reasons.\")",
+        "B.createElement(\"p\",{className:\"text-sm opacity-70\"},\"如需因法律原因申请更改内容，请访问\",\" \",B.createElement(\"a\",{href:\"https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658\",target:\"_blank\",rel:\"noopener noreferrer\",\nclassName:\"text-link hover:underline\"},\"法律帮助\"),\" \",\"。\")"
     ]
 ]

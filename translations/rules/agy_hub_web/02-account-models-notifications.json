@@ -85,7 +85,7 @@
     ],
     [
         "ement(gQ,{title:\"Application\",description:`Manage ${c} app settings.`},B.createElement(Nrb,{screen:\"App\",sectio",
-        "ement(gQ,{title:\"Application\",description:`管理 ${c} 应用设置。`},B.createElement(Nrb,{screen:\"App\",sectio"
+        "ement(gQ,{title:\"应用\",description:`管理 ${c} 应用设置。`},B.createElement(Nrb,{screen:\"App\",sectio"
     ],
     [
         "==void 0:return B.createElement(lQ,{title:\"Model Quota\",subtitle:r},B.createElement(jQ,\nnull,B.cr",

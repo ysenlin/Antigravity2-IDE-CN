@@ -16,6 +16,44 @@ const {
     revertPatch,
 } = require('../patch_core');
 const { loadRuleSet, validateRuleDocument } = require('../rules_loader');
+const { ensureLocaleConfigured } = require('../patch_cli');
+
+test('locale setup creates missing settings exclusively and preserves existing settings without a parser', t => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-locale-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const file = path.join(dir, 'argv.json');
+    ensureLocaleConfigured(dir, [dir]);
+    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).locale, 'zh-cn');
+    const existing = '{"url":"https://example.invalid","locale":"en"}';
+    fs.writeFileSync(file, existing);
+    ensureLocaleConfigured(dir, [dir]);
+    assert.equal(fs.readFileSync(file, 'utf8'), existing);
+});
+
+test('IDE JSONC editor changes only the top-level locale and refuses invalid or ambiguous settings', {
+    skip: !process.env.ANTIGRAVITY_JSONC_INSTALL_DIR && 'set ANTIGRAVITY_JSONC_INSTALL_DIR to the original IDE resources/app',
+}, t => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-locale-jsonc-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const file = path.join(dir, 'argv.json');
+    const original = '\uFEFF{\r\n // keep\r\n "url":"https://example.invalid/a/*b*/", "nested":{"locale":"en"}, "locale":"fr",\r\n}';
+    for (const [before, expected] of [
+        [original, original.replace('"fr"', '"zh-cn"')],
+        ['{broken', '{broken'],
+        ['[]', '[]'],
+        ['{"locale":"fr", "locale":"en"}', '{"locale":"fr", "locale":"en"}'],
+    ]) {
+        fs.writeFileSync(file, before);
+        ensureLocaleConfigured(process.env.ANTIGRAVITY_JSONC_INSTALL_DIR, [dir]);
+        assert.equal(fs.readFileSync(file, 'utf8'), expected);
+    }
+    fs.writeFileSync(file, '{ /* preserve */ "other": 9007199254740993 }');
+    ensureLocaleConfigured(process.env.ANTIGRAVITY_JSONC_INSTALL_DIR, [dir]);
+    const added = fs.readFileSync(file, 'utf8');
+    assert.match(added, /\/\* preserve \*\//);
+    assert.match(added, /9007199254740993/);
+    assert.match(added, /"locale"\s*:\s*"zh-cn"/);
+});
 
 const TARGET_COMMIT = '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd';
 const SETTINGS_MODULE = 'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution';
@@ -51,7 +89,7 @@ test('explicit invalid clean samples fail instead of skipping in Node and Python
         const node = spawnSync(process.execPath, ['--test',
             path.join(__dirname, 'test_live_sample_integration.js'),
             path.join(__dirname, 'test_runtime_flow_contracts.js')], { env, encoding: 'utf8' });
-        const pythonBin = process.env.PYTHON || (process.platform === 'win32' ? 'python' :
+        const pythonBin = (process.env.PYTHON && fs.existsSync(process.env.PYTHON)) ? process.env.PYTHON : (process.platform === 'win32' ? 'python' :
             (spawnSync('python3', ['--version']).status === 0 ? 'python3' : 'python'));
         const python = spawnSync(pythonBin, [path.join(__dirname, 'test_patch_regressions.py'),
             'PatchRegressionTests.test_mcp_server_error_expression_preserves_runtime_payload'], { env, encoding: 'utf8' });
@@ -1032,12 +1070,54 @@ test('macOS command wrappers use the bundled Electron runtime and propagate fail
         assert.match(content, /patch_cli\.js/);
         assert.match(content, /--install-dir/);
         assert.match(content, /--stop-running/);
-        assert.match(content, /codesign --force --deep --sign - --timestamp=none/);
-        assert.match(content, /xattr -dr com\.apple\.quarantine/);
+        assert.doesNotMatch(content, /\bcodesign\b|\bnode\s+"/, 'one signing operation inside the bundled CLI');
+        assert.match(content, /if \[ "\$AG_EXIT" -ne 0 \]; then[\s\S]*?exit "\$AG_EXIT"[\s\S]*?open "\$AG_APP"/);
         assert.match(content, /plutil -extract CFBundleExecutable raw/);
         assert.match(content, /open "\$AG_APP"/);
     }
     assert.match(fs.readFileSync(path.join(repoRoot, '恢复官方英文.command'), 'utf8'), /--revert/);
+});
+
+test('macOS ad-hoc signing uses the system tool and propagates strict verification failure', t => {
+    const app = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-sign-'));
+    t.after(() => fs.rmSync(app, { recursive: true, force: true }));
+    const calls = [];
+    const { resignMacApp } = require('../scripts/resign_macos_app');
+    assert.throws(() => resignMacApp(app, (exe, args) => {
+        calls.push([exe, args]);
+        if (args[0] === '--verify') throw new Error('invalid signature');
+    }), /invalid signature/);
+    assert.deepEqual(calls, [
+        ['/usr/bin/xattr', ['-dr', 'com.apple.quarantine', app]],
+        ['/usr/bin/codesign', ['--force', '--deep', '--sign', '-', '--timestamp=none', app]],
+        ['/usr/bin/codesign', ['--verify', '--deep', '--strict', app]],
+    ]);
+});
+
+test('CLI hooks run after IDE preflight and signature failures roll back install and revert', t => {
+    const fixture = createFixture(t);
+    const file = path.join(fixture.installDir, fixture.files.out_main);
+    const original = fs.readFileSync(file);
+    let entered = 0;
+    const beforeWrite = () => { entered++; };
+    const verifyWrittenFiles = () => { throw new Error('signature rejected'); };
+    const options = { ...fixture.options, beforeWrite, verifyWrittenFiles };
+    assert.equal(applyPatch({ ...options, isProcessRunning: () => true }).ok, false);
+    assert.equal(entered, 0);
+    const failed = applyPatch(options);
+    assert.match(failed.reason, /signature rejected/);
+    assert.deepEqual(fs.readFileSync(file), original);
+    assert.equal(entered, 1);
+    const installed = applyPatch(fixture.options);
+    assert.equal(installed.ok, true, installed.reason);
+    const patched = fs.readFileSync(file);
+    const manifest = fs.readFileSync(installed.manifestPath);
+    const refused = revertPatch(options);
+    assert.match(refused.reason, /signature rejected/);
+    assert.deepEqual(fs.readFileSync(file), patched);
+    assert.deepEqual(fs.readFileSync(installed.manifestPath), manifest);
+    assert.equal(revertPatch(fixture.options).ok, true);
+    assert.deepEqual(fs.readFileSync(file), original);
 });
 
 test('package metadata is script-only and legacy delivery entrypoints are removed', () => {
