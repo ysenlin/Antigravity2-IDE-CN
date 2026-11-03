@@ -17,13 +17,22 @@ const binding = { ideVersion: '2.6.0', commit: core.TARGET_COMMIT, patchVersion:
 const sha = bytes => crypto.createHash('sha512').update(bytes).digest('hex');
 
 function syntheticPE() {
-    const bytes = Buffer.alloc(2064);
+    const bytes = Buffer.alloc(4096);
     bytes.write('MZ'); bytes.writeUInt32LE(64, 0x3c); bytes.write('PE\0\0', 64);
     bytes.writeUInt16LE(240, 84); bytes.writeUInt16LE(0x20b, 88);
-    bytes.writeUInt32LE(2048, 232); bytes.writeUInt32LE(16, 236);
+    bytes.writeUInt32LE(4080, 232); bytes.writeUInt32LE(16, 236);
     Buffer.from(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS).copy(bytes, 512);
-    bytes.fill(0x53, 2048);
+    Buffer.from(prompts.SUBAGENT_ROLE_DESCRIPTION).copy(bytes, 1100);
+    Buffer.from(prompts.TOOL_SUMMARY_DESCRIPTION).copy(bytes, 1400);
+    Buffer.from(prompts.COMMAND_TOOL_SUMMARY_FIELD + prompts.COMMAND_TOOL_SUMMARY_DESCRIPTION).copy(bytes, 1650);
+    bytes.fill(0x53, 4080);
     return bytes;
+}
+
+function syntheticPartialTitleOnlyPE(original = syntheticPE()) {
+    const partial = Buffer.from(original);
+    prompts.padTarget(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS, prompts.LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS).copy(partial, 512);
+    return partial;
 }
 
 // Dependency substitution is confined to this VM; production exposes no hash or signer override.
@@ -53,7 +62,7 @@ function loadTransaction(fixture, { live = false, platform = 'win32', fsApi = fs
     const overrides = { 'node:os': { ...os, homedir: () => fixture.home }, 'node:fs': fsApi,
         'node:crypto': live ? crypto : fakeCrypto, 'node:child_process': live ? { ...cp, spawnSync: nativeRun } : fakeCP,
         './title_prompt_patch': prompts, './patch_core': { ...core,
-            HUB_IDENTITY: live ? core.HUB_IDENTITY : { expectedAgySha512: { win32: [OFFICIAL, sha(fixture.candidate)], darwin: [OFFICIAL, sha(fixture.macCandidate)] } } } };
+            HUB_IDENTITY: live ? core.HUB_IDENTITY : { expectedAgySha512: { win32: [OFFICIAL, sha(fixture.candidate), sha(fixture.partialCandidate)], darwin: [OFFICIAL, sha(fixture.macCandidate)] } } } };
     const module = { exports: {} };
     new vm.Script(`(function(require,module,__dirname){${fs.readFileSync(SOURCE, 'utf8')}\n})`, { filename: SOURCE })
         .runInNewContext({ Buffer, process: platform === process.platform ? process : { ...process, platform }, console })
@@ -66,7 +75,10 @@ function fixture(t, { original = syntheticPE(), platform = 'win32', live = false
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const home = path.join(root, '用户 空格'), target = path.join(home, '.gemini', 'bin', platform === 'win32' ? 'agy.exe' : 'agy');
     fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, original);
-    const f = { root, home, target, original, candidate: prompts.createTitlePromptCandidate(original),
+    const partialCandidate = Buffer.from(original);
+    prompts.padTarget(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS, prompts.LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS)
+        .copy(partialCandidate, original.indexOf(Buffer.from(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS)));
+    const f = { root, home, target, original, candidate: prompts.createTitlePromptCandidate(original), partialCandidate,
         calls: [], running: false, processError: false, badSignature: false,
         options: { action: 'install', binding, backupRoot: path.join(root, 'backups') } };
     f.macCandidate = Buffer.from(f.candidate); f.macCandidate[f.macCandidate.length - 1] = 0x61;
@@ -85,15 +97,52 @@ function install(f) {
 
 function noStage(f) { assert.deepEqual(fs.readdirSync(path.dirname(f.target)).filter(name => name.startsWith('.agy-title-')), []); }
 
-test('exact equal-length pure transform preserves all surrounding bytes and rejects ambiguous templates', () => {
+test('exact equal-length pure transform patches all 4 prompts, preserves surrounding bytes, upgrades partial patches, and rejects ambiguous templates', () => {
+    for (const [orig, loc] of prompts.PROMPT_PAIRS) {
+        const padded = prompts.padTarget(orig, loc);
+        assert.equal(padded.length, Buffer.byteLength(orig, 'utf8'));
+    }
     const original = syntheticPE(), candidate = prompts.createTitlePromptCandidate(original);
     assert.equal(candidate.length, original.length);
     assert.deepEqual(prompts.restoreTitlePromptOriginal(candidate), original);
     assert.deepEqual(candidate.subarray(0, 512), original.subarray(0, 512));
-    assert.deepEqual(candidate.subarray(512 + Buffer.byteLength(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS)), original.subarray(512 + Buffer.byteLength(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS)));
-    assert.equal(prompts.inspectTitlePromptBytes(candidate).isPatched, true);
+    assert.deepEqual(candidate.subarray(512 + Buffer.byteLength(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS), 1100),
+        original.subarray(512 + Buffer.byteLength(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS), 1100));
+    assert.deepEqual(candidate.subarray(1100 + Buffer.byteLength(prompts.SUBAGENT_ROLE_DESCRIPTION), 1400),
+        original.subarray(1100 + Buffer.byteLength(prompts.SUBAGENT_ROLE_DESCRIPTION), 1400));
+    assert.deepEqual(candidate.subarray(1400 + Buffer.byteLength(prompts.TOOL_SUMMARY_DESCRIPTION), 1650),
+        original.subarray(1400 + Buffer.byteLength(prompts.TOOL_SUMMARY_DESCRIPTION), 1650));
+    assert.deepEqual(candidate.subarray(1650 + Buffer.byteLength(prompts.COMMAND_TOOL_SUMMARY_FIELD + prompts.COMMAND_TOOL_SUMMARY_DESCRIPTION)),
+        original.subarray(1650 + Buffer.byteLength(prompts.COMMAND_TOOL_SUMMARY_FIELD + prompts.COMMAND_TOOL_SUMMARY_DESCRIPTION)));
+    assert.ok(candidate.includes(Buffer.from(prompts.LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS)));
+    assert.ok(candidate.includes(Buffer.from(prompts.LOCALIZED_SUBAGENT_ROLE_DESCRIPTION)));
+    assert.ok(candidate.includes(Buffer.from(prompts.LOCALIZED_TOOL_SUMMARY_DESCRIPTION)));
+    assert.ok(candidate.includes(Buffer.from(prompts.COMMAND_TOOL_SUMMARY_FIELD + prompts.LOCALIZED_COMMAND_TOOL_SUMMARY_DESCRIPTION)));
+
+    const candidateInspection = prompts.inspectTitlePromptBytes(candidate);
+    assert.equal(candidateInspection.ok, true);
+    assert.equal(candidateInspection.isPatched, true);
+    assert.equal(candidateInspection.isFullyPatched, true);
+    assert.equal(candidateInspection.isPartiallyPatched, false);
+
+    // Partial binary with only prompt 1 patched
+    const partial = syntheticPartialTitleOnlyPE(original);
+    const partialInspection = prompts.inspectTitlePromptBytes(partial);
+    assert.equal(partialInspection.ok, true);
+    assert.equal(partialInspection.isPatched, true);
+    assert.equal(partialInspection.isFullyPatched, false);
+    assert.equal(partialInspection.isPartiallyPatched, true);
+    assert.deepEqual(prompts.createTitlePromptCandidate(partial), candidate);
+    assert.deepEqual(prompts.restoreTitlePromptOriginal(partial), original);
+
+    // Ambiguous / unknown sibling templates rejected
     assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, original])).ok, false);
     assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, candidate])).ok, false);
+    assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, Buffer.from('You are a conversation title generator. Unknown template.')])).ok, false);
+    assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, Buffer.from("A 2-5 word description of the subagent's role. Unknown role variant.")])).ok, false);
+    assert.equal(prompts.inspectTitlePromptBytes(Buffer.from(prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS + '\0json:"Role" jsonschema:"required" jsonschema_description:"Unknown Role."')).ok, false);
+    assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, Buffer.from('Brief 2-5 word noun phrase describing the specific task. Unknown summary.')])).ok, false);
+    assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, Buffer.from(prompts.COMMAND_TOOL_SUMMARY_FIELD + 'Unknown command summary.')])).ok, false);
     assert.equal(prompts.inspectTitlePromptBytes(Buffer.from('unknown')).ok, false);
     assert.throws(() => prompts.createTitlePromptCandidate(candidate), /already modified/);
     assert.throws(() => prompts.padTarget('a', 'longer'), /exceeds/);
@@ -124,7 +173,8 @@ test('ordinary restore of an already official original succeeds without creating
     assert.equal(fs.existsSync(f.options.backupRoot), false); noStage(f);
 });
 
-test('legacy local modification can only adopt an exact reconstructed SHA and Valid original', t => {
+test('legacy local modification (both full and 1-prompt partial) can adopt an exact reconstructed SHA or upgrade from official backup and restore cleanly', t => {
+    // 1. Legacy full candidate without backup
     const f = fixture(t); fs.writeFileSync(f.target, f.candidate);
     const { prepared, result } = install(f);
     assert.equal(prepared.reconstructedOriginal, true); assert.equal(result.changed, true);
@@ -132,6 +182,31 @@ test('legacy local modification can only adopt an exact reconstructed SHA and Va
     assert.equal(f.api.rollbackTitlePromptTransaction(prepared.plan).ok, true);
     assert.deepEqual(fs.readFileSync(f.target), f.candidate);
     assert.equal(fs.existsSync(result.manifestPath), false); noStage(f);
+
+    // 2. Legacy 1-prompt partial binary without backup upgrades to full 4-prompt candidate and reverts to official
+    const f2 = fixture(t); fs.writeFileSync(f2.target, f2.partialCandidate);
+    const upgraded = install(f2);
+    assert.equal(upgraded.prepared.reconstructedOriginal, true); assert.equal(upgraded.result.changed, true);
+    assert.deepEqual(fs.readFileSync(f2.target), f2.candidate);
+    assert.deepEqual(fs.readFileSync(path.join(path.dirname(upgraded.result.manifestPath), 'original.bin')), f2.original);
+    const revert2 = f2.api.prepareExternalTitlePromptTransaction({ ...f2.options, action: 'revert' });
+    assert.equal(revert2.ok, true, revert2.reason); assert.equal(f2.api.executeTitlePromptTransaction(revert2.plan).ok, true);
+    assert.deepEqual(fs.readFileSync(f2.target), f2.original); noStage(f2);
+
+    // 3. Legacy 1-prompt partial binary WITH existing official backup and old manifest upgrades smoothly to full 4-prompt candidate
+    const f3 = fixture(t);
+    const initial = install(f3);
+    const oldManifest = JSON.parse(fs.readFileSync(initial.result.manifestPath, 'utf8'));
+    oldManifest.candidateSha512 = sha(f3.partialCandidate);
+    fs.writeFileSync(initial.result.manifestPath, JSON.stringify(oldManifest, null, 2));
+    fs.writeFileSync(f3.target, f3.partialCandidate);
+    const upgradeWithBackup = install(f3);
+    assert.equal(upgradeWithBackup.result.changed, true);
+    assert.deepEqual(fs.readFileSync(f3.target), f3.candidate);
+    assert.equal(JSON.parse(fs.readFileSync(upgradeWithBackup.result.manifestPath, 'utf8')).candidateSha512, sha(f3.candidate));
+    const revert3 = f3.api.prepareExternalTitlePromptTransaction({ ...f3.options, action: 'revert' });
+    assert.equal(revert3.ok, true, revert3.reason); assert.equal(f3.api.executeTitlePromptTransaction(revert3.plan).ok, true);
+    assert.deepEqual(fs.readFileSync(f3.target), f3.original); noStage(f3);
 });
 
 for (const mode of ['unknown-bytes', 'unknown-patched-bytes', 'invalid-signature', 'running', 'unknown-process']) {

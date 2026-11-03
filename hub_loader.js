@@ -19,10 +19,94 @@ function createHubLoader(config, requireFn, testAdapters) {
     const jobs = new Map();
     const routes = new Map();
     let server, starting, translated, disposed = false, announced = false;
+    let cachedBinary, wmiScriptPath, wmiScriptPromise;
     const diagnostic = code => {
         if (config.report !== false) console.warn('[Antigravity Chinese hub] ' + code);
     };
     const sha = (bytes, algorithm) => crypto.createHash(algorithm).update(bytes).digest('hex');
+    const wmiScriptText = [
+        'var args = WScript.Arguments;',
+        'if (args.length < 4) { WScript.Echo(\'{"error":"arguments"}\'); WScript.Quit(1); }',
+        'var childPid = parseInt(args(0), 10);',
+        'var rootPid = parseInt(args(1), 10);',
+        'var expectedBinary = args(2);',
+        'var expectedIdeExe = args(3);',
+        'function parseDate(cimDate) {',
+        ' if (!cimDate) return null;',
+        ' var match = /^([0-9]{4})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})[.]([0-9]{6})([+-])([0-9]{3})$/.exec(cimDate);',
+        ' if (!match) return null;',
+        ' var y = parseInt(match[1], 10), m = parseInt(match[2], 10), d = parseInt(match[3], 10);',
+        ' var H = parseInt(match[4], 10), M = parseInt(match[5], 10), S = parseInt(match[6], 10);',
+        ' var micro = parseInt(match[7], 10);',
+        ' var sign = match[8] === \'-\' ? -1 : 1, off = parseInt(match[9], 10);',
+        ' var utcMs = Date.UTC(y, m - 1, d, H, M, S);',
+        ' var sec = (utcMs - (sign * off * 60 * 1000) + 62135596800000) / 1000;',
+        ' var tf = String(micro * 10);',
+        ' while (tf.length < 7) tf = "0" + tf;',
+        ' return { sec: sec, micro: micro, ticks: String(sec) + tf };',
+        '}',
+        'try {',
+        ' var locator = new ActiveXObject("WbemScripting.SWbemLocator");',
+        ' var service = locator.ConnectServer(".", "root\\\\cimv2");',
+        ' var current = null;',
+        ' try { current = service.Get("Win32_Process.Handle=" + childPid); } catch(e) { current = null; }',
+        ' if (!current || !current.ExecutablePath || current.ExecutablePath.toLowerCase() !== expectedBinary.toLowerCase()) {',
+        '  WScript.Echo(\'{"error":"executable"}\'); WScript.Quit(1);',
+        ' }',
+        ' var childParsed = parseDate(current.CreationDate);',
+        ' if (!childParsed) { WScript.Echo(\'{"error":"date"}\'); WScript.Quit(1); }',
+        ' var chain = [current.ProcessId + ":" + childParsed.ticks];',
+        ' var seen = {}, ok = false;',
+        ' for (var i = 0; i < 8; i++) {',
+        '  var pidKey = String(current.ProcessId);',
+        '  if (seen[pidKey]) { WScript.Echo(\'{"error":"cycle"}\'); WScript.Quit(1); }',
+        '  seen[pidKey] = true;',
+        '  var ppid = current.ParentProcessId;',
+        '  var parent = null;',
+        '  try { parent = service.Get("Win32_Process.Handle=" + ppid); } catch(e) { parent = null; }',
+        '  if (!parent || !parent.ExecutablePath || parent.ExecutablePath.toLowerCase() !== expectedIdeExe.toLowerCase()) {',
+        '   WScript.Echo(\'{"error":"ancestry"}\'); WScript.Quit(1);',
+        '  }',
+        '  var parentParsed = parseDate(parent.CreationDate);',
+        '  if (!parentParsed) { WScript.Echo(\'{"error":"date"}\'); WScript.Quit(1); }',
+        '  if (parentParsed.sec > childParsed.sec || (parentParsed.sec === childParsed.sec && parentParsed.micro > childParsed.micro)) {',
+        '   WScript.Echo(\'{"error":"reused parent pid"}\'); WScript.Quit(1);',
+        '  }',
+        '  childParsed = parentParsed;',
+        '  current = parent;',
+        '  chain.push(current.ProcessId + ":" + parentParsed.ticks);',
+        '  if (parseInt(current.ProcessId, 10) === rootPid) { ok = true; break; }',
+        ' }',
+        ' if (!ok) { WScript.Echo(\'{"error":"root"}\'); WScript.Quit(1); }',
+        ' WScript.Echo(\'{"identity":"\' + chain.join(\'/\') + \'"}\');',
+        '} catch(err) {',
+        ' WScript.Echo(\'{"error":"wmi"}\'); WScript.Quit(1);',
+        '}'
+    ].join('\n');
+    function ensureWmiScript() {
+        if (wmiScriptPromise) return wmiScriptPromise;
+        wmiScriptPromise = (async () => {
+            if (wmiScriptPath) {
+                try {
+                    if (typeof fs.existsSync === 'function' && fs.existsSync(wmiScriptPath)) return wmiScriptPath;
+                } catch {}
+            }
+            const tempDir = typeof os.tmpdir === 'function' ? os.tmpdir() : (process.env.TEMP || process.env.TMP || '.');
+            const candidate = path.join(tempDir, 'agy_wmi_' + process.pid + '_' + crypto.randomBytes(6).toString('hex') + '.js');
+            if (fs.promises && typeof fs.promises.writeFile === 'function') {
+                await fs.promises.writeFile(candidate, wmiScriptText, { encoding: 'utf8', flag: 'wx' });
+            } else if (typeof fs.writeFileSync === 'function') {
+                fs.writeFileSync(candidate, wmiScriptText, { encoding: 'utf8', flag: 'wx' });
+            }
+            wmiScriptPath = candidate;
+            return wmiScriptPath;
+        })().catch(err => {
+            wmiScriptPromise = undefined;
+            throw err;
+        });
+        return wmiScriptPromise;
+    }
+    if (adapters.getWmiScript) adapters.getWmiScript(wmiScriptText, ensureWmiScript);
     // Direct WMI and numeric identity output avoid PowerShell module cold starts.
     const ps = `
 $ErrorActionPreference='Stop'
@@ -58,6 +142,92 @@ for($i=0;$i -lt 8;$i++){
 if(!$ok){throw 'root'}
 '{"identity":"'+($chain -join '/')+'"}'
 `;
+    function queryOwnerPs(port) {
+        return new Promise((resolve, reject) => {
+            cp.execFile(path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
+                ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], {
+                    windowsHide: true, timeout: 8000, maxBuffer: 65536,
+                    env: { ...process.env, AGY_CN_PORT: port, AGY_CN_IDE_PID: String(process.pid),
+                        AGY_CN_IDE_EXE: process.execPath, AGY_CN_BINARY: agyPath },
+                }, (error, output) => {
+                    if (error) return reject(Error('owner'));
+                    try {
+                        const result = JSON.parse(output);
+                        if (typeof result.identity !== 'string' || !result.identity) throw Error('owner');
+                        resolve(result.identity);
+                    } catch { reject(Error('owner')); }
+                });
+        });
+    }
+    function queryOwnerFast(port) {
+        return new Promise((resolve, reject) => {
+            if (!process.env.SystemRoot) return reject(Error('system_root'));
+            const targetPort = parseInt(port, 10);
+            if (!Number.isSafeInteger(targetPort) || targetPort < 1 || targetPort > 65535) return reject(Error('port'));
+            const rootPid = process.pid;
+            if (!Number.isSafeInteger(rootPid) || rootPid < 1) return reject(Error('root_pid'));
+
+            const netstatExe = path.join(process.env.SystemRoot, 'System32', 'netstat.exe');
+            const cscriptExe = path.join(process.env.SystemRoot, 'System32', 'cscript.exe');
+
+            cp.execFile(netstatExe, ['-ano'], { windowsHide: true, timeout: 3000, maxBuffer: 1024 * 1024 }, (nsErr, stdout) => {
+                if (nsErr) {
+                    if (typeof nsErr.code === 'number' && nsErr.code !== 0) {
+                        const rej = Error('owner_rejected'); rej.code = 'listener_query'; return reject(rej);
+                    }
+                    return reject(nsErr);
+                }
+                if (!stdout) return reject(Error('listener query'));
+                const lines = stdout.split(/\r?\n/);
+                const listeners = [];
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    const match = line.match(/^\s*TCP\s+(\S+):(\d+)\s+\S+\s+LISTENING(.*)$/);
+                    if (match && parseInt(match[2], 10) === targetPort) {
+                        const address = match[1];
+                        const listenerPidStr = match[3].trim();
+                        if (!/^\d+$/.test(listenerPidStr)) {
+                            const rej = Error('owner_rejected'); rej.code = 'listener_pid'; return reject(rej);
+                        }
+                        listeners.push({ address, pid: parseInt(listenerPidStr, 10) });
+                    }
+                }
+                if (listeners.length !== 1 || listeners[0].address !== '127.0.0.1') {
+                    const rej = Error('owner_rejected'); rej.code = 'listener'; return reject(rej);
+                }
+                const listenerPid = listeners[0].pid;
+                if (!Number.isSafeInteger(listenerPid) || listenerPid < 1) {
+                    const rej = Error('owner_rejected'); rej.code = 'listener_pid'; return reject(rej);
+                }
+
+                ensureWmiScript().then(scriptPath => {
+                    cp.execFile(cscriptExe, ['//nologo', scriptPath, String(listenerPid), String(rootPid), agyPath, process.execPath], {
+                        windowsHide: true, timeout: 3000, maxBuffer: 65536,
+                    }, (csErr, csStdout) => {
+                        // Check csStdout first even if csErr exists (cscript exits with code 1 on explicit error)
+                        if (csStdout) {
+                            try {
+                                const result = JSON.parse(csStdout.trim());
+                                if (result && typeof result.identity === 'string' && result.identity) {
+                                    return resolve(result.identity);
+                                }
+                                if (result && typeof result.error === 'string') {
+                                    if (result.error === 'wmi') {
+                                        return reject(Error('wmi_unavailable'));
+                                    }
+                                    const rej = Error('owner_rejected');
+                                    rej.code = result.error;
+                                    return reject(rej);
+                                }
+                            } catch {}
+                        }
+                        if (csErr) return reject(csErr);
+                        reject(Error('invalid_output'));
+                    });
+                }, () => reject(Error('script_write')));
+            });
+        });
+    }
     function checkOwner(origin) {
         if (adapters.checkOwner) return adapters.checkOwner(origin);
         return new Promise((resolve, reject) => {
@@ -68,19 +238,16 @@ if(!$ok){throw 'root'}
 
             if (process.platform === 'win32') {
                 if (!process.env.SystemRoot) return reject(Error('owner'));
-                cp.execFile(path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
-                    ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], {
-                        windowsHide: true, timeout: 8000, maxBuffer: 65536,
-                        env: { ...process.env, AGY_CN_PORT: port, AGY_CN_IDE_PID: String(process.pid),
-                            AGY_CN_IDE_EXE: process.execPath, AGY_CN_BINARY: agyPath },
-                    }, (error, output) => {
-                        if (error) return reject(Error('owner'));
-                        try {
-                            const result = JSON.parse(output);
-                            if (typeof result.identity !== 'string' || !result.identity) throw Error('owner');
-                            resolve(result.identity);
-                        } catch { reject(Error('owner')); }
-                    });
+                queryOwnerFast(port).then(resolve, err => {
+                    if (err && err.message === 'owner_rejected') {
+                        diagnostic('owner rejected: ' + (err.code || 'explicit'));
+                        return reject(Error('owner'));
+                    }
+                    const fallbackCode = err && typeof err.code === 'string' ? err.code
+                        : (err && err.killed ? 'timeout' : (err && err.message ? err.message.slice(0, 32).replace(/[^a-zA-Z0-9_-]/g, '_') : 'failed'));
+                    diagnostic('cscript fallback: ' + fallbackCode);
+                    queryOwnerPs(port).then(resolve, reject);
+                });
             } else if (process.platform === 'darwin') {
                 const rootPid = process.pid;
                 const execPath = process.execPath;
@@ -198,32 +365,59 @@ if(!$ok){throw 'root'}
                 throw Error('IDE identity');
             }
         }
-        const owner = await checkOwner(origin);
-        if (!owner || (expectedOwner !== undefined && owner !== expectedOwner)) throw Error('owner changed');
-        // Both pinned byte checks must finish before the final owner check and delivery.
-        const [, candidate] = await Promise.all([
-            (async () => {
-                const binary = await (adapters.readBinary ? adapters.readBinary() : fs.promises.readFile(agyPath));
-                const hash = Buffer.from(await crypto.webcrypto.subtle.digest('SHA-512', binary)).toString('hex');
-                const expected = (typeof config.expectedAgySha512 === 'object' && config.expectedAgySha512 !== null)
-                    ? (config.expectedAgySha512[process.platform] || config.expectedAgySha512)
-                    : config.expectedAgySha512;
-                const allowedShas = Array.isArray(expected) ? expected : [expected];
-                if (!allowedShas.includes(hash)) throw Error('binary identity');
-            })(),
-            (async () => {
-                const source = await fetchSource(origin);
-                const sourceHash = sha(source, 'sha256');
-                if (sourceHash !== config.expectedSourceSha256) throw Error('source identity');
-                const rulesKey = JSON.stringify([config.rules, typeof config.expectedCounts, config.expectedCounts]);
-                const candidate = translated && translated.sourceHash === sourceHash && translated.rulesKey === rulesKey ?
-                    translated.candidate : translate(source);
-                if (!disposed) translated = { sourceHash, rulesKey, candidate };
-                return candidate;
-            })(),
-        ]);
-        if (await checkOwner(origin) !== owner) throw Error('owner changed');
-        return { owner, candidate };
+        const expected = (typeof config.expectedAgySha512 === 'object' && config.expectedAgySha512 !== null)
+            ? (config.expectedAgySha512[process.platform] || config.expectedAgySha512)
+            : config.expectedAgySha512;
+        const allowedShas = Array.isArray(expected) ? expected : [expected];
+
+        // 4) Parallel: readBinary/hash starts concurrently with first owner query
+        const binaryPromise = (async () => {
+            let stat1, stat2;
+            if (adapters.statBinary) {
+                try { stat1 = await adapters.statBinary(); } catch {}
+            } else if (!adapters.readBinary && fs.promises && typeof fs.promises.stat === 'function') {
+                try { stat1 = await fs.promises.stat(agyPath); } catch {}
+            }
+            if (stat1 && typeof stat1.size === 'number' && typeof stat1.mtimeMs === 'number' &&
+                cachedBinary && cachedBinary.size === stat1.size && cachedBinary.mtimeMs === stat1.mtimeMs &&
+                cachedBinary.expires > Date.now() && allowedShas.includes(cachedBinary.hash)) {
+                return;
+            }
+            const binary = await (adapters.readBinary ? adapters.readBinary() : fs.promises.readFile(agyPath));
+            if (adapters.statBinary) {
+                try { stat2 = await adapters.statBinary(); } catch {}
+            } else if (!adapters.readBinary && fs.promises && typeof fs.promises.stat === 'function') {
+                try { stat2 = await fs.promises.stat(agyPath); } catch {}
+            }
+            const hash = Buffer.from(await crypto.webcrypto.subtle.digest('SHA-512', binary)).toString('hex');
+            if (!allowedShas.includes(hash)) throw Error('binary identity');
+            const consistent = stat1 && stat2 && typeof stat1.size === 'number' && typeof stat1.mtimeMs === 'number' &&
+                stat1.size === stat2.size && stat1.mtimeMs === stat2.mtimeMs;
+            if (consistent && !disposed) {
+                cachedBinary = { size: stat1.size, mtimeMs: stat1.mtimeMs, hash, expires: Date.now() + 15000 };
+            }
+        })();
+        binaryPromise.catch(() => {});
+
+        const firstOwner = await checkOwner(origin);
+        if (!firstOwner || (expectedOwner !== undefined && firstOwner !== expectedOwner)) throw Error('owner changed');
+
+        // Source fetch must run AFTER first owner check passes
+        const sourcePromise = (async () => {
+            const source = await fetchSource(origin);
+            const sourceHash = sha(source, 'sha256');
+            if (sourceHash !== config.expectedSourceSha256) throw Error('source identity');
+            const rulesKey = JSON.stringify([config.rules, typeof config.expectedCounts, config.expectedCounts]);
+            const candidate = translated && translated.sourceHash === sourceHash && translated.rulesKey === rulesKey ?
+                translated.candidate : translate(source);
+            if (!disposed) translated = { sourceHash, rulesKey, candidate };
+            return candidate;
+        })();
+
+        const [, candidate] = await Promise.all([binaryPromise, sourcePromise]);
+
+        if (await checkOwner(origin) !== firstOwner) throw Error('owner changed');
+        return { owner: firstOwner, candidate };
     }
     function bounded(work) {
         return new Promise((resolve, reject) => {
@@ -301,7 +495,16 @@ if(!$ok){throw 'root'}
         }, () => { diagnostic('validation rejected; native resource retained'); finish({ cancel: false }); });
     }
     async function dispose() {
-        disposed = true; routes.clear(); translated = undefined;
+        disposed = true; routes.clear(); translated = undefined; cachedBinary = undefined;
+        wmiScriptPromise = undefined;
+        if (wmiScriptPath) {
+            const fileToRemove = wmiScriptPath;
+            wmiScriptPath = undefined;
+            try {
+                if (fs.promises && typeof fs.promises.unlink === 'function') await fs.promises.unlink(fileToRemove);
+                else if (typeof fs.unlinkSync === 'function') fs.unlinkSync(fileToRemove);
+            } catch {}
+        }
         if (starting) await starting.catch(() => {});
         if (server) {
             const service = server; server = undefined;

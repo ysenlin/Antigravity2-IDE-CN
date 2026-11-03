@@ -26,6 +26,7 @@ const HUB_IDENTITY = Object.freeze({
     expectedAgySha512: {
         win32: [
             '6f44299b3b2f8ddb349f1e21bf07962c602a117adb62d7e81a4b041ede2067ec77ed26059f8636cb94295bfc9dd9f8ca9bf9ca4f4b4159ee6171a17a082c4082',
+            '77d0f76880ac46533722b2d806795877a9259e12d378abf5386cbed30acac4c9f919639f43706ee68c7e459cf83ea08eb801d6ce56e98e85985ba797e1510fe9',
             'c6d2f63ea6f1057c8c0262c977e27d7ddb4d34f8ddd0584efee2fd9145699c790d6e3fdbc6189f557e8e9d5656d40694ee769385b35f947d2f6c1e303bd98afe',
         ],
         darwin: [

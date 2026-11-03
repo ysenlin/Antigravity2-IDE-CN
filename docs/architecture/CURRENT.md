@@ -59,3 +59,16 @@ Windows/macOS 包装入口 ────────┘
 - `npm run governance:check`：检查治理入口、路由和项目污染。
 - 规则审计命令报告声明、实际出现和多命中情况，并定位分片与片内序号；其结论仍属于源码/样本层。显式 `--rules <JSON>` 仅用于自定义聚合审计输入，不改变默认生产规则源。
 - 根 `AGENTS.md` 负责风险与授权路由，子目录 `AGENTS.md` 负责局部约束，`.agents/skills/` 负责可复用工作流。
+
+## 跨项目（`Antigravity-IDE-cn` 与 `antigravity2-cn`）趋同观察与合并路线图
+
+- **已确认的同源事实（2026-11-03）**：
+  - `Antigravity IDE 2.6.0`（通过 `extensions/agy` 拉起 `~/.gemini/bin/agy.exe --hub`）与 `Antigravity 2.x`（`resources/bin/language_server.exe`）底层共用 `~/.gemini/antigravity/conversations/*.db`、`brain/` 目录、4 条等长 Go 提示词模板（会话标题 ①、子智能体 `Role` ②、通用 `toolSummary` ③、`run_command` 摘要 ④）以及回环 HTTP `/main.js` React 前端组件。
+  - `title_prompt_patch.js` 已与 `antigravity2-cn/lib/title-prompt.js` 完成 4 条提示词字节级同步。
+- **版本升级观察清单**：
+  1. 对比新版 `agy.exe` 与 `language_server.exe` 的 Go 提示词模板是否保持 100% 同源；
+  2. 对比 `agy_hub_web/main.js` 与 `antigravity2-cn` 语言服务内嵌 ZIP `main.js` 的 React 组件树及工具卡片/系统通知词源重合率；
+  3. 观察宿主差异是否收敛于外层壳（VS Code `resources/app` NLS + `product.json` + `hub_loader.js` vs 纯 Electron `app.asar` + `ElectronAsar` PE 资源 + 内嵌 ZIP 重打包）。
+- **后期合并演进方案（Git 双分支 + `git worktree` 双工作树 → `core/ + hosts/` 合流）**：
+  1. **过渡期（双分支 + 双工作树并行）**：启动合并时先建立双开发分支（如 `dev-ide-vscode` 与 `dev-desktop-2x`），使用 `git worktree` 挂载双工作树并行对齐目录结构，先把公共词典、工具卡片单一真相源与 Go 二进制等长补丁抽离为同构 `core/` 层；
+  2. **合流期（单一核心 + 双宿主驱动）**：合流为 `core/`（共享静态词典、动态标签、前端重写器、`go-binary-patcher`）+ `hosts/ide-vscode/` 与 `hosts/desktop-2x/` 薄适配层，一套词源与门禁同时驱动两个客户端的汉化构建。

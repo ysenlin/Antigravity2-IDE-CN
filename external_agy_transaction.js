@@ -8,7 +8,7 @@ const cp = require('node:child_process');
 const { writeAtomic, HUB_IDENTITY } = require('./patch_core');
 const { inspectTitlePromptBytes, createTitlePromptCandidate, restoreTitlePromptOriginal } = require('./title_prompt_patch');
 
-const [WINDOWS_ORIGINAL, WINDOWS_LOCAL] = HUB_IDENTITY.expectedAgySha512.win32;
+const [WINDOWS_ORIGINAL, WINDOWS_LOCAL, ...WINDOWS_LEGACY_LOCAL] = HUB_IDENTITY.expectedAgySha512.win32;
 const WINDOWS_SIGNER = '607A3EDAA64933E94422FC8F0C80388E0590986C';
 const MAC_REQUIREMENT = 'anchor apple generic and certificate leaf[subject.O] = "Google LLC" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists';
 const plans = new WeakMap();
@@ -117,7 +117,7 @@ function readManifest(state) {
 function validManifest(state, manifest) {
     if (manifest?.schemaVersion !== 1 || manifest.target !== state.target || JSON.stringify(manifest.binding) !== JSON.stringify(state.binding)
         || !['installing', 'reverting', 'installed', 'restored'].includes(manifest.state)
-        || manifest.originalSha512 !== state.originalSha || manifest.candidateSha512 !== state.candidateSha
+        || manifest.originalSha512 !== state.originalSha || !(process.platform === 'win32' ? [state.candidateSha, ...WINDOWS_LEGACY_LOCAL] : [state.candidateSha]).includes(manifest.candidateSha512)
         || manifest.backup !== 'original.bin' || !/^[a-f0-9]{32}$/.test(manifest.id || '')) refuse('manifest-mismatch', 'external agy backup does not match this path, version, or exact transformation');
     regularFile(state.backupPath);
     if (sha(fs.readFileSync(state.backupPath)) !== state.originalSha || JSON.stringify(signature(state.backupPath, true)) !== JSON.stringify(manifest.originalSignature)) {
@@ -203,10 +203,19 @@ function prepareExternalTitlePromptTransaction({ action, binding, backupRoot } =
             const candidateSignature = signature(candidatePath, false);
             if (process.platform === 'win32' && candidateSignature.certificateSha256 !== state.originalSignature.certificateSha256) refuse('signature-invalid', 'local title transformation changed original signature bytes');
         }
-        if (![state.originalSha, state.candidateSha].includes(state.beforeSha)) refuse('identity-unrecognized', 'external agy differs from the official original and exact local title transformation');
+        const allowedBeforeShas = process.platform === 'win32'
+            ? [state.originalSha, state.candidateSha, ...WINDOWS_LEGACY_LOCAL]
+            : [state.originalSha, state.candidateSha];
+        if (!allowedBeforeShas.includes(state.beforeSha)) refuse('identity-unrecognized', 'external agy differs from the official original and exact local title transformation');
+        if (state.beforeSha !== state.originalSha && state.beforeSha !== state.candidateSha) {
+            const currentInspection = inspectTitlePromptBytes(state.before);
+            if (!currentInspection.ok || !currentInspection.isPatched || !createTitlePromptCandidate(state.before).equals(candidate)) {
+                refuse('identity-unrecognized', 'external agy partial modification does not upgrade to the accepted candidate');
+            }
+        }
         if (state.previousManifest) validManifest(state, state.previousManifest);
         if (action === 'install' && state.previousManifest && !['installed', 'restored'].includes(state.previousManifest.state)) refuse('recovery-required', 'interrupted external agy transaction must be restored first');
-        if (state.beforeSha === state.candidateSha) signature(target, false);
+        if (state.beforeSha !== state.originalSha) signature(target, false);
         if ((action === 'install' && state.previousManifest?.state === 'installed' && state.beforeSha === state.candidateSha)
             || (action === 'revert' && state.previousManifest?.state === 'restored' && state.beforeSha === state.originalSha)) {
             cleanup(state);

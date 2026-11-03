@@ -8,10 +8,38 @@ const LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN = "You are a conversation title 
 const CONVERSATION_TITLE_PROMPT_ATTACHMENTS = CONVERSATION_TITLE_PROMPT_PLAIN.replace('Respond with ONLY', 'The USER may attach images and other files or media; use them to make the title specific to what the USER is asking about. Respond with ONLY');
 const LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS = LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN.replace('Respond with ONLY', 'Use images and other attached files or media to make the title specific. Respond with ONLY');
 
+const SUBAGENT_ROLE_DESCRIPTION = "A 2-5 word description of the subagent's role. Should read similar to a job title, e.g. 'Codebase Researcher', 'Database Debugger', etc. Should also be detailed enough to distinguish between different subagents who might share similar purposes.";
+const LOCALIZED_SUBAGENT_ROLE_DESCRIPTION = "A concise display label for the subagent's role, in the USER's language; use Simplified Chinese for Chinese requests. Use 2-5 words for alphabetic languages. Distinguish similar subagents. Keep TypeName and internal identifiers unchanged.";
+
+const TOOL_SUMMARY_DESCRIPTION = "Brief 2-5 word noun phrase describing the specific task. Capitalize like a sentence. Some examples: 'Directory analysis', 'Web search', 'Git status check', 'Test execution', 'Code search'.";
+const LOCALIZED_TOOL_SUMMARY_DESCRIPTION = "Brief user-facing task noun phrase in Simplified Chinese. Do not use English prose. Keep technical identifiers, paths, commands and query strings unchanged.";
+
+const COMMAND_TOOL_SUMMARY_DESCRIPTION = "Brief 2-5 word noun phrase describing the command task. Capitalize like a sentence. Some examples: 'Git status check', 'Unit test execution', 'Package build', 'Dev server startup'.";
+const LOCALIZED_COMMAND_TOOL_SUMMARY_DESCRIPTION = "Brief user-facing command task noun phrase in Simplified Chinese. Do not use English prose. Keep command names, arguments and technical identifiers unchanged.";
+
+const PREVIOUS_TOOL_SUMMARY_DESCRIPTION = "Brief task label in the USER's language; Simplified Chinese for Chinese requests. Use a noun phrase, 2-5 words for alphabetic languages, sentence case. Preserve technical identifiers.";
+const PREVIOUS_COMMAND_TOOL_SUMMARY_DESCRIPTION = "Brief command task noun phrase in USER's language; Simplified Chinese for Chinese requests. Use 2-5 words in alphabetic languages, sentence case. Preserve technical identifiers.";
+
+// Match the runtime field tag, not the escaped copies inside Go type symbol names.
+const COMMAND_TOOL_SUMMARY_FIELD = 'json:"toolSummary" jsonschema:"required" jsonschema_description:"';
+
 const PROMPT_PAIRS = [
     [CONVERSATION_TITLE_PROMPT_ATTACHMENTS, LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS],
-    [CONVERSATION_TITLE_PROMPT_PLAIN, LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN]
+    [CONVERSATION_TITLE_PROMPT_PLAIN, LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN],
+    [SUBAGENT_ROLE_DESCRIPTION, LOCALIZED_SUBAGENT_ROLE_DESCRIPTION],
+    [TOOL_SUMMARY_DESCRIPTION, LOCALIZED_TOOL_SUMMARY_DESCRIPTION, PREVIOUS_TOOL_SUMMARY_DESCRIPTION],
+    [COMMAND_TOOL_SUMMARY_FIELD + COMMAND_TOOL_SUMMARY_DESCRIPTION, COMMAND_TOOL_SUMMARY_FIELD + LOCALIZED_COMMAND_TOOL_SUMMARY_DESCRIPTION, COMMAND_TOOL_SUMMARY_FIELD + PREVIOUS_COMMAND_TOOL_SUMMARY_DESCRIPTION],
 ];
+
+function countBufferOccurrences(buffer, needle) {
+    let count = 0;
+    let offset = 0;
+    while ((offset = buffer.indexOf(needle, offset)) !== -1) {
+        count++;
+        offset += needle.length;
+    }
+    return count;
+}
 
 function padTarget(original, target) {
     const origBuf = Buffer.from(original, 'utf8');
@@ -23,19 +51,81 @@ function padTarget(original, target) {
     return Buffer.concat([targBuf, padding]);
 }
 
+function getConversationTitlePromptState(content) {
+    const prompts = PROMPT_PAIRS.map(([original, localized, previous]) => {
+        const originalPrompt = Buffer.from(original, 'utf8');
+        const localizedPrompt = padTarget(original, localized);
+        const previousPrompt = previous ? padTarget(original, previous) : null;
+        const previousCount = previousPrompt ? countBufferOccurrences(content, previousPrompt) : 0;
+        const currentLocalizedCount = countBufferOccurrences(content, localizedPrompt);
+        return {
+            original,
+            localized,
+            originalPrompt,
+            localizedPrompt,
+            previousPrompt,
+            previousCount,
+            currentLocalizedCount,
+            originalCount: countBufferOccurrences(content, originalPrompt),
+            localizedCount: currentLocalizedCount + previousCount,
+        };
+    });
+    const originalCount = prompts.reduce((n, prompt) => n + prompt.originalCount, 0);
+    const localizedCount = prompts.reduce((n, prompt) => n + prompt.localizedCount, 0);
+    const previousCount = prompts.reduce((n, prompt) => n + prompt.previousCount, 0);
+    const currentLocalizedCount = prompts.reduce((n, prompt) => n + prompt.currentLocalizedCount, 0);
+    const generatorCount = countBufferOccurrences(content, Buffer.from('You are a conversation title generator.'));
+    const titleCount = prompts.slice(0, 2).reduce((n, prompt) => n + prompt.originalCount + prompt.localizedCount, 0);
+    const roleCount = countBufferOccurrences(content, Buffer.from("A 2-5 word description of the subagent's role."))
+        + countBufferOccurrences(content, Buffer.from("A concise display label for the subagent's role,"));
+    const roleFieldCount = countBufferOccurrences(content, Buffer.from('json:"Role" jsonschema:"required" jsonschema_description:"'));
+    const summaryCount = countBufferOccurrences(content, Buffer.from('Brief 2-5 word noun phrase describing the specific task.'))
+        + countBufferOccurrences(content, Buffer.from("Brief task label in the USER's language;"))
+        + countBufferOccurrences(content, Buffer.from('Brief user-facing task noun phrase in Simplified Chinese.'));
+    const commandSummaryFieldCount = countBufferOccurrences(content, Buffer.from(COMMAND_TOOL_SUMMARY_FIELD));
+    const valid = titleCount >= 1
+        && prompts.every(prompt => prompt.originalCount + prompt.localizedCount <= 1)
+        && generatorCount === titleCount
+        && roleCount === prompts[2].originalCount + prompts[2].localizedCount
+        && (roleFieldCount === 0 || roleFieldCount === roleCount)
+        && summaryCount === prompts[3].originalCount + prompts[3].localizedCount
+        && commandSummaryFieldCount === prompts[4].originalCount + prompts[4].localizedCount;
+    return { prompts, originalCount, localizedCount, previousCount, currentLocalizedCount, valid };
+}
+
 function inspectTitlePromptBytes(content) {
-    const matches = [];
-    for (const [orig, loc] of PROMPT_PAIRS) {
-        const origBuf = Buffer.from(orig, 'utf8');
-        const locBuf = padTarget(orig, loc);
-        for (const [needle, isPatched] of [[origBuf, false], [locBuf, true]]) {
-            for (let offset = content.indexOf(needle); offset !== -1; offset = content.indexOf(needle, offset + needle.length)) {
-                matches.push({ isPatched, offset, template: { original: orig, localized: loc, padded: locBuf } });
-            }
-        }
+    const state = getConversationTitlePromptState(content);
+    if (!state.valid) {
+        return {
+            ok: false,
+            reason: state.originalCount + state.localizedCount > 0
+                ? 'title prompt template is ambiguous'
+                : 'title prompt template not found in binary',
+        };
     }
-    if (matches.length !== 1) return { ok: false, reason: matches.length ? 'title prompt template is ambiguous' : 'title prompt template not found in binary' };
-    return { ok: true, ...matches[0] };
+    const isFullyPatched = state.originalCount === 0 && state.previousCount === 0 && state.currentLocalizedCount > 0;
+    const isPartiallyPatched = state.localizedCount > 0 && !isFullyPatched;
+    const isPatched = state.localizedCount > 0;
+    const firstActive = state.prompts.find(p => p.originalCount === 1 || p.localizedCount === 1);
+    const activeNeedle = firstActive.originalCount === 1
+        ? firstActive.originalPrompt
+        : (firstActive.currentLocalizedCount === 1 ? firstActive.localizedPrompt : firstActive.previousPrompt);
+    return {
+        ok: true,
+        isPatched,
+        isFullyPatched,
+        isPartiallyPatched,
+        originalCount: state.originalCount,
+        localizedCount: state.localizedCount,
+        previousCount: state.previousCount,
+        offset: content.indexOf(activeNeedle),
+        template: {
+            original: firstActive.original,
+            localized: firstActive.localized,
+            padded: firstActive.localizedPrompt,
+        },
+        prompts: state.prompts,
+    };
 }
 
 function inspectBinaryTitlePrompt(filePath) {
@@ -44,20 +134,40 @@ function inspectBinaryTitlePrompt(filePath) {
 }
 
 function createTitlePromptCandidate(original) {
-    const inspection = inspectTitlePromptBytes(original);
-    if (!inspection.ok) throw new Error(inspection.reason);
-    if (inspection.isPatched) throw new Error('cannot create a candidate from an already modified binary');
+    const state = getConversationTitlePromptState(original);
+    if (!state.valid) {
+        throw new Error(state.originalCount + state.localizedCount > 0 ? 'title prompt template is ambiguous' : 'title prompt template not found in binary');
+    }
+    if (state.originalCount === 0 && state.previousCount === 0) {
+        throw new Error('cannot create a candidate from an already modified binary');
+    }
     const candidate = Buffer.from(original);
-    inspection.template.padded.copy(candidate, inspection.offset);
+    for (const prompt of state.prompts) {
+        if (prompt.originalCount === 1) {
+            prompt.localizedPrompt.copy(candidate, original.indexOf(prompt.originalPrompt));
+        } else if (prompt.previousCount === 1) {
+            prompt.localizedPrompt.copy(candidate, original.indexOf(prompt.previousPrompt));
+        }
+    }
     return candidate;
 }
 
 function restoreTitlePromptOriginal(candidate) {
-    const inspection = inspectTitlePromptBytes(candidate);
-    if (!inspection.ok) throw new Error(inspection.reason);
-    if (!inspection.isPatched) throw new Error('title prompt is already original');
+    const state = getConversationTitlePromptState(candidate);
+    if (!state.valid) {
+        throw new Error(state.originalCount + state.localizedCount > 0 ? 'title prompt template is ambiguous' : 'title prompt template not found in binary');
+    }
+    if (state.localizedCount === 0) {
+        throw new Error('title prompt is already original');
+    }
     const original = Buffer.from(candidate);
-    Buffer.from(inspection.template.original, 'utf8').copy(original, inspection.offset);
+    for (const prompt of state.prompts) {
+        if (prompt.currentLocalizedCount === 1) {
+            prompt.originalPrompt.copy(original, candidate.indexOf(prompt.localizedPrompt));
+        } else if (prompt.previousCount === 1) {
+            prompt.originalPrompt.copy(original, candidate.indexOf(prompt.previousPrompt));
+        }
+    }
     return original;
 }
 
@@ -66,7 +176,18 @@ module.exports = {
     LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN,
     CONVERSATION_TITLE_PROMPT_ATTACHMENTS,
     LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS,
+    SUBAGENT_ROLE_DESCRIPTION,
+    LOCALIZED_SUBAGENT_ROLE_DESCRIPTION,
+    TOOL_SUMMARY_DESCRIPTION,
+    LOCALIZED_TOOL_SUMMARY_DESCRIPTION,
+    COMMAND_TOOL_SUMMARY_DESCRIPTION,
+    LOCALIZED_COMMAND_TOOL_SUMMARY_DESCRIPTION,
+    PREVIOUS_TOOL_SUMMARY_DESCRIPTION,
+    PREVIOUS_COMMAND_TOOL_SUMMARY_DESCRIPTION,
+    COMMAND_TOOL_SUMMARY_FIELD,
+    PROMPT_PAIRS,
     padTarget,
+    getConversationTitlePromptState,
     inspectTitlePromptBytes,
     createTitlePromptCandidate,
     restoreTitlePromptOriginal,

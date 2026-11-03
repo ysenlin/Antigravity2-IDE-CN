@@ -264,6 +264,10 @@
     "t.push(`${v} 个${w&&x?\"子智能体/任务\":w?\"子智能体\":\"任务\"}正在运行`)"
   ],
   [
+    "m>0&&(u===0?t.push(`${m} ${m>1?\"subagents\":\"subagent\"} blocked`):t.push(`${m} blocked`))",
+    "m>0&&(u===0?t.push(`${m} 个子智能体已受阻`):t.push(`${m} 个已受阻`))"
+  ],
+  [
     "{label:\"Remove from Split\",onClick:()=>d(Qs(p))}",
     "{label:\"从分屏中移除\",onClick:()=>d(Qs(p))}"
   ],

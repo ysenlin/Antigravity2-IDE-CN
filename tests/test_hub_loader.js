@@ -319,14 +319,20 @@ test('production owner probe uses static encoded PowerShell and dedicated enviro
     const calls = [];
     const requireFn = name => name === 'node:os' ? { ...os, homedir: () => profile }
         : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
-        calls.push({ executable, args, options }); callback(null, '{"identity":"pid:1/creation:1"}');
+        calls.push({ executable, args, options });
+        if (executable.toLowerCase().includes('powershell.exe')) {
+            callback(null, '{"identity":"pid:1/creation:1"}');
+        } else {
+            callback(Object.assign(new Error('probe unavailable'), { code: 'ENOENT' }));
+        }
     } } : require(name);
     const { config } = fixture();
     const loader = createHubLoader(config, requireFn, { readBinary: async () => binary, fetchSource: async () => original });
     t.after(() => loader.dispose());
     assert.ok((await redirect(loader)).redirectURL);
-    assert.equal(calls.length, 2);
-    const call = calls[0];
+    const psCalls = calls.filter(c => c.executable.includes('powershell.exe'));
+    assert.equal(psCalls.length, 2);
+    const call = psCalls[0];
     assert.equal(call.executable, require('node:path').join(process.env.SystemRoot,
         'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'));
     assert.deepEqual(call.args.slice(0, 3), ['-NoProfile', '-NonInteractive', '-EncodedCommand']);
@@ -416,4 +422,386 @@ test('macOS owner probe trace and binary identity contract', async t => {
     // Non-listening port fails closed
     const invalidOrigin = 'http://127.0.0.1:1';
     assert.deepEqual(await redirect(loader, { ...details, url: invalidOrigin + '/main.js', frame: { url: invalidOrigin } }), { cancel: false });
+});
+
+test('production fast owner probe uses netstat and cscript WMI on Windows', async t => {
+    if (process.platform !== 'win32') { t.skip('Windows fast owner probe'); return; }
+    const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-fast-owner-'));
+    t.after(() => fs.rmSync(profile, { recursive: true, force: true }));
+    const executablePath = path.join(profile, '.gemini', 'bin', 'agy.exe');
+    fs.mkdirSync(path.dirname(executablePath), { recursive: true });
+    fs.writeFileSync(executablePath, binary);
+
+    const calls = [];
+    const requireFn = name => name === 'node:os' ? { ...os, homedir: () => profile }
+        : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+        calls.push({ executable, args, options });
+        if (executable.toLowerCase().includes('netstat.exe')) {
+            callback(null, '  TCP    127.0.0.1:12345    0.0.0.0:0    LISTENING       10\n');
+        } else if (executable.toLowerCase().includes('cscript.exe')) {
+            callback(null, '{"identity":"10:638000000000000200/20:638000000000000100"}');
+        } else {
+            callback(new Error('unexpected executable: ' + executable));
+        }
+    } } : require(name);
+
+    const { config } = fixture();
+    const loader = createHubLoader(config, requireFn, { readBinary: async () => binary, fetchSource: async () => original });
+    t.after(() => loader.dispose());
+    const result = await redirect(loader);
+    assert.ok(result.redirectURL);
+    assert.equal(calls.length, 4);
+    assert.ok(calls[0].executable.toLowerCase().includes('netstat.exe'));
+    assert.ok(calls[1].executable.toLowerCase().includes('cscript.exe'));
+    assert.deepEqual(calls[1].args.slice(0, 2), ['//nologo', calls[1].args[1]]);
+    assert.equal(calls[1].args[2], '10');
+    assert.equal(calls[1].args[3], String(process.pid));
+    assert.equal(calls[1].args[4], executablePath);
+    assert.equal(calls[1].args[5], process.execPath);
+    assert.equal(calls.some(c => c.executable.toLowerCase().includes('powershell.exe')), false);
+});
+
+test('P1: Windows owner probe definitive rejection fails closed without falling back to PowerShell', async t => {
+    if (process.platform !== 'win32') { t.skip('Windows definitive rejection test'); return; }
+    const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-rej-'));
+    t.after(() => fs.rmSync(profile, { recursive: true, force: true }));
+    const executablePath = path.join(profile, '.gemini', 'bin', 'agy.exe');
+    fs.mkdirSync(path.dirname(executablePath), { recursive: true });
+    fs.writeFileSync(executablePath, binary);
+
+    // 1. Cscript definitive rejections
+    const cscriptRejections = ['executable', 'ancestry', 'cycle', 'reused parent pid', 'root', 'date', 'arguments'];
+    for (const errType of cscriptRejections) {
+        const calls = [];
+        const requireFn = name => name === 'node:os' ? { ...os, homedir: () => profile }
+            : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+            calls.push({ executable, args });
+            if (executable.toLowerCase().includes('netstat.exe')) {
+                callback(null, '  TCP    127.0.0.1:12345    0.0.0.0:0    LISTENING       10\n');
+            } else if (executable.toLowerCase().includes('cscript.exe')) {
+                // Exit code 1 with explicit error JSON in stdout
+                const err = Object.assign(new Error('Command failed'), { code: 1 });
+                callback(err, `{"error":"${errType}"}`);
+            } else {
+                calls.push({ executable });
+                callback(null, '{"identity":"fake"}');
+            }
+        } } : require(name);
+
+        const { config } = fixture();
+        const loader = createHubLoader(config, requireFn, { readBinary: async () => binary, fetchSource: async () => original });
+        t.after(() => loader.dispose());
+        const res = await redirect(loader);
+        assert.deepEqual(res, { cancel: false }, `Definitive error ${errType} must fail closed`);
+        assert.equal(calls.some(c => c.executable.toLowerCase().includes('powershell.exe')), false,
+            `PowerShell must NOT be called on definitive cscript rejection: ${errType}`);
+    }
+
+    // 2. Netstat definitive rejections
+    const netstatRejections = [
+        { label: 'multi-listener', out: '  TCP    127.0.0.1:12345    0.0.0.0:0    LISTENING    10\n  TCP    127.0.0.1:12345    0.0.0.0:0    LISTENING    20' },
+        { label: 'non-127.0.0.1', out: '  TCP    0.0.0.0:12345      0.0.0.0:0    LISTENING    10' },
+        { label: 'ipv6-loopback', out: '  TCP    [::1]:12345        [::]:0       LISTENING    10' },
+        { label: 'non-digit-pid', out: '  TCP    127.0.0.1:12345    0.0.0.0:0    LISTENING    10x' },
+        { label: 'exit-error', err: Object.assign(new Error('failed'), { code: 1 }), out: '' }
+    ];
+    for (const item of netstatRejections) {
+        const calls = [];
+        const requireFn = name => name === 'node:os' ? { ...os, homedir: () => profile }
+            : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+            calls.push({ executable, args });
+            if (executable.toLowerCase().includes('netstat.exe')) {
+                callback(item.err || null, item.out);
+            } else {
+                callback(new Error('unexpected'));
+            }
+        } } : require(name);
+
+        const { config } = fixture();
+        const loader = createHubLoader(config, requireFn, { readBinary: async () => binary, fetchSource: async () => original });
+        t.after(() => loader.dispose());
+        const res = await redirect(loader);
+        assert.deepEqual(res, { cancel: false }, `Netstat rejection ${item.label} must fail closed`);
+        assert.equal(calls.some(c => c.executable.toLowerCase().includes('powershell.exe')), false,
+            `PowerShell must NOT be called on netstat rejection: ${item.label}`);
+    }
+});
+
+test('P1: Windows owner probe probe-unavailable errors trigger PowerShell fallback and succeed', async t => {
+    if (process.platform !== 'win32') { t.skip('Windows fallback success'); return; }
+    const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-unavail-'));
+    t.after(() => fs.rmSync(profile, { recursive: true, force: true }));
+    const executablePath = path.join(profile, '.gemini', 'bin', 'agy.exe');
+    fs.mkdirSync(path.dirname(executablePath), { recursive: true });
+    fs.writeFileSync(executablePath, binary);
+
+    const unavailableErrors = [
+        { label: 'ENOENT', csErr: Object.assign(new Error('spawn ENOENT'), { code: 'ENOENT' }), csOut: '' },
+        { label: 'EACCES', csErr: Object.assign(new Error('blocked'), { code: 'EACCES' }), csOut: '' },
+        { label: 'timeout', csErr: Object.assign(new Error('timed out'), { killed: true }), csOut: '' },
+        { label: 'wmi-com-error', csErr: Object.assign(new Error('failed'), { code: 1 }), csOut: '{"error":"wmi"}' },
+        { label: 'garbled-output', csErr: null, csOut: 'syntax error in script' }
+    ];
+
+    for (const item of unavailableErrors) {
+        const calls = [];
+        const requireFn = name => name === 'node:os' ? { ...os, homedir: () => profile }
+            : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+            calls.push({ executable, args });
+            if (executable.toLowerCase().includes('netstat.exe')) {
+                callback(null, '  TCP    127.0.0.1:12345    0.0.0.0:0    LISTENING       10\n');
+            } else if (executable.toLowerCase().includes('cscript.exe')) {
+                callback(item.csErr, item.csOut);
+            } else if (executable.toLowerCase().includes('powershell.exe')) {
+                callback(null, '{"identity":"10:638000000000000200/20:638000000000000100"}');
+            } else {
+                callback(new Error('unexpected'));
+            }
+        } } : require(name);
+
+        const { config } = fixture();
+        const loader = createHubLoader(config, requireFn, { readBinary: async () => binary, fetchSource: async () => original });
+        t.after(() => loader.dispose());
+        const res = await redirect(loader);
+        assert.ok(res.redirectURL, `Fallback on ${item.label} should succeed`);
+        const psCalls = calls.filter(c => c.executable.toLowerCase().includes('powershell.exe'));
+        assert.equal(psCalls.length, 2, `PowerShell must be called twice as fallback on ${item.label}`);
+    }
+});
+
+test('P1: fallback to PowerShell fails closed when PowerShell also rejects', async t => {
+    if (process.platform !== 'win32') { t.skip('Windows fallback rejection'); return; }
+    const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-both-rej-'));
+    t.after(() => fs.rmSync(profile, { recursive: true, force: true }));
+    const executablePath = path.join(profile, '.gemini', 'bin', 'agy.exe');
+    fs.mkdirSync(path.dirname(executablePath), { recursive: true });
+    fs.writeFileSync(executablePath, binary);
+
+    const calls = [];
+    const requireFn = name => name === 'node:os' ? { ...os, homedir: () => profile }
+        : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+        calls.push({ executable, args });
+        if (executable.toLowerCase().includes('netstat.exe')) {
+            callback(null, '  TCP    127.0.0.1:12345    0.0.0.0:0    LISTENING       10\n');
+        } else if (executable.toLowerCase().includes('cscript.exe')) {
+            callback(Object.assign(new Error('blocked'), { code: 'EACCES' }));
+        } else if (executable.toLowerCase().includes('powershell.exe')) {
+            callback(new Error('PowerShell execution failed'));
+        } else {
+            callback(new Error('unexpected'));
+        }
+    } } : require(name);
+
+    const { config } = fixture();
+    const loader = createHubLoader(config, requireFn, { readBinary: async () => binary, fetchSource: async () => original });
+    t.after(() => loader.dispose());
+    assert.deepEqual(await redirect(loader), { cancel: false });
+    assert.equal(calls.filter(c => c.executable.toLowerCase().includes('powershell.exe')).length, 1);
+});
+
+test('P2: binary SHA-512 does not cache when stat drifts between pre-read and post-read', async t => {
+    let stats = [
+        { size: 100, mtimeMs: 1000 }, // pre-read (stat1)
+        { size: 100, mtimeMs: 1001 }, // post-read (stat2) -> mismatch, cannot cache!
+        { size: 100, mtimeMs: 1001 }, // subsequent pre-read
+        { size: 100, mtimeMs: 1001 }  // subsequent post-read
+    ];
+    let reads = 0;
+    const { loader } = fixture({
+        statBinary: async () => stats.shift() || { size: 100, mtimeMs: 1001 },
+        readBinary: async () => { reads++; return binary; }
+    });
+    t.after(() => loader.dispose());
+
+    // First delivery (redirect phase): stat1 != stat2, verifies hash but does NOT cache
+    const first = await redirect(loader);
+    assert.ok(first.redirectURL);
+    assert.equal(reads, 1);
+
+    // Static delivery: cache missed because drift prevented caching, so it reads again!
+    const res1 = await get(first.redirectURL);
+    assert.equal(res1.status, 200);
+    assert.equal(reads, 2, 'Second delivery must re-read binary when pre/post stat drifted');
+});
+
+test('P3: ensureWmiScript singleton Promise handles concurrent requests creating exactly one file', async t => {
+    if (process.platform !== 'win32') { t.skip('Windows ensureWmiScript concurrency'); return; }
+    const fs = require('node:fs');
+    let getScript;
+    const { config } = fixture();
+    const loader = createHubLoader(config, require, { getWmiScript: (_text, fn) => { getScript = fn; } });
+    t.after(() => loader.dispose());
+
+    // Concurrently trigger ensureWmiScript 10 times
+    const promises = Array.from({ length: 10 }, () => getScript());
+    const results = await Promise.all(promises);
+
+    // All returned file paths must be strictly identical
+    const uniquePaths = new Set(results);
+    assert.equal(uniquePaths.size, 1);
+    const scriptPath = results[0];
+    assert.ok(fs.existsSync(scriptPath));
+
+    // Dispose cleans up the file completely
+    await loader.dispose();
+    assert.equal(fs.existsSync(scriptPath), false);
+});
+
+test('Windows cscript WMI script fails closed on path mismatch, parent mismatch, cycle, reused PID, deep chain and root mismatch', async t => {
+    if (process.platform !== 'win32') { t.skip('Windows cscript mock validation'); return; }
+    const cp = require('node:child_process');
+    const path = require('node:path');
+    const os = require('node:os');
+    const fs = require('node:fs');
+    const cscriptExe = path.join(process.env.SystemRoot, 'System32', 'cscript.exe');
+
+    let scriptBody;
+    const { config } = fixture();
+    const loader = createHubLoader(config, require, { getWmiScript: text => { scriptBody = text; } });
+    t.after(() => loader.dispose());
+    const tempDir = typeof os.tmpdir === 'function' ? os.tmpdir() : '.';
+
+    function runMock(args, mockDb) {
+        const mockService = `
+var service = {
+ Get: function(handle) {
+  var pid = parseInt(handle.replace("Win32_Process.Handle=", ""), 10);
+  var db = ${JSON.stringify(mockDb)};
+  if (!db[pid]) throw new Error("not found");
+  return db[pid];
+ }
+};
+`;
+        const isolated = scriptBody
+            .replace('var locator = new ActiveXObject("WbemScripting.SWbemLocator");', '')
+            .replace(/var service = locator\.ConnectServer\([^)]+\);/, mockService);
+        const tmp = path.join(tempDir, 'agy_test_mock_' + Math.random().toString(36).slice(2) + '.js');
+        fs.writeFileSync(tmp, isolated, 'utf8');
+        try {
+            return cp.spawnSync(cscriptExe, ['//nologo', tmp, ...args], { encoding: 'utf8' });
+        } finally {
+            try { fs.unlinkSync(tmp); } catch {}
+        }
+    }
+
+    const validDb = {
+        10: { ProcessId: 10, ParentProcessId: 20, ExecutablePath: 'C:\\bin\\agy.exe', CreationDate: '20261103104919.914402+480' },
+        20: { ProcessId: 20, ParentProcessId: 30, ExecutablePath: 'C:\\ide\\ide.exe', CreationDate: '20261103104913.805468+480' },
+        30: { ProcessId: 30, ParentProcessId: 0,  ExecutablePath: 'C:\\ide\\ide.exe', CreationDate: '20261103104904.953281+480' },
+    };
+
+    // 1. Positive
+    const pos = runMock(['10', '30', 'C:\\bin\\agy.exe', 'C:\\ide\\ide.exe'], validDb);
+    assert.equal(pos.status, 0);
+    assert.equal(JSON.parse(pos.stdout).identity, '10:639292709599144020/20:639292709538054680/30:639292709449532810');
+
+    // 2. Executable mismatch
+    const badBin = runMock(['10', '30', 'C:\\bin\\other.exe', 'C:\\ide\\ide.exe'], validDb);
+    assert.notEqual(badBin.status, 0);
+
+    // 3. Parent executable mismatch
+    const badParent = runMock(['10', '30', 'C:\\bin\\agy.exe', 'C:\\ide\\other.exe'], validDb);
+    assert.notEqual(badParent.status, 0);
+
+    // 4. Cycle in ancestry
+    const cycleDb = {
+        10: { ProcessId: 10, ParentProcessId: 20, ExecutablePath: 'C:\\bin\\agy.exe', CreationDate: '20261103104910.000000+480' },
+        20: { ProcessId: 20, ParentProcessId: 30, ExecutablePath: 'C:\\ide\\ide.exe', CreationDate: '20261103104910.000000+480' },
+        30: { ProcessId: 30, ParentProcessId: 20, ExecutablePath: 'C:\\ide\\ide.exe', CreationDate: '20261103104910.000000+480' }
+    };
+    const cycle = runMock(['10', '99', 'C:\\bin\\agy.exe', 'C:\\ide\\ide.exe'], cycleDb);
+    assert.notEqual(cycle.status, 0);
+    assert.ok(cycle.stdout.includes('cycle'));
+
+    // 5. Parent creation date later than child (reused parent PID)
+    const reusedDb = {
+        10: { ProcessId: 10, ParentProcessId: 20, ExecutablePath: 'C:\\bin\\agy.exe', CreationDate: '20261103104913.805468+480' },
+        20: { ProcessId: 20, ParentProcessId: 0,  ExecutablePath: 'C:\\ide\\ide.exe', CreationDate: '20261103104919.914402+480' }
+    };
+    const reused = runMock(['10', '20', 'C:\\bin\\agy.exe', 'C:\\ide\\ide.exe'], reusedDb);
+    assert.notEqual(reused.status, 0);
+    assert.ok(reused.stdout.includes('reused parent pid'));
+
+    // 6. Root PID mismatch
+    const rootMismatch = runMock(['10', '99', 'C:\\bin\\agy.exe', 'C:\\ide\\ide.exe'], validDb);
+    assert.notEqual(rootMismatch.status, 0);
+
+    // 7. Ancestry chain > 8 levels
+    const deepDb = {};
+    for (let i = 1; i <= 10; i++) {
+        deepDb[i] = {
+            ProcessId: i,
+            ParentProcessId: i + 1,
+            ExecutablePath: i === 1 ? 'C:\\bin\\agy.exe' : 'C:\\ide\\ide.exe',
+            CreationDate: '20261103104900.000000+480'
+        };
+    }
+    const deep = runMock(['1', '10', 'C:\\bin\\agy.exe', 'C:\\ide\\ide.exe'], deepDb);
+    assert.notEqual(deep.status, 0);
+    assert.ok(deep.stdout.includes('root'));
+});
+
+test('cscript and PowerShell probe equivalence on identical live process', async t => {
+    if (process.platform !== 'win32') { t.skip('Windows live process equivalence'); return; }
+    const cp = require('node:child_process');
+    const path = require('node:path');
+    const os = require('node:os');
+    const fs = require('node:fs');
+
+    const cscriptExe = path.join(process.env.SystemRoot, 'System32', 'cscript.exe');
+    const powershellExe = path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+
+    const child = cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{}, 10000)'], { windowsHide: true });
+    t.after(() => { try { child.kill(); } catch {} });
+
+    const childPid = child.pid;
+    const rootPid = process.pid;
+    const binary = process.execPath;
+    const ideExe = process.execPath;
+
+    let getScript;
+    const { config } = fixture();
+    const loader = createHubLoader(config, require, { getWmiScript: (_text, fn) => { getScript = fn; } });
+    t.after(() => loader.dispose());
+    const scriptPath = await getScript();
+
+    const csRes = cp.spawnSync(cscriptExe, ['//nologo', scriptPath, String(childPid), String(rootPid), binary, ideExe], {
+        encoding: 'utf8', windowsHide: true
+    });
+    assert.equal(csRes.status, 0, 'cscript probe should succeed on live process: ' + csRes.stderr);
+    const csIdentity = JSON.parse(csRes.stdout).identity;
+
+    const ps = `
+$owner=[wmi]('Win32_Process.Handle='+$env:CHILD_PID)
+if(!$owner -or $owner.ExecutablePath -ne $env:EXPECTED_BIN){throw 'executable'}
+$childTicks=[Management.ManagementDateTimeConverter]::ToDateTime($owner.CreationDate).ToUniversalTime().Ticks
+$chain=@([string]$owner.ProcessId+':'+[string]$childTicks)
+$seen=@{}
+$ok=$false
+for($i=0;$i -lt 8;$i++){
+ if($seen.ContainsKey([int]$owner.ProcessId)){throw 'cycle'}
+ $seen[[int]$owner.ProcessId]=$true
+ $owner=[wmi]('Win32_Process.Handle='+$owner.ParentProcessId)
+ if(!$owner -or $owner.ExecutablePath -ne $env:EXPECTED_IDE){throw 'ancestry'}
+ $parentTicks=[Management.ManagementDateTimeConverter]::ToDateTime($owner.CreationDate).ToUniversalTime().Ticks
+ if($parentTicks -gt $childTicks){throw 'reused parent pid'}
+ $childTicks=$parentTicks
+ $chain+=([string]$owner.ProcessId+':'+[string]$parentTicks)
+ if($owner.ProcessId -eq [int]$env:ROOT_PID){$ok=$true;break}
+}
+if(!$ok){throw 'root'}
+'{"identity":"'+($chain -join '/')+'"}'
+`;
+    const psRes = cp.spawnSync(powershellExe, ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], {
+        encoding: 'utf8', windowsHide: true,
+        env: { ...process.env, CHILD_PID: String(childPid), ROOT_PID: String(rootPid), EXPECTED_BIN: binary, EXPECTED_IDE: ideExe }
+    });
+    assert.equal(psRes.status, 0, 'PowerShell probe should succeed on live process: ' + psRes.stderr);
+    const psIdentity = JSON.parse(psRes.stdout).identity;
+
+    assert.equal(csIdentity, psIdentity);
 });

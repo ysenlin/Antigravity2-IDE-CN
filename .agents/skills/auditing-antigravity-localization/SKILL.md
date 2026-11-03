@@ -24,6 +24,7 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 4. 只为稳定且可重复的 render seam 建白名单映射；第三方 MCP 名称、错误 detail、服务器描述、账户/配额实时值不要静态翻译。
 5. 规则必须使用足够长的精确上下文；每个模块 source 唯一、期望命中数明确、无裸词/模糊正则。保留产品名、代码值、命令 ID、URL、路径、变量和占位符。详细边界见 [references/translation-boundaries.md](references/translation-boundaries.md)。
 6. 在临时副本核对 source 出现区间、匹配器实际消费和显示分支；对完整候选运行与其模块格式相符的语法检查，验证 JSON、占位符、URL、重复安装及动态边界。HTTP 前端须从生产加载器的响应体取证。
+7. **跨项目趋同复核（与 `antigravity2-cn` 对齐）**：版本升级审计时，同步核对 `~/.gemini/bin/agy.exe` 的 4 条提示词（`title_prompt_patch.js`）及 `agy_hub_web/main.js` 新增组件是否与 `d:\project\antigravity2-cn` 同源，记录共享率变化，为后续基于 Git 双分支 / 双工作树（`git worktree`）向 `core/ + hosts/` 统一架构合并提供依据。
 
 ## 输出契约
 
