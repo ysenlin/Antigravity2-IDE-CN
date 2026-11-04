@@ -1,5 +1,9 @@
 [
   [
+    "b.title=`${m} Settings`",
+    "b.title=`${m} 设置`"
+  ],
+  [
     "var g=b(await c(n.window.showInformationMessage(\"Inline diffs work best with Auto Save off. Turn off Auto Save, or switch to side-by-side diffs.\",\"Turn Off Auto Save\",\"Use Side-by-Side\",\r\n\"Don't Show Again\")));g===\"Turn Off Auto Save\"?b(await c(ja(d))):g===\"Use Side-by-Side\"",
     "var g=b(await c(n.window.showInformationMessage(\"内联差异在关闭自动保存时效果最佳。关闭自动保存，或切换为并排差异。\",\"关闭自动保存\",\"使用并排差异\",\r\n\"不再显示\")));g===\"关闭自动保存\"?b(await c(ja(d))):g===\"使用并排差异\""
   ],

@@ -1,5 +1,17 @@
 [
     [
+        "r.push({type:\"section-header\",id:\"section-standalone\",title:\"Conversations\",headerActions:k,isCollapsed:D,isCollapsible:!0,collapseId:\"standalone\"})",
+        "r.push({type:\"section-header\",id:\"section-standalone\",title:\"会话\",headerActions:k,isCollapsed:D,isCollapsible:!0,collapseId:\"standalone\"})"
+    ],
+    [
+        "var Mmc=({cascadeId:a,sections:b})=>{var c=k0(a),d=PG(a),f=DY(a),g=hvb(a),h=BOb(a),k=d?.forkParentConversationId",
+        "var Mmc=({cascadeId:a,sections:b})=>{var c=k0(a),d=PG(a),f=DY(a),g=hvb(a),q=pS(a),h=BOb(a),k=d?.forkParentConversationId"
+    ],
+    [
+        "g&&B.createElement(u4,{icon:B.createElement(G7b,{conversationId:a})},g),h&&B.createElement(u4,",
+        "g&&B.createElement(u4,{icon:B.createElement(G7b,{conversationId:a})},q===\"outside-of-project\"?\"项目外\":g),h&&B.createElement(u4,"
+    ],
+    [
         "il?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"Account\";return B.createElement(\"button\",{type:\"button\",\"data-testid\":\"settings-nav-item-Account\",className:Qi(\"flex items-center gap-2 gro",
         "il?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"账户\";return B.createElement(\"button\",{type:\"button\",\"data-testid\":\"settings-nav-item-Account\",className:Qi(\"flex items-center gap-2 gro"
     ],

@@ -337,13 +337,32 @@ if(!$ok){throw 'root'}
             const rule = config.rules[index];
             if (!Array.isArray(rule) || rule.length !== 2 || typeof rule[0] !== 'string' || rule[0].length < 16 ||
                 typeof rule[1] !== 'string' || !rule[1] || rule[0] === rule[1]) throw Error('rules');
-            const count = config.expectedCounts === undefined ? source.split(rule[0]).length - 1 : config.expectedCounts[index];
-            if (!Number.isSafeInteger(count) || count < 1) throw Error('rules count');
+            const count = config.expectedCounts === undefined ? 0 : config.expectedCounts[index];
             if (replacements.has(rule[0])) throw Error('duplicate rules');
-            replacements.set(rule[0], { target: rule[1], expected: count, consumed: 0 });
+            replacements.set(rule[0], { target: rule[1], expected: count, consumed: 0, nextEnd: 0 });
         }
         const literals = [...replacements.keys()].sort((a, b) => b.length - a.length);
         const pattern = new RegExp(literals.map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+        if (config.expectedCounts === undefined) {
+            const prefixes = new Map();
+            // Look ahead at every start, including matches hidden by another rule's replacement.
+            for (const match of source.matchAll(new RegExp('(?=(' + pattern.source + '))', 'g'))) {
+                if (!prefixes.has(match[1])) {
+                    prefixes.set(match[1], literals.filter(literal => match[1].startsWith(literal)));
+                }
+                for (const literal of prefixes.get(match[1])) {
+                    const rule = replacements.get(literal);
+                    // String.split counts non-overlapping occurrences independently for each literal.
+                    if (match.index >= rule.nextEnd) {
+                        rule.expected++;
+                        rule.nextEnd = match.index + literal.length;
+                    }
+                }
+            }
+        }
+        for (const rule of replacements.values()) {
+            if (!Number.isSafeInteger(rule.expected) || rule.expected < 1) throw Error('rules count');
+        }
         const candidate = source.replace(pattern, match => {
             const rule = replacements.get(match);
             rule.consumed++;

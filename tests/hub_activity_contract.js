@@ -13,7 +13,7 @@ module.exports = function (body) {
     };
     const run = (code, context = {}) => vm.runInNewContext(code, context);
     const createElement = (tag, props, ...children) => ({ tag, props, children });
-    const state = { RUNNING: 1, DONE: 2, WAITING: 3, CANCELED: 4, INTERRUPTED: 5, ERROR: 6 };
+    const state = { RUNNING: 2, DONE: 3, WAITING: 9, CANCELED: 6, INTERRUPTED: 12, ERROR: 7 };
     const info = prefix => ({ titlePrefix: prefix, titleParts: [{ part: { case: 'file', value: {
         uri: 'file:///redacted/Working.md', startLine: 16, endLine: 30,
     } } }] });
@@ -72,7 +72,7 @@ module.exports = function (body) {
         delete value.metadata.toolAction; value.metadata.toolSummary = text;
         assert.equal(display.ggc(value), text);
     }
-    assert.equal(display.ggc(step('unknown')), '正在处理');
+    assert.equal(display.ggc(step('unknown')), '正在工作');
     const finished = step('unknown'); finished.status = state.DONE;
     assert.equal(display.ggc(finished), '');
     const permission = step('unknown');
@@ -88,7 +88,7 @@ module.exports = function (body) {
         B: { createElement, useState: value => [value, () => {}], useCallback: value => value },
         HZ: value => value === state.RUNNING, K: { CortexStepStatus: state }, Sj: () => new Map(),
         np: ({ completedInteractions }) => completedInteractions?.[0]?.rejected === true, mra: () => '',
-        mW: () => '', G_: () => false, m_b: () => false,
+        mW: () => '', G_: () => false, m_b: () => false, s_b: () => undefined,
         J_: () => 'fallback', H_: value => value?.titleParts, q_: 'title', l_: 'row',
     });
     const find = (node, tag) => node?.tag === tag ? node :
@@ -97,7 +97,7 @@ module.exports = function (body) {
         ['third_party', 'Analyzed', 'Analyzed'], ['read_file', 'User title', 'User title'], ['run_command', 'Errored', '出错']]) {
         const renderInfo = info(prefix);
         const node = generic({ step: { args: {}, result: { stepRenderInfo: renderInfo } },
-            metadata: { toolCall: { name: tool } }, status: state.DONE });
+            metadata: { toolCall: { name: tool } }, status: prefix === 'Analyzing' ? state.RUNNING : prefix === 'Errored' ? state.ERROR : state.DONE });
         const title = find(node, 'title');
         assert.equal(title.props.prefix, expected);
         assert.equal(title.props.content, renderInfo.titleParts);
@@ -149,21 +149,21 @@ module.exports = function (body) {
     }
 
     const loading = body.match(/g\?\?h\?\?\(b\?[^)]+\)/)[0];
-    assert.equal(run(loading, { g: undefined, h: undefined, b: false }), '正在处理');
+    assert.equal(run(loading, { g: undefined, h: undefined, b: false }), '正在工作');
     assert.equal(run(loading, { g: 'Working', h: undefined, b: false }), 'Working');
     assert.equal(run(loading, { g: undefined, h: undefined, b: true }), '正在压缩');
     const idle = body.match(/f=k\?m:l\?g\?[^;]+;m=\[\];/)[0].split(';')[0];
-    assert.equal(run(idle, { k: false, l: true, g: false, b: 'custom' }), '正在处理');
+    assert.equal(run(idle, { k: false, l: true, g: false, b: 'custom' }), '正在工作');
     assert.equal(run(idle, { k: false, l: true, g: true, b: 'custom' }), '等待您批准');
     assert.equal(run(idle, { k: false, l: false, g: false, b: 'Working' }), 'Working');
     const ephemeral = body.match(/a=\(f=f&&!b\)\?[^;]+;return B.createElement\("div",\{"data-testid":"ephemeral-tool-status"/)[0].split(';')[0];
-    assert.equal(run(ephemeral, { a: { isSubagent: true }, f: false, b: false, c: '', zfc: () => 'dynamic' }), '正在处理');
+    assert.equal(run(ephemeral, { a: { isSubagent: true }, f: false, b: false, c: '', zfc: () => 'dynamic' }), '正在工作');
     assert.equal(run(ephemeral, { a: {}, f: true, b: false, c: '', zfc: () => 'dynamic' }), '等待您批准');
     const fallback = body.match(/E=g\|\|"[^"]+"/)[0];
-    assert.equal(run(fallback, { g: '' }), '正在处理');
+    assert.equal(run(fallback, { g: '' }), '正在工作');
     assert.equal(run(fallback, { g: 'Working' }), 'Working');
-    const subtitle = body.match(/subtitle:(N\?"[^"]+":O\?void 0:M\?"[^"]+":l\?\.createdAtMs&&l\?\.lastModifiedAtMs\?`[^`]+`:"")/)[1];
-    assert.equal(run(subtitle, { N: false, O: false, M: true }), '正在处理…');
+    const subtitle = body.match(/subtitle:(N\?"[^"]+":O\?void 0:M\?"[^"]+":l\?\.createdAtMs&&l\?\.lastModifiedAtMs\?_agZhHubWorked\(xw\(l\.lastModifiedAtMs-l\.createdAtMs\)\):"")/)[1];
+    assert.equal(run(subtitle, { N: false, O: false, M: true }), '正在工作…');
     assert.equal(run(subtitle, { N: true }), '已终止');
     assert.equal(run(subtitle, { N: false, O: true }), undefined);
     const nativeContext = { B: { createElement, useState: value => [value, () => {}], useMemo: callback => callback(),

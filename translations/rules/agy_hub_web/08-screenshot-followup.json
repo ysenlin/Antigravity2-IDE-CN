@@ -586,5 +586,33 @@
   [
     "\"aria-label\":`More actions for ${d}`",
     "\"aria-label\":`${d} 的更多操作`"
+  ],
+  [
+    "B.createElement(\"div\",{className:\"flex flex-col gap-1.5\"},B.createElement(\"h2\",{className:\"text-lg font-semibold text-foreground\"},\"Authentication Required\"),B.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"Please sign in using the Antigravity sidebar panel to view this page.\"))",
+    "B.createElement(\"div\",{className:\"flex flex-col gap-1.5\"},B.createElement(\"h2\",{className:\"text-lg font-semibold text-foreground\"},\"需要身份验证\"),B.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"请使用 Antigravity 侧边栏面板登录以查看此页面。\"))"
+  ],
+  [
+    "\"data-testid\":\"unauthenticated-open-panel\",onClick:a},\"Open \",pQ,\" panel\"",
+    "\"data-testid\":\"unauthenticated-open-panel\",onClick:a},\"打开 \",pQ,\" 面板\""
+  ],
+  [
+    "title:\"Continue with Google\"},l?B.createElement(Us,{name:\"check_circle\",size:16,className:\"flex-shrink-0\"})",
+    "title:\"继续使用 Google\"},l?B.createElement(Us,{name:\"check_circle\",size:16,className:\"flex-shrink-0\"})"
+  ],
+  [
+    "B.createElement(Duc,null)),\"Continue with Google\"),g&&B.createElement(Buc,{onClick:g})",
+    "B.createElement(Duc,null)),\"继续使用 Google\"),g&&B.createElement(Buc,{onClick:g})"
+  ],
+  [
+    "disabled:k,className:\"text-xs text-muted-foreground hover:text-foreground underline bg-transparent border-none outline-none cursor-pointer p-0 font-normal disabled:opacity-50 disabled:cursor-not-allowed\"},\n\"Having trouble signing in?\"",
+    "disabled:k,className:\"text-xs text-muted-foreground hover:text-foreground underline bg-transparent border-none outline-none cursor-pointer p-0 font-normal disabled:opacity-50 disabled:cursor-not-allowed\"},\n\"登录遇到问题？\""
+  ],
+  [
+    "B.createElement(CB,{variant:\"ghost\",size:\"icon-sm\",\"data-tooltip-id\":Ta,\"aria-label\":\"New Conversation\",\nclassName:\"hover:bg-sidebar-secondary\",onClick:()=>{ib(\"outside-of-project\")}}",
+    "B.createElement(CB,{variant:\"ghost\",size:\"icon-sm\",\"data-tooltip-id\":Ta,\"aria-label\":\"新建会话\",\nclassName:\"hover:bg-sidebar-secondary\",onClick:()=>{ib(\"outside-of-project\")}}"
+  ],
+  [
+    "B.createElement(AB,{id:Ta,place:\"top\"},\"New Conversation\"))",
+    "B.createElement(AB,{id:Ta,place:\"top\"},\"新建会话\"))"
   ]
 ]

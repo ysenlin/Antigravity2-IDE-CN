@@ -24,7 +24,11 @@ const targets = [
     rule('B.createElement(CB,{variant:"ghost",size:"icon",onClick:()=>{L("negative")}'),
     rule('B.createElement(AB,{id:g,place:"top-end"}'),
     rule('QGa=a=>'),
+    rule('function H_(a,b){'),
 ];
+
+const elapsedSource = targets[8][1].slice(0, targets[8][1].indexOf('function _agZhHubActivityPrefix('));
+const elapsedFormatter = vm.runInNewContext(elapsedSource + ';_agZhHubWorked');
 
 function applyTargetRules(source) {
     for (const [before, after] of targets) {
@@ -39,6 +43,7 @@ function evaluate(source, values) {
     return vm.runInNewContext(source, {
         AB: 'Tooltip', CB: 'Button', g: 'positive-tip', d: 'negative-tip', f: 'copy-tip',
         B: { Fragment: 'Fragment', createElement: (type, props, ...children) => ({ type, props, children }) },
+        _agZhHubWorked: elapsedFormatter,
         ...values,
     });
 }
@@ -75,6 +80,14 @@ test('reply actions render localized labels and preserve click and pressed state
     assert.deepEqual(tooltips.children.map(tooltip => tooltip.children[0]), ['好评', '差评']);
 });
 
+test('elapsed labels preserve the entire official sentence for an unknown formatter output', () => {
+    for (const raw of ['1h unknown 2m', 'NaNh', '1.5h', '2w', '1h ']) {
+        const values = { xw: () => raw, l: { createdAtMs: 1, lastModifiedAtMs: 2 }, d: 1 };
+        assert.equal(evaluate(targets[0][1], values), 'Worked for ' + raw);
+        assert.equal(evaluate('({' + targets[1][1] + '}).headerText', values), 'Worked for ' + raw);
+    }
+});
+
 test('real sample renders elapsed and relative times with only the targeted rules', t => {
     const sample = process.env.ANTIGRAVITY_HUB_SAMPLE;
     if (!sample) return t.skip('set ANTIGRAVITY_HUB_SAMPLE to the explicit original HTTP frontend');
@@ -84,14 +97,14 @@ test('real sample renders elapsed and relative times with only the targeted rule
     new vm.Script(candidate);
 
     const xw = extractXw(candidate);
-    const durationTemplates = targets.slice(0, 2).map(([_, after]) => after.match(/`用时 \$\{xw\([^`]+?\.replace\([^`]+\)\}`/)[0]);
+    const durationTemplates = targets.slice(0, 2).map(([_, after]) => after.match(/_agZhHubWorked\(xw\([^)]*\)\)/)[0]);
     for (const template of durationTemplates) {
-        const render = duration => vm.runInNewContext(template.replace(/xw\([^`]+?\)/, `xw(${duration})`), {
-            xw, l: { lastModifiedAtMs: duration, createdAtMs: 0 }, d: duration,
+        const render = duration => vm.runInNewContext(template.replace(/xw\([^)]*\)/, `xw(${duration})`), {
+            xw, _agZhHubWorked: elapsedFormatter, l: { lastModifiedAtMs: duration, createdAtMs: 0 }, d: duration,
         });
-        assert.equal(render(2160000), '用时 36 分钟');
-        assert.equal(render(90061000), '用时 1 天 1 小时 1 分钟');
-        assert.equal(render(30000), '用时 30 秒');
+        assert.equal(render(2160000), '已工作 36 分钟');
+        assert.equal(render(90061000), '已工作 1 天 1 小时 1 分钟');
+        assert.equal(render(30000), '已工作 30 秒');
     }
     const originalXw = extractXw(original);
     for (const duration of [0, 2160000, 90061000]) assert.equal(xw(duration), originalXw(duration), 'shared xw output remains unchanged');

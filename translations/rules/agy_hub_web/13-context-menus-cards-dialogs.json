@@ -85,7 +85,7 @@
   ],
   [
     "b||!a||a.error||vf(a)!==\"plannerResponse\"?(d=b??d[d.length-1])?yfc(d,c):\"Working\":\"Thinking\";b=d.filter(g=>u0(g)===\"other\");a=d.filter(g=>u0(g)===\"terminal\");var f=d.filter(g=>u0(g)===\"edit\");d=[];b.length>0&&(b=Q4b(b,c),d.push(b?`Explored ${b}`:\"Explored\"));a.length>0&&d.push(`${d.length===0?\"Ran\":\"ran\"} ${a.length===1?\"command\":\"commands\"}`);f.length>0&&\n(c=Q4b(f,c),d.push(`${d.length===0?\"Edited\":\"edited\"} ${c}`));return d.length>0?d.join(\", \"):\"Done\"",
-    "b||!a||a.error||vf(a)!==\"plannerResponse\"?(d=b??d[d.length-1])?yfc(d,c):\"正在处理\":\"正在思考\";b=d.filter(g=>u0(g)===\"other\");a=d.filter(g=>u0(g)===\"terminal\");var f=d.filter(g=>u0(g)===\"edit\");d=[];b.length>0&&(b=Q4b(b,c),d.push(b?`探索了 ${b}`:\"探索了项目\"));a.length>0&&d.push(`运行了 ${a.length} 个命令`);f.length>0&&\n(c=Q4b(f,c),d.push(`编辑了 ${c}`));return d.length>0?d.join(\"，\"):\"已完成\""
+    "b||!a||a.error||vf(a)!==\"plannerResponse\"?(d=b??d[d.length-1])?yfc(d,c):\"正在工作\":\"正在思考\";b=d.filter(g=>u0(g)===\"other\");a=d.filter(g=>u0(g)===\"terminal\");var f=d.filter(g=>u0(g)===\"edit\");d=[];b.length>0&&(b=Q4b(b,c),d.push(b?`已探索 ${b}`:\"已探索\"));a.length>0&&d.push(`已运行 ${a.length} 个命令`);f.length>0&&\n(c=Q4b(f,c),d.push(`已编辑 ${c}`));return d.length>0?d.join(\"，\"):\"已完成\""
   ],
   [
     "switch(u0(a)){case \"terminal\":return\"Running command\";case \"edit\":return`Editing ${Q4b([a],b)}`;default:return\"Exploring\"}}",
@@ -93,7 +93,7 @@
   ],
   [
     "return c>0?c+d===1?\"file\":\"files\":d>0?d===1?\"artifact\":\"artifacts\":\"\"}function R4b",
-    "return c>0?(c+d===1?\"1 个文件\":(c+d)+\" 个文件\"):d>0?(d===1?\"1 个工件\":d+\" 个工件\"):\"\"}function R4b"
+    "return c>0?(c+d===1?\"1 个文件\":(c+d)+\" 个文件\"):d>0?(d===1?\"1 个交付件\":d+\" 个交付件\"):\"\"}function R4b"
   ],
   [
     "var Nxc=[{id:\"subagents\",title:\"Subagents\",defaultEnabled:!0},{id:\"backgroundTasks\",title:\"Background Tasks\",defaultEnabled:!0},{id:\"goals\",title:\"Goals\",defaultEnabled:!0},{id:\"documents\",title:\"Documents\",defaultEnabled:!0},{id:\"artifacts\",title:\"Artifacts\",defaultEnabled:!0},{id:\"links\",title:\"Links\",defaultEnabled:!0},{id:\"modifiedFiles\",title:\"Modified Files\",defaultEnabled:!1},{id:\"uploads\",title:\"Uploads\",defaultEnabled:!1}];",
@@ -161,11 +161,11 @@
   ],
   [
     "l?.createdAtMs&&l?.lastModifiedAtMs?`Worked for ${xw(l.lastModifiedAtMs-l.createdAtMs)}`:\"\"",
-    "l?.createdAtMs&&l?.lastModifiedAtMs?`用时 ${xw(l.lastModifiedAtMs-l.createdAtMs).replace(/(\\d+)([dhms])/g,(_,a,b)=>a+({d:\" 天\",h:\" 小时\",m:\" 分钟\",s:\" 秒\"})[b])}`:\"\""
+    "l?.createdAtMs&&l?.lastModifiedAtMs?_agZhHubWorked(xw(l.lastModifiedAtMs-l.createdAtMs)):\"\""
   ],
   [
     "headerText:`Worked for ${xw(d)}`",
-    "headerText:`用时 ${xw(d).replace(/(\\d+)([dhms])/g,(_,a,b)=>a+({d:\" 天\",h:\" 小时\",m:\" 分钟\",s:\" 秒\"})[b])}`"
+    "headerText:_agZhHubWorked(xw(d))"
   ],
   [
     "B.createElement(CB,{variant:\"ghost\",size:\"icon\",onClick:J,\"aria-label\":F?\"Copied\":\"Copy\",\"data-tooltip-id\":f",

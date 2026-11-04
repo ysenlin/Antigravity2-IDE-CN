@@ -237,6 +237,7 @@ test('real HTTP frontend consumes the full batch as a classic script and retains
     assert.ok(body.includes('"x-codeium-csrf-token"'), 'original CSRF protocol identifier retained');
     require('./hub_menu_contract')(body);
     require('./hub_activity_contract')(body);
+    t.diagnostic(JSON.stringify(require('./hub_tool_card_contract')(body)));
     require('./hub_slash_contract')(body);
     t.diagnostic(JSON.stringify(require('./hub_catalog_contract')(body)));
     const original = source.toString('utf8');

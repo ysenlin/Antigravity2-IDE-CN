@@ -32,6 +32,10 @@
     "lick:d,tooltip:\"让智能体创建插件\",\"aria-label\":\""
   ],
   [
+    "className:\"rounded-full\"},B.createElement(Us,{name:\"add\",size:16}),B.createElement(\"span\",null,\"Create\"))",
+    "className:\"rounded-full\"},B.createElement(Us,{name:\"add\",size:16}),B.createElement(\"span\",null,\"创建\"))"
+  ],
+  [
     "tvc={label:\"Global\",className:\"bg-blue-500/10 text-blue-400\"},uvc=new Map([[K.DiscoveryCategory.BUILTIN,{label:\"Built In\",className:\"bg-muted text-muted-foreground\"}],[K.DiscoveryCategory.INSTALLED,tvc],[K.DiscoveryCategory.CONFIG,tvc],[K.DiscoveryCategory.GOOGLE3,{label:\"Google3\",className:\"bg-green-500/10 text-green-400\"}],[K.DiscoveryCategory.WORKSPACE,{label:\"Workspace\",className:\"bg-pink-500/10 text-pink-400\"}]]);",
     "tvc={label:\"全局\",className:\"bg-blue-500/10 text-blue-400\"},uvc=new Map([[K.DiscoveryCategory.BUILTIN,{label:\"内置\",className:\"bg-muted text-muted-foreground\"}],[K.DiscoveryCategory.INSTALLED,tvc],[K.DiscoveryCategory.CONFIG,tvc],[K.DiscoveryCategory.GOOGLE3,{label:\"Google3\",className:\"bg-green-500/10 text-green-400\"}],[K.DiscoveryCategory.WORKSPACE,{label:\"工作区\",className:\"bg-pink-500/10 text-pink-400\"}]]);"
   ],
@@ -310,6 +314,30 @@
   [
     " 0,deleteTitle:\"Delete server\",onToggle:d?()=",
     " 0,deleteTitle:\"删除服务器\",onToggle:d?()="
+  ],
+  [
+    "title:\"MCP Servers\",count:H?void 0:Pa.length,isFirst:a[0]===\"mcp\"",
+    "title:\"MCP 服务器\",count:H?void 0:Pa.length,isFirst:a[0]===\"mcp\""
+  ],
+  [
+    "f?`${F} tool${F!==\n1?\"s\":\"\"} enabled`:`${a.tools.length} tool${a.tools.length!==1?\"s\":\"\"} disabled`",
+    "f?`${F} 个工具已启用`:`${a.tools.length} 个工具已停用`"
+  ],
+  [
+    "p&&I&&!x&&d&&B.createElement(CB,{variant:\"outline\",size:\"xs\",onClick:O=>{O.preventDefault();O.stopPropagation();p()},icon:B.createElement(Us,\n{name:\"open_in_new\",size:12})},\"Authenticate\")",
+    "p&&I&&!x&&d&&B.createElement(CB,{variant:\"outline\",size:\"xs\",onClick:O=>{O.preventDefault();O.stopPropagation();p()},icon:B.createElement(Us,\n{name:\"open_in_new\",size:12})},\"认证\")"
+  ],
+  [
+    "v&&B.createElement(cT,{\"data-testid\":\"mcp-server-restart\",onClick:v,disabled:!f||a.status===K.McpServerStatus.PENDING},B.createElement(Us,{name:\"restart_alt\",size:16}),\"Restart\"),u&&B.createElement(cT,{onClick:u,disabled:!d},B.createElement(Us,{name:f?\"cancel\":\"check_circle\",size:16}),B.createElement(\"span\",{title:G},f?\n\"Disable\":\"Enable\")),t&&B.createElement(cT,{onClick:t,className:\"text-red-500 hover:text-red-600 hover:bg-red-500/10\"},B.createElement(Us,{name:\"delete\",size:16,className:\"text-red-500\"}),\"Delete\")",
+    "v&&B.createElement(cT,{\"data-testid\":\"mcp-server-restart\",onClick:v,disabled:!f||a.status===K.McpServerStatus.PENDING},B.createElement(Us,{name:\"restart_alt\",size:16}),\"重启\"),u&&B.createElement(cT,{onClick:u,disabled:!d},B.createElement(Us,{name:f?\"cancel\":\"check_circle\",size:16}),B.createElement(\"span\",{title:G},f?\n\"禁用\":\"启用\")),t&&B.createElement(cT,{onClick:t,className:\"text-red-500 hover:text-red-600 hover:bg-red-500/10\"},B.createElement(Us,{name:\"delete\",size:16,className:\"text-red-500\"}),\"删除\")"
+  ],
+  [
+    "B.createElement(\"div\",\n{className:\"text-xs text-red-500 break-words min-w-0 flex-1\"},\"Error: \",M)",
+    "B.createElement(\"div\",\n{className:\"text-xs text-red-500 break-words min-w-0 flex-1\"},\"错误：\",M)"
+  ],
+  [
+    "B.createElement(\"div\",{className:\"text-xs text-red-500 break-words mt-1\"},\"Error: \",M)",
+    "B.createElement(\"div\",{className:\"text-xs text-red-500 break-words mt-1\"},\"错误：\",M)"
   ],
   [
     "B.createElement(\"p\",{className:\"text-sm text-muted-foreground mb-4\"},\"Plugins are packaged collections of skills and MCPs to help the Agent in \",\na,\" work with Google developer products. You can always change your choices in Settings.\")",

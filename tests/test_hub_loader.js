@@ -240,6 +240,70 @@ test('default counts consume every repeated literal in the hash-pinned original'
     assert.equal((await get(result.redirectURL)).body, 'const label="打开 Agent 设置";const label="打开 Agent 设置";');
 });
 
+test('full-source counting scans stay bounded as the rule batch grows', async t => {
+    const anchors = Array.from({ length: 128 }, (_, index) => 'source-anchor-' + String(index).padStart(6, '0') + '-label');
+    const prefix = '/*' + 'padding.'.repeat(16000) + '*/const labels=';
+    const source = Buffer.from(prefix + JSON.stringify(anchors) + ';');
+    const context = vm.createContext({ process, Buffer, URL, console, setTimeout, clearTimeout,
+        fullSourceLength: source.length, scans: 0 });
+    vm.runInContext(`
+        for (const method of ['split', 'indexOf', 'lastIndexOf', 'includes', 'match', 'matchAll', 'replace', 'replaceAll', 'search']) {
+            const original = String.prototype[method];
+            String.prototype[method] = function (...args) {
+                if (this.length === fullSourceLength) scans++;
+                return Reflect.apply(original, this, args);
+            };
+        }
+    `, context);
+    const embedded = vm.runInContext('(' + createHubLoader.toString() + ')', context);
+    const rules = anchors.map((anchor, index) => [anchor, '标签-' + index]);
+    const { config } = fixture({}, { rules, expectedSourceSha256: digest(source, 'sha256') });
+    const loader = embedded(config, require, { checkOwner: async () => 'identity', readBinary: async () => binary,
+        fetchSource: async () => source });
+    t.after(() => loader.dispose());
+    const result = await redirect(loader);
+    assert.ok(result.redirectURL);
+    assert.equal((await get(result.redirectURL)).body, prefix + JSON.stringify(rules.map(rule => rule[1])) + ';');
+    assert.ok(context.scans <= 2, `counting plus replacement must stay within two full-source scans; observed ${context.scans}`);
+});
+
+test('automatic counts preserve per-literal non-overlap and regex-special source bytes', async t => {
+    const special = 'anchor.*+?^${}()|[]\\-🚀\nlabel';
+    const cases = [
+        { anchor: 'a'.repeat(16), source: 'a'.repeat(34), expected: '替换替换aa' },
+        { anchor: '🚀'.repeat(9), source: '🚀'.repeat(20), expected: '替换替换🚀🚀' },
+        { anchor: special, source: special + ';' + special, expected: '替换;替换' },
+    ];
+    for (const item of cases) {
+        const source = Buffer.from(item.source);
+        const { loader } = fixture({ fetchSource: async () => source }, {
+            rules: [[item.anchor, '替换']], expectedSourceSha256: digest(source, 'sha256'),
+        });
+        t.after(() => loader.dispose());
+        const result = await redirect(loader);
+        assert.ok(result.redirectURL);
+        assert.equal((await get(result.redirectURL)).body, item.expected);
+    }
+});
+
+test('automatic counts reject hidden prefix, contained and crossing rule matches', async t => {
+    const short = 'source-anchor-1234';
+    const cases = [
+        { source: short + '-long;' + short, anchors: [short, short + '-long'] },
+        { source: 'left-' + short + '-tail;' + short, anchors: [short, 'left-' + short + '-tail'] },
+        { source: 'abcdefghijklmnopqrstuvwxyz;klmnopqrstuvwxyz', anchors: ['abcdefghijklmnopq', 'klmnopqrstuvwxyz'] },
+    ];
+    for (const item of cases) {
+        const source = Buffer.from(item.source);
+        const { loader } = fixture({ fetchSource: async () => source }, {
+            rules: item.anchors.map((anchor, index) => [anchor, '译文-' + index]),
+            expectedSourceSha256: digest(source, 'sha256'),
+        });
+        t.after(() => loader.dispose());
+        assert.deepEqual(await redirect(loader), { cancel: false });
+    }
+});
+
 test('longest literal consumes the original once and translated targets never cascade', async t => {
     const short = 'source-anchor-1234';
     const long = short + '-long';

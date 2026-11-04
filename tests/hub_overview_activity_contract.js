@@ -104,7 +104,7 @@ module.exports = function (body, original) {
 
     const helpers = between(body, 'function _agZhHubActivityPrefix(', 'function H_(');
     const renderer = between(body, 'function t_b(', ';var u_b=');
-    const state = { RUNNING: 1, DONE: 2, WAITING: 3, CANCELED: 4, INTERRUPTED: 5, ERROR: 6 };
+    const state = { RUNNING: 2, DONE: 3, WAITING: 9, CANCELED: 6, INTERRUPTED: 12, ERROR: 7 };
     const generic = run(helpers + renderer + ';t_b', {
         B, HZ: value => value === state.RUNNING, K: { CortexStepStatus: state }, Sj: () => new Map(),
         np: () => false, G_: () => false, m_b: () => false, s_b: () => undefined, J_: () => 'fallback', H_: info => info?.title,

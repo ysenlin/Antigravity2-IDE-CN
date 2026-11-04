@@ -1,2 +1,3 @@
 *.bat text eol=crlf
 *.command text eol=lf
+tests/fixtures/hub-tool-cards-260.txt text eol=lf

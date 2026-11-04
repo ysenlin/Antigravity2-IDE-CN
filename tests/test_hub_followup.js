@@ -62,6 +62,22 @@ test('screenshot display mappings preserve unknown payloads and non-string child
         assert.equal(translate(`You have used some of your 5-hour limit, it will fully refresh in ${duration}.`),
             `您已使用部分 5 小时额度，将在 ${expected}后完全恢复。`);
     }
+    assert.equal(translate('You have hit your weekly limit, it refreshes in 2 days, 15 hours. If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier.'),
+        '您已达到每周额度上限，将在 2 天 15 小时后恢复。若为支持的付费计划，您可以在此期间使用 AI 额度或升级至更高套餐。');
+    assert.equal(translate('You have hit your weekly limit, the 5-hour limit does not currently apply. Your weekly limit will fully refresh in 2 days, 15 hours.'),
+        '您已达到每周额度上限，5 小时额度目前不适用。您的每周额度将在 2 天 15 小时后完全恢复。');
+    assert.equal(translate('GPT-OSS will be removed from Antigravity on November 18, 2026.'),
+        'GPT-OSS 将于 2026 年 11 月 18 日从 Antigravity 移除。');
+    for (const duration of ['unknown', '/tmp/3days, a,b', '2 days, unknown', '3 minutes, 5 hours']) {
+        for (const message of [
+            `You have hit your weekly limit, it refreshes in ${duration}. If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier.`,
+            `You have hit your weekly limit, the 5-hour limit does not currently apply. Your weekly limit will fully refresh in ${duration}.`,
+        ]) assert.equal(translate(message), message);
+    }
+    for (const month of ['constructor', 'toString', 'hasOwnProperty']) {
+        const message = `GPT-OSS will be removed from Antigravity on ${month} 18, 2026.`;
+        assert.equal(translate(message), message);
+    }
     const unknownDuration = 'You have used some of your 5-hour limit, it will fully refresh in 3 minutes, 5 hours.';
     assert.equal(translate(unknownDuration), unknownDuration);
     assert.equal(translate('For paid Pro plans, Argon quota is separate. Higher Argon quota (included as part of the larger Gemini quota bucket) is available on Ultra plans.'), '对于付费 Pro 计划，Argon 配额是独立的。更高额度的 Argon 配额（包含在更大的 Gemini 总体配额中）仅在 Ultra 计划中提供。');
@@ -139,14 +155,15 @@ test('real HTTP sample consumes every rule without overlap and parses as classic
 
 test('activity prefixes translate only at trusted callers and keep third-party display values', () => {
     const rule = rules.find(([source]) => source.startsWith('function H_(a,b){'));
-    const helper = rule[1].slice(0, rule[1].indexOf('function _agZhHubRunInfo('));
+    const helper = rule[1].slice(0, rule[1].indexOf('function H_('));
     const translate = vm.runInNewContext(helper + ';_agZhHubActivityPrefix');
     const officialPrefixRule = rules.find(([source]) => source.startsWith('l=(u?"Rejected":D?"Canceled"'));
     const prefixExpression = officialPrefixRule[1].slice(0, officialPrefixRule[1].indexOf(';E=f?.interaction?.case'));
     for (const [tool, metadataTool, expected] of [['run_command', 'run_command', '已运行'],
         ['mcp_tool', 'mcp_tool', 'Ran'], ['run_command', 'mcp_tool', 'Ran']]) {
-        assert.equal(vm.runInNewContext(prefixExpression, { a: tool, d: { toolCall: { name: metadataTool } },
-            u: false, D: false, E: false, l: true, F: 'Running', _agZhHubActivityPrefix: translate }), expected);
+        assert.equal(vm.runInNewContext(helper + ';' + prefixExpression + ';l', { a: tool, d: { toolCall: { name: metadataTool } },
+            c: 2, n: {}, K: { CortexStepStatus: { RUNNING: 2, DONE: 3, CANCELED: 6, INTERRUPTED: 12, ERROR: 7 } },
+            u: false, D: false, E: false, l: true, F: 'Running' }), expected);
     }
     for (const [source, expected] of Object.entries({ Running: '正在运行', Ran: '已运行', Editing: '正在编辑', Edited: '已编辑',
         Creating: '正在创建', Created: '已创建', Deleting: '正在删除', Deleted: '已删除', Bookmarking: '正在添加书签',
@@ -178,16 +195,16 @@ test('run_command exit status translates only the structured final title part an
     const rule = rules.find(([source]) => source.startsWith('function H_(a,b){'));
     const translate = vm.runInNewContext(rule[1].slice(0, rule[1].indexOf('function H_(')) + ';_agZhHubRunInfo');
     const text = value => ({ part: { case: 'text', value } });
-    for (const code of ['1', '-1', '255', '12345678901234567890']) {
+    for (const code of ['1', '-1', '001', '-001', '255', '12345678901234567890']) {
         const command = text('search "· Exited with code 1" Created Edited');
         const exit = text('· Exited with code ' + code);
-        const original = { titlePrefix: 'Running', title: 'Created', titleParts: [command, exit], markdown: '· Exited with code 1' };
+        const original = { titlePrefix: 'Ran', title: 'Created', titleParts: [command, exit], markdown: '· Exited with code 1' };
         const output = translate(original);
         assert.equal(output.titleParts[0], command);
-        assert.equal(output.titleParts[1].part.value, '· 退出码：' + code);
+        assert.equal(output.titleParts[1].part.value, '· 退出代码 ' + code);
         assert.equal(output.markdown, original.markdown);
         assert.equal(output.title, original.title);
-        assert.equal(output.titlePrefix, 'Running', 'control comparisons keep the official value');
+        assert.equal(output.titlePrefix, 'Ran', 'control comparisons keep the official value');
         assert.equal(original.titleParts[1], exit);
         assert.equal(exit.part.value, '· Exited with code ' + code);
     }
@@ -200,11 +217,11 @@ test('run_command exit status translates only the structured final title part an
     ]) assert.equal(translate(input), input);
     const call = rules.find(([source]) => source.startsWith('g=H_(n,c===K.CortexStepStatus.DONE'));
     const expression = call[1].slice(0, call[1].indexOf(';A=G_'));
-    const n = { titlePrefix: 'Running', titleParts: [text('search'), text('· Exited with code 1')] };
+    const n = { titlePrefix: 'Ran', titleParts: [text('search'), text('· Exited with code 1')] };
     for (const [tool, metadataTool] of [['run_command', 'run_command'], ['mcp_tool', 'mcp_tool'], ['run_command', 'mcp_tool'], ['execute_browser_javascript', 'run_command']]) {
-        const result = vm.runInNewContext(expression, { a: tool, d: { toolCall: { name: metadataTool } }, n, c: 1, K: { CortexStepStatus: { DONE: 1 } }, A: 'opaque', z: 7,
+        const result = vm.runInNewContext(expression, { a: tool, d: { toolCall: { name: metadataTool } }, n, c: 3, u: false, k: undefined, K: { CortexStepStatus: { DONE: 3 } }, A: 'opaque', z: 7,
             _agZhHubRunInfo: translate, H_: info => info, g: 'fallback' });
-        assert.equal(result.titleParts[1].part.value, tool === 'run_command' && metadataTool === 'run_command' ? '· 退出码：1' : '· Exited with code 1');
+        assert.equal(result.titleParts[1].part.value, tool === 'run_command' && metadataTool === 'run_command' ? '· 退出代码 1' : '· Exited with code 1');
     }
 });
 
@@ -262,8 +279,7 @@ test('model badges translate only display fields, including badges without a des
 
 test('real-shape generic write_file completion prefixes require trusted name and file/diff parts', () => {
     const helperRule = rules.find(([source]) => source.startsWith('function H_(a,b){'));
-    const helper = helperRule[1].slice(0, helperRule[1].indexOf('function _agZhHubRunInfo('));
-    const translate = vm.runInNewContext(helper + ';_agZhHubActivityPrefix');
+    const helper = helperRule[1].slice(0, helperRule[1].indexOf('function H_('));
     const prefixRule = rules.find(([source]) => source.startsWith('l=(u?"Rejected":D?"Canceled"'));
     const expression = prefixRule[1].slice(0, prefixRule[1].indexOf(';E=f?.interaction?.case'));
     // Sanitized observed generic.result.stepRenderInfo: file reference followed by file diff.
@@ -272,8 +288,9 @@ test('real-shape generic write_file completion prefixes require trusted name and
     const render = (prefix, parts = titleParts, tool = 'write_file', metadataTool = tool) => {
         const info = { titlePrefix: prefix, titleParts: parts };
         const before = JSON.stringify(info);
-        const result = vm.runInNewContext(expression, { a: tool, d: { toolCall: { name: metadataTool } },
-            u: false, D: false, E: false, l: false, F: info.titlePrefix, n: info, _agZhHubActivityPrefix: translate });
+        const result = vm.runInNewContext(helper + ';' + expression + ';l', { a: tool, d: { toolCall: { name: metadataTool } },
+            c: 3, K: { CortexStepStatus: { RUNNING: 2, DONE: 3, CANCELED: 6, INTERRUPTED: 12, ERROR: 7 } },
+            u: false, D: false, E: false, l: false, F: info.titlePrefix, n: info });
         assert.equal(JSON.stringify(info), before, 'filename, diff and original prefix are unchanged');
         return result;
     };
