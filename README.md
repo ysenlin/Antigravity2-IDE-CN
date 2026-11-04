@@ -2,7 +2,7 @@
 
 本项目为 Windows 和 macOS 版 **Antigravity IDE 2.6.0** 提供一键简体中文脚本补丁。自 2.5.2 起，不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
 
-> **2026-11-04 源码更新。** 补齐工具卡片、登录与设置标题、会话提示、MCP 和插件创建按钮，并优化首次 Hub 源码计数。当前 826 条 Hub 规则已通过完整 HTTP 候选消费与语法检查；Windows 本机 14 个目标文件升级、幂等和重启已核验。详见 [本机安装记录](docs/tasks/2026-11-04/task_20261104_T16_live-install-counting.md)。早期窗口与十三图证据分别见 [T11](docs/tasks/2026-11-02/task_20261102_T11_live-ui.md)、[T12](docs/tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)。
+> **2026-11-04 源码更新。** 补齐工具卡片、登录与设置标题、会话提示、MCP 和插件创建按钮，并优化首次 Hub 源码计数。当前 826 条 Hub 规则已通过完整 HTTP 候选消费与语法检查；此前 Windows 本机 14 个目标文件升级、幂等和重启已核验。本次[升级说明追加](docs/tasks/2026-11-04/task_20261104_T19_model-plan-retag.md)尚未实装。实装证据见[本机安装记录](docs/tasks/2026-11-04/task_20261104_T16_live-install-counting.md)，早期窗口与十三图证据分别见 [T11](docs/tasks/2026-11-02/task_20261102_T11_live-ui.md)、[T12](docs/tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)。
 
 > **验证边界：**macOS 真机注入、重签与恢复仍未验证；原生规则静态审计仍有既有包含/遮蔽诊断，不表示全部 UI 已覆盖。整窗启动收益尚未量化。脚本在用户本机执行：Windows 界面汉化修改 IDE 资源，会话标题另行修改受支持的 `agy.exe`；标题改写期间原 Google 签名报告为 `HashMismatch`，恢复原件后为 `Valid`。macOS 使用系统工具本机 ad-hoc 重签。历史门禁见 [T13](docs/tasks/2026-11-03/task_20261103_T13_prepare-source-tag.md)，本次源码与标签操作见 [T18](docs/tasks/2026-11-04/task_20261104_T18_commit-retag.md)。
 

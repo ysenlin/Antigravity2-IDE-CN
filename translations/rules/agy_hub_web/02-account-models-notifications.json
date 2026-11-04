@@ -113,7 +113,7 @@
     ],
     [
         "(\"div\",\n{className:\"text-sm font-medium\"},\"Your Plan: \",l),description:m,rightElement:c?.userTier",
-        "(\"div\",\n{className:\"text-sm font-medium\"},\"您的套餐：\",l),description:m,rightElement:c?.userTier"
+        "(\"div\",\n{className:\"text-sm font-medium\"},\"您的套餐：\",l),description:_agZhHubUsageLabel(m),rightElement:c?.userTier"
     ],
     [
         "rimary/90\"},c.userTier.upgradeButtonText||\"Upgrade\")}))),y!==void 0&&B.createElement(lQ,{title:\"Model Credits\"},\nB.createElement(jQ,null,B.createElement(stb,{label:\"Enable AI Credit Overages\",description:`When toggled on, ${g} will use your AI credits to fulfill model requests once you're out of model quota. ${g} will always use your model quota first before using AI credits.`,isSwitchOn:x,pushUpdate:A}),x&&B.createElement(kQ,{label:`Available AI Credits: ${y??\"0\"}`,rightElement:B.createElement(\"div\",{class",

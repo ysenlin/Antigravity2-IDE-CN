@@ -103,19 +103,28 @@ module.exports = function (body, original) {
                 const h = harness(source, left, right);
                 const customization = { id: 'raw-id' };
                 const item = { name: 'Raw / 名称', path: builtin ? '/builtin/items/a' : rawPath, disabled: true,
+                    description: 'Raw description / 保留',
                     agentCustomization: available ? customization : undefined };
                 const node = h.render(kind === 'agent' ? { item, onDeleteAgent: value => h.calls.push(['delete', value]),
                     onToggleAgent: (value, checked) => h.calls.push(['toggle', value, checked]) } : {
                     plugin: item, onDeletePlugin: value => h.calls.push(['delete', value]), onTogglePlugin: (value, checked) => h.calls.push(['toggle', value, checked]),
                 });
                 node.props.onDelete?.(); node.props.onToggle?.(false);
+                const row = harness(source, rowLeft, rowRight).render(node.props);
+                const deleteButtons = nodes(row, item => item.tag === 'button' && item.props['aria-label'] === node.props.deleteTitle);
+                assert.equal(deleteButtons.length, node.props.onDelete ? 1 : 0);
+                if (node.props.onDelete) {
+                    assert.equal(deleteButtons[0].props.onClick, node.props.onDelete);
+                    const tooltip = nodes(row, item => item.tag === 'tooltip' && item.props.id === deleteButtons[0].props['data-tooltip-id'])[0];
+                    assert.equal(text(tooltip), node.props.deleteTitle);
+                }
                 outputs.push({ node, calls: h.calls });
             }
             assert.equal(outputs[1].node.props.deleteTitle, kind === 'agent' ? '删除智能体' : '删除插件');
             assert.equal(Boolean(outputs[1].node.props.onDelete), Boolean(outputs[0].node.props.onDelete));
             assert.equal(Boolean(outputs[1].node.props.onToggle), Boolean(outputs[0].node.props.onToggle));
             assert.equal(JSON.stringify(outputs[1].calls), JSON.stringify(outputs[0].calls));
-            for (const key of ['name', 'path', 'disabled', 'toggleChecked']) assert.equal(outputs[1].node.props[key], outputs[0].node.props[key]);
+            for (const key of ['name', 'path', 'description', 'disabled', 'toggleChecked']) assert.equal(outputs[1].node.props[key], outputs[0].node.props[key]);
         }
     }
 
