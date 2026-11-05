@@ -1,0 +1,690 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const zlib = require('node:zlib');
+const cp = require('node:child_process');
+const m = require('../managed_agy');
+const { parseArgs } = require('../patch_cli');
+
+function fixture(t) {
+    const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-test-')));
+    t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+    const installDir = path.join(directory, 'Antigravity IDE.app', 'Contents', 'Resources', 'app');
+    fs.mkdirSync(installDir, { recursive: true });
+    return { directory, installDir, root: path.join(directory, 'managed'),
+        binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', platform: 'darwin', arch: 'arm64' },
+        isProcessRunning: () => false };
+}
+function zip(source, options = {}) {
+    const name = Buffer.from('main.js'), data = options.method === 0 ? source : zlib.deflateRawSync(source);
+    const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50); local.writeUInt16LE(options.flags || 0, 6); local.writeUInt16LE(options.method ?? 8, 8);
+    local.writeUInt32LE(data.length, 18); local.writeUInt32LE(source.length, 22); local.writeUInt16LE(name.length, 26);
+    const directory = Buffer.alloc(46); directory.writeUInt32LE(0x02014b50); directory.writeUInt16LE(options.flags || 0, 8); directory.writeUInt16LE(options.method ?? 8, 10);
+    directory.writeUInt32LE(data.length, 20); directory.writeUInt32LE(source.length, 24); directory.writeUInt16LE(name.length, 28);
+    const prefix = Buffer.from('executable-prefix'), body = Buffer.concat([local, name, data]), central = Buffer.concat([directory, name]);
+    const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50); end.writeUInt16LE(1, 8); end.writeUInt16LE(1, 10); end.writeUInt32LE(central.length, 12); end.writeUInt32LE(body.length, 16);
+    return Buffer.concat([prefix, body, central, end, Buffer.from('signature-trailer')]);
+}
+
+test('managed CLI modes are exclusive and generation/source arguments are bounded', () => {
+    assert.deepEqual(parseArgs(['--update-managed', '--managed-source', '/private/tmp/agy']), { command: 'update-managed', installDir: null, stopRunning: false, managedSource: '/private/tmp/agy' });
+    const id = 'a'.repeat(64);
+    assert.equal(parseArgs(['--rollback-managed', id]).generationID, id);
+    assert.equal(parseArgs(['--recover-managed']).command, 'recover-managed');
+    assert.throws(() => parseArgs(['--update-managed', '--revert']), /only one/i);
+    assert.throws(() => parseArgs(['--rollback-managed', '../../other']), /generation ID/);
+    assert.throws(() => parseArgs(['--managed-source']), /requires a path/);
+});
+
+test('source trust catalog fixes architecture, source, rules and compiled cache identities', t => {
+    const options = fixture(t), config = m.runtimeConfig(options), p = config.profiles[0];
+    assert.equal(p.platform, 'darwin'); assert.equal(p.arch, 'arm64');
+    assert.match(p.officialSha512, /^[a-f0-9]{128}$/); assert.match(p.cacheSha256, /^[a-f0-9]{64}$/);
+    assert.equal(p.cacheSha256, '361cb5c6e0b24863bd6ad0e9f7ff63b1b1ea3e97cad38c6cbccad03e467917c7');
+    assert.throws(() => m.runtimeConfig({ ...options, binding: { ...options.binding, arch: 'x64' } }), /does not support/);
+    assert.throws(() => m.runtimeConfig({ ...options, binding: { ...options.binding, platform: 'win32' } }), /does not support/);
+    assert.notEqual(m.managedRoot({ ...options, root: undefined }), m.managedRoot({ ...options, root: undefined, installDir: options.installDir + '-other' }));
+});
+
+function permissionGeneration(options) {
+    const config = m.runtimeConfig(options), p = config.profiles[0];
+    const manifest = { schemaVersion: 1, profileID: p.id, binding: config.binding, version: p.version,
+        originalSha512: p.officialSha512, runtimeSha512: p.officialSha512, sourceSha256: p.sourceSha256,
+        cacheSha256: p.cacheSha256, rulesSha256: p.rulesSha256, title: { status: 'not_applied', reason: 'fixture' } };
+    const id = m.sha(Buffer.from(JSON.stringify({ binding: manifest.binding, profileID: manifest.profileID, runtimeSha512: manifest.runtimeSha512,
+        cacheSha256: manifest.cacheSha256, rulesSha256: manifest.rulesSha256, titleStatus: manifest.title.status })));
+    manifest.generationID = id;
+    const directory = path.join(options.root, 'generations', id);
+    fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+    for (const name of ['original.bin', 'agy', 'main.js']) fs.writeFileSync(path.join(directory, name), 'untrusted fixture bytes', { mode: name === 'agy' ? 0o700 : 0o600 });
+    fs.writeFileSync(path.join(directory, 'manifest.json'), JSON.stringify(manifest), { mode: 0o600 });
+    return { id, directory };
+}
+
+test('preexisting non-private managed directories are rejected without changing their permissions', t => {
+    for (const location of ['root', 'generations', 'generation']) {
+        const options = fixture(t), generation = permissionGeneration(options);
+        const target = location === 'root' ? options.root : location === 'generations' ? path.dirname(generation.directory) : generation.directory;
+        fs.chmodSync(target, 0o755);
+        assert.throws(() => m.verifyGeneration({ ...options, generationID: generation.id }), error => error.code === 'managed-directory-permissions');
+        if (location !== 'generation') {
+            assert.throws(() => m.beginTransaction({ ...options, files: [] }), error => error.code === 'managed-directory-permissions');
+            assert.throws(() => m.prepareGeneration({ ...options, sourcePath: '/unread/source' }), error => error.code === 'managed-directory-permissions');
+        }
+        assert.equal(fs.statSync(target).mode & 0o777, 0o755);
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.lock')), false);
+    }
+});
+
+test('managed manifest, cache and runtime permissions match runtime including owner execute', t => {
+    for (const [name, mode] of [['manifest.json', 0o666], ['main.js', 0o620], ['original.bin', 0o602], ['agy', 0o600], ['agy', 0o722]]) {
+        const options = fixture(t), generation = permissionGeneration(options), target = path.join(generation.directory, name);
+        fs.chmodSync(target, mode);
+        assert.throws(() => m.verifyGeneration({ ...options, generationID: generation.id }), error => error.code === 'managed-file-permissions');
+        assert.equal(fs.statSync(target).mode & 0o777, mode);
+    }
+});
+
+test('managed directory and file owners are checked before generation verification', t => {
+    if (typeof process.getuid !== 'function') { t.skip('Unix ownership contract'); return; }
+    for (const name of ['root', 'generations', 'generation', 'manifest.json', 'main.js', 'agy']) {
+        const options = fixture(t), generation = permissionGeneration(options);
+        const target = name === 'root' ? options.root : name === 'generations' ? path.dirname(generation.directory) : name === 'generation' ? generation.directory : path.join(generation.directory, name);
+        const originalLstat = fs.lstatSync;
+        try {
+            fs.lstatSync = (file, ...args) => {
+                const stat = originalLstat(file, ...args);
+                return file === target ? Object.assign(Object.create(Object.getPrototypeOf(stat)), stat, { uid: process.getuid() + 1 }) : stat;
+            };
+            assert.throws(() => m.verifyGeneration({ ...options, generationID: generation.id }), error => /^managed-(?:directory|file)-permissions$/.test(error.code));
+        } finally { fs.lstatSync = originalLstat; }
+    }
+});
+
+test('journal publication modes preserve an existing 0600 manifest and match new files under umask 077', t => {
+    const options = fixture(t), backupRoot = path.join(options.directory, 'backups');
+    const { coreBackupPlan, publicationMode } = require('../patch_cli'), { writeAtomic } = require('../patch_core');
+    const originalMask = process.umask(0o077);
+    try {
+        const original = path.join(options.installDir, 'original.js'), external = path.join(options.directory, 'external-new.json');
+        fs.writeFileSync(original, 'before');
+        let plan = coreBackupPlan({ ...options, backupRoot }, { files: { 'original.js': Buffer.from('after') }, externalFiles: { [external]: Buffer.from('{}') } });
+        assert.ok(plan.files.every(entry => entry.mode === 0o600));
+        for (const entry of plan.files) { writeAtomic(fs, entry.target, entry.after); assert.equal(fs.statSync(entry.target).mode & 0o777, entry.mode); }
+        assert.equal(publicationMode(external), 0o600);
+        writeAtomic(fs, external, Buffer.from('{}')); assert.equal(fs.statSync(external).mode & 0o777, 0o600);
+        plan = coreBackupPlan({ ...options, backupRoot }, { files: { 'original.js': Buffer.from('after-again') }, externalFiles: { [external]: Buffer.from('{"changed":true}') } });
+        const manifest = plan.files.find(entry => entry.target === plan.manifestPath);
+        assert.equal(manifest.mode, 0o600);
+        writeAtomic(fs, manifest.target, manifest.after); assert.equal(fs.statSync(manifest.target).mode & 0o777, 0o600);
+    } finally { process.umask(originalMask); }
+});
+
+test('embedded ZIP accepts one bounded exact source and rejects wrong hash, encryption, method and sizes', () => {
+    const source = Buffer.from('globalThis.managed = true;'), binary = zip(source), hash = m.sha(source);
+    assert.deepEqual(m.extractMainJS(binary, hash), source);
+    assert.deepEqual(m.extractMainJS(zip(source, { method: 0 }), hash), source);
+    assert.throws(() => m.extractMainJS(binary, '0'.repeat(64)), /source identity/);
+    assert.throws(() => m.extractMainJS(zip(source, { flags: 1 }), hash), /ZIP entry/);
+    assert.throws(() => m.extractMainJS(zip(source, { method: 12 }), hash), /ZIP entry/);
+    const corrupt = Buffer.from(binary), central = corrupt.indexOf(Buffer.from('504b0102', 'hex'));
+    corrupt.writeUInt32LE(64 * 1024 * 1024, central + 24);
+    assert.throws(() => m.extractMainJS(corrupt, hash), /ZIP entry/);
+    assert.throws(() => m.extractMainJS(Buffer.concat([binary, binary]), hash), /exactly one/);
+});
+
+test('transaction creates a startup fence and explicit recovery restores bytes, mode and absent files', t => {
+    const options = fixture(t), existing = path.join(options.installDir, 'existing.js'), added = path.join(options.installDir, 'new.js');
+    fs.writeFileSync(existing, 'before', { mode: 0o600 });
+    const transaction = m.beginTransaction({ ...options, files: [{ target: existing, after: Buffer.from('after'), mode: 0o700 }, { target: added, after: Buffer.from('added'), mode: 0o600 }] });
+    assert.throws(() => m.inspectManaged(options), /explicit recovery/);
+    m.publishTransactionFiles(transaction);
+    assert.equal(fs.readFileSync(existing, 'utf8'), 'after'); assert.equal(fs.statSync(existing).mode & 0o777, 0o700);
+    const result = m.recoverTransaction(options);
+    assert.equal(result.state, 'restored'); assert.equal(fs.readFileSync(existing, 'utf8'), 'before');
+    assert.equal(fs.statSync(existing).mode & 0o777, 0o600); assert.equal(fs.existsSync(added), false);
+    assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+    assert.equal(fs.existsSync(path.join(options.root, 'transactions', transaction.id, 'journal.json')), true);
+});
+
+test('deleted before-image restores exact 0644 bytes and mode under a recovery umask of 077', t => {
+    const options = fixture(t), target = path.join(options.installDir, 'deleted');
+    fs.writeFileSync(target, 'original'); fs.chmodSync(target, 0o644);
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: null }] });
+    m.publishTransactionFiles(transaction); assert.equal(fs.existsSync(target), false);
+    const originalMask = process.umask(0o077);
+    try {
+        const result = m.recoverTransaction(options);
+        assert.equal(result.state, 'restored'); assert.equal(fs.readFileSync(target, 'utf8'), 'original');
+        assert.equal(fs.statSync(target).mode & 0o777, 0o644);
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+    } finally { process.umask(originalMask); }
+});
+
+test('a journaled new 0755 after-image publishes exactly under umask 077', t => {
+    const options = fixture(t), target = path.join(options.installDir, 'new-executable');
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('candidate'), mode: 0o755 }] });
+    const originalMask = process.umask(0o077);
+    try {
+        m.publishTransactionFiles(transaction);
+        assert.equal(fs.readFileSync(target, 'utf8'), 'candidate'); assert.equal(fs.statSync(target).mode & 0o777, 0o755);
+        m.activateTransaction(transaction); m.finishTransaction(transaction);
+    } finally { process.umask(originalMask); }
+});
+
+test('atomic replacement keeps a read-only target unchanged until exact-mode publication and rollback', t => {
+    const options = fixture(t), target = path.join(options.installDir, 'read-only');
+    fs.writeFileSync(target, 'before'); fs.chmodSync(target, 0o444);
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after'), mode: 0o444 }] });
+    const originalMask = process.umask(0o077);
+    try {
+        m.publishTransactionFiles(transaction);
+        assert.equal(fs.readFileSync(target, 'utf8'), 'after'); assert.equal(fs.statSync(target).mode & 0o777, 0o444);
+        const result = m.recoverTransaction(options);
+        assert.equal(result.state, 'restored'); assert.equal(fs.readFileSync(target, 'utf8'), 'before');
+        assert.equal(fs.statSync(target).mode & 0o777, 0o444);
+    } finally { process.umask(originalMask); }
+});
+
+test('committed completion recreates exact 0755 after-images under umask 077', t => {
+    const options = fixture(t), target = path.join(options.installDir, 'committed-executable');
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('committed'), mode: 0o755 }] });
+    m.publishTransactionFiles(transaction); m.activateTransaction(transaction);
+    // The known before-image is absence; completion is allowed to reproduce the after-image.
+    fs.unlinkSync(target);
+    const originalMask = process.umask(0o077);
+    try {
+        const result = m.recoverTransaction(options);
+        assert.equal(result.state, 'committed'); assert.equal(fs.readFileSync(target, 'utf8'), 'committed');
+        assert.equal(fs.statSync(target).mode & 0o777, 0o755);
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+    } finally { process.umask(originalMask); }
+});
+
+test('active pointer removal and rollback preserve its journaled 0644 mode under umask 077', t => {
+    const options = fixture(t); fs.mkdirSync(options.root, { mode: 0o700 });
+    const pointer = path.join(options.root, 'active.json'), bytes = Buffer.from('{"schemaVersion":1,"generationID":"' + 'a'.repeat(64) + '"}\n');
+    fs.writeFileSync(pointer, bytes); fs.chmodSync(pointer, 0o644);
+    const transaction = m.beginTransaction({ ...options, files: [] });
+    fs.unlinkSync(pointer);
+    const originalMask = process.umask(0o077);
+    try {
+        const result = m.recoverTransaction(options);
+        assert.equal(result.state, 'restored'); assert.deepEqual(fs.readFileSync(pointer), bytes);
+        assert.equal(fs.statSync(pointer).mode & 0o777, 0o644);
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+    } finally { process.umask(originalMask); }
+});
+
+test('recovery preflights the complete write set and preserves external content and chmod', t => {
+    const options = fixture(t), one = path.join(options.installDir, 'one'), two = path.join(options.installDir, 'two');
+    fs.writeFileSync(one, 'one'); fs.writeFileSync(two, 'two');
+    const transaction = m.beginTransaction({ ...options, files: [{ target: one, after: Buffer.from('after-one') }, { target: two, after: Buffer.from('after-two') }] });
+    m.publishTransactionFiles(transaction); fs.writeFileSync(two, 'external');
+    assert.throws(() => m.recoverTransaction(options), /external changes/);
+    assert.equal(fs.readFileSync(one, 'utf8'), 'after-one'); assert.equal(fs.readFileSync(two, 'utf8'), 'external');
+    fs.writeFileSync(two, 'after-two'); fs.chmodSync(two, 0o600);
+    assert.throws(() => m.recoverTransaction(options), /external changes/);
+    assert.equal(fs.readFileSync(one, 'utf8'), 'after-one');
+});
+
+test('journal tampering, links, target escape and concurrent writers fail closed', t => {
+    const options = fixture(t), file = path.join(options.installDir, 'one'); fs.writeFileSync(file, 'before');
+    const transaction = m.beginTransaction({ ...options, files: [{ target: file, after: Buffer.from('after') }] });
+    assert.throws(() => m.beginTransaction({ ...options, files: [] }), /recovered first/);
+    const payload = path.join(options.root, 'transactions', transaction.id, '0.before'); fs.writeFileSync(payload, 'forged');
+    m.publishTransactionFiles(transaction);
+    assert.throws(() => m.recoverTransaction(options), /payload changed/); assert.equal(fs.readFileSync(file, 'utf8'), 'after');
+    const other = fixture(t), link = path.join(other.installDir, 'linked'); fs.symlinkSync(file, link);
+    assert.throws(() => m.beginTransaction({ ...other, files: [{ target: link, after: Buffer.from('after') }] }), /symbolic links/);
+    assert.throws(() => m.beginTransaction({ ...fixture(t), files: [{ target: path.join(options.directory, 'escaped'), after: Buffer.from('after') }] }), /outside/);
+});
+
+test('preexisting dangling links are unknown objects and are never journaled as absence', t => {
+    const options = fixture(t), target = path.join(options.installDir, 'dangling'), destination = path.join(options.directory, 'missing');
+    fs.symlinkSync(destination, target);
+    assert.throws(() => m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('candidate') }] }), error => error.code === 'linked-path');
+    assert.equal(fs.lstatSync(target).isSymbolicLink(), true); assert.equal(fs.readlinkSync(target), destination);
+    assert.equal(fs.existsSync(destination), false); assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+});
+
+test('dangling links inserted after preparation block complete publication and recovery without changing any target', t => {
+    const options = fixture(t), one = path.join(options.installDir, 'one'), target = path.join(options.installDir, 'later'), destination = path.join(options.directory, 'missing');
+    fs.writeFileSync(one, 'before');
+    m.beginTransaction({ ...options, files: [{ target: one, after: Buffer.from('after') }, { target, after: Buffer.from('candidate') }] });
+    const journal = JSON.parse(fs.readFileSync(path.join(options.root, 'transaction.journal.json'), 'utf8'));
+    const transaction = { ...options, id: journal.id, journal };
+    fs.symlinkSync(destination, target);
+    assert.throws(() => m.publishTransactionFiles(transaction), error => error.code === 'linked-path');
+    assert.equal(fs.readFileSync(one, 'utf8'), 'before');
+    assert.throws(() => m.recoverTransaction(options), error => error.code === 'linked-path');
+    assert.equal(fs.readFileSync(one, 'utf8'), 'before'); assert.equal(fs.lstatSync(target).isSymbolicLink(), true);
+    assert.equal(fs.readlinkSync(target), destination); assert.equal(fs.existsSync(destination), false);
+    assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);
+});
+
+test('the shared atomic journal guard accepts only declared exact after-images and fresh before/after states', t => {
+    const options = fixture(t), target = path.join(options.installDir, 'one'); fs.writeFileSync(target, 'before');
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after') }] });
+    m.assertTransactionWrite(transaction, target, Buffer.from('after'));
+    assert.throws(() => m.assertTransactionWrite(transaction, path.join(options.installDir, 'undeclared'), Buffer.from('after')), error => error.code === 'transaction-write-undeclared');
+    assert.throws(() => m.assertTransactionWrite(transaction, target, Buffer.from('wrong')), error => error.code === 'transaction-write-undeclared');
+    fs.writeFileSync(target, 'foreign');
+    assert.throws(() => m.assertTransactionWrite(transaction, target, Buffer.from('after')), error => error.code === 'recovery-conflict');
+    assert.equal(fs.readFileSync(target, 'utf8'), 'foreign');
+});
+
+test('publication deletion and recovery replacement recheck foreign bytes immediately before mutation', t => {
+    for (const operation of ['delete', 'recover']) {
+        const options = fixture(t), target = path.join(options.installDir, operation); fs.writeFileSync(target, 'before');
+        const transaction = m.beginTransaction({ ...options, files: [{ target, after: operation === 'delete' ? null : Buffer.from('after') }] });
+        if (operation === 'recover') m.publishTransactionFiles(transaction);
+        const originalRead = fs.readFileSync;
+        let injected = false;
+        try {
+            fs.readFileSync = (file, ...args) => {
+                const bytes = originalRead(file, ...args);
+                if (file === target && !injected) { injected = true; fs.writeFileSync(target, 'foreign after complete preflight'); }
+                return bytes;
+            };
+            assert.throws(() => operation === 'delete' ? m.publishTransactionFiles(transaction) : m.recoverTransaction(options), error => error.code === 'recovery-conflict');
+        } finally { fs.readFileSync = originalRead; }
+        assert.equal(injected, true); assert.equal(fs.readFileSync(target, 'utf8'), 'foreign after complete preflight');
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);
+    }
+});
+
+test('committed interruption completes only the journaled signed after image', t => {
+    const options = fixture(t), target = path.join(options.installDir, 'one'); fs.writeFileSync(target, 'before');
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after') }] });
+    m.publishTransactionFiles(transaction); m.activateTransaction(transaction);
+    // Simulate the core rolling a subset back after the pointer commit callback failed.
+    fs.writeFileSync(target, 'before');
+    const result = m.recoverTransaction(options);
+    assert.equal(result.state, 'committed'); assert.equal(fs.readFileSync(target, 'utf8'), 'after');
+    assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+});
+
+test('recovery handles interruptions before fence creation and during terminal cleanup', t => {
+    for (const point of ['journal-before-fence', 'journal-removed', 'journal-and-lock-removed']) {
+        const options = fixture(t), target = path.join(options.installDir, 'one'); fs.writeFileSync(target, 'before');
+        const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after') }] });
+        m.publishTransactionFiles(transaction);
+        if (point === 'journal-before-fence') fs.unlinkSync(path.join(options.root, 'transaction.fence.json'));
+        else {
+            m.activateTransaction(transaction);
+            const history = path.join(options.root, 'transactions', transaction.id, 'journal.json');
+            fs.copyFileSync(path.join(options.root, 'transaction.journal.json'), history);
+            fs.unlinkSync(path.join(options.root, 'transaction.journal.json'));
+            if (point === 'journal-and-lock-removed') fs.unlinkSync(path.join(options.root, 'transaction.lock'));
+        }
+        const result = m.recoverTransaction(options);
+        assert.equal(result.state, point === 'journal-before-fence' ? 'restored' : 'committed');
+        assert.equal(fs.readFileSync(target, 'utf8'), point === 'journal-before-fence' ? 'before' : 'after');
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+    }
+});
+
+test('active pointers cannot add paths or escape the managed generation directory', t => {
+    const options = fixture(t); fs.mkdirSync(options.root, { mode: 0o700 });
+    for (const pointer of [{ schemaVersion: 1, generationID: '../../escaped' }, { schemaVersion: 1, generationID: 'a'.repeat(64), path: '/other' }]) {
+        fs.writeFileSync(path.join(options.root, 'active.json'), JSON.stringify(pointer));
+        assert.throws(() => m.inspectManaged(options), /generation ID|active pointer/);
+    }
+});
+
+test('process uncertainty blocks before creating any managed transaction', t => {
+    const options = fixture(t);
+    for (const value of [true, undefined]) assert.throws(() => m.beginTransaction({ ...options, isProcessRunning: () => value }), /confirmed stopped/);
+    assert.equal(fs.existsSync(options.root), false);
+});
+
+test('a second recovery cannot enter while another recovery owns the atomic PID lock', t => {
+    const options = fixture(t); fs.mkdirSync(options.root, { mode: 0o700 });
+    const guard = path.join(options.root, 'recovery.guard');
+    if (process.platform === 'darwin') cp.execFileSync('/usr/bin/shlock', ['-p', String(process.pid), '-f', guard]);
+    else fs.writeFileSync(guard, String(process.pid));
+    assert.throws(() => m.recoverTransaction(options), /another managed recovery/);
+    assert.equal(fs.readFileSync(guard, 'utf8').trim(), String(process.pid));
+});
+
+test('quarantine publication and recovery preserve the exact metadata and unrelated attributes', t => {
+    if (process.platform !== 'darwin') { t.skip('macOS xattr contract'); return; }
+    const options = fixture(t), app = path.resolve(options.installDir, '../../..'), target = path.join(options.installDir, 'one');
+    fs.writeFileSync(target, 'before');
+    cp.execFileSync('/usr/bin/xattr', ['-w', 'com.apple.quarantine', '0083;test', app]);
+    cp.execFileSync('/usr/bin/xattr', ['-w', 'com.example.keep', 'keep', target]);
+    const before = require('../patch_cli').applicationAttributes(app);
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after') }],
+        metadata: [{ target: app, before: Buffer.from('0083;test').toString('hex'), after: null }] });
+    m.publishTransactionFiles(transaction); m.publishTransactionMetadata(transaction);
+    const published = require('../patch_cli').applicationAttributes(app);
+    assert.equal(published['']['com.apple.quarantine'], undefined);
+    assert.equal(published['Contents/Resources/app/one']['com.example.keep'], Buffer.from('keep').toString('hex'));
+    m.recoverTransaction(options);
+    assert.deepEqual(require('../patch_cli').applicationAttributes(app), before);
+});
+
+test('candidate metadata tolerates only the exact OS-managed provenance key and reports hashes without raw values', () => {
+    const compare = require('../patch_cli').compareCandidateAttributes;
+    const before = { 'Contents/Resources/app/out/main.js': { 'com.apple.provenance': '010203', 'com.example.user': '0405' } };
+    const after = { 'Contents/Resources/app/out/main.js': { 'com.apple.provenance': '060708', 'com.example.user': '0405' } };
+    const result = compare(before, after, '/temporary/Antigravity IDE.app');
+    assert.equal(result.osMetadata.key, 'com.apple.provenance'); assert.equal(result.osMetadata.policy, 'os-managed-no-byte-restoration');
+    assert.equal(result.osMetadata.transitions[0].count, 1); assert.equal(result.osMetadata.transitions[0].before.bytes, 3);
+    assert.equal(result.osMetadata.transitions[0].before.sha256, m.sha(Buffer.from('010203', 'hex')));
+    assert.equal(JSON.stringify(result).includes('010203'), false); assert.deepEqual(result.metadata, []);
+    for (const key of ['com.example.user', 'com.apple.FinderInfo', 'com.apple.macl', 'com.apple.lastuseddate#PS', 'com.apple.provenance.extra']) {
+        assert.throws(() => compare({ '': { [key]: '0102' } }, { '': { [key]: '0304' } }, '/temporary/Antigravity IDE.app'), /unsupported extended attributes/);
+    }
+    const quarantine = compare({ '': { 'com.apple.quarantine': '0102' } }, { '': {} }, '/temporary/Antigravity IDE.app');
+    assert.deepEqual(quarantine.metadata, [{ target: '/temporary/Antigravity IDE.app', before: '0102', after: null }]);
+});
+
+test('manifest platform selection retains official priority and cannot turn unknown data into trust', () => {
+    const exact = { url: 'exact' }, fallback = { url: 'fallback' };
+    assert.deepEqual(m.resolvePlatformBinary({ binaries: { 'darwin-arm64': exact }, platforms: { 'darwin-arm': fallback } }), exact);
+    assert.deepEqual(m.resolvePlatformBinary({ platforms: { 'darwin-arm': fallback } }), fallback);
+    assert.deepEqual(m.resolvePlatformBinary({ url: 'top', sha512: 'unknown', binaries: { 'darwin-arm64': exact } }), { url: 'top', sha512: 'unknown', sha256: undefined });
+    assert.equal(m.resolvePlatformBinary({ version: 'future' }), undefined);
+});
+
+test('official raw and transport digests are separate identities and every supplied digest must agree', t => {
+    const options = fixture(t), binding = m.bindingFor(options), p = m.MANAGED_PROFILES[0];
+    const resolve = binary => m.resolveSupportedAsset({ version: p.version, binaries: { 'darwin-arm64': binary } }, binding);
+    assert.equal(resolve({ sha512: p.transport.sha512, sha256: null }).kind, 'transport');
+    assert.equal(resolve({ sha256: p.transport.sha256 }).kind, 'transport');
+    assert.equal(resolve({ sha512: p.transport.sha512, sha256: p.transport.sha256 }).kind, 'transport');
+    assert.equal(resolve({ sha512: p.officialSha512, sha256: p.officialSha256 }).kind, 'raw');
+    for (const binary of [{}, { sha512: '' }, { sha512: 'f'.repeat(128) }, { sha512: p.transport.sha512, sha256: p.officialSha256 },
+        { sha512: p.officialSha512, sha256: p.transport.sha256 }, { sha512: p.transport.sha512, sha256: 'invalid' }]) {
+        assert.throws(() => resolve(binary), error => error.code === 'available_unsupported');
+    }
+    assert.throws(() => m.resolveSupportedAsset({ version: '99.0.0', url: 'https://example.test/archive', sha512: p.transport.sha512 }, binding), error => error.code === 'available_unsupported');
+    assert.equal(p.runtimeSha512.includes(p.transport.sha512), false, 'archive identity must never enter the accepted executable hashes');
+});
+
+test('pinned tar transport accepts only the single fixed ordinary file and rejects links, duplicates and bounds', () => {
+    const t = m.MANAGED_PROFILES[0].transport;
+    const ordinary = `-rwxr-xr-x  0 root root ${t.maxRawBytes} Nov  4 10:54 antigravity\n`;
+    m.validateTransportListing(ordinary, t);
+    for (const listing of [ordinary + ordinary, ordinary.replace('antigravity', '../antigravity'), ordinary.replace('antigravity', 'other'),
+        ordinary.replace(/^-/, 'l'), ordinary.replace(/^-/, 'h'), ordinary.replace(/^-/, 'd'), ordinary.replace(String(t.maxRawBytes), String(t.maxRawBytes + 1))]) {
+        assert.throws(() => m.validateTransportListing(listing, t), error => error.code === 'transport-entry');
+    }
+});
+
+test('explicit pinned official archive extracts to the existing raw identity and fails closed on tar or raw failures', t => {
+    const archive = process.env.ANTIGRAVITY_MANAGED_TRANSPORT_SOURCE;
+    if (!archive || process.platform !== 'darwin') { t.skip('set ANTIGRAVITY_MANAGED_TRANSPORT_SOURCE to the independently downloaded pinned official archive'); return; }
+    const p = m.MANAGED_PROFILES[0], raw = m.extractSupportedTransport(archive, p);
+    assert.equal(raw.length, p.transport.maxRawBytes); assert.equal(m.sha(raw, 'sha512'), p.officialSha512); assert.equal(m.sha(raw), p.officialSha256);
+    const originalExec = cp.execFileSync;
+    for (const fault of ['list', 'extract', 'wrong-raw']) {
+        try {
+            cp.execFileSync = (command, args, options) => {
+                if (command === '/usr/bin/tar') {
+                    if (fault === 'list' && args[0] === '-tzvf' || fault === 'extract' && args[0] === '-xOf') throw Error('injected tar failure or bounded-output overflow');
+                    if (fault === 'wrong-raw' && args[0] === '-xOf') return Buffer.from('unrecognized raw bytes');
+                }
+                return originalExec(command, args, options);
+            };
+            assert.throws(() => m.extractSupportedTransport(archive, p), error => error.code === (fault === 'list' ? 'transport-list' : fault === 'extract' ? 'transport-extract' : 'transport-raw-identity'));
+        } finally { cp.execFileSync = originalExec; }
+    }
+    const options = fixture(t), wrong = path.join(options.directory, 'wrong.tar.gz'); fs.writeFileSync(wrong, 'unknown archive');
+    assert.throws(() => m.extractSupportedTransport(wrong, p), error => error.code === 'transport-identity');
+    const originalLstat = fs.lstatSync;
+    try {
+        fs.lstatSync = (file, ...args) => { const stat = originalLstat(file, ...args); return file === wrong ? Object.assign(Object.create(Object.getPrototypeOf(stat)), stat, { size: p.transport.maxArchiveBytes + 1 }) : stat; };
+        assert.throws(() => m.extractSupportedTransport(wrong, p), error => error.code === 'transport-size');
+        assert.throws(() => m.downloadSupportedOriginal({ ...options, transportSourcePath: wrong }), error => error.code === 'transport-size');
+    } finally { fs.lstatSync = originalLstat; }
+});
+
+test('explicit official sample prepares an immutable signed generation and ignores later shared updates', t => {
+    const sourcePath = process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE;
+    if (!sourcePath || process.platform !== 'darwin' || process.arch !== 'arm64') { t.skip('set ANTIGRAVITY_MANAGED_AGY_SOURCE to verify a signed macOS arm64 official sample'); return; }
+    const options = fixture(t), sourceBefore = m.sha(fs.readFileSync(sourcePath), 'sha512');
+    const rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_macos150;
+    const originalLstat = fs.lstatSync;
+    let prepared;
+    try {
+        // Only the external source's ownership is simulated; real bytes and the
+        // official signature still pass through the production verifier.
+        fs.lstatSync = (file, ...args) => {
+            const stat = originalLstat(file, ...args);
+            return file === sourcePath ? Object.assign(Object.create(Object.getPrototypeOf(stat)), stat, { uid: 0, mode: stat.mode & ~0o222 }) : stat;
+        };
+        prepared = m.prepareGeneration({ ...options, sourcePath, rules, compileHubSource: require('../hub_loader').compileHubSource });
+    } finally { fs.lstatSync = originalLstat; }
+    assert.equal(prepared.manifest.title.status, 'applied');
+    const transaction = m.beginTransaction({ ...options, files: [], generationID: prepared.generationID });
+    fs.chmodSync(prepared.path, 0o600);
+    assert.throws(() => m.activateTransaction(transaction), error => error.code === 'managed-file-permissions');
+    assert.equal(fs.existsSync(path.join(options.root, 'active.json')), false);
+    assert.equal(fs.statSync(prepared.path).mode & 0o777, 0o600);
+    fs.chmodSync(prepared.path, 0o700);
+    m.activateTransaction(transaction); m.finishTransaction(transaction);
+    fs.mkdirSync(path.join(options.directory, '.gemini', 'bin'), { recursive: true });
+    fs.writeFileSync(path.join(options.directory, '.gemini', 'bin', 'agy'), 'unknown future official version');
+    assert.equal(m.inspectManaged({ ...options, homeDir: options.directory }).active.generationID, prepared.generationID);
+    assert.equal(m.sha(fs.readFileSync(sourcePath), 'sha512'), sourceBefore);
+    const manifestPath = path.join(options.root, 'generations', prepared.generationID, 'manifest.json'), manifestBytes = fs.readFileSync(manifestPath);
+    const forged = JSON.parse(manifestBytes); forged.cacheSha256 = 'f'.repeat(64);
+    fs.writeFileSync(manifestPath, JSON.stringify(forged));
+    assert.throws(() => m.inspectManaged(options), /immutable profile/);
+    fs.writeFileSync(manifestPath, manifestBytes);
+    const cache = path.join(options.root, 'generations', prepared.generationID, 'main.js'), link = path.join(options.directory, 'cache-hardlink');
+    fs.linkSync(cache, link); assert.throws(() => m.inspectManaged(options), /hard links/); fs.unlinkSync(link);
+    fs.appendFileSync(cache, '//tampered');
+    assert.throws(() => m.inspectManaged(options), /contents changed/);
+});
+
+test('only an optional title failure can degrade to an independently verified official runtime', t => {
+    const sourcePath = process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE;
+    if (!sourcePath || process.platform !== 'darwin' || process.arch !== 'arm64') { t.skip('explicit signed official sample required'); return; }
+    const options = fixture(t), rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_macos150;
+    const originalSpawn = cp.spawnSync;
+    let prepared;
+    try {
+        cp.spawnSync = (command, args, other) => command === '/usr/bin/codesign' && args.includes('--force') ? { status: 1 } : originalSpawn(command, args, other);
+        prepared = m.prepareGeneration({ ...options, sourcePath, rules, compileHubSource: require('../hub_loader').compileHubSource });
+    } finally { cp.spawnSync = originalSpawn; }
+    assert.equal(prepared.manifest.title.status, 'not_applied'); assert.equal(prepared.manifest.title.reason, 'title-signing');
+    assert.equal(prepared.manifest.runtimeSha512, m.MANAGED_PROFILES[0].officialSha512);
+    assert.equal(prepared.manifest.cacheSha256, m.MANAGED_PROFILES[0].cacheSha256);
+    assert.throws(() => m.prepareGeneration({ ...options, sourcePath, rules: [], compileHubSource: require('../hub_loader').compileHubSource }), /rules differ/);
+});
+
+function productionCLIFaultProbe() {
+    const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), assert = require('node:assert/strict');
+    const repository = process.env.AG_MANAGED_TEST_REPO, source = process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE;
+    const directory = fs.realpathSync(fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'ag-managed-cli-fault-')));
+    const app = path.join(directory, 'Antigravity IDE.app'), installDir = path.join(app, 'Contents', 'Resources', 'app');
+    try {
+        cp.execFileSync('/bin/cp', ['-cRp', source, app]);
+        assert.doesNotMatch(fs.readFileSync(path.join(installDir, 'out/main.js'), 'utf8'), /zh-hans-patched/);
+        const core = require(path.join(repository, 'patch_core')), manager = require(path.join(repository, 'managed_agy'));
+        const fault = process.env.AG_MANAGED_TEST_FAULT;
+        const options = { installDir, packageDir: repository, homeDir: path.join(directory, 'home'), backupRoot: path.join(directory, 'backups'),
+            languagePacksPath: path.join(directory, 'missing-languagepacks.json'), localeDirs: [],
+            managedSource: process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE, isProcessRunning: () => false };
+        let enabled = false, injectedTarget;
+        const missing = path.join(directory, 'foreign-future-target');
+        const inject = () => {
+            if (!enabled) return;
+            if (fault === 'backup-dangling') {
+                injectedTarget = path.join(options.backupRoot, `${core.TARGET_IDE_VERSION}-${core.TARGET_COMMIT}`, 'files/out/main.js');
+                fs.mkdirSync(path.dirname(injectedTarget), { recursive: true }); fs.symlinkSync(missing, injectedTarget);
+            } else { injectedTarget = path.join(installDir, 'out/main.js'); fs.writeFileSync(injectedTarget, 'foreign bytes after journal preparation'); }
+        };
+        const apply = core.applyPatch, revert = core.revertPatch;
+        core.applyPatch = opts => apply({ ...opts, beforeWrite() { opts.beforeWrite?.(); inject(); } });
+        core.revertPatch = opts => revert({ ...opts, beforeWrite() { opts.beforeWrite?.(); inject(); } });
+        const cli = require(path.join(repository, 'patch_cli'));
+        if (fault === 'revert-foreign') {
+            const installed = cli.runInstallation('install', options); assert.equal(installed.ok, true, installed.reason);
+        }
+        const untouched = path.join(installDir, 'out/jetskiAgent/main.js'), before = fs.readFileSync(untouched);
+        enabled = true;
+        const result = cli.runInstallation(fault === 'revert-foreign' ? 'revert' : 'install', options);
+        assert.equal(result.ok, false, 'production CLI must reject an unknown post-prepare target');
+        assert.equal(result.partial, true, 'unknown target must retain the fence for explicit recovery');
+        const root = manager.managedRoot({ ...options, binding: { ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT } });
+        assert.equal(fs.existsSync(path.join(root, 'transaction.fence.json')), true);
+        if (fault === 'backup-dangling') { assert.equal(fs.lstatSync(injectedTarget).isSymbolicLink(), true); assert.equal(fs.readlinkSync(injectedTarget), missing); assert.equal(fs.existsSync(missing), false); }
+        else assert.equal(fs.readFileSync(injectedTarget, 'utf8'), 'foreign bytes after journal preparation');
+        assert.deepEqual(fs.readFileSync(untouched), before, 'core must not partially restore another app target');
+        process.stdout.write(JSON.stringify({ fault, rejected: true, foreignPreserved: true, fenceRetained: true }) + '\n');
+    } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+}
+
+for (const fault of ['backup-dangling', 'app-foreign', 'revert-foreign']) test(`production managed CLI preserves ${fault} injected after complete journal preparation`, { timeout: 240000 }, t => {
+    if (!process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE || !process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE || process.platform !== 'darwin' || process.arch !== 'arm64') {
+        t.skip('set ANTIGRAVITY_MANAGED_APP_SAMPLE to a clean signed .app and ANTIGRAVITY_MANAGED_AGY_SOURCE to its supported official agy'); return;
+    }
+    cp.execFileSync(process.execPath, ['-e', '(' + productionCLIFaultProbe.toString() + ')()'], { encoding: 'utf8', timeout: 220000, maxBuffer: 1024 * 1024,
+        env: { ...process.env, AG_MANAGED_TEST_REPO: path.resolve(__dirname, '..'), AG_MANAGED_TEST_FAULT: fault, ELECTRON_RUN_AS_NODE: '1' } });
+});
+
+function bundledElectronCLIProbe() {
+    const cli = require(process.env.AG_MANAGED_TEST_REPO + '/patch_cli');
+    const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), assert = require('node:assert/strict');
+    assert.ok(process.versions.electron, 'the test must use the actual bundled Electron');
+    assert.equal(process.noAsar, true);
+    const directory = fs.realpathSync(fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'ag-electron-cli-')));
+    const app = path.join(directory, 'Antigravity IDE.app'), installDir = path.join(app, 'Contents', 'Resources', 'app');
+    try {
+        cp.execFileSync('/bin/cp', ['-cRp', process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE, app]);
+        if (process.env.ANTIGRAVITY_MANAGED_SOURCE_BACKUP) {
+            const core = require(process.env.AG_MANAGED_TEST_REPO + '/patch_core');
+            const manifestPath = process.env.ANTIGRAVITY_MANAGED_SOURCE_BACKUP, manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+            const sourceInstall = path.join(process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE, 'Contents', 'Resources', 'app');
+            assert.equal(manifest.ideVersion, core.TARGET_IDE_VERSION); assert.equal(manifest.commit, core.TARGET_COMMIT); assert.equal(manifest.patchVersion, core.PATCH_VERSION);
+            for (const [key, record] of Object.entries(manifest.files)) {
+                if (key === '@active-language-pack') continue;
+                assert.equal(record.target, path.join(sourceInstall, key)); assert.equal(record.backup, `files/${key}`); assert.equal(key.split(/[\\/]/).includes('..'), false);
+                const target = path.join(installDir, key), bytes = fs.readFileSync(path.join(path.dirname(manifestPath), record.backup));
+                assert.equal(require(process.env.AG_MANAGED_TEST_REPO + '/managed_agy').sha(fs.readFileSync(target)), record.patchedSha256);
+                assert.equal(require(process.env.AG_MANAGED_TEST_REPO + '/managed_agy').sha(bytes), record.originalSha256);
+                core.writeAtomic(fs, target, bytes);
+            }
+            require(process.env.AG_MANAGED_TEST_REPO + '/scripts/resign_macos_app').resignMacApp(app);
+        }
+        const userAttribute = 'com.example.t22-user-preserved', userBytes = Buffer.from('temporary fixture attribute').toString('hex');
+        const userTarget = path.join(installDir, 'out/main.js');
+        cp.execFileSync('/usr/bin/xattr', ['-wx', userAttribute, userBytes, userTarget]);
+        const archive = path.join(installDir, 'node_modules.asar'), archiveStat = fs.lstatSync(archive);
+        assert.equal(archiveStat.isFile(), true); assert.equal(archiveStat.isDirectory(), false);
+        const baseline = cli.applicationInventory(app);
+        assert.equal(baseline['Contents/Resources/app/node_modules.asar'].kind, 'file');
+        assert.equal(Object.keys(baseline).some(key => key.startsWith('Contents/Resources/app/node_modules.asar/')), false);
+        const localeDir = path.join(directory, 'locale'); fs.mkdirSync(localeDir);
+        const argvPath = path.join(localeDir, 'argv.json'); fs.writeFileSync(argvPath, '\uFEFF{\n// preserve this comment\n"locale":"en", "other":true, "large":900719925474099312345,\n}\n');
+        const parser = require(path.join(installDir, 'node_modules', 'jsonc-parser'));
+        assert.equal(typeof parser.parseTree, 'function');
+        const options = { installDir, packageDir: process.env.AG_MANAGED_TEST_REPO, homeDir: path.join(directory, 'home'), backupRoot: path.join(directory, 'backups'),
+            languagePacksPath: path.join(directory, 'missing-languagepacks.json'), localeDirs: [localeDir],
+            managedSource: process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE, isProcessRunning: () => false };
+        const clones = [], originalMkdtemp = fs.mkdtempSync;
+        fs.mkdtempSync = (prefix, ...args) => {
+            const created = originalMkdtemp(prefix, ...args);
+            if (String(prefix).includes('ag-managed-app-')) clones.push(created);
+            return created;
+        };
+        try {
+            const installed = cli.runInstallation('install', options); assert.equal(installed.ok, true, installed.reason); assert.equal(installed.changed, true);
+            assert.equal(cli.applicationAttributes(userTarget)[''][userAttribute], userBytes, 'actual atomic app write must preserve user metadata');
+            assert.equal(clones.length, 1); assert.ok(clones.every(dir => !fs.existsSync(dir)), 'signed installation clone must be physically removed');
+            const configured = fs.readFileSync(argvPath, 'utf8'); assert.equal(configured[0], '\uFEFF'); assert.equal(parser.parse(configured.slice(1)).locale, 'zh-cn');
+            assert.equal(parser.parse(configured.slice(1)).other, true); assert.match(configured, /preserve this comment/); assert.match(configured, /900719925474099312345/);
+            const second = cli.runInstallation('install', options); assert.equal(second.ok, true, second.reason); assert.equal(second.changed, false);
+            assert.equal(clones.length, 1, 'idempotent install must avoid another full clone');
+            const reverted = cli.runInstallation('revert', options); assert.equal(reverted.ok, true, reverted.reason);
+            assert.equal(cli.applicationAttributes(userTarget)[''][userAttribute], userBytes, 'actual revert must preserve user metadata');
+            assert.equal(clones.length, 2); assert.ok(clones.every(dir => !fs.existsSync(dir)), 'revert clone must also be physically removed');
+            assert.deepEqual(cli.applicationInventory(app), baseline, 'all physical app files must restore exactly');
+            require(process.env.AG_MANAGED_TEST_REPO + '/scripts/resign_macos_app').verifyMacApp(app);
+            const manager = require(process.env.AG_MANAGED_TEST_REPO + '/managed_agy'), original = fs.readFileSync(userTarget);
+            const quarantine = Buffer.from('0083;temporary-fixture').toString('hex');
+            cp.execFileSync('/usr/bin/xattr', ['-wx', 'com.apple.quarantine', quarantine, userTarget]);
+            const transactionOptions = { ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } };
+            const transaction = manager.beginTransaction({ ...transactionOptions, files: [{ target: userTarget, after: Buffer.concat([original, Buffer.from('\n// temporary rollback fixture\n')]), mode: fs.statSync(userTarget).mode & 0o777 }],
+                metadata: [{ target: userTarget, before: quarantine, after: null }] });
+            manager.publishTransactionFiles(transaction); manager.publishTransactionMetadata(transaction); manager.recoverTransaction(transactionOptions);
+            assert.deepEqual(fs.readFileSync(userTarget), original);
+            const recoveredAttrs = cli.applicationAttributes(userTarget)['']; assert.equal(recoveredAttrs['com.apple.quarantine'], quarantine); assert.equal(recoveredAttrs[userAttribute], userBytes);
+            require(process.env.AG_MANAGED_TEST_REPO + '/scripts/resign_macos_app').verifyMacApp(app);
+            process.stdout.write(JSON.stringify({ electron: process.versions.electron, noAsar: process.noAsar, asarOrdinaryFile: true,
+                physicalJSONCParser: true, install: true, idempotent: true, revert: true, userMetadataPreserved: true, quarantineExactlyRestored: true,
+                provenancePolicy: installed.osMetadata.policy, exactPhysicalInventoryRestored: true, clonesCleaned: clones.length }) + '\n');
+        } finally { fs.mkdtempSync = originalMkdtemp; }
+    } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+}
+
+test('actual bundled Electron uses physical ASAR files for an isolated CLI install, idempotency and exact revert', { timeout: 300000 }, t => {
+    const executable = process.env.ANTIGRAVITY_BUNDLED_ELECTRON;
+    if (!executable || !process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE || !process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE || process.platform !== 'darwin' || process.arch !== 'arm64') {
+        t.skip('set ANTIGRAVITY_BUNDLED_ELECTRON plus the explicit clean app and official agy sample paths'); return;
+    }
+    const result = cp.execFileSync(executable, ['-e', '(' + bundledElectronCLIProbe.toString() + ')()'], { encoding: 'utf8', timeout: 280000, maxBuffer: 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, AG_MANAGED_TEST_REPO: path.resolve(__dirname, '..'), ELECTRON_RUN_AS_NODE: '1' } });
+    const proof = JSON.parse(result.trim().split('\n').at(-1));
+    assert.equal(proof.asarOrdinaryFile, true); assert.equal(proof.clonesCleaned, 2);
+});
+
+test('actual bundled Electron still edits physical JSONC with BOM, comments and exact large-number text', t => {
+    const executable = process.env.ANTIGRAVITY_BUNDLED_ELECTRON, sample = process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE;
+    if (!executable || !sample || process.platform !== 'darwin') { t.skip('explicit bundled Electron and clean app sample required'); return; }
+    const probe = `const cli=require(process.env.AG_MANAGED_TEST_REPO+'/patch_cli');const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');const dir=fs.realpathSync(fs.mkdtempSync(path.join(require('node:os').tmpdir(),'ag-electron-jsonc-')));try{const file=path.join(dir,'argv.json');fs.writeFileSync(file,'\\uFEFF{\\n// keep comment\\n"locale":"en","large":900719925474099312345,"other":true,\\n}\\n');cli.ensureLocaleConfigured(path.join(process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE,'Contents','Resources','app'),[dir]);const raw=fs.readFileSync(file,'utf8');const parser=require(path.join(process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE,'Contents','Resources','app','node_modules','jsonc-parser'));assert.equal(process.noAsar,true);assert.equal(raw[0],'\\uFEFF');assert.equal(parser.parse(raw.slice(1)).locale,'zh-cn');assert.equal(parser.parse(raw.slice(1)).other,true);assert.match(raw,/keep comment/);assert.match(raw,/900719925474099312345/);console.log('physical JSONC updated; BOM, comment and exact large-number text retained')}finally{fs.rmSync(dir,{recursive:true,force:true})}`;
+    cp.execFileSync(executable, ['-e', probe], { encoding: 'utf8', timeout: 30000, stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, AG_MANAGED_TEST_REPO: path.resolve(__dirname, '..'), ELECTRON_RUN_AS_NODE: '1' } });
+});
+
+test('plain Node CLI loading leaves the process ASAR setting unchanged', t => {
+    if (process.versions.electron) { t.skip('plain Node host contract'); return; }
+    cp.execFileSync(process.execPath, ['-e', `const assert=require('node:assert/strict');const before=process.noAsar;require(process.env.AG_MANAGED_TEST_REPO+'/patch_cli');assert.equal(process.noAsar,before)`],
+        { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, AG_MANAGED_TEST_REPO: path.resolve(__dirname, '..') } });
+});
+
+function pinnedArchiveCLIProbe() {
+    const cli = require(process.env.AG_MANAGED_TEST_REPO + '/patch_cli');
+    const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), assert = require('node:assert/strict');
+    const manager = require(process.env.AG_MANAGED_TEST_REPO + '/managed_agy');
+    const directory = fs.realpathSync(fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'ag-transport-cli-')));
+    try {
+        const app = path.join(directory, 'Antigravity IDE.app'); cp.execFileSync('/bin/cp', ['-cRp', process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE, app]);
+        const installDir = path.join(app, 'Contents', 'Resources', 'app');
+        assert.doesNotMatch(fs.readFileSync(path.join(installDir, 'out/main.js'), 'utf8'), /zh-hans-patched/);
+        const options = { installDir, packageDir: process.env.AG_MANAGED_TEST_REPO, homeDir: path.join(directory, 'home'), backupRoot: path.join(directory, 'backups'),
+            languagePacksPath: path.join(directory, 'missing-languagepacks.json'), localeDirs: [],
+            transportSourcePath: process.env.ANTIGRAVITY_MANAGED_TRANSPORT_SOURCE, isProcessRunning: () => false };
+        const installed = cli.runInstallation('update-managed', options); assert.equal(installed.ok, true, installed.reason);
+        const root = manager.managedRoot({ ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } });
+        const pointerPath = path.join(root, 'active.json'), activeBefore = fs.readFileSync(pointerPath), scriptBefore = fs.readFileSync(path.join(installDir, 'out/main.js'));
+        const selected = manager.inspectManaged({ ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } }).active;
+        assert.equal(selected.manifest.originalSha512, manager.MANAGED_PROFILES[0].officialSha512);
+        assert.equal(selected.manifest.cacheSha256, manager.MANAGED_PROFILES[0].cacheSha256);
+        const second = cli.runInstallation('update-managed', options); assert.equal(second.ok, true, second.reason); assert.equal(second.changed, false);
+        const unknown = path.join(directory, 'unknown.tar.gz'); fs.writeFileSync(unknown, 'unrecognized transport');
+        const rejected = cli.runInstallation('update-managed', { ...options, transportSourcePath: unknown });
+        assert.equal(rejected.ok, false); assert.equal(rejected.code, 'transport-identity');
+        assert.deepEqual(fs.readFileSync(pointerPath), activeBefore); assert.deepEqual(fs.readFileSync(path.join(installDir, 'out/main.js')), scriptBefore);
+        require(process.env.AG_MANAGED_TEST_REPO + '/scripts/resign_macos_app').verifyMacApp(app);
+        process.stdout.write(JSON.stringify({ pinnedArchiveUpdate: true, rawAndCacheVerified: true, idempotent: true, unsupportedPreservedActive: true }) + '\n');
+    } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+}
+
+test('explicit pinned official archive completes the isolated production CLI update chain and preserves active on rejection', { timeout: 240000 }, t => {
+    if (!process.env.ANTIGRAVITY_MANAGED_TRANSPORT_SOURCE || !process.env.ANTIGRAVITY_MANAGED_APP_SAMPLE || process.platform !== 'darwin' || process.arch !== 'arm64') {
+        t.skip('explicit pinned transport and clean .app samples required'); return;
+    }
+    cp.execFileSync(process.env.ANTIGRAVITY_BUNDLED_ELECTRON || process.execPath, ['-e', '(' + pinnedArchiveCLIProbe.toString() + ')()'], {
+        encoding: 'utf8', timeout: 220000, maxBuffer: 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, AG_MANAGED_TEST_REPO: path.resolve(__dirname, '..'), ELECTRON_RUN_AS_NODE: '1' } });
+});

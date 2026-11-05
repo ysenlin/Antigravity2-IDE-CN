@@ -143,7 +143,7 @@ function writeRuleSet(packageDir, rules, options = {}) {
 }
 
 function createFixture(t, options = {}) {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-patch-core-'));
+    const root = fs.mkdtempSync(path.join(options.tmpdir || os.tmpdir(), 'ag-patch-core-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
 
     const installDir = path.join(root, 'Antigravity IDE', 'resources', 'app');
@@ -244,6 +244,222 @@ function createFixture(t, options = {}) {
         },
     };
 }
+
+test('managed publication uses frozen candidates and runs the activation hook after durable manifest publication', t => {
+    const f = createFixture(t);
+    const candidates = buildCandidates(f.options);
+    assert.equal(candidates.ok, true);
+    fs.rmSync(path.join(f.packageDir, 'translations', 'rules'), { recursive: true, force: true });
+    let called = 0;
+    const result = applyPatch({ ...f.options, preparedCandidates: candidates, managedRuntime: {},
+        afterManifestWrite({ manifest }) {
+            called++;
+            const manifestFile = path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json');
+            assert.deepEqual(JSON.parse(fs.readFileSync(manifestFile, 'utf8')), manifest);
+            for (const record of Object.values(manifest.files)) assert.equal(digest(fs.readFileSync(record.target)), record.patchedSha256);
+        } });
+    assert.equal(result.ok, true, result.reason);
+    assert.equal(called, 1);
+});
+
+test('managed rollback prechecks every before/after identity and preserves third-party changes without partial restoration', t => {
+    const f = createFixture(t);
+    const candidates = buildCandidates(f.options);
+    const target = path.join(f.installDir, 'out/jetskiAgent/main.js');
+    const result = applyPatch({ ...f.options, preparedCandidates: candidates, managedRuntime: {},
+        verifyWrittenFiles() { fs.writeFileSync(target, 'third-party change'); throw Error('verification failure'); } });
+    assert.equal(result.ok, false);
+    assert.equal(result.partial, true);
+    assert.match(result.reason, /rollback was refused/);
+    assert.equal(fs.readFileSync(target, 'utf8'), 'third-party change');
+    assert.deepEqual(fs.readFileSync(path.join(f.installDir, 'out/main.js')), candidates.files['out/main.js']);
+});
+
+test('managed post-manifest failure restores app bytes and the previous manifest state', t => {
+    const f = createFixture(t);
+    const candidates = buildCandidates(f.options);
+    const result = applyPatch({ ...f.options, preparedCandidates: candidates, managedRuntime: {},
+        afterManifestWrite() { throw Error('activation refused'); } });
+    assert.equal(result.ok, false);
+    assert.equal(result.partial, false);
+    for (const [relative, bytes] of Object.entries(f.original)) assert.equal(fs.readFileSync(path.join(f.installDir, relative), 'utf8'), bytes);
+    assert.equal(fs.existsSync(path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json')), false);
+});
+
+test('journal-owned apply and revert leave the complete write set untouched until full recovery preflight', async t => {
+    const managed = require('../managed_agy');
+    for (const command of ['apply', 'revert']) await t.test(command, t => {
+        const f = createFixture(t, { tmpdir: fs.realpathSync(os.tmpdir()) });
+        if (command === 'revert') assert.equal(applyPatch(f.options).ok, true);
+        const candidates = buildCandidates(f.options);
+        assert.equal(candidates.ok, true);
+        const manifestFile = path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json');
+        const manifestBefore = fs.existsSync(manifestFile) ? fs.readFileSync(manifestFile) : null;
+        let records;
+        if (command === 'apply') {
+            records = Object.entries(candidates.files).map(([relative, after]) => ({ target: path.join(f.installDir, relative), after }));
+            records.push(...Object.entries(candidates.externalFiles).map(([target, after]) => ({ target, after })));
+            const originals = records.map(record => ({ target: path.join(path.dirname(manifestFile),
+                record.target.startsWith(f.installDir + path.sep) ? 'files/' + path.relative(f.installDir, record.target) : 'external/active-language-pack.json'),
+                after: fs.readFileSync(record.target), mode: 0o644 }));
+            records.push(...originals);
+        } else {
+            const manifest = JSON.parse(manifestBefore);
+            records = Object.values(manifest.files).map(record => ({ target: record.target,
+                after: fs.readFileSync(path.join(path.dirname(manifestFile), record.backup)) }));
+        }
+        records.push({ target: manifestFile, after: manifestBefore });
+        const extra = path.join(path.dirname(f.backupRoot), 'signature-extra');
+        fs.writeFileSync(extra, 'signature-before');
+        records.push({ target: extra, after: Buffer.from('signature-after') });
+        const options = { ...f.options, root: path.join(path.dirname(f.backupRoot), 'managed'),
+            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT, platform: 'darwin', arch: 'arm64' } };
+        const transaction = managed.beginTransaction({ ...options, files: records });
+        const failed = (command === 'apply' ? applyPatch : revertPatch)({ ...f.options, managedRuntime: {},
+            preparedCandidates: candidates, deferManagedRollback: true, verifyWrittenFiles() {
+                managed.publishTransactionFiles(transaction, [extra]);
+                fs.writeFileSync(extra, 'foreign-signature');
+                throw Error('injected final verification failure');
+            } });
+        assert.equal(failed.ok, false);
+        assert.equal(failed.partial, true);
+        assert.equal(failed.rollbackDeferred, true);
+        const snapshot = () => records.map(record => fs.existsSync(record.target) ? fs.readFileSync(record.target) : null);
+        const afterFailure = snapshot();
+        for (const record of records.filter(record => record.target !== extra)) {
+            const actual = fs.existsSync(record.target) ? fs.readFileSync(record.target) : null;
+            assert.deepEqual(actual, record.after, 'core must retain every after-image for full journal preflight: ' + record.target);
+        }
+        assert.throws(() => managed.recoverTransaction(options), error => error.code === 'recovery-conflict');
+        assert.deepEqual(snapshot(), afterFailure, 'unknown signature metadata blocks recovery before any core or manifest restoration');
+        assert.equal(fs.readFileSync(extra, 'utf8'), 'foreign-signature');
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);
+        fs.writeFileSync(extra, 'signature-after');
+        assert.equal(managed.recoverTransaction(options).state, 'restored');
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+        assert.equal(fs.readFileSync(extra, 'utf8'), 'signature-before');
+    });
+});
+
+test('journal-owned post-manifest failure retains the published manifest and app bytes', t => {
+    const f = createFixture(t);
+    const candidates = buildCandidates(f.options);
+    let publishedManifest;
+    const result = applyPatch({ ...f.options, preparedCandidates: candidates, managedRuntime: {}, deferManagedRollback: true,
+        afterManifestWrite({ manifest }) { publishedManifest = manifest; throw Error('outer transaction must recover'); } });
+    assert.equal(result.rollbackDeferred, true);
+    assert.equal(result.partial, true);
+    const manifestFile = path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json');
+    assert.deepEqual(JSON.parse(fs.readFileSync(manifestFile)), publishedManifest);
+    for (const [relative, bytes] of Object.entries(candidates.files)) assert.deepEqual(fs.readFileSync(path.join(f.installDir, relative)), bytes);
+});
+
+test('production core publication guards every journal target immediately before replacement', async t => {
+    const managed = require('../managed_agy');
+    const { coreBackupPlan } = require('../patch_cli');
+    for (const scenario of ['apply-valid', 'backup-dangling', 'backup-regular', 'app-regular', 'app-during-temp',
+        'manifest-regular', 'revert-regular', 'revert-dangling']) await t.test(scenario, t => {
+        const f = createFixture(t, { tmpdir: fs.realpathSync(os.tmpdir()) });
+        const revert = scenario.startsWith('revert-');
+        if (revert) assert.equal(applyPatch(f.options).ok, true);
+        const candidates = buildCandidates(f.options);
+        const plan = coreBackupPlan(f.options, candidates);
+        const records = revert ? Object.values(JSON.parse(fs.readFileSync(plan.manifestPath)).files).map(record => ({
+            target: record.target, after: fs.readFileSync(path.join(path.dirname(plan.manifestPath), record.backup)),
+        })) : [...Object.entries(candidates.files).map(([relative, after]) => ({ target: path.join(f.installDir, relative), after })),
+            ...Object.entries(candidates.externalFiles).map(([target, after]) => ({ target, after })), ...plan.files];
+        if (revert) records.push({ target: plan.manifestPath, after: fs.readFileSync(plan.manifestPath) });
+        const options = { ...f.options, root: path.join(path.dirname(f.backupRoot), 'managed'),
+            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT, platform: 'darwin', arch: 'arm64' } };
+        const transaction = managed.beginTransaction({ ...options, files: records });
+        const backup = plan.files.find(record => record.target !== plan.manifestPath)?.target;
+        const target = scenario.startsWith('backup-') ? backup : scenario === 'manifest-regular' ? plan.manifestPath : path.join(f.installDir, 'out/main.js');
+        const missing = path.join(path.dirname(f.backupRoot), 'foreign-future-target');
+        let injected = false;
+        const inject = () => {
+            fs.mkdirSync(path.dirname(target), { recursive: true });
+            if (scenario.endsWith('-dangling')) {
+                if (fs.existsSync(target)) fs.unlinkSync(target);
+                fs.symlinkSync(missing, target);
+            } else fs.writeFileSync(target, 'foreign file');
+            injected = true;
+        };
+        const guarded = [];
+        const fsAdapter = scenario === 'app-during-temp' ? { ...fs, writeFileSync(file, ...args) {
+            const result = fs.writeFileSync(file, ...args);
+            if (!injected && file.startsWith(target + '.ag-patch-')) inject();
+            return result;
+        } } : fs;
+        const result = (revert ? revertPatch : applyPatch)({ ...f.options, fs: fsAdapter, managedRuntime: {},
+            preparedCandidates: candidates, deferManagedRollback: true,
+            beforeAtomicReplace(file, content) { guarded.push(file); managed.assertTransactionWrite(transaction, file, content); },
+            beforeWrite() { if (scenario.startsWith('backup-')) inject(); },
+            onProgress(event) {
+                if (!injected && (scenario === 'app-regular' && event.stage === 'write' && event.message.startsWith('正在安全写入') ||
+                    revert && event.stage === 'restore' && event.file === 'out/main.js')) inject();
+            },
+            verifyWrittenFiles() { if (scenario === 'manifest-regular') inject(); },
+        });
+        if (scenario === 'apply-valid') {
+            assert.equal(result.ok, true, result.reason);
+            assert.ok(guarded.includes(plan.manifestPath));
+            assert.ok(guarded.includes(backup));
+            assert.ok(guarded.includes(path.join(f.installDir, 'out/main.js')));
+            managed.activateTransaction(transaction); managed.finishTransaction(transaction);
+            return;
+        }
+        assert.equal(injected, true);
+        assert.equal(result.ok, false, result.reason);
+        assert.equal(result.rollbackDeferred, true);
+        assert.ok(guarded.includes(target), 'production core must use the journal guard at the affected target');
+        const snapshot = () => records.map(record => {
+            try { return fs.lstatSync(record.target).isSymbolicLink() ? { link: fs.readlinkSync(record.target) } : fs.readFileSync(record.target); }
+            catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+        });
+        const preserved = snapshot();
+        if (scenario.endsWith('-dangling')) {
+            assert.equal(fs.lstatSync(target).isSymbolicLink(), true);
+            assert.equal(fs.readlinkSync(target), missing);
+            assert.equal(fs.existsSync(missing), false);
+        } else assert.equal(fs.readFileSync(target, 'utf8'), 'foreign file');
+        assert.equal(fs.readdirSync(path.dirname(target)).filter(file => file.startsWith(path.basename(target) + '.ag-patch-')).length, 0);
+        assert.throws(() => managed.activateTransaction(transaction));
+        assert.throws(() => managed.recoverTransaction(options));
+        assert.deepEqual(snapshot(), preserved, 'failed full preflight must preserve unknowns and the complete file set');
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);
+    });
+});
+
+test('macOS atomic publication retains unrelated extended attributes and executable mode', t => {
+    if (process.platform !== 'darwin') return t.skip('macOS extended attributes');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-atomic-xattr-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const file = path.join(root, 'script.js');
+    fs.writeFileSync(file, 'original', { mode: 0o755 });
+    execFileSync('/usr/bin/xattr', ['-w', 'com.antigravity.test-preserved', 'fixture metadata', file]);
+    require('../patch_core').writeAtomic(fs, file, Buffer.from('candidate'));
+    assert.equal(fs.readFileSync(file, 'utf8'), 'candidate');
+    assert.equal(execFileSync('/usr/bin/xattr', ['-p', 'com.antigravity.test-preserved', file], { encoding: 'utf8' }).trim(), 'fixture metadata');
+    assert.equal(fs.statSync(file).mode & 0o777, 0o755);
+});
+
+test('Windows atomic publication flushes a writable file handle without opening a directory', t => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-atomic-win-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const target = path.join(root, 'file.js');
+    const opens = [];
+    const adapter = { ...fs, openSync(file, flags) {
+        assert.equal(file === root, false, 'Windows directory handles must not be opened for fsync');
+        opens.push(flags); return fs.openSync(file, flags);
+    } };
+    const write = require('node:vm').runInNewContext('(' + require('../patch_core').writeAtomic.toString() + ')', {
+        path, crypto, process: { platform: 'win32', pid: process.pid }, defaultFs: adapter,
+        childProcess: { execFileSync() { throw Error('macOS copy must not run'); } },
+    });
+    write(adapter, target, Buffer.from('candidate'));
+    assert.equal(fs.readFileSync(target, 'utf8'), 'candidate');
+    assert.deepEqual(opens, ['r+']);
+});
 
 test('inspectInstallation rejects any version or commit outside the 2.6.0 target', (t) => {
     for (const [ideVersion, commit] of [['2.5.5', TARGET_COMMIT], ['2.6.0', 'wrong']]) {
@@ -1371,9 +1587,10 @@ test('applyPatch and revertPatch report progress and CLI outputs detailed stage 
 test('native bundle paths match loader paths and the hub source has an explicit HTTP sample path', () => {
     const { BUNDLE_PATHS } = require('../patch_core');
     const { MODULE_PATHS } = require('../rules_loader');
-    const { agy_hub_web, ...nativePaths } = MODULE_PATHS;
+    const { agy_hub_web, agy_hub_web_macos150, ...nativePaths } = MODULE_PATHS;
     assert.deepEqual(BUNDLE_PATHS, nativePaths);
     assert.equal(agy_hub_web, 'agy_hub_web/main.js');
+    assert.equal(agy_hub_web_macos150, 'agy_hub_web_macos150/main.js');
 });
 
 test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign Antigravity product directory', (t) => {

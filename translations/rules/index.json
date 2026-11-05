@@ -50,5 +50,23 @@
     "agy_hub_web/12-task-execution-git-tools.json",
     "agy_hub_web/13-context-menus-cards-dialogs.json",
     "agy_hub_web/14-marketplace-descriptions.json"
+  ],
+  "agy_hub_web_macos150": [
+    "agy_hub_web_macos150/00-navigation-display.json",
+    "agy_hub_web_macos150/01-settings-core.json",
+    "agy_hub_web_macos150/02-account-models-notifications.json",
+    "agy_hub_web_macos150/03-permissions-projects.json",
+    "agy_hub_web_macos150/04-agent-core.json",
+    "agy_hub_web_macos150/05-model-usage.json",
+    "agy_hub_web_macos150/06-search-entry.json",
+    "agy_hub_web_macos150/07-worktree-labels.json",
+    "agy_hub_web_macos150/08-screenshot-followup.json",
+    "agy_hub_web_macos150/09-feedback.json",
+    "agy_hub_web_macos150/10-permissions-settings-drilldown.json",
+    "agy_hub_web_macos150/11-customizations.json",
+    "agy_hub_web_macos150/12-task-execution-git-tools.json",
+    "agy_hub_web_macos150/13-context-menus-cards-dialogs.json",
+    "agy_hub_web_macos150/14-marketplace-descriptions.json",
+    "agy_hub_web_macos150/15-new-components.json"
   ]
 }

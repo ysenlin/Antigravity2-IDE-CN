@@ -1,6 +1,6 @@
 # 当前架构事实
 
-> 更新日期：2026-11-03。本文记录当前仓库与已观察的运行架构。
+> 更新日期：2026-11-05。本文记录当前仓库与已观察的运行架构。
 
 ## 交付形态
 
@@ -17,7 +17,7 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 声明 `out_main`、`jetski_main`、`workbench`、`antigravity_extension` 与 `agy_vscode_extension` 五个安装内 bundle 模块，以及 `agy_hub_web` HTTP 前端模块的有序分片。`patch_core.js` 保持最长精确字面量单次替换。
+- `rules/index.json` 声明 `out_main`、`jetski_main`、`workbench`、`antigravity_extension` 与 `agy_vscode_extension` 五个安装内 bundle 模块，以及 Windows 1.4.12 的 `agy_hub_web`、macOS 1.5.0 的 `agy_hub_web_macos150` HTTP 前端模块。`patch_core.js` 保持最长精确字面量单次替换；HTTP 运行时按平台同时选择对应原文哈希与规则。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。
@@ -46,6 +46,28 @@ Windows/macOS 包装入口 ────────┘
 - [T11 真机验收](../tasks/2026-11-02/task_20261102_T11_live-ui.md)对应 739 条 Hub 规则。Windows 窗口逐项核对 17 个官方和 50 个合作方插件说明、9 个斜杠命令、2 项内置技能和历史卡片；详情页抽查了两项。
 - [T12 十三图](../tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)采用生产加载器交付的 HTTP 候选和受控组件回调。789 条规则消费 803 处，SHA-256 为 `2c13faaf9895ae4a2251666212754ad6849bdb60c466de2e753c1a0479882000`。包括 MCP 删除/认证的动作分离、动态模型名、插件标识和复制路径。
 - [T13 源码与签名门禁](../tasks/2026-11-03/task_20261103_T13_prepare-source-tag.md)区分 Hub 身份哈希、交付哈希、原生匹配器的遮蔽诊断与外部程序签名。正式标签以这份记录的放行条件为准。
+
+## macOS 1.5.0 本地验证
+
+- [T21 macOS 本机验证](../tasks/2026-11-04/task_20261104_T21_macos-agy150-live.md)：实际内置扩展从 `.gemini/bin/agy` 启动 1.5.0；lsof/ps 已核对监听进程至 Plugin Helper、IDE 主进程的归属。实际 HTTP 原文 SHA-256 为 `b883ffb65dfb79ceef6a1dc07a5d4cbc4ffefb9d4f557a75238883708071dd9f`。
+- 新模块 16 片 / 864 条规则，完整消费与语法通过；平台候选 SHA-256 为 `361cb5c6e0b24863bd6ad0e9f7ff63b1b1ea3e97cad38c6cbccad03e467917c7`。2026-11-05 从实际 IDE DevTools Network 取得新临时地址并在有效期内 GET：HTTP 200 / 11,505,276 bytes / 相同 SHA-256，完整 classic JS 解析通过；重开后的通用设置与中文问候在真实窗口复核正常。
+- macOS 官方原件的 Developer ID 校验使用 `codesign -R '=…'`，本地等长提示词候选采用 ad-hoc 签名并固定其字节身份。真实安装及重复安装通过，14 项 manifest/current/backup 与严格签名一致；完整 CLI 隔离副本精确恢复与签名故障回滚通过。未进行真实应用恢复、业务消息发送或 Git 发布。
+- 新版设备权限片段、远程端口错误模板、自动化高级 CEL 参考/校验文案为已记录 P2 覆盖遗留；原生三模块静态重叠保持可见，未通过放宽审计制造绿色。
+- 上述 T21 证明固定版本。T22 将 macOS arm64 的启动获取链替换为受管快路径，详见下节；Windows 保留原有链路。
+
+## macOS 受管 agy 与切换事务
+
+- `managed_agy_profiles.js` 分开保存官方传输归档与 raw binary 身份，以及允许的运行副本、前端原文、规则和中文缓存摘要。官方 macOS 1.5.0 资产为 tar.gz，归档摘要不能与 raw agy 摘要混用，也不能进入运行 binary 接受集。显式更新先核归档，再用系统 tar 确认固定唯一普通入口 `antigravity` 并有界输出；随后 raw 双摘要、Google 签名及原 ZIP/cache 门禁保持。`managed_agy.js` 从已支持官方原件或严格验证的旧备份建立 generation，受限 ZIP 解析只读取唯一 `main.js`，调用 `hub_loader.js` 的同一生产编译器生成缓存。manifest 只能选择支持身份，不能自行扩展信任。
+- 存储按真实安装路径、IDE version/commit、平台和架构隔离，代目录包含官方原件、实际运行 `agy`、中文 `main.js` 和绑定清单。active 只含 generation ID；旧代和事务历史保留，不自动清理。旧外部标题备份只读导入，官方共享槽不写入。
+- `managed_runtime.js` 的自包含 reader 同时嵌入 `out/main.js` 和 `extensions/agy/vscode/extension.js`。运行宿主、IDE 产品身份、active、清单、路径和权限须匹配；冷进程异步完整校验运行 binary/cache，同进程按含 ctime/inode 的指纹复用，仍检查 pointer/fence。持久 stat 不能代替内容信任。
+- 扩展 acquire 直接返回受管路径，不调用官方 Gc updater；recovery 旁路也重验，diagnostics 报告最后选择路径。官方 `Ub()`/共享槽和 IDE 官方更新配置保留。READY 后一次可取消平台清单查询，跨启动/窗口状态限频六小时；不下载、不切换、不写共享程序。提示按明确的 raw/transport 身份区分，未知身份记录 `available_unsupported`；缓存绑定策略/catalog 和 generation，旧误报缓存或绑定变化会失效一次，损坏状态仍明确报错而不影响本地启动。提示 lease 的陈旧并发回收存在最坏重复一次只读查询的窄竞态，不承担安装锁或安全门禁职责。
+- Hub 直接提供已验证缓存，不 fetch 原脚本、不实时翻译。随机路由、30 秒有效期、no-store、监听 PID/启动身份/可执行路径与祖先链核验保持；每次请求仍复核 owner。macOS helper 名称和可执行路径精确约束，拒绝名称前缀冒充。
+- CLI 提供 `--update-managed [--managed-source PATH]`、`--rollback-managed ID`、`--recover-managed`。默认重装复用合法 active，未知共享版本不会使可用受管版本失效；下载/激活只接受支持目录中的版本。标题转换/签名为可选组件，失败可退至已验证官方运行副本并报告；内容/身份/缓存错误仍阻断。
+- 切换先准备完整临时 app 并签名、严格验签，冻结候选和完整差异，再持久记录 before/after、权限及 quarantine 差异。真实端原子发布已验签字节，不再 codesign；core 清单、文件和签名验证成功后提交 active，明确 committed 状态与 fence 最后收口。恢复先检查全写集，仅接受 before/after 内容，第三方变化拒绝覆盖。首次旧 runtime 不识 fence，故发布和提交前重查进程，安装期间必须保持 IDE 关闭。
+- macOS 入口使用 IDE 自带 Electron 的 Node 模式。`patch_cli.js` 在首个 require 前仅对该 CLI 进程设置 `process.noAsar = true`，保证完整 app 盘点、发布与清理访问物理 `.asar` 文件；GUI 运行时保持默认行为。真实入口另有隔离 app 安装/幂等/恢复、clone 清理和物理 JSONC 编辑回归，普通 Node 样本不能替代此证据。
+- 本机真实来源复制时，`com.apple.provenance` 会被系统重新赋值，尝试写回成功返回但读回不恢复。仅此精确键从候选等价和回滚字节等价中排除，诊断只存存在性、长度、摘要和计数，不直接写删或伪造它，也不宣称与安全无关。写入前真实来源两次检查仍比较全部原始属性；其他用户/未知属性严格保护，quarantine 仍精确恢复。该边界以真实来源临时 app、实际 Electron、用户属性跨原子写保留和系统严格验签独立验证。
+- 旧 IDE 原始备份不改写；活动 manifest 更新前的原字节保存于事务 before，旧外部标题 manifest 保持不变。恢复英文移除 active、保留历史，不覆盖官方后来更新的共享 agy。未知未来 IDE 壳升级需重新适配，本机制不承诺任意新版本自动兼容。
+- [T22 任务与证据](../tasks/2026-11-05/task_20261105_T22_managed-agy.md)记录完整离线、临时 app、真实安装/UI、审查的独立状态；不能用源码或临时演练替代真实 UI。
 
 ## 安全边界
 

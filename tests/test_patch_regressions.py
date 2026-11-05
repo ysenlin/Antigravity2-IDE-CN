@@ -10,6 +10,12 @@ SAMPLE_DIR_VALUE = os.environ.get("ANTIGRAVITY_SAMPLE_DIR") or os.environ.get(
     "ANTIGRAVITY_252_SAMPLE_DIR"
 )
 INSTALL_APP = Path(SAMPLE_DIR_VALUE).resolve() if SAMPLE_DIR_VALUE else None
+MACOS150_SAMPLE_VALUE = os.environ.get("ANTIGRAVITY_MACOS150_SAMPLE")
+MACOS150_MODULE = "agy_hub_web_macos150"
+MACOS150_SAMPLE_REL = Path(MACOS150_MODULE) / "main.js"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RULES_ROOT = PROJECT_ROOT / "translations" / "rules"
+RULES_INDEX_PATH = RULES_ROOT / "index.json"
 BUNDLE_RELS = {
     "out_main": Path("out/main.js"),
     "jetski_main": Path("out/jetskiAgent/main.js"),
@@ -21,21 +27,10 @@ RULE_SAMPLE_RELS = {
     **BUNDLE_RELS,
     # Sample-only path; this HTTP source is not an installed file candidate.
     "agy_hub_web": Path("agy_hub_web/main.js"),
+    # Optional HTTP source for the separately versioned macOS 1.5.0 frontend.
+    MACOS150_MODULE: MACOS150_SAMPLE_REL,
 }
 CORE_BUNDLES = ("out_main", "jetski_main", "workbench")
-BUNDLES = (
-    {name: INSTALL_APP / rel for name, rel in BUNDLE_RELS.items()}
-    if INSTALL_APP
-    else {}
-)
-RULE_SAMPLES = (
-    {name: INSTALL_APP / rel for name, rel in RULE_SAMPLE_RELS.items()}
-    if INSTALL_APP
-    else {}
-)
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RULES_ROOT = PROJECT_ROOT / "translations" / "rules"
-RULES_INDEX_PATH = RULES_ROOT / "index.json"
 EXTENSION_TRANSLATIONS = Path("translations/extensions/google.google-antigravity.i18n.json")
 ANTIGRAVITY_MANIFEST = (
     INSTALL_APP / "extensions/agy/package.json" if INSTALL_APP else None
@@ -57,6 +52,30 @@ def load_rules():
         ]
         for module, shard_paths in index.items()
     }
+
+
+BUNDLES = (
+    {name: INSTALL_APP / rel for name, rel in BUNDLE_RELS.items()}
+    if INSTALL_APP
+    else {}
+)
+RULE_SAMPLES = (
+    {
+        name: INSTALL_APP / rel
+        for name, rel in RULE_SAMPLE_RELS.items()
+        if name != MACOS150_MODULE
+    }
+    if INSTALL_APP
+    else {}
+)
+RULE_INDEX_MODULES = set(load_rule_index())
+if INSTALL_APP and MACOS150_MODULE in RULE_INDEX_MODULES:
+    if MACOS150_SAMPLE_VALUE:
+        RULE_SAMPLES[MACOS150_MODULE] = Path(MACOS150_SAMPLE_VALUE).resolve()
+    else:
+        macos150_sample = INSTALL_APP / MACOS150_SAMPLE_REL
+        if macos150_sample.is_file():
+            RULE_SAMPLES[MACOS150_MODULE] = macos150_sample
 
 
 def flatten_translation(document):
@@ -100,7 +119,9 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
 
     def test_index_reassembles_ordered_shards_without_legacy_aggregate(self):
         index = load_rule_index()
-        self.assertEqual(set(index), set(RULE_SAMPLE_RELS))
+        optional_modules = {MACOS150_MODULE}
+        self.assertEqual(set(index) - optional_modules, set(RULE_SAMPLE_RELS) - optional_modules)
+        self.assertLessEqual(set(index), set(RULE_SAMPLE_RELS))
         self.assertFalse((PROJECT_ROOT / "translations" / "patch_rules.json").exists())
         for module, shard_paths in index.items():
             self.assertTrue(shard_paths, module)
@@ -387,18 +408,73 @@ for (const [relative, content] of Object.entries(result.files)) {
                 "智能体遇到内部错误。",
             ], module)
 
-    def test_all_rules_are_unique_exact_252_sources(self):
-        self.assertEqual(set(self.rules), set(RULE_SAMPLES))
+    def test_all_rules_are_unique_exact_sources_for_sample_line_endings(self):
+        optional_modules = {MACOS150_MODULE}
+        self.assertEqual(
+            set(self.rules) - optional_modules,
+            set(RULE_SAMPLES) - optional_modules,
+        )
+        self.assertLessEqual(set(RULE_SAMPLES), set(self.rules))
+        self.assertLessEqual(set(self.rules) - set(RULE_SAMPLES), optional_modules)
         banned_bare_sources = {
             '"On"', '"Off"', '"Edit"', '"Agent"', '"Tab"', '"Manage"', '"Start"'
         }
+        normalize_script = r"""
+const fs = require('node:fs');
+const { normalizeExactRules } = require('./patch_core');
+const input = JSON.parse(fs.readFileSync(0, 'utf8'));
+const output = Object.fromEntries(Object.entries(input.rules).map(([module, pairs]) =>
+    [module, normalizeExactRules(input.samples[module], pairs)]));
+process.stdout.write(JSON.stringify(output));
+"""
+        sample_rules = {module: self.rules[module] for module in self.raw}
+        sample_endings = {
+            module: "\r\n" if "\r\n" in content else "\n"
+            for module, content in self.raw.items()
+        }
+        normalized = subprocess.run(
+            ["node", "-e", normalize_script],
+            input=json.dumps({"rules": sample_rules, "samples": sample_endings}),
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        normalized_rules = json.loads(normalized.stdout)
         for module, pairs in self.rules.items():
             sources = [source for source, _ in pairs]
             self.assertEqual(len(sources), len(set(sources)), module)
             self.assertFalse(banned_bare_sources.intersection(sources), module)
             for source, target in pairs:
-                self.assertIn(source, self.raw[module], f"{module}: {source[:120]}")
                 self.assertNotEqual(source, target)
+            if module in normalized_rules:
+                for source, _ in normalized_rules[module]:
+                    self.assertIn(source, self.raw[module], f"{module}: {source[:120]}")
+
+    def test_runtime_rule_normalizer_adapts_lf_and_crlf_pairs_exactly(self):
+        script = r"""
+const { normalizeExactRules } = require('./patch_core');
+const crlfRule = [['first\r\nsecond', 'target\r\ntext']];
+const lfRule = [['first\nsecond', 'target\ntext']];
+process.stdout.write(JSON.stringify([
+    normalizeExactRules('first\nsecond', crlfRule),
+    normalizeExactRules('first\r\nsecond', lfRule),
+]));
+"""
+        result = subprocess.run(
+            ["node", "-e", script],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(
+            json.loads(result.stdout),
+            [
+                [["first\nsecond", "target\ntext"]],
+                [["first\r\nsecond", "target\r\ntext"]],
+            ],
+        )
 
     def test_audited_quick_settings_and_mcp_shell_are_covered(self):
         targets = "\n".join(target for _, target in self.rules["workbench"])
@@ -1400,8 +1476,21 @@ console.log('MCP runtime payload contracts passed');
             patched = self.production_candidates()[module]
             if module == "out_main":
                 # The bootstrap embeds untranslated Hub search keys as JSON data.
-                _, seam, patched = patched.partition(", zhHubCreateRequire(import.meta.url));\n")
+                bootstrap_end = ", zhHubRequire);\n"
+                self.assertEqual(patched.count(bootstrap_end), 1, "unique Hub bootstrap boundary")
+                bootstrap, seam, patched = patched.partition(bootstrap_end)
                 self.assertTrue(seam, "expected native bundle after the Hub bootstrap")
+                self.assertTrue(bootstrap.startswith(
+                    f'{PATCH_MARKER}\nimport {{ createRequire as zhHubCreateRequire }} from "node:module";\n'
+                    'const zhHubRequire = zhHubCreateRequire(import.meta.url);\n'
+                    'const zhHubRuntime = (function createHubLoader('
+                ), "expected complete ESM Hub bootstrap before the native bundle")
+                native_header = self.raw[module].partition("*/")[0] + "*/"
+                self.assertTrue(patched.startswith(native_header), "bootstrap boundary must retain the native source start")
+                self.assertEqual(patched.count(
+                    'E.path.endsWith(".svg")&&!s.has(E.scheme)?g({cancel:!l(m)}):zhHubRuntime.redirect(m,g)}),'
+                    '$P.defaultSession.webRequest.onHeadersReceived'
+                ), 1, "native request safety seam must remain intact after the bootstrap")
             for residual in (
                 'Background Process${',
                 '"Files":this.type===1?"Directories":"Code Context Items"',

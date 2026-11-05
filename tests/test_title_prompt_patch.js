@@ -13,6 +13,7 @@ const core = require('../patch_core');
 const SOURCE = path.resolve(__dirname, '../external_agy_transaction.js');
 const OFFICIAL = '6f44299b3b2f8ddb349f1e21bf07962c602a117adb62d7e81a4b041ede2067ec77ed26059f8636cb94295bfc9dd9f8ca9bf9ca4f4b4159ee6171a17a082c4082';
 const SIGNER = '607A3EDAA64933E94422FC8F0C80388E0590986C';
+const MAC_REQUIREMENT = 'anchor apple generic and certificate leaf[subject.O] = "Google LLC" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists';
 const binding = { ideVersion: '2.6.0', commit: core.TARGET_COMMIT, patchVersion: core.PATCH_VERSION };
 const sha = bytes => crypto.createHash('sha512').update(bytes).digest('hex');
 
@@ -50,6 +51,17 @@ function loadTransaction(fixture, { live = false, platform = 'win32', fsApi = fs
         if (platform === 'darwin') {
             if (executable === '/bin/ps') return { status: 0, stdout: '1 /sbin/launchd\n', stderr: '' };
             if (args.includes('--sign')) { fs.writeFileSync(args.at(-1), fixture.macCandidate); return { status: 0, stdout: '', stderr: '' }; }
+            if (args.includes('--verify')) {
+                const original = fs.readFileSync(args.at(-1)).equals(fixture.original);
+                const requirementIndex = args.indexOf('-R');
+                const requirement = requirementIndex < 0 ? undefined : args[requirementIndex + 1];
+                if (original && requirement !== `=${MAC_REQUIREMENT}`) {
+                    return { status: 1, stdout: '', stderr: 'original Developer ID requirement missing or invalid' };
+                }
+                if (!original && requirementIndex >= 0) {
+                    return { status: 1, stdout: '', stderr: 'candidate must not use original Developer ID requirement' };
+                }
+            }
             return { status: fixture.badSignature ? 1 : 0, stdout: '', stderr: args.includes('--display') ? 'Signature=adhoc\n' : '' };
         }
         if (args.at(-1).includes('Get-CimInstance')) return fixture.processError
@@ -71,7 +83,7 @@ function loadTransaction(fixture, { live = false, platform = 'win32', fsApi = fs
 }
 
 function fixture(t, { original = syntheticPE(), platform = 'win32', live = false, fsApi } = {}) {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-title-test-'));
+    const root = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'ag-title-test-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const home = path.join(root, '用户 空格'), target = path.join(home, '.gemini', 'bin', platform === 'win32' ? 'agy.exe' : 'agy');
     fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, original);
@@ -376,7 +388,11 @@ test('rollback rechecks ownership under the lock and cannot undo a later success
 test('macOS local signing requires strict Developer ID original verification and a fixed accepted candidate SHA', t => {
     const f = fixture(t, { platform: 'darwin' }), { result } = install(f);
     assert.equal(result.signatureStatus, 'Valid'); assert.deepEqual(fs.readFileSync(f.target), f.macCandidate);
-    assert.ok(f.calls.some(c => c.executable === '/usr/bin/codesign' && c.args.includes('--strict') && c.args.includes('-R')));
+    const originalVerification = f.calls.find(c => c.executable === '/usr/bin/codesign' && c.args.includes('--verify') && c.args.includes('-R'));
+    assert.ok(originalVerification, 'official agy verification must use the Developer ID requirement');
+    const requirementIndex = originalVerification.args.indexOf('-R');
+    assert.equal(originalVerification.args[requirementIndex + 1], `=${MAC_REQUIREMENT}`);
+    assert.ok(originalVerification.args.includes('--strict'));
     assert.ok(f.calls.some(c => c.executable === '/usr/bin/codesign' && c.args.includes('--sign') && c.args.includes('--timestamp=none')));
     const revert = f.api.prepareExternalTitlePromptTransaction({ ...f.options, action: 'revert' });
     assert.equal(revert.ok, true, revert.reason); assert.equal(f.api.executeTitlePromptTransaction(revert.plan).ok, true);
@@ -389,6 +405,42 @@ test('macOS strict local signing cannot register an unknown new candidate SHA', 
     const result = f.api.prepareExternalTitlePromptTransaction(f.options);
     assert.equal(result.ok, false); assert.equal(result.code, 'candidate-identity-invalid');
     assert.deepEqual(fs.readFileSync(f.target), f.original); assert.equal(fs.existsSync(f.options.backupRoot), false); noStage(f);
+});
+
+test('macOS resolves the IDE .gemini target and preserves an unrelated .local binary', t => {
+    const f = fixture(t, { platform: 'darwin' });
+    const unrelated = path.join(f.home, '.local', 'bin', 'agy');
+    fs.mkdirSync(path.dirname(unrelated), { recursive: true });
+    fs.writeFileSync(unrelated, 'unrelated CLI installation');
+    install(f);
+    assert.deepEqual(fs.readFileSync(f.target), f.macCandidate);
+    assert.equal(fs.readFileSync(unrelated, 'utf8'), 'unrelated CLI installation');
+    noStage(f);
+});
+
+test('macOS real original uses system signing, is idempotent and restores exact Developer ID bytes', {
+    skip: process.platform !== 'darwin' || !process.env.AGY_TITLE_SAMPLE,
+}, t => {
+    const source = fs.readFileSync(process.env.AGY_TITLE_SAMPLE);
+    const inspection = prompts.inspectTitlePromptBytes(source);
+    assert.equal(inspection.ok, true);
+    assert.equal(inspection.isPatched, false, 'provide the signed original, not a reconstructed executable');
+    const f = fixture(t, { original: source, live: true, platform: 'darwin' });
+    fs.chmodSync(f.target, 0o755);
+    const { result } = install(f);
+    assert.equal(result.signatureStatus, 'Valid');
+    assert.ok(core.HUB_IDENTITY.expectedAgySha512.darwin.includes(sha(fs.readFileSync(f.target))));
+    assert.equal(prompts.inspectTitlePromptBytes(fs.readFileSync(f.target)).isFullyPatched, true);
+    const second = f.api.prepareExternalTitlePromptTransaction(f.options);
+    assert.equal(second.ok, true, second.reason);
+    assert.equal(second.alreadyPatched, true);
+    const revert = f.api.prepareExternalTitlePromptTransaction({ ...f.options, action: 'revert' });
+    assert.equal(revert.ok, true, revert.reason);
+    assert.equal(f.api.executeTitlePromptTransaction(revert.plan).ok, true);
+    assert.deepEqual(fs.readFileSync(f.target), source);
+    cp.execFileSync('/usr/bin/codesign', ['--verify', '--strict', '-R', `=${MAC_REQUIREMENT}`, f.target]);
+    assert.deepEqual(fs.readFileSync(process.env.AGY_TITLE_SAMPLE), source);
+    noStage(f);
 });
 
 test('Windows real sample copy proves Authenticode degradation and exact signed restore', { skip: process.platform !== 'win32' || !process.env.AGY_TITLE_SAMPLE }, t => {

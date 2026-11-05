@@ -58,7 +58,7 @@ $s=Get-AuthenticodeSignature -LiteralPath $env:AGY_TRANSACTION_TARGET
         return { ...result, certificateSha256: certificateDigest(fs.readFileSync(target)) };
     }
     const args = ['--verify', '--strict', '--verbose=2'];
-    if (original) args.push('-R', MAC_REQUIREMENT);
+    if (original) args.push('-R', '=' + MAC_REQUIREMENT);
     const checked = cp.spawnSync('/usr/bin/codesign', [...args, target], { encoding: 'utf8', timeout: 30000 });
     if (checked.error || checked.status !== 0) refuse('signature-invalid', 'external agy codesign strict verification failed');
     if (!original) {
@@ -144,7 +144,10 @@ function prepareExternalTitlePromptTransaction({ action, binding, backupRoot } =
         if (!['install', 'revert'].includes(action)) refuse('action-invalid', 'external agy action is invalid');
         if (!['win32', 'darwin'].includes(process.platform)) refuse('unsupported-platform', 'external agy transaction is supported only on Windows and macOS');
         const name = process.platform === 'win32' ? 'agy.exe' : 'agy';
-        const targets = [path.join(os.homedir(), '.gemini', 'bin', name), path.join(os.homedir(), '.local', 'bin', name)].filter(target => fs.existsSync(target));
+        // The bundled IDE extension resolves macOS agy directly under .gemini/bin.
+        const candidates = [path.join(os.homedir(), '.gemini', 'bin', name)];
+        if (process.platform === 'win32') candidates.push(path.join(os.homedir(), '.local', 'bin', name));
+        const targets = candidates.filter(target => fs.existsSync(target));
         if (targets.length > 1) refuse('target-ambiguous', 'multiple external agy targets found; automatic rewriting is blocked');
         if (!targets.length) return { ok: true, changed: false, absent: true };
         const stat = regularFile(targets[0]), target = fs.realpathSync(targets[0]);

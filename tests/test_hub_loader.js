@@ -61,6 +61,46 @@ test('non-target and wrong frame requests preserve native callback', async t => 
     assert.equal(state.calls, 0);
 });
 
+test('platform frontend pins and rules are selected together and fail closed on the other source', async t => {
+    const platformSource = Buffer.from('const label="Platform Agent Settings";');
+    const { loader, state } = fixture({}, { platforms: {
+        [process.platform]: { expectedSourceSha256: digest(platformSource, 'sha256'),
+            rules: [['label="Platform Agent Settings"', 'label="平台智能体设置"']] },
+        foreign: { expectedSourceSha256: 'wrong', rules: [['foreign', '错误']] },
+    } });
+    t.after(() => loader.dispose());
+    assert.deepEqual(await redirect(loader), { cancel: false }, 'the old source cannot use the platform rules');
+    state.source = platformSource;
+    const routed = await redirect(loader);
+    assert.ok(routed.redirectURL);
+    assert.equal((await get(routed.redirectURL)).body, 'const label="平台智能体设置";');
+    state.source = original;
+    assert.equal((await get(routed.redirectURL)).status, 503, 'static delivery rechecks the platform source pin');
+});
+
+test('explicit macOS 1.5.0 HTTP sample is delivered by the production platform loader', async t => {
+    const sample = process.env.ANTIGRAVITY_MACOS150_SAMPLE;
+    if (!sample) return t.skip('explicit macOS 1.5.0 frontend required');
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const { HUB_IDENTITY } = require('../patch_core');
+    const rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_macos150;
+    const source = fs.readFileSync(sample);
+    assert.equal(digest(source, 'sha256'), HUB_IDENTITY.macos150SourceSha256);
+    const loader = createHubLoader({ ...HUB_IDENTITY,
+        expectedAgySha512: digest(binary, 'sha512'), report: false,
+        platforms: { [process.platform]: { expectedSourceSha256: HUB_IDENTITY.macos150SourceSha256, rules } },
+    }, require, { readProduct: async () => ({ ideVersion: HUB_IDENTITY.expectedIdeVersion, commit: HUB_IDENTITY.expectedIdeCommit }),
+        checkOwner: async () => 'offline macOS owner fixture', readBinary: async () => binary, fetchSource: async () => source });
+    t.after(() => loader.dispose());
+    const route = await redirect(loader);
+    assert.ok(route.redirectURL);
+    const response = await get(route.redirectURL);
+    assert.equal(response.status, 200);
+    new vm.Script(response.body);
+    assert.equal(digest(response.body, 'sha256'), '361cb5c6e0b24863bd6ad0e9f7ff63b1b1ea3e97cad38c6cbccad03e467917c7');
+});
+
 test('owner, binary, original hash and exact rules fail closed', async t => {
     const cases = [
         [{ checkOwner: async () => { throw Error('fake owner'); } }, {}],
@@ -486,6 +526,55 @@ test('macOS owner probe trace and binary identity contract', async t => {
     // Non-listening port fails closed
     const invalidOrigin = 'http://127.0.0.1:1';
     assert.deepEqual(await redirect(loader, { ...details, url: invalidOrigin + '/main.js', frame: { url: invalidOrigin } }), { cancel: false });
+});
+
+test('macOS executable identity is exact even for paths containing spaces and shared prefixes', async t => {
+    if (process.platform !== 'darwin') return t.skip('macOS process probe contract');
+    const path = require('node:path');
+    const home = '/private/fixture home';
+    const expected = path.join(home, '.gemini', 'bin', 'agy');
+    for (const command of [expected, expected + '-other', expected + ' --argument']) {
+        const calls = [];
+        const requireFn = name => name === 'node:os' ? { ...require(name), homedir: () => home }
+            : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+                calls.push({ executable, args });
+                if (executable === '/usr/sbin/lsof') return callback(null, 'p101\n');
+                assert.equal(args.at(-1), 'ppid=,lstart=,comm=');
+                const root = args[2] === String(process.pid);
+                callback(null, `${root ? 1 : process.pid} Thu Nov  5 10:00:00 2026 ${root ? process.execPath : command}\n`);
+            } } : require(name);
+        const { config } = fixture();
+        const loader = createHubLoader(config, requireFn, { readBinary: async () => binary, fetchSource: async () => original });
+        t.after(() => loader.dispose());
+        const result = await redirect(loader);
+        assert.equal(!!result.redirectURL, command === expected);
+        assert.ok(calls.length > 0);
+    }
+});
+
+test('macOS ancestry accepts the current IDE helper name and rejects sibling app prefixes and arbitrary helpers', async t => {
+    const execPath = '/Applications/Antigravity IDE.app/Contents/MacOS/Electron';
+    const binaryPath = '/private/managed path/agy';
+    const framework = '/Applications/Antigravity IDE.app/Contents/Frameworks/';
+    const valid = framework + 'Antigravity IDE Helper (Plugin).app/Contents/MacOS/Antigravity IDE Helper (Plugin)';
+    const legacy = framework + 'Antigravity Helper (Plugin).app/Contents/MacOS/Antigravity Helper (Plugin)';
+    for (const helperPath of [valid, legacy, valid.replace('IDE.app/', 'IDE.app-other/'),
+        framework + 'Other Helper.app/Contents/MacOS/Other Helper', valid.replace('(Plugin).app', '(Renderer).app')]) {
+        const requireFn = name => name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+            if (executable === '/usr/sbin/lsof') return callback(null, 'p101\n');
+            const pid = Number(args[2]);
+            const parent = pid === 101 ? 102 : pid === 102 ? 77 : 1;
+            const command = pid === 101 ? binaryPath : pid === 102 ? helperPath : execPath;
+            callback(null, `${parent} Thu Nov  5 10:00:00 2026 ${command}\n`);
+        } } : require(name);
+        const factory = vm.runInNewContext('(' + createHubLoader.toString() + ')', {
+            process: { ...process, platform: 'darwin', pid: 77, execPath }, Buffer, URL, setTimeout, clearTimeout, console,
+        });
+        const loader = factory({ report: false, managedRuntime: { acquire: async () => ({ path: binaryPath, candidate: original }),
+            revalidate: async () => binaryPath } }, requireFn);
+        t.after(() => loader.dispose());
+        assert.equal(!!(await redirect(loader)).redirectURL, helperPath === valid || helperPath === legacy, helperPath);
+    }
 });
 
 test('production fast owner probe uses netstat and cscript WMI on Windows', async t => {

@@ -1,5 +1,8 @@
 'use strict';
 
+// Installer operations address physical app files, including .asar archives.
+if (process.versions.electron) process.noAsar = true;
+
 const childProcess = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -7,8 +10,11 @@ const path = require('node:path');
 const {
     applyPatch,
     backupRoot,
+    buildCandidates,
     inspectInstallation,
     PATCH_VERSION,
+    TARGET_IDE_VERSION,
+    TARGET_COMMIT,
     revertPatch,
     writeAtomic,
 } = require('./patch_core');
@@ -18,6 +24,9 @@ const {
     executeTitlePromptTransaction,
     rollbackTitlePromptTransaction,
 } = require('./external_agy_transaction');
+const managed = require('./managed_agy');
+const { compileHubSource } = require('./hub_loader');
+const { loadRuleSet } = require('./rules_loader');
 
 function ensureLocaleConfigured(installDir, candidateDirs = [
         path.join(os.homedir(), '.antigravity-ide'),
@@ -62,10 +71,14 @@ function parseArgs(argv) {
     let stopRunning = false;
     for (let index = 0; index < argv.length; index++) {
         const argument = argv[index];
-        if (argument === '--check' || argument === '--revert') {
-            if (modeSeen) throw new Error('Only one of --check and --revert may be used');
+        if (['--check', '--revert', '--update-managed', '--recover-managed', '--rollback-managed'].includes(argument)) {
+            if (modeSeen) throw new Error('Only one operation mode may be used');
             command = argument.slice(2);
             modeSeen = true;
+            if (argument === '--rollback-managed') {
+                if (!/^[a-f0-9]{64}$/.test(argv[index + 1] || '')) throw new Error('--rollback-managed requires a generation ID');
+                index++;
+            }
         } else if (argument === '--install-dir') {
             if (!argv[index + 1] || argv[index + 1].startsWith('--')) {
                 throw new Error('--install-dir requires a path');
@@ -73,11 +86,20 @@ function parseArgs(argv) {
             installDir = path.resolve(argv[++index]);
         } else if (argument === '--stop-running') {
             stopRunning = true;
+        } else if (argument === '--managed-source') {
+            if (!argv[index + 1] || argv[index + 1].startsWith('--')) throw new Error('--managed-source requires a path');
+            // Collected below so legacy parseArgs callers retain their exact result shape.
+            index++;
         } else {
             throw new Error(`Unknown argument: ${argument}`);
         }
     }
-    return { command, installDir, stopRunning };
+    const result = { command, installDir, stopRunning };
+    const sourceIndex = argv.indexOf('--managed-source');
+    if (sourceIndex >= 0) result.managedSource = path.resolve(argv[sourceIndex + 1]);
+    const rollbackIndex = argv.indexOf('--rollback-managed');
+    if (rollbackIndex >= 0) result.generationID = argv[rollbackIndex + 1];
+    return result;
 }
 
 function normalizeInstallDir(candidate) {
@@ -312,10 +334,26 @@ function printResult(command, result) {
         console.error(`\n[错误] 失败：${result.reason}`);
         return;
     }
+    if (result.osMetadata?.transitions.length) {
+        const describe = value => value.present ? `${value.bytes} bytes / SHA-256 ${value.sha256}` : '不存在';
+        console.log('[元数据] com.apple.provenance 由 macOS 维护；不承诺该属性原值恢复。');
+        for (const change of result.osMetadata.transitions) console.log(`[元数据] ${change.count} 项，示例 ${change.exampleRelativePath || '.'}：${describe(change.before)} → ${describe(change.after)}`);
+    }
+    if (command === 'recover-managed') {
+        console.log(result.changed ? `\n[√] 受管事务恢复完成（${result.state}）。` : '\n[√] 没有待恢复的受管事务。');
+        return;
+    }
+    if (command === 'update-managed' || command === 'rollback-managed') {
+        console.log(result.changed ? '\n[√] 受管 agy 切换完成。' : '\n[√] 当前已使用所选受管 agy。');
+        if (result.managed) console.log(`[受管 agy] ${result.managed.version} / ${result.managed.generationID}`);
+        if (result.managed?.title?.status === 'not_applied') console.log(`[会话标题] 未应用可选标题组件：${result.managed.title.reason}`);
+        return;
+    }
     if (command === 'check') {
         console.log(`\n[校验] 目标版本校验通过：Antigravity IDE ${result.ideVersion} (${result.commit.slice(0, 10)})`);
         console.log(result.patched ? '[状态] 当前已应用中文补丁。' : '[状态] 当前未应用中文补丁。');
-        console.log('[说明] 此检查仅核对 IDE 版本与标记。外部 agy 在安装或恢复时单独校验。');
+        if (result.managed) console.log(`[受管 agy] ${result.managed.active ? result.managed.active.manifest.version + ' / ' + result.managed.active.generationID : '尚未配置'}`);
+        else console.log('[说明] 此检查仅核对 IDE 版本与标记。外部 agy 在安装或恢复时单独校验。');
     } else if (!result.changed) {
         console.log(command === 'revert' ? '\n[√] 无需恢复，当前未应用中文补丁。' : '\n[√] 中文补丁已是当前最新版本。');
         if (result.manifestPath) console.log(`[说明] 备份清单：${result.manifestPath}`);
@@ -324,16 +362,271 @@ function printResult(command, result) {
         if (result.manifestPath) console.log(`[说明] 备份清单：${result.manifestPath}`);
         console.log('[提示] 请重新启动 Antigravity IDE。');
     }
+    if (result.managed?.title?.status === 'not_applied') console.log(`[会话标题] 未应用可选标题组件：${result.managed.title.reason}`);
+}
+
+function managedOptions(options, inspection) {
+    return { ...options, backupRoot: backupRoot(options), binding: { ideVersion: inspection.ideVersion, commit: inspection.commit,
+        platform: options.platform || process.platform, arch: options.arch || process.arch } };
+}
+
+function applicationInventory(appPath) {
+    const result = {};
+    const visit = relative => {
+        const target = path.join(appPath, relative), stat = fs.lstatSync(target);
+        if (stat.isSymbolicLink()) result[relative] = { kind: 'link', value: fs.readlinkSync(target), mode: stat.mode & 0o777 };
+        else if (stat.isDirectory()) {
+            result[relative] = { kind: 'directory', mode: stat.mode & 0o777 };
+            for (const name of fs.readdirSync(target).sort()) visit(path.join(relative, name));
+        } else if (stat.isFile() && stat.nlink === 1) result[relative] = { kind: 'file', sha256: managed.sha(fs.readFileSync(target)), mode: stat.mode & 0o777 };
+        else throw new Error('application inventory contains unsupported or hard-linked objects');
+    };
+    visit(''); return result;
+}
+
+function applicationAttributes(appPath) {
+    const output = childProcess.execFileSync('/usr/bin/xattr', ['-lr', '-x', appPath], { encoding: 'utf8', timeout: 30000, maxBuffer: 32 * 1024 * 1024 });
+    const result = {};
+    let target, name;
+    for (const line of output.split(/\r?\n/)) {
+        if (!line.trim()) continue;
+        const header = line.match(/^(.+): ([^:]+):$/);
+        if (header) {
+            target = header[1]; name = header[2];
+            if (target !== appPath && !target.startsWith(appPath + path.sep)) throw new Error('application xattr path escaped bundle');
+            const relative = path.relative(appPath, target);
+            result[relative] ||= {};
+            if (Object.hasOwn(result[relative], name)) throw new Error('duplicate application xattr');
+            result[relative][name] = '';
+        } else if (/^[a-f0-9]{8}$/i.test(line.trim())) continue;
+        else {
+            const match = line.match(/^[a-f0-9]{8}\s+([a-f0-9 ]+)(?:\|.*)?$/i);
+            if (!match || !target || !name) throw new Error('application xattr inventory could not be parsed');
+            const value = match[1].replace(/\s/g, '').toLowerCase();
+            if (!/^(?:[a-f0-9]{2})+$/.test(value)) throw new Error('application xattr bytes are invalid');
+            result[path.relative(appPath, target)][name] += value;
+        }
+    }
+    return Object.fromEntries(Object.entries(result).sort(([a], [b]) => a.localeCompare(b))
+        .map(([relative, attrs]) => [relative, Object.fromEntries(Object.entries(attrs).sort(([a], [b]) => a.localeCompare(b)))]));
+}
+
+function compareCandidateAttributes(before, after, appPath) {
+    const metadata = [], transitions = new Map();
+    const summarize = value => value === undefined ? { present: false } : {
+        present: true, bytes: value.length / 2, sha256: managed.sha(Buffer.from(value, 'hex')),
+    };
+    for (const relative of new Set([...Object.keys(before), ...Object.keys(after)])) {
+        const beforeAttrs = { ...before[relative] }, afterAttrs = { ...after[relative] };
+        const quarantineBefore = beforeAttrs['com.apple.quarantine'] ?? null, quarantineAfter = afterAttrs['com.apple.quarantine'] ?? null;
+        delete beforeAttrs['com.apple.quarantine']; delete afterAttrs['com.apple.quarantine'];
+        // macOS regenerates this exact key during copying and rejects attempts
+        // to restore its old bytes. Never write, delete or normalize it here.
+        // This exception applies only to candidate equivalence; source baseline
+        // checks below continue to compare every raw attribute strictly.
+        if (beforeAttrs['com.apple.provenance'] !== afterAttrs['com.apple.provenance']) {
+            const transition = { before: summarize(beforeAttrs['com.apple.provenance']), after: summarize(afterAttrs['com.apple.provenance']) };
+            const key = JSON.stringify(transition);
+            if (!transitions.has(key)) transitions.set(key, { ...transition, count: 0, exampleRelativePath: relative });
+            transitions.get(key).count++;
+        }
+        delete beforeAttrs['com.apple.provenance']; delete afterAttrs['com.apple.provenance'];
+        if (JSON.stringify(beforeAttrs) !== JSON.stringify(afterAttrs)) throw new Error('candidate changed unsupported extended attributes');
+        if (quarantineBefore !== quarantineAfter) metadata.push({ target: path.join(appPath, relative), before: quarantineBefore, after: quarantineAfter });
+    }
+    return { metadata, osMetadata: { key: 'com.apple.provenance', policy: 'os-managed-no-byte-restoration', transitions: [...transitions.values()] } };
+}
+
+function cloneSignedCandidate(appPath, files, signApp = resignMacApp) {
+    const baseline = applicationInventory(appPath);
+    const attributes = applicationAttributes(appPath);
+    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-app-'));
+    const candidate = path.join(temporary, path.basename(appPath));
+    try {
+        // Native cp clone preserves the bundle's symlinks and extended attributes.
+        childProcess.execFileSync('/bin/cp', ['-cRp', appPath, candidate], { stdio: 'pipe' });
+        const candidateInstall = path.join(candidate, 'Contents', 'Resources', 'app');
+        for (const [relative, bytes] of Object.entries(files)) writeAtomic(fs, path.join(candidateInstall, relative), bytes);
+        signApp(candidate);
+        verifyMacApp(candidate);
+        const after = applicationInventory(candidate), nextAttributes = applicationAttributes(candidate), changes = [];
+        const { metadata, osMetadata } = compareCandidateAttributes(attributes, nextAttributes, appPath);
+        for (const relative of [...new Set([...Object.keys(baseline), ...Object.keys(after)])].sort()) {
+            const before = baseline[relative], next = after[relative];
+            if (JSON.stringify(before) === JSON.stringify(next)) continue;
+            if ((before && before.kind !== 'file') || (next && next.kind !== 'file')) throw new Error('candidate changed application directories or links; refusing unsupported publication');
+            changes.push({ target: path.join(appPath, relative), beforeSha256: before?.sha256 || null,
+                after: next ? fs.readFileSync(path.join(candidate, relative)) : null, mode: next?.mode || before.mode });
+        }
+        return { baseline, attributes, changes, metadata, osMetadata, temporary, candidate, cleanup: () => fs.rmSync(temporary, { recursive: true }) };
+    } catch (error) { fs.rmSync(temporary, { recursive: true }); throw error; }
+}
+
+function publicationMode(target) { return fs.existsSync(target) ? fs.statSync(target).mode & 0o777 : 0o666 & ~process.umask(); }
+
+function coreBackupPlan(options, candidates) {
+    const directory = path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`);
+    const manifestPath = path.join(directory, 'manifest.json');
+    const current = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : null;
+    const manifest = { schemaVersion: 1, ideVersion: TARGET_IDE_VERSION, commit: TARGET_COMMIT, patchVersion: PATCH_VERSION, files: {} };
+    const entries = Object.entries(candidates.files).map(([key, after]) => ({ key, target: path.join(options.installDir, key), after }));
+    for (const [target, after] of Object.entries(candidates.externalFiles)) entries.push({ key: '@active-language-pack', target, after });
+    const files = [];
+    for (const entry of entries) {
+        const backup = entry.key === '@active-language-pack' ? 'external/active-language-pack.json' : `files/${entry.key}`;
+        const backupPath = path.join(directory, backup);
+        const original = fs.existsSync(backupPath) ? fs.readFileSync(backupPath) : (fs.existsSync(entry.target) ? fs.readFileSync(entry.target) : Buffer.alloc(0));
+        if (current?.files?.[entry.key] && managed.sha(original) !== current.files[entry.key].originalSha256) throw new Error('core backup content changed');
+        manifest.files[entry.key] = { target: entry.target, backup, originalSha256: managed.sha(original), patchedSha256: managed.sha(entry.after) };
+        if (!fs.existsSync(backupPath)) files.push({ target: backupPath, after: original, mode: publicationMode(backupPath) });
+    }
+    const after = Buffer.from(JSON.stringify(manifest, null, '\t') + '\n');
+    files.push({ target: manifestPath, after, mode: publicationMode(manifestPath) });
+    return { directory, manifestPath, files, entries };
+}
+
+function isManagedProcessRunning(options, root) {
+    if (options.isProcessRunning() !== false) return true;
+    const queried = childProcess.spawnSync('/bin/ps', ['-ww', '-axo', 'pid=,comm='], { encoding: 'utf8', timeout: 30000 });
+    if (queried.error || queried.status !== 0 || !queried.stdout.trim()) throw new Error('managed process state is unknown');
+    const paths = new Set();
+    const generations = path.join(root, 'generations');
+    if (fs.existsSync(generations)) for (const id of fs.readdirSync(generations)) if (/^[a-f0-9]{64}$/.test(id)) paths.add(path.join(generations, id, 'agy'));
+    for (const line of queried.stdout.trim().split('\n')) {
+        const match = line.trim().match(/^\d+\s+(.+)$/);
+        if (!match || match[1] === 'agy') throw new Error('managed executable process identity is unknown');
+        if (paths.has(match[1])) return true;
+    }
+    return false;
+}
+
+function runManagedInstallation(command, options, inspection) {
+    const appPath = path.resolve(inspection.installDir, '../../..');
+    let selected, clone, transaction, download;
+    const configOptions = managedOptions(options, inspection);
+    const config = managed.runtimeConfig(configOptions);
+    const stopped = () => isManagedProcessRunning(options, config.root);
+    const common = { ...configOptions, isProcessRunning: stopped, verifyRecoveredFileSet: () => verifyMacApp(appPath) };
+    try {
+        // Recovery does not require a valid active pointer or the shared agy slot.
+        if (command === 'recover-managed') {
+            const candidates = buildCandidates({ ...options, managedRuntime: config });
+            if (!candidates.ok) return candidates;
+            const plan = coreBackupPlan(options, candidates);
+            return managed.recoverTransaction({ ...common, allowedTargets: [...plan.files.map(f => f.target), ...Object.keys(candidates.externalFiles)] });
+        }
+        const status = managed.inspectManaged(common);
+        if (command === 'check') return { ...inspection, managed: status };
+        if (stopped() !== false) throw new Error('IDE and related managed agy processes must be stopped');
+        if (command === 'rollback-managed') selected = managed.verifyGeneration({ ...common, generationID: options.generationID });
+        else if (command === 'install' && status.active) selected = status.active;
+        else if (command !== 'revert') {
+            let imported;
+            if (command === 'update-managed' && !options.managedSource) { download = managed.downloadSupportedOriginal(common); imported = download; }
+            else imported = managed.findOfficialSource({ ...common, sourcePath: options.managedSource });
+            const rules = loadRuleSet(options.packageDir || __dirname).rules.agy_hub_web_macos150;
+            selected = managed.prepareGeneration({ ...common, ...imported, rules, compileHubSource });
+        } else selected = status.active;
+
+        const coreOptions = { ...options, managedRuntime: config };
+        let candidates, files, plan;
+        if (command === 'revert') {
+            if (!inspection.patched) return { ok: true, changed: false, managed: selected?.manifest };
+            const manifestPath = path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`, 'manifest.json');
+            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+            files = {};
+            for (const [key, record] of Object.entries(manifest.files)) {
+                if (key === '@active-language-pack') continue;
+                if (record.target !== path.join(options.installDir, key) || record.backup !== `files/${key}` || key.split(/[\\/]/).includes('..')) throw new Error('unsafe core revert manifest');
+                const original = fs.readFileSync(path.join(path.dirname(manifestPath), record.backup));
+                if (managed.sha(original) !== record.originalSha256) throw new Error('core revert original changed');
+                files[key] = original;
+            }
+            plan = { manifestPath, files: [], entries: [] };
+        } else {
+            candidates = buildCandidates(coreOptions);
+            if (!candidates.ok) return candidates;
+            files = candidates.files;
+            plan = coreBackupPlan(options, candidates);
+            const same = [...Object.entries(files).map(([relative, bytes]) => [path.join(options.installDir, relative), bytes]), ...Object.entries(candidates.externalFiles)]
+                .every(([target, bytes]) => fs.existsSync(target) && fs.readFileSync(target).equals(bytes));
+            if (same && status.active?.generationID === selected?.generationID) {
+                verifyMacApp(appPath);
+                return { ok: true, changed: false, manifestPath: plan.manifestPath, managed: selected.manifest };
+            }
+            if (same) {
+                verifyMacApp(appPath);
+                transaction = managed.beginTransaction({ ...common, files: [], generationID: selected.generationID });
+                managed.activateTransaction(transaction); managed.finishTransaction(transaction);
+                return { ok: true, changed: true, manifestPath: plan.manifestPath, managed: selected.manifest };
+            }
+        }
+        clone = cloneSignedCandidate(appPath, files, options.signCandidateApp || resignMacApp);
+        const coreTargets = new Set(Object.keys(files).map(relative => path.join(options.installDir, relative)));
+        const extraTargets = clone.changes.filter(entry => !coreTargets.has(entry.target)).map(entry => entry.target);
+        const journalFiles = [...clone.changes];
+        if (command !== 'revert') {
+            for (const [target, after] of Object.entries(candidates.externalFiles)) journalFiles.push({ target, after, mode: publicationMode(target) });
+            journalFiles.push(...plan.files);
+        } else {
+            const manifest = JSON.parse(fs.readFileSync(plan.manifestPath, 'utf8'));
+            const external = manifest.files['@active-language-pack'];
+            if (external) journalFiles.push({ target: external.target, after: fs.readFileSync(path.join(path.dirname(plan.manifestPath), external.backup)), mode: fs.statSync(external.target).mode & 0o777 });
+        }
+        if (JSON.stringify(applicationInventory(appPath)) !== JSON.stringify(clone.baseline)
+            || JSON.stringify(applicationAttributes(appPath)) !== JSON.stringify(clone.attributes)) throw new Error('application changed while preparing the signed candidate');
+        const allowedTargets = journalFiles.filter(f => !f.target.startsWith(appPath + path.sep)).map(f => f.target);
+        transaction = managed.beginTransaction({ ...common, files: journalFiles, metadata: clone.metadata,
+            generationID: command === 'revert' ? null : selected?.generationID, allowedTargets });
+        const beforeWrite = () => {
+            if (stopped() !== false || JSON.stringify(applicationInventory(appPath)) !== JSON.stringify(clone.baseline)
+                || JSON.stringify(applicationAttributes(appPath)) !== JSON.stringify(clone.attributes)) throw new Error('application or process changed before publication');
+        };
+        const verifyWrittenFiles = () => {
+            managed.publishTransactionFiles(transaction, extraTargets);
+            managed.publishTransactionMetadata(transaction);
+            verifyMacApp(appPath);
+        };
+        const transactionOptions = { ...coreOptions, preparedCandidates: candidates, beforeWrite, verifyWrittenFiles,
+            isProcessRunning: stopped, deferManagedRollback: true,
+            beforeAtomicReplace: (target, content) => managed.assertTransactionWrite(transaction, target, content) };
+        let result = command === 'revert' ? revertPatch(transactionOptions) : applyPatch(transactionOptions);
+        // Active is committed after the core backup manifest and signature file set.
+        if (result.ok) {
+            if (!result.changed) { beforeWrite(); managed.publishTransactionFiles(transaction); managed.publishTransactionMetadata(transaction); verifyMacApp(appPath); }
+            managed.activateTransaction(transaction); managed.finishTransaction(transaction);
+        }
+        if (!result.ok) {
+            try { managed.recoverTransaction({ ...common, allowedTargets }); result = { ...result, partial: false, rollbackDeferred: false }; }
+            catch (error) { result = { ...result, partial: true, reason: result.reason + '；受管恢复保留现场：' + error.message }; }
+        } else {
+            result.managed = selected?.manifest;
+            result.osMetadata = clone.osMetadata;
+            if (command !== 'revert') ensureLocaleConfigured(inspection.installDir, options.localeDirs);
+        }
+        return result;
+    } catch (error) {
+        let partial = !!transaction;
+        if (transaction) {
+            try { managed.recoverTransaction({ ...common, allowedTargets: transaction.allowedTargets }); partial = false; }
+            catch (recovery) { return { ok: false, partial: true, code: error.code, reason: error.message + '；恢复被拒绝：' + recovery.message }; }
+        }
+        return { ok: false, partial, code: error.code, reason: error.message };
+    } finally { clone?.cleanup(); download?.cleanup(); }
 }
 
 function runInstallation(command, options) {
     const inspection = inspectInstallation(options);
-    if (!inspection.ok || command === 'check') return inspection;
+    if (!inspection.ok) return inspection;
     const appPath = path.resolve(inspection.installDir, '../../..');
+    if (command === 'check' && !appPath.endsWith('.app')) return inspection;
     if (process.platform === 'darwin' && (!appPath.endsWith('.app')
         || path.join(appPath, 'Contents', 'Resources', 'app') !== inspection.installDir)) {
         return { ok: false, reason: 'invalid macOS application bundle path' };
     }
+    if ((options.platform || process.platform) === 'darwin') return runManagedInstallation(command, options, inspection);
+    if (['update-managed', 'rollback-managed', 'recover-managed'].includes(command)) return { ok: false, reason: 'managed agy is currently supported only on macOS arm64' };
+    if (command === 'check') return inspection;
     const external = prepareExternalTitlePromptTransaction({
         action: command, backupRoot: backupRoot(options),
         binding: { ideVersion: inspection.ideVersion, commit: inspection.commit, patchVersion: PATCH_VERSION },
@@ -449,6 +742,8 @@ function main(argv = process.argv.slice(2)) {
         packageDir: __dirname,
         isProcessRunning: () => isTargetProcessRunning(installDir),
         onProgress,
+        managedSource: args.managedSource,
+        generationID: args.generationID,
     };
     let result;
     try {
@@ -473,5 +768,13 @@ module.exports = {
     main,
     normalizeInstallDir,
     parseArgs,
+    runInstallation,
+    runManagedInstallation,
+    applicationInventory,
+    applicationAttributes,
+    compareCandidateAttributes,
+    cloneSignedCandidate,
+    coreBackupPlan,
+    publicationMode,
     stopTargetProcesses,
 };

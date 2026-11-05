@@ -1,0 +1,62 @@
+[
+    [
+        "il?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"Account\";return B.createElement(\"button\",{type:\"button\",\"data-",
+        "il?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"账户\";return B.createElement(\"button\",{type:\"button\",\"data-"
+    ],
+    [
+        "oid 0).map(a=>[a.screen,a.label]),[\"Provide Feedback\",\"Give Feedback\"]]);function dP(a){return Wxb.get(a)??a};var eP=({chil",
+        "oid 0).map(a=>[a.screen,a.label]),[\"Provide Feedback\",\"提供反馈\"],[\"General\",\"通用\"],[\"Appearance\",\"外观\"],[\"Notifications\",\"通知\"],[\"Models\",\"模型\"],[\"Account\",\"账户\"],[\"App\",\"应用\"],[\"Projects\",\"项目\"],[\"Conversations\",\"会话\"],[\"Settings\",\"设置\"],[\"Not in Project\",\"不在项目中\"],[\"Shortcuts\",\"快捷键\"],[\"Customizations\",\"个性化\"],[\"Developer\",\"开发者\"],[\"Running\",\"运行中\"],[\"Execution\",\"执行\"],[\"Chat\",\"会话\"],[\"Chat Width\",\"会话宽度\"],[\"Terminal\",\"终端\"],[\"Accessibility\",\"辅助功能\"],[\"Quota\",\"配额\"],[\"Advanced\",\"高级\"],[\"Browser\",\"浏览器\"],[\"Workspaces\",\"工作区\"]]);function dP(a){return Wxb.get(a)??a};var eP=({chil"
+    ],
+    [
+        "ctions.find(c=>c.title===b))?B.createElement(gP,{title:a.title},B.createElement(eP,null,a.settings.map(c=>B.createEle",
+        "ctions.find(c=>c.title===b))?B.createElement(gP,{title:dP(a.title)},B.createElement(eP,null,a.settings.map(c=>B.createEle"
+    ],
+    [
+        "gs.some(m)).map((n,p)=>B.createElement(gP,{key:p,title:n.title,collapsible:n.collapsible,defaultCollapsed:n.defaultCo",
+        "gs.some(m)).map((n,p)=>B.createElement(gP,{key:p,title:dP(n.title),collapsible:n.collapsible,defaultCollapsed:n.defaultCo"
+    ],
+    [
+        "push(\"Account\")}})):void 0},B.createElement($Gb,{text:\"Settings\"}),b.map(p=>B.createElement(ZGb,{key:p,text:p,label:dP",
+        "push(\"Account\")}})):void 0},B.createElement($Gb,{text:\"设置\"}),b.map(p=>B.createElement(ZGb,{key:p,text:p,label:dP"
+    ],
+    [
+        "eateElement(B.Fragment,null,B.createElement($Gb,{text:\"Workspaces\"}),f.map(p=>B.createElement(ZGb,{key:p.uri,text:p.name",
+        "eateElement(B.Fragment,null,B.createElement($Gb,{text:\"工作区\"}),f.map(p=>B.createElement(ZGb,{key:p.uri,text:p.name"
+    ],
+    [
+        "(wu);c=d||c;var f=gm(c?c:void 0)??\"Project\";return b?[\"Workspaces\",ur(b)]:c&&c!==\"outside-of-project\"?[\"Projects\",f]:d===\"outside-of-project\"?[\"Not in Project\",\"Conversations\"]:[\"Settings\",dP(a)]};var dHb=({projectId:a})=>{var b=qn(),c=Cl(),d",
+        "(wu);c=d||c;var f=gm(c?c:void 0)??\"Project\";return b?[\"工作区\",ur(b)]:c&&c!==\"outside-of-project\"?[\"项目\",f]:d===\"outside-of-project\"?[\"不在项目中\",\"会话\"]:[\"设置\",dP(a)]};var dHb=({projectId:a})=>{var b=qn(),c=Cl(),d"
+    ],
+    [
+        "xt-xs font-medium text-muted-foreground select-none\"},\"Settings\")),B.createElement(\"div\",{className:\"flex flex-col gap",
+        "xt-xs font-medium text-muted-foreground select-none\"},\"设置\")),B.createElement(\"div\",{className:\"flex flex-col gap"
+    ],
+    [
+        "xt-xs font-medium text-muted-foreground select-none\"},\"Workspaces\")),B.createElement(\"div\",{className:\"flex flex-col gap",
+        "xt-xs font-medium text-muted-foreground select-none\"},\"工作区\")),B.createElement(\"div\",{className:\"flex flex-col gap"
+    ],
+    [
+        "xt-xs font-medium text-muted-foreground select-none\"},\"Projects\")),B.createElement(\"div\",{className:\"flex flex-col gap",
+        "xt-xs font-medium text-muted-foreground select-none\"},\"项目\")),B.createElement(\"div\",{className:\"flex flex-col gap"
+    ],
+    [
+        "line font-medium outline-none\",onClick:()=>{w(!v)}},v?\"Show Less\":\"Show All\"))),\nq&&B.createElement(B.Fragment,null,B.createElemen",
+        "line font-medium outline-none\",onClick:()=>{w(!v)}},v?\"收起\":\"显示全部\"))),\nq&&B.createElement(B.Fragment,null,B.createElemen"
+    ],
+    [
+        "xt-xs font-medium text-muted-foreground select-none\"},\"Not in Project\")),B.createElement(\"div\",{className:\"flex flex-col gap-0.5\"},B.createElement(hT,{text:\"Conversations\",onClick:()=>{M(tu({projectId:\"outside-of-project\"}))},",
+        "xt-xs font-medium text-muted-foreground select-none\"},\"不在项目中\")),B.createElement(\"div\",{className:\"flex flex-col gap-0.5\"},B.createElement(hT,{text:\"Conversations\",label:dP(\"Conversations\"),onClick:()=>{M(tu({projectId:\"outside-of-project\"}))},"
+    ],
+    [
+        ":a,sections:b})=>{var c=t_(a),d=BE(a),f=i0(a),g=xEb(a),h=Lhc(a),k=d?.forkParentConversationId||void 0,l=Hab(k)",
+        ":a,sections:b})=>{var c=t_(a),d=BE(a),f=i0(a),g=xEb(a),_agZhHubProjectId=uR(a),h=Lhc(a),k=d?.forkParentConversationId||void 0,l=Hab(k)"
+    ],
+    [
+        "ment(K3,{icon:B.createElement(Ihc,{conversationId:a})},g),h&&B.createElement(K3,{icon:B.createElement(br,{name",
+        "ment(K3,{icon:B.createElement(Ihc,{conversationId:a})},_agZhHubProjectId===\"outside-of-project\"?\"项目外\":g),h&&B.createElement(K3,{icon:B.createElement(br,{name"
+    ],
+    [
+        "({type:\"section-header\",id:\"section-standalone\",title:\"Conversations\",headerActions:k,isCollapsed:D,isCollapsible:!0,collap",
+        "({type:\"section-header\",id:\"section-standalone\",title:\"会话\",headerActions:k,isCollapsed:D,isCollapsible:!0,collap"
+    ]
+]

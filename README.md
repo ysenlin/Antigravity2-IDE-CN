@@ -2,9 +2,13 @@
 
 本项目为 Windows 和 macOS 版 **Antigravity IDE 2.6.0** 提供一键简体中文脚本补丁。自 2.5.2 起，不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
 
-> **2026-11-04 源码更新。** 补齐工具卡片、登录与设置标题、会话提示、MCP 和插件创建按钮，并优化首次 Hub 源码计数。当前 826 条 Hub 规则已通过完整 HTTP 候选消费与语法检查；此前 Windows 本机 14 个目标文件升级、幂等和重启已核验。本次[升级说明追加](docs/tasks/2026-11-04/task_20261104_T19_model-plan-retag.md)尚未实装。实装证据见[本机安装记录](docs/tasks/2026-11-04/task_20261104_T16_live-install-counting.md)，早期窗口与十三图证据分别见 [T11](docs/tasks/2026-11-02/task_20261102_T11_live-ui.md)、[T12](docs/tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)。
+> **2026-11-04 源码更新。** 补齐工具卡片、登录与设置标题、会话提示、MCP 和插件创建按钮，并优化首次 Hub 源码计数。Windows 1.4.12 的 826 条 Hub 规则已通过完整 HTTP 候选消费与语法检查；此前 Windows 本机 14 个目标文件升级、幂等和重启已核验。[升级说明追加](docs/tasks/2026-11-04/task_20261104_T19_model-plan-retag.md)尚未在 Windows 实装。实装证据见[本机安装记录](docs/tasks/2026-11-04/task_20261104_T16_live-install-counting.md)，早期窗口与十三图证据分别见 [T11](docs/tasks/2026-11-02/task_20261102_T11_live-ui.md)、[T12](docs/tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)。
 
-> **验证边界：**macOS 真机注入、重签与恢复仍未验证；原生规则静态审计仍有既有包含/遮蔽诊断，不表示全部 UI 已覆盖。整窗启动收益尚未量化。脚本在用户本机执行：Windows 界面汉化修改 IDE 资源，会话标题另行修改受支持的 `agy.exe`；标题改写期间原 Google 签名报告为 `HashMismatch`，恢复原件后为 `Valid`。macOS 使用系统工具本机 ad-hoc 重签。历史门禁见 [T13](docs/tasks/2026-11-03/task_20261103_T13_prepare-source-tag.md)，本次源码与标签操作见 [T18](docs/tasks/2026-11-04/task_20261104_T18_commit-retag.md)。
+> **macOS 1.5.0 本地适配：**本工作区已增加独立的 864 条 HTTP 规则，修复系统签名参数和 IDE 实际程序路径选择。真实安装、重签、重复安装、主要中文页面及最终生产脚本响应已验证，完整 CLI 的隔离恢复与故障回滚通过。2026-11-05 完成解锁后的取证收口，见 [T21 实测记录](docs/tasks/2026-11-04/task_20261104_T21_macos-agy150-live.md)。这只证明固定版本本机实测，不保证未来 agy 自动升级后兼容；这批修改尚未正式发布，Windows 待本次实机验证。
+
+> **macOS 受管运行时：**启动使用独立保存的 agy 与安装时生成的中文脚本，更新查询在后端就绪后执行，不等待下载或实时翻译。切换需显式执行更新命令；未知版本保留当前可用版本。实现和分层验证见 [T22](docs/tasks/2026-11-05/task_20261105_T22_managed-agy.md)。
+
+> **验证边界：**原生规则静态审计仍有既有包含/遮蔽诊断，不表示全部 UI 已覆盖。本次以执行路径验证启动等待移除，不做耗时测量。Windows 会话标题补丁期间原 Google 签名报告为 `HashMismatch`，恢复原件后为 `Valid`；macOS 受管副本使用本机 ad-hoc 签名，官方原件独立保存并验证 Developer ID。历史门禁见 [T13](docs/tasks/2026-11-03/task_20261103_T13_prepare-source-tag.md)，此前源码与标签操作见 [T18](docs/tasks/2026-11-04/task_20261104_T18_commit-retag.md)。
 
 > 本项目重点汉化 Antigravity 专属设置、Agent、会话、错误提示和内置扩展文案。VS Code 基础界面仍建议启用微软官方 Chinese (Simplified) Language Pack。
 
@@ -35,7 +39,25 @@
 - 内部提交：`9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd`
 - 中文补丁标记：`2.6.0.1`
 
+当前 HTTP 前端绑定 Windows `agy 1.4.12` 或 macOS arm64 `agy 1.5.0` 的已核验原件/本地候选及对应前端哈希。macOS 首次安装从 `~/.gemini/bin/agy` 官方原件或已核验旧备份准备独立受管副本，不改写该共享程序和其他目录的 CLI。IDE 官方更新设置保持原样；未来 IDE 壳升级仍需重新适配。
+
 Windows 和 macOS 一键安装入口默认结束与目标安装路径完全匹配的 IDE 进程；不会按进程名全局强杀，也不会结束其他安装路径的实例。版本不符、路径不明确、文件不完整、备份不匹配或进程状态无法确认时，脚本会直接停止且不写入 IDE 文件。直接运行 `patch_cli.js` 时，只有显式传入 `--stop-running` 才会结束目标进程。
+
+## macOS agy 更新与回退
+
+正常启动只做必要的本地内容校验，同一进程复用已验证结果。后端就绪后按六小时间隔限频查询平台发布清单；查询失败也不会触发下载或切换。中文脚本在安装时生成，启动不再获取原 `/main.js` 后翻译。
+
+重复运行安装入口会保留已验证的受管版本，即使共享 agy 已被官方更新。需要切换时，保存工作并关闭 IDE，在完整源码目录执行：
+
+```bash
+AGY_CN_NODE="/Applications/Antigravity IDE.app/Contents/MacOS/Electron"
+ELECTRON_RUN_AS_NODE=1 "$AGY_CN_NODE" ./patch_cli.js --check
+ELECTRON_RUN_AS_NODE=1 "$AGY_CN_NODE" ./patch_cli.js --update-managed
+```
+
+更新命令只下载并接受补丁已支持的官方身份，先验证官方归档，再验证解包原件和签名；未知新版本会提示待适配，当前版本保留。也可用 `--update-managed --managed-source /绝对路径/agy` 导入已支持的官方原件。回退使用 `--rollback-managed <此前记录的64位generationID>`，中断恢复使用 `--recover-managed`；二者都要求目标 IDE 已关闭并通过完整校验。
+
+各代及事务历史保存在 `~/Library/Application Support/Antigravity IDE Chinese Patch/managed-agy/` 下，按安装路径、IDE 版本/commit、平台与架构隔离。官方原件、中文缓存和内容清单独立绑定；旧代不自动清理。标题组件失败时可保留界面汉化，并明确报告标题未应用；身份或缓存异常会拒绝启动受管程序。
 
 ## 恢复官方英文
 
@@ -57,6 +79,10 @@ bash "./恢复官方英文.command"
 
 macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/backups/2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd/`。
 
+macOS 受管迁移保留旧原始备份，更新前的活动清单完整归档到事务历史；旧外部标题补丁记录不改写。恢复官方英文会停用受管版本并保留各代，不把旧 agy 覆盖到官方共享槽；迁移前共享程序已有的旧标题补丁也会原样保留。会话、项目和业务数据不在这项迁移范围内。
+
+本机复制时，macOS 会重新赋值 `com.apple.provenance`。补丁不直接写删此系统属性，也不承诺恢复其旧值；代码、权限、用户属性、quarantine 和签名仍按既定门禁核验。
+
 官方升级过 IDE、当前文件被其他程序修改或备份清单不一致时，恢复会拒绝执行，避免把旧文件覆盖到新版本。
 
 ## 源码发布
@@ -65,13 +91,15 @@ macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/
 
 ## 翻译规则维护
 
-`translations/rules/index.json` 按五个安装内 bundle 模块及 `agy_hub_web` HTTP 前端模块列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。HTTP 模块目前绑定 Windows agy 1.4.12 的已核验二进制与前端哈希。
+`translations/rules/index.json` 按五个安装内 bundle 模块、Windows 1.4.12 的 `agy_hub_web` 与 macOS 1.5.0 的 `agy_hub_web_macos150` 列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。运行时将平台对应的前端哈希与规则一起选择，不能混用。
 
 版本更新时先运行 `npm run rules:audit -- --sample-dir <干净样本目录>`，按报告的分片路径和片内序号定位失配规则。新增分片同步更新索引；缺片、多余片或旧新格式混放会被拒绝。规则审计通过不代表所有真实界面已经覆盖。
 
 ## 开发验证
 
 ```powershell
+npm test
+npm run governance:check
 node --test tests/test_patch_core.js
 python -m unittest discover -s tests -v
 node --check patch_core.js
@@ -80,6 +108,8 @@ node --check rules_loader.js
 ```
 
 自动化测试只能证明离线补丁行为，不能代替真实安装和界面汉化验收。
+
+真实样本测试使用显式路径：`ANTIGRAVITY_SAMPLE_DIR` 指向干净 IDE 资源；`ANTIGRAVITY_MANAGED_AGY_SOURCE` 指向官方 macOS arm64 agy 原件；`ANTIGRAVITY_MANAGED_APP_SAMPLE` 指向完整隔离 app。后两项启用受管签名与完整 CLI 故障演练；`ANTIGRAVITY_BUNDLED_ELECTRON` 指向 IDE 自带可执行文件，另验实际 Electron 入口。测试只写临时副本，未提供样本时会明确跳过。
 
 ## 历史版本
 

@@ -42,7 +42,7 @@ test('native overlaps remain a failing gate even when all sources occur', t => {
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const rules = {};
     for (const [moduleName, relative] of Object.entries(MODULE_PATHS)) {
-        if (moduleName === 'agy_hub_web') continue;
+        if (moduleName.startsWith('agy_hub_web')) continue;
         const file = path.join(root, relative);
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, 'label:"Open"');
@@ -55,4 +55,32 @@ test('native overlaps remain a failing gate even when all sources occur', t => {
     assert.equal(result.modules.out_main.overlapCount, 1);
     assert.equal(result.modules.out_main.fullyShadowedRuleCount, 1);
     assert.ok(result.errors.some(error => error.includes('原生最长优先')));
+});
+
+test('source occurrence auditing follows runtime line endings and still rejects missing exact text', t => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'native-line-ending-audit-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const rules = {};
+    for (const [moduleName, relative] of Object.entries(MODULE_PATHS)) {
+        if (moduleName.startsWith('agy_hub_web')) continue;
+        const file = path.join(root, relative);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, 'label="First\nsecond"');
+        rules[moduleName] = [['label="First\r\nsecond"', 'label="第一\r\n第二"']];
+    }
+    const accepted = auditRules(root, rules);
+    assert.equal(accepted.ok, true);
+    assert.ok(Object.values(accepted.modules).every(module => module.zeroMatchCount === 0));
+    rules.out_main = [['label="Different\r\nsecond"', 'label="不同\r\n第二"']];
+    assert.equal(auditRules(root, rules).modules.out_main.zeroMatchCount, 1);
+    rules.out_main = [[null, 'invalid']];
+    assert.equal(auditRules(root, rules).ok, false, 'invalid pairs remain a reported validation error');
+    rules.out_main = rules.workbench;
+    const httpSource = path.join(root, MODULE_PATHS.agy_hub_web);
+    fs.mkdirSync(path.dirname(httpSource), { recursive: true });
+    fs.writeFileSync(httpSource, 'label="First\nsecond"');
+    rules.agy_hub_web = [['label="First\r\nsecond"', 'label="第一\r\n第二"']];
+    const exactHttp = auditRules(root, rules);
+    assert.equal(exactHttp.modules.agy_hub_web.zeroMatchCount, 1, 'HTTP rules retain exact runtime line endings');
+    assert.equal(exactHttp.ok, false);
 });

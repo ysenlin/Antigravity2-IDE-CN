@@ -67,7 +67,7 @@ function auditRules(sampleDir, rules, locations = {}) {
         if (!Array.isArray(moduleRules)) continue;
         const overlaps = findRuleOverlaps(moduleRules);
         if (overlaps.length > 0) {
-            errors.push(`${moduleName}: 存在 ${overlaps.length} 处规则子串重叠冲突${moduleName === 'agy_hub_web' ? '，会导致 hub_loader 计数校验失败并回退' : '，须核对原生最长优先匹配的实际消费及替换语义'}`);
+            errors.push(`${moduleName}: 存在 ${overlaps.length} 处规则子串重叠冲突${moduleName.startsWith('agy_hub_web') ? '，会导致 hub_loader 计数校验失败并回退' : '，须核对原生最长优先匹配的实际消费及替换语义'}`);
         }
         if (!fs.existsSync(filepath)) {
             errors.push(`${moduleName}: 缺少样本文件 ${relative}`);
@@ -79,8 +79,12 @@ function auditRules(sampleDir, rules, locations = {}) {
             continue;
         }
 
+        const validPairs = moduleRules.every(pair => Array.isArray(pair)
+            && pair.length === 2 && pair.every(value => typeof value === 'string') && pair[0].length > 0);
+        const occurrenceRules = validPairs && !moduleName.startsWith('agy_hub_web')
+            ? normalizeExactRules(content, moduleRules) : moduleRules;
         const seenSources = new Set();
-        const sources = moduleRules.flatMap((pair, index) => {
+        const sources = occurrenceRules.flatMap((pair, index) => {
             if (!Array.isArray(pair) || pair.length !== 2
                 || typeof pair[0] !== 'string' || typeof pair[1] !== 'string'
                 || pair[0].length === 0 || seenSources.has(pair[0])) return [];
@@ -96,8 +100,7 @@ function auditRules(sampleDir, rules, locations = {}) {
         });
         const zeroMatches = sources.filter(item => item.occurrences === 0);
         const multiMatches = sources.filter(item => item.occurrences > 1);
-        const consumption = moduleName !== 'agy_hub_web' && moduleRules.every(pair => Array.isArray(pair)
-            && pair.length === 2 && pair.every(value => typeof value === 'string') && pair[0].length > 0)
+        const consumption = !moduleName.startsWith('agy_hub_web') && validPairs
             ? traceNativeConsumption(content, moduleRules) : [];
         const shadowedRules = consumption.filter(item => item.expected > item.consumed);
         modules[moduleName] = {

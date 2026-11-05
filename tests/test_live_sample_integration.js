@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const SAMPLE_DIR = process.env.ANTIGRAVITY_SAMPLE_DIR || process.env.ANTIGRAVITY_252_SAMPLE_DIR;
@@ -66,7 +67,7 @@ test('explicit 2.6.0 clean sample completes install, idempotency, syntax, and ex
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const installDir = path.join(root, 'resources', 'app');
     const packageDir = PROJECT_ROOT;
-    const { applyPatch, buildCandidates, revertPatch } = require('../patch_core');
+    const { applyPatch, buildCandidates, revertPatch, PATCH_MARKER } = require('../patch_core');
     for (const relative of REQUIRED_FILES) copyFile(sourceRoot, installDir, relative);
     copyTranslatedExtensionManifests(sourceRoot, installDir);
 
@@ -123,10 +124,35 @@ test('explicit 2.6.0 clean sample completes install, idempotency, syntax, and ex
     assert.equal(first.ok, true, first.reason);
     assert.equal(first.changed, true);
     const installedMain = fs.readFileSync(path.join(installDir, 'out/main.js'), 'utf8');
-    const indexedRules = require('../rules_loader').loadRuleSet(packageDir).rules.agy_hub_web;
-    const embeddedConfig = JSON.stringify({ ...require('../patch_core').HUB_IDENTITY, rules: indexedRules });
-    assert.equal(installedMain.split(`)(${embeddedConfig}, zhHubCreateRequire(import.meta.url))`).length, 2,
-        'installed bootstrap embeds the exact version pins and ordered rules');
+    const indexed = require('../rules_loader').loadRuleSet(packageDir).rules;
+    const identity = require('../patch_core').HUB_IDENTITY;
+    const config = { ...identity, rules: indexed.agy_hub_web };
+    if (indexed.agy_hub_web_macos150) config.platforms = { darwin: {
+        expectedSourceSha256: identity.macos150SourceSha256,
+        rules: indexed.agy_hub_web_macos150,
+    } };
+    const embeddedConfig = JSON.stringify(config);
+    const bootstrapPrefix = PATCH_MARKER + '\n'
+        + 'import { createRequire as zhHubCreateRequire } from "node:module";\n'
+        + 'const zhHubRequire = zhHubCreateRequire(import.meta.url);\n'
+        + 'const zhHubRuntime = (';
+    const bootstrapEnd = `)(${embeddedConfig}, zhHubRequire);\n`;
+    assert.equal(installedMain.startsWith(bootstrapPrefix), true, 'installed bootstrap creates its own ESM require');
+    assert.equal(installedMain.split(bootstrapEnd).length, 2, 'installed bootstrap binds the exact version pins and ordered rules once');
+    const embeddedFactory = installedMain.slice(bootstrapPrefix.length, installedMain.indexOf(bootstrapEnd, bootstrapPrefix.length));
+    assert.equal(embeddedFactory, require('../hub_loader').createHubLoader.toString(),
+        'installed bootstrap embeds the complete loader and its single exact compiler');
+    const factory = vm.runInNewContext('(' + embeddedFactory + ')', { process, Buffer, URL, setTimeout, clearTimeout });
+    const [source, target] = indexed.agy_hub_web[0];
+    const sourceHash = crypto.createHash('sha256').update(source).digest('hex');
+    const compiler = factory({ rules: [[source, target]], expectedSourceSha256: sourceHash, report: false }, require);
+    assert.equal(compiler.compile(Buffer.from(source)).toString(), target,
+        'the installed compiler consumes an exact rule without a module closure');
+    assert.throws(() => compiler.compile(Buffer.from(source + ' drift')), /source identity/,
+        'embedded compilation rejects an unpinned source');
+    const wrongCount = factory({ rules: [[source, target]], expectedSourceSha256: sourceHash, expectedCounts: [2], report: false }, require);
+    assert.throws(() => wrongCount.compile(Buffer.from(source)), /rules count/,
+        'embedded compilation preserves exact rule consumption checks');
     for (const relative of REQUIRED_FILES.filter(name => name.endsWith('.js'))) {
         childProcess.execFileSync(process.execPath, ['--check', path.join(installDir, relative)], { stdio: 'pipe' });
     }

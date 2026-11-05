@@ -11,6 +11,7 @@ const MODULE_PATHS = Object.freeze({
     agy_vscode_extension: 'extensions/agy/vscode/extension.js',
     // Virtual sample path; the runtime source is served by the bound agy child.
     agy_hub_web: 'agy_hub_web/main.js',
+    agy_hub_web_macos150: 'agy_hub_web_macos150/main.js',
 });
 
 const INDEX_PATH = 'translations/rules/index.json';
@@ -27,7 +28,7 @@ function validateRuleDocument(rules) {
     }
     const errors = [];
     const expectedModules = new Set(Object.keys(MODULE_PATHS).filter(name =>
-        name !== 'agy_hub_web' || Object.hasOwn(rules, name)));
+        !name.startsWith('agy_hub_web') || Object.hasOwn(rules, name)));
     const knownModules = new Set(Object.keys(MODULE_PATHS));
     for (const moduleName of Object.keys(rules)) {
         if (!knownModules.has(moduleName)) errors.push(`未知规则模块: ${moduleName}`);
@@ -84,7 +85,7 @@ function validateIndex(index) {
     }
     const errors = [];
     const expectedModules = new Set(Object.keys(MODULE_PATHS).filter(name =>
-        name !== 'agy_hub_web' || Object.hasOwn(index, name)));
+        !name.startsWith('agy_hub_web') || Object.hasOwn(index, name)));
     const knownModules = new Set(Object.keys(MODULE_PATHS));
     for (const moduleName of Object.keys(index)) {
         if (!knownModules.has(moduleName)) errors.push(`未知规则索引模块: ${moduleName}`);

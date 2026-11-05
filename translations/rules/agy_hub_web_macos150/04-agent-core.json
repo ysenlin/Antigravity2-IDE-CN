@@ -1,0 +1,122 @@
+[
+    [
+        ".sort((g,h)=>h.score-g.score).map(g=>g.item)};function cub(a){return a.map(b=>{if(Xb(b,I.McpPromptSpecSchema))",
+        ".sort((g,h)=>h.score-g.score).map(g=>g.item)};function _agZhHubContextDescription(a,b){if(typeof b!==\"string\"||!a?.info)return b;var c=a.info,d=String(c.definitionPath||\"\").replace(/\\\\/g,\"/\"),e;if(c.type===1&&!c.definitionPath&&!c.plugin&&c.name===a.title)e={goal:[\"Run until the specified goal is completely finished.\",\"运行至指定目标彻底完成。\"],compact:[\"Compact the conversation now (summarize history to free up the context window).\",\"立即压缩对话并总结历史记录，以释放上下文窗口空间。\"],schedule:[\"Run an instruction on a recurring schedule or as a one-time timer.\",\"按周期计划运行指令，或设置一次性定时器。\"],browser:[\"Invoke a browser agent for web tasks.\",\"调用浏览器智能体处理网页任务。\"],plan:[\"Plan carefully before executing a task.\",\"执行任务前先周密规划。\"],\"grill-me\":[\"Interview me to align on a plan.\",\"通过访谈与我对齐计划。\"],teamwork:[\"Invoke a team of agents to autonomously tackle large projects.\",\"调用多个团队智能体自主完成大型项目。\"],learn:[\"Reflect on recent successes or corrections to capture reusable skills or rules.\",\"回顾近期成功经验或修正内容，提炼可复用的技能或规则。\"],boost:[\"Invoke the Boost multi-agent orchestrator for complex tasks.\",\"调用 Boost 多智能体编排器处理复杂任务。\"]}[c.name];else if(c.type===2&&!c.plugin&&c.name===a.title){if(c.name===\"agy-customizations\"&&/^(?:[A-Za-z]:\\/Users\\/[^/]+|\\/(?:Users|home)\\/[^/]+)\\/\\.gemini\\/(?:antigravity|antigravity-ide|antigravity-cli)\\/builtin\\/skills\\/agy-customizations\\/SKILL\\.md$/.test(d))e=[\"Comprehensive guide and reference for the Antigravity Customization System. Use to explain how customizations work, their loading priority, discovery mechanisms, and to guide the creation of skills, rules, plugins, hooks, and MCP servers.\",\"Antigravity 自定义系统的综合指南与参考资料。用于说明自定义项的工作方式、加载优先级和发现机制，并指导创建技能、规则、插件、钩子和 MCP 服务器。\"];else if(c.name===\"antigravity-guide\"&&/^(?:[A-Za-z]:\\/Users\\/[^/]+|\\/(?:Users|home)\\/[^/]+)\\/\\.gemini\\/(?:antigravity|antigravity-ide|antigravity-cli)\\/builtin\\/skills\\/antigravity_guide\\/SKILL\\.md$/.test(d))e=[\"Provides a comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), including the Antigravity CLI (agy), Antigravity 2.0, Antigravity IDE, Python SDK, slash commands, keybindings, and customizations (skills, rules, MCP, sidecars). Activate this skill when the user asks questions about how to use, configure, or customize Antigravity, AGY, the agy CLI, the Antigravity IDE, or Antigravity 2.0.\",\"Google Antigravity（AGY）的综合指南、快速参考和站点地图，涵盖 Antigravity CLI（agy）、Antigravity 2.0、Antigravity IDE、Python SDK、斜杠命令、快捷键和自定义项（技能、规则、MCP、sidecar）。当用户询问如何使用、配置或自定义 Antigravity、AGY、agy CLI、Antigravity IDE 或 Antigravity 2.0 时启用此技能。\"]};return e&&e[0]===b?e[1]:b}function cub(a){return a.map(b=>{if(Xb(b,I.McpPromptSpecSchema))"
+    ],
+    [
+        "nd\",value:{info:b.info,argumentValues:{}}}}),[],void 0,b.description,b.title,b.info?.icon||b.info?.logo?B.createElement(rB,",
+        "nd\",value:{info:b.info,argumentValues:{}}}}),[],void 0,_agZhHubContextDescription(b,b.description),b.title,b.info?.icon||b.info?.logo?B.createElement(rB,"
+    ],
+    [
+        "nfo?.logo,size:14}):void 0,c,c?{subtitle:c,description:b.description||b.info?.modelFacingText}:void 0)}if(Xb(b,I.WorkflowSpecSchema))return c=b.name",
+        "nfo?.logo,size:14}):void 0,c,c?{subtitle:c,description:_agZhHubContextDescription(b,b.description||b.info?.modelFacingText)}:void 0)}if(Xb(b,I.WorkflowSpecSchema))return c=b.name"
+    ],
+    [
+        "t:b.content,uri:Vf(b.path).toString()})}}),\n[],void 0,b.description,b.name,c);throw Error(`Unknown SlashCommandItem type: ${b}`);})}\nfunction dub({items:a,refetchIfStale:b}){var [c,d]=(0,",
+        "t:b.content,uri:Vf(b.path).toString()})}}),\n[],void 0,b===_agZhHubBtw?\"提出一个简短问题，不打断主对话。\":b.description,b.name,c);throw Error(`Unknown SlashCommandItem type: ${b}`);})}const _agZhHubBtw={$typeName:\"exa.cortex_pb.WorkflowSpec\",name:\"btw\",description:\"Ask a quick question without interrupting the main conversation.\",path:\"btw\",content:\"\"};\nfunction dub({items:a,refetchIfStale:b}){var [c,d]=(0,"
+    ],
+    [
+        "?[]),...(Q.data??[])];D&&c&&F.sideQuestion&&la.unshift({$typeName:\"exa.cortex_pb.WorkflowSpec\",name:\"btw\",description:\"Ask a quick question without interrupting the main conversation.\",path:\"btw\",content:\"\"});return la},[P.data,N.data,Q.data,D,c,F.sideQuestion])",
+        "?[]),...(Q.data??[])];D&&c&&F.sideQuestion&&la.unshift(_agZhHubBtw);return la},[P.data,N.data,Q.data,D,c,F.sideQuestion])"
+    ],
+    [
+        "!x.isOn&&!d&&!b&&c;n=TP();h=nC(\"toggleVoiceRecording\");\nl=A?\"Voice recording is unavailable while the Chief of Staff mic is on\":w?B.createElement(B.Fragment,null,\"Record Audio\",\" \",h&&B.createElement(\"span\",{className:\"opacity-50\"},h)):\"Record Audio\";w=w?B.createElement(B.Fragment,null,\"Stop Recording\",\" \",h&&B.createElement(\"span\",{className:\"opacity-50\"},h)):\"Recording\";var G=xl(\"queuedMessageDeliveryStrategy\")??I.MessageD",
+        "!x.isOn&&!d&&!b&&c;n=TP();h=nC(\"toggleVoiceRecording\");l=A?\"Chief of Staff 麦克风开启时无法录制语音\":\nw?B.createElement(B.Fragment,null,\"录制音频\",\" \",h&&B.createElement(\"span\",{className:\"opacity-50\"},h)):\"录制音频\";w=w?B.createElement(B.Fragment,null,\"停止录音\",\" \",h&&B.createElement(\"span\",{className:\"opacity-50\"},h)):\"正在录音\";var G=xl(\"queuedMessageDeliveryStrategy\")??I.MessageD"
+    ],
+    [
+        "\"Alt+Enter\";n=B.useMemo(()=>{if(p===\"recording\")return\"Stop Recording and Send\";\nif(!a)return`Send Message ${H}`;var K=G===I.MessageDeliveryStrategy.NEXT_INVOCATION,M=K?\"Queue Message\":\"Send Immediately\";return B.createElement(\"div\",{className:\"flex flex-co",
+        "\"Alt+Enter\";n=B.useMemo(()=>{if(p===\"recording\")return\"停止录音并发送\";if(!a)return`发送消息 ${H}`;var K=G===I.MessageDeliveryStrategy.NEXT_INVOCATION,\nM=K?\"将消息加入队列\":\"立即发送\";return B.createElement(\"div\",{className:\"flex flex-co"
+    ],
+    [
+        "ext-left max-w-[320px]\"},B.createElement(\"div\",null,K?\"Send Message\":\"Queue Message\",\" \",H),B.createElement(\"div\",{className:\"opacity-75\"}",
+        "ext-left max-w-[320px]\"},B.createElement(\"div\",null,K?\"发送消息\":\"将消息加入队列\",\" \",H),B.createElement(\"div\",{className:\"opacity-75\"}"
+    ],
+    [
+        "gy.WHEN_IDLE:I.MessageDeliveryStrategy.NEXT_INVOCATION;return[{id:\"send-primary\",label:K?\"Send Message\":\"Queue Message\",accelerator:\"Enter\",disabled:!F,onClick:()=>{g(M)}},{id:\"send-secondary\",label:K?\"Queue Message\":\"Send Immediately\",accelerator:\"Alt+Enter\",disabled:!F,onClick:()=>{g(L)",
+        "gy.WHEN_IDLE:I.MessageDeliveryStrategy.NEXT_INVOCATION;\nreturn[{id:\"send-primary\",label:K?\"发送消息\":\"将消息加入队列\",accelerator:\"Enter\",disabled:!F,onClick:()=>{g(M)}},{id:\"send-secondary\",label:K?\"将消息加入队列\":\"立即发送\",accelerator:\"Alt+Enter\",disabled:!F,onClick:()=>{g(L)"
+    ],
+    [
+        " h-4 text-muted-foreground\"}),B.createElement(km,null,\"Finalizing transcription...\")),B.createElement(cz,{id:\"input-send-button-finalizing-tooltip\",content:\"Finalizing...\"})):\nB.createElement(Hz,{isRecording:p===\"recording\",onClick",
+        " h-4 text-muted-foreground\"}),B.createElement(km,null,\"正在完成转写…\")),B.createElement(cz,{id:\"input-send-button-finalizing-tooltip\",content:\"正在完成…\"})):B.createElement(Hz,{isRecording:p===\"recording\",onClick"
+    ],
+    [
+        "ment(\"button\",{type:\"button\",disabled:!0,\"aria-label\":\"Send message\",\"data-testid\":\"send-button-loading\",className:\"agy-se",
+        "ment(\"button\",{type:\"button\",disabled:!0,\"aria-label\":\"发送消息\",\"data-testid\":\"send-button-loading\",className:\"agy-se"
+    ],
+    [
+        " h-4 text-muted-foreground\"}),B.createElement(km,null,\"Loading...\"))):p===\"submitting\"?B.createElement(\"div\",{className:",
+        " h-4 text-muted-foreground\"}),B.createElement(km,null,\"正在加载…\"))):p===\"submitting\"?B.createElement(\"div\",{className:"
+    ],
+    [
+        " h-4 text-muted-foreground\"}),B.createElement(km,null,\"Sending transcribed message...\")):\nv?B.createElement(CEc,{onClick:f,className:k?\"ml-1",
+        " h-4 text-muted-foreground\"}),B.createElement(km,null,\"正在发送转写消息…\")):\nv?B.createElement(CEc,{onClick:f,className:k?\"ml-1"
+    ],
+    [
+        "ateElement(\"button\",{ref:y,type:\"button\",\"aria-label\":\"Send message\",\"data-testid\":\"send-button\",onClick:()=>{g()},disable",
+        "ateElement(\"button\",{ref:y,type:\"button\",\"aria-label\":\"发送消息\",\"data-testid\":\"send-button\",onClick:()=>{g()},disable"
+    ],
+    [
+        "))};\nconst CEc=({onClick:a,className:b})=>{var c=TP()?\"Cancel (\\u2303C)\":\"Cancel (Ctrl+D)\";return B.createElement(B.Fragment,null,B.cre",
+        "))};\nconst CEc=({onClick:a,className:b})=>{var c=TP()?\"取消 (⌃C)\":\"取消 (Ctrl+D)\";return B.createElement(B.Fragment,null,B.cre"
+    ],
+    [
+        "=(d=d.length>60?`${d.slice(0,57)}...`:d)?`Edit: ${d}`:\"Edit\",g=d?`Delete: ${d}`:\"Delete\";return B.createElement(\"div\",{\"data-testid\":\"queued-d",
+        "=(d=d.length>60?`${d.slice(0,57)}...`:d)?`Edit: ${d}`:\"编辑\",g=d?`Delete: ${d}`:\"删除\";return B.createElement(\"div\",{\"data-testid\":\"queued-d"
+    ],
+    [
+        "(ez,{variant:\"ghost\",size:\"icon-sm\",onClick:c,tooltip:\"Send Now\",\"aria-label\":d?`Send now: ${d}`:\"Send Now\"},B.createElement(br,{name:\"arrow_forward\",size:16})),",
+        "(ez,{variant:\"ghost\",size:\"icon-sm\",onClick:c,tooltip:\"立即发送\",\"aria-label\":d?`Send now: ${d}`:\"立即发送\"},B.createElement(br,{name:\"arrow_forward\",size:16})),"
+    ],
+    [
+        "ez,{variant:\"ghost\",\nsize:\"icon-sm\",onClick:b,tooltip:\"Edit\",\"aria-label\":f},B.createElement(br,{name:\"edit\",size:",
+        "ez,{variant:\"ghost\",\nsize:\"icon-sm\",onClick:b,tooltip:\"编辑\",\"aria-label\":f},B.createElement(br,{name:\"edit\",size:"
+    ],
+    [
+        "(ez,{variant:\"ghost\",size:\"icon-sm\",onClick:a,tooltip:\"Delete\",\"aria-label\":g},B.createElement(br,{name:\"delete\",siz",
+        "(ez,{variant:\"ghost\",size:\"icon-sm\",onClick:a,tooltip:\"删除\",\"aria-label\":g},B.createElement(br,{name:\"delete\",siz"
+    ],
+    [
+        "p-1.5\"},B.createElement(\"span\",{className:\"shrink-0\"},\"Queued Messages\"),B.createElement(\"span\",{className:\"shrink-0 text-[10",
+        "p-1.5\"},B.createElement(\"span\",{className:\"shrink-0\"},\"排队消息\"),B.createElement(\"span\",{className:\"shrink-0 text-[10"
+    ],
+    [
+        "ocus()}catch(y){g(Sg.QUEUED_MESSAGE_EDIT_FAILED,y)}sm(\"Queued message loaded into editor\");n=!0;if(t){m(y=>y+1);try{n=u(await q(t))===!0}finall",
+        "ocus()}catch(y){g(Sg.QUEUED_MESSAGE_EDIT_FAILED,y)}sm(\"排队消息已载入编辑器\");n=!0;if(t){m(y=>y+1);try{n=u(await q(t))===!0}finall"
+    ],
+    [
+        "e(w));h({title:\"Couldn't edit queued message\",message:\"It was already sent or couldn't be removed from the queue.\",\ntag:\"queued-edit-failed\"})}}finally{q()}},[f,a,k,g,b",
+        "e(w));h({title:\"Couldn't edit queued message\",message:\"消息已发送或无法从队列中移除。\",\ntag:\"queued-edit-failed\"})}}finally{q()}},[f,a,k,g,b"
+    ],
+    [
+        ":a,activeAgentScript:b,supportsWorkflows:c}){return a?\"Message subagent, @ to mention\"+(c?\", / for actions\":\"\"):b?.inputPlaceholder||\"Ask anything, @ to mention\"+(c?\", / for actions\":\"\")}function RFc({sendDisabledReason:a,attachmentsErr",
+        ":a,activeAgentScript:b,supportsWorkflows:c}){return a?\"向子智能体发送消息，使用 @ 提及\"+(c?\"，使用 / 执行操作\":\"\"):b?.inputPlaceholder||\"随时提问，使用 @ 提及\"+(c?\"，使用 / 执行操作\":\"\")}function RFc({sendDisabledReason:a,attachmentsErr"
+    ],
+    [
+        ".fileDiffComments,fileComments:Ff.fileComments}))),sm(\"Queued message sent\")}catch(gC){Hq();gi.dispose();od(Sg.QUEUED_MESSAGE_SEND_FAILED,gC);sm(\"Failed to send queued message\");return}try{Hq(await Um(Ea({messageId:tj,recipient:L}",
+        ".fileDiffComments,fileComments:Ff.fileComments}))),sm(\"排队消息已发送\")}catch(gC){Hq();gi.dispose();od(Sg.QUEUED_MESSAGE_SEND_FAILED,gC);sm(\"发送排队消息失败\");return}try{Hq(await Um(Ea({messageId:tj,recipient:L}"
+    ],
+    [
+        "ension-new-conversation\",dataTooltipId:m,\"aria-label\":\"New Conversation\"}),\nB.createElement(cz,{id:m,delayShow:300,place:\"bottom\"},\"New Conversation\"),c?.showOpenInHub&&f&&B.createElement(B.Fragment,null",
+        "ension-new-conversation\",dataTooltipId:m,\"aria-label\":\"新建会话\"}),\nB.createElement(cz,{id:m,delayShow:300,place:\"bottom\"},\"新建会话\"),c?.showOpenInHub&&f&&B.createElement(B.Fragment,null"
+    ],
+    [
+        ".createElement(cz,{id:n,delayShow:300,place:\"bottom\"},\"Open in Hub\"))):null};function qLc({isOpen:a,onClose:b,onConfirm:c",
+        ".createElement(cz,{id:n,delayShow:300,place:\"bottom\"},\"在中心打开\"))):null};function qLc({isOpen:a,onClose:b,onConfirm:c"
+    ],
+    [
+        "createElement(oz,{isOpen:a,onClose:b,onSubmit:c,title:\"Update Available\",className:\"rounded-lg max-w-md\"},B.createElement(\"div",
+        "createElement(oz,{isOpen:a,onClose:b,onSubmit:c,title:\"有可用更新\",className:\"rounded-lg max-w-md\"},B.createElement(\"div"
+    ],
+    [
+        "you'll need to manually restart them.`:d.length===1?f?\"You have a conversation in progress. Updating will interrupt it, and it will automatically resume once the update completes.\":\"You have a conversation in progress. Updating will cancel it and you'll need to manually restart it.\":\n\"Updating will restart the server and apply the latest changes.\"),d.length>0&&B.createElement(\"div\",{className:\"mt-3 b",
+        "you'll need to manually restart them.`:d.length===1?f?\"您有正在进行的会话。更新将中断会话，更新完成后会自动恢复。\":\"您有正在进行的会话。更新将取消会话，您需要手动重新开始。\":\n\"更新将重启服务器并应用最新更改。\"),d.length>0&&B.createElement(\"div\",{className:\"mt-3 b"
+    ],
+    [
+        "ssName:\"text-xs font-semibold opacity-70 block mb-1\"},\"Active Tasks & Conversations:\"),B.createElement(\"ul\",{className:\"space-y-1\"},d.map(g",
+        "ssName:\"text-xs font-semibold opacity-70 block mb-1\"},\"活动任务与会话：\"),B.createElement(\"ul\",{className:\"space-y-1\"},d.map(g"
+    ],
+    [
+        "eElement(ez,{size:\"md\",variant:\"secondary\",onClick:b},\"Cancel\"),B.createElement(ez,{size:\"md\",variant:\"primary\",onClick:c,\"data-autofocus\":\"true\"},d.length>0?\"Update Anyway\":\"Update\"))))};function rLc(){var {shouldShow:a,isUpdating:b=!1",
+        "eElement(ez,{size:\"md\",variant:\"secondary\",onClick:b},\"取消\"),B.createElement(ez,{size:\"md\",variant:\"primary\",onClick:c,\"data-autofocus\":\"true\"},d.length>0?\"仍然更新\":\"更新\"))))};function rLc(){var {shouldShow:a,isUpdating:b=!1"
+    ]
+]

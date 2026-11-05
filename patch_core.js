@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { loadRuleSet } = require('./rules_loader');
 const { createHubLoader } = require('./hub_loader');
+const { createManagedRuntime } = require('./managed_runtime');
 
 const TARGET_IDE_VERSION = '2.6.0';
 const TARGET_COMMIT = '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd';
@@ -30,25 +31,51 @@ const HUB_IDENTITY = Object.freeze({
             'c6d2f63ea6f1057c8c0262c977e27d7ddb4d34f8ddd0584efee2fd9145699c790d6e3fdbc6189f557e8e9d5656d40694ee769385b35f947d2f6c1e303bd98afe',
         ],
         darwin: [
-            'ca1c6241a315dd6d00bd0ca32d7f2e92e5949292a125146ac62f65bf13bf7d2eb113b8a8ae7de5f54b3f100d31dcc9207d4c1e3d6425973f10dca4aab8da3080',
-            '58aee813cb585cd031737eaf288d4e30d4c1208bc429c3ee1ce3c4553ff4d0d655485423da2ff91f4db4f6c10908e6a6776d71fdf679cb676769cd1294022da4',
-            '6a888f4df28bd4d582780a7c5d03a3b915fca47bf82d70c1983bd83981fc18c8fa19da9aa546259a8c6255c532e0370808c3314e71f89e87f4ddeb667b69963f',
+            '7b5736881569eab5cf51fb68a55b7f3319e31e0e916eea0c0f7fa4f956e74cd627ac9ae8ffd6c28bcfef91c4b0f4bbdc8daa5413553696d283cc3b4f7cad3e34',
+            'e39b8c7d43a870d0dff2ab5750198847b0542c92204ae403e677e3d8233b7a89281204fe16a9d46cc719f1a51bc958bbf3ddeb62b3420c465a6bd9b6b52e778b',
         ],
     },
     expectedSourceSha256: 'c30421a32a0c473db20fc5fb1a6b5b644242684689dc6283ce701d7581df5913',
+    macos150SourceSha256: 'b883ffb65dfb79ceef6a1dc07a5d4cbc4ffefb9d4f557a75238883708071dd9f',
 });
 const HUB_REQUEST_SEAM = 'E.path.endsWith(".svg")&&!s.has(E.scheme)?g({cancel:!l(m)}):g({cancel:!1})}),$P.defaultSession.webRequest.onHeadersReceived';
 
-function injectHubLoader(content, rules) {
+function injectHubLoader(content, rules, macosRules, managedConfig) {
     if (!rules.length) return content;
     if (!content.startsWith(PATCH_MARKER + '\n')) throw new Error('hub bundle marker mismatch');
     if (content.split(HUB_REQUEST_SEAM).length !== 2) throw new Error('hub request safety seam mismatch');
     const config = { ...HUB_IDENTITY, rules };
+    if (macosRules) config.platforms = { darwin: {
+        expectedSourceSha256: HUB_IDENTITY.macos150SourceSha256,
+        rules: macosRules,
+    } };
     const bootstrap = 'import { createRequire as zhHubCreateRequire } from "node:module";\n'
-        + `const zhHubRuntime = (${createHubLoader.toString()})(${JSON.stringify(config)}, zhHubCreateRequire(import.meta.url));\n`;
+        + 'const zhHubRequire = zhHubCreateRequire(import.meta.url);\n'
+        + (managedConfig ? `const zhManagedRuntime = process.platform === "darwin" ? (${createManagedRuntime.toString()})(${JSON.stringify(managedConfig)}, zhHubRequire) : undefined;\n` : '')
+        + `const zhHubRuntime = (${createHubLoader.toString()})(${managedConfig ? `Object.assign(${JSON.stringify(config)}, {managedRuntime:zhManagedRuntime})` : JSON.stringify(config)}, zhHubRequire);\n`;
     const hooked = content.replace(HUB_REQUEST_SEAM,
         HUB_REQUEST_SEAM.replace(':g({cancel:!1})}),', ':zhHubRuntime.redirect(m,g)}),'));
     return hooked.replace(PATCH_MARKER + '\n', () => PATCH_MARKER + '\n' + bootstrap);
+}
+
+function injectManagedExtension(content, config) {
+    if (!content.startsWith(PATCH_MARKER + '\n')) throw Error('managed extension marker mismatch');
+    const replacements = [
+        ['async acquireInstalledBinaryPath(a,b,c,d){cd();ed(c);',
+            'async acquireInstalledBinaryPath(a,b,c,d){cd();ed(c);if(zhManagedRuntime){let managed=await zhManagedRuntime.acquire();this.lastCacheHit=!0;this.lastCliVersion=managed.version;this.lastVersionCheckMs=0;this.lastVersionCheckSource="managed_local";this.lastVersionCheckTimeout=!1;this.lastDownloadReason=void 0;this.lastLockWaitMs=0;this.preflightAcquisition=void 0;this.forceVersionCheckOnNextAcquire=!1;this.lastBinaryPath=managed.path;return managed.path;}'],
+        ['if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var M=this.lastBinaryPath;',
+            'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var M=zhManagedRuntime?B(await F(zhManagedRuntime.revalidate(this.lastBinaryPath))):this.lastBinaryPath;'],
+        ['let c=this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;',
+            'let c=zhManagedRuntime&&this.lastBinaryPath||this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;'],
+        ['lock_wait_ms:this.lastLockWaitMs,suspend_detected:ee,success:!0});return this.serverUrl}catch(fb)',
+            'lock_wait_ms:this.lastLockWaitMs,suspend_detected:ee,success:!0});if(zhManagedRuntime&&zhManagedRuntime.owns(this.lastBinaryPath))void Promise.resolve().then(()=>zhManagedRuntime.checkUpdates(()=>Va(fb,{appendLine(){}}),{appendLine:line=>{try{this.getOrCreateOutputChannel().appendLine(line)}catch{}}})).catch(()=>{});return this.serverUrl}catch(fb)'],
+    ];
+    for (const [from, to] of replacements) {
+        if (content.split(from).length !== 2) throw Error('managed extension safety seam mismatch');
+        content = content.replace(from, to);
+    }
+    return content.replace(PATCH_MARKER + '\n', () => PATCH_MARKER + '\n' +
+        `const zhManagedRuntime = process.platform === "darwin" ? (${createManagedRuntime.toString()})(${JSON.stringify(config)}, require) : undefined;\n`);
 }
 
 function preserveHubNavigation(content) {
@@ -609,11 +636,19 @@ function buildCandidates(options = {}) {
 
         reportProgress(options, 'modify', '正在更新 out/nls.messages.json 多语言本地化资源...', { file: NLS_PATH });
         if (rules.agy_hub_web) {
-            files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web), 'utf8');
+            files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web,
+                rules.agy_hub_web_macos150, options.managedRuntime), 'utf8');
             const watcherPath = BUNDLE_PATHS.agy_vscode_extension;
             files[watcherPath] = Buffer.from(preserveHubNavigation(files[watcherPath].toString('utf8')), 'utf8');
+            const platformRules = process.platform === 'darwin'
+                ? (rules.agy_hub_web_macos150 || rules.agy_hub_web) : rules.agy_hub_web;
             reportProgress(options, 'verify',
-                `已配置 ${rules.agy_hub_web.length} 条 agy 前端规则；实际源文哈希与规则消费将在 IDE 加载时验证。`);
+                options.managedRuntime ? '已配置受管 agy 预编译前端缓存；启动时校验受管运行文件与缓存身份。' :
+                    `已配置 ${platformRules.length} 条 agy 前端规则；实际源文哈希与规则消费将在 IDE 加载时验证。`);
+        }
+        if (options.managedRuntime) {
+            const extensionPath = BUNDLE_PATHS.agy_vscode_extension;
+            files[extensionPath] = Buffer.from(injectManagedExtension(files[extensionPath].toString('utf8'), options.managedRuntime));
         }
         const nlsMessages = JSON.parse(getSourceContent(options, fsApi, installDir, NLS_PATH, existingManifest).toString('utf8'));
         files[NLS_PATH] = jsonBuffer(patchNlsMessages(nlsMessages));
@@ -701,12 +736,24 @@ function allowedRestoreTargets(options, fsApi, installDir) {
     return targets;
 }
 
-function writeAtomic(fsApi, target, content) {
+function writeAtomic(fsApi, target, content, beforeAtomicReplace) {
     fsApi.mkdirSync(path.dirname(target), { recursive: true });
     const temporary = `${target}.ag-patch-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
     try {
+        if (fsApi === defaultFs && process.platform === 'darwin' && fsApi.existsSync(target)) {
+            childProcess.execFileSync('/bin/cp', ['-p', target, temporary], { stdio: 'pipe' });
+        }
         fsApi.writeFileSync(temporary, content);
+        if (typeof fsApi.fsyncSync === 'function') {
+            const fd = fsApi.openSync(temporary, 'r+');
+            try { fsApi.fsyncSync(fd); } finally { fsApi.closeSync(fd); }
+        }
+        beforeAtomicReplace?.(target, content);
         fsApi.renameSync(temporary, target);
+        if (process.platform !== 'win32' && typeof fsApi.fsyncSync === 'function') {
+            const fd = fsApi.openSync(path.dirname(target), 'r');
+            try { fsApi.fsyncSync(fd); } finally { fsApi.closeSync(fd); }
+        }
     } finally {
         if (fsApi.existsSync(temporary)) fsApi.rmSync(temporary, { force: true });
     }
@@ -798,8 +845,14 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
 function applyPatch(options = {}) {
     const fsApi = io(options);
     if (processIsRunning(options)) return { ok: false, reason: 'Antigravity IDE is running' };
-    const candidates = buildCandidates(options);
+    const candidates = options.preparedCandidates || buildCandidates(options);
     if (!candidates.ok) return candidates;
+    if (options.preparedCandidates) {
+        const current = inspectInstallation(options);
+        if (!current.ok) return current;
+        if (current.installDir !== candidates.inspection.installDir || current.ideVersion !== candidates.inspection.ideVersion ||
+            current.commit !== candidates.inspection.commit) return { ok: false, reason: 'prepared candidate installation mismatch' };
+    }
     try {
         validateBundleCandidates(options, fsApi, candidates.files);
     } catch (error) {
@@ -809,6 +862,8 @@ function applyPatch(options = {}) {
     const entries = targetEntries(candidates, installDir);
     const manifestFile = manifestPath(options);
     const existingManifest = fsApi.existsSync(manifestFile) ? readJson(fsApi, manifestFile) : null;
+    const originalManifest = fsApi.existsSync(manifestFile) ? fsApi.readFileSync(manifestFile) : null;
+    let manifestWritten = false;
     if (candidates.inspection.partiallyPatched) {
         const canUpgrade = existingManifest && existingManifest.files
             && Object.values(BUNDLE_PATHS).every(relative => {
@@ -824,11 +879,14 @@ function applyPatch(options = {}) {
         if (!validation.ok) return validation;
     }
     if (entries.every(entry => sameBytes(fsApi, entry.target, entry.content))) {
+        try { options.afterManifestWrite?.({ manifest: existingManifest, candidates }); }
+        catch (error) { return { ok: false, reason: `post-manifest operation failed: ${error.message}` }; }
         return { ok: true, changed: false, manifestPath: manifestFile, ruleResults: candidates.ruleResults };
     }
 
     const originals = new Map();
     const backups = new Map();
+    const pendingBackups = new Set();
     const manifest = {
         schemaVersion: 1,
         ideVersion: TARGET_IDE_VERSION,
@@ -861,6 +919,7 @@ function applyPatch(options = {}) {
                 }
                 originalContent = currentTargetContent;
                 backups.set(backupPath, originalContent);
+                pendingBackups.add(backupPath);
             }
             manifest.files[entry.key] = {
                 target: entry.target,
@@ -870,33 +929,75 @@ function applyPatch(options = {}) {
             };
         }
         options.beforeWrite?.();
+        if (options.managedRuntime) {
+            for (const [target, original] of originals) {
+                if (!sameBytes(fsApi, target, original)) throw Error('third-party change before write');
+            }
+        }
         if (backups.size > 0) {
             reportProgress(options, 'backup', '正在创建原始版本绑定备份...');
             for (const [backupPath, content] of backups) {
-                if (fsApi.existsSync(backupPath)) continue;
+                if (fsApi.existsSync(backupPath)) {
+                    if (pendingBackups.has(backupPath)) options.beforeAtomicReplace?.(backupPath, content);
+                    continue;
+                }
                 fsApi.mkdirSync(path.dirname(backupPath), { recursive: true });
+                if (options.managedRuntime) {
+                    writeAtomic(fsApi, backupPath, content, options.beforeAtomicReplace);
+                    continue;
+                }
                 fsApi.writeFileSync(backupPath, content);
+                if (typeof fsApi.fsyncSync === 'function') {
+                    const fd = fsApi.openSync(backupPath, 'r+');
+                    try { fsApi.fsyncSync(fd); } finally { fsApi.closeSync(fd); }
+                    if (process.platform !== 'win32') {
+                        const dirFd = fsApi.openSync(path.dirname(backupPath), 'r');
+                        try { fsApi.fsyncSync(dirFd); } finally { fsApi.closeSync(dirFd); }
+                    }
+                }
             }
             reportProgress(options, 'backup', '原始文件备份完成。');
         }
         reportProgress(options, 'write', '正在安全写入汉化文件到目标目录...');
         for (const entry of entries) {
-            if (!sameBytes(fsApi, entry.target, entry.content)) writeAtomic(fsApi, entry.target, entry.content);
+            if (!sameBytes(fsApi, entry.target, entry.content)) writeAtomic(fsApi, entry.target, entry.content, options.beforeAtomicReplace);
         }
         reportProgress(options, 'write', '所有汉化文件写入完成！');
         invalidateActiveLanguagePackCache(options, fsApi);
         reportProgress(options, 'clean', '已清理语言包运行时缓存。');
         options.verifyWrittenFiles?.();
-        writeAtomic(fsApi, manifestFile, jsonBuffer(manifest));
+        manifestWritten = true;
+        writeAtomic(fsApi, manifestFile, jsonBuffer(manifest), options.beforeAtomicReplace);
+        options.afterManifestWrite?.({ manifest, candidates });
         return { ok: true, changed: true, manifestPath: manifestFile, ruleResults: candidates.ruleResults };
     } catch (error) {
+        // The CLI's complete app/signature journal is the sole rollback owner.
+        if (options.deferManagedRollback === true) return { ok: false, partial: true, rollbackDeferred: true,
+            reason: `patch failed; rollback deferred to managed journal: ${error.message}` };
         const rollbackErrors = [];
+        if (options.managedRuntime) {
+            for (const [target, original] of originals) {
+                if (!sameBytes(fsApi, target, original) && !sameBytes(fsApi, target, entries.find(entry => entry.target === target).content)) {
+                    rollbackErrors.push(`${target}: third-party change; refusing rollback`);
+                }
+            }
+            if (manifestWritten && !sameBytes(fsApi, manifestFile, jsonBuffer(manifest)) &&
+                !(originalManifest && sameBytes(fsApi, manifestFile, originalManifest))) rollbackErrors.push('backup manifest: third-party change; refusing rollback');
+            if (rollbackErrors.length) return { ok: false, partial: true,
+                reason: `patch failed and rollback was refused: ${error.message}; ${rollbackErrors.join('; ')}` };
+        }
         for (const [target, original] of originals) {
             try {
-                if (!sameBytes(fsApi, target, original)) writeAtomic(fsApi, target, original);
+                if (!sameBytes(fsApi, target, original)) writeAtomic(fsApi, target, original, options.beforeAtomicReplace);
             } catch (rollbackError) {
                 rollbackErrors.push(`${target}: ${rollbackError.message}`);
             }
+        }
+        if (options.managedRuntime && manifestWritten) {
+            try {
+                if (originalManifest) writeAtomic(fsApi, manifestFile, originalManifest, options.beforeAtomicReplace);
+                else fsApi.rmSync(manifestFile, { force: true });
+            } catch (rollbackError) { rollbackErrors.push(`backup manifest: ${rollbackError.message}`); }
         }
         return {
             ok: false,
@@ -961,9 +1062,12 @@ function revertPatch(options = {}) {
     const patched = new Map(restoreEntries.map(entry => [entry.target, fsApi.readFileSync(entry.target)]));
     try {
         options.beforeWrite?.();
+        if (options.managedRuntime) {
+            for (const [target, content] of patched) if (!sameBytes(fsApi, target, content)) throw Error('third-party change before restore');
+        }
         for (const entry of restoreEntries) {
             reportProgress(options, 'restore', `正在还原 ${entry.key}...`, { file: entry.key });
-            writeAtomic(fsApi, entry.target, entry.content);
+            writeAtomic(fsApi, entry.target, entry.content, options.beforeAtomicReplace);
             reportProgress(options, 'restore', `${entry.key} 还原成功！`, { file: entry.key });
         }
         invalidateActiveLanguagePackCache(options, fsApi);
@@ -971,10 +1075,21 @@ function revertPatch(options = {}) {
         options.verifyWrittenFiles?.();
         return { ok: true, changed: true, manifestPath: manifestFile };
     } catch (error) {
+        if (options.deferManagedRollback === true) return { ok: false, partial: true, rollbackDeferred: true,
+            reason: `revert failed; rollback deferred to managed journal: ${error.message}` };
         const rollbackErrors = [];
+        if (options.managedRuntime) {
+            for (const [target, content] of patched) {
+                if (!sameBytes(fsApi, target, content) && !sameBytes(fsApi, target, restoreEntries.find(entry => entry.target === target).content)) {
+                    rollbackErrors.push(`${target}: third-party change; refusing rollback`);
+                }
+            }
+            if (rollbackErrors.length) return { ok: false, partial: true,
+                reason: `revert failed and rollback was refused: ${error.message}; ${rollbackErrors.join('; ')}` };
+        }
         for (const [target, content] of patched) {
             try {
-                if (!sameBytes(fsApi, target, content)) writeAtomic(fsApi, target, content);
+                if (!sameBytes(fsApi, target, content)) writeAtomic(fsApi, target, content, options.beforeAtomicReplace);
             } catch (rollbackError) {
                 rollbackErrors.push(`${target}: ${rollbackError.message}`);
             }

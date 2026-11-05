@@ -1,7 +1,57 @@
 'use strict';
 
+function compileHubSource(bytes, rules, expectedSourceSha256, expectedCounts) {
+    return createHubLoader({ rules, expectedSourceSha256, expectedCounts, report: false }, require).compile(bytes);
+}
+
 // Kept self-contained: patch_core embeds this function in the ESM main process.
 function createHubLoader(config, requireFn, testAdapters) {
+    function compileSource(bytes, rules, expectedSourceSha256, expectedCounts, requireFn) {
+        if (requireFn('node:crypto').createHash('sha256').update(bytes).digest('hex') !== expectedSourceSha256) throw Error('source identity');
+        const source = bytes.toString('utf8');
+        if (!Array.isArray(rules) || !rules.length) throw Error('rules');
+        if (expectedCounts !== undefined && (!Array.isArray(expectedCounts) ||
+            expectedCounts.length !== rules.length)) throw Error('rules');
+        const replacements = new Map();
+        for (let index = 0; index < rules.length; index++) {
+            const rule = rules[index];
+            if (!Array.isArray(rule) || rule.length !== 2 || typeof rule[0] !== 'string' || rule[0].length < 16 ||
+                typeof rule[1] !== 'string' || !rule[1] || rule[0] === rule[1]) throw Error('rules');
+            const count = expectedCounts === undefined ? 0 : expectedCounts[index];
+            if (replacements.has(rule[0])) throw Error('duplicate rules');
+            replacements.set(rule[0], { target: rule[1], expected: count, consumed: 0, nextEnd: 0 });
+        }
+        const literals = [...replacements.keys()].sort((a, b) => b.length - a.length);
+        const pattern = new RegExp(literals.map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+        if (expectedCounts === undefined) {
+            const prefixes = new Map();
+            // Look ahead at every start, including matches hidden by another rule's replacement.
+            for (const match of source.matchAll(new RegExp('(?=(' + pattern.source + '))', 'g'))) {
+                if (!prefixes.has(match[1])) {
+                    prefixes.set(match[1], literals.filter(literal => match[1].startsWith(literal)));
+                }
+                for (const literal of prefixes.get(match[1])) {
+                    const rule = replacements.get(literal);
+                    // String.split counts non-overlapping occurrences independently for each literal.
+                    if (match.index >= rule.nextEnd) {
+                        rule.expected++;
+                        rule.nextEnd = match.index + literal.length;
+                    }
+                }
+            }
+        }
+        for (const rule of replacements.values()) {
+            if (!Number.isSafeInteger(rule.expected) || rule.expected < 1) throw Error('rules count');
+        }
+        const candidate = source.replace(pattern, match => {
+            const rule = replacements.get(match);
+            rule.consumed++;
+            return rule.target;
+        });
+        for (const rule of replacements.values()) if (rule.consumed !== rule.expected) throw Error('rules count');
+        return Buffer.from(candidate);
+    }
+    if (config.platforms?.[process.platform]) config = { ...config, ...config.platforms[process.platform] };
     const http = requireFn('node:http');
     const fs = requireFn('node:fs');
     const path = requireFn('node:path');
@@ -9,12 +59,13 @@ function createHubLoader(config, requireFn, testAdapters) {
     const crypto = requireFn('node:crypto');
     const cp = requireFn('node:child_process');
     const adapters = testAdapters || {};
+    const managed = config.managedRuntime ? config.managedRuntime : undefined;
     const timeout = adapters.timeoutMs || 12000;
     const loopbackHost = adapters.loopbackHost || (process.platform === 'win32' ? '127.0.0.2' : '127.0.0.1');
     const defaultAgyName = process.platform === 'win32' ? 'agy.exe' : 'agy';
     const agyCandidate = path.join(os.homedir(), '.gemini', 'bin', defaultAgyName);
-    const agyFallback = path.join(os.homedir(), '.local', 'bin', defaultAgyName);
-    const agyPath = (typeof fs.existsSync === 'function' && fs.existsSync(agyCandidate)) || typeof fs.existsSync !== 'function'
+    const agyFallback = process.platform === 'darwin' ? agyCandidate : path.join(os.homedir(), '.local', 'bin', defaultAgyName);
+    let agyPath = (typeof fs.existsSync === 'function' && fs.existsSync(agyCandidate)) || typeof fs.existsSync !== 'function'
         ? agyCandidate : agyFallback;
     const jobs = new Map();
     const routes = new Map();
@@ -269,7 +320,7 @@ if(!$ok){throw 'root'}
                         if (stepsLeft <= 0 || seen.has(currentPid)) return reject(Error('owner'));
                         seen.add(currentPid);
 
-                        cp.execFile('/bin/ps', ['-ww', '-p', String(currentPid), '-o', 'ppid=,lstart=,command='], { timeout: 2000 }, (psErr, psStdout) => {
+                        cp.execFile('/bin/ps', ['-ww', '-p', String(currentPid), '-o', 'ppid=,lstart=,comm='], { timeout: 2000 }, (psErr, psStdout) => {
                             if (psErr || !psStdout) return reject(Error('owner'));
                             const match = psStdout.trim().match(/^(\d+)\s+([A-Za-z]{3}\s+[A-Za-z]{3}\s+\d+\s+\d+:\d+:\d+\s+\d{4})\s+(.+)$/);
                             if (!match) return reject(Error('owner'));
@@ -278,10 +329,17 @@ if(!$ok){throw 'root'}
                             const command = match[3];
 
                             if (isFirst) {
-                                if (!command.startsWith(agyPath)) return reject(Error('owner'));
+                                if (command !== agyPath) return reject(Error('owner'));
                                 isFirst = false;
                             } else {
-                                if (!command.startsWith(appBundle) && !command.startsWith(execPath)) return reject(Error('owner'));
+                                const helperRoot = appBundle + '/Contents/Frameworks/';
+                                const helper = command.startsWith(helperRoot) && /^([^/]+)\.app\/Contents\/MacOS\/([^/]+)$/.exec(command.slice(helperRoot.length));
+                                const helperNames = [path.basename(appBundle, '.app') + ' Helper', 'Antigravity Helper'];
+                                const helperName = helper && helper[1].replace(/ \((?:Plugin|Renderer|GPU)\)$/, '');
+                                if (currentPid === rootPid ? command !== execPath :
+                                    !helper || helper[1] !== helper[2] || !helperNames.includes(helperName)) {
+                                    return reject(Error('owner'));
+                                }
                             }
 
                             chain.push(`${currentPid}:${lstart}`);
@@ -327,51 +385,16 @@ if(!$ok){throw 'root'}
             request.on('error', reject);
         });
     }
-    function translate(bytes) {
-        const source = bytes.toString('utf8');
-        if (!Array.isArray(config.rules) || !config.rules.length) throw Error('rules');
-        if (config.expectedCounts !== undefined && (!Array.isArray(config.expectedCounts) ||
-            config.expectedCounts.length !== config.rules.length)) throw Error('rules');
-        const replacements = new Map();
-        for (let index = 0; index < config.rules.length; index++) {
-            const rule = config.rules[index];
-            if (!Array.isArray(rule) || rule.length !== 2 || typeof rule[0] !== 'string' || rule[0].length < 16 ||
-                typeof rule[1] !== 'string' || !rule[1] || rule[0] === rule[1]) throw Error('rules');
-            const count = config.expectedCounts === undefined ? 0 : config.expectedCounts[index];
-            if (replacements.has(rule[0])) throw Error('duplicate rules');
-            replacements.set(rule[0], { target: rule[1], expected: count, consumed: 0, nextEnd: 0 });
-        }
-        const literals = [...replacements.keys()].sort((a, b) => b.length - a.length);
-        const pattern = new RegExp(literals.map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
-        if (config.expectedCounts === undefined) {
-            const prefixes = new Map();
-            // Look ahead at every start, including matches hidden by another rule's replacement.
-            for (const match of source.matchAll(new RegExp('(?=(' + pattern.source + '))', 'g'))) {
-                if (!prefixes.has(match[1])) {
-                    prefixes.set(match[1], literals.filter(literal => match[1].startsWith(literal)));
-                }
-                for (const literal of prefixes.get(match[1])) {
-                    const rule = replacements.get(literal);
-                    // String.split counts non-overlapping occurrences independently for each literal.
-                    if (match.index >= rule.nextEnd) {
-                        rule.expected++;
-                        rule.nextEnd = match.index + literal.length;
-                    }
-                }
-            }
-        }
-        for (const rule of replacements.values()) {
-            if (!Number.isSafeInteger(rule.expected) || rule.expected < 1) throw Error('rules count');
-        }
-        const candidate = source.replace(pattern, match => {
-            const rule = replacements.get(match);
-            rule.consumed++;
-            return rule.target;
-        });
-        for (const rule of replacements.values()) if (rule.consumed !== rule.expected) throw Error('rules count');
-        return Buffer.from(candidate);
-    }
     async function validate(origin, expectedOwner) {
+        if (managed) {
+            const active = await managed.acquire();
+            agyPath = active.path;
+            const owner = await checkOwner(origin);
+            if (!owner || expectedOwner !== undefined && owner !== expectedOwner) throw Error('owner changed');
+            await managed.revalidate(active.path);
+            if (await checkOwner(origin) !== owner) throw Error('owner changed');
+            return { owner, candidate: active.candidate };
+        }
         if (config.expectedIdeVersion !== undefined || config.expectedIdeCommit !== undefined) {
             if (typeof config.expectedIdeVersion !== 'string' || !config.expectedIdeVersion ||
                 typeof config.expectedIdeCommit !== 'string' || !config.expectedIdeCommit) throw Error('IDE configuration');
@@ -428,7 +451,7 @@ if(!$ok){throw 'root'}
             if (sourceHash !== config.expectedSourceSha256) throw Error('source identity');
             const rulesKey = JSON.stringify([config.rules, typeof config.expectedCounts, config.expectedCounts]);
             const candidate = translated && translated.sourceHash === sourceHash && translated.rulesKey === rulesKey ?
-                translated.candidate : translate(source);
+                translated.candidate : compileSource(source, config.rules, config.expectedSourceSha256, config.expectedCounts, requireFn);
             if (!disposed) translated = { sourceHash, rulesKey, candidate };
             return candidate;
         })();
@@ -464,7 +487,7 @@ if(!$ok){throw 'root'}
                         announced = true;
                         console.info('[Antigravity Chinese hub] active ' + JSON.stringify({
                             source: config.expectedSourceSha256, candidate: sha(fresh.candidate, 'sha256'),
-                            rules: config.rules.length,
+                            rules: managed ? 'precompiled' : config.rules.length,
                         }));
                     }
                 } catch {
@@ -530,7 +553,7 @@ if(!$ok){throw 'root'}
             await new Promise(resolve => { service.close(resolve); if (service.closeAllConnections) service.closeAllConnections(); });
         }
     }
-    return { redirect, dispose };
+    return { redirect, dispose, compile: bytes => compileSource(bytes, config.rules, config.expectedSourceSha256, config.expectedCounts, requireFn) };
 }
 
-module.exports = { createHubLoader };
+module.exports = { createHubLoader, compileHubSource };

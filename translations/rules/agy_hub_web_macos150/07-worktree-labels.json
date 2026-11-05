@@ -1,0 +1,18 @@
+[
+    [
+        ",H=(0,B.useMemo)(()=>{switch(b.type){case \"sot\":return\"Local\";case \"copy\":return\"New Worktree\";case \"environment\":let J=h.find(K=>K.type===\"environm",
+        ",H=(0,B.useMemo)(()=>{switch(b.type){case \"sot\":return\"本机\";case \"copy\":return\"新建工作树\";case \"environment\":let J=h.find(K=>K.type===\"environm"
+    ],
+    [
+        "bel:b.id;case \"jj_worktree\":return Br(b.worktreeUri)??\"Unknown Worktree\";default:return\"Local\"}},[b,h]);return B.createElement(\"div\",{className:\"fle",
+        "bel:b.id;case \"jj_worktree\":return Br(b.worktreeUri)??\"未知工作树\";default:return\"本机\"}},[b,h]);return B.createElement(\"div\",{className:\"fle"
+    ],
+    [
+        "Navigable:!0,finalFocus:F},B.createElement(j4,\n{title:\"Local\",icon:B.createElement(br,{name:\"computer\",size:14,clas",
+        "Navigable:!0,finalFocus:F},B.createElement(j4,\n{title:\"本机\",icon:B.createElement(br,{name:\"computer\",size:14,clas"
+    ],
+    [
+        "ion:\"local\"}});d();D(!1)}}),B.createElement(j4,{title:\"New Worktree\",icon:B.createElement(br,{name:\"call_split\",size:14,cl",
+        "ion:\"local\"}});d();D(!1)}}),B.createElement(j4,{title:\"新建工作树\",icon:B.createElement(br,{name:\"call_split\",size:14,cl"
+    ]
+]
