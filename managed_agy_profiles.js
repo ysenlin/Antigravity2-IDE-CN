@@ -2,6 +2,10 @@
 
 // Frontend authorization is independent of the backend version.
 const FRONTEND_PROFILES = Object.freeze([
+    Object.freeze({ sourceSha256: "c30421a32a0c473db20fc5fb1a6b5b644242684689dc6283ce701d7581df5913", rulesModule: "agy_hub_web",
+        rulesSha256: "5f02d187993cde3f9661f7bd8c6046bd97d2ecf17996da157b06f7146853cf3f", cacheSha256: "8770e93fc4a44b186141877545929f3f3e7c2f9d91d805a1a9d35247a8835842" }),
+    Object.freeze({ sourceSha256: "b883ffb65dfb79ceef6a1dc07a5d4cbc4ffefb9d4f557a75238883708071dd9f", rulesModule: "agy_hub_web_macos150",
+        rulesSha256: "87b4c91cdbad4c301607f1b54612d1f746177d1ad2d55749b2f9e569e3ba995e", cacheSha256: "11b933d0fff662e5c82541707c63419f49405f0d049251fa57e829c3d29c29cf" }),
     Object.freeze({ sourceSha256: 'c30421a32a0c473db20fc5fb1a6b5b644242684689dc6283ce701d7581df5913', rulesModule: 'agy_hub_web',
         rulesSha256: '8fb2e827e38179f8481ce2a15d101d082f779b9a7715c784edfd4e0b1af22d40', cacheSha256: '4466e569bf274a9444a30d1148265b275203e9ac7ed417d9a9464cc74b9c96f3' }),
     Object.freeze({ sourceSha256: 'b883ffb65dfb79ceef6a1dc07a5d4cbc4ffefb9d4f557a75238883708071dd9f', rulesModule: 'agy_hub_web_macos150',

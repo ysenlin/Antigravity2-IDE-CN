@@ -614,5 +614,13 @@
   [
     "const x4b=a=>{var b=a.renderInfo,c=a.eventType,d=a.message;a=H_(b);if(a!==void 0)return(b=b?.titlePrefix)?typeof a===\"string\"?`${b} ${a}`:B.createElement(\"span\",{className:\"inline-flex items-center gap-1\"},b,a):a;",
     "const x4b=a=>{var b=a.renderInfo,c=a.eventType,d=a.message;a=H_(b);if(c===\"task_notification\"&&!b?.titlePrefix&&!b?.titleParts?.length&&typeof b?.title===\"string\"&&b.title.endsWith(\" finished\")&&b.title.slice(0,-9).trim())return b.title.slice(0,-9)+\" 已完成\";if(a!==void 0)return(b=b?.titlePrefix)?typeof a===\"string\"?`${b} ${a}`:B.createElement(\"span\",{className:\"inline-flex items-center gap-1\"},b,a):a;"
+  ],
+  [
+    "case \"generic\":return{id:c,icon:d,title:\"Agent terminated due to error\",message:a.customMessage?B.createElement(\"span\",null,a.customMessage):B.createElement(B.Fragment,null,\"You can prompt the model to try again or start a new conversation if the error persists.\",h&&B.createElement(\"span\",null,\" \",\"See our\",\" \",B.createElement(\"a\",{href:h,target:\"_blank\",rel:\"noopener noreferrer\",className:\"underline opacity-70 transition-opacity hover:opacity-100 cursor-pointer underline-offset-2\"},\n\"troubleshooting guide\"),\" \",\"for more help.\")),primaryAction:x(\"Retry\"),secondaryAction:w()}}}",
+    "case \"generic\":return{id:c,icon:d,title:\"智能体因错误而终止\",message:a.customMessage?B.createElement(\"span\",null,a.customMessage):B.createElement(B.Fragment,null,\"您可以让模型重试；如果错误持续出现，请新建会话。\",h&&B.createElement(\"span\",null,\" \",\"更多帮助请参阅\",\"\",B.createElement(\"a\",{href:h,target:\"_blank\",rel:\"noopener noreferrer\",className:\"underline opacity-70 transition-opacity hover:opacity-100 cursor-pointer underline-offset-2\"},\n\"故障排查指南\"),\"\",\"。\")),primaryAction:x(\"重试\"),secondaryAction:w()}}}"
+  ],
+  [
+    "var w=()=>({label:\"Copy debug info\",onClick:",
+    "var w=()=>({label:\"复制调试信息\",onClick:"
   ]
 ]

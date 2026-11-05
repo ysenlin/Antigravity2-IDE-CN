@@ -98,7 +98,7 @@ test('explicit macOS 1.5.0 HTTP sample is delivered by the production platform l
     const response = await get(route.redirectURL);
     assert.equal(response.status, 200);
     new vm.Script(response.body);
-    assert.equal(digest(response.body, 'sha256'), 'df0d311df83c838ab1fc89f84dbe6333791c8e732810545f25b993446e5f6441');
+    assert.equal(digest(response.body, 'sha256'), '11b933d0fff662e5c82541707c63419f49405f0d049251fa57e829c3d29c29cf');
 });
 
 test('owner, binary, original hash and exact rules fail closed', async t => {

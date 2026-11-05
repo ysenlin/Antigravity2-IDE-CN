@@ -61,8 +61,8 @@ function find(node, tag) {
 
 test('macOS 1.5.0 rules remain separate from the original Windows frontend', () => {
     assert.equal(fixture.provenance.sourceSha256, sourceHash);
-    assert.equal(modules.agy_hub_web.length, 826);
-    assert.equal(rules.length, 864);
+    assert.equal(modules.agy_hub_web.length, 828);
+    assert.equal(rules.length, 866);
     assert.equal(new Set(rules.map(([before]) => before)).size, rules.length);
     for (const [before, after] of rules) {
         assert.ok(before.length > 30, 'each replacement has precise surrounding source');
