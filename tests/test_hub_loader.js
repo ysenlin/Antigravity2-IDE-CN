@@ -98,7 +98,7 @@ test('explicit macOS 1.5.0 HTTP sample is delivered by the production platform l
     const response = await get(route.redirectURL);
     assert.equal(response.status, 200);
     new vm.Script(response.body);
-    assert.equal(digest(response.body, 'sha256'), '361cb5c6e0b24863bd6ad0e9f7ff63b1b1ea3e97cad38c6cbccad03e467917c7');
+    assert.equal(digest(response.body, 'sha256'), 'df0d311df83c838ab1fc89f84dbe6333791c8e732810545f25b993446e5f6441');
 });
 
 test('owner, binary, original hash and exact rules fail closed', async t => {
@@ -575,6 +575,77 @@ test('macOS ancestry accepts the current IDE helper name and rejects sibling app
         t.after(() => loader.dispose());
         assert.equal(!!(await redirect(loader)).redirectURL, helperPath === valid || helperPath === legacy, helperPath);
     }
+});
+
+test('managed owner validation captures the selected path for each concurrent request', async t => {
+    const paths = ['managed-generation-a/agy.exe', 'managed-generation-b/agy.exe'];
+    const firstOrigin = 'http://127.0.0.1:12345', secondOrigin = 'http://127.0.0.1:12346';
+    let acquisitions = 0, signal, release;
+    const entered = new Promise(resolve => { signal = resolve; });
+    const waiting = new Promise(resolve => { release = resolve; });
+    const owners = [];
+    const loader = createHubLoader({ report: false, managedRuntime: {
+        acquire: async () => ({ path: paths[acquisitions++], candidate: original }),
+        revalidate: async file => file,
+    } }, require, { checkOwner: async (origin, binaryPath) => {
+        owners.push({ origin, binaryPath });
+        if (origin === firstOrigin && owners.length === 1) { signal(); await waiting; }
+        assert.equal(binaryPath, paths[origin === firstOrigin ? 0 : 1]);
+        return origin;
+    }, readBinary: () => { throw Error('shared binary forbidden'); }, fetchSource: () => { throw Error('source fetch forbidden'); } });
+    t.after(() => loader.dispose());
+    const first = redirect(loader);
+    await entered;
+    assert.ok((await redirect(loader, { ...details, url: secondOrigin + '/main.js', frame: { url: secondOrigin } })).redirectURL);
+    release();
+    assert.ok((await first).redirectURL);
+    assert.equal(owners.length, 4);
+});
+
+test('Windows managed owner probe uses the generation executable without inspecting the shared slot', async t => {
+    if (process.platform !== 'win32') return t.skip('Windows native owner contract');
+    const path = require('node:path'), fs = require('node:fs');
+    const binaryPath = path.join(require('node:os').tmpdir(), 'managed owner fixture', 'generations', 'pinned', 'agy.exe');
+    const checked = [];
+    const requireFn = name => name === 'node:fs' ? { ...fs, existsSync(file) {
+        assert.doesNotMatch(file, /[\\/]\.(?:gemini|local)[\\/]/, 'managed startup must not depend on the shared slot');
+        return fs.existsSync(file);
+    } } : name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+        if (executable.toLowerCase().endsWith('netstat.exe')) return callback(null, ' TCP 127.0.0.1:12345 0.0.0.0:0 LISTENING 10\n');
+        assert.ok(executable.toLowerCase().endsWith('cscript.exe'));
+        assert.equal(args[4], binaryPath);
+        assert.equal(args[5], process.execPath);
+        checked.push(args[4]);
+        callback(null, '{"identity":"10:100/20:99"}');
+    } } : require(name);
+    const loader = createHubLoader({ report: false, managedRuntime: {
+        acquire: async () => ({ path: binaryPath, candidate: original }),
+        revalidate: async file => { assert.equal(file, binaryPath); return file; },
+    } }, requireFn, { readBinary: () => { throw Error('shared read forbidden'); }, fetchSource: () => { throw Error('fetch forbidden'); } });
+    t.after(() => loader.dispose());
+    const route = await redirect(loader);
+    assert.ok(route.redirectURL);
+    assert.equal((await get(route.redirectURL)).status, 200);
+    assert.equal(checked.length, 4, 'both redirect and HTTP delivery recheck the current owner twice');
+});
+
+test('Windows managed owner probe fails closed when cscript is unavailable without invoking PowerShell', async t => {
+    if (process.platform !== 'win32') return t.skip('Windows native owner contract');
+    const calls = [];
+    const requireFn = name => name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+        calls.push(executable);
+        if (executable.toLowerCase().endsWith('netstat.exe')) return callback(null, ' TCP 127.0.0.1:12345 0.0.0.0:0 LISTENING 10\n');
+        assert.ok(executable.toLowerCase().endsWith('cscript.exe'));
+        callback(Object.assign(Error('unavailable'), { code: 'ENOENT' }));
+    } } : require(name);
+    const loader = createHubLoader({ report: false, managedRuntime: {
+        acquire: async () => ({ path: 'managed-generation/agy.exe', candidate: original }),
+        revalidate: async file => file,
+    } }, requireFn);
+    t.after(() => loader.dispose());
+    assert.deepEqual(await redirect(loader), { cancel: false });
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every(executable => !/(?:powershell|pwsh)(?:\.exe)?$/i.test(executable)));
 });
 
 test('production fast owner probe uses netstat and cscript WMI on Windows', async t => {

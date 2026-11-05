@@ -65,8 +65,9 @@ function createHubLoader(config, requireFn, testAdapters) {
     const defaultAgyName = process.platform === 'win32' ? 'agy.exe' : 'agy';
     const agyCandidate = path.join(os.homedir(), '.gemini', 'bin', defaultAgyName);
     const agyFallback = process.platform === 'darwin' ? agyCandidate : path.join(os.homedir(), '.local', 'bin', defaultAgyName);
-    let agyPath = (typeof fs.existsSync === 'function' && fs.existsSync(agyCandidate)) || typeof fs.existsSync !== 'function'
-        ? agyCandidate : agyFallback;
+    let agyPath = managed ? undefined :
+        ((typeof fs.existsSync === 'function' && fs.existsSync(agyCandidate)) || typeof fs.existsSync !== 'function'
+            ? agyCandidate : agyFallback);
     const jobs = new Map();
     const routes = new Map();
     let server, starting, translated, disposed = false, announced = false;
@@ -193,13 +194,13 @@ for($i=0;$i -lt 8;$i++){
 if(!$ok){throw 'root'}
 '{"identity":"'+($chain -join '/')+'"}'
 `;
-    function queryOwnerPs(port) {
+    function queryOwnerPs(port, binaryPath) {
         return new Promise((resolve, reject) => {
             cp.execFile(path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
                 ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], {
                     windowsHide: true, timeout: 8000, maxBuffer: 65536,
                     env: { ...process.env, AGY_CN_PORT: port, AGY_CN_IDE_PID: String(process.pid),
-                        AGY_CN_IDE_EXE: process.execPath, AGY_CN_BINARY: agyPath },
+                        AGY_CN_IDE_EXE: process.execPath, AGY_CN_BINARY: binaryPath },
                 }, (error, output) => {
                     if (error) return reject(Error('owner'));
                     try {
@@ -210,7 +211,7 @@ if(!$ok){throw 'root'}
                 });
         });
     }
-    function queryOwnerFast(port) {
+    function queryOwnerFast(port, binaryPath) {
         return new Promise((resolve, reject) => {
             if (!process.env.SystemRoot) return reject(Error('system_root'));
             const targetPort = parseInt(port, 10);
@@ -252,7 +253,7 @@ if(!$ok){throw 'root'}
                 }
 
                 ensureWmiScript().then(scriptPath => {
-                    cp.execFile(cscriptExe, ['//nologo', scriptPath, String(listenerPid), String(rootPid), agyPath, process.execPath], {
+                    cp.execFile(cscriptExe, ['//nologo', scriptPath, String(listenerPid), String(rootPid), binaryPath, process.execPath], {
                         windowsHide: true, timeout: 3000, maxBuffer: 65536,
                     }, (csErr, csStdout) => {
                         // Check csStdout first even if csErr exists (cscript exits with code 1 on explicit error)
@@ -279,8 +280,8 @@ if(!$ok){throw 'root'}
             });
         });
     }
-    function checkOwner(origin) {
-        if (adapters.checkOwner) return adapters.checkOwner(origin);
+    function checkOwner(origin, binaryPath = agyPath) {
+        if (adapters.checkOwner) return adapters.checkOwner(origin, binaryPath);
         return new Promise((resolve, reject) => {
             const parsedUrl = new URL(origin);
             if (parsedUrl.hostname !== '127.0.0.1' && parsedUrl.hostname !== 'localhost') return reject(Error('owner'));
@@ -289,15 +290,16 @@ if(!$ok){throw 'root'}
 
             if (process.platform === 'win32') {
                 if (!process.env.SystemRoot) return reject(Error('owner'));
-                queryOwnerFast(port).then(resolve, err => {
+                queryOwnerFast(port, binaryPath).then(resolve, err => {
                     if (err && err.message === 'owner_rejected') {
                         diagnostic('owner rejected: ' + (err.code || 'explicit'));
                         return reject(Error('owner'));
                     }
+                    if (managed) { diagnostic('managed owner probe unavailable'); return reject(Error('owner')); }
                     const fallbackCode = err && typeof err.code === 'string' ? err.code
                         : (err && err.killed ? 'timeout' : (err && err.message ? err.message.slice(0, 32).replace(/[^a-zA-Z0-9_-]/g, '_') : 'failed'));
                     diagnostic('cscript fallback: ' + fallbackCode);
-                    queryOwnerPs(port).then(resolve, reject);
+                    queryOwnerPs(port, binaryPath).then(resolve, reject);
                 });
             } else if (process.platform === 'darwin') {
                 const rootPid = process.pid;
@@ -329,7 +331,7 @@ if(!$ok){throw 'root'}
                             const command = match[3];
 
                             if (isFirst) {
-                                if (command !== agyPath) return reject(Error('owner'));
+                                if (command !== binaryPath) return reject(Error('owner'));
                                 isFirst = false;
                             } else {
                                 const helperRoot = appBundle + '/Contents/Frameworks/';
@@ -388,11 +390,10 @@ if(!$ok){throw 'root'}
     async function validate(origin, expectedOwner) {
         if (managed) {
             const active = await managed.acquire();
-            agyPath = active.path;
-            const owner = await checkOwner(origin);
+            const owner = await checkOwner(origin, active.path);
             if (!owner || expectedOwner !== undefined && owner !== expectedOwner) throw Error('owner changed');
             await managed.revalidate(active.path);
-            if (await checkOwner(origin) !== owner) throw Error('owner changed');
+            if (await checkOwner(origin, active.path) !== owner) throw Error('owner changed');
             return { owner, candidate: active.candidate };
         }
         if (config.expectedIdeVersion !== undefined || config.expectedIdeCommit !== undefined) {

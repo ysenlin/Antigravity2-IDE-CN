@@ -800,6 +800,18 @@ process.stdout.write(JSON.stringify([
                 "GPT-OSS will be removed from Antigravity on November 2, 2026.",
                 "GPT-OSS 将于 2026 年 11 月 2 日从 Antigravity 移除。",
             ),
+            (
+                "Opus 5.5 is now available on paid Pro and Ultra plans. "
+                "Third-party model access will no longer be available on your "
+                "current plan starting on November 18, 2026.",
+                "Opus 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 18 日起，您当前的方案将不再提供第三方模型访问。",
+            ),
+            (
+                "Sonnet 5.5 is now available on paid Pro and Ultra plans. "
+                "Third-party model access will no longer be available on your "
+                "current plan starting on November 18, 2026.",
+                "Sonnet 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 18 日起，您当前的方案将不再提供第三方模型访问。",
+            ),
         ]
         samples = [
             "Leaving Soon",
@@ -837,12 +849,13 @@ process.stdout.write(JSON.stringify([
             expected.extend([translation, text + " Updated service wording."])
             for changed in (
                 text.replace("November 2, 2026", "November 3, 2026"),
+                text.replace("November 18, 2026", "November 19, 2026"),
                 text.replace("5.5", "5.6"),
             ):
                 if changed != text:
                     samples.append(changed)
                     expected.append(changed)
-        unknown_removal_date = screenshot_warnings[-1][0].replace(
+        unknown_removal_date = next(text for text, _ in screenshot_warnings if text.startswith("GPT-OSS will be removed")).replace(
             "November 2, 2026", "November 3, 2026"
         )
         samples.append(unknown_removal_date)

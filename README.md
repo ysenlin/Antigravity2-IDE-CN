@@ -4,9 +4,13 @@
 
 > **2026-11-04 源码更新。** 补齐工具卡片、登录与设置标题、会话提示、MCP 和插件创建按钮，并优化首次 Hub 源码计数。Windows 1.4.12 的 826 条 Hub 规则已通过完整 HTTP 候选消费与语法检查；此前 Windows 本机 14 个目标文件升级、幂等和重启已核验。[升级说明追加](docs/tasks/2026-11-04/task_20261104_T19_model-plan-retag.md)尚未在 Windows 实装。实装证据见[本机安装记录](docs/tasks/2026-11-04/task_20261104_T16_live-install-counting.md)，早期窗口与十三图证据分别见 [T11](docs/tasks/2026-11-02/task_20261102_T11_live-ui.md)、[T12](docs/tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)。
 
-> **macOS 1.5.0 本地适配：**本工作区已增加独立的 864 条 HTTP 规则，修复系统签名参数和 IDE 实际程序路径选择。真实安装、重签、重复安装、主要中文页面及最终生产脚本响应已验证，完整 CLI 的隔离恢复与故障回滚通过。2026-11-05 完成解锁后的取证收口，见 [T21 实测记录](docs/tasks/2026-11-04/task_20261104_T21_macos-agy150-live.md)。这只证明固定版本本机实测，不保证未来 agy 自动升级后兼容；这批修改尚未正式发布，Windows 待本次实机验证。
+> **macOS 1.5.0 适配：**已增加独立的 864 条 HTTP 规则，修复系统签名参数和 IDE 实际程序路径选择。真实安装、重签、重复安装、主要中文页面及最终生产脚本响应已验证，完整 CLI 的隔离恢复与故障回滚通过。2026-11-05 完成解锁后的取证收口，见 [T21 实测记录](docs/tasks/2026-11-04/task_20261104_T21_macos-agy150-live.md)。这只证明固定版本本机实测，不保证未来 agy 自动升级后兼容；Windows 独立实装证据见下方 T24。
 
 > **macOS 受管运行时：**启动使用独立保存的 agy 与安装时生成的中文脚本，更新查询在后端就绪后执行，不等待下载或实时翻译。切换需显式执行更新命令；未知版本保留当前可用版本。实现和分层验证见 [T22](docs/tasks/2026-11-05/task_20261105_T22_managed-agy.md)。
+
+> **Windows 受管适配（2026-11-05 源码更新）：**启动和显式更新已分离，共享 agy 自动升级不切换受管版本。新版本按固定官方产品来源、摘要和 Google 签名准入；已知前端复用汉化，未知前端明确保留原文。受管启动、缓存交付和更新提示不调用 PowerShell。源码验证见 [T23](docs/tasks/2026-11-05/task_20261105_T23_windows-managed-agy.md)；[T24](docs/tasks/2026-11-05/task_20261105_T24_windows-managed-live.md)已验证实际 Electron 隔离恢复、日常安装/幂等、受管后端启动及原文 HTTP 与缓存一致性，完整 UI 和启动耗时未验收。
+
+> **模型提示补漏：**补齐 Opus/Sonnet 5.5 套餐提示的 2026 年 11 月 18 日完整句变体。显式重装会从当前受管后端的已验证原件刷新中文缓存，保留旧代用于回退；不会因此升级共享后端。验证与 main/tag 交付见 [T25](docs/tasks/2026-11-05/task_20261105_T25_model-notice-main-release.md)。
 
 > **验证边界：**原生规则静态审计仍有既有包含/遮蔽诊断，不表示全部 UI 已覆盖。本次以执行路径验证启动等待移除，不做耗时测量。Windows 会话标题补丁期间原 Google 签名报告为 `HashMismatch`，恢复原件后为 `Valid`；macOS 受管副本使用本机 ad-hoc 签名，官方原件独立保存并验证 Developer ID。历史门禁见 [T13](docs/tasks/2026-11-03/task_20261103_T13_prepare-source-tag.md)，此前源码与标签操作见 [T18](docs/tasks/2026-11-04/task_20261104_T18_commit-retag.md)。
 
@@ -39,15 +43,29 @@
 - 内部提交：`9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd`
 - 中文补丁标记：`2.6.0.1`
 
-当前 HTTP 前端绑定 Windows `agy 1.4.12` 或 macOS arm64 `agy 1.5.0` 的已核验原件/本地候选及对应前端哈希。macOS 首次安装从 `~/.gemini/bin/agy` 官方原件或已核验旧备份准备独立受管副本，不改写该共享程序和其他目录的 CLI。IDE 官方更新设置保持原样；未来 IDE 壳升级仍需重新适配。
+当前已知 HTTP 前端为 1.4.12 和 1.5.0；Windows/macOS 1.5.0 的原文哈希相同，复用同一规则。首次安装从 IDE 自带 agy 的共享槽或已核验旧备份准备独立受管副本，不改写共享程序。Windows x64 的后续 agy 按官方来源和签名准入，macOS arm64 保留已支持身份策略。IDE 官方更新设置保持原样；未来 IDE 壳升级仍需重新适配。Windows 显式安装/更新使用系统 .NET Framework 编译原生校验助手；运行时不编译，能力缺失会明确拒绝。
 
 Windows 和 macOS 一键安装入口默认结束与目标安装路径完全匹配的 IDE 进程；不会按进程名全局强杀，也不会结束其他安装路径的实例。版本不符、路径不明确、文件不完整、备份不匹配或进程状态无法确认时，脚本会直接停止且不写入 IDE 文件。直接运行 `patch_cli.js` 时，只有显式传入 `--stop-running` 才会结束目标进程。
+
+## Windows agy 更新与回退
+
+日常启动只使用已验证的受管代，不随共享槽自动升级。后端就绪后限频查询官方版本清单，提示不代表签名已验证；只有显式更新命令才下载、校验和切换后端。显式重装遇到该前端的规则修订时，只从受管原件生成新前端代，保留后端字节和旧代。保存工作并关闭 IDE，在完整源码目录的命令提示符中执行：
+
+```cmd
+set "ELECTRON_RUN_AS_NODE=1"
+"%LOCALAPPDATA%\Programs\Antigravity IDE\Antigravity IDE.exe" patch_cli.js --check
+"%LOCALAPPDATA%\Programs\Antigravity IDE\Antigravity IDE.exe" patch_cli.js --update-managed
+```
+
+其他安装位置需替换可执行路径并传入 `--install-dir <resources\app>`。也可用 `--update-managed --managed-source <官方原件路径>` 导入；未知原件仍须匹配固定官方产品清单，不能仅凭 Google 签名接受。前端原文哈希命中已有规则才生成中文缓存，未知前端明确提示保留原文；格式、签名或事务校验失败时保持旧 active。
+
+回退使用 `--rollback-managed <此前记录的64位generationID>`，中断恢复使用 `--recover-managed`。各代位于 `%LOCALAPPDATA%\Antigravity IDE Chinese Patch\managed-agy\`，按安装路径和 IDE 身份隔离；旧代保留用于离线回退。启动只校验安装时已准入的字节，不在每次启动重新联网验签。
 
 ## macOS agy 更新与回退
 
 正常启动只做必要的本地内容校验，同一进程复用已验证结果。后端就绪后按六小时间隔限频查询平台发布清单；查询失败也不会触发下载或切换。中文脚本在安装时生成，启动不再获取原 `/main.js` 后翻译。
 
-重复运行安装入口会保留已验证的受管版本，即使共享 agy 已被官方更新。需要切换时，保存工作并关闭 IDE，在完整源码目录执行：
+重复运行安装入口会保留已验证的受管后端，即使共享 agy 已被官方更新；若该前端的规则有修订，只重建前端代并保留旧代。需要切换后端时，保存工作并关闭 IDE，在完整源码目录执行：
 
 ```bash
 AGY_CN_NODE="/Applications/Antigravity IDE.app/Contents/MacOS/Electron"
@@ -79,7 +97,7 @@ bash "./恢复官方英文.command"
 
 macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/backups/2.6.0-9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd/`。
 
-macOS 受管迁移保留旧原始备份，更新前的活动清单完整归档到事务历史；旧外部标题补丁记录不改写。恢复官方英文会停用受管版本并保留各代，不把旧 agy 覆盖到官方共享槽；迁移前共享程序已有的旧标题补丁也会原样保留。会话、项目和业务数据不在这项迁移范围内。
+受管迁移保留旧原始备份，更新前的活动清单完整归档到事务历史；旧外部标题补丁记录不改写。恢复官方英文会停用受管版本并保留各代，不把旧 agy 覆盖到官方共享槽；迁移前共享程序已有的旧标题补丁也会原样保留。会话、项目和业务数据不在这项迁移范围内。
 
 本机复制时，macOS 会重新赋值 `com.apple.provenance`。补丁不直接写删此系统属性，也不承诺恢复其旧值；代码、权限、用户属性、quarantine 和签名仍按既定门禁核验。
 
@@ -91,13 +109,13 @@ macOS 受管迁移保留旧原始备份，更新前的活动清单完整归档�
 
 ## 翻译规则维护
 
-`translations/rules/index.json` 按五个安装内 bundle 模块、Windows 1.4.12 的 `agy_hub_web` 与 macOS 1.5.0 的 `agy_hub_web_macos150` 列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。运行时将平台对应的前端哈希与规则一起选择，不能混用。
+`translations/rules/index.json` 按五个安装内 bundle 模块、1.4.12 的 `agy_hub_web` 与 Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150` 列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。按真实原文哈希选择规则，不按平台名称猜测兼容性。
 
 版本更新时先运行 `npm run rules:audit -- --sample-dir <干净样本目录>`，按报告的分片路径和片内序号定位失配规则。新增分片同步更新索引；缺片、多余片或旧新格式混放会被拒绝。规则审计通过不代表所有真实界面已经覆盖。
 
 ## 开发验证
 
-```powershell
+```cmd
 npm test
 npm run governance:check
 node --test tests/test_patch_core.js
@@ -110,6 +128,8 @@ node --check rules_loader.js
 自动化测试只能证明离线补丁行为，不能代替真实安装和界面汉化验收。
 
 真实样本测试使用显式路径：`ANTIGRAVITY_SAMPLE_DIR` 指向干净 IDE 资源；`ANTIGRAVITY_MANAGED_AGY_SOURCE` 指向官方 macOS arm64 agy 原件；`ANTIGRAVITY_MANAGED_APP_SAMPLE` 指向完整隔离 app。后两项启用受管签名与完整 CLI 故障演练；`ANTIGRAVITY_BUNDLED_ELECTRON` 指向 IDE 自带可执行文件，另验实际 Electron 入口。测试只写临时副本，未提供样本时会明确跳过。
+
+Windows 原件用 `ANTIGRAVITY_MANAGED_WINDOWS_AGY_SOURCE` / `ANTIGRAVITY_MANAGED_WINDOWS_AGY_SOURCE_150`；完整 CLI 演练另用 `ANTIGRAVITY_WINDOWS_AGY_1412` / `ANTIGRAVITY_WINDOWS_AGY_150`。这些样本验证临时副本、真实签名和 NTFS 权限，不代表日常安装或 UI 验收。
 
 ## 历史版本
 

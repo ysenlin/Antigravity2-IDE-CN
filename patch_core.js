@@ -40,6 +40,13 @@ const HUB_IDENTITY = Object.freeze({
 });
 const HUB_REQUEST_SEAM = 'E.path.endsWith(".svg")&&!s.has(E.scheme)?g({cancel:!l(m)}):g({cancel:!1})}),$P.defaultSession.webRequest.onHeadersReceived';
 
+function managedRuntimeExpression(config, requireExpression, configExpression = JSON.stringify(config)) {
+    const platform = config.binding.platform;
+    const factory = platform === 'win32'
+        ? `, (${require('./managed_windows').createWindowsSecurity.toString()})` : '';
+    return `process.platform === ${JSON.stringify(platform)} ? (${createManagedRuntime.toString()})(${configExpression}, ${requireExpression}${factory}) : undefined`;
+}
+
 function injectHubLoader(content, rules, macosRules, managedConfig) {
     if (!rules.length) return content;
     if (!content.startsWith(PATCH_MARKER + '\n')) throw new Error('hub bundle marker mismatch');
@@ -51,7 +58,7 @@ function injectHubLoader(content, rules, macosRules, managedConfig) {
     } };
     const bootstrap = 'import { createRequire as zhHubCreateRequire } from "node:module";\n'
         + 'const zhHubRequire = zhHubCreateRequire(import.meta.url);\n'
-        + (managedConfig ? `const zhManagedRuntime = process.platform === "darwin" ? (${createManagedRuntime.toString()})(${JSON.stringify(managedConfig)}, zhHubRequire) : undefined;\n` : '')
+        + (managedConfig ? `const zhManagedConfig = ${JSON.stringify(managedConfig)};\nconst zhManagedRuntime = ${managedRuntimeExpression(managedConfig, 'zhHubRequire', 'zhManagedConfig')};\n` : '')
         + `const zhHubRuntime = (${createHubLoader.toString()})(${managedConfig ? `Object.assign(${JSON.stringify(config)}, {managedRuntime:zhManagedRuntime})` : JSON.stringify(config)}, zhHubRequire);\n`;
     const hooked = content.replace(HUB_REQUEST_SEAM,
         HUB_REQUEST_SEAM.replace(':g({cancel:!1})}),', ':zhHubRuntime.redirect(m,g)}),'));
@@ -75,7 +82,7 @@ function injectManagedExtension(content, config) {
         content = content.replace(from, to);
     }
     return content.replace(PATCH_MARKER + '\n', () => PATCH_MARKER + '\n' +
-        `const zhManagedRuntime = process.platform === "darwin" ? (${createManagedRuntime.toString()})(${JSON.stringify(config)}, require) : undefined;\n`);
+        `const zhManagedConfig = ${JSON.stringify(config)};\nconst zhManagedRuntime = ${managedRuntimeExpression(config, 'require', 'zhManagedConfig')};\n`);
 }
 
 function preserveHubNavigation(content) {
@@ -736,7 +743,14 @@ function allowedRestoreTargets(options, fsApi, installDir) {
     return targets;
 }
 
-function writeAtomic(fsApi, target, content, beforeAtomicReplace) {
+function managedRecoveryTargets(options) {
+    const targets = allowedRestoreTargets(options, io(options), path.resolve(options.installDir));
+    // Recovery must retain published backups in its allowlist, independent of current contents.
+    return [manifestPath(options), ...[...targets].flatMap(([key, target]) =>
+        [target, path.join(versionBackupDir(options), safeBackupName(key))])];
+}
+
+function writeAtomic(fsApi, target, content, beforeAtomicReplace, replaceAtomic) {
     fsApi.mkdirSync(path.dirname(target), { recursive: true });
     const temporary = `${target}.ag-patch-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
     try {
@@ -749,7 +763,8 @@ function writeAtomic(fsApi, target, content, beforeAtomicReplace) {
             try { fsApi.fsyncSync(fd); } finally { fsApi.closeSync(fd); }
         }
         beforeAtomicReplace?.(target, content);
-        fsApi.renameSync(temporary, target);
+        if (replaceAtomic) replaceAtomic(temporary, target);
+        else fsApi.renameSync(temporary, target);
         if (process.platform !== 'win32' && typeof fsApi.fsyncSync === 'function') {
             const fd = fsApi.openSync(path.dirname(target), 'r');
             try { fsApi.fsyncSync(fd); } finally { fsApi.closeSync(fd); }
@@ -840,6 +855,18 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
         }
     }
     return { ok: true };
+}
+
+function verifyCurrentPatch(options, candidates) {
+    const fsApi = io(options);
+    const current = inspectInstallation(options);
+    if (!current.ok) return current;
+    if (!candidates.ok || candidates.inspection.installDir !== current.installDir) return { ok: false, reason: 'candidate installation mismatch' };
+    const entries = targetEntries(candidates, current.installDir);
+    if (!entries.every(entry => sameBytes(fsApi, entry.target, entry.content))) return { ok: false, reason: 'current files differ from the candidate' };
+    const manifestFile = manifestPath(options);
+    if (!fsApi.existsSync(manifestFile)) return { ok: false, reason: 'backup manifest not found' };
+    return validateExistingManifest(options, fsApi, entries, readJson(fsApi, manifestFile));
 }
 
 function applyPatch(options = {}) {
@@ -943,7 +970,7 @@ function applyPatch(options = {}) {
                 }
                 fsApi.mkdirSync(path.dirname(backupPath), { recursive: true });
                 if (options.managedRuntime) {
-                    writeAtomic(fsApi, backupPath, content, options.beforeAtomicReplace);
+                    writeAtomic(fsApi, backupPath, content, options.beforeAtomicReplace, options.replaceAtomic);
                     continue;
                 }
                 fsApi.writeFileSync(backupPath, content);
@@ -960,14 +987,14 @@ function applyPatch(options = {}) {
         }
         reportProgress(options, 'write', '正在安全写入汉化文件到目标目录...');
         for (const entry of entries) {
-            if (!sameBytes(fsApi, entry.target, entry.content)) writeAtomic(fsApi, entry.target, entry.content, options.beforeAtomicReplace);
+            if (!sameBytes(fsApi, entry.target, entry.content)) writeAtomic(fsApi, entry.target, entry.content, options.beforeAtomicReplace, options.replaceAtomic);
         }
         reportProgress(options, 'write', '所有汉化文件写入完成！');
         invalidateActiveLanguagePackCache(options, fsApi);
         reportProgress(options, 'clean', '已清理语言包运行时缓存。');
         options.verifyWrittenFiles?.();
         manifestWritten = true;
-        writeAtomic(fsApi, manifestFile, jsonBuffer(manifest), options.beforeAtomicReplace);
+        writeAtomic(fsApi, manifestFile, jsonBuffer(manifest), options.beforeAtomicReplace, options.replaceAtomic);
         options.afterManifestWrite?.({ manifest, candidates });
         return { ok: true, changed: true, manifestPath: manifestFile, ruleResults: candidates.ruleResults };
     } catch (error) {
@@ -988,14 +1015,14 @@ function applyPatch(options = {}) {
         }
         for (const [target, original] of originals) {
             try {
-                if (!sameBytes(fsApi, target, original)) writeAtomic(fsApi, target, original, options.beforeAtomicReplace);
+                if (!sameBytes(fsApi, target, original)) writeAtomic(fsApi, target, original, options.beforeAtomicReplace, options.replaceAtomic);
             } catch (rollbackError) {
                 rollbackErrors.push(`${target}: ${rollbackError.message}`);
             }
         }
         if (options.managedRuntime && manifestWritten) {
             try {
-                if (originalManifest) writeAtomic(fsApi, manifestFile, originalManifest, options.beforeAtomicReplace);
+                if (originalManifest) writeAtomic(fsApi, manifestFile, originalManifest, options.beforeAtomicReplace, options.replaceAtomic);
                 else fsApi.rmSync(manifestFile, { force: true });
             } catch (rollbackError) { rollbackErrors.push(`backup manifest: ${rollbackError.message}`); }
         }
@@ -1067,7 +1094,7 @@ function revertPatch(options = {}) {
         }
         for (const entry of restoreEntries) {
             reportProgress(options, 'restore', `正在还原 ${entry.key}...`, { file: entry.key });
-            writeAtomic(fsApi, entry.target, entry.content, options.beforeAtomicReplace);
+            writeAtomic(fsApi, entry.target, entry.content, options.beforeAtomicReplace, options.replaceAtomic);
             reportProgress(options, 'restore', `${entry.key} 还原成功！`, { file: entry.key });
         }
         invalidateActiveLanguagePackCache(options, fsApi);
@@ -1089,7 +1116,7 @@ function revertPatch(options = {}) {
         }
         for (const [target, content] of patched) {
             try {
-                if (!sameBytes(fsApi, target, content)) writeAtomic(fsApi, target, content, options.beforeAtomicReplace);
+                if (!sameBytes(fsApi, target, content)) writeAtomic(fsApi, target, content, options.beforeAtomicReplace, options.replaceAtomic);
             } catch (rollbackError) {
                 rollbackErrors.push(`${target}: ${rollbackError.message}`);
             }
@@ -1121,5 +1148,7 @@ module.exports = {
     applyPatch,
     buildCandidates,
     inspectInstallation,
+    managedRecoveryTargets,
+    verifyCurrentPatch,
     revertPatch,
 };

@@ -9,9 +9,12 @@ const zlib = require('node:zlib');
 const cp = require('node:child_process');
 const m = require('../managed_agy');
 const { parseArgs } = require('../patch_cli');
+const windows = process.platform === 'win32' ? require('../managed_windows').createWindowsSecurity(require) : null;
+const posixOnly = { skip: process.platform === 'win32' && 'POSIX mode/uid contract; Windows DACL has separate actual-filesystem tests' };
 
 function fixture(t) {
     const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-test-')));
+    windows?.protect(directory, true);
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
     const installDir = path.join(directory, 'Antigravity IDE.app', 'Contents', 'Resources', 'app');
     fs.mkdirSync(installDir, { recursive: true });
@@ -26,12 +29,50 @@ function zip(source, options = {}) {
     const directory = Buffer.alloc(46); directory.writeUInt32LE(0x02014b50); directory.writeUInt16LE(options.flags || 0, 8); directory.writeUInt16LE(options.method ?? 8, 10);
     directory.writeUInt32LE(data.length, 20); directory.writeUInt32LE(source.length, 24); directory.writeUInt16LE(name.length, 28);
     const prefix = Buffer.from('executable-prefix'), body = Buffer.concat([local, name, data]), central = Buffer.concat([directory, name]);
+    if (options.crc) {
+        let crc = 0xffffffff;
+        for (const byte of source) { crc ^= byte; for (let bit = 0; bit < 8; bit++) crc = crc & 1 ? crc >>> 1 ^ 0xedb88320 : crc >>> 1; }
+        local.writeUInt32LE((crc ^ 0xffffffff) >>> 0, 14); directory.writeUInt32LE((crc ^ 0xffffffff) >>> 0, 16);
+        body.set(local); central.set(directory);
+    }
     const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50); end.writeUInt16LE(1, 8); end.writeUInt16LE(1, 10); end.writeUInt32LE(central.length, 12); end.writeUInt32LE(body.length, 16);
     return Buffer.concat([prefix, body, central, end, Buffer.from('signature-trailer')]);
 }
 
+// Unit admission fixtures are deliberately not authentic signed executables.
+// Only the OS/network adapters are replaced; the production admission state is private.
+function admissionFixture(t, sourceJS = Buffer.from('globalThis.originalFixture = "keep original";'), frontendProfiles, managedProfiles) {
+    const options = windowsFixture(t), sourcePath = path.join(options.directory, 'synthetic-product.exe');
+    const bytes = zip(sourceJS, { crc: true }); fs.writeFileSync(sourcePath, bytes);
+    const state = { sourcePath, bytes, signatureCalls: 0, requests: [], signature: { status: 'Valid', kind: 'Authenticode', signer: 'A'.repeat(40), publisher: 'Google LLC', subject: 'CN=Google LLC, O=Google LLC, C=US' } };
+    state.manifest = { version: '99.0.0', url: 'https://storage.googleapis.com/antigravity-public/antigravity-cli/99.0.0-fixture/windows-x64/cli_windows_x64.exe', sha512: m.sha(bytes, 'sha512') };
+    const fakeCP = { ...cp, execFileSync(binary, args, runOptions) {
+        if (binary === process.execPath && args[0] === '-e' && /^https:/.test(args[2])) {
+            state.requests.push({ url: args[2], script: args[1] });
+            if (args[2] === m.officialManifestURL(options.binding)) return Buffer.from(JSON.stringify(state.manifest));
+            assert.equal(args[2], state.manifest.url); fs.writeFileSync(args[3], state.bytes, { flag: 'wx' }); return Buffer.alloc(0);
+        }
+        return cp.execFileSync(binary, args, runOptions);
+    } };
+    const Module = require('node:module'), filename = path.resolve(__dirname, '../managed_agy.js'), isolated = new Module(filename, module);
+    isolated.paths = module.paths;
+    const normalRequire = Module.createRequire(filename);
+    isolated.require = name => name === './managed_agy_profiles' ? { ...normalRequire(name),
+        ...(frontendProfiles ? { FRONTEND_PROFILES: frontendProfiles } : {}), ...(managedProfiles ? { MANAGED_PROFILES: managedProfiles } : {}) }
+        : name === 'node:child_process' ? fakeCP : name === './managed_windows' ? { createWindowsSecurity(requireFn) {
+        const actual = require('../managed_windows').createWindowsSecurity(requireFn);
+        return { ...actual, signature(target) { state.signatureCalls++; return state.signatureFor ? state.signatureFor(target) : { ...state.signature }; } };
+    } } : normalRequire(name);
+    isolated._compile(fs.readFileSync(filename, 'utf8'), filename);
+    return { options: { ...options, sourcePath }, state, manager: isolated.exports, sourceJS };
+}
+
+function frontendRevision(source, rules, cache) {
+    return { sourceSha256: m.sha(source), rulesModule: 'agy_hub_web', rulesSha256: m.sha(Buffer.from(JSON.stringify(rules))), cacheSha256: m.sha(cache) };
+}
+
 test('managed CLI modes are exclusive and generation/source arguments are bounded', () => {
-    assert.deepEqual(parseArgs(['--update-managed', '--managed-source', '/private/tmp/agy']), { command: 'update-managed', installDir: null, stopRunning: false, managedSource: '/private/tmp/agy' });
+    assert.deepEqual(parseArgs(['--update-managed', '--managed-source', '/private/tmp/agy']), { command: 'update-managed', installDir: null, stopRunning: false, managedSource: path.resolve('/private/tmp/agy') });
     const id = 'a'.repeat(64);
     assert.equal(parseArgs(['--rollback-managed', id]).generationID, id);
     assert.equal(parseArgs(['--recover-managed']).command, 'recover-managed');
@@ -50,6 +91,21 @@ test('source trust catalog fixes architecture, source, rules and compiled cache 
     assert.notEqual(m.managedRoot({ ...options, root: undefined }), m.managedRoot({ ...options, root: undefined, installDir: options.installDir + '-other' }));
 });
 
+test('frontend revisions retain every legacy raw, signature and runtime pin for both platforms', () => {
+    assert.deepEqual(m.MANAGED_PROFILES.slice(0, 3).map(p => p.id), ['darwin-arm64-1.5.0', 'win32-x64-1.4.12', 'win32-x64-1.5.0']);
+    for (const legacy of m.MANAGED_PROFILES.slice(0, 3)) {
+        const frontend = m.FRONTEND_PROFILES.find(p => p.sourceSha256 === legacy.sourceSha256);
+        const current = m.MANAGED_PROFILES.find(p => p.officialSha512 === legacy.officialSha512 && p.cacheSha256 === frontend.cacheSha256);
+        assert.ok(current); assert.notEqual(current.id, legacy.id); assert.notEqual(current.rulesSha256, legacy.rulesSha256);
+        assert.deepEqual({ ...current, id: legacy.id, rulesSha256: legacy.rulesSha256, cacheSha256: legacy.cacheSha256 }, legacy);
+        assert.ok(m.FRONTEND_PROFILES.some(p => p.sourceSha256 === legacy.sourceSha256 && p.rulesSha256 === legacy.rulesSha256 && p.cacheSha256 === legacy.cacheSha256));
+        for (const authorized of m.FRONTEND_PROFILES.filter(p => p.sourceSha256 === legacy.sourceSha256)) {
+            assert.ok(m.MANAGED_PROFILES.some(p => p.officialSha512 === legacy.officialSha512 && p.rulesSha256 === authorized.rulesSha256 && p.cacheSha256 === authorized.cacheSha256));
+        }
+        assert.ok(Object.isFrozen(legacy)); assert.ok(Object.isFrozen(current));
+    }
+});
+
 function permissionGeneration(options) {
     const config = m.runtimeConfig(options), p = config.profiles[0];
     const manifest = { schemaVersion: 1, profileID: p.id, binding: config.binding, version: p.version,
@@ -65,7 +121,7 @@ function permissionGeneration(options) {
     return { id, directory };
 }
 
-test('preexisting non-private managed directories are rejected without changing their permissions', t => {
+test('preexisting non-private managed directories are rejected without changing their permissions', posixOnly, t => {
     for (const location of ['root', 'generations', 'generation']) {
         const options = fixture(t), generation = permissionGeneration(options);
         const target = location === 'root' ? options.root : location === 'generations' ? path.dirname(generation.directory) : generation.directory;
@@ -80,7 +136,7 @@ test('preexisting non-private managed directories are rejected without changing 
     }
 });
 
-test('managed manifest, cache and runtime permissions match runtime including owner execute', t => {
+test('managed manifest, cache and runtime permissions match runtime including owner execute', posixOnly, t => {
     for (const [name, mode] of [['manifest.json', 0o666], ['main.js', 0o620], ['original.bin', 0o602], ['agy', 0o600], ['agy', 0o722]]) {
         const options = fixture(t), generation = permissionGeneration(options), target = path.join(generation.directory, name);
         fs.chmodSync(target, mode);
@@ -105,7 +161,7 @@ test('managed directory and file owners are checked before generation verificati
     }
 });
 
-test('journal publication modes preserve an existing 0600 manifest and match new files under umask 077', t => {
+test('journal publication modes preserve an existing 0600 manifest and match new files under umask 077', posixOnly, t => {
     const options = fixture(t), backupRoot = path.join(options.directory, 'backups');
     const { coreBackupPlan, publicationMode } = require('../patch_cli'), { writeAtomic } = require('../patch_core');
     const originalMask = process.umask(0o077);
@@ -137,7 +193,7 @@ test('embedded ZIP accepts one bounded exact source and rejects wrong hash, encr
     assert.throws(() => m.extractMainJS(Buffer.concat([binary, binary]), hash), /exactly one/);
 });
 
-test('transaction creates a startup fence and explicit recovery restores bytes, mode and absent files', t => {
+test('transaction creates a startup fence and explicit recovery restores bytes, mode and absent files', posixOnly, t => {
     const options = fixture(t), existing = path.join(options.installDir, 'existing.js'), added = path.join(options.installDir, 'new.js');
     fs.writeFileSync(existing, 'before', { mode: 0o600 });
     const transaction = m.beginTransaction({ ...options, files: [{ target: existing, after: Buffer.from('after'), mode: 0o700 }, { target: added, after: Buffer.from('added'), mode: 0o600 }] });
@@ -151,7 +207,7 @@ test('transaction creates a startup fence and explicit recovery restores bytes, 
     assert.equal(fs.existsSync(path.join(options.root, 'transactions', transaction.id, 'journal.json')), true);
 });
 
-test('deleted before-image restores exact 0644 bytes and mode under a recovery umask of 077', t => {
+test('deleted before-image restores exact 0644 bytes and mode under a recovery umask of 077', posixOnly, t => {
     const options = fixture(t), target = path.join(options.installDir, 'deleted');
     fs.writeFileSync(target, 'original'); fs.chmodSync(target, 0o644);
     const transaction = m.beginTransaction({ ...options, files: [{ target, after: null }] });
@@ -165,7 +221,7 @@ test('deleted before-image restores exact 0644 bytes and mode under a recovery u
     } finally { process.umask(originalMask); }
 });
 
-test('a journaled new 0755 after-image publishes exactly under umask 077', t => {
+test('a journaled new 0755 after-image publishes exactly under umask 077', posixOnly, t => {
     const options = fixture(t), target = path.join(options.installDir, 'new-executable');
     const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('candidate'), mode: 0o755 }] });
     const originalMask = process.umask(0o077);
@@ -176,7 +232,7 @@ test('a journaled new 0755 after-image publishes exactly under umask 077', t => 
     } finally { process.umask(originalMask); }
 });
 
-test('atomic replacement keeps a read-only target unchanged until exact-mode publication and rollback', t => {
+test('atomic replacement keeps a read-only target unchanged until exact-mode publication and rollback', posixOnly, t => {
     const options = fixture(t), target = path.join(options.installDir, 'read-only');
     fs.writeFileSync(target, 'before'); fs.chmodSync(target, 0o444);
     const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after'), mode: 0o444 }] });
@@ -190,7 +246,7 @@ test('atomic replacement keeps a read-only target unchanged until exact-mode pub
     } finally { process.umask(originalMask); }
 });
 
-test('committed completion recreates exact 0755 after-images under umask 077', t => {
+test('committed completion recreates exact 0755 after-images under umask 077', posixOnly, t => {
     const options = fixture(t), target = path.join(options.installDir, 'committed-executable');
     const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('committed'), mode: 0o755 }] });
     m.publishTransactionFiles(transaction); m.activateTransaction(transaction);
@@ -205,7 +261,7 @@ test('committed completion recreates exact 0755 after-images under umask 077', t
     } finally { process.umask(originalMask); }
 });
 
-test('active pointer removal and rollback preserve its journaled 0644 mode under umask 077', t => {
+test('active pointer removal and rollback preserve its journaled 0644 mode under umask 077', posixOnly, t => {
     const options = fixture(t); fs.mkdirSync(options.root, { mode: 0o700 });
     const pointer = path.join(options.root, 'active.json'), bytes = Buffer.from('{"schemaVersion":1,"generationID":"' + 'a'.repeat(64) + '"}\n');
     fs.writeFileSync(pointer, bytes); fs.chmodSync(pointer, 0o644);
@@ -220,7 +276,7 @@ test('active pointer removal and rollback preserve its journaled 0644 mode under
     } finally { process.umask(originalMask); }
 });
 
-test('recovery preflights the complete write set and preserves external content and chmod', t => {
+test('recovery preflights the complete write set and preserves external content and chmod', posixOnly, t => {
     const options = fixture(t), one = path.join(options.installDir, 'one'), two = path.join(options.installDir, 'two');
     fs.writeFileSync(one, 'one'); fs.writeFileSync(two, 'two');
     const transaction = m.beginTransaction({ ...options, files: [{ target: one, after: Buffer.from('after-one') }, { target: two, after: Buffer.from('after-two') }] });
@@ -239,14 +295,15 @@ test('journal tampering, links, target escape and concurrent writers fail closed
     const payload = path.join(options.root, 'transactions', transaction.id, '0.before'); fs.writeFileSync(payload, 'forged');
     m.publishTransactionFiles(transaction);
     assert.throws(() => m.recoverTransaction(options), /payload changed/); assert.equal(fs.readFileSync(file, 'utf8'), 'after');
-    const other = fixture(t), link = path.join(other.installDir, 'linked'); fs.symlinkSync(file, link);
-    assert.throws(() => m.beginTransaction({ ...other, files: [{ target: link, after: Buffer.from('after') }] }), /symbolic links/);
+    const other = fixture(t), link = path.join(other.installDir, 'linked');
+    if (windows) fs.linkSync(file, link); else fs.symlinkSync(file, link);
+    assert.throws(() => m.beginTransaction({ ...other, files: [{ target: link, after: Buffer.from('after') }] }), error => ['linked-path', 'invalid-file'].includes(error.code));
     assert.throws(() => m.beginTransaction({ ...fixture(t), files: [{ target: path.join(options.directory, 'escaped'), after: Buffer.from('after') }] }), /outside/);
 });
 
 test('preexisting dangling links are unknown objects and are never journaled as absence', t => {
     const options = fixture(t), target = path.join(options.installDir, 'dangling'), destination = path.join(options.directory, 'missing');
-    fs.symlinkSync(destination, target);
+    fs.symlinkSync(destination, target, windows ? 'junction' : undefined);
     assert.throws(() => m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('candidate') }] }), error => error.code === 'linked-path');
     assert.equal(fs.lstatSync(target).isSymbolicLink(), true); assert.equal(fs.readlinkSync(target), destination);
     assert.equal(fs.existsSync(destination), false); assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
@@ -258,7 +315,7 @@ test('dangling links inserted after preparation block complete publication and r
     m.beginTransaction({ ...options, files: [{ target: one, after: Buffer.from('after') }, { target, after: Buffer.from('candidate') }] });
     const journal = JSON.parse(fs.readFileSync(path.join(options.root, 'transaction.journal.json'), 'utf8'));
     const transaction = { ...options, id: journal.id, journal };
-    fs.symlinkSync(destination, target);
+    fs.symlinkSync(destination, target, windows ? 'junction' : undefined);
     assert.throws(() => m.publishTransactionFiles(transaction), error => error.code === 'linked-path');
     assert.equal(fs.readFileSync(one, 'utf8'), 'before');
     assert.throws(() => m.recoverTransaction(options), error => error.code === 'linked-path');
@@ -295,6 +352,37 @@ test('publication deletion and recovery replacement recheck foreign bytes immedi
         } finally { fs.readFileSync = originalRead; }
         assert.equal(injected, true); assert.equal(fs.readFileSync(target, 'utf8'), 'foreign after complete preflight');
         assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);
+    }
+});
+
+test('publication, recovery and active guards recheck stopped state after complete file preflight', t => {
+    for (const operation of ['publish', 'recover', 'active']) for (const failure of ['running', 'unknown']) {
+        const options = fixture(t), target = path.join(options.installDir, 'file');
+        let changed = false;
+        options.isProcessRunning = () => {
+            if (changed && failure === 'unknown') throw Error('process probe failed');
+            return changed;
+        };
+        fs.writeFileSync(target, 'before');
+        const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after') }] });
+        if (operation !== 'publish') m.publishTransactionFiles(transaction);
+        const read = fs.readFileSync;
+        try {
+            fs.readFileSync = (file, ...args) => {
+                const bytes = read(file, ...args);
+                if (file === target) changed = true;
+                return bytes;
+            };
+            assert.throws(() => operation === 'publish' ? m.publishTransactionFiles(transaction)
+                : operation === 'active' ? m.activateTransaction(transaction) : m.recoverTransaction(options),
+            /confirmed stopped|process probe failed/);
+        } finally { fs.readFileSync = read; }
+        assert.equal(changed, true);
+        assert.equal(fs.readFileSync(target, 'utf8'), operation === 'publish' ? 'before' : 'after');
+        assert.equal(fs.existsSync(path.join(options.root, 'active.json')), false);
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);
+        const journal = JSON.parse(fs.readFileSync(path.join(options.root, 'transaction.journal.json'), 'utf8'));
+        assert.equal(journal.state, 'prepared');
     }
 });
 
@@ -382,7 +470,7 @@ test('candidate metadata tolerates only the exact OS-managed provenance key and 
         assert.throws(() => compare({ '': { [key]: '0102' } }, { '': { [key]: '0304' } }, '/temporary/Antigravity IDE.app'), /unsupported extended attributes/);
     }
     const quarantine = compare({ '': { 'com.apple.quarantine': '0102' } }, { '': {} }, '/temporary/Antigravity IDE.app');
-    assert.deepEqual(quarantine.metadata, [{ target: '/temporary/Antigravity IDE.app', before: '0102', after: null }]);
+    assert.deepEqual(quarantine.metadata, [{ target: path.join('/temporary/Antigravity IDE.app'), before: '0102', after: null }]);
 });
 
 test('manifest platform selection retains official priority and cannot turn unknown data into trust', () => {
@@ -497,7 +585,7 @@ test('only an optional title failure can degrade to an independently verified of
     } finally { cp.spawnSync = originalSpawn; }
     assert.equal(prepared.manifest.title.status, 'not_applied'); assert.equal(prepared.manifest.title.reason, 'title-signing');
     assert.equal(prepared.manifest.runtimeSha512, m.MANAGED_PROFILES[0].officialSha512);
-    assert.equal(prepared.manifest.cacheSha256, m.MANAGED_PROFILES[0].cacheSha256);
+    assert.equal(prepared.manifest.cacheSha256, m.FRONTEND_PROFILES.find(p => p.sourceSha256 === m.MANAGED_PROFILES[0].sourceSha256).cacheSha256);
     assert.throws(() => m.prepareGeneration({ ...options, sourcePath, rules: [], compileHubSource: require('../hub_loader').compileHubSource }), /rules differ/);
 });
 
@@ -652,6 +740,130 @@ test('plain Node CLI loading leaves the process ASAR setting unchanged', t => {
         { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, AG_MANAGED_TEST_REPO: path.resolve(__dirname, '..') } });
 });
 
+function windowsFixture(t) {
+    const options = fixture(t);
+    options.installDir = path.join(options.directory, 'Antigravity IDE', 'resources', 'app');
+    fs.mkdirSync(options.installDir, { recursive: true });
+    options.binding = { ...options.binding, platform: 'win32', arch: 'x64' };
+    return options;
+}
+const windowsOnly = { skip: process.platform !== 'win32' && 'actual Windows NTFS and Authenticode contract' };
+function grantEveryoneModify(target) {
+    cp.execFileSync(path.join(process.env.SystemRoot, 'System32', 'icacls.exe'), [target, '/grant', '*S-1-1-0:(M)'], { windowsHide: true, stdio: 'pipe' });
+}
+test('Windows fixed raw identity binds x64, rules, cache and local storage without widening supported versions', () => {
+    const profile = m.MANAGED_PROFILES.find(p => p.platform === 'win32');
+    assert.equal(profile.id, 'win32-x64-1.4.12'); assert.equal(profile.executableName, 'agy.exe');
+    assert.equal(profile.cacheSha256, '1a5171e3e70787c4dcfbaf89fb863c62893a3ab3c2342617f78483ffcb191016');
+    assert.equal(profile.transport, undefined, 'an unknown archive must not inherit raw trust');
+    const binding = { platform: 'win32', arch: 'x64', ideVersion: profile.ideVersion, commit: profile.commit };
+    assert.equal(m.resolveSupportedAsset({ version: profile.version, url: 'https://example.invalid/agy.exe', sha256: profile.officialSha256 }, binding).kind, 'raw');
+    assert.throws(() => m.resolveSupportedAsset({ version: '1.5.1', url: 'https://example.invalid/agy.exe', sha256: profile.officialSha256 }, binding), /unsupported/);
+});
+
+test('Windows actual private DACL rejects ordinary-user grants without chmod repair', windowsOnly, async t => {
+    const options = windowsFixture(t), target = path.join(options.directory, 'private-file'); fs.writeFileSync(target, 'private');
+    const entries = [{ path: options.directory, kind: 'directory' }, { path: target, kind: 'file' }];
+    windows.validatePaths(entries); await windows.validatePathsAsync(entries);
+    const before = fs.readFileSync(target), originalAcl = windows.snapshot(target);
+    grantEveryoneModify(target); const changedAcl = windows.snapshot(target);
+    assert.notEqual(changedAcl, originalAcl);
+    assert.throws(() => windows.validatePaths(entries), /private-access/);
+    await assert.rejects(windows.validatePathsAsync(entries), /private-access/);
+    assert.deepEqual(fs.readFileSync(target), before); assert.equal(windows.snapshot(target), changedAcl);
+    windows.restore(target, originalAcl); windows.validatePaths(entries);
+});
+
+test('Windows actual reparse ancestors and hardlinks fail the same batch reader used by runtime', windowsOnly, async t => {
+    const options = windowsFixture(t), target = path.join(options.directory, 'target'); fs.mkdirSync(target);
+    const linked = path.join(options.directory, 'junction'); fs.symlinkSync(target, linked, 'junction');
+    const nested = path.join(target, 'file'); fs.writeFileSync(nested, 'bytes');
+    await assert.rejects(windows.validatePathsAsync([{ path: path.join(linked, 'file'), kind: 'file' }]), /linked-path/);
+    assert.throws(() => windows.validatePaths([{ path: path.join(linked, 'file'), kind: 'file' }]), /linked-path/);
+    const hardlink = path.join(options.directory, 'hardlink'); fs.linkSync(nested, hardlink);
+    await assert.rejects(windows.validatePathsAsync([{ path: hardlink, kind: 'file' }]), /nonordinary/);
+});
+
+test('Windows journal preserves exact ACL and bytes, and complete recovery rejects unchanged bytes with foreign ACL', windowsOnly, t => {
+    const options = windowsFixture(t), target = path.join(options.installDir, 'file'); fs.writeFileSync(target, 'before');
+    const originalAcl = windows.snapshot(target);
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after') }] });
+    assert.equal(transaction.journal.records[0].beforeAcl, originalAcl);
+    m.writeTransactionFile(transaction, target, Buffer.from('after'));
+    assert.equal(windows.snapshot(target), originalAcl); assert.equal(fs.readFileSync(target, 'utf8'), 'after');
+    grantEveryoneModify(target); const foreignAcl = windows.snapshot(target);
+    assert.throws(() => m.recoverTransaction(options), /external changes/);
+    assert.equal(fs.readFileSync(target, 'utf8'), 'after'); assert.equal(windows.snapshot(target), foreignAcl);
+    windows.restore(target, originalAcl); m.recoverTransaction(options);
+    assert.equal(fs.readFileSync(target, 'utf8'), 'before'); assert.equal(windows.snapshot(target), originalAcl);
+    assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+});
+
+test('Windows preexisting broad managed root is rejected before the first transaction write', windowsOnly, t => {
+    const options = windowsFixture(t); fs.mkdirSync(options.root); grantEveryoneModify(options.root);
+    const acl = windows.snapshot(options.root);
+    assert.throws(() => m.beginTransaction({ ...options, files: [] }), /private-access/);
+    assert.equal(windows.snapshot(options.root), acl); assert.deepEqual(fs.readdirSync(options.root), []);
+});
+
+test('Windows native process query preserves identity and stop override never starts a process', windowsOnly, () => {
+    const rows = windows.processes([path.basename(process.execPath)]), self = rows.find(row => row.pid === process.pid);
+    assert.ok(self); assert.equal(self.path.toLowerCase(), process.execPath.toLowerCase()); assert.ok(self.created); assert.ok(Number.isInteger(self.ppid));
+    let command;
+    assert.equal(windows.stopProcesses('C:\\uninstalled-fixture\\Antigravity IDE.exe', process.pid, (binary, args) => { command = { binary, args }; return 'NONE'; }), 'NONE');
+    assert.equal(command.binary, '<managed-native-stop>'); assert.equal(command.args[0], 'stop');
+    assert.throws(() => windows.stopProcesses('C:\\uninstalled-fixture\\Antigravity IDE.exe', 0), /invalid excluded/);
+});
+
+test('Windows dead recovery guard is reclaimed only under the native process-lifetime mutex', windowsOnly, t => {
+    const options = windowsFixture(t), target = path.join(options.installDir, 'file'); fs.writeFileSync(target, 'before');
+    const transaction = m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('after') }] }); m.publishTransactionFiles(transaction);
+    const guard = path.join(options.root, 'recovery.guard');
+    cp.execFileSync(process.execPath, ['-e', "require('fs').writeFileSync(process.argv[1],String(process.pid)+'\\n')", guard], { stdio: 'pipe' });
+    assert.equal(m.recoverTransaction(options).state, 'restored'); assert.equal(fs.readFileSync(target, 'utf8'), 'before'); assert.equal(fs.existsSync(guard), false);
+});
+
+test('Windows missing system compiler fails before modifying a target', windowsOnly, t => {
+    const options = windowsFixture(t), target = path.join(options.directory, 'unchanged'); fs.writeFileSync(target, 'before');
+    const fakeCP = { ...cp, spawnSync(binary, ...args) { return /[\\/]csc\.exe$/i.test(binary) ? { status: 1, stdout: 'compiler unavailable', stderr: '' } : cp.spawnSync(binary, ...args); } };
+    const security = require('../managed_windows').createWindowsSecurity(name => name === 'node:child_process' ? fakeCP : require(name));
+    assert.throws(() => security.snapshot(target), /compiler unavailable/); assert.equal(fs.readFileSync(target, 'utf8'), 'before');
+});
+
+test('explicit Windows official copy prepares an immutable Authenticode-bound exe and cached 826-rule frontend', windowsOnly, t => {
+    const source = process.env.ANTIGRAVITY_MANAGED_WINDOWS_AGY_SOURCE;
+    if (!source) { t.skip('set ANTIGRAVITY_MANAGED_WINDOWS_AGY_SOURCE to a supported official original; only temporary copies are written'); return; }
+    const options = windowsFixture(t), sourcePath = path.join(options.directory, 'official-agy.exe'); fs.copyFileSync(source, sourcePath);
+    const rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
+    const prepared = m.prepareGeneration({ ...options, sourcePath, rules, compileHubSource: require('../hub_loader').compileHubSource });
+    assert.equal(path.basename(prepared.path), 'agy.exe'); assert.equal(prepared.manifest.title.status, 'applied');
+    const profile = m.MANAGED_PROFILES.find(p => p.platform === 'win32');
+    assert.equal(m.sha(fs.readFileSync(sourcePath)), profile.officialSha256);
+    assert.equal(prepared.manifest.cacheSha256, m.FRONTEND_PROFILES.find(p => p.sourceSha256 === profile.sourceSha256).cacheSha256);
+    assert.equal(windows.signature(sourcePath).status, 'Valid'); assert.equal(windows.signature(prepared.path).status, 'HashMismatch');
+    const transaction = m.beginTransaction({ ...options, files: [], generationID: prepared.generationID });
+    m.activateTransaction(transaction); m.finishTransaction(transaction);
+    assert.equal(m.inspectManaged(options).active.path, prepared.path);
+    fs.writeFileSync(prepared.cachePath, 'foreign cache');
+    assert.throws(() => m.inspectManaged(options), error => error.code === 'generation-content');
+});
+
+test('explicit Windows 1.4.12 and 1.5.0 copies update and rollback immutable generations without consulting shared slots', windowsOnly, t => {
+    const oldSource = process.env.ANTIGRAVITY_MANAGED_WINDOWS_AGY_SOURCE, newSource = process.env.ANTIGRAVITY_MANAGED_WINDOWS_AGY_SOURCE_150;
+    if (!oldSource || !newSource) { t.skip('explicit supported Windows 1.4.12 and 1.5.0 sample paths are required'); return; }
+    const options = windowsFixture(t), rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules, prepared = [];
+    for (const [index, source] of [oldSource, newSource].entries()) {
+        const sourcePath = path.join(options.directory, `official-${index}.exe`); fs.copyFileSync(source, sourcePath);
+        const imported = m.findOfficialSource({ ...options, sourcePath }), profile = m.MANAGED_PROFILES.find(p => p.id === imported.profileID);
+        const next = m.prepareGeneration({ ...options, ...imported, rules: rules[profile.rulesModule], compileHubSource: require('../hub_loader').compileHubSource });
+        prepared.push(next); const transaction = m.beginTransaction({ ...options, files: [], generationID: next.generationID }); m.activateTransaction(transaction); m.finishTransaction(transaction);
+        assert.equal(m.inspectManaged(options).active.manifest.profileID, profile.id);
+    }
+    assert.notEqual(prepared[0].generationID, prepared[1].generationID); assert.equal(prepared[0].manifest.version, '1.4.12'); assert.equal(prepared[1].manifest.version, '1.5.0');
+    const transaction = m.beginTransaction({ ...options, files: [], generationID: prepared[0].generationID }); m.activateTransaction(transaction); m.finishTransaction(transaction);
+    assert.equal(m.inspectManaged(options).active.generationID, prepared[0].generationID); assert.equal(m.verifyGeneration({ ...options, generationID: prepared[1].generationID }).manifest.version, '1.5.0');
+});
+
 function pinnedArchiveCLIProbe() {
     const cli = require(process.env.AG_MANAGED_TEST_REPO + '/patch_cli');
     const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), assert = require('node:assert/strict');
@@ -669,7 +881,7 @@ function pinnedArchiveCLIProbe() {
         const pointerPath = path.join(root, 'active.json'), activeBefore = fs.readFileSync(pointerPath), scriptBefore = fs.readFileSync(path.join(installDir, 'out/main.js'));
         const selected = manager.inspectManaged({ ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } }).active;
         assert.equal(selected.manifest.originalSha512, manager.MANAGED_PROFILES[0].officialSha512);
-        assert.equal(selected.manifest.cacheSha256, manager.MANAGED_PROFILES[0].cacheSha256);
+        assert.equal(selected.manifest.cacheSha256, manager.FRONTEND_PROFILES.find(p => p.sourceSha256 === manager.MANAGED_PROFILES[0].sourceSha256).cacheSha256);
         const second = cli.runInstallation('update-managed', options); assert.equal(second.ok, true, second.reason); assert.equal(second.changed, false);
         const unknown = path.join(directory, 'unknown.tar.gz'); fs.writeFileSync(unknown, 'unrecognized transport');
         const rejected = cli.runInstallation('update-managed', { ...options, transportSourcePath: unknown });
@@ -687,4 +899,224 @@ test('explicit pinned official archive completes the isolated production CLI upd
     cp.execFileSync(process.env.ANTIGRAVITY_BUNDLED_ELECTRON || process.execPath, ['-e', '(' + pinnedArchiveCLIProbe.toString() + ')()'], {
         encoding: 'utf8', timeout: 220000, maxBuffer: 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
         env: { ...process.env, AG_MANAGED_TEST_REPO: path.resolve(__dirname, '..'), ELECTRON_RUN_AS_NODE: '1' } });
+});
+
+test('dynamic admission fixture binds the official product before accepting Google signatures', windowsOnly, t => {
+    const f = admissionFixture(t), wrong = Buffer.from(f.state.bytes); wrong[0] ^= 1; fs.writeFileSync(f.options.sourcePath, wrong);
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'official-product-identity');
+    assert.equal(f.state.signatureCalls, 0, 'a Chrome-class Google signature cannot authorize an executable absent from the product manifest');
+    assert.deepEqual(f.state.requests.map(r => r.url), [m.officialManifestURL(f.options.binding)]);
+    assert.match(f.state.requests[0].script, /redirect:'error'/);
+    fs.writeFileSync(f.options.sourcePath, f.state.bytes); f.state.signature.publisher = 'Other Publisher';
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'signature-invalid');
+    f.state.signature.publisher = 'Google LLC'; f.state.signature.status = 'HashMismatch';
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'signature-invalid');
+    assert.equal(fs.existsSync(f.options.root), false);
+});
+
+test('dynamic admission fixture rejects mirror URLs, wrong storage products, wrong platform and contradictory digests', windowsOnly, t => {
+    const f = admissionFixture(t), url = f.state.manifest.url;
+    for (const bad of [url.replace('https:', 'http:'), url.replace('storage.googleapis.com', 'mirror.example'), url.replace('antigravity-public', 'other-bucket'),
+        url.replace('windows-x64', 'darwin-arm64'), url.replace('99.0.0-fixture', '1.0.0-wrong'), url + '?other=1', url + '#fragment']) {
+        f.state.manifest.url = bad; assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'official-asset-url');
+    }
+    f.state.manifest.url = url; f.state.manifest.platform = 'darwin';
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'official-manifest');
+    delete f.state.manifest.platform; f.state.manifest.sha256 = '0'.repeat(64);
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'official-product-identity');
+    assert.equal(f.state.signatureCalls, 0);
+});
+
+test('dynamic admission fixture rejects forged tokens and profiles and retains unknown frontend as original bytes', windowsOnly, t => {
+    const f = admissionFixture(t);
+    Object.assign(f.state.manifest, { sourceSha256: m.MANAGED_PROFILES[1].sourceSha256, rulesModule: 'agy_hub_web', frontendMode: 'translated', verified: true });
+    const imported = f.manager.findOfficialSource(f.options);
+    assert.equal(imported.sourceProfile.frontendMode, 'original'); assert.equal(imported.sourceProfile.rulesModule, null);
+    assert.throws(() => f.manager.runtimeConfig({ ...f.options, admittedProfiles: [imported.sourceProfile] }), error => error.code === 'profile-unadmitted');
+    assert.throws(() => f.manager.prepareGeneration({ ...f.options, admissionToken: {}, verified: true, sourceProfile: imported.sourceProfile, rules: [], title: false }), error => error.code === 'source-unadmitted');
+    assert.throws(() => f.manager.prepareGeneration({ ...f.options, ...imported, rules: [{ arbitrary: true }], title: false }), error => error.code === 'rules-identity');
+    const selected = f.manager.prepareGeneration({ ...f.options, ...imported, rules: [], title: false, compileHubSource() { throw Error('unknown source must never invoke translation'); } });
+    assert.equal(selected.manifest.frontendMode, 'original'); assert.equal(selected.profile.rulesSha256, null);
+    assert.equal(selected.profile.cacheSha256, selected.profile.sourceSha256); assert.deepEqual(fs.readFileSync(selected.cachePath), f.sourceJS);
+    const config = f.manager.runtimeConfig({ ...f.options, admittedProfiles: [selected.profile] });
+    assert.ok(config.profiles.includes(selected.profile)); assert.equal(config.officialManifestURL, m.officialManifestURL(f.options.binding));
+    assert.throws(() => f.manager.runtimeConfig({ ...f.options, admittedProfiles: [JSON.parse(JSON.stringify(selected.profile))] }), error => error.code === 'profile-unadmitted');
+    const trustedConfig = JSON.parse(JSON.stringify(config));
+    const offline = f.manager.findOfficialSource({ ...f.options, trustedConfig }); assert.equal(offline.profileID, selected.profile.id);
+    assert.equal(f.state.requests.length, 1, 'an installed trusted tuple permits offline reimport');
+    assert.throws(() => f.manager.runtimeConfig({ ...f.options, trustedConfig: { ...trustedConfig, root: trustedConfig.root + '-other' } }), error => error.code === 'trusted-config-binding');
+    const forgedConfig = JSON.parse(JSON.stringify(config)), forged = forgedConfig.profiles.at(-1);
+    forged.frontendMode = 'translated'; forged.rulesModule = 'agy_hub_web'; forged.rulesSha256 = m.MANAGED_PROFILES[1].rulesSha256; forged.cacheSha256 = m.MANAGED_PROFILES[1].cacheSha256;
+    const { id, ...identity } = forged; forged.id = 'win32-x64-admitted-' + m.sha(Buffer.from(JSON.stringify(identity, null, 2) + '\n'));
+    assert.throws(() => f.manager.runtimeConfig({ ...f.options, trustedConfig: forgedConfig }), error => error.code === 'frontend-identity');
+});
+
+test('dynamic admission fixture rejects corrupt or non-JavaScript ZIP content and preserves the active generation', windowsOnly, t => {
+    const f = admissionFixture(t), imported = f.manager.findOfficialSource(f.options), selected = f.manager.prepareGeneration({ ...f.options, ...imported, rules: [], title: false });
+    const common = { ...f.options, admittedProfiles: [selected.profile] }, transaction = f.manager.beginTransaction({ ...common, files: [], generationID: selected.generationID });
+    f.manager.activateTransaction(transaction); f.manager.finishTransaction(transaction); const pointer = fs.readFileSync(path.join(f.options.root, 'active.json'));
+    const badSource = Buffer.from('function incomplete('), badJS = zip(badSource, { crc: true }), badCRC = zip(Buffer.from('globalThis.valid=true;'));
+    for (const bytes of [badJS, badCRC]) {
+        f.state.bytes = bytes; f.state.manifest.sha512 = m.sha(bytes, 'sha512'); fs.writeFileSync(f.options.sourcePath, bytes);
+        assert.throws(() => f.manager.findOfficialSource(f.options), error => error instanceof SyntaxError || error.code === 'zip-crc');
+        assert.deepEqual(fs.readFileSync(path.join(f.options.root, 'active.json')), pointer);
+    }
+});
+
+test('dynamic admission fixture download uses the same provenance gate and old trusted tuples remain selectable', windowsOnly, t => {
+    const f = admissionFixture(t), imported = f.manager.downloadSupportedOriginal(f.options); t.after(imported.cleanup);
+    const first = f.manager.prepareGeneration({ ...f.options, ...imported, rules: [], title: false }), firstConfig = f.manager.runtimeConfig({ ...f.options, admittedProfiles: [first.profile] });
+    f.state.bytes = zip(Buffer.from('globalThis.secondFixture=true;'), { crc: true }); f.state.manifest.version = '99.0.1';
+    f.state.manifest.url = f.state.manifest.url.replace(/99\.0\.0/g, '99.0.1'); f.state.manifest.sha512 = m.sha(f.state.bytes, 'sha512'); fs.writeFileSync(f.options.sourcePath, f.state.bytes);
+    const nextImport = f.manager.findOfficialSource({ ...f.options, trustedConfig: firstConfig });
+    const second = f.manager.prepareGeneration({ ...f.options, ...nextImport, trustedConfig: firstConfig, rules: [], title: false });
+    const trustedConfig = JSON.parse(JSON.stringify(f.manager.runtimeConfig({ ...f.options, trustedConfig: firstConfig, admittedProfiles: [second.profile] })));
+    for (const selected of [first, second, first]) {
+        const transaction = f.manager.beginTransaction({ ...f.options, trustedConfig, files: [], generationID: selected.generationID });
+        f.manager.activateTransaction(transaction); f.manager.finishTransaction(transaction);
+        assert.equal(f.manager.inspectManaged({ ...f.options, trustedConfig }).active.generationID, selected.generationID);
+    }
+});
+
+test('historical dynamic frontend tuples refresh offline without changing their admitted backend or old generations', windowsOnly, t => {
+    const source = Buffer.from('globalThis.frontendMessage = "Original display value";');
+    const oldRules = [['"Original display value"', '"Historical display value"']], rules = [['"Original display value"', '"Current display value"']];
+    const oldCache = Buffer.from('globalThis.frontendMessage = "Historical display value";'), cache = Buffer.from('globalThis.frontendMessage = "Current display value";');
+    const frontends = [frontendRevision(source, oldRules, oldCache)], f = admissionFixture(t, source, frontends), manager = f.manager;
+    f.state.bytes = Buffer.concat([Buffer.from(require('../title_prompt_patch').CONVERSATION_TITLE_PROMPT_PLAIN), f.state.bytes]);
+    f.state.manifest.sha512 = m.sha(f.state.bytes, 'sha512'); fs.writeFileSync(f.options.sourcePath, f.state.bytes);
+    f.state.signatureFor = target => ({ ...f.state.signature, status: fs.readFileSync(target).equals(f.state.bytes) ? 'Valid' : 'HashMismatch' });
+    const imported = manager.findOfficialSource(f.options), compileHubSource = require('../hub_loader').compileHubSource;
+    const old = manager.prepareGeneration({ ...f.options, ...imported, rules: oldRules, compileHubSource });
+    assert.equal(old.manifest.title.status, 'applied');
+    const trustedConfig = JSON.parse(JSON.stringify(manager.runtimeConfig({ ...f.options, admittedProfiles: [old.profile] })));
+    const before = ['original.bin', 'agy.exe', 'main.js', 'manifest.json'].map(name => fs.readFileSync(path.join(path.dirname(old.path), name)));
+    frontends.unshift(frontendRevision(source, rules, cache));
+    assert.equal(manager.verifyGeneration({ ...f.options, trustedConfig, generationID: old.generationID }).profile.id, old.profile.id);
+    const options = { ...f.options, sourcePath: path.join(path.dirname(old.path), 'original.bin'), trustedConfig, reuseRuntimeGenerationID: old.generationID };
+    const nextImport = manager.findOfficialSource({ ...options, sourceProfile: { ...old.profile, rulesModule: 'arbitrary-caller-map' } });
+    assert.notEqual(nextImport.profileID, old.profile.id); assert.equal(nextImport.sourceProfile.rulesSha256, frontends[0].rulesSha256);
+    assert.throws(() => manager.runtimeConfig({ ...options, admittedProfiles: [nextImport.sourceProfile] }), error => error.code === 'profile-unadmitted');
+    assert.throws(() => manager.prepareGeneration({ ...options, ...nextImport, rules: oldRules, compileHubSource }), error => error.code === 'rules-identity');
+    assert.throws(() => manager.prepareGeneration({ ...options, ...nextImport, rules, compileHubSource: () => oldCache }), error => error.code === 'cache-identity');
+    const next = manager.prepareGeneration({ ...options, ...nextImport, rules, compileHubSource });
+    assert.deepEqual(fs.readFileSync(next.cachePath), cache); assert.notEqual(next.generationID, old.generationID);
+    assert.equal(next.manifest.version, old.manifest.version); assert.equal(next.manifest.originalSha512, old.manifest.originalSha512);
+    assert.equal(next.manifest.runtimeSha512, old.manifest.runtimeSha512); assert.deepEqual(next.profile.runtimeSha512, old.profile.runtimeSha512);
+    assert.deepEqual(next.manifest.title, old.manifest.title);
+    assert.deepEqual(fs.readFileSync(next.path), before[1]); assert.deepEqual(fs.readFileSync(path.join(path.dirname(next.path), 'original.bin')), before[0]);
+    assert.equal(f.state.requests.length, 1, 'the trusted original must not require a current upstream manifest');
+    const combined = JSON.parse(JSON.stringify(manager.runtimeConfig({ ...options, admittedProfiles: [next.profile] })));
+    for (const selected of [old, next, old]) {
+        const transaction = manager.beginTransaction({ ...f.options, trustedConfig: combined, files: [], generationID: selected.generationID });
+        manager.activateTransaction(transaction); manager.finishTransaction(transaction);
+        assert.equal(manager.inspectManaged({ ...f.options, trustedConfig: combined }).active.generationID, selected.generationID);
+    }
+    assert.deepEqual(['original.bin', 'agy.exe', 'main.js', 'manifest.json'].map(name => fs.readFileSync(path.join(path.dirname(old.path), name))), before);
+    for (const changes of [{ sourceSha256: 'f'.repeat(64) }, { rulesModule: 'agy_hub_web_macos150' },
+        { rulesSha256: frontends[0].rulesSha256 }, { cacheSha256: frontends[0].cacheSha256 }]) {
+        const forgedConfig = JSON.parse(JSON.stringify(trustedConfig)), forged = forgedConfig.profiles.at(-1);
+        Object.assign(forged, changes); const { id, ...identity } = forged;
+        forged.id = 'win32-x64-admitted-' + m.sha(Buffer.from(JSON.stringify(identity, null, 2) + '\n'));
+        assert.throws(() => manager.runtimeConfig({ ...f.options, trustedConfig: forgedConfig }), error => error.code === 'frontend-identity');
+    }
+});
+
+for (const title of [false, true]) test(`frontend-only runtime reuse preserves ${title ? 'applied' : 'not_applied'} bytes and title metadata`, windowsOnly, t => {
+    const source = Buffer.from('globalThis.frontendMessage = "Original display value";'), rules = [['"Original display value"', '"Current display value"']];
+    const cache = Buffer.from('globalThis.frontendMessage = "Current display value";'), frontends = [], f = admissionFixture(t, source, frontends), manager = f.manager;
+    f.state.bytes = Buffer.concat([Buffer.from(require('../title_prompt_patch').CONVERSATION_TITLE_PROMPT_PLAIN), f.state.bytes]);
+    f.state.manifest.sha512 = m.sha(f.state.bytes, 'sha512'); fs.writeFileSync(f.options.sourcePath, f.state.bytes);
+    f.state.signatureFor = target => ({ ...f.state.signature, status: fs.readFileSync(target).equals(f.state.bytes) ? 'Valid' : 'HashMismatch' });
+    const old = manager.prepareGeneration({ ...f.options, ...manager.findOfficialSource(f.options), rules: [], title });
+    assert.equal(old.manifest.title.status, title ? 'applied' : 'not_applied');
+    const before = ['original.bin', 'agy.exe', 'main.js', 'manifest.json'].map(name => fs.readFileSync(path.join(path.dirname(old.path), name)));
+    const trustedConfig = JSON.parse(JSON.stringify(manager.runtimeConfig({ ...f.options, admittedProfiles: [old.profile] })));
+    frontends.push(frontendRevision(source, rules, cache));
+    const options = { ...f.options, trustedConfig, rules, compileHubSource: require('../hub_loader').compileHubSource };
+    const next = manager.prepareGeneration({ ...options, title: !title, reuseRuntimeGenerationID: old.generationID });
+    assert.notEqual(next.generationID, old.generationID); assert.deepEqual(fs.readFileSync(next.path), before[1]);
+    assert.equal(next.manifest.runtimeSha512, old.manifest.runtimeSha512); assert.deepEqual(next.manifest.title, old.manifest.title);
+    assert.deepEqual(fs.readFileSync(next.cachePath), cache);
+    assert.deepEqual(['original.bin', 'agy.exe', 'main.js', 'manifest.json'].map(name => fs.readFileSync(path.join(path.dirname(old.path), name))), before);
+    const manifestPath = path.join(path.dirname(next.path), 'manifest.json'), manifestBefore = fs.readFileSync(manifestPath), conflict = JSON.parse(manifestBefore);
+    conflict.title.reason = 'another historical optional title outcome'; const conflictBytes = Buffer.from(JSON.stringify(conflict));
+    fs.writeFileSync(manifestPath, conflictBytes);
+    assert.throws(() => manager.prepareGeneration({ ...options, reuseRuntimeGenerationID: old.generationID }), error => error.code === 'runtime-reuse-identity');
+    assert.deepEqual(fs.readFileSync(manifestPath), conflictBytes); fs.writeFileSync(manifestPath, manifestBefore);
+    assert.throws(() => manager.prepareGeneration({ ...options, reuseRuntimeGenerationID: '../outside' }), error => error.code === 'generation-id');
+    fs.writeFileSync(old.path, 'foreign runtime');
+    assert.throws(() => manager.prepareGeneration({ ...options, reuseRuntimeGenerationID: old.generationID }), error => error.code === 'generation-content');
+    fs.writeFileSync(old.path, before[1]);
+    if (title) {
+        const narrow = manager.prepareGeneration({ ...options, title: false });
+        const narrowConfig = manager.runtimeConfig({ ...options, admittedProfiles: [narrow.profile] });
+        assert.throws(() => manager.prepareGeneration({ ...options, trustedConfig: narrowConfig, reuseRuntimeGenerationID: old.generationID }), error => error.code === 'runtime-reuse-identity');
+    } else {
+        const other = admissionFixture(t), otherOptions = { ...f.options, sourcePath: other.options.sourcePath, trustedConfig };
+        const imported = other.manager.findOfficialSource(otherOptions);
+        assert.throws(() => other.manager.prepareGeneration({ ...otherOptions, ...imported, rules: [], title: false, reuseRuntimeGenerationID: old.generationID }), error => error.code === 'runtime-reuse-identity');
+    }
+});
+
+test('a formerly unknown trusted frontend can gain a source-authorized translation while its original tuple remains valid', windowsOnly, t => {
+    const source = Buffer.from('globalThis.frontendMessage = "Original display value";'), frontends = [], f = admissionFixture(t, source, frontends), manager = f.manager;
+    const imported = manager.findOfficialSource(f.options), old = manager.prepareGeneration({ ...f.options, ...imported, rules: [], title: false });
+    const trustedConfig = JSON.parse(JSON.stringify(manager.runtimeConfig({ ...f.options, admittedProfiles: [old.profile] })));
+    const rules = [['"Original display value"', '"Current display value"']], cache = Buffer.from('globalThis.frontendMessage = "Current display value";');
+    frontends.unshift(frontendRevision(source, rules, cache));
+    assert.equal(manager.verifyGeneration({ ...f.options, trustedConfig, generationID: old.generationID }).manifest.frontendMode, 'original');
+    const nextImport = manager.findOfficialSource({ ...f.options, trustedConfig });
+    assert.equal(nextImport.sourceProfile.frontendMode, 'translated'); assert.equal(nextImport.sourceProfile.rulesModule, 'agy_hub_web');
+    assert.notEqual(nextImport.profileID, old.profile.id);
+    const next = manager.prepareGeneration({ ...f.options, ...nextImport, trustedConfig, rules, title: false, compileHubSource: require('../hub_loader').compileHubSource });
+    const combined = manager.runtimeConfig({ ...f.options, trustedConfig, admittedProfiles: [next.profile] });
+    assert.equal(manager.verifyGeneration({ ...f.options, trustedConfig: combined, generationID: old.generationID }).manifest.frontendMode, 'original');
+    assert.equal(manager.verifyGeneration({ ...f.options, trustedConfig: combined, generationID: next.generationID }).manifest.frontendMode, 'translated');
+    assert.deepEqual(fs.readFileSync(old.cachePath), source); assert.deepEqual(fs.readFileSync(next.cachePath), cache); assert.equal(f.state.requests.length, 1);
+});
+
+test('synthetic macOS catalog selects the current frontend for fixed raw pins and retains the old catalog identity', windowsOnly, t => {
+    const source = Buffer.from('globalThis.frontendMessage = "Original display value";'), frontends = [], profiles = [];
+    const f = admissionFixture(t, source, frontends, profiles), rules = [['"Original display value"', '"Current display value"']];
+    const oldMap = frontendRevision(source, [['"Original display value"', '"Historical display value"']], Buffer.from('globalThis.frontendMessage = "Historical display value";'));
+    const currentMap = frontendRevision(source, rules, Buffer.from('globalThis.frontendMessage = "Current display value";'));
+    const legacy = { ...m.MANAGED_PROFILES[0], ...oldMap, id: 'darwin-fixture-legacy', officialSha256: m.sha(f.state.bytes), officialSha512: m.sha(f.state.bytes, 'sha512') };
+    const current = { ...legacy, ...currentMap, id: 'darwin-fixture-current' };
+    frontends.push(currentMap, oldMap); profiles.push(legacy, current);
+    const options = { ...f.options, binding: { ...f.options.binding, platform: 'darwin', arch: 'arm64' } };
+    const config = f.manager.runtimeConfig(options), imported = f.manager.findOfficialSource(options);
+    assert.equal(imported.profileID, current.id); assert.equal(imported.sourceProfile.rulesSha256, currentMap.rulesSha256);
+    assert.deepEqual(f.manager.runtimeConfig({ ...options, trustedConfig: { ...config, profiles: [legacy] } }).profiles, [legacy, current]);
+    assert.equal(f.state.requests.length, 0, 'macOS fixed raw admission must not use the Windows upstream manifest gate');
+    fs.appendFileSync(f.options.sourcePath, 'unknown raw');
+    assert.throws(() => f.manager.findOfficialSource(options), error => error.code === 'official-identity');
+});
+
+test('dynamic admission fixture reuses an authorized frontend map across backend versions', windowsOnly, t => {
+    const sample = process.env.ANTIGRAVITY_MANAGED_WINDOWS_AGY_SOURCE_150;
+    if (!sample) { t.skip('explicit real frontend sample path required; backend signatures remain synthetic unit fixtures'); return; }
+    const source = m.extractMainJS(fs.readFileSync(sample)), f = admissionFixture(t, source), imported = f.manager.findOfficialSource(f.options);
+    assert.equal(imported.sourceProfile.frontendMode, 'translated'); assert.equal(imported.sourceProfile.rulesModule, 'agy_hub_web_macos150');
+    const rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules[imported.sourceProfile.rulesModule];
+    const selected = f.manager.prepareGeneration({ ...f.options, ...imported, rules, title: false, compileHubSource: require('../hub_loader').compileHubSource });
+    assert.equal(selected.profile.version, '99.0.0');
+    assert.equal(selected.profile.cacheSha256, m.FRONTEND_PROFILES.find(p => p.sourceSha256 === m.MANAGED_PROFILES[0].sourceSha256).cacheSha256);
+    assert.equal(selected.manifest.frontendMode, 'translated');
+});
+
+test('dynamic admission fixture only degrades unsupported optional titles and propagates native security errors', windowsOnly, t => {
+    const f = admissionFixture(t), imported = f.manager.findOfficialSource(f.options);
+    const selected = f.manager.prepareGeneration({ ...f.options, ...imported, rules: [] });
+    assert.equal(selected.manifest.title.status, 'not_applied'); assert.equal(selected.manifest.runtimeSha512, selected.profile.officialSha512);
+    const g = admissionFixture(t);
+    g.state.bytes = Buffer.concat([Buffer.from(require('../title_prompt_patch').CONVERSATION_TITLE_PROMPT_PLAIN), g.state.bytes]);
+    g.state.manifest.sha512 = m.sha(g.state.bytes, 'sha512'); fs.writeFileSync(g.options.sourcePath, g.state.bytes);
+    const next = g.manager.findOfficialSource(g.options);
+    g.state.signatureFor = target => {
+        if (path.basename(target) === 'agy.exe') throw Object.assign(new Error('native verifier unavailable'), { code: 'windows-security-failed' });
+        return { ...g.state.signature };
+    };
+    assert.throws(() => g.manager.prepareGeneration({ ...g.options, ...next, rules: [] }), error => error.code === 'windows-security-failed');
+    assert.equal(fs.existsSync(path.join(g.options.root, 'active.json')), false);
 });

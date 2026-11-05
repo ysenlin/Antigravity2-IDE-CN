@@ -107,6 +107,25 @@ test('actual macOS tool title consumer localizes trusted states and keeps tool p
     assert.equal(args.step.result.stepRenderInfo.title, 'plugin accounts');
 });
 
+test('actual 1.5.0 model badge renders the November 18 notice without changing model metadata', () => {
+    const [source, target] = rules.find(([, text]) => text.includes('function _agZhHubUsageLabel'));
+    const context = { DB: () => 'tooltip', br: 'icon', cz: 'tooltip',
+        B: { createElement: (_tag, _props, ...children) => children.flat(Infinity) } };
+    const original = vm.runInNewContext(source.slice(source.indexOf('var L_='), source.indexOf(';var Yfc=')) + ';L_', context);
+    const translated = vm.runInNewContext(target.slice(target.indexOf('function _agZhHubUsageLabel'), target.indexOf(';var Yfc=')) + ';L_', context);
+    for (const model of ['Opus', 'Sonnet']) {
+        const text = `${model} 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 18, 2026.`;
+        const option = { tagTitle: 'Notice', tagDescription: text, modelId: 'claude-opus-4.6-thinking' };
+        const before = JSON.stringify(option);
+        assert.deepEqual([...original({ option })], ['Notice', text]);
+        assert.deepEqual([...translated({ option })], ['提示', `${model} 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 18 日起，您当前的方案将不再提供第三方模型访问。`]);
+        assert.equal(JSON.stringify(option), before);
+        for (const unknown of [text + ' Updated terms.', text.replace('November 18', 'November 19'), text.replace('5.5', '5.6')]) {
+            assert.deepEqual([...translated({ option: { tagTitle: 'Notice', tagDescription: unknown } })], ['提示', unknown]);
+        }
+    }
+});
+
 test('the new macOS rawTarget assignment still forwards the original message recipient', () => {
     for (const translated of [false, true]) {
         const runtime = toolRuntime(translated);

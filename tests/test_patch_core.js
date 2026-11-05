@@ -14,6 +14,7 @@ const {
     buildCandidates,
     inspectInstallation,
     revertPatch,
+    verifyCurrentPatch,
 } = require('../patch_core');
 const { loadRuleSet, validateRuleDocument } = require('../rules_loader');
 const { ensureLocaleConfigured } = require('../patch_cli');
@@ -301,7 +302,7 @@ test('journal-owned apply and revert leave the complete write set untouched unti
             records.push(...Object.entries(candidates.externalFiles).map(([target, after]) => ({ target, after })));
             const originals = records.map(record => ({ target: path.join(path.dirname(manifestFile),
                 record.target.startsWith(f.installDir + path.sep) ? 'files/' + path.relative(f.installDir, record.target) : 'external/active-language-pack.json'),
-                after: fs.readFileSync(record.target), mode: 0o644 }));
+                after: fs.readFileSync(record.target), mode: process.platform === 'win32' ? 0o666 : 0o644 }));
             records.push(...originals);
         } else {
             const manifest = JSON.parse(manifestBefore);
@@ -313,10 +314,14 @@ test('journal-owned apply and revert leave the complete write set untouched unti
         fs.writeFileSync(extra, 'signature-before');
         records.push({ target: extra, after: Buffer.from('signature-after') });
         const options = { ...f.options, root: path.join(path.dirname(f.backupRoot), 'managed'),
-            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT, platform: 'darwin', arch: 'arm64' } };
+            allowedTargets: records.map(record => record.target),
+            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT,
+                platform: process.platform === 'win32' ? 'win32' : 'darwin', arch: process.platform === 'win32' ? 'x64' : 'arm64' } };
         const transaction = managed.beginTransaction({ ...options, files: records });
         const failed = (command === 'apply' ? applyPatch : revertPatch)({ ...f.options, managedRuntime: {},
-            preparedCandidates: candidates, deferManagedRollback: true, verifyWrittenFiles() {
+            preparedCandidates: candidates, deferManagedRollback: true,
+            replaceAtomic: process.platform === 'win32' ? (temporary, target) => managed.writeTransactionFile(transaction, target, fs.readFileSync(temporary)) : undefined,
+            verifyWrittenFiles() {
                 managed.publishTransactionFiles(transaction, [extra]);
                 fs.writeFileSync(extra, 'foreign-signature');
                 throw Error('injected final verification failure');
@@ -370,7 +375,9 @@ test('production core publication guards every journal target immediately before
             ...Object.entries(candidates.externalFiles).map(([target, after]) => ({ target, after })), ...plan.files];
         if (revert) records.push({ target: plan.manifestPath, after: fs.readFileSync(plan.manifestPath) });
         const options = { ...f.options, root: path.join(path.dirname(f.backupRoot), 'managed'),
-            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT, platform: 'darwin', arch: 'arm64' } };
+            allowedTargets: records.map(record => record.target),
+            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT,
+                platform: process.platform === 'win32' ? 'win32' : 'darwin', arch: process.platform === 'win32' ? 'x64' : 'arm64' } };
         const transaction = managed.beginTransaction({ ...options, files: records });
         const backup = plan.files.find(record => record.target !== plan.manifestPath)?.target;
         const target = scenario.startsWith('backup-') ? backup : scenario === 'manifest-regular' ? plan.manifestPath : path.join(f.installDir, 'out/main.js');
@@ -380,7 +387,7 @@ test('production core publication guards every journal target immediately before
             fs.mkdirSync(path.dirname(target), { recursive: true });
             if (scenario.endsWith('-dangling')) {
                 if (fs.existsSync(target)) fs.unlinkSync(target);
-                fs.symlinkSync(missing, target);
+                fs.symlinkSync(missing, target, process.platform === 'win32' ? 'junction' : undefined);
             } else fs.writeFileSync(target, 'foreign file');
             injected = true;
         };
@@ -393,6 +400,7 @@ test('production core publication guards every journal target immediately before
         const result = (revert ? revertPatch : applyPatch)({ ...f.options, fs: fsAdapter, managedRuntime: {},
             preparedCandidates: candidates, deferManagedRollback: true,
             beforeAtomicReplace(file, content) { guarded.push(file); managed.assertTransactionWrite(transaction, file, content); },
+            replaceAtomic: process.platform === 'win32' ? (temporary, target) => managed.writeTransactionFile(transaction, target, fs.readFileSync(temporary)) : undefined,
             beforeWrite() { if (scenario.startsWith('backup-')) inject(); },
             onProgress(event) {
                 if (!injected && (scenario === 'app-regular' && event.stage === 'write' && event.message.startsWith('正在安全写入') ||
@@ -1187,52 +1195,66 @@ test('CLI parses install, check, revert, and install directory without ambiguous
     }
 });
 
-test('process detection fails closed unless PowerShell explicitly reports no target process', () => {
+test('managed idempotence verifies every backup record even when candidate bytes already match', t => {
+    const f = createFixture(t);
+    const installed = applyPatch(f.options);
+    assert.equal(installed.ok, true, installed.reason);
+    const candidates = buildCandidates(f.options);
+    assert.equal(verifyCurrentPatch(f.options, candidates).ok, true);
+    const bytes = fs.readFileSync(installed.manifestPath), manifest = JSON.parse(bytes);
+    const key = Object.keys(manifest.files).find(key => key !== 'out/main.js');
+    manifest.files[key].patchedSha256 = '0'.repeat(64);
+    fs.writeFileSync(installed.manifestPath, JSON.stringify(manifest));
+    const before = fs.readFileSync(path.join(f.installDir, 'out/main.js'));
+    const refused = verifyCurrentPatch(f.options, candidates);
+    assert.equal(refused.ok, false);
+    assert.match(refused.reason, /hash/);
+    assert.deepEqual(fs.readFileSync(path.join(f.installDir, 'out/main.js')), before);
+    fs.writeFileSync(installed.manifestPath, bytes);
+    assert.equal(verifyCurrentPatch(f.options, candidates).ok, true);
+    fs.unlinkSync(installed.manifestPath);
+    assert.equal(verifyCurrentPatch(f.options, candidates).ok, false);
+});
+
+test('native process detection checks exact installation paths and fails closed', () => {
     const { isTargetProcessRunning } = require('../patch_cli');
     if (process.platform !== 'win32') return;
-    let capturedScript;
+    const expected = 'C:\\Antigravity\\Antigravity IDE.exe';
     assert.equal(isTargetProcessRunning('C:\\Antigravity\\resources\\app', (executable, args, options) => {
-        assert.equal(executable, 'powershell.exe');
-        capturedScript = args[args.indexOf('-Command') + 1];
-        assert.match(options.env.AG_PATCH_EXPECTED_PATH, /Antigravity IDE\.exe$/i);
-        assert.equal(options.env.AG_PATCH_EXCLUDED_PID, String(process.pid));
-        return 'RUNNING\r\n';
+        assert.match(executable, /[\\/]cscript\.exe$/i);
+        assert.ok(args.includes('<managed-process-query>'));
+        assert.match(options.input, /^processes\n/);
+        return JSON.stringify([{ pid: process.pid + 1, path: expected, created: '20261105120000.000000+480' }]);
     }), true);
-    assert.equal(isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => 'NONE\r\n'), false);
-    for (const output of ['UNKNOWN\r\n', '', 'unexpected']) {
+    assert.equal(isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => '[]'), false);
+    assert.equal(isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => JSON.stringify([
+        { pid: process.pid, path: expected, created: '20261105120000.000000+480' },
+        { pid: process.pid + 1, path: 'C:\\Other\\Antigravity IDE.exe', created: '20261105120000.000000+480' },
+    ])), false);
+    for (const output of ['UNKNOWN\r\n', '', 'unexpected', '{}', '[{"pid":1,"path":null}]']) {
         assert.throws(() => isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => output), /process check failed/i);
     }
-    for (const message of ['PowerShell parser failed', 'CIM query failed']) {
+    for (const message of ['native process query failed', 'WMI unavailable']) {
         assert.throws(() => isTargetProcessRunning('C:\\Antigravity\\resources\\app', () => {
             const error = new Error(message);
             throw error;
         }), /process check failed/i);
     }
-    const encodedScript = Buffer.from(capturedScript, 'utf16le').toString('base64');
-    require('node:child_process').execFileSync('powershell.exe', [
-        '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
-        `$null = [scriptblock]::Create([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('${encodedScript}')))`
-    ], { stdio: 'pipe', windowsHide: true });
 });
 
 test('explicit process stop targets the selected installation and fails closed', () => {
     const { stopTargetProcesses } = require('../patch_cli');
     if (process.platform !== 'win32') return;
-    let capturedScript;
     assert.equal(stopTargetProcesses('C:\\Antigravity\\resources\\app', (executable, args, options) => {
-        assert.equal(executable, 'powershell.exe');
-        capturedScript = args[args.indexOf('-Command') + 1];
-        assert.match(options.env.AG_PATCH_EXPECTED_PATH, /Antigravity IDE\.exe$/i);
-        assert.equal(options.env.AG_PATCH_EXCLUDED_PID, String(process.pid));
+        assert.equal(executable, '<managed-native-stop>');
+        assert.equal(args[0], 'stop');
+        assert.equal(args[1], 'C:\\Antigravity\\Antigravity IDE.exe');
+        assert.equal(args[2], String(process.pid));
+        assert.equal(options.windowsHide, true);
         return 'STOPPED\r\n';
     }), true);
     assert.equal(stopTargetProcesses('C:\\Antigravity\\resources\\app', () => 'NONE\r\n'), false);
     assert.throws(() => stopTargetProcesses('C:\\Antigravity\\resources\\app', () => 'UNKNOWN\r\n'), /process stop failed/i);
-    const encodedScript = Buffer.from(capturedScript, 'utf16le').toString('base64');
-    require('node:child_process').execFileSync('powershell.exe', [
-        '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
-        `$null = [scriptblock]::Create([Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('${encodedScript}')))`
-    ], { stdio: 'pipe', windowsHide: true });
 });
 
 test('macOS process detection matches the exact app executable and fails closed on an invalid query', () => {

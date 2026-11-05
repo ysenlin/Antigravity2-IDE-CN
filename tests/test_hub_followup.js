@@ -275,6 +275,16 @@ test('model badges translate only display fields, including badges without a des
     assert.deepEqual([...renderBadge({ option: { tagTitle: 'Unavailable' } })], ['不可用']);
     assert.deepEqual([...renderBadge({ option: { tagTitle: 'Partner', tagDescription: 'Provider message' } })], ['Partner', 'Provider message']);
     assert.equal(option.tagTitle, 'Unavailable');
+    for (const model of ['Opus', 'Sonnet']) {
+        const text = `${model} 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 18, 2026.`;
+        const notice = { tagTitle: 'Notice', tagDescription: text, modelId: 'unchanged-model-id' };
+        assert.deepEqual([...renderBadge({ option: notice })], ['提示', `${model} 5.5 现已向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 18 日起，您当前的方案将不再提供第三方模型访问。`]);
+        assert.equal(notice.tagDescription, text);
+        assert.equal(notice.modelId, 'unchanged-model-id');
+        for (const unknown of [text + ' Updated terms.', text.replace('November 18', 'November 19'), text.replace('5.5', '5.6')]) {
+            assert.deepEqual([...renderBadge({ option: { tagTitle: 'Notice', tagDescription: unknown } })], ['提示', unknown]);
+        }
+    }
 });
 
 test('real-shape generic write_file completion prefixes require trusted name and file/diff parts', () => {

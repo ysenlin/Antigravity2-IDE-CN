@@ -2,7 +2,7 @@
 
 // This function is embedded verbatim in both the ESM main process and CJS extension.
 // Its trusted configuration is emitted by the installer, never read from the manifest.
-function createManagedRuntime(config, requireFn) {
+function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
     const fs = requireFn('node:fs');
     const path = requireFn('node:path');
     const crypto = requireFn('node:crypto');
@@ -18,28 +18,41 @@ function createManagedRuntime(config, requireFn) {
         !Array.isArray(config.profiles) || !config.profiles.length) fail('configuration');
     const root = path.resolve(config.root);
     if (root !== config.root || path.resolve(binding.installDir) !== binding.installDir) fail('canonical configuration');
-    const appRoot = path.resolve(binding.installDir, '../../..');
-    const helperRoot = path.join(appRoot, 'Contents', 'Frameworks') + path.sep;
-    const helper = process.execPath.startsWith(helperRoot) && /^([^/]+)\.app\/Contents\/MacOS\/([^/]+)$/.exec(process.execPath.slice(helperRoot.length));
-    const helperName = helper && helper[1].replace(/ \((?:Plugin|Renderer|GPU)\)$/, '');
-    if (!appRoot.endsWith('.app') || binding.installDir !== path.join(appRoot, 'Contents', 'Resources', 'app') ||
-        process.execPath !== path.join(appRoot, 'Contents', 'MacOS', 'Electron') &&
-        !(helper && helper[1] === helper[2] && [path.basename(appRoot, '.app') + ' Helper', 'Antigravity Helper'].includes(helperName))) fail('host installation identity');
+    const windows = binding.platform === 'win32';
+    if (windows) {
+        const appRoot = path.resolve(binding.installDir, '../..');
+        if (binding.arch !== 'x64' || binding.installDir !== path.join(appRoot, 'resources', 'app') ||
+            process.execPath !== path.join(appRoot, 'Antigravity IDE.exe') || typeof windowsSecurityFactory !== 'function') fail('host installation identity');
+        if (config.officialManifestURL !== 'https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json') fail('official manifest configuration');
+    } else {
+        const appRoot = path.resolve(binding.installDir, '../../..');
+        const helperRoot = path.join(appRoot, 'Contents', 'Frameworks') + path.sep;
+        const helper = process.execPath.startsWith(helperRoot) && /^([^/\\]+)\.app[/\\]Contents[/\\]MacOS[/\\]([^/\\]+)$/.exec(process.execPath.slice(helperRoot.length));
+        const helperName = helper && helper[1].replace(/ \((?:Plugin|Renderer|GPU)\)$/, '');
+        if (binding.platform !== 'darwin' || binding.arch !== 'arm64' || !appRoot.endsWith('.app') ||
+            binding.installDir !== path.join(appRoot, 'Contents', 'Resources', 'app') ||
+            process.execPath !== path.join(appRoot, 'Contents', 'MacOS', 'Electron') &&
+            !(helper && helper[1] === helper[2] && [path.basename(appRoot, '.app') + ' Helper', 'Antigravity Helper'].includes(helperName))) fail('host installation identity');
+    }
+    const security = windows ? windowsSecurityFactory(requireFn) : undefined;
+    if (windows && (!security || typeof security.validatePathsAsync !== 'function')) fail('Windows security configuration');
+    const privatePaths = entries => windows ? security.validatePathsAsync(entries) : Promise.resolve();
     let cached, pending, selected;
-    const catalogSha256 = digest(JSON.stringify({ policyVersion: 2, profiles: config.profiles }), 'sha256');
+    const catalogSha256 = digest(JSON.stringify({ policyVersion: windows ? 3 : 2, profiles: config.profiles,
+        officialManifestURL: windows ? config.officialManifestURL : undefined }), 'sha256');
     let updateTask, updateTaskKey, lastUpdateAttempt, lastUpdateKey;
     let updateStatus = { status: 'not_checked' };
     const fingerprint = stat => [stat.dev, stat.ino, stat.size, stat.mtimeMs, stat.ctimeMs, stat.mode, stat.nlink].join(':');
     const owned = stat => typeof process.getuid !== 'function' || stat.uid === process.getuid();
     async function directory(file, privateDirectory = false) {
         const stat = await fs.promises.lstat(file);
-        if (!stat.isDirectory() || stat.isSymbolicLink() || !owned(stat) ||
-            privateDirectory && (stat.mode & 0o077) !== 0 || await fs.promises.realpath(file) !== file) fail('directory identity');
+        if (!stat.isDirectory() || stat.isSymbolicLink() || !windows && (!owned(stat) ||
+            privateDirectory && (stat.mode & 0o077) !== 0) || await fs.promises.realpath(file) !== file) fail('directory identity');
     }
     async function regular(file, executable = false) {
         const stat = await fs.promises.lstat(file);
-        if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1 || !owned(stat) ||
-            (stat.mode & 0o022) !== 0 || executable && (stat.mode & 0o100) === 0 ||
+        if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1 || !windows && (!owned(stat) ||
+            (stat.mode & 0o022) !== 0 || executable && (stat.mode & 0o100) === 0) ||
             await fs.promises.realpath(file) !== file) fail('file identity');
         return stat;
     }
@@ -58,13 +71,13 @@ function createManagedRuntime(config, requireFn) {
             fail('transaction recovery required');
         }
     }
-    async function hashFile(file) {
+    async function hashFile(file, algorithms = ['sha512']) {
         return new Promise((resolve, reject) => {
-            const hash = crypto.createHash('sha512');
+            const hashes = algorithms.map(algorithm => crypto.createHash(algorithm));
             const stream = fs.createReadStream(file);
             stream.on('error', reject);
-            stream.on('data', chunk => hash.update(chunk));
-            stream.on('end', () => resolve(hash.digest('hex')));
+            stream.on('data', chunk => { for (const hash of hashes) hash.update(chunk); });
+            stream.on('end', () => resolve(hashes.map(hash => hash.digest('hex'))));
         });
     }
     async function validate() {
@@ -78,16 +91,24 @@ function createManagedRuntime(config, requireFn) {
         const generation = path.join(generations, pointer.generationID);
         await directory(generations, true);
         await directory(generation, true);
-        const manifest = await json(path.join(generation, 'manifest.json'), 16384);
+        const manifestPath = path.join(generation, 'manifest.json');
+        const manifest = await json(manifestPath, 16384);
         const profile = config.profiles.find(item => item.id === manifest.profileID);
+        const frontendMode = profile?.frontendMode === undefined ? 'translated' : profile.frontendMode;
         if (!profile || manifest.schemaVersion !== 1 || manifest.generationID !== pointer.generationID ||
             profile.platform !== binding.platform || profile.arch !== binding.arch ||
             profile.ideVersion !== binding.ideVersion || profile.commit !== binding.commit ||
             JSON.stringify(manifest.binding) !== JSON.stringify(binding) || manifest.version !== profile.version ||
             manifest.originalSha512 !== profile.officialSha512 || manifest.sourceSha256 !== profile.sourceSha256 ||
             manifest.cacheSha256 !== profile.cacheSha256 || manifest.rulesSha256 !== profile.rulesSha256 ||
+            !hex(profile.officialSha512, 128) || !hex(profile.officialSha256, 64) || !hex(profile.sourceSha256, 64) ||
+            (manifest.frontendMode === undefined ? 'translated' : manifest.frontendMode) !== frontendMode ||
+            !['translated', 'original'].includes(frontendMode) ||
+            (frontendMode === 'original' ? !windows || profile.rulesModule !== null || profile.rulesSha256 !== null ||
+                profile.cacheSha256 !== profile.sourceSha256 : !hex(profile.rulesSha256, 64)) ||
             !Array.isArray(profile.runtimeSha512) || !profile.runtimeSha512.includes(manifest.runtimeSha512) ||
             !hex(manifest.runtimeSha512, 128) || !hex(manifest.cacheSha256, 64) ||
+            profile.executableName !== undefined && profile.executableName !== (windows ? 'agy.exe' : 'agy') ||
             !manifest.title || !['applied', 'not_applied'].includes(manifest.title.status) ||
             (manifest.title.status === 'not_applied') !== (manifest.runtimeSha512 === profile.officialSha512)) fail('manifest identity');
         const generationID = digest(JSON.stringify({ binding, profileID: manifest.profileID,
@@ -95,25 +116,38 @@ function createManagedRuntime(config, requireFn) {
             rulesSha256: manifest.rulesSha256, titleStatus: manifest.title.status }), 'sha256');
         if (generationID !== pointer.generationID) fail('generation identity');
         await directory(binding.installDir);
-        const product = await json(path.join(binding.installDir, 'product.json'), 1024 * 1024);
+        const productPath = path.join(binding.installDir, 'product.json');
+        const product = await json(productPath, 1024 * 1024);
         if (product.ideVersion !== binding.ideVersion || product.commit !== binding.commit) fail('IDE identity');
-        const binaryPath = path.join(generation, 'agy');
+        const binaryPath = path.join(generation, windows ? 'agy.exe' : 'agy');
+        const originalPath = path.join(generation, 'original.bin');
         const cachePath = path.join(generation, 'main.js');
-        const stats = await Promise.all([regular(binaryPath, true), regular(cachePath)]);
+        const stats = await Promise.all([regular(binaryPath, true), regular(originalPath), regular(cachePath)]);
         const key = pointer.generationID + ':' + stats.map(fingerprint).join('|');
         let candidate;
         if (cached && cached.key === key) candidate = cached.candidate;
         else {
-            const [binaryHash, bytes] = await Promise.all([hashFile(binaryPath), fs.promises.readFile(cachePath)]);
-            if (binaryHash !== manifest.runtimeSha512 || digest(bytes, 'sha256') !== profile.cacheSha256) fail('content identity');
+            const [binaryHashes, originalHashes, bytes] = await Promise.all([
+                hashFile(binaryPath), hashFile(originalPath, ['sha512', 'sha256']), fs.promises.readFile(cachePath),
+            ]);
+            if (binaryHashes[0] !== manifest.runtimeSha512 || originalHashes[0] !== profile.officialSha512 ||
+                originalHashes[1] !== profile.officialSha256 ||
+                Buffer.from(await crypto.webcrypto.subtle.digest('SHA-256', bytes)).toString('hex') !== profile.cacheSha256) fail('content identity');
             candidate = bytes;
         }
-        const after = await Promise.all([regular(binaryPath, true), regular(cachePath)]);
+        await privatePaths([
+            ...[root, generations, generation].map(file => ({ path: file, kind: 'directory', private: true })),
+            ...[pointerPath, manifestPath, binaryPath, originalPath, cachePath].map(file => ({ path: file, kind: 'file', private: true })),
+            { path: binding.installDir, kind: 'directory', private: false },
+            ...[productPath, process.execPath].map(file => ({ path: file, kind: 'file', private: false })),
+        ]);
+        const after = await Promise.all([regular(binaryPath, true), regular(originalPath), regular(cachePath)]);
         if (stats.some((stat, index) => fingerprint(stat) !== fingerprint(after[index]))) fail('content changed');
         await noFence();
         if (JSON.stringify(await json(pointerPath, 1024)) !== JSON.stringify(pointer)) fail('active changed');
+        if (JSON.stringify(await json(manifestPath, 16384)) !== JSON.stringify(manifest)) fail('manifest changed');
         cached = { key, candidate };
-        selected = { path: binaryPath, cachePath, candidate, version: profile.version, generationID, manifest };
+        selected = { path: binaryPath, cachePath, candidate, version: profile.version, frontendMode, generationID, manifest };
         return selected;
     }
     function acquire() {
@@ -175,6 +209,7 @@ function createManagedRuntime(config, requireFn) {
         catch (error) {
             if (error.code !== 'EEXIST') throw error;
             const stat = await regular(leasePath);
+            await privatePaths([{ path: leasePath, kind: 'file', private: true }]);
             const lease = await json(leasePath, 1024);
             if (lease.schemaVersion !== 1 || !Number.isSafeInteger(lease.attemptedAt) ||
                 !hex(lease.token, 32) || lease.attemptedAt > now + 60000) throw Error('status_lease');
@@ -186,27 +221,36 @@ function createManagedRuntime(config, requireFn) {
     }
     async function readUpdateStatus(now, context) {
         try {
+            await privatePaths([{ path: path.join(root, 'update-check.json'), kind: 'file', private: true }]);
             const status = await json(path.join(root, 'update-check.json'), 4096);
             if (status.schemaVersion !== 1 || !Number.isSafeInteger(status.attemptedAt) || status.attemptedAt > now + 60000 ||
-                !['checking', 'up_to_date', 'available', 'available_unsupported', 'error'].includes(status.status)) throw Error('status_cache');
+                !['checking', 'up_to_date', 'available', 'available_unsupported', 'available_unverified', 'error'].includes(status.status)) throw Error('status_cache');
             const value = { schemaVersion: 1, attemptedAt: status.attemptedAt, status: status.status };
             if (status.status === 'error') {
                 if (typeof status.code !== 'string' || !/^[a-z_]{1,32}$/.test(status.code)) throw Error('status_cache');
                 value.code = status.code;
             }
-            if (['up_to_date', 'available', 'available_unsupported'].includes(status.status)) {
+            const result = ['up_to_date', 'available', 'available_unsupported', 'available_unverified'].includes(status.status);
+            if (result) {
                 if (![status.activeVersion, status.availableVersion].every(version => typeof version === 'string' &&
-                    /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version) && version.length <= 128) ||
-                    typeof status.supported !== 'boolean') throw Error('status_cache');
+                    /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version) && version.length <= 128)) throw Error('status_cache');
                 value.activeVersion = status.activeVersion;
                 value.availableVersion = status.availableVersion;
-                value.supported = status.supported;
+                if (windows && status.verification === 'not_performed') {
+                    if (typeof status.artifactKnown !== 'boolean' || status.supported !== undefined ||
+                        (status.status === 'available_unverified') !== !status.artifactKnown || status.status === 'available_unsupported') throw Error('status_cache');
+                    value.verification = status.verification; value.artifactKnown = status.artifactKnown;
+                } else {
+                    if (typeof status.supported !== 'boolean' || status.status === 'available_unverified') throw Error('status_cache');
+                    value.supported = status.supported;
+                }
             }
             // A well-formed pre-catalog hint is stale, including the old false
             // "unsupported" result. Broken metadata remains an explicit error.
             if (status.catalogSha256 === undefined && status.generationID === undefined) return undefined;
             if (!hex(status.catalogSha256, 64) || !hex(status.generationID, 64)) throw Error('status_cache');
             if (status.catalogSha256 !== context.catalogSha256 || status.generationID !== context.generationID) return undefined;
+            if (windows && result && status.verification !== 'not_performed') throw Error('status_cache');
             value.catalogSha256 = status.catalogSha256;
             value.generationID = status.generationID;
             return value;
@@ -217,14 +261,15 @@ function createManagedRuntime(config, requireFn) {
         const temporary = file + '.' + crypto.randomBytes(8).toString('hex');
         try {
             await fs.promises.writeFile(temporary, JSON.stringify(status), { flag: 'wx', mode: 0o600 });
+            await privatePaths([{ path: temporary, kind: 'file', private: true }]);
             await fs.promises.rename(temporary, file);
         } finally { try { await fs.promises.unlink(temporary); } catch (error) { if (error.code !== 'ENOENT') throw error; } }
     }
-    function supportedAsset(version, binary) {
-        if (!binary || typeof binary !== 'object') return false;
+    function knownAsset(version, binary) {
+        if (!binary || typeof binary !== 'object') return;
         const provided = [['sha512', 128], ['sha256', 64]].filter(([name]) => binary[name] !== undefined && binary[name] !== null);
-        if (!provided.length || provided.some(([name, length]) => !hex(binary[name], length))) return false;
-        return config.profiles.some(profile => profile.version === version && profile.platform === binding.platform &&
+        if (!provided.length || provided.some(([name, length]) => !hex(binary[name], length))) return;
+        return config.profiles.find(profile => profile.version === version && profile.platform === binding.platform &&
             profile.arch === binding.arch && profile.ideVersion === binding.ideVersion && profile.commit === binding.commit &&
             [{ sha512: profile.officialSha512, sha256: profile.officialSha256 },
                 ...(profile.transport?.format === 'tar.gz' ? [profile.transport] : [])].some(identity =>
@@ -243,6 +288,7 @@ function createManagedRuntime(config, requireFn) {
         let releaseLease;
         updateTask = Promise.resolve().then(async () => {
             await directory(root, true);
+            await privatePaths([{ path: root, kind: 'directory', private: true }]);
             releaseLease = await updateLease(attemptedAt);
             if (!releaseLease) return updateStatus = { status: 'checking_elsewhere' };
             const previous = await readUpdateStatus(attemptedAt, context);
@@ -251,7 +297,7 @@ function createManagedRuntime(config, requireFn) {
                 return updateStatus = previous;
             }
             await writeUpdateStatus({ schemaVersion: 1, status: 'checking', attemptedAt, ...context });
-            const url = new URL(typeof base === 'function' ? base() : base);
+            const url = new URL(windows ? config.officialManifestURL : typeof base === 'function' ? base() : base);
             if (url.username || url.password || url.hash || url.search ||
                 !(url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)))) throw Error('release_url');
             if (!url.pathname.endsWith('.json')) url.pathname = url.pathname.replace(/\/+$/, '') + '/manifests/' +
@@ -265,9 +311,12 @@ function createManagedRuntime(config, requireFn) {
                 (['arm64', 'aarch64'].includes(process.arch) ? 'arm' : process.arch);
             const binary = manifest.url ? manifest : manifest.binaries?.[process.platform + '-' + process.arch] ||
                 manifest.platforms?.[fallback] || manifest.binaries?.[fallback];
-            const supported = supportedAsset(manifest.version, binary);
+            const knownProfile = knownAsset(manifest.version, binary);
+            const supported = !!knownProfile;
+            const current = manifest.version === selection.version && (!windows || knownProfile?.officialSha512 === selection.manifest.originalSha512);
             updateStatus = { schemaVersion: 1, attemptedAt, ...context,
-                status: !supported ? 'available_unsupported' : manifest.version === selection.version ? 'up_to_date' : 'available', supported,
+                status: !supported ? windows ? 'available_unverified' : 'available_unsupported' : current ? 'up_to_date' : 'available',
+                ...(windows ? { artifactKnown: supported, verification: 'not_performed' } : { supported }),
                 activeVersion: selection.version, availableVersion: manifest.version, checkedAt: new Date().toISOString() };
             await writeUpdateStatus(updateStatus);
             return updateStatus;

@@ -12,10 +12,12 @@ const {
     backupRoot,
     buildCandidates,
     inspectInstallation,
+    managedRecoveryTargets,
     PATCH_VERSION,
     TARGET_IDE_VERSION,
     TARGET_COMMIT,
     revertPatch,
+    verifyCurrentPatch,
     writeAtomic,
 } = require('./patch_core');
 const { resignMacApp, verifyMacApp } = require('./scripts/resign_macos_app');
@@ -200,32 +202,13 @@ function isTargetProcessRunning(
         }
     }
     if (platform !== 'win32') throw new Error(`unsupported platform: ${platform}`);
-    const script = [
-        '& {',
-        '$expectedPath = $env:AG_PATCH_EXPECTED_PATH;',
-        '$excludedPid = [int]$env:AG_PATCH_EXCLUDED_PID;',
-        'try {',
-        '$processes = @(Get-CimInstance Win32_Process -Filter "Name = \'Antigravity IDE.exe\'" -ErrorAction Stop |',
-        'Where-Object { $_.ProcessId -ne [int]$excludedPid });',
-        'if ($processes.Count -eq 0) { Write-Output "NONE"; return };',
-        'if ($processes | Where-Object { -not $_.ExecutablePath }) { Write-Output "UNKNOWN"; return };',
-        '$match = $processes | Where-Object {',
-        '[string]::Equals($_.ExecutablePath, $expectedPath, [System.StringComparison]::OrdinalIgnoreCase) };',
-        'if ($match) { Write-Output "RUNNING" } else { Write-Output "NONE" }',
-        '} catch { Write-Output "UNKNOWN" }',
-        '}',
-    ].join('\n');
     try {
-        const output = execFileSync('powershell.exe', [
-            '-NoLogo', '-NoProfile', '-NonInteractive', '-Command', script,
-        ], {
-            encoding: 'utf8',
-            env: { ...process.env, AG_PATCH_EXPECTED_PATH: expected, AG_PATCH_EXCLUDED_PID: String(process.pid) },
-            windowsHide: true,
-        }).trim();
-        if (output === 'RUNNING') return true;
-        if (output === 'NONE') return false;
-        throw new Error(`indeterminate process state: ${output || 'empty result'}`);
+        const entries = nativeWindowsSecurity().processes(['Antigravity IDE.exe'], execFileSync);
+        if (!Array.isArray(entries) || entries.some(entry => !Number.isInteger(entry.pid) || entry.pid < 1
+            || !entry.path || !path.isAbsolute(entry.path) || typeof entry.created !== 'string' || !entry.created)) {
+            throw Error('indeterminate process identity');
+        }
+        return entries.some(entry => entry.pid !== process.pid && entry.path.toLowerCase() === expected.toLowerCase());
     } catch (error) {
         throw new Error(`process check failed: ${error.message}`);
     }
@@ -273,39 +256,8 @@ function stopTargetProcesses(
         }
     }
     if (platform !== 'win32') throw new Error(`unsupported platform: ${platform}`);
-    const script = [
-        '& {',
-        '$expectedPath = $env:AG_PATCH_EXPECTED_PATH;',
-        '$excludedPid = [int]$env:AG_PATCH_EXCLUDED_PID;',
-        'function Get-TargetProcesses {',
-        '$all = @(Get-CimInstance Win32_Process -Filter "Name = \'Antigravity IDE.exe\'" -ErrorAction Stop |',
-        'Where-Object { $_.ProcessId -ne $excludedPid });',
-        'if ($all | Where-Object { -not $_.ExecutablePath }) { throw "indeterminate process path" };',
-        '@($all | Where-Object { [string]::Equals($_.ExecutablePath, $expectedPath, [System.StringComparison]::OrdinalIgnoreCase) })',
-        '}',
-        'try {',
-        '$targets = @(Get-TargetProcesses);',
-        'if ($targets.Count -eq 0) { Write-Output "NONE"; return };',
-        'foreach ($target in $targets) {',
-        'try { $process = [System.Diagnostics.Process]::GetProcessById([int]$target.ProcessId);',
-        'if ($process.MainWindowHandle -ne 0) { $null = $process.CloseMainWindow() } } catch {}',
-        '}',
-        'Start-Sleep -Milliseconds 1500;',
-        '$targets = @(Get-TargetProcesses);',
-        'if ($targets.Count -gt 0) { $targets | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction Stop } };',
-        'Start-Sleep -Milliseconds 500;',
-        'if (@(Get-TargetProcesses).Count -gt 0) { Write-Output "RUNNING" } else { Write-Output "STOPPED" }',
-        '} catch { Write-Output "UNKNOWN" }',
-        '}',
-    ].join('\n');
     try {
-        const output = execFileSync('powershell.exe', [
-            '-NoLogo', '-NoProfile', '-NonInteractive', '-Command', script,
-        ], {
-            encoding: 'utf8',
-            env: { ...process.env, AG_PATCH_EXPECTED_PATH: expected, AG_PATCH_EXCLUDED_PID: String(process.pid) },
-            windowsHide: true,
-        }).trim();
+        const output = nativeWindowsSecurity().stopProcesses(expected, process.pid, execFileSync);
         if (output === 'STOPPED') return true;
         if (output === 'NONE') return false;
         throw new Error(`indeterminate stop result: ${output || 'empty result'}`);
@@ -339,6 +291,9 @@ function printResult(command, result) {
         console.log('[元数据] com.apple.provenance 由 macOS 维护；不承诺该属性原值恢复。');
         for (const change of result.osMetadata.transitions) console.log(`[元数据] ${change.count} 项，示例 ${change.exampleRelativePath || '.'}：${describe(change.before)} → ${describe(change.after)}`);
     }
+    if (command !== 'revert' && (result.managed?.active?.manifest || result.managed)?.frontendMode === 'original') {
+        console.log('[受管界面] 当前前端暂未识别，保留官方原文；可显式回退到此前的中文受管代。');
+    }
     if (command === 'recover-managed') {
         console.log(result.changed ? `\n[√] 受管事务恢复完成（${result.state}）。` : '\n[√] 没有待恢复的受管事务。');
         return;
@@ -368,6 +323,33 @@ function printResult(command, result) {
 function managedOptions(options, inspection) {
     return { ...options, backupRoot: backupRoot(options), binding: { ideVersion: inspection.ideVersion, commit: inspection.commit,
         platform: options.platform || process.platform, arch: options.arch || process.arch } };
+}
+
+function readInstalledManagedConfig(options, inspection) {
+    const main = path.join(inspection.installDir, 'out/main.js');
+    const source = fs.readFileSync(main, 'utf8');
+    const declarations = [...source.matchAll(/^const zhManagedConfig = (\{[^\r\n]*\});\r?$/gm)];
+    if (!declarations.length) return undefined;
+    if (declarations.length !== 1 || declarations[0][1].length > 1024 * 1024
+        || !inspection.patched || inspection.partiallyPatched) throw Error('installed managed configuration is ambiguous');
+    const extension = path.join(inspection.installDir, 'extensions/agy/vscode/extension.js');
+    const extensionConfig = [...fs.readFileSync(extension, 'utf8').matchAll(/^const zhManagedConfig = (\{[^\r\n]*\});\r?$/gm)];
+    if (extensionConfig.length !== 1 || extensionConfig[0][1] !== declarations[0][1]) throw Error('installed managed configurations disagree');
+    const manifestPath = path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`, 'manifest.json');
+    nativeWindowsSecurity().validatePaths([main, extension, manifestPath].map(target => ({ path: target, directory: false, private: false })));
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    if (manifest.schemaVersion !== 1 || manifest.ideVersion !== TARGET_IDE_VERSION || manifest.commit !== TARGET_COMMIT
+        || manifest.patchVersion !== PATCH_VERSION) throw Error('installed managed backup binding changed');
+    // Installed IDE code is the existing trust boundary; hashes check consistency, not authorship.
+    for (const [relative, target] of [['out/main.js', main], ['extensions/agy/vscode/extension.js', extension]]) {
+        const record = manifest.files?.[relative];
+        if (record?.target !== target || record.backup !== `files/${relative}`
+            || record.patchedSha256 !== managed.sha(fs.readFileSync(target))) throw Error('installed managed code integrity changed');
+    }
+    const config = JSON.parse(declarations[0][1]);
+    if (config.schemaVersion !== 1 || JSON.stringify(config.binding) !== JSON.stringify(managed.bindingFor(options))
+        || config.root !== managed.managedRoot(options)) throw Error('installed managed configuration binding changed');
+    return config;
 }
 
 function applicationInventory(appPath) {
@@ -462,6 +444,48 @@ function cloneSignedCandidate(appPath, files, signApp = resignMacApp) {
     } catch (error) { fs.rmSync(temporary, { recursive: true }); throw error; }
 }
 
+function cloneWindowsCandidate(installDir, files) {
+    const inventory = () => Object.fromEntries(Object.keys(files).sort().map(relative => {
+        const target = path.join(installDir, relative);
+        let stat;
+        try { stat = fs.lstatSync(target); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+        if (!stat) return [relative, { sha256: null, mode: publicationMode(target) }];
+        if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1) throw Error('unsafe Windows candidate source');
+        return [relative, { sha256: managed.sha(fs.readFileSync(target)), mode: stat.mode & 0o777 }];
+    }));
+    const baseline = inventory();
+    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-windows-'));
+    const candidate = path.join(temporary, 'resources', 'app');
+    try {
+        const changes = [];
+        for (const [relative, bytes] of Object.entries(files)) {
+            const copy = path.join(candidate, relative), target = path.join(installDir, relative);
+            fs.mkdirSync(path.dirname(copy), { recursive: true });
+            fs.writeFileSync(copy, bytes);
+            if (!fs.readFileSync(copy).equals(bytes)) throw Error('Windows candidate copy changed');
+            if (relative.endsWith('.json')) JSON.parse(bytes.toString('utf8'));
+            if (relative.endsWith('.js')) childProcess.execFileSync(process.execPath, ['--check', copy], {
+                env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, stdio: 'pipe', windowsHide: true,
+            });
+            if (managed.sha(bytes) !== baseline[relative].sha256) changes.push({ target,
+                beforeSha256: baseline[relative].sha256, after: bytes, mode: baseline[relative].mode });
+        }
+        return { baseline, changes, metadata: [], temporary, candidate,
+            sourceUnchanged: () => JSON.stringify(inventory()) === JSON.stringify(baseline),
+            cleanup: () => fs.rmSync(temporary, { recursive: true }) };
+    } catch (error) { fs.rmSync(temporary, { recursive: true }); throw error; }
+}
+
+function verifyWindowsApplication(installDir) {
+    const result = inspectInstallation({ installDir });
+    if (!result.ok || result.partiallyPatched) throw Error('Windows application identity or marker set changed');
+}
+
+let windowsSecurity;
+function nativeWindowsSecurity() {
+    return windowsSecurity ||= require('./managed_windows').createWindowsSecurity(require);
+}
+
 function publicationMode(target) { return fs.existsSync(target) ? fs.statSync(target).mode & 0o777 : 0o666 & ~process.umask(); }
 
 function coreBackupPlan(options, candidates) {
@@ -486,7 +510,17 @@ function coreBackupPlan(options, candidates) {
 }
 
 function isManagedProcessRunning(options, root) {
-    if (options.isProcessRunning() !== false) return true;
+    const probe = options.isProcessRunning || (() => isTargetProcessRunning(options.installDir));
+    if (probe() !== false) return true;
+    if ((options.platform || process.platform) === 'win32') {
+        const generations = path.join(root, 'generations');
+        const paths = new Set(fs.existsSync(generations) ? fs.readdirSync(generations)
+            .filter(id => /^[a-f0-9]{64}$/.test(id)).map(id => path.join(generations, id, 'agy.exe').toLowerCase()) : []);
+        return nativeWindowsSecurity().processes(['agy.exe']).some(entry => {
+            if (!entry.path || !path.isAbsolute(entry.path)) throw Error('managed executable process identity is unknown');
+            return paths.has(path.resolve(entry.path).toLowerCase());
+        });
+    }
     const queried = childProcess.spawnSync('/bin/ps', ['-ww', '-axo', 'pid=,comm='], { encoding: 'utf8', timeout: 30000 });
     if (queried.error || queried.status !== 0 || !queried.stdout.trim()) throw new Error('managed process state is unknown');
     const paths = new Set();
@@ -501,33 +535,63 @@ function isManagedProcessRunning(options, root) {
 }
 
 function runManagedInstallation(command, options, inspection) {
-    const appPath = path.resolve(inspection.installDir, '../../..');
-    let selected, clone, transaction, download;
+    const windows = (options.platform || process.platform) === 'win32';
+    const appPath = path.resolve(inspection.installDir, windows ? '../..' : '../../..');
+    const verifyApp = () => windows ? verifyWindowsApplication(inspection.installDir) : verifyMacApp(appPath);
+    let selected, clone, transaction, download, config, stopped, common;
     const configOptions = managedOptions(options, inspection);
-    const config = managed.runtimeConfig(configOptions);
-    const stopped = () => isManagedProcessRunning(options, config.root);
-    const common = { ...configOptions, isProcessRunning: stopped, verifyRecoveredFileSet: () => verifyMacApp(appPath) };
     try {
+        const preparationPaths = [path.join(inspection.installDir, 'out/main.js'),
+            path.join(inspection.installDir, 'extensions/agy/vscode/extension.js'),
+            path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`, 'manifest.json'),
+            path.join(managed.managedRoot(configOptions), 'active.json')];
+        const preparationState = () => JSON.stringify(preparationPaths.map(target =>
+            fs.existsSync(target) ? managed.sha(fs.readFileSync(target)) : null));
+        const beforePreparation = command === 'recover-managed' ? null : preparationState();
+        const assertPreparationUnchanged = () => {
+            if (beforePreparation !== null && preparationState() !== beforePreparation) {
+                throw Error('managed preparation inputs changed; retry against the current installed configuration');
+            }
+        };
+        delete configOptions.admittedProfiles;
+        delete configOptions.trustedConfig;
+        if (windows && command !== 'recover-managed') configOptions.trustedConfig = readInstalledManagedConfig(configOptions, inspection);
+        config = managed.runtimeConfig(configOptions);
+        stopped = () => isManagedProcessRunning(options, config.root);
+        common = { ...configOptions, isProcessRunning: stopped, verifyRecoveredFileSet: verifyApp };
         // Recovery does not require a valid active pointer or the shared agy slot.
         if (command === 'recover-managed') {
-            const candidates = buildCandidates({ ...options, managedRuntime: config });
-            if (!candidates.ok) return candidates;
-            const plan = coreBackupPlan(options, candidates);
-            return managed.recoverTransaction({ ...common, allowedTargets: [...plan.files.map(f => f.target), ...Object.keys(candidates.externalFiles)] });
+            return managed.recoverTransaction({ ...common, allowedTargets: managedRecoveryTargets(options) });
         }
         const status = managed.inspectManaged(common);
         if (command === 'check') return { ...inspection, managed: status };
         if (stopped() !== false) throw new Error('IDE and related managed agy processes must be stopped');
+        const activeFrontend = status.active && managed.FRONTEND_PROFILES.find(profile =>
+            profile.sourceSha256 === status.active.manifest.sourceSha256);
+        const refreshFrontend = command === 'install' && activeFrontend
+            && activeFrontend.cacheSha256 !== status.active.manifest.cacheSha256;
         if (command === 'rollback-managed') selected = managed.verifyGeneration({ ...common, generationID: options.generationID });
-        else if (command === 'install' && status.active) selected = status.active;
+        else if (command === 'install' && status.active && !refreshFrontend) selected = status.active;
         else if (command !== 'revert') {
             let imported;
-            if (command === 'update-managed' && !options.managedSource) { download = managed.downloadSupportedOriginal(common); imported = download; }
-            else imported = managed.findOfficialSource({ ...common, sourcePath: options.managedSource });
-            const rules = loadRuleSet(options.packageDir || __dirname).rules.agy_hub_web_macos150;
-            selected = managed.prepareGeneration({ ...common, ...imported, rules, compileHubSource });
+            const sourcePath = refreshFrontend ? path.join(path.dirname(status.active.path), 'original.bin') : options.managedSource;
+            if (command === 'update-managed' && !sourcePath) { download = managed.downloadSupportedOriginal(common); imported = download; }
+            else imported = managed.findOfficialSource({ ...common, sourcePath });
+            const profile = imported.sourceProfile || config.profiles.find(p => p.id === imported.profileID);
+            if (!profile) throw Error('managed source did not select a supported profile');
+            const rules = profile.frontendMode === 'original' ? []
+                : loadRuleSet(options.packageDir || __dirname).rules[profile.rulesModule || 'agy_hub_web_macos150'];
+            if (!rules) throw Error('managed profile rule module is unavailable');
+            selected = managed.prepareGeneration({ ...common, ...imported, rules, compileHubSource,
+                reuseRuntimeGenerationID: refreshFrontend ? status.active.generationID : undefined });
         } else selected = status.active;
 
+        assertPreparationUnchanged();
+        if (selected?.profile && !config.profiles.some(profile => profile.id === selected.profile.id)) {
+            configOptions.admittedProfiles = [selected.profile];
+            config = managed.runtimeConfig(configOptions);
+            common = { ...common, ...configOptions };
+        }
         const coreOptions = { ...options, managedRuntime: config };
         let candidates, files, plan;
         if (command === 'revert') {
@@ -550,18 +614,21 @@ function runManagedInstallation(command, options, inspection) {
             plan = coreBackupPlan(options, candidates);
             const same = [...Object.entries(files).map(([relative, bytes]) => [path.join(options.installDir, relative), bytes]), ...Object.entries(candidates.externalFiles)]
                 .every(([target, bytes]) => fs.existsSync(target) && fs.readFileSync(target).equals(bytes));
-            if (same && status.active?.generationID === selected?.generationID) {
-                verifyMacApp(appPath);
-                return { ok: true, changed: false, manifestPath: plan.manifestPath, managed: selected.manifest };
-            }
             if (same) {
-                verifyMacApp(appPath);
+                const integrity = verifyCurrentPatch(coreOptions, candidates);
+                if (!integrity.ok) return integrity;
+                verifyApp();
+                assertPreparationUnchanged();
+                if (status.active?.generationID === selected?.generationID) return { ok: true, changed: false,
+                    manifestPath: plan.manifestPath, managed: selected.manifest };
                 transaction = managed.beginTransaction({ ...common, files: [], generationID: selected.generationID });
+                assertPreparationUnchanged();
                 managed.activateTransaction(transaction); managed.finishTransaction(transaction);
                 return { ok: true, changed: true, manifestPath: plan.manifestPath, managed: selected.manifest };
             }
         }
-        clone = cloneSignedCandidate(appPath, files, options.signCandidateApp || resignMacApp);
+        clone = windows ? cloneWindowsCandidate(inspection.installDir, files)
+            : cloneSignedCandidate(appPath, files, options.signCandidateApp || resignMacApp);
         const coreTargets = new Set(Object.keys(files).map(relative => path.join(options.installDir, relative)));
         const extraTargets = clone.changes.filter(entry => !coreTargets.has(entry.target)).map(entry => entry.target);
         const journalFiles = [...clone.changes];
@@ -573,27 +640,30 @@ function runManagedInstallation(command, options, inspection) {
             const external = manifest.files['@active-language-pack'];
             if (external) journalFiles.push({ target: external.target, after: fs.readFileSync(path.join(path.dirname(plan.manifestPath), external.backup)), mode: fs.statSync(external.target).mode & 0o777 });
         }
-        if (JSON.stringify(applicationInventory(appPath)) !== JSON.stringify(clone.baseline)
-            || JSON.stringify(applicationAttributes(appPath)) !== JSON.stringify(clone.attributes)) throw new Error('application changed while preparing the signed candidate');
+        const sourceUnchanged = clone.sourceUnchanged || (() => JSON.stringify(applicationInventory(appPath)) === JSON.stringify(clone.baseline)
+            && JSON.stringify(applicationAttributes(appPath)) === JSON.stringify(clone.attributes));
+        if (!sourceUnchanged()) throw new Error('application changed while preparing the candidate');
+        assertPreparationUnchanged();
         const allowedTargets = journalFiles.filter(f => !f.target.startsWith(appPath + path.sep)).map(f => f.target);
         transaction = managed.beginTransaction({ ...common, files: journalFiles, metadata: clone.metadata,
             generationID: command === 'revert' ? null : selected?.generationID, allowedTargets });
         const beforeWrite = () => {
-            if (stopped() !== false || JSON.stringify(applicationInventory(appPath)) !== JSON.stringify(clone.baseline)
-                || JSON.stringify(applicationAttributes(appPath)) !== JSON.stringify(clone.attributes)) throw new Error('application or process changed before publication');
+            assertPreparationUnchanged();
+            if (stopped() !== false || !sourceUnchanged()) throw new Error('application or process changed before publication');
         };
         const verifyWrittenFiles = () => {
             managed.publishTransactionFiles(transaction, extraTargets);
             managed.publishTransactionMetadata(transaction);
-            verifyMacApp(appPath);
+            verifyApp();
         };
         const transactionOptions = { ...coreOptions, preparedCandidates: candidates, beforeWrite, verifyWrittenFiles,
             isProcessRunning: stopped, deferManagedRollback: true,
             beforeAtomicReplace: (target, content) => managed.assertTransactionWrite(transaction, target, content) };
+        if (windows) transactionOptions.replaceAtomic = (temporary, target) => managed.writeTransactionFile(transaction, target, fs.readFileSync(temporary));
         let result = command === 'revert' ? revertPatch(transactionOptions) : applyPatch(transactionOptions);
         // Active is committed after the core backup manifest and signature file set.
         if (result.ok) {
-            if (!result.changed) { beforeWrite(); managed.publishTransactionFiles(transaction); managed.publishTransactionMetadata(transaction); verifyMacApp(appPath); }
+            if (!result.changed) { beforeWrite(); managed.publishTransactionFiles(transaction); managed.publishTransactionMetadata(transaction); verifyApp(); }
             managed.activateTransaction(transaction); managed.finishTransaction(transaction);
         }
         if (!result.ok) {
@@ -619,13 +689,12 @@ function runInstallation(command, options) {
     const inspection = inspectInstallation(options);
     if (!inspection.ok) return inspection;
     const appPath = path.resolve(inspection.installDir, '../../..');
-    if (command === 'check' && !appPath.endsWith('.app')) return inspection;
     if (process.platform === 'darwin' && (!appPath.endsWith('.app')
         || path.join(appPath, 'Contents', 'Resources', 'app') !== inspection.installDir)) {
         return { ok: false, reason: 'invalid macOS application bundle path' };
     }
-    if ((options.platform || process.platform) === 'darwin') return runManagedInstallation(command, options, inspection);
-    if (['update-managed', 'rollback-managed', 'recover-managed'].includes(command)) return { ok: false, reason: 'managed agy is currently supported only on macOS arm64' };
+    if (['darwin', 'win32'].includes(options.platform || process.platform)) return runManagedInstallation(command, options, inspection);
+    if (['update-managed', 'rollback-managed', 'recover-managed'].includes(command)) return { ok: false, reason: 'managed agy is not supported on this platform' };
     if (command === 'check') return inspection;
     const external = prepareExternalTitlePromptTransaction({
         action: command, backupRoot: backupRoot(options),
@@ -768,12 +837,15 @@ module.exports = {
     main,
     normalizeInstallDir,
     parseArgs,
+    printResult,
     runInstallation,
     runManagedInstallation,
     applicationInventory,
     applicationAttributes,
     compareCandidateAttributes,
     cloneSignedCandidate,
+    cloneWindowsCandidate,
+    readInstalledManagedConfig,
     coreBackupPlan,
     publicationMode,
     stopTargetProcesses,

@@ -17,7 +17,7 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 声明 `out_main`、`jetski_main`、`workbench`、`antigravity_extension` 与 `agy_vscode_extension` 五个安装内 bundle 模块，以及 Windows 1.4.12 的 `agy_hub_web`、macOS 1.5.0 的 `agy_hub_web_macos150` HTTP 前端模块。`patch_core.js` 保持最长精确字面量单次替换；HTTP 运行时按平台同时选择对应原文哈希与规则。
+- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150` HTTP 前端模块。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。
@@ -53,7 +53,7 @@ Windows/macOS 包装入口 ────────┘
 - 新模块 16 片 / 864 条规则，完整消费与语法通过；平台候选 SHA-256 为 `361cb5c6e0b24863bd6ad0e9f7ff63b1b1ea3e97cad38c6cbccad03e467917c7`。2026-11-05 从实际 IDE DevTools Network 取得新临时地址并在有效期内 GET：HTTP 200 / 11,505,276 bytes / 相同 SHA-256，完整 classic JS 解析通过；重开后的通用设置与中文问候在真实窗口复核正常。
 - macOS 官方原件的 Developer ID 校验使用 `codesign -R '=…'`，本地等长提示词候选采用 ad-hoc 签名并固定其字节身份。真实安装及重复安装通过，14 项 manifest/current/backup 与严格签名一致；完整 CLI 隔离副本精确恢复与签名故障回滚通过。未进行真实应用恢复、业务消息发送或 Git 发布。
 - 新版设备权限片段、远程端口错误模板、自动化高级 CEL 参考/校验文案为已记录 P2 覆盖遗留；原生三模块静态重叠保持可见，未通过放宽审计制造绿色。
-- 上述 T21 证明固定版本。T22 将 macOS arm64 的启动获取链替换为受管快路径，详见下节；Windows 保留原有链路。
+- 上述 T21 证明固定版本。T22 将 macOS arm64 的启动获取链替换为受管快路径；Windows 的后续源码适配见 T23，下方分别记录证据。
 
 ## macOS 受管 agy 与切换事务
 
@@ -68,6 +68,19 @@ Windows/macOS 包装入口 ────────┘
 - 本机真实来源复制时，`com.apple.provenance` 会被系统重新赋值，尝试写回成功返回但读回不恢复。仅此精确键从候选等价和回滚字节等价中排除，诊断只存存在性、长度、摘要和计数，不直接写删或伪造它，也不宣称与安全无关。写入前真实来源两次检查仍比较全部原始属性；其他用户/未知属性严格保护，quarantine 仍精确恢复。该边界以真实来源临时 app、实际 Electron、用户属性跨原子写保留和系统严格验签独立验证。
 - 旧 IDE 原始备份不改写；活动 manifest 更新前的原字节保存于事务 before，旧外部标题 manifest 保持不变。恢复英文移除 active、保留历史，不覆盖官方后来更新的共享 agy。未知未来 IDE 壳升级需重新适配，本机制不承诺任意新版本自动兼容。
 - [T22 任务与证据](../tasks/2026-11-05/task_20261105_T22_managed-agy.md)记录完整离线、临时 app、真实安装/UI、审查的独立状态；不能用源码或临时演练替代真实 UI。
+
+## Windows 受管 agy（T23，本地候选）
+
+- 外壳与后端独立更新。只读核验的实际 IDE 仍为 2.6.0 / `9e3a5da5`，IDE 子进程使用共享槽中的官方 agy.exe 1.5.0；壳内汉化 marker 未丢失。其严格提取的前端 SHA-256 为 `b883ffb65dfb79ceef6a1dc07a5d4cbc4ffefb9d4f557a75238883708071dd9f`，与 Mac 1.5.0 相同，复用 864 条规则。
+- Windows x64 采用动态准入、运行时固定摘要：显式 CLI 更新从固定官方产品清单与固定资产路径验证平台、摘要及原生 Google 签名，严格提取前端。旧已知原件可离线引导；未知本地 EXE 也须匹配官方产品清单，Google 签名本身不能证明是 agy。
+- 安装时将原件、运行件、前端模式、规则与缓存的完整 tuple 内嵌到 main 和扩展。generation manifest 只能选择内嵌身份；冷启动完整验证原件/运行件/缓存，同进程复用内容指纹但仍重验 NTFS 权限、active/fence 和监听归属。旧 tuple 保留以支持回退。
+- 既有安装内 IDE 代码是本机制的信任根；读取双方一致的嵌入配置，并用版本绑定 core manifest 验证一致性。这不能独立抵抗有权同时改写 IDE 代码与 manifest 的攻击者，也不把清单哈希称为签名证明。
+- 新前端只有命中源码内容映射才生成中文缓存；未知前端保存原脚本并明确提示。无效签名、ZIP/语法、缓存或事务状态拒绝新代，不影响旧 active。启动不会跟随共享槽自动切代。
+- 同一 source 的前端修订以 source/rules/cache 精确组合授权。当前映射优先，源码同时保留历史映射并从已知 raw 派生各历史修订身份；旧静态/动态 tuple 与原文模式仍可验证。显式安装发现当前后端缓存过期时，从其受管 original.bin 重新验证并生成新前端代，旧原件/运行件及旧代不变，不从共享槽选新后端。T25 当前 1.4.12 缓存为 `4466e569bf274a9444a30d1148265b275203e9ac7ed417d9a9464cc74b9c96f3`，1.5.0 为 `df0d311df83c838ab1fc89f84dbe6333791c8e732810545f25b993446e5f6441`；T24 的 `361cb5…` 保留为已授权旧代。
+- Windows 受管启动/Hub 交付/提示不调用 PowerShell、编译器或资产下载。原生 cscript/WMI、whoami、icacls 负责运行态探测；能力缺失明确拒绝。显式安装/更新阶段用系统 .NET Framework 编译固定 C# 助手，完成 WinVerifyTrust、精确 owner/group/DACL、MoveFileEx 原子替换与路径/启动身份绑定的进程停止。
+- Windows CLI 使用完整临时资源候选和 journal 写集，发布保留权限且 active 最后提交；幂等路径同样校验 core manifest/原始备份。准备开始捕获可信代码、core manifest 和 active 身份，锁后写入前再确认，避免覆盖准备期的并发提交。每个最终 mutation guard 重查停止状态。恢复允许集由固定 producer 的全部精确备份路径生成，先检查全写集，第三方变化拒绝覆盖。共享 agy 和旧备份不写入。macOS 签名/临时 app 事务保留。
+- READY 后提示只读取固定官方清单，记录为未完成准入验证；提示不下载、不切换。实际验签只在显式安装/更新，运行时保证已准入字节不变，不每次启动联网检查证书撤销。旧非受管兼容代码不属于本轮零 PowerShell 结论。
+- 源码验证与独立审查见 [T23](../tasks/2026-11-05/task_20261105_T23_windows-managed-agy.md)。后续 [T24](../tasks/2026-11-05/task_20261105_T24_windows-managed-live.md)已在 Windows 日常 IDE 安装并验证幂等、14 项 current/original 与旧原件保持，实际 GUI 子进程从 active generation 运行 agy 1.5.0。实际后台 HTTP 原文 b883ff… 经 864 条生产规则编译，与安装缓存 361cb5… 逐字节一致；原共享槽未变。真实 UI、GUI loader 缓存响应和启动耗时仍待用户验收，未发布 Git。
 
 ## 安全边界
 
