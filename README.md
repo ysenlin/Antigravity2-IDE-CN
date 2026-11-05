@@ -109,21 +109,23 @@ macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/
 
 ## 翻译规则维护
 
+受管 Hub 的规则只在显式安装/更新时编译为中文缓存；IDE 启动注入不再携带两套 HTTP 词典、即时翻译器或共享槽回退。修改词典后需要显式重装以刷新受管缓存，当前运行中的安装不会因源码变化自动更新。此项减少注入体积，不代表已经测得启动耗时改善。
+
 `translations/rules/index.json` 按五个安装内 bundle 模块、1.4.12 的 `agy_hub_web` 与 Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150` 列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。按真实原文哈希选择规则，不按平台名称猜测兼容性。
 
 版本更新时先运行 `npm run rules:audit -- --sample-dir <干净样本目录>`，按报告的分片路径和片内序号定位失配规则。新增分片同步更新索引；缺片、多余片或旧新格式混放会被拒绝。规则审计通过不代表所有真实界面已经覆盖。
 
 ## 开发验证
 
+小改动按受影响文件选择用例；确定性补词只核对命中与差异。`npm test` 是完整离线套件，留给大版本更新或明确的全量验证请求。
+
 ```cmd
-npm test
-npm run governance:check
-node --test tests/test_patch_core.js
-python -m unittest discover -s tests -v
-node --check patch_core.js
-node --check patch_cli.js
-node --check rules_loader.js
+node --test --test-name-pattern="用例名称" tests/test_patch_core.js
+node --test tests/test_title_prompt_patch.js
+python -X utf8 -m unittest discover -s tests -p test_patch_regressions.py -k 用例名称
 ```
+
+当前测试按契约保留：`test_patch_core.js` 保护安装/恢复、原始备份和精确替换；`test_managed_*` 保护受管准入、权限、更新和回退；`test_hub_*` 保护实际 HTTP 前端及动态载荷；`test_runtime_flow_contracts.js` 与 Python 回归保护仍在使用的原生通知、计时和错误渲染。1.4.12 前端仍是受支持输入，不能因 1.5.0 已出现就删除其覆盖。纯标题转换单独保留，旧共享 agy 写事务及其测试已退役；受管迁移仍可只读导入已验证旧备份。
 
 自动化测试只能证明离线补丁行为，不能代替真实安装和界面汉化验收。
 

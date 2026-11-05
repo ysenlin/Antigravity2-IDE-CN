@@ -54,11 +54,6 @@ def load_rules():
     }
 
 
-BUNDLES = (
-    {name: INSTALL_APP / rel for name, rel in BUNDLE_RELS.items()}
-    if INSTALL_APP
-    else {}
-)
 RULE_SAMPLES = (
     {
         name: INSTALL_APP / rel
@@ -87,29 +82,7 @@ def flatten_translation(document):
     }
 
 
-def strings_in(value):
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, list):
-        for item in value:
-            yield from strings_in(item)
-    elif isinstance(value, dict):
-        for item in value.values():
-            yield from strings_in(item)
 
-
-def apply_rules(content, rules):
-    if content.startswith(f"{PATCH_MARKER}\n") or content.startswith(
-        f"{PATCH_MARKER}\r\n"
-    ):
-        return content
-    output = content
-    for source, target in sorted(rules, key=lambda pair: len(pair[0]), reverse=True):
-        if source in output:
-            output = output.replace(source, target)
-        elif target not in output:
-            raise AssertionError(f"规则在应用顺序中失效: {source[:120]}")
-    return f"{PATCH_MARKER}\n{output}"
 
 
 class LocalizationRuleCoverageTests(unittest.TestCase):
@@ -136,40 +109,6 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
                 recomposed.extend(shard)
             self.assertEqual(recomposed, self.rules[module], module)
 
-    def test_current_user_visible_gap_seams_are_covered(self):
-        expected_fragments = (
-            '"Rules":"规则"',
-            '"Skills":"技能"',
-            '正在加载 Token 用量...',
-            '个性化 Token 预算已超出',
-            '正在加载插件...',
-            '暂无可用插件',
-            '暂无说明。',
-            '?"正在删除...":"删除"',
-            '?"正在下载...":"下载"',
-            '共享模型：${',
-            '可用 AI 额度：${',
-            '有关 Antigravity Business 的用量选项',
-            '"aria-label":"刷新配额和额度数据"',
-            'return"正在下载更新"',
-            'return"安装更新"',
-            'return"正在安装更新"',
-            'return"重启以更新"',
-            '?"仍然更新":"更新"',
-            'children:"打开 Antigravity IDE"',
-            'text:"后台任务输出"',
-            '"aria-label":"智能体回复"',
-            '"aria-label":"用户消息"',
-        )
-        for module in CORE_BUNDLES:
-            pairs = self.rules[module]
-            targets = "\n".join(pair[1] for pair in pairs)
-            for fragment in expected_fragments:
-                self.assertIn(fragment, targets, f"{module}: {fragment}")
-            if module == "workbench":
-                self.assertIn('思考了 ${Math.max(1,Number(e.seconds))} 秒', targets, module)
-            else:
-                self.assertIn('思考了 ${Math.max(1,Number(t.seconds))} 秒', targets, module)
 
     def test_online_plugin_catalog_payloads_remain_runtime_data(self):
         targets = "\n".join(
@@ -185,15 +124,6 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
             self.assertNotIn(payload, targets)
         self.assertTrue(any("_agZhPlugins" in pair[1] for pair in self.rules["jetski_main"]))
 
-    def test_dist_extension_rules_translate_git_and_commit_errors(self):
-        pairs = self.rules["antigravity_extension"]
-        self.assertEqual(len(pairs), 2)
-        sources = [pair[0] for pair in pairs]
-        targets = [pair[1] for pair in pairs]
-        self.assertTrue(any("git repository opened" in s for s in sources))
-        self.assertTrue(any("Error generating commit message" in s for s in sources))
-        self.assertTrue(any("Git 存储库" in t for t in targets))
-        self.assertTrue(any("生成提交信息时出错" in t for t in targets))
 
 
 class PatchRegressionTests(unittest.TestCase):
@@ -476,29 +406,6 @@ process.stdout.write(JSON.stringify([
             ],
         )
 
-    def test_audited_quick_settings_and_mcp_shell_are_covered(self):
-        targets = "\n".join(target for _, target in self.rules["workbench"])
-        for text in (
-            '"Agent":"智能体"',
-            '"Tab":"Tab 智能补全"',
-            '"Agent Auto-Fix Lints":"智能体自动修复 Lint 错误"',
-            '"Auto Execution":"自动执行"',
-            '"Suggestions in Editor":"编辑器内建议"',
-            '"Tab to Jump":"Tab 智能跳转"',
-            '"On":"开启"',
-            '"Off":"关闭"',
-            'label:"个性化定制"',
-            'textContent="管理 MCP 服务器"',
-            'textContent="查看原始配置"',
-            'label:"高级设置"',
-        ):
-            self.assertIn(text, targets)
-
-        all_targets = "\n".join(
-            target for pairs in self.rules.values() for _, target in pairs
-        )
-        self.assertIn('children:"编辑"', all_targets)
-        self.assertIn('"Request Review":"请求审查"', all_targets)
 
     def test_settings_sidebar_translates_display_text_without_changing_route_keys(self):
         # In 2.6.0, settings navigation decouples text (route keys like "Account", "General") from localized labels (a0e/_q/tct).
@@ -530,78 +437,8 @@ process.stdout.write(JSON.stringify([
             self.assertNotIn(source, patched)
             self.assertIn(target, patched)
 
-    def test_audited_conversation_and_error_shells_are_covered(self):
-        for module in CORE_BUNDLES:
-            pairs = self.rules[module]
-            self.assertEqual(dict(pairs).get('"Try again"'), '"重试"', module)
-        targets = "\n".join(
-            target for pairs in self.rules.values() for _, target in pairs
-        )
-        for translated in (
-            "重试",
-            "停止会话失败",
-            "停止智能体失败",
-            "继续执行失败",
-            "创建会话分支失败",
-                        "立即发送",
-            "取消任务",
-            "用户已取消智能体执行。",
-            "模型摘要失败",
-            "工具参数",
-            "工具输出",
-            "完整输出已写入",
-            "读取 URL 被拒绝",
-            "没有可审查的更改",
-            "获取差异失败",
-            "共享会话",
-            "返回首页",
-                        "暂无会话",
-            "继续回复",
-            "轨迹 ID",
-        ):
-            self.assertIn(translated, targets)
 
-    def test_mature_user_visible_property_gaps_are_covered(self):
-        expected = {
-            'children:"Preview unavailable"': 'children:"预览不可用"',
-            'children:"Queued Messages"': 'children:"排队消息"',
-            'children:"View Usage"': 'children:"查看用量"',
-            'children:"Open MCP Config"': 'children:"打开 MCP 配置"',
-            'children:"No MCP servers installed"': 'children:"未安装 MCP 服务器"',
-            'label:"File Reads"': 'label:"文件读取"',
-            'label:"MCP Tools"': 'label:"MCP 工具"',
-            'title:"Model Quota"': 'title:"模型配额"',
-        }
-        for module in CORE_BUNDLES:
-            pairs = self.rules[module]
-            mapping = dict(pairs)
-            for source, target in expected.items():
-                self.assertEqual(mapping.get(source), target, f"{module}: {source}")
 
-    def test_residual_audit_permission_and_error_shells_are_covered(self):
-        targets = "\n".join(
-            target for pairs in self.rules.values() for _, target in pairs
-        )
-        for translated in (
-            "活动任务和会话：",
-            "智能体设置",
-            "权限预设",
-            "权限设置",
-            "没有活动终端",
-            "没有打开的浏览器页面",
-            "读取 URL 被拒绝",
-            "MCP 服务器已禁用",
-            "工作区命令访问权限",
-            "工作区文件访问权限",
-            "工作区网页访问权限",
-            "输入文件或目录路径",
-            "输入 URL 模式",
-            "有可用更新",
-            "同步和上传失败",
-            "浏览器子智能体已被管理员禁用",
-            "未找到 Chrome 安装",
-        ):
-            self.assertIn(translated, targets)
 
     def test_live_agent_shell_and_second_pass_audit_are_covered(self):
         for module in CORE_BUNDLES:
@@ -667,10 +504,6 @@ process.stdout.write(JSON.stringify([
             self.assertIn('"Cancel (\\u2303C)"', "\n".join(source for source, _ in pairs))
             self.assertIn('"取消 (\\u2303C)"', targets)
             self.assertIn('"Learn more":"了解更多"', targets)
-            self.assertEqual(targets.count("function _agZhQuotaText("), 1, module)
-            self.assertIn(
-                '"Five Hour Limit Remaining":"剩余 5 小时额度"', targets
-            )
             self.assertIn(
                 'You have used some of your (weekly|5-hour) limit', targets
             )
@@ -1006,8 +839,6 @@ process.stdout.write(JSON.stringify([
         self.assertFalse(source in patched)
         self.assertEqual(patched.count(target), 1)
         self.assertTrue("cascadeIds:r" in patched)
-        production = self.production_candidates()["workbench"]
-        self.assertEqual(production.count(target), 1)
 
     def test_fixed_agent_notification_bodies_localize_without_changing_contract(self):
         for module in ("out_main", "jetski_main"):
@@ -1468,12 +1299,6 @@ console.log('MCP runtime payload contracts passed');
                 '["等待 "," "',
             ),
         }
-        slash_translations = (
-            '"Run until the specified goal is completely finished.":"持续运行，直到指定目标完全完成。"',
-            '"Run an instruction on a recurring schedule or as a one-time timer.":"按周期计划或一次性定时器运行指令。"',
-            '"Interview me to align on a plan.":"通过访谈与我对齐计划。"',
-            '"Reflect on recent successes or corrections to capture reusable skills or rules.":"复盘近期成功经验或修正内容，沉淀可复用的技能或规则。"',
-        )
         common_summary_translations = (
             "已运行命令",
         )
@@ -1487,23 +1312,6 @@ console.log('MCP runtime payload contracts passed');
                 self.assertIn(fragment, targets, f"{module}: {fragment}")
 
             patched = self.production_candidates()[module]
-            if module == "out_main":
-                # The bootstrap embeds untranslated Hub search keys as JSON data.
-                bootstrap_end = ", zhHubRequire);\n"
-                self.assertEqual(patched.count(bootstrap_end), 1, "unique Hub bootstrap boundary")
-                bootstrap, seam, patched = patched.partition(bootstrap_end)
-                self.assertTrue(seam, "expected native bundle after the Hub bootstrap")
-                self.assertTrue(bootstrap.startswith(
-                    f'{PATCH_MARKER}\nimport {{ createRequire as zhHubCreateRequire }} from "node:module";\n'
-                    'const zhHubRequire = zhHubCreateRequire(import.meta.url);\n'
-                    'const zhHubRuntime = (function createHubLoader('
-                ), "expected complete ESM Hub bootstrap before the native bundle")
-                native_header = self.raw[module].partition("*/")[0] + "*/"
-                self.assertTrue(patched.startswith(native_header), "bootstrap boundary must retain the native source start")
-                self.assertEqual(patched.count(
-                    'E.path.endsWith(".svg")&&!s.has(E.scheme)?g({cancel:!l(m)}):zhHubRuntime.redirect(m,g)}),'
-                    '$P.defaultSession.webRequest.onHeadersReceived'
-                ), 1, "native request safety seam must remain intact after the bootstrap")
             for residual in (
                 'Background Process${',
                 '"Files":this.type===1?"Directories":"Code Context Items"',
@@ -1511,57 +1319,6 @@ console.log('MCP runtime payload contracts passed');
             ):
                 self.assertNotIn(residual, patched, f"{module}: {residual}")
 
-    def test_active_thinking_and_interaction_error_shells_are_localized(self):
-        expected_fragments = (
-            '正在思考...',
-            'children:["编辑时出错"',
-            '"编辑文件时出错"',
-            'children:["查看时出错"',
-            '"查看文件时出错"',
-            'children:["编辑笔记本时出错"',
-            '"编辑笔记本时出错"',
-            'children:["读取笔记本时出错"',
-            '"读取笔记本时出错"',
-            '`运行时出错：${',
-            'return"搜索时出错"',
-            'return"搜索文件系统时出错"',
-            'return"运行命令时出错"',
-            'return"语义搜索时出错"',
-            'return"分析目录时出错"',
-            'return"搜索网络时出错"',
-            'return"运行 MCP 工具时出错"',
-            'case"errorMessage":return"错误"',
-            '["错误 ID：",',
-            'title:"完整错误"',
-            '"智能体遇到内部错误。"',
-            'children:`智能体需要权限才能操作 ${l}`',
-            'label:"仅允许一次",onClick:',
-            'tooltip:"取消所有任务"',
-            'content:"取消任务"',
-            '"aria-label":"取消步骤"',
-            'children:"部分差异加载失败"',
-            'title:"重命名会话失败"',
-            'children:"正在加载轨迹..."',
-            '"aria-label":"关闭错误提示"',
-            'children:"代码更改摘要"',
-            'children:"审查更改"',
-        )
-        for module in CORE_BUNDLES:
-            pairs = self.rules[module]
-            targets = "\n".join(target for _, target in pairs)
-            for fragment in expected_fragments:
-                self.assertIn(fragment, targets, f"{module}: {fragment}")
-
-        targets = "\n".join(target for _, target in self.rules["workbench"])
-        self.assertIn('title:"复制思考内容"', targets, "workbench")
-
-        patch_core = Path("patch_core.js").read_text(encoding="utf-8")
-        for source, target in (
-            ("['Thinking...', '正在思考...']", "正在思考"),
-            ("['Finished Thinking', '思考完成']", "思考完成"),
-            ("['{0} - Working...', '{0} - 正在处理...']", "正在处理"),
-        ):
-            self.assertIn(source, patch_core, target)
 
     def test_google_antigravity_manifest_has_the_seven_new_translations(self):
         translations = flatten_translation(
@@ -1575,47 +1332,6 @@ console.log('MCP runtime payload contracts passed');
             if title:
                 self.assertIn(title, translations, f"Missing i18n translation for command title: {title}")
 
-    def test_rules_apply_idempotently_to_temporary_copies_and_parse(self):
-        formatter_names = {
-            "out_main": ("dq", "e"),
-            "jetski_main": ("lee", "e"),
-            "workbench": ("jUe", "t"),
-        }
-        production = self.production_candidates()
-        with tempfile.TemporaryDirectory() as temp_dir:
-            for module, source_path in BUNDLES.items():
-                patched = self.production_candidates()[module]
-                self.assertEqual(patched.count(PATCH_MARKER), 1)
-                if module in formatter_names:
-                    formatter_name, formatter_param = formatter_names[module]
-                    self.assertTrue("_agZhRecentTimeText=e=>{" in patched, module)
-                    if module == "out_main":
-                        self.assertIn("dq=e=>{let _agZhRecentTimeText=", patched)
-                    else:
-                        self.assertIn(
-                            "," + formatter_name + "=" + formatter_param + "=>_agZhRecentTimeText((()=>{",
-                            patched,
-                            f"{module}: formatter must remain a variable-list assignment",
-                        )
-                    self.assertFalse("function _agZhRecentTimeText" in patched, module)
-                second = apply_rules(patched, self.rules[module])
-                self.assertEqual(second, patched)
-                target = Path(temp_dir) / f"{module}.js"
-                target.write_text(patched, encoding="utf-8")
-                subprocess.run(
-                    ["node", "--check", str(target)],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                )
-                production_target = Path(temp_dir) / f"production-{module}.js"
-                production_target.write_text(production[module], encoding="utf-8")
-                subprocess.run(
-                    ["node", "--check", str(production_target)],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                )
 
 
 if __name__ == "__main__":

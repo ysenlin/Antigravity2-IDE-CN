@@ -6,9 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { injectHubLoader, preserveHubNavigation, buildCandidates, PATCH_MARKER } = require('../patch_core');
-const { createHubLoader } = require('../hub_loader');
+const { createHubLoader, compileHubSource } = require('../hub_loader');
 const crypto = require('node:crypto');
-const http = require('node:http');
 const { loadRuleSet } = require('../rules_loader');
 const { HUB_IDENTITY } = require('../patch_core');
 
@@ -137,12 +136,23 @@ test('actual main safety handler preserves all original refusals before the hub 
     if (!sample) return t.skip('explicit clean sample required for actual handler extraction');
     const source = fs.readFileSync(path.join(sample, 'out/main.js'), 'utf8');
     const rules = [['label:"Synthetic UI label"', 'label:"合成界面标签"']];
-    const output = injectHubLoader(PATCH_MARKER + '\n' + source, rules);
+    const macosRules = [['label:"Synthetic macOS label"', 'label:"合成平台标签"']];
+    const managedConfig = { binding: { platform: process.platform } };
+    const output = injectHubLoader(PATCH_MARKER + '\n' + source, rules, macosRules, managedConfig);
+    const syntax = require('node:child_process').spawnSync(process.execPath, ['--input-type=module', '--check'], {
+        input: output, encoding: 'utf8',
+    });
+    assert.equal(syntax.status, 0, syntax.stderr);
+    assert.equal(injectHubLoader(PATCH_MARKER + '\n' + source, rules), PATCH_MARKER + '\n' + source);
+    assert.equal(output.includes('Synthetic UI label'), false);
+    assert.equal(output.includes('Synthetic macOS label'), false);
+    assert.equal(output.includes('compileHubSource'), false);
+    assert.equal(output.includes('compileSource'), false);
     assert.equal(output.split('zhHubRuntime.redirect(m,g)').length - 1, 1);
     assert.equal(output.split('const zhHubRuntime = (').length - 1, 1);
     assert.equal(output.split(PATCH_MARKER).length - 1, 1, 'serialized replacement syntax stays literal');
-    assert.throws(() => injectHubLoader(source, rules), /marker/);
-    assert.throws(() => injectHubLoader(PATCH_MARKER + '\nno native handler', rules), /seam/);
+    assert.throws(() => injectHubLoader(source, rules, undefined, managedConfig), /marker/);
+    assert.throws(() => injectHubLoader(PATCH_MARKER + '\nno native handler', rules, undefined, managedConfig), /seam/);
     function callback(text, hooks) {
         const prefix = '$P.defaultSession.webRequest.onBeforeRequest(';
         const start = text.indexOf(prefix) + prefix.length;
@@ -202,28 +212,7 @@ test('real HTTP frontend consumes the full batch as a classic script and retains
     const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
     assert.ok(rules.length > 100, 'exercise the complete batch');
     assert.equal(crypto.createHash('sha256').update(source).digest('hex'), HUB_IDENTITY.expectedSourceSha256);
-    const syntheticBinary = Buffer.from('offline binary identity fixture');
-    const loader = createHubLoader({
-        ...HUB_IDENTITY, report: false, rules,
-        expectedAgySha512: crypto.createHash('sha512').update(syntheticBinary).digest('hex'),
-    }, require, {
-        checkOwner: async () => 'offline owner fixture', readBinary: async () => syntheticBinary,
-        readProduct: async () => product, fetchSource: async () => source,
-    });
-    t.after(() => loader.dispose());
-    const result = await new Promise(resolve => loader.redirect({
-        method: 'GET', resourceType: 'script', url: 'http://127.0.0.1:1234/main.js',
-        frame: { url: 'http://127.0.0.1:1234/settings-standalone' },
-    }, resolve));
-    assert.ok(result.redirectURL, 'all indexed sources must consume their exact regions');
-    const body = await new Promise((resolve, reject) => {
-        http.get(result.redirectURL, response => {
-            assert.equal(response.statusCode, 200);
-            const chunks = [];
-            response.on('data', chunk => chunks.push(chunk));
-            response.on('end', () => resolve(Buffer.concat(chunks).toString()));
-        }).on('error', reject);
-    });
+    const body = compileHubSource(source, rules, HUB_IDENTITY.expectedSourceSha256).toString();
     for (const [, target] of rules) assert.ok(body.includes(target), 'effective translated output required');
     t.diagnostic(JSON.stringify({
         hubRules: rules.length, responseBytes: Buffer.byteLength(body),

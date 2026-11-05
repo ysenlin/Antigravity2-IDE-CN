@@ -48,18 +48,13 @@ function managedRuntimeExpression(config, requireExpression, configExpression = 
 }
 
 function injectHubLoader(content, rules, macosRules, managedConfig) {
-    if (!rules.length) return content;
+    if (!rules.length || !managedConfig) return content;
     if (!content.startsWith(PATCH_MARKER + '\n')) throw new Error('hub bundle marker mismatch');
     if (content.split(HUB_REQUEST_SEAM).length !== 2) throw new Error('hub request safety seam mismatch');
-    const config = { ...HUB_IDENTITY, rules };
-    if (macosRules) config.platforms = { darwin: {
-        expectedSourceSha256: HUB_IDENTITY.macos150SourceSha256,
-        rules: macosRules,
-    } };
     const bootstrap = 'import { createRequire as zhHubCreateRequire } from "node:module";\n'
         + 'const zhHubRequire = zhHubCreateRequire(import.meta.url);\n'
-        + (managedConfig ? `const zhManagedConfig = ${JSON.stringify(managedConfig)};\nconst zhManagedRuntime = ${managedRuntimeExpression(managedConfig, 'zhHubRequire', 'zhManagedConfig')};\n` : '')
-        + `const zhHubRuntime = (${createHubLoader.toString()})(${managedConfig ? `Object.assign(${JSON.stringify(config)}, {managedRuntime:zhManagedRuntime})` : JSON.stringify(config)}, zhHubRequire);\n`;
+        + `const zhManagedConfig = ${JSON.stringify(managedConfig)};\nconst zhManagedRuntime = ${managedRuntimeExpression(managedConfig, 'zhHubRequire', 'zhManagedConfig')};\n`
+        + `const zhHubRuntime = (${createHubLoader.toString()})({managedRuntime:zhManagedRuntime}, zhHubRequire);\n`;
     const hooked = content.replace(HUB_REQUEST_SEAM,
         HUB_REQUEST_SEAM.replace(':g({cancel:!1})}),', ':zhHubRuntime.redirect(m,g)}),'));
     return hooked.replace(PATCH_MARKER + '\n', () => PATCH_MARKER + '\n' + bootstrap);
@@ -647,11 +642,9 @@ function buildCandidates(options = {}) {
                 rules.agy_hub_web_macos150, options.managedRuntime), 'utf8');
             const watcherPath = BUNDLE_PATHS.agy_vscode_extension;
             files[watcherPath] = Buffer.from(preserveHubNavigation(files[watcherPath].toString('utf8')), 'utf8');
-            const platformRules = process.platform === 'darwin'
-                ? (rules.agy_hub_web_macos150 || rules.agy_hub_web) : rules.agy_hub_web;
             reportProgress(options, 'verify',
                 options.managedRuntime ? '已配置受管 agy 预编译前端缓存；启动时校验受管运行文件与缓存身份。' :
-                    `已配置 ${platformRules.length} 条 agy 前端规则；实际源文哈希与规则消费将在 IDE 加载时验证。`);
+                    '仅生成原生汉化候选；未配置受管 agy，未注入 Hub 交付。');
         }
         if (options.managedRuntime) {
             const extensionPath = BUNDLE_PATHS.agy_vscode_extension;

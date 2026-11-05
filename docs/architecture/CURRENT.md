@@ -90,6 +90,9 @@ Windows/macOS 包装入口 ────────┘
 
 ## 开发与治理入口
 
+- 受管架构清理后，CLI 仅在 Windows/macOS 调用受管安装；其他平台保留只读检查并拒绝写入。旧 `external_agy_transaction.js` 共享槽写事务及对应测试已删除，`managed_agy.js` 对旧标题备份的严格只读导入继续保留。历史版本的独立事务代码由对应 Git 历史保存。
+- `hub_loader.js` 导出安装期 `compileHubSource` 和独立自包含的受管交付工厂。GUI 注入仅携带受管配置及身份/归属/路由校验，不携带 HTTP 规则、编译器、共享槽发现、原文抓取或 PowerShell 回退。低层 `buildCandidates` 未提供受管配置时只生成原生候选，不生成旧 Hub 交付链；CLI 的 Windows/macOS 生产安装始终提供受管配置。历史 profile、前端映射及备份身份继续用于迁移/回退。
+- Python 原生行为回归保留动态载荷/回调等契约；已移除伪幂等、重复语法、自制替换分支及一批只检查固定文案的断言。结构、真实消费、语法和安装恢复保护继续保留。清理依据见 [T26](../tasks/2026-11-05/task_20261105_T26_cleanup-obsolete-paths.md) 与 [T27](../tasks/2026-11-05/task_20261105_T27_managed-hub-runtime-cleanup.md)；注入体积下降不作为启动耗时或真实 UI 证据。
 - `npm test`：Node 单元/集成测试与 Python 回归测试。
 - `npm run governance:check`：检查治理入口、路由和项目污染。
 - 规则审计命令报告声明、实际出现和多命中情况，并定位分片与片内序号；其结论仍属于源码/样本层。显式 `--rules <JSON>` 仅用于自定义聚合审计输入，不改变默认生产规则源。

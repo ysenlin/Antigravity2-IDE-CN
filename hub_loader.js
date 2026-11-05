@@ -1,57 +1,53 @@
 'use strict';
 
 function compileHubSource(bytes, rules, expectedSourceSha256, expectedCounts) {
-    return createHubLoader({ rules, expectedSourceSha256, expectedCounts, report: false }, require).compile(bytes);
+    if (require('node:crypto').createHash('sha256').update(bytes).digest('hex') !== expectedSourceSha256) throw Error('source identity');
+    const source = bytes.toString('utf8');
+    if (!Array.isArray(rules) || !rules.length) throw Error('rules');
+    if (expectedCounts !== undefined && (!Array.isArray(expectedCounts) ||
+        expectedCounts.length !== rules.length)) throw Error('rules');
+    const replacements = new Map();
+    for (let index = 0; index < rules.length; index++) {
+        const rule = rules[index];
+        if (!Array.isArray(rule) || rule.length !== 2 || typeof rule[0] !== 'string' || rule[0].length < 16 ||
+            typeof rule[1] !== 'string' || !rule[1] || rule[0] === rule[1]) throw Error('rules');
+        const count = expectedCounts === undefined ? 0 : expectedCounts[index];
+        if (replacements.has(rule[0])) throw Error('duplicate rules');
+        replacements.set(rule[0], { target: rule[1], expected: count, consumed: 0, nextEnd: 0 });
+    }
+    const literals = [...replacements.keys()].sort((a, b) => b.length - a.length);
+    const pattern = new RegExp(literals.map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+    if (expectedCounts === undefined) {
+        const prefixes = new Map();
+        // Look ahead at every start, including matches hidden by another rule's replacement.
+        for (const match of source.matchAll(new RegExp('(?=(' + pattern.source + '))', 'g'))) {
+            if (!prefixes.has(match[1])) {
+                prefixes.set(match[1], literals.filter(literal => match[1].startsWith(literal)));
+            }
+            for (const literal of prefixes.get(match[1])) {
+                const rule = replacements.get(literal);
+                // String.split counts non-overlapping occurrences independently for each literal.
+                if (match.index >= rule.nextEnd) {
+                    rule.expected++;
+                    rule.nextEnd = match.index + literal.length;
+                }
+            }
+        }
+    }
+    for (const rule of replacements.values()) {
+        if (!Number.isSafeInteger(rule.expected) || rule.expected < 1) throw Error('rules count');
+    }
+    const candidate = source.replace(pattern, match => {
+        const rule = replacements.get(match);
+        rule.consumed++;
+        return rule.target;
+    });
+    for (const rule of replacements.values()) if (rule.consumed !== rule.expected) throw Error('rules count');
+    return Buffer.from(candidate);
 }
 
 // Kept self-contained: patch_core embeds this function in the ESM main process.
 function createHubLoader(config, requireFn, testAdapters) {
-    function compileSource(bytes, rules, expectedSourceSha256, expectedCounts, requireFn) {
-        if (requireFn('node:crypto').createHash('sha256').update(bytes).digest('hex') !== expectedSourceSha256) throw Error('source identity');
-        const source = bytes.toString('utf8');
-        if (!Array.isArray(rules) || !rules.length) throw Error('rules');
-        if (expectedCounts !== undefined && (!Array.isArray(expectedCounts) ||
-            expectedCounts.length !== rules.length)) throw Error('rules');
-        const replacements = new Map();
-        for (let index = 0; index < rules.length; index++) {
-            const rule = rules[index];
-            if (!Array.isArray(rule) || rule.length !== 2 || typeof rule[0] !== 'string' || rule[0].length < 16 ||
-                typeof rule[1] !== 'string' || !rule[1] || rule[0] === rule[1]) throw Error('rules');
-            const count = expectedCounts === undefined ? 0 : expectedCounts[index];
-            if (replacements.has(rule[0])) throw Error('duplicate rules');
-            replacements.set(rule[0], { target: rule[1], expected: count, consumed: 0, nextEnd: 0 });
-        }
-        const literals = [...replacements.keys()].sort((a, b) => b.length - a.length);
-        const pattern = new RegExp(literals.map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
-        if (expectedCounts === undefined) {
-            const prefixes = new Map();
-            // Look ahead at every start, including matches hidden by another rule's replacement.
-            for (const match of source.matchAll(new RegExp('(?=(' + pattern.source + '))', 'g'))) {
-                if (!prefixes.has(match[1])) {
-                    prefixes.set(match[1], literals.filter(literal => match[1].startsWith(literal)));
-                }
-                for (const literal of prefixes.get(match[1])) {
-                    const rule = replacements.get(literal);
-                    // String.split counts non-overlapping occurrences independently for each literal.
-                    if (match.index >= rule.nextEnd) {
-                        rule.expected++;
-                        rule.nextEnd = match.index + literal.length;
-                    }
-                }
-            }
-        }
-        for (const rule of replacements.values()) {
-            if (!Number.isSafeInteger(rule.expected) || rule.expected < 1) throw Error('rules count');
-        }
-        const candidate = source.replace(pattern, match => {
-            const rule = replacements.get(match);
-            rule.consumed++;
-            return rule.target;
-        });
-        for (const rule of replacements.values()) if (rule.consumed !== rule.expected) throw Error('rules count');
-        return Buffer.from(candidate);
-    }
-    if (config.platforms?.[process.platform]) config = { ...config, ...config.platforms[process.platform] };
     const http = requireFn('node:http');
     const fs = requireFn('node:fs');
     const path = requireFn('node:path');
@@ -62,16 +58,10 @@ function createHubLoader(config, requireFn, testAdapters) {
     const managed = config.managedRuntime ? config.managedRuntime : undefined;
     const timeout = adapters.timeoutMs || 12000;
     const loopbackHost = adapters.loopbackHost || (process.platform === 'win32' ? '127.0.0.2' : '127.0.0.1');
-    const defaultAgyName = process.platform === 'win32' ? 'agy.exe' : 'agy';
-    const agyCandidate = path.join(os.homedir(), '.gemini', 'bin', defaultAgyName);
-    const agyFallback = process.platform === 'darwin' ? agyCandidate : path.join(os.homedir(), '.local', 'bin', defaultAgyName);
-    let agyPath = managed ? undefined :
-        ((typeof fs.existsSync === 'function' && fs.existsSync(agyCandidate)) || typeof fs.existsSync !== 'function'
-            ? agyCandidate : agyFallback);
     const jobs = new Map();
     const routes = new Map();
-    let server, starting, translated, disposed = false, announced = false;
-    let cachedBinary, wmiScriptPath, wmiScriptPromise;
+    let server, starting, disposed = false, announced = false;
+    let wmiScriptPath, wmiScriptPromise;
     const diagnostic = code => {
         if (config.report !== false) console.warn('[Antigravity Chinese hub] ' + code);
     };
@@ -159,58 +149,6 @@ function createHubLoader(config, requireFn, testAdapters) {
         return wmiScriptPromise;
     }
     if (adapters.getWmiScript) adapters.getWmiScript(wmiScriptText, ensureWmiScript);
-    // Direct WMI and numeric identity output avoid PowerShell module cold starts.
-    const ps = `
-$ErrorActionPreference='Stop'
-$port=[int]$env:AGY_CN_PORT
-$rootPid=[int]$env:AGY_CN_IDE_PID
-$connections=@(& "$env:SystemRoot/System32/netstat.exe" -ano)
-if($LASTEXITCODE -ne 0){throw 'listener query'}
-$listeners=@(foreach($line in $connections){
- if($line -match '^\\s*TCP\\s+(\\S+):(\\d+)\\s+\\S+\\s+LISTENING(.*)$' -and [int]$Matches[2] -eq $port){
-  $address=$Matches[1]; $listenerPid=$Matches[3].Trim()
-  if($listenerPid -notmatch '^\\d+$'){throw 'listener pid'}
-  [pscustomobject]@{LocalAddress=$address;OwningProcess=[int]$listenerPid}
- }
-})
-if($listeners.Count -ne 1 -or $listeners[0].LocalAddress -ne '127.0.0.1'){throw 'listener'}
-$owner=[wmi]('Win32_Process.Handle='+$listeners[0].OwningProcess)
-if(!$owner -or $owner.ExecutablePath -ne $env:AGY_CN_BINARY){throw 'executable'}
-$childTicks=[Management.ManagementDateTimeConverter]::ToDateTime($owner.CreationDate).ToUniversalTime().Ticks
-$chain=@([string]$owner.ProcessId+':'+[string]$childTicks)
-$seen=@{}
-$ok=$false
-for($i=0;$i -lt 8;$i++){
- if($seen.ContainsKey([int]$owner.ProcessId)){throw 'cycle'}
- $seen[[int]$owner.ProcessId]=$true
- $owner=[wmi]('Win32_Process.Handle='+$owner.ParentProcessId)
- if(!$owner -or $owner.ExecutablePath -ne $env:AGY_CN_IDE_EXE){throw 'ancestry'}
- $parentTicks=[Management.ManagementDateTimeConverter]::ToDateTime($owner.CreationDate).ToUniversalTime().Ticks
- if($parentTicks -gt $childTicks){throw 'reused parent pid'}
- $childTicks=$parentTicks
- $chain+=([string]$owner.ProcessId+':'+[string]$parentTicks)
- if($owner.ProcessId -eq $rootPid){$ok=$true;break}
-}
-if(!$ok){throw 'root'}
-'{"identity":"'+($chain -join '/')+'"}'
-`;
-    function queryOwnerPs(port, binaryPath) {
-        return new Promise((resolve, reject) => {
-            cp.execFile(path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
-                ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], {
-                    windowsHide: true, timeout: 8000, maxBuffer: 65536,
-                    env: { ...process.env, AGY_CN_PORT: port, AGY_CN_IDE_PID: String(process.pid),
-                        AGY_CN_IDE_EXE: process.execPath, AGY_CN_BINARY: binaryPath },
-                }, (error, output) => {
-                    if (error) return reject(Error('owner'));
-                    try {
-                        const result = JSON.parse(output);
-                        if (typeof result.identity !== 'string' || !result.identity) throw Error('owner');
-                        resolve(result.identity);
-                    } catch { reject(Error('owner')); }
-                });
-        });
-    }
     function queryOwnerFast(port, binaryPath) {
         return new Promise((resolve, reject) => {
             if (!process.env.SystemRoot) return reject(Error('system_root'));
@@ -280,7 +218,7 @@ if(!$ok){throw 'root'}
             });
         });
     }
-    function checkOwner(origin, binaryPath = agyPath) {
+    function checkOwner(origin, binaryPath) {
         if (adapters.checkOwner) return adapters.checkOwner(origin, binaryPath);
         return new Promise((resolve, reject) => {
             const parsedUrl = new URL(origin);
@@ -295,11 +233,8 @@ if(!$ok){throw 'root'}
                         diagnostic('owner rejected: ' + (err.code || 'explicit'));
                         return reject(Error('owner'));
                     }
-                    if (managed) { diagnostic('managed owner probe unavailable'); return reject(Error('owner')); }
-                    const fallbackCode = err && typeof err.code === 'string' ? err.code
-                        : (err && err.killed ? 'timeout' : (err && err.message ? err.message.slice(0, 32).replace(/[^a-zA-Z0-9_-]/g, '_') : 'failed'));
-                    diagnostic('cscript fallback: ' + fallbackCode);
-                    queryOwnerPs(port, binaryPath).then(resolve, reject);
+                    diagnostic('managed owner probe unavailable');
+                    reject(Error('owner'));
                 });
             } else if (process.platform === 'darwin') {
                 const rootPid = process.pid;
@@ -362,106 +297,16 @@ if(!$ok){throw 'root'}
             }
         });
     }
-    function fetchSource(origin) {
-        if (adapters.fetchSource) return adapters.fetchSource(origin);
-        return new Promise((resolve, reject) => {
-            let size = 0;
-            const chunks = [];
-            // This separate request never forwards browser headers or credentials.
-            const request = http.get(origin + '/main.js', { agent: false, timeout: 3000 }, response => {
-                if (response.statusCode !== 200) {
-                    response.resume(); reject(Error('source response')); return;
-                }
-                response.on('data', chunk => {
-                    size += chunk.length;
-                    if (size > 12 * 1024 * 1024) response.destroy(Error('source size'));
-                    else chunks.push(chunk);
-                });
-                response.on('end', () => resolve(Buffer.concat(chunks)));
-                response.on('error', reject);
-                response.on('aborted', () => reject(Error('source aborted')));
-            });
-            const deadline = setTimeout(() => request.destroy(Error('source timeout')), 3500);
-            request.on('close', () => clearTimeout(deadline));
-            request.on('timeout', () => request.destroy(Error('source timeout')));
-            request.on('error', reject);
-        });
-    }
     async function validate(origin, expectedOwner) {
-        if (managed) {
-            const active = await managed.acquire();
-            const owner = await checkOwner(origin, active.path);
-            if (!owner || expectedOwner !== undefined && owner !== expectedOwner) throw Error('owner changed');
-            await managed.revalidate(active.path);
-            if (await checkOwner(origin, active.path) !== owner) throw Error('owner changed');
-            return { owner, candidate: active.candidate };
-        }
-        if (config.expectedIdeVersion !== undefined || config.expectedIdeCommit !== undefined) {
-            if (typeof config.expectedIdeVersion !== 'string' || !config.expectedIdeVersion ||
-                typeof config.expectedIdeCommit !== 'string' || !config.expectedIdeCommit) throw Error('IDE configuration');
-            const productPath = process.platform === 'darwin' && process.execPath.includes('.app/')
-                ? path.join(path.dirname(process.execPath), '..', 'Resources', 'app', 'product.json')
-                : path.join(path.dirname(process.execPath), 'resources', 'app', 'product.json');
-            const product = adapters.readProduct ? await adapters.readProduct() :
-                JSON.parse(await fs.promises.readFile(productPath, 'utf8'));
-            if (!product || product.ideVersion !== config.expectedIdeVersion || product.commit !== config.expectedIdeCommit) {
-                throw Error('IDE identity');
-            }
-        }
-        const expected = (typeof config.expectedAgySha512 === 'object' && config.expectedAgySha512 !== null)
-            ? (config.expectedAgySha512[process.platform] || config.expectedAgySha512)
-            : config.expectedAgySha512;
-        const allowedShas = Array.isArray(expected) ? expected : [expected];
-
-        // 4) Parallel: readBinary/hash starts concurrently with first owner query
-        const binaryPromise = (async () => {
-            let stat1, stat2;
-            if (adapters.statBinary) {
-                try { stat1 = await adapters.statBinary(); } catch {}
-            } else if (!adapters.readBinary && fs.promises && typeof fs.promises.stat === 'function') {
-                try { stat1 = await fs.promises.stat(agyPath); } catch {}
-            }
-            if (stat1 && typeof stat1.size === 'number' && typeof stat1.mtimeMs === 'number' &&
-                cachedBinary && cachedBinary.size === stat1.size && cachedBinary.mtimeMs === stat1.mtimeMs &&
-                cachedBinary.expires > Date.now() && allowedShas.includes(cachedBinary.hash)) {
-                return;
-            }
-            const binary = await (adapters.readBinary ? adapters.readBinary() : fs.promises.readFile(agyPath));
-            if (adapters.statBinary) {
-                try { stat2 = await adapters.statBinary(); } catch {}
-            } else if (!adapters.readBinary && fs.promises && typeof fs.promises.stat === 'function') {
-                try { stat2 = await fs.promises.stat(agyPath); } catch {}
-            }
-            const hash = Buffer.from(await crypto.webcrypto.subtle.digest('SHA-512', binary)).toString('hex');
-            if (!allowedShas.includes(hash)) throw Error('binary identity');
-            const consistent = stat1 && stat2 && typeof stat1.size === 'number' && typeof stat1.mtimeMs === 'number' &&
-                stat1.size === stat2.size && stat1.mtimeMs === stat2.mtimeMs;
-            if (consistent && !disposed) {
-                cachedBinary = { size: stat1.size, mtimeMs: stat1.mtimeMs, hash, expires: Date.now() + 15000 };
-            }
-        })();
-        binaryPromise.catch(() => {});
-
-        const firstOwner = await checkOwner(origin);
-        if (!firstOwner || (expectedOwner !== undefined && firstOwner !== expectedOwner)) throw Error('owner changed');
-
-        // Source fetch must run AFTER first owner check passes
-        const sourcePromise = (async () => {
-            const source = await fetchSource(origin);
-            const sourceHash = sha(source, 'sha256');
-            if (sourceHash !== config.expectedSourceSha256) throw Error('source identity');
-            const rulesKey = JSON.stringify([config.rules, typeof config.expectedCounts, config.expectedCounts]);
-            const candidate = translated && translated.sourceHash === sourceHash && translated.rulesKey === rulesKey ?
-                translated.candidate : compileSource(source, config.rules, config.expectedSourceSha256, config.expectedCounts, requireFn);
-            if (!disposed) translated = { sourceHash, rulesKey, candidate };
-            return candidate;
-        })();
-
-        const [, candidate] = await Promise.all([binaryPromise, sourcePromise]);
-
-        if (await checkOwner(origin) !== firstOwner) throw Error('owner changed');
-        return { owner: firstOwner, candidate };
+        if (!managed) throw Error('managed runtime unavailable');
+        const active = await managed.acquire();
+        const owner = await checkOwner(origin, active.path);
+        if (!owner || expectedOwner !== undefined && owner !== expectedOwner) throw Error('owner changed');
+        await managed.revalidate(active.path);
+        if (await checkOwner(origin, active.path) !== owner) throw Error('owner changed');
+        return { owner, candidate: active.candidate };
     }
+
     function bounded(work) {
         return new Promise((resolve, reject) => {
             const timer = setTimeout(() => reject(Error('validation timeout')), timeout);
@@ -487,8 +332,7 @@ if(!$ok){throw 'root'}
                     if (!announced && config.report !== false) {
                         announced = true;
                         console.info('[Antigravity Chinese hub] active ' + JSON.stringify({
-                            source: config.expectedSourceSha256, candidate: sha(fresh.candidate, 'sha256'),
-                            rules: managed ? 'precompiled' : config.rules.length,
+                            candidate: sha(fresh.candidate, 'sha256'), rules: 'precompiled',
                         }));
                     }
                 } catch {
@@ -538,7 +382,7 @@ if(!$ok){throw 'root'}
         }, () => { diagnostic('validation rejected; native resource retained'); finish({ cancel: false }); });
     }
     async function dispose() {
-        disposed = true; routes.clear(); translated = undefined; cachedBinary = undefined;
+        disposed = true; routes.clear();
         wmiScriptPromise = undefined;
         if (wmiScriptPath) {
             const fileToRemove = wmiScriptPath;
@@ -554,7 +398,7 @@ if(!$ok){throw 'root'}
             await new Promise(resolve => { service.close(resolve); if (service.closeAllConnections) service.closeAllConnections(); });
         }
     }
-    return { redirect, dispose, compile: bytes => compileSource(bytes, config.rules, config.expectedSourceSha256, config.expectedCounts, requireFn) };
+    return { redirect, dispose };
 }
 
 module.exports = { createHubLoader, compileHubSource };

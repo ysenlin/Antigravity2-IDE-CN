@@ -21,11 +21,6 @@ const {
     writeAtomic,
 } = require('./patch_core');
 const { resignMacApp, verifyMacApp } = require('./scripts/resign_macos_app');
-const {
-    prepareExternalTitlePromptTransaction,
-    executeTitlePromptTransaction,
-    rollbackTitlePromptTransaction,
-} = require('./external_agy_transaction');
 const managed = require('./managed_agy');
 const { compileHubSource } = require('./hub_loader');
 const { loadRuleSet } = require('./rules_loader');
@@ -694,66 +689,8 @@ function runInstallation(command, options) {
         return { ok: false, reason: 'invalid macOS application bundle path' };
     }
     if (['darwin', 'win32'].includes(options.platform || process.platform)) return runManagedInstallation(command, options, inspection);
-    if (['update-managed', 'rollback-managed', 'recover-managed'].includes(command)) return { ok: false, reason: 'managed agy is not supported on this platform' };
     if (command === 'check') return inspection;
-    const external = prepareExternalTitlePromptTransaction({
-        action: command, backupRoot: backupRoot(options),
-        binding: { ideVersion: inspection.ideVersion, commit: inspection.commit, patchVersion: PATCH_VERSION },
-    });
-    if (!external.ok) return external;
-
-    let externalChanged = false;
-    let externalPartial = false;
-    let signatureAttempted = false;
-    const applyExternal = () => {
-        if (!external.plan) return;
-        const result = executeTitlePromptTransaction(external.plan);
-        externalChanged = !!result.changed;
-        externalPartial = !!result.partial;
-        if (!result.ok) throw new Error(result.reason);
-    };
-    const transaction = {
-        ...options,
-        beforeWrite: applyExternal,
-        verifyWrittenFiles: () => {
-            if (process.platform !== 'darwin') return;
-            signatureAttempted = true;
-            resignMacApp(appPath);
-        },
-    };
-    let result;
-    try {
-        result = command === 'revert' ? revertPatch(transaction) : applyPatch(transaction);
-        if (result.ok && !result.changed) {
-            if (process.platform === 'darwin') verifyMacApp(appPath);
-            applyExternal();
-        }
-    } catch (error) {
-        result = { ok: false, reason: error.message };
-    }
-    if (!result.ok) {
-        if (externalPartial) result.partial = true;
-        if (externalChanged) {
-            const restored = rollbackTitlePromptTransaction(external.plan);
-            if (!restored.ok) {
-                result.reason += `；外部 agy 恢复失败：${restored.reason}`;
-                result.partial = true;
-            }
-        }
-        if (signatureAttempted) {
-            try { resignMacApp(appPath); } catch (error) {
-                result.reason += `；恢复后的 macOS 签名未通过：${error.message}`;
-                result.partial = true;
-            }
-        }
-    } else {
-        result.changed ||= externalChanged;
-        if (external.signatureStatus === 'HashMismatch') {
-            console.log('[会话标题] 已核对本机标题补丁。Windows 显示原发布者签名 HashMismatch；恢复原件后为 Valid。');
-        }
-        if (command === 'install') ensureLocaleConfigured(inspection.installDir);
-    }
-    return result;
+    return { ok: false, reason: 'managed agy is not supported on this platform' };
 }
 
 function main(argv = process.argv.slice(2)) {

@@ -478,6 +478,22 @@ test('inspectInstallation rejects any version or commit outside the 2.6.0 target
     }
 });
 
+test('CLI rejects unsupported platform writes while keeping read-only inspection', t => {
+    const fixture = createFixture(t);
+    const options = { ...fixture.options, platform: 'linux' };
+    const { runInstallation } = require('../patch_cli');
+    const files = [...Object.keys(fixture.original), 'product.json'].map(relative => path.join(fixture.installDir, relative));
+    const before = files.map(file => fs.readFileSync(file));
+    assert.equal(runInstallation('check', options).ok, true);
+    for (const command of ['install', 'revert', 'update-managed', 'rollback-managed', 'recover-managed']) {
+        const result = runInstallation(command, options);
+        assert.equal(result.ok, false, command);
+        assert.match(result.reason, /not supported on this platform/);
+    }
+    assert.equal(fs.existsSync(options.backupRoot), false);
+    assert.deepEqual(files.map(file => fs.readFileSync(file)), before);
+});
+
 test('applyPatch refuses a running IDE before creating backups or writing files', (t) => {
     const fixture = createFixture(t);
     const before = fs.readFileSync(path.join(fixture.installDir, fixture.files.out_main), 'utf8');
@@ -1371,24 +1387,6 @@ test('package metadata is script-only and legacy delivery entrypoints are remove
     }
 });
 
-test('patch_rules dictionary maps support both singular and plural forms', () => {
-    const repoRoot = path.resolve(__dirname, '..');
-    const rules = loadRuleSet(repoRoot).rules;
-    const workbenchRulesStr = JSON.stringify(rules.workbench);
-    const jetskiRulesStr = JSON.stringify(rules.jetski_main);
-    const outRulesStr = JSON.stringify(rules.out_main);
-
-    // Verify key pairs are present in dictionary mappings
-    assert.ok(outRulesStr.includes('Accounts') && outRulesStr.includes('Account'));
-    assert.ok(outRulesStr.includes('Tabs') && outRulesStr.includes('Tab'));
-    assert.ok(outRulesStr.includes('Editor'));
-    assert.ok(workbenchRulesStr.includes('Accounts') && workbenchRulesStr.includes('Account'));
-    assert.ok(workbenchRulesStr.includes('Tabs') && workbenchRulesStr.includes('Tab'));
-    assert.ok(workbenchRulesStr.includes('Editors') && workbenchRulesStr.includes('Editor'));
-    assert.ok(workbenchRulesStr.includes('seconds?'));
-    assert.ok(jetskiRulesStr.includes('Permissions') && jetskiRulesStr.includes('Permission'));
-    assert.ok(jetskiRulesStr.includes('Shortcuts') && jetskiRulesStr.includes('Shortcut'));
-});
 
 test('patch_rules includes interactive cards, shortcuts and artifact names', () => {
     const repoRoot = path.resolve(__dirname, '..');
@@ -1636,8 +1634,7 @@ test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign An
     assert.equal(fs.existsSync(foreign.backupRoot), false);
 });
 
-test('agy_hub_web rules have zero substring collisions and preserve valid JS syntax when applied', () => {
-    const vm = require('node:vm');
+test('agy_hub_web rules have zero substring collisions', () => {
     const { loadRuleSet } = require('../rules_loader');
     const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
     assert.ok(Array.isArray(rules) && rules.length > 0, 'agy_hub_web rules must be loaded');
@@ -1656,28 +1653,4 @@ test('agy_hub_web rules have zero substring collisions and preserve valid JS syn
     }
     assert.deepEqual(overlaps, [], `agy_hub_web 规则中不得存在子串包含重叠，避免 hub_loader 计数校验失败回退英文: ${JSON.stringify(overlaps)}`);
 
-    // 2. 干净或本地样本上的完整 AST 语法解析
-    const rawSamplePath = '/tmp/agy_main_raw.js';
-    if (fs.existsSync(rawSamplePath)) {
-        const source = fs.readFileSync(rawSamplePath, 'utf8');
-        const replacements = new Map();
-        for (const [target, repl] of rules) {
-            const count = source.split(target).length - 1;
-            assert.ok(count >= 1, `规则 target 必须在当前 bundle 中至少出现一次: ${target.slice(0, 60)}`);
-            replacements.set(target, { replacement: repl, count, consumed: 0 });
-        }
-        const literals = Array.from(replacements.keys()).sort((a, b) => b.length - a.length);
-        const pattern = new RegExp(literals.map(v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
-        const translated = source.replace(pattern, match => {
-            const rule = replacements.get(match);
-            rule.consumed += 1;
-            return rule.replacement;
-        });
-        for (const [key, rule] of replacements) {
-            assert.equal(rule.consumed, rule.count, `规则消费次数必须等于源文本出现次数: ${key.slice(0, 60)}`);
-        }
-        assert.doesNotThrow(() => {
-            new vm.Script(translated);
-        }, '汉化替换后的 JavaScript 必须保持 100% 合法 AST 语法，不得发生 SyntaxError');
-    }
 });

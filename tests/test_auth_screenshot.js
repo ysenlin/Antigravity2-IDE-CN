@@ -1,44 +1,19 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
 const fs = require('node:fs');
-const http = require('node:http');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 const { buildCandidates, HUB_IDENTITY } = require('../patch_core');
-const { createHubLoader } = require('../hub_loader');
+const { compileHubSource } = require('../hub_loader');
 const { loadRuleSet } = require('../rules_loader');
 
 const projectDir = path.resolve(__dirname, '..');
 const sampleDir = process.env.ANTIGRAVITY_SAMPLE_DIR;
 
-async function renderHub(source, product, rules, t) {
-    const binary = Buffer.from('offline extension identity fixture');
-    const loader = createHubLoader({
-        ...HUB_IDENTITY,
-        report: false,
-        rules,
-        expectedAgySha512: crypto.createHash('sha512').update(binary).digest('hex'),
-    }, require, {
-        checkOwner: async () => 'offline owner fixture',
-        readBinary: async () => binary,
-        readProduct: async () => product,
-        fetchSource: async () => source,
-    });
-    t.after(() => loader.dispose());
-    const result = await new Promise(resolve => loader.redirect({
-        method: 'GET', resourceType: 'script', url: 'http://127.0.0.1:1234/main.js',
-        frame: { url: 'http://127.0.0.1:1234/settings-standalone' },
-    }, resolve));
-    assert.ok(result.redirectURL, `indexed HTTP rules must consume the fixed source: ${JSON.stringify(result)}`);
-    return new Promise((resolve, reject) => http.get(result.redirectURL, response => {
-        assert.equal(response.statusCode, 200);
-        const chunks = [];
-        response.on('data', chunk => chunks.push(chunk));
-        response.on('end', () => resolve(Buffer.concat(chunks).toString()));
-    }).on('error', reject));
+function renderHub(source, product, rules) {
+    return compileHubSource(Buffer.from(source), rules, HUB_IDENTITY.expectedSourceSha256).toString();
 }
 
 test('2.6.0 authentication and conversation screenshot leaves translate without changing actions', async t => {
