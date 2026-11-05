@@ -1,6 +1,6 @@
 ---
 name: auditing-antigravity-localization
-description: Use for an Antigravity IDE version upgrade, an explicit full-coverage request, or evidence of systemic gaps across multiple independent UI surfaces; do not use for one screenshot, a bounded follow-up screenshot batch, or a few known missing strings.
+description: Handle Antigravity screenshot localization fixes or version coverage audits. Bounded screenshots use the lightweight follow-up path; full audits require a version upgrade, explicit coverage request, or systemic gaps across independent surfaces.
 ---
 
 # Antigravity 汉化覆盖审计
@@ -11,7 +11,7 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 
 ## 先判定范围
 
-- 一张截图、几个已知补词，或一次覆盖审计后的有界截图复核：直接做精确小补丁，不重新启动全量审计。
+- 一张截图、几个已知补词，或一次覆盖审计后的有界截图复核：按[截图补词](references/screenshot-followup.md)处理，只读该分支，不启动下方覆盖审计流程。
 - 版本升级、用户明确说“覆盖审计/全量查漏”，或多个独立 UI 面共同显示系统性缺口：先说明审计面、当前版本和预计成本；用户已明确授权时直接执行。
 - 审计只产出缺口和规则建议；不要擅自安装、修改真实 IDE、提交或推送。
 
@@ -24,7 +24,7 @@ description: Use for an Antigravity IDE version upgrade, an explicit full-covera
 4. 只为稳定且可重复的 render seam 建白名单映射；第三方 MCP 名称、错误 detail、服务器描述、账户/配额实时值不要静态翻译。
 5. 规则必须使用足够长的精确上下文；每个模块 source 唯一、期望命中数明确、无裸词/模糊正则。保留产品名、代码值、命令 ID、URL、路径、变量和占位符。详细边界见 [references/translation-boundaries.md](references/translation-boundaries.md)。
 6. 在临时副本核对 source 出现区间、匹配器实际消费和显示分支；对完整候选运行与其模块格式相符的语法检查，验证 JSON、占位符、URL、重复安装及动态边界。HTTP 前端须从生产加载器的响应体取证。
-7. **跨项目趋同复核（与 `antigravity2-cn` 对齐）**：版本升级审计时，同步核对 `~/.gemini/bin/agy.exe` 的 4 条提示词（`title_prompt_patch.js`）及 `agy_hub_web/main.js` 新增组件是否与 `d:\project\antigravity2-cn` 同源，记录共享率变化，为后续基于 Git 双分支 / 双工作树（`git worktree`）向 `core/ + hosts/` 统一架构合并提供依据。
+7. 仅在用户要求跨项目对齐，或具体缺口需要同源证据时查对照项目；普通补词和版本审计不自动转成共享核心、分支/worktree 或架构合并任务。
 
 ## 输出契约
 

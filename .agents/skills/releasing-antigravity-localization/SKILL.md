@@ -24,6 +24,8 @@ Never write while the target IDE is still running. A failed/unknown process quer
 
 ## Workflow
 
+Choose evidence by the actual change before following this workflow. A small deterministic localization fix uses its existing source/diff evidence; publishing it does not require another full suite, live reinstall or startup benchmark. Reuse unchanged validated code and install evidence. Full testing belongs to major version changes or an explicit user request; steps below apply only to the authorized delivery scope.
+
 1. **Preflight.** Start from a known source revision with a clear, scoped diff; unrelated dirty files may remain unstaged and must not enter the candidate. Dynamically locate `Antigravity IDE.exe` and derive `resources/app`; if discovery is ambiguous, require `--install-dir`. Parse `product.json` and bind the candidate to the supported IDE version and internal commit. Record target paths and SHA-256 hashes. Reject `app.asar`, missing `resources/app`, unknown/foreign versions, missing files, foreign/partial markers, or indeterminate process state.
 2. **Offline candidate.** Use a temporary copy of `resources/app`, never the live directory. Generate all bundle/NLS/extension-manifest candidates; every exact rule must match or already be translated. Preserve dynamic third-party/MCP payloads. Update only checksum keys that already exist in `product.json`. Check marker uniqueness, JSON and Node syntax, and second-run byte equality.
 3. **Source delivery.** Publish the reviewed source revision through an authorized Git tag. Users obtain the platform-provided source archive or check out that tag, then run the scripts from the complete source directory. No custom runtime ZIP build or upload is required. Wrappers and tests must load the CLI, loader, indexed rule shards, and extension translations from their own source directory regardless of the caller's working directory. macOS wrappers invoke the bundled Electron runtime with `ELECTRON_RUN_AS_NODE=1`; document `bash ./<script>.command` as the installation entry point.
@@ -37,6 +39,12 @@ Never write while the target IDE is still running. A failed/unknown process quer
 - “The window is probably closed” or “the old `.bak` looks right” → stop and run the corresponding gate.
 - A wide replacement, repeated helper, or a second marker → reject the candidate; this is a black-screen risk.
 - A source or offline test reported as an installation/UI result → relabel it with its actual evidence level.
+- A frontend-only refresh retries optional title modification or signing → reuse the verified runtime/title through the existing generation mechanism, including both applied and not_applied states; do not change backend bytes to update a label.
+- A local extraction mangles Chinese entrypoint names → compare archive headers and extraction encoding first; correct the temporary extraction, not product filenames. Git attributes may normalize line endings; distinguish that from source drift.
+
+## Git-only follow-up
+
+When the user asks only for commit/push, handle the scoped diff and requested branches. Preserve tag objects and use an expected-old-value lease only when tag migration is explicitly requested. Main-targeted tags must peel to the verified main commit; use fast-forward branch updates and verify remote refs after pushing. A later documentation/skill push without tag migration leaves all tags untouched. Keep backup artifacts outside the source tree, and do not launch product tests or reinstall solely because Git refs are changing.
 
 ## Minimal handoff
 
