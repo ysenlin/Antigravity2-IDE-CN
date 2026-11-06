@@ -336,9 +336,8 @@ test('Windows profile generations switch executable and compiled cache while unk
     assert.equal((await runtime.acquire()).version, '1.4.12');
 });
 
-test('an embedded admitted tuple runs a new Windows version and serves an unknown frontend unchanged', async t => {
-    if (process.platform !== 'win32') return t.skip('Windows dynamic admission contract');
-    const f = fixture(t, 'win32', '9.87.654');
+test('an embedded admitted tuple runs a new version and serves an unknown frontend unchanged', async t => {
+    const f = fixture(t, process.platform === 'win32' ? 'win32' : 'darwin', '9.87.654');
     const source = Buffer.from('const newBuild=true;const label="Open Agent Settings";');
     const profile = { ...f.profile, id: 'admitted-' + hash(f.binary), frontendMode: 'original', rulesModule: null,
         rulesSha256: null, sourceSha256: hash(source), cacheSha256: hash(source) };
@@ -349,7 +348,8 @@ test('an embedded admitted tuple runs a new Windows version and serves an unknow
         rulesSha256: manifest.rulesSha256, titleStatus: manifest.title.status }));
     const generation = path.join(f.root, 'generations', manifest.generationID);
     fs.mkdirSync(generation, { mode: 0o700 });
-    for (const name of ['agy.exe', 'original.bin']) f.write(path.join(generation, name), f.binary);
+    for (const name of [f.profile.executableName, 'original.bin']) f.write(path.join(generation, name), f.binary);
+    fs.chmodSync(path.join(generation, f.profile.executableName), 0o700);
     f.write(path.join(generation, 'main.js'), source);
     f.write(path.join(generation, 'manifest.json'), manifest);
     f.write(path.join(f.root, 'active.json'), { schemaVersion: 1, generationID: manifest.generationID });
@@ -633,6 +633,40 @@ test('malformed bound hints remain status_cache errors instead of being treated 
         assert.equal((await runtime.checkUpdates(() => { throw Error('corrupt status must not query'); })).code, 'status_cache', broken);
         assert.equal((await runtime.acquire()).version, '1.5.0');
     }
+});
+
+test('new macOS configuration fixes official discovery and invalidates legacy hints without runtime native tools', async t => {
+    if (process.platform === 'win32') return t.skip('macOS official discovery policy');
+    const f = fixture(t), official = 'https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/darwin_arm64.json';
+    f.write(path.join(f.root, 'update-check.json'), { schemaVersion: 1, attemptedAt: Date.now(), status: 'available_unsupported',
+        activeVersion: f.profile.version, availableVersion: '1.5.2', supported: false,
+        catalogSha256: hash(JSON.stringify({ policyVersion: 2, profiles: f.config.profiles })), generationID: f.manifest.generationID });
+    f.config.officialManifestURL = official;
+    assert.throws(() => runtimeFor({ ...f.config, officialManifestURL: 'https://example.invalid/manifest.json' }), /official manifest configuration/);
+    let requests = 0;
+    const server = http.createServer((request, response) => {
+        requests++; assert.equal(request.url, '/manifests/darwin_arm64.json');
+        response.end(JSON.stringify({ version: '1.5.2', url: 'https://example.invalid/never-download.tar.gz', sha512: hash('new archive', 'sha512') }));
+    });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    const requireFn = name => {
+        assert.notEqual(name, 'node:child_process', 'runtime cannot invoke codesign, download or compilation');
+        return name === 'node:https' ? { ...require(name), get(url, options, callback) {
+            assert.equal(url.href, official);
+            return http.get('http://127.0.0.1:' + server.address().port + url.pathname, options, callback);
+        } } : require(name);
+    };
+    const pointer = fs.readFileSync(path.join(f.root, 'active.json')), runtime = runtimeFor(f.config, requireFn);
+    await runtime.acquire(); const status = await runtime.checkUpdates(() => { throw Error('extension endpoint must be ignored'); });
+    assert.equal(status.status, 'available_unverified'); assert.equal(status.verification, 'not_performed'); assert.equal(status.artifactKnown, false);
+    assert.equal(Object.hasOwn(status, 'supported'), false); assert.equal(requests, 1);
+    assert.deepEqual(fs.readFileSync(path.join(f.root, 'active.json')), pointer);
+    const restarted = runtimeFor(f.config, requireFn); await restarted.acquire();
+    assert.equal((await restarted.checkUpdates()).status, 'available_unverified'); assert.equal(requests, 1);
+    f.write(path.join(f.root, 'update-check.json'), { ...status, supported: true });
+    const corrupted = runtimeFor(f.config, requireFn); await corrupted.acquire();
+    assert.equal((await corrupted.checkUpdates()).code, 'status_cache');
 });
 
 test('install-time Hub compiler checks source hash and uses the same exact consumption rules', () => {

@@ -1,0 +1,18 @@
+[
+    [
+        ",H=(0,B.useMemo)(()=>{switch(b.type){case \"sot\":return\"Local\";case \"copy\":return\"New Worktree\";case \"environment\":let J=h.find(K=>K.type===\"environment\"",
+        ",H=(0,B.useMemo)(()=>{switch(b.type){case \"sot\":return\"本机\";case \"copy\":return\"新建工作树\";case \"environment\":let J=h.find(K=>K.type===\"environment\""
+    ],
+    [
+        "envLabel:b.id;case \"jj_worktree\":return jq(b.worktreeUri)??\"Unknown Worktree\";default:return\"Local\"}},[b,h]);return B.createElement(\"div\",{className:\"flex items-center gap-0.5\"",
+        "envLabel:b.id;case \"jj_worktree\":return jq(b.worktreeUri)??\"未知工作树\";default:return\"本机\"}},[b,h]);return B.createElement(\"div\",{className:\"flex items-center gap-0.5\""
+    ],
+    [
+        "arrowNavigable:!0,finalFocus:F},B.createElement(g4,\n{title:\"Local\",icon:B.createElement(Kp,{name:\"computer\",size:14,className",
+        "arrowNavigable:!0,finalFocus:F},B.createElement(g4,\n{title:\"本机\",icon:B.createElement(Kp,{name:\"computer\",size:14,className"
+    ],
+    [
+        "selection:\"local\"}});d();C(!1)}}),B.createElement(g4,{title:\"New Worktree\",icon:B.createElement(Kp,{name:\"call_split\",size:14,className",
+        "selection:\"local\"}});d();C(!1)}}),B.createElement(g4,{title:\"新建工作树\",icon:B.createElement(Kp,{name:\"call_split\",size:14,className"
+    ]
+]

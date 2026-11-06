@@ -44,10 +44,10 @@
 ## 当前交付不变量
 
 - 2.5.2 起只交付脚本补丁；对外提供仓库源码，tag 发布使用平台自动提供的源码归档；历史 VSIX 是归档，不得恢复为当前实现路径。
-- `translations/rules/index.json` 声明五个安装内 bundle 模块及 HTTP 前端有序分片，所列 JSON 分片是精确替换唯一规则源。`agy_hub_web` 对应 1.4.12 前端，`agy_hub_web_macos150` 对应经原文哈希确认相同的 Windows/macOS 1.5.0 前端；同内容复用同一源，不复制平台词典。`rules_loader.js`、`patch_core.js` / `patch_cli.js` 必须将真实原文哈希与对应规则同时绑定，未知前端不得模糊注入。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
+- `translations/rules/index.json` 声明五个安装内 bundle 模块及 HTTP 前端有序分片，所列 JSON 分片是精确替换唯一规则源。`agy_hub_web` 对应 1.4.12 前端，`agy_hub_web_macos150` 对应 Windows/macOS 1.5.0，`agy_hub_web_151` 对应 Windows/macOS 1.5.1，`agy_hub_web_152` 对应 Windows/macOS 1.5.2；各共用模块均须经原文哈希确认相同，同内容复用同一源，不复制平台词典。`rules_loader.js`、`patch_core.js` / `patch_cli.js` 必须将真实原文哈希与对应规则同时绑定，未知前端不得模糊注入。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
 - 保留第三方动态 payload、命令/模型 ID、URL、路径、变量和占位符；禁止短裸词或模糊替换。规则声明数、源码命中数和真实 UI 覆盖率是三种不同证据。
 - `product.json` 只能 JSON 解析后更新已存在的 `checksums` 键并保留其他字段；不得整体覆盖，也不默认屏蔽官方更新。
-- 受管 agy 的准入策略和前端映射由源码维护。Windows 由可信 CLI 验证固定官方产品来源/摘要和原生 Google 签名，再将实际原件、运行件及前端/缓存摘要内嵌到 IDE；generation manifest 只能选择内嵌 tuple，不能扩权。运行时保证已准入字节不变，不将清单自报哈希当作签名证明。macOS 保留既有固定身份策略；旧代所需身份和原始备份不就地改写。
+- 受管 agy 的准入策略和前端映射由源码维护。Windows/macOS 由可信 CLI 验证固定官方产品来源/摘要和原生 Google 签名，再将实际原件、运行件及前端/缓存摘要内嵌到 IDE；macOS 须区分官方归档与 raw 原件，本地未知原件也须绑定官方产品。generation manifest 只能选择内嵌 tuple，不能扩权。运行时保证已准入字节不变，不将清单自报哈希当作签名证明；未知前端仅保留原文，旧代所需身份和原始备份不就地改写。
 - 同一前端原文的规则修订使用独立缓存身份，源码保留已授权历史组合及旧 profile。显式安装可从当前已准入原件仅刷新前端，不跟随共享槽切换后端；旧代保持可校验和回退，不就地改写历史摘要或复制旧词典。
 - Windows 受管启动、缓存交付和只读更新提示的冷/热路径不调用 PowerShell、编译器或更新下载。受管路径的原生探测不可用时明确拒绝，不回退到 PowerShell；显式更新与 active 切换保持独立。
 - 真实安装写入前必须通过版本/commit、进程、临时候选、语法/JSON、marker 和版本绑定备份校验；状态不明即拒绝写入。只能结束与目标安装路径精确匹配的 IDE 进程，禁止按进程名全局强杀。

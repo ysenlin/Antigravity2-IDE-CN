@@ -13,6 +13,12 @@ INSTALL_APP = Path(SAMPLE_DIR_VALUE).resolve() if SAMPLE_DIR_VALUE else None
 MACOS150_SAMPLE_VALUE = os.environ.get("ANTIGRAVITY_MACOS150_SAMPLE")
 MACOS150_MODULE = "agy_hub_web_macos150"
 MACOS150_SAMPLE_REL = Path(MACOS150_MODULE) / "main.js"
+MACOS151_SAMPLE_VALUE = os.environ.get("ANTIGRAVITY_MACOS151_SAMPLE")
+MACOS151_MODULE = "agy_hub_web_151"
+MACOS151_SAMPLE_REL = Path(MACOS151_MODULE) / "main.js"
+HUB152_SAMPLE_VALUE = os.environ.get("ANTIGRAVITY_HUB_152_SAMPLE")
+HUB152_MODULE = "agy_hub_web_152"
+HUB152_SAMPLE_REL = Path(HUB152_MODULE) / "main.js"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RULES_ROOT = PROJECT_ROOT / "translations" / "rules"
 RULES_INDEX_PATH = RULES_ROOT / "index.json"
@@ -29,6 +35,9 @@ RULE_SAMPLE_RELS = {
     "agy_hub_web": Path("agy_hub_web/main.js"),
     # Optional HTTP source for the separately versioned macOS 1.5.0 frontend.
     MACOS150_MODULE: MACOS150_SAMPLE_REL,
+    # Optional HTTP source for the shared Windows/macOS 1.5.1 frontend.
+    MACOS151_MODULE: MACOS151_SAMPLE_REL,
+    HUB152_MODULE: HUB152_SAMPLE_REL,
 }
 CORE_BUNDLES = ("out_main", "jetski_main", "workbench")
 EXTENSION_TRANSLATIONS = Path("translations/extensions/google.google-antigravity.i18n.json")
@@ -58,7 +67,7 @@ RULE_SAMPLES = (
     {
         name: INSTALL_APP / rel
         for name, rel in RULE_SAMPLE_RELS.items()
-        if name != MACOS150_MODULE
+        if name not in {MACOS150_MODULE, MACOS151_MODULE, HUB152_MODULE}
     }
     if INSTALL_APP
     else {}
@@ -71,6 +80,20 @@ if INSTALL_APP and MACOS150_MODULE in RULE_INDEX_MODULES:
         macos150_sample = INSTALL_APP / MACOS150_SAMPLE_REL
         if macos150_sample.is_file():
             RULE_SAMPLES[MACOS150_MODULE] = macos150_sample
+if INSTALL_APP and MACOS151_MODULE in RULE_INDEX_MODULES:
+    if MACOS151_SAMPLE_VALUE:
+        RULE_SAMPLES[MACOS151_MODULE] = Path(MACOS151_SAMPLE_VALUE).resolve()
+    else:
+        macos151_sample = INSTALL_APP / MACOS151_SAMPLE_REL
+        if macos151_sample.is_file():
+            RULE_SAMPLES[MACOS151_MODULE] = macos151_sample
+if INSTALL_APP and HUB152_MODULE in RULE_INDEX_MODULES:
+    if HUB152_SAMPLE_VALUE:
+        RULE_SAMPLES[HUB152_MODULE] = Path(HUB152_SAMPLE_VALUE).resolve()
+    else:
+        hub152_sample = INSTALL_APP / HUB152_SAMPLE_REL
+        if hub152_sample.is_file():
+            RULE_SAMPLES[HUB152_MODULE] = hub152_sample
 
 
 def flatten_translation(document):
@@ -92,7 +115,7 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
 
     def test_index_reassembles_ordered_shards_without_legacy_aggregate(self):
         index = load_rule_index()
-        optional_modules = {MACOS150_MODULE}
+        optional_modules = {MACOS150_MODULE, MACOS151_MODULE, HUB152_MODULE}
         self.assertEqual(set(index) - optional_modules, set(RULE_SAMPLE_RELS) - optional_modules)
         self.assertLessEqual(set(index), set(RULE_SAMPLE_RELS))
         self.assertFalse((PROJECT_ROOT / "translations" / "patch_rules.json").exists())
@@ -339,7 +362,7 @@ for (const [relative, content] of Object.entries(result.files)) {
             ], module)
 
     def test_all_rules_are_unique_exact_sources_for_sample_line_endings(self):
-        optional_modules = {MACOS150_MODULE}
+        optional_modules = {MACOS150_MODULE, MACOS151_MODULE, HUB152_MODULE}
         self.assertEqual(
             set(self.rules) - optional_modules,
             set(RULE_SAMPLES) - optional_modules,

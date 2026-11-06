@@ -125,10 +125,10 @@ function runtimeConfig(options) {
         if ((options.admittedProfiles || []).includes(raw) && !admittedProfiles.has(raw) && !MANAGED_PROFILES.includes(raw)) refuse('profile-unadmitted', 'a caller-supplied profile cannot authorize a new managed runtime');
         const existing = profiles.find(p => p.id === raw?.id);
         if (existing) { if (JSON.stringify(existing) !== JSON.stringify(raw)) refuse('profile-conflict', 'trusted profile identity changed'); continue; }
-        validateAdmittedProfile(raw, binding); Object.freeze(raw.runtimeSha512); profiles.push(Object.freeze(raw));
+        validateAdmittedProfile(raw, binding); Object.freeze(raw.runtimeSha512); if (raw.transport) Object.freeze(raw.transport); profiles.push(Object.freeze(raw));
         if (previous?.profiles.includes(raw)) admittedProfiles.add(raw);
     }
-    return { schemaVersion: 1, root, binding, profiles, ...(binding.platform === 'win32' ? { officialManifestURL: officialManifestURL(binding) } : {}) };
+    return { schemaVersion: 1, root, binding, profiles, officialManifestURL: officialManifestURL(binding) };
 }
 function profileFor(binding, id, profiles = MANAGED_PROFILES) {
     const profile = profiles.find(p => p.id === id && p.platform === binding.platform && p.arch === binding.arch
@@ -141,15 +141,20 @@ function frontendFor(sourceSha256) {
 }
 function admittedID(profile) {
     const { id, ...identity } = profile;
-    return 'win32-x64-admitted-' + sha(json(identity));
+    return `${profile.platform}-${profile.arch}-admitted-` + sha(json(identity));
 }
 function validateAdmittedProfile(p, binding) {
-    if (!p || p.platform !== 'win32' || p.arch !== 'x64' || p.platform !== binding.platform || p.arch !== binding.arch || p.ideVersion !== binding.ideVersion || p.commit !== binding.commit
-        || p.executableName !== 'agy.exe' || typeof p.version !== 'string' || p.version.length > 128 || !VERSION.test(p.version)
-        || !ID.test(p.officialSha256) || !/^[a-f0-9]{128}$/.test(p.officialSha512 || '') || !/^[A-F0-9]{40}$/.test(p.signerThumbprint || '')
+    const mac = p?.platform === 'darwin' && p?.arch === 'arm64';
+    if (!p || !(mac || p.platform === 'win32' && p.arch === 'x64') || p.platform !== binding.platform || p.arch !== binding.arch || p.ideVersion !== binding.ideVersion || p.commit !== binding.commit
+        || p.executableName !== (mac ? 'agy' : 'agy.exe') || typeof p.version !== 'string' || p.version.length > 128 || !VERSION.test(p.version)
+        || !ID.test(p.officialSha256) || !/^[a-f0-9]{128}$/.test(p.officialSha512 || '') || (!mac && !/^[A-F0-9]{40}$/.test(p.signerThumbprint || ''))
         || !Array.isArray(p.runtimeSha512) || p.runtimeSha512.length < 1 || p.runtimeSha512.length > 2 || !p.runtimeSha512.includes(p.officialSha512)
         || new Set(p.runtimeSha512).size !== p.runtimeSha512.length || p.runtimeSha512.some(h => !/^[a-f0-9]{128}$/.test(h)) || !ID.test(p.sourceSha256)
-        || !Number.isInteger(p.maxRawBytes) || p.maxRawBytes < 1 || p.maxRawBytes > 512 * 1024 * 1024 || p.id !== admittedID(p)) refuse('profile-invalid', 'invalid admitted Windows profile');
+        || !Number.isInteger(p.maxRawBytes) || p.maxRawBytes < 1 || p.maxRawBytes > 512 * 1024 * 1024 || p.id !== admittedID(p)) refuse('profile-invalid', 'invalid admitted product profile');
+    if (mac && p.transport !== undefined && (p.transport.format !== 'tar.gz' || p.transport.entry !== 'antigravity'
+        || !ID.test(p.transport.sha256) || !/^[a-f0-9]{128}$/.test(p.transport.sha512 || '')
+        || !Number.isInteger(p.transport.maxArchiveBytes) || p.transport.maxArchiveBytes < 1 || p.transport.maxArchiveBytes > 128 * 1024 * 1024
+        || p.transport.maxRawBytes !== p.maxRawBytes)) refuse('profile-invalid', 'invalid admitted product transport');
     const original = p.frontendMode === 'original' && p.rulesModule === null && p.rulesSha256 === null && p.cacheSha256 === p.sourceSha256;
     const translated = p.frontendMode === 'translated' && FRONTEND_PROFILES.some(frontend => p.sourceSha256 === frontend.sourceSha256
         && p.rulesModule === frontend.rulesModule && p.rulesSha256 === frontend.rulesSha256 && p.cacheSha256 === frontend.cacheSha256);
@@ -641,20 +646,24 @@ function findOfficialSource(options) {
     const config = runtimeConfig(options);
     const shared = options.sharedPath || path.join(options.homeDir || os.homedir(), '.gemini', 'bin', config.binding.platform === 'win32' ? 'agy.exe' : 'agy');
     if (options.sourcePath) {
+        if (regular(options.sourcePath).size > 512 * 1024 * 1024) refuse('source-size', 'official raw exceeds its size limit');
         windows?.noReparsePaths([options.sourcePath]); const bytes = read(options.sourcePath), p = sourceProfile(bytes, config.binding, config.profiles, false);
         if (p) return { sourcePath: options.sourcePath, profileID: p.id, sourceProfile: p, migration: { source: 'official-import' } };
         if (config.binding.platform === 'win32') return admittedSource(options, bytes, readOfficialManifest(config.binding));
-        refuse('official-identity', 'imported agy is not a supported official original');
+        return macOfficialSource(options, bytes);
     }
     windows?.noReparsePaths([shared]);
     if (fs.existsSync(shared)) {
+        if (regular(shared).size > 512 * 1024 * 1024) refuse('source-size', 'official raw exceeds its size limit');
         const bytes = read(shared), p = sourceProfile(bytes, config.binding, config.profiles, false);
         if (p) return { sourcePath: shared, profileID: p.id, sourceProfile: p, migration: { source: 'official-import' } };
     }
     const legacyRoot = path.join(options.backupRoot, 'agy-title-' + sha(Buffer.from(config.binding.platform === 'win32' ? shared.toLowerCase() : shared)));
     const manifestPath = path.join(legacyRoot, 'manifest.json');
     if (!fs.existsSync(manifestPath)) {
-        if (config.binding.platform === 'win32' && fs.existsSync(shared)) return admittedSource({ ...options, sourcePath: shared }, read(shared), readOfficialManifest(config.binding));
+        if (fs.existsSync(shared)) return config.binding.platform === 'win32'
+            ? admittedSource({ ...options, sourcePath: shared }, read(shared), readOfficialManifest(config.binding))
+            : macOfficialSource({ ...options, sourcePath: shared }, read(shared));
         refuse('official-source-missing', 'no supported official agy original is available; use --managed-source with --update-managed');
     }
     const manifestBytes = read(manifestPath), manifest = readJSON(manifestPath);
@@ -705,6 +714,72 @@ function windowsProductAsset(manifest, binding) {
     if (url.protocol !== 'https:' || url.hostname !== 'storage.googleapis.com' || url.port || url.username || url.password || url.search || url.hash || !match
         || !(match[1] === manifest.version || match[1].startsWith(manifest.version + '-'))) refuse('official-asset-url', 'asset is outside the fixed official Windows product location');
     return { ...binary, url: url.href };
+}
+function macProductAsset(manifest, binding) {
+    if (binding.platform !== 'darwin' || binding.arch !== 'arm64' || typeof manifest?.version !== 'string' || manifest.version.length > 128 || !VERSION.test(manifest.version)
+        || manifest.platform !== undefined && manifest.platform !== 'darwin' || manifest.arch !== undefined && !['arm64', 'arm', 'aarch64'].includes(manifest.arch)) refuse('official-manifest', 'official product manifest has the wrong version or platform');
+    const binary = resolvePlatformBinary(manifest, binding.platform, binding.arch);
+    if (!binary || binary.platform !== undefined && binary.platform !== 'darwin' || binary.arch !== undefined && !['arm64', 'arm', 'aarch64'].includes(binary.arch)
+        || !['sha512', 'sha256'].some(key => binary[key] !== undefined) || ['sha512', 'sha256'].some(key => binary[key] !== undefined && !new RegExp(`^[a-f0-9]{${key === 'sha512' ? 128 : 64}}$`).test(binary[key]))) refuse('official-manifest', 'official product manifest has no valid archive identity');
+    let url; try { url = new URL(binary.url); } catch { refuse('official-asset-url', 'official asset URL is invalid'); }
+    const match = /^\/antigravity-public\/antigravity-cli\/([A-Za-z0-9._+-]+)\/darwin-arm\/cli_mac_arm64\.tar\.gz$/.exec(url.pathname);
+    if (url.protocol !== 'https:' || url.hostname !== 'storage.googleapis.com' || url.port || url.username || url.password || url.search || url.hash || !match
+        || !(match[1] === manifest.version || match[1].startsWith(manifest.version + '-'))) refuse('official-asset-url', 'asset is outside the fixed official macOS product location');
+    return { ...binary, url: url.href };
+}
+// Decode only the single product entry in memory; no archive pathname ever reaches
+// the filesystem. PAX/GNU extensions, links, duplicate entries and hidden trailers
+// are rejected rather than delegated to tar's path/metadata interpretation.
+function extractMacProduct(archivePath, binary) {
+    if (regular(archivePath).size > 128 * 1024 * 1024) refuse('transport-size', 'official archive exceeds its size limit');
+    const archive = read(archivePath);
+    const sha512 = sha(archive, 'sha512'), sha256 = sha(archive);
+    if (!matchesPinnedDigests(binary, { sha512, sha256 })) refuse('transport-identity', 'official archive differs from the product manifest');
+    let tar;
+    try { tar = zlib.gunzipSync(archive, { maxOutputLength: 512 * 1024 * 1024 + 10240 }); }
+    catch { refuse('transport-extract', 'official archive decompression failed or exceeded its output bound'); }
+    const header = tar.subarray(0, 512), text = (start, size) => header.toString('latin1', start, start + size);
+    const sizeField = text(124, 12), checksumField = text(148, 8);
+    if (header.length !== 512 || !/^0*[0-7]+\0? ?$/.test(sizeField) || !/^[0-7]+\0? *$/.test(checksumField)) refuse('transport-entry', 'official archive has invalid ordinary-file metadata');
+    const size = parseInt(sizeField, 8), end = 512 + Math.ceil(size / 512) * 512;
+    let checksum = 0; for (let index = 0; index < 512; index++) checksum += index >= 148 && index < 156 ? 32 : header[index];
+    if (text(0, 100) !== 'antigravity' + '\0'.repeat(89) || !['0', '\0'].includes(text(156, 1))
+        || header.subarray(157, 257).some(byte => byte !== 0) || header.subarray(345).some(byte => byte !== 0)
+        || !['ustar\0', 'ustar '].includes(text(257, 6)) || checksum !== parseInt(checksumField, 8)
+        || size < 1 || size > 512 * 1024 * 1024 || tar.length % 512 || end + 1024 > tar.length
+        || tar.subarray(512 + size).some(byte => byte !== 0)) refuse('transport-entry', 'official archive must contain only its unique bounded ordinary antigravity entry');
+    return { raw: Buffer.from(tar.subarray(512, 512 + size)), transport: Object.freeze({ format: 'tar.gz', entry: 'antigravity',
+        maxArchiveBytes: archive.length, maxRawBytes: size, sha512, sha256 }) };
+}
+function macOfficialSource(options, localSource) {
+    const config = runtimeConfig(options), manifest = readOfficialManifest(config.binding), binary = macProductAsset(manifest, config.binding);
+    const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-download-'))), sourcePath = path.join(directory, 'agy');
+    try {
+        const archive = options.transportSourcePath || path.join(directory, 'official.tar.gz');
+        if (!options.transportSourcePath) fetchOfficial(binary.url, archive, 128 * 1024 * 1024);
+        const { raw, transport } = extractMacProduct(archive, binary);
+        if (localSource && !raw.equals(localSource)) refuse('official-product-identity', 'local executable is not the raw product selected by the official archive');
+        durable(sourcePath, raw, 0o700); verifySignature(sourcePath, true);
+        if (localSource && !read(options.sourcePath).equals(localSource)) refuse('source-changed', 'official source changed during admission');
+        const known = sourceProfile(raw, config.binding, config.profiles, false);
+        let imported;
+        if (known) imported = { sourcePath, profileID: known.id, sourceProfile: known, migration: { source: 'official-download' } };
+        else {
+            const sourceJS = extractMainJS(raw); new vm.Script(sourceJS.toString('utf8'));
+            const frontend = frontendFor(sha(sourceJS)), sha512 = sha(raw, 'sha512');
+            const sourceProfile = Object.freeze({ id: 'darwin-arm64-pending-' + sha(raw), platform: 'darwin', arch: 'arm64',
+                ideVersion: config.binding.ideVersion, commit: config.binding.commit, version: manifest.version, executableName: 'agy',
+                officialSha512: sha512, officialSha256: sha(raw), maxRawBytes: raw.length, transport,
+                runtimeSha512: Object.freeze([sha512]), ...frontend, frontendMode: frontend.rulesModule ? 'translated' : 'original' });
+            const admissionToken = Object.freeze({}); admissions.set(admissionToken, { binding: JSON.stringify(config.binding), sourceProfile });
+            imported = { sourcePath, profileID: sourceProfile.id, sourceProfile, admissionToken,
+                migration: { source: 'official-product-manifest', manifestSha256: sha(json(manifest)), assetURL: binary.url } };
+        }
+        // Imports keep their caller-owned file; downloads keep the isolated raw
+        // until generation preparation completes and its owner calls cleanup.
+        if (localSource) { fs.rmSync(directory, { recursive: true }); return { ...imported, sourcePath: options.sourcePath }; }
+        return { ...imported, cleanup: () => fs.rmSync(directory, { recursive: true }) };
+    } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
 }
 function admittedSource(options, source, manifest) {
     const config = runtimeConfig(options), binary = windowsProductAsset(manifest, config.binding);
@@ -773,6 +848,12 @@ function extractSupportedTransport(archivePath, profile) {
 }
 function downloadSupportedOriginal(options) {
     const config = runtimeConfig(options);
+    if (config.binding.platform === 'darwin') {
+        if (!options.transportSourcePath) return macOfficialSource(options);
+        if (regular(options.transportSourcePath).size > 128 * 1024 * 1024) refuse('transport-size', 'official archive exceeds its size limit');
+        const digest = sha(read(options.transportSourcePath), 'sha512');
+        if (!MANAGED_PROFILES.some(p => p.platform === 'darwin' && p.arch === config.binding.arch && p.transport?.sha512 === digest)) return macOfficialSource(options);
+    }
     if (config.binding.platform === 'win32' && !options.transportSourcePath) {
         const manifest = readOfficialManifest(config.binding), asset = windowsProductAsset(manifest, config.binding);
         const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-download-'))), sourcePath = path.join(directory, 'agy.exe');

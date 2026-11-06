@@ -71,6 +71,57 @@ function frontendRevision(source, rules, cache) {
     return { sourceSha256: m.sha(source), rulesModule: 'agy_hub_web', rulesSha256: m.sha(Buffer.from(JSON.stringify(rules))), cacheSha256: m.sha(cache) };
 }
 
+function macArchive(raw, mutate) {
+    const header = Buffer.alloc(512);
+    header.write('antigravity'); header.write('0000755\0', 100); header.write('0000000\0', 108); header.write('0000000\0', 116);
+    header.write(raw.length.toString(8).padStart(11, '0') + '\0', 124); header.write('00000000000\0', 136);
+    header.fill(32, 148, 156); header.write('0', 156); header.write('ustar\0', 257); header.write('00', 263);
+    mutate?.(header);
+    let sum = 0; for (const byte of header) sum += byte;
+    header.write(sum.toString(8).padStart(6, '0') + '\0 ', 148);
+    return zlib.gzipSync(Buffer.concat([header, raw, Buffer.alloc((512 - raw.length % 512) % 512), Buffer.alloc(1024)]));
+}
+
+function macAdmissionFixture(t, sourceJS = Buffer.from('globalThis.macOriginal = "keep original";'), frontends) {
+    const options = fixture(t), sourcePath = path.join(options.directory, 'synthetic-product');
+    const state = { bytes: zip(sourceJS, { crc: true }), signatureCalls: 0, requests: [], signatureStatus: 0 };
+    state.archive = macArchive(state.bytes); fs.writeFileSync(sourcePath, state.bytes, { mode: 0o700 });
+    state.manifest = { version: '99.0.0', url: 'https://storage.googleapis.com/antigravity-public/antigravity-cli/99.0.0-fixture/darwin-arm/cli_mac_arm64.tar.gz', sha512: m.sha(state.archive, 'sha512') };
+    const fakeCP = { ...cp, execFileSync(binary, args, runOptions) {
+        if (binary === process.execPath && args[0] === '-e' && /^https:/.test(args[2])) {
+            state.requests.push({ url: args[2], script: args[1] });
+            if (args[2] === m.officialManifestURL(options.binding)) return Buffer.from(JSON.stringify(state.manifest));
+            assert.equal(args[2], state.manifest.url); fs.writeFileSync(args[3], state.archive, { flag: 'wx' }); return Buffer.alloc(0);
+        }
+        return cp.execFileSync(binary, args, runOptions);
+    }, spawnSync(binary, args, runOptions) {
+        if (binary === '/usr/bin/codesign') {
+            state.signatureCalls++; state.signatureArgs = args;
+            state.onSignature?.();
+            return { status: state.signatureStatus, stdout: '', stderr: '' };
+        }
+        return cp.spawnSync(binary, args, runOptions);
+    } };
+    const Module = require('node:module'), filename = path.resolve(__dirname, '../managed_agy.js'), isolated = new Module(filename, module);
+    isolated.paths = module.paths; const normalRequire = Module.createRequire(filename);
+    isolated.require = name => name === 'node:child_process' ? fakeCP : name === './managed_agy_profiles' && frontends
+        ? { ...normalRequire(name), FRONTEND_PROFILES: frontends } : normalRequire(name);
+    isolated._compile(fs.readFileSync(filename, 'utf8'), filename);
+    return { options: { ...options, sourcePath }, sourceJS, state, manager: isolated.exports };
+}
+
+function officialMacSample(sourcePath) {
+    const source = fs.readFileSync(sourcePath), officialSha512 = m.sha(source, 'sha512'), officialSha256 = m.sha(source);
+    const profile = m.MANAGED_PROFILES.find(p => p.platform === 'darwin' && p.arch === 'arm64'
+        && p.officialSha512 === officialSha512 && p.officialSha256 === officialSha256);
+    assert.ok(profile, 'the explicit macOS sample must match a source-maintained official raw profile');
+    const frontend = m.FRONTEND_PROFILES.find(p => p.sourceSha256 === profile.sourceSha256);
+    assert.ok(frontend, 'the official raw profile must resolve to a source-maintained frontend');
+    const rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules[frontend.rulesModule];
+    assert.ok(rules, `rules for ${frontend.rulesModule} must be loaded`);
+    return { profile, frontend, rules, source };
+}
+
 test('managed CLI modes are exclusive and generation/source arguments are bounded', () => {
     assert.deepEqual(parseArgs(['--update-managed', '--managed-source', '/private/tmp/agy']), { command: 'update-managed', installDir: null, stopRunning: false, managedSource: path.resolve('/private/tmp/agy') });
     const id = 'a'.repeat(64);
@@ -537,8 +588,7 @@ test('explicit pinned official archive extracts to the existing raw identity and
 test('explicit official sample prepares an immutable signed generation and ignores later shared updates', t => {
     const sourcePath = process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE;
     if (!sourcePath || process.platform !== 'darwin' || process.arch !== 'arm64') { t.skip('set ANTIGRAVITY_MANAGED_AGY_SOURCE to verify a signed macOS arm64 official sample'); return; }
-    const options = fixture(t), sourceBefore = m.sha(fs.readFileSync(sourcePath), 'sha512');
-    const rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_macos150;
+    const options = fixture(t), sample = officialMacSample(sourcePath), sourceBefore = m.sha(sample.source, 'sha512');
     const originalLstat = fs.lstatSync;
     let prepared;
     try {
@@ -548,9 +598,13 @@ test('explicit official sample prepares an immutable signed generation and ignor
             const stat = originalLstat(file, ...args);
             return file === sourcePath ? Object.assign(Object.create(Object.getPrototypeOf(stat)), stat, { uid: 0, mode: stat.mode & ~0o222 }) : stat;
         };
-        prepared = m.prepareGeneration({ ...options, sourcePath, rules, compileHubSource: require('../hub_loader').compileHubSource });
+        prepared = m.prepareGeneration({ ...options, sourcePath, rules: sample.rules, compileHubSource: require('../hub_loader').compileHubSource });
     } finally { fs.lstatSync = originalLstat; }
     assert.equal(prepared.manifest.title.status, 'applied');
+    assert.equal(prepared.manifest.version, sample.profile.version);
+    assert.equal(prepared.manifest.frontendMode, 'translated');
+    assert.equal(prepared.manifest.sourceSha256, sample.frontend.sourceSha256);
+    assert.equal(prepared.manifest.cacheSha256, sample.frontend.cacheSha256);
     const transaction = m.beginTransaction({ ...options, files: [], generationID: prepared.generationID });
     fs.chmodSync(prepared.path, 0o600);
     assert.throws(() => m.activateTransaction(transaction), error => error.code === 'managed-file-permissions');
@@ -576,16 +630,16 @@ test('explicit official sample prepares an immutable signed generation and ignor
 test('only an optional title failure can degrade to an independently verified official runtime', t => {
     const sourcePath = process.env.ANTIGRAVITY_MANAGED_AGY_SOURCE;
     if (!sourcePath || process.platform !== 'darwin' || process.arch !== 'arm64') { t.skip('explicit signed official sample required'); return; }
-    const options = fixture(t), rules = require('../rules_loader').loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_macos150;
+    const options = fixture(t), sample = officialMacSample(sourcePath);
     const originalSpawn = cp.spawnSync;
     let prepared;
     try {
         cp.spawnSync = (command, args, other) => command === '/usr/bin/codesign' && args.includes('--force') ? { status: 1 } : originalSpawn(command, args, other);
-        prepared = m.prepareGeneration({ ...options, sourcePath, rules, compileHubSource: require('../hub_loader').compileHubSource });
+        prepared = m.prepareGeneration({ ...options, sourcePath, rules: sample.rules, compileHubSource: require('../hub_loader').compileHubSource });
     } finally { cp.spawnSync = originalSpawn; }
     assert.equal(prepared.manifest.title.status, 'not_applied'); assert.equal(prepared.manifest.title.reason, 'title-signing');
-    assert.equal(prepared.manifest.runtimeSha512, m.MANAGED_PROFILES[0].officialSha512);
-    assert.equal(prepared.manifest.cacheSha256, m.FRONTEND_PROFILES.find(p => p.sourceSha256 === m.MANAGED_PROFILES[0].sourceSha256).cacheSha256);
+    assert.equal(prepared.manifest.runtimeSha512, sample.profile.officialSha512);
+    assert.equal(prepared.manifest.cacheSha256, sample.frontend.cacheSha256);
     assert.throws(() => m.prepareGeneration({ ...options, sourcePath, rules: [], compileHubSource: require('../hub_loader').compileHubSource }), /rules differ/);
 });
 
@@ -691,14 +745,26 @@ function bundledElectronCLIProbe() {
             assert.equal(clones.length, 1); assert.ok(clones.every(dir => !fs.existsSync(dir)), 'signed installation clone must be physically removed');
             const configured = fs.readFileSync(argvPath, 'utf8'); assert.equal(configured[0], '\uFEFF'); assert.equal(parser.parse(configured.slice(1)).locale, 'zh-cn');
             assert.equal(parser.parse(configured.slice(1)).other, true); assert.match(configured, /preserve this comment/); assert.match(configured, /900719925474099312345/);
+            const manager = require(process.env.AG_MANAGED_TEST_REPO + '/managed_agy');
+            const managedOptions = { ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } };
+            const managedRoot = manager.managedRoot(managedOptions), pointerPath = path.join(managedRoot, 'active.json');
+            const activeBefore = fs.readFileSync(pointerPath), selected = manager.inspectManaged(managedOptions).active;
+            const sourceSha512 = manager.sha(fs.readFileSync(options.managedSource), 'sha512');
+            const sourceProfile = manager.MANAGED_PROFILES.find(profile => profile.platform === 'darwin' && profile.arch === 'arm64' && profile.officialSha512 === sourceSha512);
+            assert.ok(sourceProfile, 'the explicit official sample must match the admitted raw profile');
+            assert.equal(selected.manifest.version, sourceProfile.version); assert.equal(selected.manifest.frontendMode, 'translated');
+            const shared = path.join(options.homeDir, '.gemini', 'bin', 'agy'), sharedBytes = Buffer.from('unselected shared-slot update');
+            fs.mkdirSync(path.dirname(shared), { recursive: true }); fs.writeFileSync(shared, sharedBytes);
             const second = cli.runInstallation('install', options); assert.equal(second.ok, true, second.reason); assert.equal(second.changed, false);
+            assert.deepEqual(fs.readFileSync(pointerPath), activeBefore, 'default install must not follow a different shared agy');
+            assert.deepEqual(fs.readFileSync(shared), sharedBytes, 'default install leaves the shared agy untouched');
             assert.equal(clones.length, 1, 'idempotent install must avoid another full clone');
             const reverted = cli.runInstallation('revert', options); assert.equal(reverted.ok, true, reverted.reason);
             assert.equal(cli.applicationAttributes(userTarget)[''][userAttribute], userBytes, 'actual revert must preserve user metadata');
             assert.equal(clones.length, 2); assert.ok(clones.every(dir => !fs.existsSync(dir)), 'revert clone must also be physically removed');
             assert.deepEqual(cli.applicationInventory(app), baseline, 'all physical app files must restore exactly');
             require(process.env.AG_MANAGED_TEST_REPO + '/scripts/resign_macos_app').verifyMacApp(app);
-            const manager = require(process.env.AG_MANAGED_TEST_REPO + '/managed_agy'), original = fs.readFileSync(userTarget);
+            const original = fs.readFileSync(userTarget);
             const quarantine = Buffer.from('0083;temporary-fixture').toString('hex');
             cp.execFileSync('/usr/bin/xattr', ['-wx', 'com.apple.quarantine', quarantine, userTarget]);
             const transactionOptions = { ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } };
@@ -876,12 +942,16 @@ function pinnedArchiveCLIProbe() {
         const options = { installDir, packageDir: process.env.AG_MANAGED_TEST_REPO, homeDir: path.join(directory, 'home'), backupRoot: path.join(directory, 'backups'),
             languagePacksPath: path.join(directory, 'missing-languagepacks.json'), localeDirs: [],
             transportSourcePath: process.env.ANTIGRAVITY_MANAGED_TRANSPORT_SOURCE, isProcessRunning: () => false };
+        const archiveSha512 = manager.sha(fs.readFileSync(options.transportSourcePath), 'sha512');
+        const selectedProfile = manager.MANAGED_PROFILES.find(profile => profile.platform === 'darwin' && profile.arch === 'arm64'
+            && profile.transport?.sha512 === archiveSha512);
+        assert.ok(selectedProfile, 'the explicit official transport must resolve to a source-maintained raw profile');
         const installed = cli.runInstallation('update-managed', options); assert.equal(installed.ok, true, installed.reason);
         const root = manager.managedRoot({ ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } });
         const pointerPath = path.join(root, 'active.json'), activeBefore = fs.readFileSync(pointerPath), scriptBefore = fs.readFileSync(path.join(installDir, 'out/main.js'));
         const selected = manager.inspectManaged({ ...options, binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd' } }).active;
-        assert.equal(selected.manifest.originalSha512, manager.MANAGED_PROFILES[0].officialSha512);
-        assert.equal(selected.manifest.cacheSha256, manager.FRONTEND_PROFILES.find(p => p.sourceSha256 === manager.MANAGED_PROFILES[0].sourceSha256).cacheSha256);
+        assert.equal(selected.manifest.originalSha512, selectedProfile.officialSha512);
+        assert.equal(selected.manifest.cacheSha256, selectedProfile.cacheSha256);
         const second = cli.runInstallation('update-managed', options); assert.equal(second.ok, true, second.reason); assert.equal(second.changed, false);
         const unknown = path.join(directory, 'unknown.tar.gz'); fs.writeFileSync(unknown, 'unrecognized transport');
         const rejected = cli.runInstallation('update-managed', { ...options, transportSourcePath: unknown });
@@ -912,6 +982,147 @@ test('dynamic admission fixture binds the official product before accepting Goog
     f.state.signature.publisher = 'Google LLC'; f.state.signature.status = 'HashMismatch';
     assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'signature-invalid');
     assert.equal(fs.existsSync(f.options.root), false);
+});
+
+test('macOS admission binds local raw to the official archive before native publisher verification', posixOnly, t => {
+    const f = macAdmissionFixture(t), wrong = Buffer.from(f.state.bytes); wrong[0] ^= 1; fs.writeFileSync(f.options.sourcePath, wrong);
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'official-product-identity');
+    assert.equal(f.state.signatureCalls, 0, 'an unrelated Google-signed raw cannot acquire product identity');
+    assert.deepEqual(f.state.requests.map(r => r.url), [m.officialManifestURL(f.options.binding), f.state.manifest.url]);
+    assert.match(f.state.requests[0].script, /redirect:'error'/);
+    fs.writeFileSync(f.options.sourcePath, f.state.bytes); f.state.signatureStatus = 1;
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'signature-invalid');
+    assert.ok(f.state.signatureArgs.includes('-R')); assert.match(f.state.signatureArgs.join(' '), /Google LLC/);
+    f.state.signatureStatus = 0; f.state.onSignature = () => fs.writeFileSync(f.options.sourcePath, wrong);
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'source-changed');
+    assert.equal(fs.existsSync(f.options.root), false);
+});
+
+test('macOS official product provenance rejects wrong hosts, versions, platforms and archive digests', posixOnly, t => {
+    const f = macAdmissionFixture(t), url = f.state.manifest.url;
+    for (const bad of [url.replace('https:', 'http:'), url.replace('storage.googleapis.com', 'mirror.example'), url.replace('antigravity-public', 'other-bucket'),
+        url.replace('darwin-arm', 'windows-x64'), url.replace('99.0.0-fixture', '1.0.0-wrong'), url + '?other=1', url + '#fragment', url.replace('https://', 'https://user@')]) {
+        f.state.manifest.url = bad;
+        assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'official-asset-url', bad);
+    }
+    f.state.manifest.url = url;
+    for (const fields of [{ platform: 'win32' }, { arch: 'x64' }, { version: 'invalid' }, { sha512: '' }]) {
+        const before = { ...f.state.manifest }; Object.assign(f.state.manifest, fields);
+        assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'official-manifest'); f.state.manifest = before;
+    }
+    f.state.manifest.sha256 = m.sha(f.state.bytes);
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'transport-identity', 'raw digest cannot stand in for archive digest');
+    assert.equal(f.state.signatureCalls, 0); assert.equal(fs.existsSync(f.options.root), false);
+});
+
+test('macOS admission rejects oversized raw and archive inputs before buffering them', posixOnly, t => {
+    const f = macAdmissionFixture(t), archive = path.join(f.options.directory, 'oversized.tar.gz'); fs.writeFileSync(archive, f.state.archive);
+    const originalLstat = fs.lstatSync;
+    try {
+        fs.lstatSync = (target, ...args) => {
+            const stat = originalLstat(target, ...args);
+            return [f.options.sourcePath, archive].includes(target) ? Object.assign(Object.create(stat), { size: 513 * 1024 * 1024 }) : stat;
+        };
+        assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'source-size');
+        assert.throws(() => f.manager.downloadSupportedOriginal({ ...f.options, transportSourcePath: archive }), error => error.code === 'transport-size');
+    } finally { fs.lstatSync = originalLstat; }
+    assert.equal(f.state.requests.length, 0); assert.equal(f.state.signatureCalls, 0);
+});
+
+test('macOS bounded archive decoder rejects links, traversals, duplicate entries, extensions and corrupt gzip', posixOnly, t => {
+    const f = macAdmissionFixture(t), raw = f.state.bytes;
+    const bad = [macArchive(raw, h => h.write('l', 156)), macArchive(raw, h => h.write('1', 156)), macArchive(raw, h => h.write('x', 156)),
+        macArchive(raw, h => { h.fill(0, 0, 100); h.write('../antigravity'); }), macArchive(raw, h => { h[0] |= 0x80; }), macArchive(raw, h => h.write('nested/', 345)),
+        macArchive(raw, h => h.write('target', 157)), macArchive(raw, h => h.write('77777777777\0', 124)),
+        zlib.gzipSync(Buffer.concat([zlib.gunzipSync(macArchive(raw)).subarray(0, -1024), zlib.gunzipSync(macArchive(raw))])),
+        Buffer.from('invalid gzip')];
+    for (const archive of bad) {
+        f.state.archive = archive; f.state.manifest.sha512 = m.sha(archive, 'sha512');
+        assert.throws(() => f.manager.findOfficialSource(f.options), error => ['transport-entry', 'transport-extract'].includes(error.code));
+    }
+    f.state.archive = macArchive(raw); f.state.archive[f.state.archive.length - 1] ^= 1;
+    f.state.manifest.sha512 = m.sha(f.state.archive, 'sha512');
+    assert.throws(() => f.manager.findOfficialSource(f.options), error => error.code === 'transport-extract');
+    assert.equal(f.state.signatureCalls, 0); assert.equal(fs.existsSync(f.options.root), false);
+});
+
+test('macOS dynamic tuples keep unknown frontend original and remain offline selectable without trusting manifests', posixOnly, t => {
+    const f = macAdmissionFixture(t), imported = f.manager.findOfficialSource(f.options);
+    assert.equal(imported.sourceProfile.frontendMode, 'original'); assert.equal(imported.sourceProfile.rulesModule, null);
+    assert.equal(imported.sourceProfile.runtimeSha512.includes(imported.sourceProfile.transport.sha512), false);
+    assert.throws(() => f.manager.runtimeConfig({ ...f.options, admittedProfiles: [imported.sourceProfile] }), error => error.code === 'profile-unadmitted');
+    assert.throws(() => f.manager.prepareGeneration({ ...f.options, ...imported, admissionToken: {}, rules: [], title: false }), error => error.code === 'source-unadmitted');
+    assert.throws(() => f.manager.prepareGeneration({ ...f.options, ...imported, rules: [['"keep original"', '"中文"']], title: false }), error => error.code === 'rules-identity');
+    const selected = f.manager.prepareGeneration({ ...f.options, ...imported, rules: [], title: false, compileHubSource() { throw Error('unknown frontend cannot translate'); } });
+    assert.match(selected.profile.id, /^darwin-arm64-admitted-/); assert.deepEqual(fs.readFileSync(selected.cachePath), f.sourceJS);
+    const trustedConfig = JSON.parse(JSON.stringify(f.manager.runtimeConfig({ ...f.options, admittedProfiles: [selected.profile] })));
+    assert.equal(trustedConfig.officialManifestURL, m.officialManifestURL(f.options.binding));
+    const requests = f.state.requests.length;
+    assert.equal(f.manager.findOfficialSource({ ...f.options, trustedConfig }).profileID, selected.profile.id);
+    assert.equal(f.state.requests.length, requests, 'trusted raw continues to work offline');
+    const common = { ...f.options, trustedConfig }, tx = f.manager.beginTransaction({ ...common, files: [], generationID: selected.generationID });
+    f.manager.activateTransaction(tx); f.manager.finishTransaction(tx);
+    const pointer = fs.readFileSync(path.join(f.options.root, 'active.json'));
+    fs.writeFileSync(selected.cachePath, 'forged cache');
+    assert.throws(() => f.manager.inspectManaged(common), error => error.code === 'generation-content');
+    fs.writeFileSync(selected.cachePath, f.sourceJS);
+    const manifestPath = path.join(path.dirname(selected.path), 'manifest.json');
+    fs.writeFileSync(manifestPath, JSON.stringify({ ...selected.manifest, runtimeSha512: selected.profile.transport.sha512 }));
+    assert.throws(() => f.manager.inspectManaged(common), error => error.code === 'generation-mismatch');
+    assert.deepEqual(fs.readFileSync(path.join(f.options.root, 'active.json')), pointer);
+});
+
+test('macOS dynamic download reuses a known exact frontend and rejects invalid source or translation candidates', posixOnly, t => {
+    const source = Buffer.from('globalThis.label="Original display";'), rules = [['"Original display"', '"中文"']], cache = Buffer.from('globalThis.label="中文";');
+    const f = macAdmissionFixture(t, source, [frontendRevision(source, rules, cache)]);
+    const imported = f.manager.downloadSupportedOriginal(f.options); t.after(imported.cleanup);
+    assert.equal(imported.sourceProfile.frontendMode, 'translated');
+    assert.throws(() => f.manager.prepareGeneration({ ...f.options, ...imported, rules, title: false, compileHubSource: () => Buffer.from('wrong') }), error => error.code === 'cache-identity');
+    const selected = f.manager.prepareGeneration({ ...f.options, ...imported, rules, title: false, compileHubSource: require('../hub_loader').compileHubSource });
+    assert.deepEqual(fs.readFileSync(selected.cachePath), cache);
+    assert.equal(fs.existsSync(path.join(f.options.root, 'active.json')), false, 'preparation cannot select active');
+    for (const bytes of [zip(Buffer.from('function incomplete('), { crc: true }), zip(Buffer.from('globalThis.valid=true;'))]) {
+        f.state.archive = macArchive(bytes); f.state.manifest.sha512 = m.sha(f.state.archive, 'sha512');
+        assert.throws(() => f.manager.downloadSupportedOriginal(f.options), error => error instanceof SyntaxError || error.code === 'zip-crc');
+    }
+});
+
+test('macOS CLI restores admitted tuples only from matching embedded code and current core backup hashes', posixOnly, t => {
+    const f = macAdmissionFixture(t), imported = f.manager.findOfficialSource(f.options);
+    const selected = f.manager.prepareGeneration({ ...f.options, ...imported, rules: [], title: false });
+    const config = f.manager.runtimeConfig({ ...f.options, admittedProfiles: [selected.profile] });
+    const cli = require('../patch_cli'), core = require('../patch_core');
+    const options = { ...f.options, backupRoot: path.join(f.options.directory, 'backups') };
+    const main = path.join(options.installDir, 'out/main.js'), extension = path.join(options.installDir, 'extensions/agy/vscode/extension.js');
+    const source = core.PATCH_MARKER + '\nconst zhManagedConfig = ' + JSON.stringify(config) + ';\n';
+    for (const target of [main, extension]) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, source, { mode: 0o600 }); }
+    const manifestPath = path.join(options.backupRoot, `${core.TARGET_IDE_VERSION}-${core.TARGET_COMMIT}`, 'manifest.json');
+    fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
+    const manifest = { schemaVersion: 1, ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT, patchVersion: core.PATCH_VERSION,
+        files: Object.fromEntries([['out/main.js', main], ['extensions/agy/vscode/extension.js', extension]].map(([relative, target]) => [relative,
+            { target, backup: `files/${relative}`, patchedSha256: m.sha(Buffer.from(source)) }])) };
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest), { mode: 0o600 });
+    const inspection = { installDir: options.installDir, patched: true, partiallyPatched: false };
+    const trustedConfig = cli.readInstalledManagedConfig(options, inspection);
+    assert.deepEqual(trustedConfig, JSON.parse(JSON.stringify(config)));
+    assert.equal(f.manager.verifyGeneration({ ...options, trustedConfig, generationID: selected.generationID }).profile.id, selected.profile.id);
+    fs.appendFileSync(main, '// foreign change');
+    assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /integrity/);
+    fs.writeFileSync(main, source); fs.writeFileSync(extension, source.replace(selected.profile.id, 'forged-profile'));
+    assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /disagree/);
+    fs.writeFileSync(extension, source); fs.writeFileSync(main, source + 'const zhManagedConfig = {};\n');
+    assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /ambiguous/);
+    fs.writeFileSync(main, source);
+    const originalRead = fs.readFileSync, counts = new Map(), forged = Buffer.from(source.replace(selected.profile.id, 'forged-profile'));
+    try {
+        fs.readFileSync = (target, ...args) => {
+            if ([main, extension].includes(target) && !counts.has(target)) { counts.set(target, 1); return forged; }
+            return originalRead(target, ...args);
+        };
+        assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /integrity/, 'a read/hash race cannot lend trusted hashes to different parsed bytes');
+    } finally { fs.readFileSync = originalRead; }
+    fs.writeFileSync(main, source); manifest.commit = 'foreign'; fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+    assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /binding/);
 });
 
 test('dynamic admission fixture rejects mirror URLs, wrong storage products, wrong platform and contradictory digests', windowsOnly, t => {

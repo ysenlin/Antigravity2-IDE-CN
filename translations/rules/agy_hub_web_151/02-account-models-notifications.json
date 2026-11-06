@@ -1,0 +1,138 @@
+[
+    [
+        "(!1)}}}finally{n()}};return B.createElement(HO,{title:\"Remote Agents Data\"},B.createElement(FO,null,B.createElement(GO,{label:\"Delete All Remote Agents Data\",description:\"Permanently delete your remote conversations, projects, scheduled tasks, connected plugins and settings. Data in the desktop app and your Google account are not affected.\",\nrightElement:B.createElement(ry,{variant:\"destructive\"",
+        "(!1)}}}finally{n()}};return B.createElement(HO,{title:\"远程智能体数据\"},B.createElement(FO,null,B.createElement(GO,{label:\"删除所有远程智能体数据\",description:\"永久删除您的远程会话、项目、定时任务、已连接插件和设置。桌面应用和 Google 账户中的数据不受影响。\",\nrightElement:B.createElement(ry,{variant:\"destructive\""
+    ],
+    [
+        "\"data-testid\":\"delete-all-user-data-button\",onClick:()=>{d(!0)}},\"Delete All Data\")})),B.createElement(xy,{isOpen:c,onClose:l,dismissOnOutsideInteraction:!f,title:\"Delete All Remote Agents Data?\"},B.createElement(\"div\",null,B.createElement(\"p\",{className",
+        "\"data-testid\":\"delete-all-user-data-button\",onClick:()=>{d(!0)}},\"删除所有数据\")})),B.createElement(xy,{isOpen:c,onClose:l,dismissOnOutsideInteraction:!f,title:\"删除所有远程智能体数据？\"},B.createElement(\"div\",null,B.createElement(\"p\",{className"
+    ],
+    [
+        "\"text-foreground opacity-80 text-sm leading-relaxed mb-3\"},\"This permanently deletes all of your Remote Agents conversations, projects, scheduled tasks, connected plugins and settings, and stops any running remote agents. It can't be undone. Data in the desktop app and your Google account are not affected, and you can keep using Remote Agents afterwards.\"),\nh&&B.createElement(\"p\",{role:\"alert\",className:\"text-error text-sm mb-3\"},\"Couldn't delete your data. Try again.\"),B.createElement(\"div\",{className:\"flex justify-end gap-3\"",
+        "\"text-foreground opacity-80 text-sm leading-relaxed mb-3\"},\"这将永久删除您的所有远程智能体会话、项目、定时任务、已连接插件和设置，并停止所有正在运行的远程智能体。此操作无法撤销。桌面应用和 Google 账户中的数据不受影响，之后您仍可继续使用远程智能体。\"),\nh&&B.createElement(\"p\",{role:\"alert\",className:\"text-error text-sm mb-3\"},\"无法删除您的数据，请重试。\"),B.createElement(\"div\",{className:\"flex justify-end gap-3\""
+    ],
+    [
+        ",{size:\"md\",variant:\"secondary\",disabled:f,onClick:l},\"Cancel\"),B.createElement(ry,{size:\"md\",variant:\"destructive\",",
+        ",{size:\"md\",variant:\"secondary\",disabled:f,onClick:l},\"取消\"),B.createElement(ry,{size:\"md\",variant:\"destructive\","
+    ],
+    [
+        "\"flex flex-row items-center gap-2\",onClick:()=>{m()}},\"Delete All Data\",f&&B.createElement(Ft,{size:16}))))))}\nvar wAb=()=>{var",
+        "\"flex flex-row items-center gap-2\",onClick:()=>{m()}},\"删除所有数据\",f&&B.createElement(Ft,{size:16}))))))}\nvar wAb=()=>{var"
+    ],
+    [
+        "B.createElement(DO,{title:\"Account\",description:\"Manage your plan, credentials, and general preferences.\"},N&&B.createElement(HO,{title:\"General\"},B.createElement(FO,\nnull,M&&B.createElement(dAb,{label:\"Enable Telemetry\",description:`When toggled on, ${b.product.nameShort} collects usage data to help Google enhance performance and features.`,userSettings:k,disabled:g}),L&&B.createElement(eAb,{label:\"Marketing Emails\",description:`Receive product updates, tips, and promotions from Google ${b.product.nameShort} via email.`,userSettings:k}))),",
+        "B.createElement(DO,{title:\"账户\",description:\"管理您的套餐、凭据和常规偏好。\"},N&&B.createElement(HO,{title:\"通用\"},B.createElement(FO,\nnull,M&&B.createElement(dAb,{label:\"启用遥测\",description:`启用后，${b.product.nameShort} 会收集使用数据，帮助 Google 改进性能和功能。`,userSettings:k,disabled:g}),L&&B.createElement(eAb,{label:\"营销邮件\",description:`通过电子邮件接收 Google ${b.product.nameShort} 的产品更新、提示和推广信息。`,userSettings:k}))),"
+    ],
+    [
+        "\"antigravity.section.authChange\"))&&B.createElement(HO,{title:\"Account\"},B.createElement(FO,\nnull,O&&B.createElement(GO,{label",
+        "\"antigravity.section.authChange\"))&&B.createElement(HO,{title:\"账户\"},B.createElement(FO,null,O&&B.createElement(GO,{label"
+    ],
+    [
+        "F?`Your Plan: ${F}`:\"Your Plan\",D&&\" (ADC)\"),description:d?\"Authenticated via Enterprise Gateway\":",
+        "F?`您的套餐：${F}`:\"您的套餐\",D&&\" (ADC)\"),description:d?\"已通过企业网关认证\":"
+    ],
+    [
+        "createElement(\"span\",{className:\"text-foreground\"},\"Project ID: \",h),G&&B.createElement(B.Fragment,null,B.createElement",
+        "createElement(\"span\",{className:\"text-foreground\"},\"项目 ID：\",h),G&&B.createElement(B.Fragment,null,B.createElement"
+    ],
+    [
+        "ry,{variant:\"secondary\",size:\"sm\",onClick:()=>{z(!0)}},\"Manage\"):c?.userTier?.upgradeSubscriptionUri?\nB.createElement(",
+        "ry,{variant:\"secondary\",size:\"sm\",onClick:()=>{z(!0)}},\"管理\"):c?.userTier?.upgradeSubscriptionUri?B.createElement("
+    ],
+    [
+        "rimary-foreground hover:bg-primary/90\"},c.userTier?.upgradeButtonText||\"Upgrade\"):void 0}),H&&B.createElement(GO,{label:\"Google One Referral\",description:\"Share your referral link with friends\",rightElement:B.createElement(ry,{variant:\"secondary\",\nsize:\"sm\",\"data-testid\":\"g1-referral-invite-button\",onClick:()=>{u(H)}},\"Invite a Friend\")}),",
+        "rimary-foreground hover:bg-primary/90\"},c.userTier?.upgradeButtonText||\"升级\"):void 0}),H&&B.createElement(GO,{label:\"Google One 推荐\",description:\"与好友分享您的推荐链接\",rightElement:B.createElement(ry,{variant:\"secondary\",\nsize:\"sm\",\"data-testid\":\"g1-referral-invite-button\",onClick:()=>{u(H)}},\"邀请好友\")}),"
+    ],
+    [
+        "{className:\"text-sm font-medium\"},f===\"projectPicker\"?\"Project Required\":\"License Required\"),description:f===\"projectPicker\"?\"A Google Cloud project is required to use Antigravity.\":\"A license or project selection is required to use Antigravity.\",rightElement:B.createElement(ry,{variant:\"primary\"",
+        "{className:\"text-sm font-medium\"},f===\"projectPicker\"?\"需要项目\":\"需要许可证\"),description:f===\"projectPicker\"?\"使用 Antigravity 需要 Google Cloud 项目。\":\"使用 Antigravity 需要选择许可证或项目。\",rightElement:B.createElement(ry,{variant:\"primary\""
+    ],
+    [
+        ",size:\"sm\",onClick:()=>{z(!0)}},f===\"projectPicker\"?\"Select Project\":\n\"Manage License\")}),l.settings.isVisible(\"antigravity.section.authChange\")&&(d?B.createElement(GO,{label:\"Email\",description:\"Managed by Enterprise Gateway\"}):K?B.createElement(GO,{label:\"Email\",description:c?.email,rightElement:B.createElement(\"span\"",
+        ",size:\"sm\",onClick:()=>{z(!0)}},f===\"projectPicker\"?\"选择项目\":\"管理许可证\")}),l.settings.isVisible(\"antigravity.section.authChange\")&&(d?B.createElement(GO,{label:\"电子邮箱\",description:\"由企业网关管理\"}):\nK?B.createElement(GO,{label:\"电子邮箱\",description:c?.email,rightElement:B.createElement(\"span\""
+    ],
+    [
+        "await P(a.logout()))}finally{R(),C(!1)}}finally{P()}}},A?\"Signing Out...\":\"Sign Out\"),B.createElement(py,\n{id:v,content:n}))}):B.createElement(GO,{label:\"Not Signed In\",description:t?`Sign in from the ${LO} panel.`:`Sign in to use ${LO}!`,rightElement:t?B.createElement(ry,{variant:\"primary\",size:\"sm\",onClick:()=>{p();t()}},\"Open \"",
+        "await P(a.logout()))}finally{R(),C(!1)}}finally{P()}}},A?\"正在退出登录…\":\"退出登录\"),B.createElement(py,{id:v,content:n}))}):B.createElement(GO,{label:\"未登录\",description:t?`请从 ${LO} 面板登录。`:`登录以使用 ${LO}！`,rightElement:t?\nB.createElement(ry,{variant:\"primary\",size:\"sm\",onClick:()=>{p();t()}},\"Open \""
+    ],
+    [
+        "\"primary\",size:\"sm\",onClick:()=>{p();a.showLoginFlow()}},\"Sign In\")})))),m&&q&&B.createElement(vAb,{deleteAllUserData:m}",
+        "\"primary\",size:\"sm\",onClick:()=>{p();a.showLoginFlow()}},\"登录\")})))),m&&q&&B.createElement(vAb,{deleteAllUserData:m}"
+    ],
+    [
+        "className:\"text-xs text-muted-foreground mt-auto pt-4\"},\n\"By using this app, you agree to its\",\" \",B.createElement(\"a\",{href:g?\"https://cloud.google.com/terms\"",
+        "className:\"text-xs text-muted-foreground mt-auto pt-4\"},\"使用此应用即表示您同意其\",\" \",B.createElement(\"a\",{href:g?\"https://cloud.google.com/terms\""
+    ],
+    [
+        "\"https://antigravity.google/terms\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"Terms of Service\")))};const xAb=bh(!1),yAb=bh(0),zAb=bh(\"\");var AAb=()=>",
+        "\"https://antigravity.google/terms\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"服务条款\")))};const xAb=bh(!1),yAb=bh(0),zAb=bh(\"\");var AAb=()=>"
+    ],
+    [
+        "createElement(\"div\",{className:\"text-sm font-medium\"},\"Version\"),B.createElement(FO,null,B.createElement(GO,{label:\"App version\",rightElement:B.createElement(\"span\",{\"data-testid\":\"app-version\"",
+        "createElement(\"div\",{className:\"text-sm font-medium\"},\"版本\"),B.createElement(FO,null,B.createElement(GO,{label:\"应用版本\",rightElement:B.createElement(\"span\",{\"data-testid\":\"app-version\""
+    ],
+    [
+        "\"text-sm text-muted-foreground font-mono select-text\"},a)}))):null};var CAb=({title:a=\"Notifications\"})=>{var b=pd().core.notificationService,c=(0,B.useCallback",
+        "\"text-sm text-muted-foreground font-mono select-text\"},a)}))):null};var CAb=({title:a=\"通知\"})=>{var b=pd().core.notificationService,c=(0,B.useCallback"
+    ],
+    [
+        "createElement(\"div\",{className:\"text-sm font-medium\"},\"Notification Settings\"),B.createElement(\"div\",{className:\"text-xs text-muted-foreground mt-0.5\"},\n\"To modify notification settings, open your operating system's system preferences.\")),B.createElement(ry,{variant:\"secondary\",size:\"sm\",onClick:c},\"Open System Preferences\")))))};var DAb=({label:a,description:b,placeholder:c,type",
+        "createElement(\"div\",{className:\"text-sm font-medium\"},\"通知设置\"),B.createElement(\"div\",{className:\"text-xs text-muted-foreground mt-0.5\"},\n\"要修改通知设置，请打开操作系统的系统偏好设置。\")),B.createElement(ry,{variant:\"secondary\",size:\"sm\",onClick:c},\"打开系统偏好设置\")))))};var DAb=({label:a,description:b,placeholder:c,type"
+    ],
+    [
+        "filter(f=>!a.has(f)),[a]);return B.createElement(DO,{title:\"Application\",description:`Manage ${c} app settings.`},B.createElement(gDb,{screen:\"App\",sectionTitle:\"General\"",
+        "filter(f=>!a.has(f)),[a]);return B.createElement(DO,{title:\"应用\",description:`管理 ${c} 应用设置。`},B.createElement(gDb,{screen:\"App\",sectionTitle:\"General\""
+    ],
+    [
+        "(!0){case n===void 0:return B.createElement(HO,{title:\"Model Quota\",subtitle:q},B.createElement(FO,\nnull,B.createElement(",
+        "(!0){case n===void 0:return B.createElement(HO,{title:\"模型配额\",subtitle:q},B.createElement(FO,\nnull,B.createElement("
+    ],
+    [
+        "case n&&n.length===0:return B.createElement(HO,{title:\"Model Quota\",subtitle:q},B.createElement(FO,null,B.createElement(\"div\"",
+        "case n&&n.length===0:return B.createElement(HO,{title:\"模型配额\",subtitle:q},B.createElement(FO,null,B.createElement(\"div\""
+    ],
+    [
+        "className:\"text-sm text-secondary-foreground py-2 px-3\"},\"No quota information available.\")));default:return n.map((D,F)=>B.createElement(XEb,{key",
+        "className:\"text-sm text-secondary-foreground py-2 px-3\"},\"暂无配额信息。\")));default:return n.map((D,F)=>B.createElement(XEb,{key"
+    ],
+    [
+        "\"flex items-center gap-1.5\"},B.createElement(\"span\",null,\"Models & Usage\"),B.createElement(ry,{variant:\"ghost\",size:\"icon-lg\",onClick:w,disabled:n===void 0,title:\"Refresh quota and credits data\",\"aria-label\":\"Refresh quota and credits data\"},B.createElement(Kp,{name:\"refresh\",size:20,className:n===void 0?\"animate-spin\":\"\"}))),description:\"Manage your model quota and credits.\"},h===\"signedIn\"&&l&&B.createElement(HO,{title:\"Plan\"},B.createElement(FO,null,B.createElement(GO,{label:B.",
+        "\"flex items-center gap-1.5\"},B.createElement(\"span\",null,\"模型与用量\"),B.createElement(ry,{variant:\"ghost\",size:\"icon-lg\",onClick:w,disabled:n===void 0,title:\"刷新配额和额度数据\",\"aria-label\":\"刷新配额和额度数据\"},B.createElement(Kp,{name:\"refresh\",size:20,className:n===void 0?\"animate-spin\":\"\"}))),description:\"管理您的模型配额和额度。\"},h===\"signedIn\"&&l&&B.createElement(HO,{title:\"套餐\"},B.createElement(FO,null,B.createElement(GO,{label:B."
+    ],
+    [
+        "createElement(\"div\",\n{className:\"text-sm font-medium\"},\"Your Plan: \",l),description:m,rightElement:c?.userTier?.upgradeSubscriptionUri&&B.createElement",
+        "createElement(\"div\",\n{className:\"text-sm font-medium\"},\"您的套餐：\",l),description:_agZhHubUsageLabel(m),rightElement:c?.userTier?.upgradeSubscriptionUri&&B.createElement"
+    ],
+    [
+        "\"select-none rounded px-3 py-1 text-sm font-medium transition-colors cursor-pointer bg-primary text-primary-foreground hover:bg-primary/90\"},c.userTier.upgradeButtonText||\"Upgrade\")}))),y!==void 0&&B.createElement(HO,{title:\"Model Credits\"},\nB.createElement(FO,null,B.createElement(UEb,{label:\"Enable AI Credit Overages\",description:`When toggled on, ${g} will use your AI credits to fulfill model requests once you're out of model quota. ${g} will always use your model quota first before using AI credits.`,isSwitchOn:x,pushUpdate:A}),x&&B.createElement(GO,{label:`Available AI Credits: ${y??\"0\"}`,rightElement:B.createElement(\"div\",{className",
+        "\"select-none rounded px-3 py-1 text-sm font-medium transition-colors cursor-pointer bg-primary text-primary-foreground hover:bg-primary/90\"},c.userTier.upgradeButtonText||\"升级\")}))),y!==void 0&&B.createElement(HO,{title:\"模型额度\"},\nB.createElement(FO,null,B.createElement(UEb,{label:\"启用 AI 额度超额使用\",description:`启用后，当模型配额用尽时，${g} 将使用您的 AI 额度处理模型请求。${g} 始终优先使用模型配额，再使用 AI 额度。`,isSwitchOn:x,pushUpdate:A}),x&&B.createElement(GO,{label:`可用 AI 额度：${y??\"0\"}`,rightElement:B.createElement(\"div\",{className"
+    ],
+    [
+        "email)}`:\"\"}`,target:\"_blank\",rel:\"noopener noreferrer\"},\"See Activity\"),B.createElement(mQ,{variant:\"primary\",size:\"sm\",href",
+        "email)}`:\"\"}`,target:\"_blank\",rel:\"noopener noreferrer\"},\"查看使用记录\"),B.createElement(mQ,{variant:\"primary\",size:\"sm\",href"
+    ],
+    [
+        "email)}`:\"\"}`,target:\"_blank\",rel:\"noopener noreferrer\"},\"Get More AI Credits\"))}))),k?B.createElement(HO,{title:\"Model Quota\",subtitle:q},B.createElement(FO,null,B.createElement(\"div\"",
+        "email)}`:\"\"}`,target:\"_blank\",rel:\"noopener noreferrer\"},\"获取更多 AI 额度\"))}))),k?B.createElement(HO,{title:\"模型配额\",subtitle:q},B.createElement(FO,null,B.createElement(\"div\""
+    ],
+    [
+        "className:\"text-sm text-secondary-foreground py-2 px-3\"},\"For Antigravity Business consumption options, see\",\" \",B.createElement(\"a\",{href:\"https://antigravity.google/docs/enterprise\"",
+        "className:\"text-sm text-secondary-foreground py-2 px-3\"},\"有关 Antigravity Business 的用量选项，请参阅\",\" \",B.createElement(\"a\",{href:\"https://antigravity.google/docs/enterprise\""
+    ],
+    [
+        "\"text-link hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\"},\"documentation\"),\".\"))):B.createElement(\"div\",{className:\"flex flex-col gap-4\"",
+        "\"text-link hover:underline\",target:\"_blank\",rel:\"noopener noreferrer\"},\"文档\"),\".\"))):B.createElement(\"div\",{className:\"flex flex-col gap-4\""
+    ],
+    [
+        "String(b),c);b=Number(d);return B.createElement(GO,{label:\"Volume\",description:\"Set the volume of agent sounds.\",rightElement:B.createElement(\"div\",{className:\"flex items-center gap-3\"},B.createElement(\"input\",{\"aria-label\":\"Chime volume\",type:\"range\",min:\"0\",max:\"100\",value:b,onChange:l=>{f",
+        "String(b),c);b=Number(d);return B.createElement(GO,{label:\"音量\",description:\"设置智能体声音的音量。\",rightElement:B.createElement(\"div\",{className:\"flex items-center gap-3\"},B.createElement(\"input\",{\"aria-label\":\"提示音音量\",type:\"range\",min:\"0\",max:\"100\",value:b,onChange:l=>{f"
+    ],
+    [
+        "\"notificationsSettings\")??!1?B.createElement(DO,{title:\"Notifications\",description:\"Manage your notification preferences.\"},B.createElement(HO,{title:\"General\"},B.createElement(FO,null,B.createElement(uP,{settingKey",
+        "\"notificationsSettings\")??!1?B.createElement(DO,{title:\"通知\",description:\"管理您的通知偏好。\"},B.createElement(HO,{title:\"通用\"},B.createElement(FO,null,B.createElement(uP,{settingKey"
+    ],
+    [
+        "\"enableNotificationsForSpecialEvents\"}))),B.createElement(HO,{title:\"Sound\"},B.createElement(FO,null,B.createElement(uP,{settingKey",
+        "\"enableNotificationsForSpecialEvents\"}))),B.createElement(HO,{title:\"声音\"},B.createElement(FO,null,B.createElement(uP,{settingKey"
+    ]
+]

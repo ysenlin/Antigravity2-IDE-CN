@@ -50,6 +50,80 @@ test('synthetic fixture: exact script redirects, static GET revalidates and expo
     assert.equal((await get(result.redirectURL, { method: 'POST' })).status, 404);
 });
 
+test('stage reporter is optional, target-scoped, redacted, and cannot alter the native callback', async t => {
+    const { loader } = fixture(); t.after(() => loader.dispose());
+    const events = [];
+    const report = (stage, ms) => events.push([stage, ms]);
+    const invoke = value => new Promise(resolve => loader.redirect(value, resolve, report));
+
+    assert.deepEqual(await invoke({ url: 'https://example.invalid/unrelated?token=do-not-log', method: 'GET', resourceType: 'script' }), { cancel: false });
+    assert.deepEqual(events.map(([stage]) => stage), ['hook_active'], 'first reporter proves the callback is live even on a non-target');
+    assert.deepEqual(await invoke({ url: 'http://127.0.0.1:12345/main.js', method: 'POST', resourceType: 'script', frame: details.frame }), { cancel: false });
+    assert.deepEqual(events.map(([stage]) => stage), ['hook_active', 'target_seen', 'eligible_rejected', 'decision_native']);
+    for (const [frame, reason] of [[{ url: 'http://127.0.0.1:54321/' }, 'frame_origin_mismatch'], [null, 'frame_missing'],
+        [{ url: 'not a URL' }, 'frame_url_invalid']]) {
+        assert.deepEqual(await invoke({ ...details, frame }), { cancel: false });
+        assert.deepEqual(events.slice(-4).map(([stage]) => stage), ['target_seen', 'eligible_ok', reason, 'decision_native']);
+    }
+    assert.ok(events.every(([, ms]) => Number.isSafeInteger(ms) && ms >= 0));
+    assert.doesNotMatch(JSON.stringify(events), /example\.invalid|do-not-log|127\.0\.0\.1|12345|54321|main\.js|打开 Agent 设置/);
+
+    let frameReads = 0;
+    const oneReadFrame = Object.defineProperty({}, 'url', { get() { frameReads++; return details.frame.url; } });
+    let callbackCount = 0;
+    const noReporter = await new Promise(resolve => loader.redirect({ ...details, frame: oneReadFrame }, value => { callbackCount++; resolve(value); }));
+    assert.ok(noReporter.redirectURL, 'third argument remains optional');
+    assert.equal(frameReads, 1, 'frame URL accessor is read once');
+    assert.equal(callbackCount, 1);
+});
+
+test('stage reporting records validation phases and HTTP served status without sensitive values', async t => {
+    const { loader, config } = fixture({ checkOwner: async () => 'owner-secret-identifier' }); t.after(() => loader.dispose());
+    const events = [];
+    const report = (stage, ms) => events.push([stage, ms]);
+    const redirected = await new Promise(resolve => loader.redirect(details, resolve, report));
+    assert.ok(redirected.redirectURL);
+    assert.deepEqual(events.map(([stage]) => stage), ['hook_active', 'target_seen', 'eligible_ok', 'frame_ok', 'acquire_ok',
+        'owner_before_ok', 'revalidate_ok', 'owner_after_ok', 'decision_redirect']);
+    const served = await get(redirected.redirectURL);
+    assert.equal(served.status, 200);
+    assert.ok(events.some(([stage]) => stage === 'served_200'));
+
+    config.managedRuntime.revalidate = async () => { throw Error('private path and token must not be logged'); };
+    const failed = await get(redirected.redirectURL + '?x');
+    assert.equal(failed.status, 404, 'a modified route remains rejected before revalidation');
+    const failedAgain = await get(redirected.redirectURL);
+    assert.equal(failedAgain.status, 503);
+    assert.ok(events.some(([stage]) => stage === 'revalidate_rejected'));
+    assert.ok(events.some(([stage]) => stage === 'served_503'));
+    assert.ok(events.every(([stage, ms]) => /^(?:hook_active|target_seen|eligible_ok|eligible_rejected|frame_ok|frame_missing|frame_url_invalid|frame_origin_mismatch|acquire_ok|acquire_rejected|owner_before_ok|owner_before_rejected|revalidate_ok|revalidate_rejected|owner_after_ok|owner_after_rejected|timeout|decision_redirect|decision_native|served_200|served_503)$/.test(stage)
+        && Number.isSafeInteger(ms) && ms >= 0));
+    assert.doesNotMatch(JSON.stringify(events), /owner-secret-identifier|private path|token|127\.0\.0\.1|main\.js|[a-f0-9]{40,}/i);
+});
+
+test('phase rejections are visible without exposing failure text and logger exceptions are isolated', async t => {
+    const phases = [
+        ['acquire_rejected', {}, { managedRuntime: { acquire: async () => { throw Error('private acquire path'); }, revalidate: async () => {} } }],
+        ['owner_before_rejected', { checkOwner: async () => '' }],
+        ['revalidate_rejected', {}, { managedRuntime: { acquire: async () => ({ path: '/private/agy', candidate: original }),
+            revalidate: async () => { throw Error('private revalidate token'); } } }],
+        ['owner_after_rejected', { checkOwner: (() => { let calls = 0; return async () => ++calls === 1 ? 'owner' : 'replacement-owner'; })() }],
+    ];
+    for (const [expectedStage, adapterOverrides, configOverrides] of phases) {
+        const { loader } = fixture(adapterOverrides, configOverrides); t.after(() => loader.dispose());
+        const events = [];
+        const result = await new Promise(resolve => loader.redirect(details, resolve, (stage, ms) => events.push([stage, ms])));
+        assert.deepEqual(result, { cancel: false }, expectedStage);
+        assert.ok(events.some(([stage]) => stage === expectedStage), expectedStage);
+        assert.ok(events.some(([stage]) => stage === 'decision_native'));
+        assert.doesNotMatch(JSON.stringify(events), /private|replacement-owner|127\.0\.0\.1|main\.js/i);
+    }
+    const { loader } = fixture({ checkOwner: async () => '' }); t.after(() => loader.dispose());
+    let count = 0;
+    await new Promise(resolve => loader.redirect(details, result => { count++; assert.deepEqual(result, { cancel: false }); resolve(); }, () => { throw Error('logger failure'); }));
+    assert.equal(count, 1, 'a broken logger cannot change fail-closed behavior or callback count');
+});
+
 test('non-target and wrong frame requests preserve native callback', async t => {
     const { loader, state } = fixture(); t.after(() => loader.dispose());
     const variants = [{ method: 'POST' }, { resourceType: 'xhr' }, { url: 'http://localhost:12345/main.js' },
@@ -71,10 +145,16 @@ test('same origin merges in flight only; each new request revalidates', async t 
     config.managedRuntime.acquire = async () => { calls++; await wait; return acquire(); };
     const loader = createHubLoader(config, require, { checkOwner: async () => 'owner' });
     t.after(() => loader.dispose());
-    const a = redirect(loader), b = redirect(loader);
+    const events = [];
+    const withReporter = () => new Promise(resolve => loader.redirect(details, resolve, (stage, ms) => events.push(stage)));
+    const a = withReporter(), b = withReporter();
     release();
     assert.equal((await a).redirectURL, (await b).redirectURL);
     assert.equal(calls, 1);
+    for (const stage of ['acquire_ok', 'owner_before_ok', 'revalidate_ok', 'owner_after_ok']) {
+        assert.equal(events.filter(value => value === stage).length, 1, stage + ' is emitted once per singleflight job');
+    }
+    assert.equal(events.filter(value => value === 'decision_redirect').length, 2, 'each waiting request receives a decision');
     await redirect(loader); assert.equal(calls, 2);
 });
 
@@ -479,9 +559,13 @@ test('outer deadline calls once and late validation cannot redirect', async t =>
     const { loader } = fixture({ timeoutMs: 25, checkOwner: async () => {
         await new Promise(resolve => setTimeout(resolve, 90)); return 'owner';
     } }); t.after(() => loader.dispose());
-    const results = []; loader.redirect(details, value => results.push(value));
+    const results = [], events = [];
+    loader.redirect(details, value => results.push(value), (stage, ms) => events.push([stage, ms]));
     await new Promise(resolve => setTimeout(resolve, 220));
     assert.deepEqual(results, [{ cancel: false }]);
+    assert.equal(events.filter(([stage]) => stage === 'timeout').length, 1);
+    assert.equal(events.filter(([stage]) => stage === 'decision_native').length, 1);
+    assert.equal(events.some(([stage]) => stage === 'decision_redirect'), false);
 });
 
 test('install-time compiler validates pins, rules, repeated counts and non-cascading replacement', () => {

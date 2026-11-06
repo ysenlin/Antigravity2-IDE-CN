@@ -14,9 +14,19 @@ const FRONTEND_PROFILES = Object.freeze([
         rulesSha256: 'f2196e21bd6ada94cb85bd29be280375d14561adf712c2f86c2186c42af33581', cacheSha256: '1a5171e3e70787c4dcfbaf89fb863c62893a3ab3c2342617f78483ffcb191016' }),
     Object.freeze({ sourceSha256: 'b883ffb65dfb79ceef6a1dc07a5d4cbc4ffefb9d4f557a75238883708071dd9f', rulesModule: 'agy_hub_web_macos150',
         rulesSha256: '763c0157276d579abdef1ca3550a31054cb15349a346ede4607fa9c9e36c5bd7', cacheSha256: '361cb5c6e0b24863bd6ad0e9f7ff63b1b1ea3e97cad38c6cbccad03e467917c7' }),
+    Object.freeze({ sourceSha256: 'aaf995887bebe10da052de37788fb1bb39dcc681e2b61c76c586ea3dd047a706', rulesModule: 'agy_hub_web_151',
+        rulesSha256: 'b1b32f52a047521b893cff19f1bde731af0cc4adbe0bb2a38d3a3228013f6e18', cacheSha256: '545bc1a3fc680db94dcc4f18c23d8080c79852122a6943daddccf1b20f5bf389' }),
+    Object.freeze({ sourceSha256: 'aaf995887bebe10da052de37788fb1bb39dcc681e2b61c76c586ea3dd047a706', rulesModule: 'agy_hub_web_151',
+        rulesSha256: '46db2e8d902d8b19883c0d07f05a1857a6ba84559f60856738a074b316cb2af7', cacheSha256: '545bc1a3fc680db94dcc4f18c23d8080c79852122a6943daddccf1b20f5bf389' }),
+    Object.freeze({ sourceSha256: 'feeac4a0159aa5bbabc2a6d1028ced1a4219678635891c1cb575574de97e5878', rulesModule: 'agy_hub_web_152',
+        rulesSha256: '3f2512d12f054449f199807849b0418ebb8afb1502917dda647402075524eabd', cacheSha256: '63a0d43daab6e4ced1db85b1e74f837e82739ce6e957815dd164e88d6cccc2ac' }),
+    Object.freeze({ sourceSha256: 'feeac4a0159aa5bbabc2a6d1028ced1a4219678635891c1cb575574de97e5878', rulesModule: 'agy_hub_web_152',
+        rulesSha256: 'c72a33f3e6e7f98a06e15ee8e6c7e18a6f0ecdd68fff19172d485a5accf7eeeb', cacheSha256: '63a0d43daab6e4ced1db85b1e74f837e82739ce6e957815dd164e88d6cccc2ac' }),
+    Object.freeze({ sourceSha256: 'feeac4a0159aa5bbabc2a6d1028ced1a4219678635891c1cb575574de97e5878', rulesModule: 'agy_hub_web_152',
+        rulesSha256: '64ae2f22fd6666aeb2d353273608b2c87be81a4aab1ff9671bf467096ffe7e7b', cacheSha256: 'ac60559f852f951f88eef4ac348a2e615d1bb068f663a338eb7e61b145d0e51a' }),
 ]);
 
-// Legacy offline bootstrap pins. New Windows releases are admitted by the CLI.
+// Source-maintained fixed backend pins. New Windows releases are admitted by the CLI.
 const LEGACY_PROFILES = Object.freeze([Object.freeze({
     id: 'darwin-arm64-1.5.0', version: '1.5.0', platform: 'darwin', arch: 'arm64', rulesModule: 'agy_hub_web_macos150',
     ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd',
@@ -61,6 +71,22 @@ const LEGACY_PROFILES = Object.freeze([Object.freeze({
     sourceSha256: 'b883ffb65dfb79ceef6a1dc07a5d4cbc4ffefb9d4f557a75238883708071dd9f',
     cacheSha256: '361cb5c6e0b24863bd6ad0e9f7ff63b1b1ea3e97cad38c6cbccad03e467917c7',
     rulesSha256: '763c0157276d579abdef1ca3550a31054cb15349a346ede4607fa9c9e36c5bd7',
+}), Object.freeze({
+    id: 'darwin-arm64-1.5.1', version: '1.5.1', platform: 'darwin', arch: 'arm64', rulesModule: 'agy_hub_web_151',
+    ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd',
+    officialSha512: '7143bd2e2ec0193fee9ae9c17e417ed5106e04a373dabcf9e488ce5efdaebb73513cf56d065d1e65bd6df448e97110427e515beca64966c9f009ea9a651e588e',
+    officialSha256: '5ce7fbe126eb9abdc78634332a0a1bdd428327fba37ef7d1aeba7553eec55f3f',
+    transport: Object.freeze({ format: 'tar.gz', entry: 'antigravity', maxArchiveBytes: 63804999, maxRawBytes: 203668048,
+        sha512: '078399b392c3bfce70bc5d9fb1a447a4b0a2a26bd40c36148f4944028b8f21e358890d5b9bedcde69296677b1da2c026b4e283ae918823429c13b91ddcb913ce',
+        sha256: '2179ba83eb5429ec19260d022196abb3cbe5e65e11e2c2ef2d19af564c1558db',
+    }),
+    runtimeSha512: Object.freeze([
+        '7143bd2e2ec0193fee9ae9c17e417ed5106e04a373dabcf9e488ce5efdaebb73513cf56d065d1e65bd6df448e97110427e515beca64966c9f009ea9a651e588e',
+        'd699b134a2d5a7d5163d12644ae64eb4b3e59d9c2102089ccc967d8b99924e40f50897b005a074b35d1a91721fd13357fa1a795845be9f44e503060953a9f139',
+    ]),
+    sourceSha256: 'aaf995887bebe10da052de37788fb1bb39dcc681e2b61c76c586ea3dd047a706',
+    cacheSha256: '545bc1a3fc680db94dcc4f18c23d8080c79852122a6943daddccf1b20f5bf389',
+    rulesSha256: '46db2e8d902d8b19883c0d07f05a1857a6ba84559f60856738a074b316cb2af7',
 })]);
 
 // Keep published tuples intact; a frontend revision reuses their fixed raw and signature pins.

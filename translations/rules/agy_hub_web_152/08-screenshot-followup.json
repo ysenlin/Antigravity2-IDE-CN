@@ -1,0 +1,546 @@
+[
+    [
+        ";else c=void 0;return{remainingFraction:b,\nrefreshText:a.description||\"\",subtext:c,disabled:a.disabled??!1}}function Rpa(a,",
+        ";else c=void 0;return{remainingFraction:b,\nrefreshText:_agZhHubUsageLabel(a.description)||\"\",subtext:c,disabled:a.disabled??!1}}function Rpa(a,"
+    ],
+    [
+        "=rra(b),d.push({group:{id:\"outside-of-project\",\nlabel:\"Standalone\",kind:\"standalone\",entries:a,conversationIds:a.map(h=>",
+        "=rra(b),d.push({group:{id:\"outside-of-project\",\nlabel:\"独立会话\",kind:\"standalone\",entries:a,conversationIds:a.map(h=>"
+    ],
+    [
+        "wake=void 0}}\nfunction f7a(a,b,c,{signal:d,remoteLabel:f=\"Cloud\",initialRetryMs:g=1E3,maxRetryMs:h=3E4}={}){var k=e,l=",
+        "wake=void 0}}\nfunction f7a(a,b,c,{signal:d,remoteLabel:f=\"云端\",initialRetryMs:g=1E3,maxRetryMs:h=3E4}={}){var k=e,l="
+    ],
+    [
+        "className:\"text-sm text-muted-foreground bg-transparent\"},b)),f&&B.createElement(\"div\",{className:\"shrink-0\"},f)))",
+        "className:\"text-sm text-muted-foreground bg-transparent\"},_agZhHubUsageLabel(b))),f&&B.createElement(\"div\",{className:\"shrink-0\"},f)))"
+    ],
+    [
+        "className:`text-sm ${m?\"text-muted-foreground\":\"\"}`,id:k},a),f!==void 0&&f!==null&&B.createElement(\"span\",{\"data-testid\"",
+        "className:`text-sm ${m?\"text-muted-foreground\":\"\"}`,id:k},_agZhHubUsageLabel(a)),f!==void 0&&f!==null&&B.createElement(\"span\",{\"data-testid\""
+    ],
+    [
+        "\"text-xs text-muted-foreground whitespace-pre-wrap\",id:l},b),d&&B.createElement(\"div\",{className:\"w-full\"},d)),c&&",
+        "\"text-xs text-muted-foreground whitespace-pre-wrap\",id:l},_agZhHubUsageLabel(b)),d&&B.createElement(\"div\",{className:\"w-full\"},d)),c&&"
+    ],
+    [
+        "createElement(\"h3\",{className:\"m-0 text-sm font-medium\"},a),f!==void 0&&\nB.createElement(\"span\",{className:\"text-[10px] font-semibold leading-none bg-secondary text-secondary-foreground px-1.5 py-0.5 rounded-full select-none border border-border\"",
+        "createElement(\"h3\",{className:\"m-0 text-sm font-medium\"},BP(a)),f!==void 0&&\nB.createElement(\"span\",{className:\"text-[10px] font-semibold leading-none bg-secondary text-secondary-foreground px-1.5 py-0.5 rounded-full select-none border border-border\""
+    ],
+    [
+        "\"wsl-reopen-locally\",onClick:()=>void window.wsl?.connect(\"\")},\"Reopen Locally\")}))))};var OP=({children:a,label:b=\"Advanced Settings\",expanded:c,onExpandedChange:d})=>{var [f,g]=(0,B.useState",
+        "\"wsl-reopen-locally\",onClick:()=>void window.wsl?.connect(\"\")},\"在本机重新打开\")}))))};var OP=({children:a,label:b=\"高级设置\",expanded:c,onExpandedChange:d})=>{var [f,g]=(0,B.useState"
+    ],
+    [
+        "\"flex items-center gap-1 text-xs text-muted-foreground\"},B.createElement(\"span\",null,\"Keyboard shortcuts\"),B.createElement(\"span\",{key:b,\"data-tooltip-id\":b,className",
+        "\"flex items-center gap-1 text-xs text-muted-foreground\"},B.createElement(\"span\",null,\"快捷键\"),B.createElement(\"span\",{key:b,\"data-tooltip-id\":b,className"
+    ],
+    [
+        "createElement(\"span\",{className:d?\"text-secondary-foreground\":\"\"},a),description:c,rightElement:B.createElement(\"div\",{className:\"flex flex-row items-center gap-3 flex-shrink-0 w-24 justify-end\"",
+        "createElement(\"span\",{className:d?\"text-secondary-foreground\":\"\"},_agZhHubUsageLabel(a)),description:_agZhHubUsageLabel(c),rightElement:B.createElement(\"div\",{className:\"flex flex-row items-center gap-3 flex-shrink-0 w-24 justify-end\""
+    ],
+    [
+        "\"flex items-center gap-1.5\"},B.createElement(\"span\",null,a.displayName),a.description&&c&&B.createElement(B.Fragment,null,B.createElement",
+        "\"flex items-center gap-1.5\"},B.createElement(\"span\",null,_agZhHubUsageLabel(a.displayName)),a.description&&c&&B.createElement(B.Fragment,null,B.createElement"
+    ],
+    [
+        "\"h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors\"})),B.createElement(Jy,\n{id:b},a.description)))},B.createElement(CP,null,!c&&a.description&&B.createElement(DP,{label:B.createElement(\"span\",{className:\"text-secondary-foreground\"},a.description)}),c&&a.buckets.map((d,f)=>{if(!d.displayName",
+        "\"h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors\"})),B.createElement(Jy,\n{id:b},groupDescription)))},B.createElement(CP,null,!c&&a.description&&B.createElement(DP,{label:B.createElement(\"span\",{className:\"text-secondary-foreground\"},groupDescription)}),c&&a.buckets.map((d,f)=>{if(!d.displayName"
+    ],
+    [
+        "];var C=QIb(x);x=C>0?w?.type===I.TokenType.RULES?`${C} demoted`:`${C} excluded`:\nvoid 0;C=C>0?w?.type===I.TokenType.RULES?`${C} ${C===1?\"rule\":\"rules\"} exceeded the rules budget and ${C===1?\"was\":\"were\"} demoted from full inline content to a file-path pointer.`:`${C} ${C===1?\"item\":\"items\"} in ${u.label} exceeded the customization budget and ${C===1?\"was\":\"were\"} excluded from context.`:void 0;var F=`${g}-cat-${v}`;return B.createElement(\"div\"",
+        "];var C=QIb(x);x=C>0?w?.type===I.TokenType.RULES?`${C} 项已降级`:`${C} 项已排除`:\nvoid 0;C=C>0?w?.type===I.TokenType.RULES?`${C} 项规则超出规则预算，已从完整内联内容降级为文件路径指针。`:`${u.label} 中 ${C} 项内容超出个性化预算，已从上下文中排除。`:void 0;var F=`${g}-cat-${v}`;return B.createElement(\"div\""
+    ],
+    [
+        "createElement(\"span\",{className:\"text-secondary-foreground\"},u.label),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\"",
+        "createElement(\"span\",{className:\"text-secondary-foreground\"},_agZhHubUsageLabel(u.label)),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\""
+    ],
+    [
+        "\"hover:text-foreground duration-150\",onClick:G=>{G.stopPropagation();n(v)}},E?\"Hide breakdown\":`Show ${A.length} breakdown${A.length===1?\"\":\"s\"}`)),E&&\nA.length>0&&B.createElement(\"div\",{className:\"flex flex-col gap-0.5 ml-4 mt-1 mb-1\"",
+        "\"hover:text-foreground duration-150\",onClick:G=>{G.stopPropagation();n(v)}},E?\"隐藏明细\":`显示 ${A.length} 项明细`)),E&&\nA.length>0&&B.createElement(\"div\",{className:\"flex flex-col gap-0.5 ml-4 mt-1 mb-1\""
+    ],
+    [
+        "??[]),T=G.numTokens.toLocaleString();if(P)if(O){var S=\"Demoted\";var U=`Exceeded the rules token budget. Full rule content (",
+        "??[]),T=G.numTokens.toLocaleString();if(P)if(O){var S=\"已降级\";var U=`Exceeded the rules token budget. Full rule content ("
+    ],
+    [
+        "else Q&&\nM?(O=Math.max(0,G.numTokens-P.numTokens),S=O===0?\"Excluded\":`${R.size} ${R.size===1?\"tool\":\"tools\"} excluded`,U=O===0?`All tools in this MCP server (${G.numTokens.",
+        "else Q&&\nM?(O=Math.max(0,G.numTokens-P.numTokens),S=O===0?\"已排除\":`${R.size} 个工具已排除`,U=O===0?`All tools in this MCP server (${G.numTokens."
+    ],
+    [
+        " tokens) exceeded the customization budget and were excluded from context.`):(S=\"Excluded\",U=`Exceeded the customization token budget (${G.numTokens",
+        " tokens) exceeded the customization budget and were excluded from context.`):(S=\"已排除\",U=`Exceeded the customization token budget (${G.numTokens"
+    ],
+    [
+        "\"text-placeholder hover:text-foreground duration-150\",onClick:Z=>{Z.stopPropagation();p(J)}},L?\"Hide tools\":`${N.length} tools`),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\"",
+        "\"text-placeholder hover:text-foreground duration-150\",onClick:Z=>{Z.stopPropagation();p(J)}},L?\"隐藏工具\":`${N.length} 个工具`),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\""
+    ],
+    [
+        "var X=R.has(Z.name),W=`${g}-tool-${v}-${H}-${V}`,Y=X?`Exceeded the customization token budget (${Z.numTokens.toLocaleString()} tokens) and was excluded from context.`:void 0;return B.createElement(\"div\",{key:V,className:",
+        "var X=R.has(Z.name),W=`${g}-tool-${v}-${H}-${V}`,Y=X?`超出个性化 token 预算（${Z.numTokens.toLocaleString()} tokens），已从上下文中排除。`:void 0;return B.createElement(\"div\",{key:V,className:"
+    ],
+    [
+        "\"var(--chart-yellow, #b5a642)\"}}),B.createElement(\"span\",null,\"Excluded\"))),B.createElement(\"span\",\n{className:\"tabular-nums text-placeholder shrink-0\"",
+        "\"var(--chart-yellow, #b5a642)\"}}),B.createElement(\"span\",null,\"已排除\"))),B.createElement(\"span\",\n{className:\"tabular-nums text-placeholder shrink-0\""
+    ],
+    [
+        "\"span\",{className:\"font-medium text-secondary-foreground\"},\"Rules\"),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\"",
+        "\"span\",{className:\"font-medium text-secondary-foreground\"},\"规则\"),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\""
+    ],
+    [
+        ":\"font-medium text-secondary-foreground\"},\na.length>0?\"Other Customizations\":\"Customizations\"),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\"",
+        ":\"font-medium text-secondary-foreground\"},\na.length>0?\"其他个性化内容\":\"个性化\"),B.createElement(\"span\",{className:\"tabular-nums text-muted-foreground\""
+    ],
+    [
+        "reduce((m,n)=>m+n.numTokens,0),k=(b?.totalTokens??0)>0,l=\"Customization token budget exceeded. Large customizations are excluded from context.\";f&&g?l=\"Rules and customization token budgets exceeded. Large rules are demoted to path pointers and large customizations are excluded from context.\":f&&(l=\"Rules token budget exceeded. Large rules are demoted to path pointers.\");\nreturn B.createElement(\"div\",null,B.createElement(\"div\"",
+        "reduce((m,n)=>m+n.numTokens,0),k=(b?.totalTokens??0)>0,l=\"个性化内容超出 token 预算。大型个性化内容已从上下文中排除。\";f&&g?l=\"规则与个性化内容均超出 token 预算。大型规则已降级为路径指针，大型个性化内容已从上下文中排除。\":f&&(l=\"规则超出 token 预算。大型规则已降级为路径指针。\");\nreturn B.createElement(\"div\",null,B.createElement(\"div\""
+    ],
+    [
+        "createElement(\"p\",{className:\"text-muted-foreground\"},\"The breakdown below shows token usage from customizations like rules, skills, and MCP. If a budget is exceeded, large rules are demoted to path pointers and large customizations are excluded automatically.\"),k?B.createElement(\"div\",{className:\"flex items-center gap-2 rounded border border-border bg-secondary/40 px-2.5 py-2 text-xs text-secondary-foreground\"",
+        "createElement(\"p\",{className:\"text-muted-foreground\"},\"下方明细显示规则、技能和 MCP 等个性化内容的 token 用量。超出预算时，大型规则会降级为路径指针，大型个性化内容会自动从上下文中排除。\"),k?B.createElement(\"div\",{className:\"flex items-center gap-2 rounded border border-border bg-secondary/40 px-2.5 py-2 text-xs text-secondary-foreground\""
+    ],
+    [
+        "createElement(\"p\",{className:\"text-muted-foreground\"},\"There are no customizations enabled.\"):null),h>0&&B.createElement(\"div\",{className:\"mt-4\"},",
+        "createElement(\"p\",{className:\"text-muted-foreground\"},\"尚未启用个性化内容。\"):null),h>0&&B.createElement(\"div\",{className:\"mt-4\"},"
+    ],
+    [
+        "\"flex items-center gap-2 py-2 text-sm text-muted-foreground\"},B.createElement($t,{className:\"w-3.5 h-3.5\"}),\"Loading token usage...\"),m&&!l&&B.createElement(\"div\",{className:\"flex items-center gap-2 text-sm text-red-500 py-2\"",
+        "\"flex items-center gap-2 py-2 text-sm text-muted-foreground\"},B.createElement($t,{className:\"w-3.5 h-3.5\"}),\"正在加载 token 用量…\"),m&&!l&&B.createElement(\"div\",{className:\"flex items-center gap-2 text-sm text-red-500 py-2\""
+    ],
+    [
+        "disabled,isLast:f,onDelete:!g&&c?()=>c(a):void 0,deleteTitle:\"Delete plugin\",onToggle:b?h=>b(a,h):void 0,toggleChecked:!a.disabled",
+        "disabled,isLast:f,onDelete:!g&&c?()=>c(a):void 0,deleteTitle:\"删除插件\",onToggle:b?h=>b(a,h):void 0,toggleChecked:!a.disabled"
+    ],
+    [
+        "\"overflow-y-auto max-h-[400px]\":\"\"}`},v.length>0&&B.createElement(EP,{title:\"Skills\",count:v.length,collapsible:!0},B.createElement(mJb,{items",
+        "\"overflow-y-auto max-h-[400px]\":\"\"}`},v.length>0&&B.createElement(EP,{title:\"技能\",count:v.length,collapsible:!0},B.createElement(mJb,{items"
+    ],
+    [
+        "showBadge:z})})),w.length>0&&B.createElement(EP,{title:\"Rules\",count:w.length,collapsible:!0},B.createElement(mJb,{items",
+        "showBadge:z})})),w.length>0&&B.createElement(EP,{title:\"规则\",count:w.length,collapsible:!0},B.createElement(mJb,{items"
+    ],
+    [
+        "showBadge:z})})),y.length>0&&B.createElement(EP,{title:\"Plugins\",count:y.length,collapsible:!0},B.createElement(\"div\",",
+        "showBadge:z})})),y.length>0&&B.createElement(EP,{title:\"插件\",count:y.length,collapsible:!0},B.createElement(\"div\","
+    ],
+    [
+        "y.length-1})))),x.length>0&&B.createElement(EP,{title:\"Custom Agents\",count:x.length,collapsible:!0},B.createElement(mJb,{items",
+        "y.length-1})))),x.length>0&&B.createElement(EP,{title:\"自定义智能体\",count:x.length,collapsible:!0},B.createElement(mJb,{items"
+    ],
+    [
+        "testId:c}))};var JKb=()=>B.createElement(IKb,{description:\"Controls the actions the agent can take.\",setting:\"securityPresetV1\",testId:\"security-preset-overrides-trigger\"}),KKb=()=>B.createElement(IKb,{description:\"Controls the actions the agent can take.\",setting:\"permissionPresetV2\",testId:\"permission-preset-overrides-trigger\"}),LKb=()=>B.createElement(IKb,{description:\"Whether the agent asks you to review its documents.\",setting:\"artifactReview\",testId:\"artifact-review-overrides-trigger\"",
+        "testId:c}))};var JKb=()=>B.createElement(IKb,{description:\"控制智能体可以执行的操作。\",setting:\"securityPresetV1\",testId:\"security-preset-overrides-trigger\"}),KKb=()=>B.createElement(IKb,{description:\"控制智能体可以执行的操作。\",setting:\"permissionPresetV2\",testId:\"permission-preset-overrides-trigger\"}),LKb=()=>B.createElement(IKb,{description:\"智能体是否会请您审查其文档。\",setting:\"artifactReview\",testId:\"artifact-review-overrides-trigger\""
+    ],
+    [
+        "variant:\"secondary\",size:\"md\",onClick:()=>{Ma(\"tools\")}},\"Open\")}),Nc=G?\"tools\":\"main\",Oc=Na=>ta&&G?B.createElement(cKb",
+        "variant:\"secondary\",size:\"md\",onClick:()=>{Ma(\"tools\")}},\"打开\")}),Nc=G?\"tools\":\"main\",Oc=Na=>ta&&G?B.createElement(cKb"
+    ],
+    [
+        "\"mt-2.5 pb-1 text-xs text-muted-foreground\"},B.createElement(\"span\",null,\"Type\",\" \",B.createElement(\"code\",{className:\"px-1.5 py-0.5 rounded bg-secondary text-foreground font-mono text-[11px] border border-border\"},\"/\"),\" \",\"and select\",\" \",B.createElement(\"code\",{className:\"px-1.5 py-0.5 rounded bg-secondary text-foreground font-mono text-[11px] border border-border\"},\"plan\"),\" \",\"to have the agent generate a plan.\"))}))):null,Ta=Ja?B.createElement(EP,{title:ta?\"Permissions\":\"Global Permissions\",\nsubtitle:B.createElement(\"span\",null,ta?\"Configure what the agent can do in local and remote conversations.\":\"Configure global allowed and denied resource permissions.\",\" \",A.product.customLinks.docsPermissions&&B.createElement",
+        "\"mt-2.5 pb-1 text-xs text-muted-foreground\"},B.createElement(\"span\",null,\"输入\",\" \",B.createElement(\"code\",{className:\"px-1.5 py-0.5 rounded bg-secondary text-foreground font-mono text-[11px] border border-border\"},\n\"/\"),\" \",\"并选择\",\" \",B.createElement(\"code\",{className:\"px-1.5 py-0.5 rounded bg-secondary text-foreground font-mono text-[11px] border border-border\"},\"plan\"),\" \",\"，让智能体生成计划。\"))}))):\nnull,Ta=Ja?B.createElement(EP,{title:ta?\"权限\":\"全局权限\",subtitle:B.createElement(\"span\",null,ta?\"配置智能体在本地和远程会话中可以执行的操作。\":\"配置全局允许和拒绝的资源权限。\",\" \",A.product.customLinks.docsPermissions&&B.createElement"
+    ],
+    [
+        "\"projectsCustomizations\")?.showCloudResourceDisclosure??k);k=k?\"Add Resource\":\"Add Folder\";var m=INb(),{logEvent:n}=TB(),{isOpen:p,open:q,dismiss",
+        "\"projectsCustomizations\")?.showCloudResourceDisclosure??k);k=k?\"添加资源\":\"添加文件夹\";var m=INb(),{logEvent:n}=TB(),{isOpen:p,open:q,dismiss"
+    ],
+    [
+        "createElement($p,{name:\"edit\",size:16})));Qa=!Qa||p!=null;R=l?Qa?`Agent settings and permissions for conversations outside of ${A.lowercasePlural}.`:\n`Settings for conversations outside of ${A.lowercasePlural}.`:R?B.createElement(\"span\",{className:\"text-red-500\"},\"A \"",
+        "createElement($p,{name:\"edit\",size:16})));Qa=!Qa||p!=null;R=l?Qa?`项目之外会话的智能体设置与权限。`:`项目之外会话的设置。`:R?B.createElement(\"span\",{className:\"text-red-500\"},\"A \""
+    ],
+    [
+        "\"bg-red-300 dark:bg-red-900/50 cursor-not-allowed opacity-60\":\"bg-red-500 hover:bg-red-600\"}`},\"Delete \",A.capitalized)}))),\nVa&&B.createElement(OP,null,da));return",
+        "\"bg-red-300 dark:bg-red-900/50 cursor-not-allowed opacity-60\":\"bg-red-500 hover:bg-red-600\"}`},\"删除\",A.capitalized===\"Project\"?\"项目\":A.capitalized===\"Workspace\"?\"工作区\":A.capitalized)}))),\nVa&&B.createElement(OP,null,da));return"
+    ],
+    [
+        "hasVisibleConversations:a}){return a}}];const COb={more_vert:\"More actions\",more_horiz:\"More options\",close:\"Close\",add:\"Add\",toc:\"Table of contents\",arrow_back",
+        "hasVisibleConversations:a}){return a}}];const COb={more_vert:\"更多操作\",more_horiz:\"更多选项\",close:\"Close\",add:\"Add\",toc:\"Table of contents\",arrow_back"
+    ],
+    [
+        "createElement(\"button\",{type:\"button\",disabled:h,\"aria-label\":\"More actions\",\"data-testid\":y?`${y}-caret`:\nvoid 0,className:u},B.createElement",
+        "createElement(\"button\",{type:\"button\",disabled:h,\"aria-label\":\"更多操作\",\"data-testid\":y?`${y}-caret`:\nvoid 0,className:u},B.createElement"
+    ],
+    [
+        ".createElement(\"span\",{className:\"whitespace-nowrap\"},c.title),B.createElement($p,{name:\"keyboard_arrow_down\",",
+        ".createElement(\"span\",{className:\"whitespace-nowrap\"},c===JX.Conversations?\"会话\":c.title),B.createElement($p,{name:\"keyboard_arrow_down\","
+    ],
+    [
+        "title,\"data-testid\":`fastpick-prefix-option-${v.title}`},v.title)))),B.createElement(f1b,{className:\"relative flex items-center w-full\"",
+        "title,\"data-testid\":`fastpick-prefix-option-${v.title}`},v===JX.Conversations?\"会话\":v.title)))),B.createElement(f1b,{className:\"relative flex items-center w-full\""
+    ],
+    [
+        "Op(da).length>1?q(Vp(a)):a===l()&&m();b?.();n({message:\"View archived in the sidebar (![filter](icon://filter_list) menu).\",tag:`archive-conversation-${a}`,title:\"Conversation Archived\",isMarkdown:!0,plainTextFallback:\"View archived in the sidebar (Display options menu).\",primaryAction:{label:\"Undo\"},actionCallback:()=>{P({archived",
+        "Op(da).length>1?q(Vp(a)):a===l()&&m();b?.();n({message:\"可在侧边栏中查看已归档内容 (![filter](icon://filter_list) 菜单)。\",tag:`archive-conversation-${a}`,title:\"会话已归档\",isMarkdown:!0,plainTextFallback:\"可在侧边栏中查看已归档内容（显示选项菜单）。\",primaryAction:{label:\"Undo\"},actionCallback:()=>{P({archived"
+    ],
+    [
+        "(Ry,{isOpen:a,onClose:b,onSubmit:c,finalFocus:f,title:\"Delete Conversation\"},B.createElement(\"div\",null,B.createElement(\"p\",{className",
+        "(Ry,{isOpen:a,onClose:b,onSubmit:c,finalFocus:f,title:\"删除会话\"},B.createElement(\"div\",null,B.createElement(\"p\",{className"
+    ],
+    [
+        "=>{W(Y);Y&&f(Y.id);d()},inputBoxProps:{placeholder:\"Search for conversations...\",prefix:JX.Conversations,isLoading:H,inputRef:p,onPrefixDelete",
+        "=>{W(Y);Y&&f(Y.id);d()},inputBoxProps:{placeholder:\"搜索会话…\",prefix:JX.Conversations,isLoading:H,inputRef:p,onPrefixDelete"
+    ],
+    [
+        "\"h2\",{className:\"text-lg font-semibold text-foreground\"},\"Authentication Required\"),B.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"Please sign in using the Antigravity sidebar panel to view this page.\")),a&&B.createElement(Ly,{variant:\"primary\",size:\"lg\",",
+        "\"h2\",{className:\"text-lg font-semibold text-foreground\"},\"需要身份验证\"),B.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"请使用 Antigravity 侧边栏面板登录以查看此页面。\")),a&&B.createElement(Ly,{variant:\"primary\",size:\"lg\","
+    ],
+    [
+        "\"data-testid\":\"unauthenticated-open-panel\",onClick:a},\"Open \",IP,\" panel\")));var moc=new Set([\"signedOut\",\"loginError\"]);function",
+        "\"data-testid\":\"unauthenticated-open-panel\",onClick:a},\"打开 \",IP,\" 面板\")));var moc=new Set([\"signedOut\",\"loginError\"]);function"
+    ],
+    [
+        "\"text-xs text-muted-foreground hover:text-secondary-foreground cursor-pointer select-none pl-4 text-left transition-colors\"},A?\"See less\":`See all (${c})`))};function D3(a){var b=fS(a),c=$D();b=b??c;var",
+        "\"text-xs text-muted-foreground hover:text-secondary-foreground cursor-pointer select-none pl-4 text-left transition-colors\"},A?\"收起\":`查看全部 (${c})`))};function D3(a){var b=fS(a),c=$D();b=b??c;var"
+    ],
+    [
+        ")},[f]);return c&&h?.length?B.createElement(C3,{title:\"Documents\",titleSuffix:B.createElement(gwc,null),count:h.length,",
+        ")},[f]);return c&&h?.length?B.createElement(C3,{title:\"文档\",titleSuffix:B.createElement(gwc,null),count:h.length,"
+    ],
+    [
+        ",\n{className:\"text-xs text-muted-foreground truncate\"},\"Needs attention\"),C?B.createElement(\"div\",{className:\"flex gap-1 pt-0.5\"",
+        ",{className:\"text-xs text-muted-foreground truncate\"},\"需要关注\"),C?B.createElement(\"div\",{className:\"flex gap-1 pt-0.5\""
+    ],
+    [
+        "m,isSidePanelPopover:n})))):B.createElement(C3,{title:\"Subagents\",count:0,collapsible:a,showCountBadge:b},B.createElement(E3,null,\"No subagents\"))};var nwc=({collapsible:a,showCountBadge:b,cascadeId",
+        "m,isSidePanelPopover:n})))):B.createElement(C3,{title:\"子智能体\",count:0,collapsible:a,showCountBadge:b},B.createElement(E3,null,\"无子智能体\"))};var nwc=({collapsible:a,showCountBadge:b,cascadeId"
+    ],
+    [
+        "\"terminal\")},[k,c]);return f?B.createElement(C3,{title:\"Terminals\",count:h.length,collapsible:a,showCountBadge:b},()=>B.",
+        "\"terminal\")},[k,c]);return f?B.createElement(C3,{title:\"终端\",count:h.length,collapsible:a,showCountBadge:b},()=>B."
+    ],
+    [
+        "getTime():0))},[f]);return c?B.createElement(C3,{title:\"Uploads\",count:h?.length??0,collapsible:a,showCountBadge:b},k=>",
+        "getTime():0))},[f]);return c?B.createElement(C3,{title:\"上传文件\",count:h?.length??0,collapsible:a,showCountBadge:b},k=>"
+    ],
+    [
+        "Yvc,{artifacts:h,reviewState:g,visibleCount:k,emptyText:\"No uploads\"})):null};var pwc=({cascadeId:a})=>B.createElement(iwc",
+        "Yvc,{artifacts:h,reviewState:g,visibleCount:k,emptyText:\"暂无上传文件\"})):null};var pwc=({cascadeId:a})=>B.createElement(iwc"
+    ],
+    [
+        "createElement(Ly,{variant:\"ghost\",size:\"icon\",\"aria-label\":`More actions for ${G}`},B.createElement($p,{name:\"more_vert\",size:16}))),B.createElement",
+        "createElement(Ly,{variant:\"ghost\",size:\"icon\",\"aria-label\":`${G} 的更多操作`},B.createElement($p,{name:\"more_vert\",size:16}))),B.createElement"
+    ],
+    [
+        "createElement(Ly,{variant:\"ghost\",size:p,\"aria-label\":`More actions for ${a}`,\"aria-busy\":l||void 0},l?B.createElement($t,\n{size:15",
+        "createElement(Ly,{variant:\"ghost\",size:p,\"aria-label\":`${a} 的更多操作`,\"aria-busy\":l||void 0},l?B.createElement($t,\n{size:15"
+    ],
+    [
+        "MarkdownRenderer:h})),p.length>0&&B.createElement(d4,{title:\"Skills\",count:p.length},B.createElement(Yyc,{skills:p,showPaths",
+        "MarkdownRenderer:h})),p.length>0&&B.createElement(d4,{title:\"技能\",count:p.length},B.createElement(Yyc,{skills:p,showPaths"
+    ],
+    [
+        "mcpServers})),a.rules.length>0&&B.createElement(d4,{title:\"Rules\",count:a.rules.length},B.createElement(Qyc,{rules:a.rules",
+        "mcpServers})),a.rules.length>0&&B.createElement(d4,{title:\"规则\",count:a.rules.length},B.createElement(Qyc,{rules:a.rules"
+    ],
+    [
+        "createElement(B.Fragment,null,B.createElement(C3,{title:\"Standalone Terminals\",count:c.standaloneTerminals.length,\ndefaultOpen:!0},B",
+        "createElement(B.Fragment,null,B.createElement(C3,{title:\"独立终端\",count:c.standaloneTerminals.length,\ndefaultOpen:!0},B"
+    ],
+    [
+        "\"h-px w-full bg-border my-1\"})),B.createElement(C3,{title:\"Conversations\",count:b.length-c.standaloneTerminals.length,defaultOpen",
+        "\"h-px w-full bg-border my-1\"})),B.createElement(C3,{title:\"会话\",count:b.length-c.standaloneTerminals.length,defaultOpen"
+    ],
+    [
+        ".cascadeId:void 0})},hasSidebar:!1,accessibilityLabel:\"Overview\",getTabId:()=>\"overview\",getTabTitle:()=>\"Overview\",getTabIcon:()=>\"article\"},fileView:{Content:({treeId:",
+        ".cascadeId:void 0})},hasSidebar:!1,accessibilityLabel:\"概览\",getTabId:()=>\"overview\",getTabTitle:()=>\"概览\",getTabIcon:()=>\"article\"},fileView:{Content:({treeId:"
+    ],
+    [
+        "\"conversation-delete-menu-item\",onClick:d});return K}K=[{id:\"rename\",label:\"Rename\",icon:U4(\"edit\"),testId:\"conversation-rename-menu-item\",onClick:b}];c&&K.push({id:\"pin\",label:y?\"Unpin\":\"Pin\",\nicon:U4(y?\"keep_off\":\"keep\"),testId:\"conversation-pin-menu-item\",accelerator:x?z:void 0,onClick:c});K.push({id:\"mark-read\",label:h?\"Mark Read\":\"Mark Unread\",icon:U4(h?\"mark_chat_read\":\"mark_chat_unread\"),testId",
+        "\"conversation-delete-menu-item\",onClick:d});return K}K=[{id:\"rename\",label:\"重命名\",icon:U4(\"edit\"),testId:\"conversation-rename-menu-item\",onClick:b}];c&&K.push({id:\"pin\",label:y?\"取消固定\":\"固定\",\nicon:U4(y?\"keep_off\":\"keep\"),testId:\"conversation-pin-menu-item\",accelerator:x?z:void 0,onClick:c});K.push({id:\"mark-read\",label:h?\"标为已读\":\"标为未读\",icon:U4(h?\"mark_chat_read\":\"mark_chat_unread\"),testId"
+    ],
+    [
+        "push({type:\"separator\"},{id:\"copy\",type:\"submenu\",label:\"Copy\",icon:U4(\"content_copy\"),items:FEc(\"copy\",t)});u.length",
+        "push({type:\"separator\"},{id:\"copy\",type:\"submenu\",label:\"复制\",icon:U4(\"content_copy\"),items:FEc(\"copy\",t)});u.length"
+    ],
+    [
+        ");v.length>0&&K.push({id:\"split\",type:\"submenu\",label:\"Split\",icon:U4(\"splitscreen_vertical_add\"),testId:\"conversation-split-submenu\"",
+        ");v.length>0&&K.push({id:\"split\",type:\"submenu\",label:\"拆分\",icon:U4(\"splitscreen_vertical_add\"),testId:\"conversation-split-submenu\""
+    ],
+    [
+        ";K.push({type:\"separator\"});q?K.push({id:\"stop\",label:\"Stop\",icon:U4(\"stop_circle\"),testId:\"conversation-stop-menu-item\",onClick:q}):g&&K.push({id:\"archive\",label:\"Archive\",\nicon:U4(\"archive\"),testId:\"conversation-archive-menu-item\",accelerator:x?A:void 0,onClick:g});K.push({id:\"delete\",label:\"Delete\",icon:U4(\"delete\"),testId:\"conversation-delete-menu-item\"",
+        ";K.push({type:\"separator\"});q?K.push({id:\"stop\",label:\"停止\",icon:U4(\"stop_circle\"),testId:\"conversation-stop-menu-item\",onClick:q}):g&&K.push({id:\"archive\",label:\"归档\",\nicon:U4(\"archive\"),testId:\"conversation-archive-menu-item\",accelerator:x?A:void 0,onClick:g});K.push({id:\"delete\",label:\"删除\",icon:U4(\"delete\"),testId:\"conversation-delete-menu-item\""
+    ],
+    [
+        "createElement(Ly,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"More options\",\"data-testid\":\"conversation-kebab\",onClick:c=>void c.",
+        "createElement(Ly,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"更多选项\",\"data-testid\":\"conversation-kebab\",onClick:c=>void c."
+    ],
+    [
+        "CascadeRunStatus.CANCELING&&!p&&(v||!u&&y>0);y=Math.max(y,1);\ny=m?\"Action required\":q===I.CascadeRunStatus.CANCELING?\"Canceling\":p?\"Working\":t?`${y} task${y===1?\"\":\"s\"} running`:u?\"Unread\":null;var z=(0,B.useMemo)(()=>{var A=d?.lastUserInputTime",
+        "CascadeRunStatus.CANCELING&&!p&&(v||!u&&y>0);y=Math.max(y,1);\ny=m?\"需要操作\":q===I.CascadeRunStatus.CANCELING?\"正在取消\":p?\"工作中\":t?`${y} 个任务运行中`:u?\"未读\":null;var z=(0,B.useMemo)(()=>{var A=d?.lastUserInputTime"
+    ],
+    [
+        ");return C.toDateString()===(new Date).toDateString()?`Updated ${E}`:`Updated ${C.toLocaleDateString(void 0,{month:\"short\",day:\"numeric\"",
+        ");return C.toDateString()===(new Date).toDateString()?`更新于 ${E}`:`更新于 ${C.toLocaleDateString(void 0,{month:\"short\",day:\"numeric\""
+    ],
+    [
+        "=(0,B.useMemo)(()=>Ma?B.createElement(B.Fragment,null,\"Archive Conversation\",B.createElement(\"span\",{className:\"ml-1 text-muted-foreground\"},Ma)):\"Archive Conversation\",[Ma]),Sa=(0,B.useMemo)(()=>{var vb=lb?\"Unpin\":\"Pin\";return La?B.createElement(B.Fragment,null,vb,B.createElement",
+        "=(0,B.useMemo)(()=>Ma?B.createElement(B.Fragment,null,\"归档会话\",B.createElement(\"span\",{className:\"ml-1 text-muted-foreground\"},Ma)):\"归档会话\",[Ma]),Sa=(0,B.useMemo)(()=>{var vb=lb?\"取消固定\":\"固定\";return La?B.createElement(B.Fragment,null,vb,B.createElement"
+    ],
+    [
+        "groupBy===\"repo\")return bb.parts;if(rb)return{standalone:\"Outside of Project\"};if(bb.parts)return bb.parts;if(c)return{plain:c};if(",
+        "groupBy===\"repo\")return bb.parts;if(rb)return{standalone:\"项目外\"};if(bb.parts)return bb.parts;if(c)return{plain:c};if("
+    ],
+    [
+        "noArchived:\"No archived conversations\",noConversations:\"No conversations yet\"};\nfunction fFc(a){var b=a.groups,c=a.groupBy,d=a.collapsedSectionIds",
+        "noArchived:\"No archived conversations\",noConversations:\"暂无会话\"};\nfunction fFc(a){var b=a.groups,c=a.groupBy,d=a.collapsedSectionIds"
+    ],
+    [
+        " pinned ${z.pinnedCount===1?\"conversation\":\"conversations\"}`:\"No conversations yet\")&&q.push({type:\"empty-placeholder\",id:`empty-placeholder-",
+        " pinned ${z.pinnedCount===1?\"conversation\":\"conversations\"}`:\"暂无会话\")&&q.push({type:\"empty-placeholder\",\nid:`empty-placeholder-"
+    ],
+    [
+        "push({type:\"show-more\",id:`show-more-${z.id}`,label:C?`See all (${z.items.length})`:\"See less\",groupId:z.id,isIndented:A})))}});return q};let gFc=!1",
+        "push({type:\"show-more\",id:`show-more-${z.id}`,label:C?`查看全部 (${z.items.length})`:\"收起\",groupId:z.id,isIndented:A})))}});return q};let gFc=!1"
+    ],
+    [
+        "\"Create a new Fig workspace from your initial prompt. Customize in General Settings, under Advanced.\"}},\ntFc=a=>({label:\"New Project\",tooltipText:\"Select a folder.\",disabled:!1,icon:a5,onClick:a.handleStartOsFolderPicker",
+        "\"Create a new Fig workspace from your initial prompt. Customize in General Settings, under Advanced.\"}},\ntFc=a=>({label:\"新建项目\",tooltipText:\"选择一个文件夹。\",disabled:!1,icon:a5,onClick:a.handleStartOsFolderPicker"
+    ],
+    [
+        "handleStartAbfsWorkspace?.()},type:\"VCS_WORKSPACE\"}),xFc=a=>({label:\"Create Project\",tooltipText:\"Create a new project using normal folders and/or citc workspaces.\",disabled:!1,icon:a5,onClick:a.handleStartExistingFlow,type:\"DEFAULT\"}),yFc=a=>[{...xFc(a),tooltipText:\"Create a new project from one or more folders.\"},...c5(a)],c5=a=>a.isCloudEnabled&&a.handleStartCloudProject?[{label:\"New Remote Project\",tooltipText:\"Create a project whose conversations run remotely.\",\ndisabled:!1,icon:rFc,onClick:a.handleStartCloudProject",
+        "handleStartAbfsWorkspace?.()},type:\"VCS_WORKSPACE\"}),xFc=a=>({label:\"创建项目\",tooltipText:\"使用普通文件夹、CitC 工作区或两者创建项目。\",disabled:!1,icon:a5,onClick:a.handleStartExistingFlow,type:\"DEFAULT\"}),yFc=a=>[{...xFc(a),tooltipText:\"从一个或多个文件夹创建项目。\"},...c5(a)],c5=a=>a.isCloudEnabled&&a.handleStartCloudProject?[{label:\"新建远程项目\",tooltipText:\"创建一个在远程环境中运行会话的项目。\",\ndisabled:!1,icon:rFc,onClick:a.handleStartCloudProject"
+    ],
+    [
+        "(a),...c5(a)],AFc=a=>[tFc(a),...c5(a)],BFc=a=>({label:\"New Workspace\",tooltipText:sFc(a.magicWorkspaceVcs),tag:b5,disabled:",
+        "(a),...c5(a)],AFc=a=>[tFc(a),...c5(a)],BFc=a=>({label:\"新建工作区\",tooltipText:sFc(a.magicWorkspaceVcs),tag:b5,disabled:"
+    ],
+    [
+        "icon:B.createElement($p,{name:\"settings\",size:14}),label:\"Project Settings\",position:\"right\",showOnHover:!0,testId:\"project-selector-item-settings\"",
+        "icon:B.createElement($p,{name:\"settings\",size:14}),label:\"项目设置\",position:\"right\",showOnHover:!0,testId:\"project-selector-item-settings\""
+    ],
+    [
+        ",{\"data-testid\":\"project-selector-search\",placeholder:F,containerClassName:\"mb-1\"}),\nB.createElement(XS,{\"data-testid\"",
+        ",{\"data-testid\":\"project-selector-search\",placeholder:F===\"Search Projects\"?\"搜索项目\":F===\"Search Recent Workspaces\"?\"搜索最近的工作区\":F,containerClassName:\"mb-1\"}),\nB.createElement(XS,{\"data-testid\""
+    ],
+    [
+        ",{className:\"text-xs px-2 py-2 text-muted-foreground\"},\"No matching \",C):v.trim()?d.map(Eb=>B.createElement(SFc,{key:Eb,id:Eb,",
+        ",{className:\"text-xs px-2 py-2 text-muted-foreground\"},C===\"workspaces\"?\"没有匹配的工作区\":\"没有匹配的项目\"):v.trim()?d.map(Eb=>B.createElement(SFc,{key:Eb,id:Eb,"
+    ],
+    [
+        "length>0&&B.createElement(SS,null,B.createElement(TS,null,\"Recent\"),Ga.map(Eb=>B.createElement(SFc,{key:`recent-${Eb}`,id",
+        "length>0&&B.createElement(SS,null,B.createElement(TS,null,\"最近\"),Ga.map(Eb=>B.createElement(SFc,{key:`recent-${Eb}`,id"
+    ],
+    [
+        "\"project-selector-this-machine-search\",searchPlaceholder:E?\"Search Workspaces\\u2026\":\"Search Projects\\u2026\"},Eb=>{Eb=e5(Ca,ra,Eb);return Eb.length===0?B.createElement",
+        "\"project-selector-this-machine-search\",searchPlaceholder:E?\"搜索工作区…\":\"搜索项目…\"},Eb=>{Eb=e5(Ca,ra,Eb);return Eb.length===0?B.createElement"
+    ],
+    [
+        "project-selector-machine-search-${Eb}`,searchPlaceholder:E?\"Search Workspaces\\u2026\":\n\"Search Projects\\u2026\"},md=>{md=e5(ec,ra,md);return md.length===0?B.createElement",
+        "project-selector-machine-search-${Eb}`,searchPlaceholder:E?\"搜索工作区…\":\n\"搜索项目…\"},md=>{md=e5(ec,ra,md);return md.length===0?B.createElement"
+    ],
+    [
+        "className:\"text-xs px-2 py-2 text-muted-foreground\"},Eb.trim()?`No matching ${C}`:`No remote ${C}`))})))):B.createElement(\"div\",{className:\"text-xs px-2 py-2 text-muted-foreground\"},\"No \",C,\" found\")),f&&B.createElement(B.Fragment,null,(pb.length>0||Fb",
+        "className:\"text-xs px-2 py-2 text-muted-foreground\"},Eb.trim()?(C===\"workspaces\"?\"没有匹配的工作区\":\"没有匹配的项目\"):(C===\"workspaces\"?\"没有远程工作区\":\"没有远程项目\")))})))):B.createElement(\"div\",{className:\"text-xs px-2 py-2 text-muted-foreground\"},C===\"workspaces\"?\"未找到工作区\":\"未找到项目\")),f&&B.createElement(B.Fragment,null,(pb.length>\n0||Fb"
+    ],
+    [
+        "selects===ca))),Fb.length>0&&(E?B.createElement(US,{title:\"Create Project\"},B.createElement(VS,{\"data-testid\":\"project-selector-create-project-trigger\"",
+        "selects===ca))),Fb.length>0&&(E?B.createElement(US,{title:\"创建项目\"},B.createElement(VS,{\"data-testid\":\"project-selector-create-project-trigger\""
+    ],
+    [
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",{className:\"truncate\"},\"Create Project\"))),B.createElement(MS,{side:\"right\",\nalign:\"start\",collisionBoundary",
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",{className:\"truncate\"},\"创建项目\"))),\nB.createElement(MS,{side:\"right\",align:\"start\",collisionBoundary"
+    ],
+    [
+        "\"ghost\",size:\"icon-sm\",className:\"shrink-0\",\"aria-label\":\"Workspace mismatch actions\",\ntooltip:\"More actions\",\"data-testid\":\"workspace-mismatch-menu\"},B.createElement",
+        "\"ghost\",size:\"icon-sm\",className:\"shrink-0\",\"aria-label\":\"工作区不匹配操作\",\ntooltip:\"更多操作\",\"data-testid\":\"workspace-mismatch-menu\"},B.createElement"
+    ],
+    [
+        "return!g||!b||m||p?null:B.createElement(VHc,{message:a?\"This conversation is in a different workspace.\":\"This project is associated with a different workspace.\"},B.createElement(WHc,null,!!h&&h.length>0&&",
+        "return!g||!b||m||p?null:B.createElement(VHc,{message:a?\"此会话属于其他工作区。\":\"此项目关联到其他工作区。\"},B.createElement(WHc,null,!!h&&h.length>0&&"
+    ],
+    [
+        "(l||!!c&&!k)&&B.createElement(NS,{onClick:v},\"Switch IDE Workspace\"),B.createElement(NS,{onClick:u},\"Dismiss\"),q&&B.createElement(NS,{onClick:q},\"Snooze for 24 Hours\")))};var YHc=a=>{var b=Gi(Di(),a),[c,d]=(0,B.useState)",
+        "(l||!!c&&!k)&&B.createElement(NS,{onClick:v},\"切换 IDE 工作区\"),B.createElement(NS,{onClick:u},\"忽略\"),q&&B.createElement(NS,{onClick:q},\"24 小时内不再提醒\")))};var YHc=a=>{var b=Gi(Di(),a),[c,d]=(0,B.useState)"
+    ],
+    [
+        "\"truncate\",d?\"text-muted-foreground\":\"text-foreground\")},b),B.createElement(\"span\",{className:\"flex items-center justify-end gap-1.5\"},\nf!==void 0&&B.createElement(\"span\",{className:\"text-muted-foreground\"},f,\"% left\"),B.createElement(cHb,{remainingFraction:a.remainingFraction",
+        "\"truncate\",d?\"text-muted-foreground\":\"text-foreground\")},_agZhHubUsageLabel(b)),B.createElement(\"span\",{className:\"flex items-center justify-end gap-1.5\"},f!==void 0&&B.createElement(\"span\",{className:\"text-muted-foreground\"},\"剩余 \",f,\"%\"),B.createElement(cHb,{remainingFraction:a.remainingFraction"
+    ],
+    [
+        "className:\"col-span-2 truncate text-muted-foreground\"},c))};var iJc=[\"low\",\"medium\",\"high\",\"xhigh\",\"max\"],r5={low:\"Low\",medium:\"Medium\",high:\"High\",xhigh:\"Extra\",max:\"Max\"};const jJc=new Map,kJc=/^(.*?)\\s*\\((low|medium|high|xhigh|max)(?:\\s+thinking)?\\)\\s*$/i",
+        "className:\"col-span-2 truncate text-muted-foreground\"},_agZhHubUsageLabel(c)))};var iJc=[\"low\",\"medium\",\"high\",\"xhigh\",\"max\"],r5={low:\"低\",medium:\"中\",high:\"高\",xhigh:\"额外\",max:\"最高\"};const jJc=new Map,kJc=/^(.*?)\\s*\\((low|medium|high|xhigh|max)(?:\\s+thinking)?\\)\\s*$/i"
+    ],
+    [
+        "\"pl-3 pr-4 h-9 flex items-center gap-1.5 rounded-lg bg-muted hover:bg-secondary border border-transparent text-sm font-medium text-foreground select-none cursor-pointer outline-none shadow-sm disabled:opacity-50 disabled:cursor-not-allowed\",title:\"Continue with Google\"},p?B.createElement($p,\n{name:\"check_circle\",size",
+        "\"pl-3 pr-4 h-9 flex items-center gap-1.5 rounded-lg bg-muted hover:bg-secondary border border-transparent text-sm font-medium text-foreground select-none cursor-pointer outline-none shadow-sm disabled:opacity-50 disabled:cursor-not-allowed\",title:\"继续使用 Google\"},p?B.createElement($p,{name:\"check_circle\",size"
+    ],
+    [
+        "ter flex-shrink-0\"},B.createElement(VMc,null)),\"Continue with Google\"),g&&B.createElement(TMc,{onClick:g}),E,n||p?!p&&z",
+        "ter flex-shrink-0\"},B.createElement(VMc,null)),\"继续使用 Google\"),g&&B.createElement(TMc,{onClick:g}),E,n||p?!p&&z"
+    ],
+    [
+        "\"text-xs text-muted-foreground hover:text-foreground underline bg-transparent border-none outline-none cursor-pointer p-0 font-normal disabled:opacity-50 disabled:cursor-not-allowed\"},\"Having trouble signing in?\"));return B.createElement(B.Fragment,null,B.createElement",
+        "\"text-xs text-muted-foreground hover:text-foreground underline bg-transparent border-none outline-none cursor-pointer p-0 font-normal disabled:opacity-50 disabled:cursor-not-allowed\"},\n\"登录遇到问题？\"));return B.createElement(B.Fragment,null,B.createElement"
+    ],
+    [
+        "createElement(Ly,{variant:\"ghost\",size:\"icon\",\"aria-label\":`More actions for ${d}`},B.createElement($p,{name:\"more_vert\",size:22}))),B.createElement",
+        "createElement(Ly,{variant:\"ghost\",size:\"icon\",\"aria-label\":`${d} 的更多操作`},B.createElement($p,{name:\"more_vert\",size:22}))),B.createElement"
+    ],
+    [
+        "($p,{name:\"delete\",size:16,className:\"text-red-500\"}),\"Delete\")))};const Q5={all:\"All\",skills:\"Skills\",rules:\"Rules\",builtin:\"Built In\",global:\"Global\",google3:\"Google3\"},cOc=[\"skills\",\"rules\"],dOc=[\"builtin\"",
+        "($p,{name:\"delete\",size:16,className:\"text-red-500\"}),\"删除\")))};const Q5={all:\"全部\",skills:\"技能\",rules:\"规则\",builtin:\"内置\",global:\"全局\",google3:\"Google3\"},cOc=[\"skills\",\"rules\"],dOc=[\"builtin\""
+    ],
+    [
+        ":b})),a.includes(\"agents\")&&B.createElement(d4,{title:\"Custom Agents\",count:Oa.length,isFirst:a[0]===\"agents\"},Wa&&B.createElement(\"div\",null,B.createElement(aT,{title:\"Custom Agent Error:\",message:Wa,onDismiss:()=>{Ya(null)}})),B.createElement(lOc,{rows:Oa,noun:\"custom agents\",\nemptyNote:\"No custom agents yet.\",MarkdownRenderer:b})),a.includes(\"mcp\")&&B.createElement(d4,{title:\"MCP Servers\",count:J?void 0:Va.length,isFirst:a[0]===\"mcp\",defaultCollapsed",
+        ":b})),a.includes(\"agents\")&&B.createElement(d4,{title:\"自定义智能体\",count:Oa.length,isFirst:a[0]===\"agents\"},Wa&&B.createElement(\"div\",null,B.createElement(aT,{title:\"自定义智能体错误:\",message:Wa,onDismiss:()=>{Ya(null)}})),B.createElement(lOc,{rows:Oa,noun:\"自定义智能体\",emptyNote:\"暂无自定义智能体。\",MarkdownRenderer:b})),a.includes(\"mcp\")&&B.createElement(d4,{title:\"MCP 服务器\",count:J?void 0:Va.length,isFirst:a[0]===\"mcp\",defaultCollapsed"
+    ],
+    [
+        "\"mark-all-read-menu-item\"},B.createElement(\"span\",{className:\"truncate\"},\"Mark All as Read\"))};function tPc(){return B.createElement(KS,null,B.createElement",
+        "\"mark-all-read-menu-item\"},B.createElement(\"span\",{className:\"truncate\"},\"全部标为已读\"))};function tPc(){return B.createElement(KS,null,B.createElement"
+    ],
+    [
+        "(sPc,null)))};const uPc=[],vPc=[{id:\"env:local\",label:\"This Computer\",icon:\"monitor\"},{id:\"env:cloud\",label:\"Remote\",icon:\"cloud\"}],S5={last_updated:\"Last Updated\",last_user_prompt:\"Last Prompt\",custom:\"Custom Order\"};function wPc({children:a}){return B.createElement(\"span\"",
+        "(sPc,null)))};const uPc=[],vPc=[{id:\"env:local\",label:\"本机\",icon:\"monitor\"},{id:\"env:cloud\",label:\"远程\",icon:\"cloud\"}],S5={last_updated:\"最近更新\",last_user_prompt:\"最近提问\",custom:\"自定义顺序\"};function wPc({children:a}){return B.createElement(\"span\""
+    ],
+    [
+        "displayOption),K=a===\"project\"||a===\"repo\",M=!K||G;G=K?\"Worktree\":H?G?\"Workspace + Worktree\":\"Workspace\":G?\"Project + Worktree\":\"Project\";var L={project:H?\"Workspace\":\"Project\",repo:\"Repo\",location:\"Environment\",status:\"Status\",none:\"None\"};K=[\"project\",...(y?[\"repo\",\"location\"]:[]),\"status\",\"none\"];var N=!!g&&a===\"project\";H=H?\"Sort Workspaces\":\"Sort Projects\";return B.createElement(KS,null,B.createElement(LS,{asChild",
+        "displayOption),K=a===\"project\"||a===\"repo\",M=!K||G;G=K?\"工作树\":H?G?\"工作区 + 工作树\":\"工作区\":G?\"项目 + 工作树\":\"项目\";var L={project:H?\"工作区\":\"项目\",repo:\"代码库\",location:\"环境\",status:\"状态\",none:\"无\"};K=[\"project\",...(y?[\"repo\",\"location\"]:[]),\"status\",\"none\"];var N=!!g&&a===\"project\";H=H?\"工作区排序\":\"项目排序\";return B.createElement(KS,null,B.createElement(LS,{asChild"
+    ],
+    [
+        "align:A,className:\"w-72 p-1\"},B.createElement(US,{title:\"Group By\"},B.createElement(VS,null,B.createElement(\"span\",{\"data-testid\":\"group-by-submenu-trigger\"},\"Group By\"),B.createElement(wPc,null,L[a])),B.createElement(MS,{",
+        "align:A,className:\"w-72 p-1\"},B.createElement(US,{title:\"分组方式\"},B.createElement(VS,null,B.createElement(\"span\",{\"data-testid\":\"group-by-submenu-trigger\"},\"分组方式\"),B.createElement(wPc,null,L[a])),B.createElement(MS,{"
+    ],
+    [
+        "group-by-option-${P}`},L[P])))))),B.createElement(US,{title:\"Sort Conversations\"},B.createElement(VS,null,B.createElement(\"span\",{\"data-testid\":\"sort-by-submenu-trigger\"},\"Sort Conversations\"),B.createElement(wPc,null,S5[c])),B.createElement(MS,",
+        "group-by-option-${P}`},L[P])))))),B.createElement(US,{title:\"会话排序\"},B.createElement(VS,null,B.createElement(\"span\",{\"data-testid\":\"sort-by-submenu-trigger\"},\"会话排序\"),B.createElement(wPc,null,S5[c])),B.createElement(MS,"
+    ],
+    [
+        "),\nB.createElement(RS,null),B.createElement(US,{title:\"Filter\"},B.createElement(VS,{disabled:t},B.createElement(\"span\",{\"data-testid\":\"filter-submenu-trigger\"},\"Filter\")),B.createElement(MS,{side:\"right\",align:\"start\",className",
+        "),\nB.createElement(RS,null),B.createElement(US,{title:\"筛选\"},B.createElement(VS,{disabled:t},B.createElement(\"span\",{\"data-testid\":\"filter-submenu-trigger\"},\"筛选\")),B.createElement(MS,{side:\"right\",align:\"start\",className"
+    ],
+    [
+        "createElement(\"span\",\n{\"data-testid\":\"filter-option-unread\"},\"Only Unread\")),q&&B.createElement(OS,{checked:l.includes(\"archived\"",
+        "createElement(\"span\",\n{\"data-testid\":\"filter-option-unread\"},\"仅未读\")),q&&B.createElement(OS,{checked:l.includes(\"archived\""
+    ],
+    [
+        "createElement(\"span\",{\"data-testid\":\"filter-option-archived\"},\"Archived\")),B.createElement(OS,{checked:l.includes(\"scheduled\")",
+        "createElement(\"span\",{\"data-testid\":\"filter-option-archived\"},\"已归档\")),B.createElement(OS,{checked:l.includes(\"scheduled\")"
+    ],
+    [
+        "createElement(\"span\",\n{\"data-testid\":\"filter-option-plugins\"},\"Plugins\")),y&&B.createElement(B.Fragment,null,B.createElement(",
+        "createElement(\"span\",\n{\"data-testid\":\"filter-option-plugins\"},\"插件\")),y&&B.createElement(B.Fragment,null,B.createElement("
+    ],
+    [
+        "label))))))),(M||J.length>0)&&B.createElement(US,{title:\"Display\"},\nB.createElement(VS,null,B.createElement(\"span\",{\"data-testid\":\"display-submenu-trigger\"},\"Display\")),B.createElement(MS,{side:\"right\",align:\"start\",className:\"w-52 p-1\"},M&&B.createElement(SS,null,B.createElement(TS,null,\"Subtitles\"),B.createElement(OS,{checked:h===\"on\",onCheckedChange",
+        "label))))))),(M||J.length>0)&&B.createElement(US,{title:\"显示\"},\nB.createElement(VS,null,B.createElement(\"span\",{\"data-testid\":\"display-submenu-trigger\"},\"显示\")),B.createElement(MS,{side:\"right\",align:\"start\",className:\"w-52 p-1\"},M&&B.createElement(SS,null,B.createElement(TS,null,\"副标题\"),B.createElement(OS,{checked:h===\"on\",onCheckedChange"
+    ],
+    [
+        "length>0&&B.createElement(SS,null,B.createElement(TS,null,\"Decorations\"),J.map(P=>\nB.createElement(yPc,{key:P.id,decoration:P",
+        "length>0&&B.createElement(SS,null,B.createElement(TS,null,\"装饰标记\"),J.map(P=>\nB.createElement(yPc,{key:P.id,decoration:P"
+    ],
+    [
+        "createElement(\"span\",{\"data-testid\":\"view-option-auto-pin\"},\"Auto Pin\")),u&&B.createElement(OS,{checked:t,onCheckedChange:()=>{u(!t)}},B.createElement(\"span\",{\"data-testid\":\"view-option-archived\"},\"Archived Only\")),B.createElement(RS,null),B.createElement(sPc,null))",
+        "createElement(\"span\",{\"data-testid\":\"view-option-auto-pin\"},\"自动固定\")),u&&B.createElement(OS,{checked:t,onCheckedChange:()=>{u(!t)}},B.createElement(\"span\",{\"data-testid\":\"view-option-archived\"},\"仅已归档\")),B.createElement(RS,null),B.createElement(sPc,null))"
+    ],
+    [
+        "N?[{testId:\"subagent-stop\",icon:\"stop_circle\",tooltip:\"Stop Subagent\",ariaLabel:\"Stop subagent\",onClick:()=>{c(og.STEP_REJECT,\"subagent_stop_button\")",
+        "N?[{testId:\"subagent-stop\",icon:\"stop_circle\",tooltip:\"停止子智能体\",ariaLabel:\"停止子智能体\",onClick:()=>{c(og.STEP_REJECT,\"subagent_stop_button\")"
+    ],
+    [
+        "0 transition-opacity font-medium\"},\"Approve\"),B.createElement(\"button\",{onClick:ha=>{c(og.STEP_REJECT,\"subagent_de",
+        "0 transition-opacity font-medium\"},\"批准\"),B.createElement(\"button\",{onClick:ha=>{c(og.STEP_REJECT,\"subagent_de"
+    ],
+    [
+        "\"text-xs cursor-pointer rounded px-1.5 py-0.5 bg-secondary text-secondary-foreground hover:opacity-90 transition-opacity font-medium\"},\n\"Deny\")):B.createElement(\"span\",{className:\"text-xs text-secondary-foreground\"},\"Blocked, needs input\")),X&&B.createElement(\"div\",{id:E,ref:G,onScroll:H,hidden",
+        "\"text-xs cursor-pointer rounded px-1.5 py-0.5 bg-secondary text-secondary-foreground hover:opacity-90 transition-opacity font-medium\"},\n\"拒绝\")):B.createElement(\"span\",{className:\"text-xs text-secondary-foreground\"},\"已阻塞，需要输入\")),X&&B.createElement(\"div\",{id:E,ref:G,onScroll:H,hidden"
+    ],
+    [
+        "\"text-xs text-muted-foreground hover:text-secondary-foreground cursor-pointer select-none pl-2 py-1 text-left transition-colors\"},x?\"Show less\":`Show ${q.length-8} more subagent${q.length-8===1?\"\":\"s\"}`)))},rRc={needsAttention:\"Needs attention\",running:\"Working\",done:\"Completed\",killed:\"Cancelled\"};\nvar sRc=({cascadeId:a,visibleCount:b,hideIdle:c,showGroupTitles",
+        "\"text-xs text-muted-foreground hover:text-secondary-foreground cursor-pointer select-none pl-2 py-1 text-left transition-colors\"},x?\"Show less\":`再显示 ${q.length-8} 个子智能体`)))},rRc={needsAttention:\"需要关注\",running:\"工作中\",done:\"已完成\",killed:\"已取消\"};\nvar sRc=({cascadeId:a,visibleCount:b,hideIdle:c,showGroupTitles"
+    ],
+    [
+        "\"flex flex-col gap-px\"},n.length===0&&B.createElement(E3,null,\"No subagents\"),C.flatMap(({id:F,group:G},H)=>[...(d&&!f&&G!==C[H-1]",
+        "\"flex flex-col gap-px\"},n.length===0&&B.createElement(E3,null,\"暂无子智能体\"),C.flatMap(({id:F,group:G},H)=>[...(d&&!f&&G!==C[H-1]"
+    ],
+    [
+        "\"text-xs text-muted-foreground hover:text-secondary-foreground cursor-pointer select-none pl-2 py-1 text-left transition-colors\"},q?\"Show less\":`Show ${b} more subagent${b===\n1?\"\":\"s\"}`))};function tRc({cascadeId:a,treeId:b,onOpened:c,visibleCount",
+        "\"text-xs text-muted-foreground hover:text-secondary-foreground cursor-pointer select-none pl-2 py-1 text-left transition-colors\"},q?\"收起\":`再显示 ${b} 个子智能体`))};function tRc({cascadeId:a,treeId:b,onOpened:c,visibleCount"
+    ],
+    [
+        "return B.createElement(Y5,{sectionId:\"subagents\",title:\"Subagents\",count:d,runningCount:f,cascadeId:a,treeId:b,onOpened:",
+        "return B.createElement(Y5,{sectionId:\"subagents\",title:\"子智能体\",count:d,runningCount:f,cascadeId:a,treeId:b,onOpened:"
+    ],
+    [
+        "B.createElement(Y5,{sectionId:\"backgroundTasks\",title:\"Background Tasks\",count:d,runningCount:f,cascadeId:a,treeId:b,onOpened:",
+        "B.createElement(Y5,{sectionId:\"backgroundTasks\",title:\"后台任务\",count:d,runningCount:f,cascadeId:a,treeId:b,onOpened:"
+    ],
+    [
+        ";return B.createElement(Y5,{sectionId:\"uploads\",title:\"Uploads\",count:d,cascadeId:a,treeId:b,onOpened:c,Body:xRc})}};",
+        ";return B.createElement(Y5,{sectionId:\"uploads\",title:\"上传文件\",count:d,cascadeId:a,treeId:b,onOpened:c,Body:xRc})}};"
+    ],
+    [
+        "\"pb-1 border-b border-border has-[+div:empty]:border-b-0\")},B.createElement(V5,{label:\"Overview\",trailing:q?void 0:B.createElement(FRc,{enabledSections",
+        "\"pb-1 border-b border-border has-[+div:empty]:border-b-0\")},B.createElement(V5,{label:\"概览\",trailing:q?void 0:B.createElement(FRc,{enabledSections"
+    ],
+    [
+        "actions:a})=>a.length===0?null:B.createElement(US,{title:\"Copy\"},B.createElement(VS,null,B.createElement($p,{name:\"content_copy\"",
+        "actions:a})=>a.length===0?null:B.createElement(US,{title:\"复制\"},B.createElement(VS,null,B.createElement($p,{name:\"content_copy\""
+    ],
+    [
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",null,\"Copy\")),B.createElement(MS,{side:\"right\",align:\"start\",className",
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",null,\"复制\")),B.createElement(MS,{side:\"right\",align:\"start\",className"
+    ],
+    [
+        "actions:a})=>a.length===0?null:B.createElement(US,{title:\"Fork\"},B.createElement(VS,null,B.createElement($p,{name:\"fork_left\"",
+        "actions:a})=>a.length===0?null:B.createElement(US,{title:\"派生\"},B.createElement(VS,null,B.createElement($p,{name:\"fork_left\""
+    ],
+    [
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",null,\"Fork\")),B.createElement(MS,{side:\"right\",align:\"start\",className",
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",null,\"派生\")),B.createElement(MS,{side:\"right\",align:\"start\",className"
+    ],
+    [
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",null,\"Split\")),B.createElement(MS,{side:\"right\",align:\"start\",className",
+        "\"text-secondary-foreground shrink-0\"}),B.createElement(\"span\",null,\"拆分\")),B.createElement(MS,{side:\"right\",align:\"start\",className"
+    ],
+    [
+        "useMemo)(()=>{var Q=[];a&&(Q.push({iconName:\"edit\",tooltip:\"Rename\",onClick:L}),Q.push({iconName:K?\"keep_off\":\"keep\",tooltip:K?\"Unpin\":\"Pin\",onClick:K?R=>{z(R)}:R=>{y(R)}}),A&&Q.push({iconName:J?\"unarchive\":\"archive\",tooltip:J?\"Restore\":\"Archive\",onClick:J?R=>{x(R)}:R=>{w(R)}}),l&&Q.push({iconName:\"smartphone\",\ntooltip:\"Remote Control\",onClick:()=>{n(!0)}}));return Q},[a,L,K,z,y,A,J,x,w,l",
+        "useMemo)(()=>{var Q=[];a&&(Q.push({iconName:\"edit\",tooltip:\"重命名\",onClick:L}),Q.push({iconName:K?\"keep_off\":\"keep\",tooltip:K?\"取消置顶\":\"置顶\",onClick:K?R=>{z(R)}:R=>{y(R)}}),A&&Q.push({iconName:J?\"unarchive\":\"archive\",tooltip:J?\"取消归档\":\"归档\",onClick:J?R=>{x(R)}:R=>{w(R)}}),l&&Q.push({iconName:\"smartphone\",tooltip:\"远程控制\",onClick:()=>{n(!0)}}));return Q},[a,L,K,z,y,A,J,x,w,l"
+    ],
+    [
+        "\"No pinned conversations\":g.startsWith(\"convgroup:\")?\n\"Drop to add to group\":\"No conversations yet\",isIndented:!hWc(g)})}}if(b==null||!a.some(m=>iWc(m,d)",
+        "\"No pinned conversations\":g.startsWith(\"convgroup:\")?\n\"拖放以添加到分组\":\"暂无会话\",isIndented:!hWc(g)})}}if(b==null||!a.some(m=>iWc(m,d)"
+    ],
+    [
+        "R=!q?.project?.isWorkspaceOnly&&!Q,T=!!c?.enabled&&!Q;c={copyLabel:`Copy ${x.capitalized} Name`,onCopyClick:G,revealLabel:m?.label,onRevealClick:m?.reveal,settingsLabel:R?`${x.capitalized} Settings`:void 0,onSettingsClick:R?P:void 0,ciderLabel:n?\"Open in Cider\":void 0,onCiderClick:n,archiveLabel:T?c?.label??`Archive ${x.capitalized}`:void 0,onArchiveClick:T?H:void 0,deleteLabel:Q?void 0:`Delete ${x.capitalized}`,onDeleteClick:Q?void 0:O};G=TVc(c);y=h?B.createElement",
+        "R=!q?.project?.isWorkspaceOnly&&!Q,T=!!c?.enabled&&!Q;const zhEntity=x.capitalized===\"Project\"?\"项目\":x.capitalized===\"Workspace\"?\"工作区\":x.capitalized;c={copyLabel:`复制${zhEntity}名称`,onCopyClick:G,revealLabel:m?.label,onRevealClick:m?.reveal,settingsLabel:R?`${zhEntity}设置`:void 0,onSettingsClick:R?P:void 0,ciderLabel:n?\"在 Cider 中打开\":void 0,onCiderClick:n,archiveLabel:T?c?.label??`归档${zhEntity}`:void 0,onArchiveClick:T?H:void 0,deleteLabel:Q?void 0:`删除${zhEntity}`,onDeleteClick:Q?void 0:O};G=TVc(c);y=h?B.createElement"
+    ],
+    [
+        "useCallback)(Kb=>{Kb=Kb.map(Da=>Da.slice(10));T(Kb)},[T]),Ra=J?\"Workspaces\":\"Projects\",Ga=h===\n\"none\"||h===\"status\"||h===\"location\"?\"Conversations\":Ra,Ua=x?`${Ga} (Archived)`:Ga,ab=dB(),Wa=dB(),[Ya,Ea]=hj(\"sidebar_auto_pin\",K4b,",
+        "useCallback)(Kb=>{Kb=Kb.map(Da=>Da.slice(10));T(Kb)},[T]),Ra=J?\"工作区\":\"项目\",Ga=h===\"none\"||h===\"status\"||h===\"location\"?\"会话\":Ra,Ua=x?`${Ga}（已归档）`:Ga,ab=dB(),Wa=dB(),[Ya,Ea]=hj(\"sidebar_auto_pin\",K4b,"
+    ],
+    [
+        "\"ghost\",size:\"icon-sm\",\"data-tooltip-id\":Qa,\"aria-label\":\"New Conversation\",className:\"hover:bg-sidebar-secondary\",onClick:()=>{Oa(",
+        "\"ghost\",size:\"icon-sm\",\"data-tooltip-id\":Qa,\"aria-label\":\"新建会话\",\nclassName:\"hover:bg-sidebar-secondary\",onClick:()=>{Oa("
+    ],
+    [
+        "\"add\",size:16})),B.createElement(Jy,{id:Qa,place:\"top\"},\"New Conversation\")),[Oa,Qa]),ib=CPc(),[,Sa]=iZ(),[bb,mb]=N4b(),{flatItems",
+        "\"add\",size:16})),B.createElement(Jy,{id:Qa,place:\"top\"},\"新建会话\")),[Oa,Qa]),ib=CPc(),[,Sa]=iZ(),[bb,mb]=N4b(),{flatItems"
+    ],
+    [
+        "\"secondary\",icon:B.createElement($p,{name:\"add\"}),\ntext:\"New Conversation\",href:z(w),\"data-testid\":\"new-conversation-button\",onActivate:()=>{t();N&&u()},selected:f,tooltipText:\"New Conversation\",tooltipKeybinding:G?.keybindings}),!E?.hideConversationHistory",
+        "\"secondary\",icon:B.createElement($p,{name:\"add\"}),text:\"新建会话\",href:z(w),\"data-testid\":\"new-conversation-button\",onActivate:()=>{t();N&&u()},selected:f,tooltipText:\"新建会话\",tooltipKeybinding:G?.keybindings}),!E?.hideConversationHistory"
+    ],
+    [
+        "B.createElement($p,{name:\"home_repair_service\"}),text:\"Customizations\",href:z(y),onClick:()=>{O(og.SIDECARS_OPEN,\"plugins_sidebar_button\")},onActivate:()=>{v.navigate({to:\"/customizations\"})},selected:h,tooltipText:\"Customizations\"}),L.map(Q=>B.createElement(n6,{key:Q.id,icon:B.createElement",
+        "B.createElement($p,{name:\"home_repair_service\"}),text:\"个性化\",href:z(y),onClick:()=>{O(og.SIDECARS_OPEN,\n\"plugins_sidebar_button\")},onActivate:()=>{v.navigate({to:\"/customizations\"})},selected:h,tooltipText:\"个性化\"}),L.map(Q=>B.createElement(n6,{key:Q.id,icon:B.createElement"
+    ],
+    [
+        "createElement(n6,{icon:B.createElement($p,{name:\"settings\"}),text:\"Settings\",onClick:()=>{a(og.SETTINGS_OPEN,\"settings_button\");f()},tooltipText:\"Settings\",tooltipKeybinding:g?.keybindings,\"data-testid\":\"settings-button\"",
+        "createElement(n6,{icon:B.createElement($p,{name:\"settings\"}),text:\"设置\",onClick:()=>{a(og.SETTINGS_OPEN,\"settings_button\");f()},tooltipText:\"设置\",tooltipKeybinding:g?.keybindings,\"data-testid\":\"settings-button\""
+    ],
+    [
+        "createElement(B.Fragment,null,B.createElement(V5,{label:\"Background Tasks\",testId:\"aux-pane-background-tasks-section\"}),B.createElement",
+        "createElement(B.Fragment,null,B.createElement(V5,{label:\"后台任务\",testId:\"aux-pane-background-tasks-section\"}),B.createElement"
+    ],
+    [
+        ".cascadeId:void 0})},hasSidebar:!1,accessibilityLabel:\"Overview\",getTabTitle:()=>\"Overview\",getTabIcon:()=>\"article\"},fileView:{Content:({treeId:",
+        ".cascadeId:void 0})},hasSidebar:!1,accessibilityLabel:\"概览\",getTabTitle:()=>\"概览\",getTabIcon:()=>\"article\"},fileView:{Content:({treeId:"
+    ],
+    [
+        "push({key:`bgtask__${oa.taskId}`,group:\"Background Tasks\",label:ca??oa.description,detail:ca&&ca!==oa.description?oa.description:\nvoid",
+        "push({key:`bgtask__${oa.taskId}`,group:\"后台任务\",label:ca??oa.description,detail:ca&&ca!==oa.description?oa.description:void"
+    ],
+    [
+        "\"running-items-tasks\",className:\"p-1\"},B.createElement(V5,{label:\"Background Tasks\"}),B.createElement(zQc,{cascadeId:a,treeId:b,visibleCount:\"all\",hideIdle:!0,showPreview:!1,source",
+        "\"running-items-tasks\",className:\"p-1\"},B.createElement(V5,{label:\"后台任务\"}),B.createElement(zQc,{cascadeId:a,treeId:b,visibleCount:\"all\",hideIdle:!0,showPreview:!1,source"
+    ]
+]

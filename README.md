@@ -2,11 +2,13 @@
 
 本项目为 Windows 和 macOS 版 **Antigravity IDE 2.6.0** 提供一键简体中文脚本补丁。自 2.5.2 起，不再使用 VSIX，也不需要单独安装 Python 或 Node.js；脚本直接调用 IDE 自带运行时完成精确替换、备份和校验。
 
+> **agy 1.5.2 已在本机 Mac 启用：**Windows/macOS 已确认共用相同前端原文，新增 868 条精确规则，源码与隔离验证见 [T30](docs/tasks/2026-11-06/task_20261106_T30_agy152-localization.md)。本机已完成 1.5.2 实装、中文设置/账户/模型菜单核对、真实回退 1.5.1 并再启用同一 1.5.2；旧代和原始备份保留。官方身份动态准入、前端哈希匹配及显式切换保持。实装记录见 [T31](docs/tasks/2026-11-06/task_20261106_T31_mac152-live.md)；Windows 原生验证待切换环境。
+
 > **2026-11-04 源码更新。** 补齐工具卡片、登录与设置标题、会话提示、MCP 和插件创建按钮，并优化首次 Hub 源码计数。Windows 1.4.12 的 826 条 Hub 规则已通过完整 HTTP 候选消费与语法检查；此前 Windows 本机 14 个目标文件升级、幂等和重启已核验。[升级说明追加](docs/tasks/2026-11-04/task_20261104_T19_model-plan-retag.md)尚未在 Windows 实装。实装证据见[本机安装记录](docs/tasks/2026-11-04/task_20261104_T16_live-install-counting.md)，早期窗口与十三图证据分别见 [T11](docs/tasks/2026-11-02/task_20261102_T11_live-ui.md)、[T12](docs/tasks/2026-11-03/task_20261103_T12_hub-display-followup.md)。
 
 > **macOS 1.5.0 适配：**已增加独立的 864 条 HTTP 规则，修复系统签名参数和 IDE 实际程序路径选择。真实安装、重签、重复安装、主要中文页面及最终生产脚本响应已验证，完整 CLI 的隔离恢复与故障回滚通过。2026-11-05 完成解锁后的取证收口，见 [T21 实测记录](docs/tasks/2026-11-04/task_20261104_T21_macos-agy150-live.md)。这只证明固定版本本机实测，不保证未来 agy 自动升级后兼容；Windows 独立实装证据见下方 T24。
 
-> **macOS 受管运行时：**启动使用独立保存的 agy 与安装时生成的中文脚本，更新查询在后端就绪后执行，不等待下载或实时翻译。切换需显式执行更新命令；未知版本保留当前可用版本。实现和分层验证见 [T22](docs/tasks/2026-11-05/task_20261105_T22_managed-agy.md)。
+> **macOS 受管运行时：**启动使用独立保存的 agy 与安装时准备的脚本，不等待下载或实时翻译。新内核经官方产品身份动态准入，前端按哈希复用词典，未知前端保留英文；切换需显式执行更新命令。动态准入源码与隔离验证见 [T29](docs/tasks/2026-11-06/task_20261106_T29_macos-dynamic-admission.md)，本机实装见 [T31](docs/tasks/2026-11-06/task_20261106_T31_mac152-live.md)，最初受管实现见 [T22](docs/tasks/2026-11-05/task_20261105_T22_managed-agy.md)。
 
 > **Windows 受管适配（2026-11-05 源码更新）：**启动和显式更新已分离，共享 agy 自动升级不切换受管版本。新版本按固定官方产品来源、摘要和 Google 签名准入；已知前端复用汉化，未知前端明确保留原文。受管启动、缓存交付和更新提示不调用 PowerShell。源码验证见 [T23](docs/tasks/2026-11-05/task_20261105_T23_windows-managed-agy.md)；[T24](docs/tasks/2026-11-05/task_20261105_T24_windows-managed-live.md)已验证实际 Electron 隔离恢复、日常安装/幂等、受管后端启动及原文 HTTP 与缓存一致性，完整 UI 和启动耗时未验收。
 
@@ -43,7 +45,7 @@
 - 内部提交：`9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd`
 - 中文补丁标记：`2.6.0.1`
 
-当前已知 HTTP 前端为 1.4.12 和 1.5.0；Windows/macOS 1.5.0 的原文哈希相同，复用同一规则。首次安装从 IDE 自带 agy 的共享槽或已核验旧备份准备独立受管副本，不改写共享程序。Windows x64 的后续 agy 按官方来源和签名准入，macOS arm64 保留已支持身份策略。IDE 官方更新设置保持原样；未来 IDE 壳升级仍需重新适配。Windows 显式安装/更新使用系统 .NET Framework 编译原生校验助手；运行时不编译，能力缺失会明确拒绝。
+当前已知 HTTP 前端为 1.4.12、1.5.0、1.5.1 和 1.5.2；Windows/macOS 在各自的 1.5.0、1.5.1、1.5.2 版本内原文哈希相同，各复用同一规则。首次安装从 IDE 自带 agy 的共享槽或已核验旧备份准备独立受管副本，不改写共享程序。Windows x64 / macOS arm64 的后续 agy 按官方产品来源、摘要和原生签名动态准入；已知前端按哈希复用词典，未知前端保留英文，不套用旧词典。日常启动使用与 IDE 安装绑定的受管绝对路径，不通过 PATH 查找独立 agy CLI；路径校验与内容身份校验同时保留。IDE 官方更新设置保持原样；未来 IDE 壳升级仍需重新适配。Windows 显式安装/更新使用系统 .NET Framework 编译原生校验助手；运行时不编译，能力缺失会明确拒绝。
 
 Windows 和 macOS 一键安装入口默认结束与目标安装路径完全匹配的 IDE 进程；不会按进程名全局强杀，也不会结束其他安装路径的实例。版本不符、路径不明确、文件不完整、备份不匹配或进程状态无法确认时，脚本会直接停止且不写入 IDE 文件。直接运行 `patch_cli.js` 时，只有显式传入 `--stop-running` 才会结束目标进程。
 
@@ -73,7 +75,7 @@ ELECTRON_RUN_AS_NODE=1 "$AGY_CN_NODE" ./patch_cli.js --check
 ELECTRON_RUN_AS_NODE=1 "$AGY_CN_NODE" ./patch_cli.js --update-managed
 ```
 
-更新命令只下载并接受补丁已支持的官方身份，先验证官方归档，再验证解包原件和签名；未知新版本会提示待适配，当前版本保留。也可用 `--update-managed --managed-source /绝对路径/agy` 导入已支持的官方原件。回退使用 `--rollback-managed <此前记录的64位generationID>`，中断恢复使用 `--recover-managed`；二者都要求目标 IDE 已关闭并通过完整校验。
+更新命令从固定官方产品清单准入新版本：先验证官方归档摘要及唯一普通文件入口，再验证解包原件的 Google Developer ID 签名；前端哈希已知则生成中文缓存，未知则保存原脚本并明确提示。也可用 `--update-managed --managed-source /绝对路径/agy` 导入官方原件：已知固定原件可离线验证，未知本地原件仍须匹配当前官方归档中的产品，签名有效本身不足。准入失败保留当前 active。回退使用 `--rollback-managed <此前记录的64位generationID>`，中断恢复使用 `--recover-managed`；二者都要求目标 IDE 已关闭并通过完整校验。日常启动和只读更新提示不下载或切换；清单发现新版本不代表已验证其与当前 IDE 的接口兼容。
 
 各代及事务历史保存在 `~/Library/Application Support/Antigravity IDE Chinese Patch/managed-agy/` 下，按安装路径、IDE 版本/commit、平台与架构隔离。官方原件、中文缓存和内容清单独立绑定；旧代不自动清理。标题组件失败时可保留界面汉化，并明确报告标题未应用；身份或缓存异常会拒绝启动受管程序。
 
@@ -111,7 +113,7 @@ macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/
 
 受管 Hub 的规则只在显式安装/更新时编译为中文缓存；IDE 启动注入不再携带两套 HTTP 词典、即时翻译器或共享槽回退。修改词典后需要显式重装以刷新受管缓存，当前运行中的安装不会因源码变化自动更新。此项减少注入体积，不代表已经测得启动耗时改善。
 
-`translations/rules/index.json` 按五个安装内 bundle 模块、1.4.12 的 `agy_hub_web` 与 Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150` 列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。按真实原文哈希选择规则，不按平台名称猜测兼容性。
+`translations/rules/index.json` 按五个安装内 bundle 模块、1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 共用的 `agy_hub_web_151` 与 1.5.2 共用的 `agy_hub_web_152` 列出有序 JSON 分片；译文只编辑对应分片，不维护旧聚合表。每片承接模块内一段连续规则，允许主题交叉，保留 source/target、模块归属和原始顺序。按真实原文哈希选择规则，不按平台名称猜测兼容性。
 
 版本更新时先运行 `npm run rules:audit -- --sample-dir <干净样本目录>`，按报告的分片路径和片内序号定位失配规则。新增分片同步更新索引；缺片、多余片或旧新格式混放会被拒绝。规则审计通过不代表所有真实界面已经覆盖。
 

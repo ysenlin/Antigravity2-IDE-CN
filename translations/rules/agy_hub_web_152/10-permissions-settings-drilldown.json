@@ -1,0 +1,58 @@
+[
+    [
+        "outsideWorkspaceFileAccessPolicy)}\nvar nB={request_review:{label:\"Request Review\",description:\"Every command requires approval.\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy",
+        "outsideWorkspaceFileAccessPolicy)}\nvar nB={request_review:{label:\"请求审查\",description:\"每条命令都需要批准。\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy"
+    ],
+    [
+        "AgentPermissionPreset.REQUEST_REVIEW}},\"default\":{label:\"Default\",description:\"Ask before sensitive operations.\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy",
+        "AgentPermissionPreset.REQUEST_REVIEW}},\"default\":{label:\"默认\",description:\"在敏感操作前询问。\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy"
+    ],
+    [
+        "permissionPreset:D.AgentPermissionPreset.DEFAULT}},auto:{label:\"Auto\",description:\"Automatically decide if commands run.\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy",
+        "permissionPreset:D.AgentPermissionPreset.DEFAULT}},auto:{label:\"自动\",description:\"自动决定命令是否运行。\",prefValues:{enableTerminalSandbox:!0,cascadeAutoExecutionPolicy"
+    ],
+    [
+        "permissionPreset:D.AgentPermissionPreset.AUTO}},turbo:{label:\"Turbo\",description:\"Run all commands without restrictions.\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy",
+        "permissionPreset:D.AgentPermissionPreset.AUTO}},turbo:{label:\"极速\",description:\"无限制运行所有命令。\",prefValues:{enableTerminalSandbox:!1,cascadeAutoExecutionPolicy"
+    ],
+    [
+        "\"opacity-70 hover:opacity-100 rounded-lg cursor-pointer flex items-center gap-1.5 border-none bg-transparent text-foreground h-8 px-2 shrink-0 -ml-2 transition-opacity\",\"aria-label\":\"Back\"},B.createElement($p,{name:\"arrow_back\",size:16}),B.createElement(\"span\",{className:\"text-sm font-medium\"},\"Back\"))),B.createElement(\"div\",{className:yi(\"flex justify-between items-start gap-4 w-full bg-transparent\"",
+        "\"opacity-70 hover:opacity-100 rounded-lg cursor-pointer flex items-center gap-1.5 border-none bg-transparent text-foreground h-8 px-2 shrink-0 -ml-2 transition-opacity\",\"aria-label\":\"返回\"},B.createElement($p,{name:\"arrow_back\",size:16}),B.createElement(\"span\",{className:\"text-sm font-medium\"},\"返回\"))),B.createElement(\"div\",{className:yi(\"flex justify-between items-start gap-4 w-full bg-transparent\""
+    ],
+    [
+        "addItem:l,removeItem:m,updateItem:k}};const uQ={allow:\"Allow\",ask:\"Ask\",deny:\"Deny\"};\nfunction fFb({item:a,index:b,onUpdate:c,onRemove:d,",
+        "addItem:l,removeItem:m,updateItem:k}};const uQ={allow:\"允许\",ask:\"询问\",deny:\"拒绝\"};\nfunction fFb({item:a,index:b,onUpdate:c,onRemove:d,"
+    ],
+    [
+        "!g&&B.createElement(\"button\",{onClick:()=>{h(!0);l(a.value)},className:\"text-secondary-foreground cursor-pointer p-0.5 flex items-center justify-center hover:text-foreground transition-colors rounded-md\",\"aria-label\":\"Edit\"},B.createElement($p,{name:\"edit\",size:14})),B.createElement(\"button\",{onClick:()=>{d(b)},className:\"text-secondary-foreground cursor-pointer p-0.5 flex items-center justify-center hover:text-foreground transition-colors rounded-md\",\n\"aria-label\":\"Remove\"},B.createElement($p,{name:\"close\",size:14}))))))}",
+        "!g&&B.createElement(\"button\",{onClick:()=>{h(!0);l(a.value)},className:\"text-secondary-foreground cursor-pointer p-0.5 flex items-center justify-center hover:text-foreground transition-colors rounded-md\",\"aria-label\":\"编辑\"},B.createElement($p,{name:\"edit\",size:14})),B.createElement(\"button\",{onClick:()=>{d(b)},className:\"text-secondary-foreground cursor-pointer p-0.5 flex items-center justify-center hover:text-foreground transition-colors rounded-md\",\n\"aria-label\":\"移除\"},B.createElement($p,{name:\"close\",size:14}))))))}"
+    ],
+    [
+        "grants:d,onChangeGrants:f,onItemChange:g,placeholder:h=\"Enter target...\",borderless:k=!1,disabled:l=!1}){var {items:m,addItem",
+        "grants:d,onChangeGrants:f,onItemChange:g,placeholder:h=\"输入目标...\",borderless:k=!1,disabled:l=!1}){var {items:m,addItem"
+    ],
+    [
+        "\"secondary\",size:\"sm\",disabled:l,onClick:()=>{y(!0)}},\"Add\")}),(m.length>0||x)&&B.createElement(\"div\",{className:",
+        "\"secondary\",size:\"sm\",disabled:l,onClick:()=>{y(!0)}},\"添加\")}),(m.length>0||x)&&B.createElement(\"div\",{className:"
+    ],
+    [
+        "\"Default\",shortDisplayName:\"Default\",shortDescription:\"Requires manual review for all terminal commands and file accesses outside of the working folders.\",\nlongDescription:\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\",iconName:\"shield_lock\"},full_machine_unix:{displayName:\"Full machine\",shortDisplayName:\"Machine\",shortDescription:\"All terminal commands require review. The agent can read or write to any file in the machine.\",longDescription:\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\",\niconName:\"laptop_shield\"},unrestricted_unix:{displayName:\"Turbo mode\",shortDisplayName:\"Turbo\",shortDescription:\"Disables all safety barriers for maximal iteration velocity.\",longDescription:\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\",iconName:\"gpp_maybe\"}},windows:{default_windows:{displayName",
+        "\"Default\",shortDisplayName:\"Default\",shortDescription:\"工作文件夹之外的所有终端命令与文件访问均需要人工审查。\",\nlongDescription:\"适用于注重安全性的日常开发。通过要求对所有终端命令以及项目目录之外的文件进行人工批准，将安全性置于速度之上。\",iconName:\"shield_lock\"},full_machine_unix:{displayName:\"整机访问\",shortDisplayName:\"整机\",shortDescription:\"所有终端命令都需要审查。智能体可以读取或写入机器中的任意文件。\",longDescription:\"适用于需要跨整台机器访问文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有提议的终端命令在运行前均需人工审查和批准。\",\niconName:\"laptop_shield\"},unrestricted_unix:{displayName:\"极速模式\",shortDisplayName:\"极速\",shortDescription:\"禁用所有安全屏障，以实现最大的迭代速度。\",longDescription:\"禁用所有安全屏障的高风险模式。智能体以完全的系统权限运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\",iconName:\"gpp_maybe\"}},windows:{default_windows:{displayName"
+    ],
+    [
+        "type:\"button\",variant:\"ghost\",size:\"icon\",\"aria-label\":\"Back\",onClick:b},B.createElement($p,{name:\"chevron_left\",size",
+        "type:\"button\",variant:\"ghost\",size:\"icon\",\"aria-label\":\"返回\",onClick:b},B.createElement($p,{name:\"chevron_left\",size"
+    ],
+    [
+        "if(La===\"mcp\"&&Va)return B.createElement(AP,{title:\"MCP Tools\",onBack:()=>{Ma(Nc)}},B.createElement(CP,null,bd));if(",
+        "if(La===\"mcp\"&&Va)return B.createElement(AP,{title:\"MCP 工具\",onBack:()=>{Ma(Nc)}},B.createElement(CP,null,bd));if("
+    ],
+    [
+        ",className:\"text-xs text-muted-foreground mt-2 px-1\"},\"Your agent\\u2019s ability to execute commands is also controlled by enterprise security policies.\",C&&B.createElement(B.Fragment,null,\" \",B.createElement",
+        ",className:\"text-xs text-muted-foreground mt-2 px-1\"},\"智能体执行命令的能力同样受企业安全策略的控制。\",C&&B.createElement(B.Fragment,null,\" \",B.createElement"
+    ],
+    [
+        "{type:\"button\",variant:\"ghost\",size:\"md\",\"aria-label\":\"Back\",onClick:a},B.createElement($p,{name:\"chevron_left\",size:20}),\"Back\"))}\nvar FLb=()=>{var a=mk(),b=ej().settings.isScreenVisible",
+        "{type:\"button\",variant:\"ghost\",size:\"md\",\"aria-label\":\"返回\",onClick:a},B.createElement($p,{name:\"chevron_left\",size:20}),\"返回\"))}\nvar FLb=()=>{var a=mk(),b=ej().settings.isScreenVisible"
+    ]
+]

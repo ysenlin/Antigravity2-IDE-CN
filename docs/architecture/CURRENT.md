@@ -1,6 +1,6 @@
 # 当前架构事实
 
-> 更新日期：2026-11-05。本文记录当前仓库与已观察的运行架构。
+> 更新日期：2026-11-06。本文记录当前仓库与已观察的运行架构。
 
 ## 交付形态
 
@@ -17,7 +17,7 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150` HTTP 前端模块。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
+- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 共用的 `agy_hub_web_151` 和 1.5.2 共用的 `agy_hub_web_152` HTTP 前端模块。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。
@@ -57,12 +57,12 @@ Windows/macOS 包装入口 ────────┘
 
 ## macOS 受管 agy 与切换事务
 
-- `managed_agy_profiles.js` 分开保存官方传输归档与 raw binary 身份，以及允许的运行副本、前端原文、规则和中文缓存摘要。官方 macOS 1.5.0 资产为 tar.gz，归档摘要不能与 raw agy 摘要混用，也不能进入运行 binary 接受集。显式更新先核归档，再用系统 tar 确认固定唯一普通入口 `antigravity` 并有界输出；随后 raw 双摘要、Google 签名及原 ZIP/cache 门禁保持。`managed_agy.js` 从已支持官方原件或严格验证的旧备份建立 generation，受限 ZIP 解析只读取唯一 `main.js`，调用 `hub_loader.js` 的同一生产编译器生成缓存。manifest 只能选择支持身份，不能自行扩展信任。
+- `managed_agy_profiles.js` 保留历史固定官方传输归档与 raw binary 身份，以及允许的运行副本、前端原文、规则和中文缓存摘要。归档摘要不能与 raw agy 摘要混用，也不能进入运行 binary 接受集。macOS 新版显式更新由可信 CLI 验证固定官方产品清单及 darwin-arm 资产路径，先核归档摘要，再在内存中有界解压唯一普通 `antigravity` 入口，验证原件 Google Developer ID；未知本地 raw 必须与该官方归档中的原件相同。固定历史原件与归档仍保留离线准入路径。受限 ZIP 解析只读取唯一 `main.js`，已知哈希调用 `hub_loader.js` 的同一生产编译器生成缓存，未知前端保存精确原文与空规则；manifest 不能自行扩展信任。
 - 存储按真实安装路径、IDE version/commit、平台和架构隔离，代目录包含官方原件、实际运行 `agy`、中文 `main.js` 和绑定清单。active 只含 generation ID；旧代和事务历史保留，不自动清理。旧外部标题备份只读导入，官方共享槽不写入。
 - `managed_runtime.js` 的自包含 reader 同时嵌入 `out/main.js` 和 `extensions/agy/vscode/extension.js`。运行宿主、IDE 产品身份、active、清单、路径和权限须匹配；冷进程异步完整校验运行 binary/cache，同进程按含 ctime/inode 的指纹复用，仍检查 pointer/fence。持久 stat 不能代替内容信任。
-- 扩展 acquire 直接返回受管路径，不调用官方 Gc updater；recovery 旁路也重验，diagnostics 报告最后选择路径。官方 `Ub()`/共享槽和 IDE 官方更新配置保留。READY 后一次可取消平台清单查询，跨启动/窗口状态限频六小时；不下载、不切换、不写共享程序。提示按明确的 raw/transport 身份区分，未知身份记录 `available_unsupported`；缓存绑定策略/catalog 和 generation，旧误报缓存或绑定变化会失效一次，损坏状态仍明确报错而不影响本地启动。提示 lease 的陈旧并发回收存在最坏重复一次只读查询的窄竞态，不承担安装锁或安全门禁职责。
+- 扩展 acquire 直接返回受管路径，不调用官方 Gc updater；recovery 旁路也重验，diagnostics 报告最后选择路径。官方 `Ub()`/共享槽和 IDE 官方更新配置保留。READY 后一次可取消平台清单查询，跨启动/窗口状态限频六小时；不下载、不切换、不写共享程序。新配置固定官方清单并以 policy3 区分已知 raw/transport，未知资产记录 `available_unverified`、`verification:not_performed`，不宣称已兼容；无固定清单字段的旧 macOS 配置保持 policy2。缓存绑定策略/catalog 和 generation，旧结果或绑定变化会失效，损坏状态仍明确报错而不影响本地启动。提示 lease 的陈旧并发回收存在最坏重复一次只读查询的窄竞态，不承担安装锁或安全门禁职责。
 - Hub 直接提供已验证缓存，不 fetch 原脚本、不实时翻译。随机路由、30 秒有效期、no-store、监听 PID/启动身份/可执行路径与祖先链核验保持；每次请求仍复核 owner。macOS helper 名称和可执行路径精确约束，拒绝名称前缀冒充。
-- CLI 提供 `--update-managed [--managed-source PATH]`、`--rollback-managed ID`、`--recover-managed`。默认重装复用合法 active，未知共享版本不会使可用受管版本失效；下载/激活只接受支持目录中的版本。标题转换/签名为可选组件，失败可退至已验证官方运行副本并报告；内容/身份/缓存错误仍阻断。
+- CLI 提供 `--update-managed [--managed-source PATH]`、`--rollback-managed ID`、`--recover-managed`。默认重装复用合法 active，未知共享版本不会使可用受管版本失效；新后端须经官方产品准入后显式激活。已安装 main/扩展中的可信配置须双方一致并通过版本绑定 core manifest/current 字节检查，后续 CLI 进程据此恢复已准入 tuple；动态旧代支持离线回退，不依赖最新清单仍指向旧版本。标题转换/签名为可选组件，失败可退至已验证官方运行副本并报告；内容/身份/缓存错误仍阻断。
 - 切换先准备完整临时 app 并签名、严格验签，冻结候选和完整差异，再持久记录 before/after、权限及 quarantine 差异。真实端原子发布已验签字节，不再 codesign；core 清单、文件和签名验证成功后提交 active，明确 committed 状态与 fence 最后收口。恢复先检查全写集，仅接受 before/after 内容，第三方变化拒绝覆盖。首次旧 runtime 不识 fence，故发布和提交前重查进程，安装期间必须保持 IDE 关闭。
 - macOS 入口使用 IDE 自带 Electron 的 Node 模式。`patch_cli.js` 在首个 require 前仅对该 CLI 进程设置 `process.noAsar = true`，保证完整 app 盘点、发布与清理访问物理 `.asar` 文件；GUI 运行时保持默认行为。真实入口另有隔离 app 安装/幂等/恢复、clone 清理和物理 JSONC 编辑回归，普通 Node 样本不能替代此证据。
 - 本机真实来源复制时，`com.apple.provenance` 会被系统重新赋值，尝试写回成功返回但读回不恢复。仅此精确键从候选等价和回滚字节等价中排除，诊断只存存在性、长度、摘要和计数，不直接写删或伪造它，也不宣称与安全无关。写入前真实来源两次检查仍比较全部原始属性；其他用户/未知属性严格保护，quarantine 仍精确恢复。该边界以真实来源临时 app、实际 Electron、用户属性跨原子写保留和系统严格验签独立验证。
@@ -81,6 +81,40 @@ Windows/macOS 包装入口 ────────┘
 - Windows CLI 使用完整临时资源候选和 journal 写集，发布保留权限且 active 最后提交；幂等路径同样校验 core manifest/原始备份。准备开始捕获可信代码、core manifest 和 active 身份，锁后写入前再确认，避免覆盖准备期的并发提交。每个最终 mutation guard 重查停止状态。恢复允许集由固定 producer 的全部精确备份路径生成，先检查全写集，第三方变化拒绝覆盖。共享 agy 和旧备份不写入。macOS 签名/临时 app 事务保留。
 - READY 后提示只读取固定官方清单，记录为未完成准入验证；提示不下载、不切换。实际验签只在显式安装/更新，运行时保证已准入字节不变，不每次启动联网检查证书撤销。旧非受管兼容代码不属于本轮零 PowerShell 结论。
 - 源码验证与独立审查见 [T23](../tasks/2026-11-05/task_20261105_T23_windows-managed-agy.md)。后续 [T24](../tasks/2026-11-05/task_20261105_T24_windows-managed-live.md)已在 Windows 日常 IDE 安装并验证幂等、14 项 current/original 与旧原件保持，实际 GUI 子进程从 active generation 运行 agy 1.5.0。实际后台 HTTP 原文 b883ff… 经 864 条生产规则编译，与安装缓存 361cb5… 逐字节一致；原共享槽未变。真实 UI、GUI loader 缓存响应和启动耗时仍待用户验收，未发布 Git。
+
+## agy 1.5.1 适配与 macOS 实装（T28）
+
+- 官方 macOS arm64 归档和 Windows x64 EXE 分别通过各自发布清单的 SHA-512 核验。严格提取的前端逐字节相同，均为 11,639,965 bytes，SHA-256 `aaf995887bebe10da052de37788fb1bb39dcc681e2b61c76c586ea3dd047a706`，共用 `agy_hub_web_151`。
+- 新模块为 17 片 / 835 条精确规则，生产匹配器完整消费且 classic JS 解析通过。规则 SHA-256 为 `46db2e8d902d8b19883c0d07f05a1857a6ba84559f60856738a074b316cb2af7`；中文缓存为 11,681,747 bytes，SHA-256 `545bc1a3fc680db94dcc4f18c23d8080c79852122a6943daddccf1b20f5bf389`。迁移时删除误翻协议键 `Skipped` 的非 UI 规则，并保留六个遥测参数原值；旧 1.4.12 / 1.5.0 词典与已授权身份不改写。
+- macOS 新增经原生 Google 签名核验的归档/原件及本地标题运行件身份；Windows 仍走既有官方产品清单和原生签名动态准入，没有凭 macOS 证据增加 Windows 签名白名单。Windows 原生安装、NTFS/Authenticode 与真实 GUI 验收尚未执行。
+- 新动态消费者及双平台原文测试、旧 1.5.0 样本和原生审计定向回归由独立 reviewer 复核。隔离生产 HTTP 工厂返回 200 / no-store / 相同中文缓存摘要；该实验的受管对象和 owner 为合成适配器，不代表真实 IDE 请求链通过。
+- 本机现已按后续明确授权启用受管 1.5.1，实际运行路径、运行件 SHA-512、IDE 祖先链与真实 HTTP 前端摘要相符，设置、账户、模型菜单及设置页重开中文；真实日志为 3 次重定向和 3 次 200，无拒绝或超时。旧 1.5.0 代和原始备份保持。前期 1.5.0 英文回退阶段仍未复现，隔离缓存/304/SW/并发反证也没有确定根因；不把升级成功直接称为原故障根因修复，见 [T28 交付调查](../work/2026-11-06/t28-hub-delivery-investigation.md)。
+- [T28 任务与验证](../tasks/2026-11-06/task_20261106_T28_agy151-adaptation.md)分别记录代码适配、临时候选、独立审查和未完成的真实运行态调查，不能将候选通过描述为本机英文问题已修复。
+- T28 诊断覆盖层将可选阶段 reporter 接到原生主进程日志，只记录固定分类及单调毫秒数。规范目标、frame、受管内容/owner、超时和回调门禁保持；首个 reporter 调用允许一次 `hook_active`，其余非目标不逐请求记录。当前 Mac 部署使用独立冻结的完整 1.5.1+诊断组合源码，10 个 profile 包含原 9 个历史对象，新前端为 835 条规则。组合独立审查、临时安装/幂等/精确恢复、1.5.0→1.5.1→1.5.0→1.5.1 生产 CLI、真实显式更新和重开后 14 项文件/备份与严格签名校验通过；用户语言配置和 active-language-pack 字节保持，既有派生缓存处理仍保留。Windows 原生验证待环境，未发布 Git。
+
+## macOS 动态准入（T29，T31 已在本机实装）
+
+- macOS arm64 新内核不再仅按后端版本白名单判断；固定官方清单与产品路径、归档摘要、唯一普通入口、原件 Google Developer ID 均通过后，由可信 CLI 记录实际 raw/runtime/frontend tuple。已知固定原件仍可离线引导，运行时不联网或验签准入新字节。
+- T29 取证时，官方 1.5.2 的前端 SHA-256 `feeac4a0159aa5bbabc2a6d1028ced1a4219678635891c1cb575574de97e5878` 未命中当时映射，因此候选为 `original`，缓存/HTTP 响应与 11,784,948 bytes 官方脚本逐字节相同；T29 未增加 1.5.2 静态 profile 或词典。后续 T30 为该内容新增中文前端映射，旧 original tuple 仍保持可回退。
+- 定向标准测试 91 项 / 56 通过 / 35 跳过 / 0 失败；相邻契约 38 项 / 26 通过 / 12 跳过 / 0 失败。真实签名样本、实际 temp app Electron 的生产安装/显式更新/跨进程 tuple 恢复/英文原文交付/离线回退/幂等/整个应用精确恢复八阶段通过；HTTP owner 为合成适配器，没有真实后端或 GUI 验收。独立安全审查和主控最终验收通过，细节见 [T29](../tasks/2026-11-06/task_20261106_T29_macos-dynamic-admission.md)。
+- T29 完成时本机真实安装为 T28 的 1.5.1，40 项关键对象摘要/存在性保持，仅完成代码与隔离验证；其后 T31 才执行真实安装。未知版本能通过官方身份准入不代表其 IDE API/启动参数兼容，未知前端也不代表已汉化；Windows 原生验证与 Git 发布仍未执行。
+
+## agy 1.5.2 前端适配（T30，T31 已在本机 Mac 启用）
+
+- 官方 Windows x64 raw 与 macOS arm64 archive 分别通过发布清单摘要核验，严格提取的前端逐字节相同，11,784,948 bytes，source SHA-256 `feeac4a0159aa5bbabc2a6d1028ced1a4219678635891c1cb575574de97e5878`。共用 `agy_hub_web_152` 的 18 分片 / 868 条规则，不增加 raw 版本白名单；仍经 T29 官方产品准入。
+- 当前源码 frontend tuple 的 rules SHA-256 为 `3f2512d12f054449f199807849b0418ebb8afb1502917dda647402075524eabd`，cache SHA-256 为 `63a0d43daab6e4ced1db85b1e74f837e82739ce6e957815dd164e88d6cccc2ac`，11,826,837 bytes。T30 修正 projects/workspaces 空态，T32 再缩短反馈规则锚点以移除上游接口 key 字面量；前后生成脚本逐字节相同，旧 `c72a…/63a0…` 和 `64ae…/ac605…` tuple 保留。最终定向测试 38/38、868 条完整消费、定向无重叠审计及 classic JS 语法通过。原文/候选消费者覆盖下载作用域/完整 payload、MCP 授权码回调、语音英文哨兵、协议解析和纯遥测保持；少量共用日志或 aria 英文保留，不以规则数宣称完整 UI 覆盖。
+- 修前 tuple 的实际 temp app Electron 原生双流程已通过：首次动态准入 1.5.2 中文安装、跨进程 reader/HTTP 精确中文缓存、幂等与恢复；T29 original 1.5.2 已准入代离线只刷新前端，原件/运行件及两代保持，原文与中文代均可回退，最后完整 app inventory/严格签名恢复。返修后的最小原生缓存验证另证实后端字节复用、新旧 tuple 可校验/选择、旧代不变、HTTP 200 正文与新缓存逐字节相同；未重放未变的完整 CLI。捕获官方 manifest、隔离配置/active 与合成 HTTP owner 的边界见任务，不是实际 GUI 结论。
+- T30 源码任务结束时本机 40 项关键对象保持不变、active 为 1.5.1；最终审查与源码验收见 [T30](../tasks/2026-11-06/task_20261106_T30_agy152-localization.md)。随后按明确授权由 T31 完成本机实装，见下节；Windows 原生验签/安装/GUI 和 Git 发布仍未执行。
+
+## 本机 Mac 1.5.2 实装与真实回退（T31）
+
+- 使用冻结已审 T30 最终源码，目标 IDE 2.6.0 / commit `9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd`。显式官方 152 raw 配合保存的官方归档，经在线固定产品清单摘要、raw 一致性及原生 Google 签名准入；初次临时下载超时没有绕过门禁或改生产代码。
+- 最终 tuple 的临时 151→152→151→同152/幂等→完整 app 恢复/严格签名通过后，正常关闭精确目标，生产 CLI 真实更新 152、重复安装 changed=false、回退既有151并重开验证，再启用同一152并重开。每次写前精确进程门禁，14 项 current/original 和严格签名通过；旧 active 回退时逐字节恢复。
+- 当前本机 active 为 1.5.2 / translated，cache `63a0d43daab6e4ced1db85b1e74f837e82739ce6e957815dd164e88d6cccc2ac`。29 个旧代/原始备份/用户 argv/共享 agy 保护对象不变，product 非 checksums 字段与原备份相等；未改用户语言配置、模型/权限/账户开关或发送业务消息。
+- 两次152与回退151均以实际进程路径、IDE祖先链、运行件摘要和其监听端口官方前端原文核对。真实主进程均记录 redirect/served_200 各2且无拒绝/native/timeout/503；原生 GUI 的152通用/账户/模型菜单与回退151设置/账户中文通过，最终152重开后仍中文。未单独捕获 GUI 已翻译响应正文，不把后端原文 GET 视为中文 body hash；完整精确缓存正文为 T30 隔离证据。
+- 真实回退验证仅指旧受管代选择；完整卸载汉化只在临时 app 验证。原英文故障根因仍不据此宣称修复；Windows、完整 UI/辅助技术覆盖和 Git 发布未验。详细命令、证据与审查见 [T31](../tasks/2026-11-06/task_20261106_T31_mac152-live.md)。
+
+- 提交前 [T32](../tasks/2026-11-06/task_20261106_T32_commit-anchor.md) 只缩短 151/152 各一个反馈成功锚点，规则数与缓存字节不变。151 当前源码 rules 为 `b1b32f52a047521b893cff19f1bde731af0cc4adbe0bb2a38d3a3228013f6e18`，历史 `46db…/545b…` 保留；152 当前源码规则身份见上节。本机继续使用 T31 已实装的 `c72a…/63a0…` tuple，没有为锚点清理再次实装或重启。
 
 ## 安全边界
 

@@ -322,24 +322,30 @@ function managedOptions(options, inspection) {
 
 function readInstalledManagedConfig(options, inspection) {
     const main = path.join(inspection.installDir, 'out/main.js');
-    const source = fs.readFileSync(main, 'utf8');
+    const mainBytes = fs.readFileSync(main), source = mainBytes.toString('utf8');
     const declarations = [...source.matchAll(/^const zhManagedConfig = (\{[^\r\n]*\});\r?$/gm)];
     if (!declarations.length) return undefined;
     if (declarations.length !== 1 || declarations[0][1].length > 1024 * 1024
         || !inspection.patched || inspection.partiallyPatched) throw Error('installed managed configuration is ambiguous');
     const extension = path.join(inspection.installDir, 'extensions/agy/vscode/extension.js');
-    const extensionConfig = [...fs.readFileSync(extension, 'utf8').matchAll(/^const zhManagedConfig = (\{[^\r\n]*\});\r?$/gm)];
+    const extensionBytes = fs.readFileSync(extension);
+    const extensionConfig = [...extensionBytes.toString('utf8').matchAll(/^const zhManagedConfig = (\{[^\r\n]*\});\r?$/gm)];
     if (extensionConfig.length !== 1 || extensionConfig[0][1] !== declarations[0][1]) throw Error('installed managed configurations disagree');
     const manifestPath = path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`, 'manifest.json');
-    nativeWindowsSecurity().validatePaths([main, extension, manifestPath].map(target => ({ path: target, directory: false, private: false })));
+    if ((options.platform || process.platform) === 'win32') nativeWindowsSecurity().validatePaths([main, extension, manifestPath].map(target => ({ path: target, directory: false, private: false })));
+    else for (const target of [main, extension, manifestPath]) {
+        const stat = fs.lstatSync(target);
+        if (!stat.isFile() || stat.nlink !== 1 || fs.realpathSync(target) !== target
+            || stat.uid !== process.getuid() || (stat.mode & 0o022) !== 0) throw Error('installed managed code path integrity changed');
+    }
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     if (manifest.schemaVersion !== 1 || manifest.ideVersion !== TARGET_IDE_VERSION || manifest.commit !== TARGET_COMMIT
         || manifest.patchVersion !== PATCH_VERSION) throw Error('installed managed backup binding changed');
     // Installed IDE code is the existing trust boundary; hashes check consistency, not authorship.
-    for (const [relative, target] of [['out/main.js', main], ['extensions/agy/vscode/extension.js', extension]]) {
+    for (const [relative, target, bytes] of [['out/main.js', main, mainBytes], ['extensions/agy/vscode/extension.js', extension, extensionBytes]]) {
         const record = manifest.files?.[relative];
         if (record?.target !== target || record.backup !== `files/${relative}`
-            || record.patchedSha256 !== managed.sha(fs.readFileSync(target))) throw Error('installed managed code integrity changed');
+            || record.patchedSha256 !== managed.sha(bytes) || !fs.readFileSync(target).equals(bytes)) throw Error('installed managed code integrity changed');
     }
     const config = JSON.parse(declarations[0][1]);
     if (config.schemaVersion !== 1 || JSON.stringify(config.binding) !== JSON.stringify(managed.bindingFor(options))
@@ -550,7 +556,7 @@ function runManagedInstallation(command, options, inspection) {
         };
         delete configOptions.admittedProfiles;
         delete configOptions.trustedConfig;
-        if (windows && command !== 'recover-managed') configOptions.trustedConfig = readInstalledManagedConfig(configOptions, inspection);
+        if (command !== 'recover-managed') configOptions.trustedConfig = readInstalledManagedConfig(configOptions, inspection);
         config = managed.runtimeConfig(configOptions);
         stopped = () => isManagedProcessRunning(options, config.root);
         common = { ...configOptions, isProcessRunning: stopped, verifyRecoveredFileSet: verifyApp };

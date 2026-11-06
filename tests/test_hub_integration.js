@@ -148,12 +148,13 @@ test('actual main safety handler preserves all original refusals before the hub 
     assert.equal(output.includes('Synthetic macOS label'), false);
     assert.equal(output.includes('compileHubSource'), false);
     assert.equal(output.includes('compileSource'), false);
-    assert.equal(output.split('zhHubRuntime.redirect(m,g)').length - 1, 1);
+    const reportCall = 'zhHubRuntime.redirect(m,g,(stage,ms)=>this.logService.warn("[Antigravity Chinese hub] main.js "+stage+" "+ms+"ms"))';
+    assert.equal(output.split(reportCall).length - 1, 1);
     assert.equal(output.split('const zhHubRuntime = (').length - 1, 1);
     assert.equal(output.split(PATCH_MARKER).length - 1, 1, 'serialized replacement syntax stays literal');
     assert.throws(() => injectHubLoader(source, rules, undefined, managedConfig), /marker/);
     assert.throws(() => injectHubLoader(PATCH_MARKER + '\nno native handler', rules, undefined, managedConfig), /seam/);
-    function callback(text, hooks) {
+    function callback(text, hooks, warnings = []) {
         const prefix = '$P.defaultSession.webRequest.onBeforeRequest(';
         const start = text.indexOf(prefix) + prefix.length;
         const end = text.indexOf('}),$P.defaultSession.webRequest.onHeadersReceived', start) + 1;
@@ -162,13 +163,14 @@ test('actual main safety handler preserves all original refusals before the hub 
             tn: { parse(value) { const url = new URL(value); return { scheme: url.protocol.slice(0, -1), path: url.pathname }; } },
             tr: { vscodeWebview: 'vscode-webview', vscodeFileResource: 'vscode-file' },
             d: () => false, u: () => false, l: () => false, s: new Set(),
-            logService: { error() {} }, zhHubRuntime: hooks,
+            logService: { error() {}, warn(message) { warnings.push(message); } }, zhHubRuntime: hooks,
         });
     }
     let calls = 0;
-    const hooks = { redirect(_details, done) { calls++; done({ cancel: false }); } };
+    const hooks = { redirect(_details, done, report) { calls++; if (report) report('eligible_ok', 4); done({ cancel: false }); } };
     const raw = callback(source, hooks);
-    const translated = callback(output, hooks);
+    const warnings = [];
+    const translated = callback(output, hooks, warnings);
     for (const url of ['vscode-webview://test/a', 'vscode-file://test/a', 'http://127.0.0.1/a.svg']) {
         let original, actual;
         raw({ url }, result => { original = result; });
@@ -183,6 +185,7 @@ test('actual main safety handler preserves all original refusals before the hub 
         assert.equal(actual.cancel, false);
     }
     assert.equal(calls, 3);
+    assert.deepEqual(warnings, Array(3).fill('[Antigravity Chinese hub] main.js eligible_ok 4ms'));
 });
 
 test('non-script requests never query or fetch a backend', async () => {

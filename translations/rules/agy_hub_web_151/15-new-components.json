@@ -1,0 +1,394 @@
+[
+    [
+        "createElement(\"div\",{className:\"text-sm font-medium\"},b?\"The remote workspace is not running\":\n`Nothing is running on port ${c}`),B.createElement(\"div\"",
+        "createElement(\"div\",{className:\"text-sm font-medium\"},b?\"远程工作区未运行\":\n`Nothing is running on port ${c}`),B.createElement(\"div\""
+    ],
+    [
+        ",{className:\"text-xs text-muted-foreground max-w-sm\"},\"This page is taking longer than expected to load, or it may be blocking embedded views (via X-Frame-Options or CSP).\",\nb?\" We'll keep waiting, or you can open it directly in a new tab.\":\"\"),a&&B.createElement(\"div\",{className:\"text-[11px] text-muted-foreground truncate max-w-sm\"",
+        ",{className:\"text-xs text-muted-foreground max-w-sm\"},\"此页面加载时间超出预期，或通过 X-Frame-Options 或 CSP 阻止了嵌入显示。\",\nb?\" 我们将继续等待，您也可以直接在新标签页中打开。\":\"\"),a&&B.createElement(\"div\",{className:\"text-[11px] text-muted-foreground truncate max-w-sm\""
+    ],
+    [
+        "\"search-web\",targetUrl:N7a(d),primaryText:d,secondaryText:\"Google Search\",\ndeletable:!1};if(f!==void 0){var k=b.find(n=>n.url===",
+        "\"search-web\",targetUrl:N7a(d),primaryText:d,secondaryText:\"Google 搜索\",\ndeletable:!1};if(f!==void 0){var k=b.find(n=>n.url==="
+    ],
+    [
+        "{U.preventDefault()},id:q,role:\"listbox\",\"aria-label\":\"Address bar suggestions\",\"data-testid\":\"browser-autocomplete-dropdown\",className",
+        "{U.preventDefault()},id:q,role:\"listbox\",\"aria-label\":\"地址栏建议\",\"data-testid\":\"browser-autocomplete-dropdown\",className"
+    ],
+    [
+        "createElement(\"button\",{type:\"button\",tabIndex:-1,\"aria-label\":\"Remove from history\",\"aria-keyshortcuts\":\"Shift+Delete\",title:\"Remove from history (Shift+Delete)\",\"data-testid\":\"browser-history-delete-item\",className",
+        "createElement(\"button\",{type:\"button\",tabIndex:-1,\"aria-label\":\"从历史记录中移除\",\"aria-keyshortcuts\":\"Shift+Delete\",title:\"从历史记录中移除（Shift+Delete）\",\"data-testid\":\"browser-history-delete-item\",className"
+    ],
+    [
+        "\"text-xl font-medium tracking-tight text-foreground mb-2\"},\"Your connection is not private\"),B.createElement(\"p\",{className:\"text-sm text-secondary-foreground leading-relaxed mb-3\"},\"Attackers might be trying to steal your information from\",\" \",B.createElement(\"strong\",{className:\"font-medium text-foreground\"},\na),\" (for example, passwords, messages, or credit cards).\"),B.createElement(\"div\",{className:\"text-xs font-mono text-muted-foreground tracking-wider uppercase mb-6\"",
+        "\"text-xl font-medium tracking-tight text-foreground mb-2\"},\"您的连接不是私密连接\"),B.createElement(\"p\",{className:\"text-sm text-secondary-foreground leading-relaxed mb-3\"},\"攻击者可能正试图从以下网站窃取您的信息：\",\" \",B.createElement(\"strong\",{className:\"font-medium text-foreground\"},\na),\"（例如密码、消息或信用卡信息）。\"),B.createElement(\"div\",{className:\"text-xs font-mono text-muted-foreground tracking-wider uppercase mb-6\""
+    ],
+    [
+        "\"px-4 py-1.5 rounded-full text-xs font-medium border border-border text-foreground hover:bg-muted transition-colors\"},\nf?\"Hide advanced\":\"Advanced\"),B.createElement(\"button\",{type:\"button\",\"data-testid\"",
+        "\"px-4 py-1.5 rounded-full text-xs font-medium border border-border text-foreground hover:bg-muted transition-colors\"},\nf?\"隐藏高级选项\":\"Advanced\"),B.createElement(\"button\",{type:\"button\",\"data-testid\""
+    ],
+    [
+        "\"px-4 py-1.5 rounded-full text-xs font-medium bg-primary text-primary-foreground hover:opacity-90 transition-opacity\"},\"Back to safety\")),f&&B.createElement(\"div\",{\"data-testid\":\"browser-cert-advanced-panel\"",
+        "\"px-4 py-1.5 rounded-full text-xs font-medium bg-primary text-primary-foreground hover:opacity-90 transition-opacity\"},\"返回安全页面\")),f&&B.createElement(\"div\",{\"data-testid\":\"browser-cert-advanced-panel\""
+    ],
+    [
+        "ransition-opacity disabled:opacity-50\"},\"Proceed to \",a,\" (unsafe)\"))))};fu",
+        "ransition-opacity disabled:opacity-50\"},\"继续前往 \",a,\"（不安全）\"))))};fu"
+    ],
+    [
+        "className:\"text-center text-xs text-muted-foreground\"},\"No compatible devices found.\"):m.devices.map(L=>{var N=L.id===J;return B.createElement",
+        "className:\"text-center text-xs text-muted-foreground\"},\"未找到兼容设备。\"):m.devices.map(L=>{var N=L.id===J;return B.createElement"
+    ],
+    [
+        "createElement(B.Fragment,null,B.createElement(ayb,{title:\"Cookies and site data\",subtitle:n.host,onBack:()=>{g(\"root\")}}),B.createElement",
+        "createElement(B.Fragment,null,B.createElement(ayb,{title:\"Cookie 和网站数据\",subtitle:n.host,onBack:()=>{g(\"root\")}}),B.createElement"
+    ],
+    [
+        "className:\"text-secondary-foreground leading-relaxed\"},\n\"Clearing cookies and site data for \",n.host,\" may sign you out of this site.\"),B.createElement(\"button\",{type:\"button\",disabled:h,onClick",
+        "className:\"text-secondary-foreground leading-relaxed\"},\n\"清除以下网站的 Cookie 和网站数据：\",n.host,\"，可能会使您退出该网站。\"),B.createElement(\"button\",{type:\"button\",disabled:h,onClick"
+    ],
+    [
+        ",{name:\"delete\",size:14}),B.createElement(\"span\",null,\"Clear cookies and site data\")),l===\"cleared\"&&B.createElement(\"span\",\n{className:\"text-secondary-foreground\",\"data-testid\":\"url-security-site-data-cleared\"},\"Site data cleared for \",n.host,\".\"),l===\"failed\"&&B.createElement(\"span\",{className:\"text-error\"},\"Could not clear site data for \",n.host,\".\"))):B.createElement(B.Fragment,null,B.createElement",
+        ",{name:\"delete\",size:14}),B.createElement(\"span\",null,\"清除 Cookie 和网站数据\")),l===\"cleared\"&&B.createElement(\"span\",\n{className:\"text-secondary-foreground\",\"data-testid\":\"url-security-site-data-cleared\"},\"已清除以下网站的网站数据：\",n.host,\".\"),l===\"failed\"&&B.createElement(\"span\",{className:\"text-error\"},\"无法清除以下网站的网站数据：\",n.host,\".\"))):B.createElement(B.Fragment,null,B.createElement"
+    ],
+    [
+        "(\"cookies\")},testId:\"url-security-cookies-row\"},\"Cookies and site data\"))))))};const fyb=2*Math.PI*10,gyb=new WeakMap;function",
+        "(\"cookies\")},testId:\"url-security-cookies-row\"},\"Cookie 和网站数据\"))))))};const fyb=2*Math.PI*10,gyb=new WeakMap;function"
+    ],
+    [
+        "\"flex items-center justify-center rounded p-1 pointer-coarse:p-2 text-secondary-foreground hover:bg-muted transition-colors shrink-0 disabled:opacity-40 disabled:pointer-events-none\",\n\"relative\"),\"aria-label\":p?u===void 0?\"Downloads, in progress\":`Downloads, ${Math.round(u*100)}% complete`:\"Downloads\"",
+        "\"flex items-center justify-center rounded p-1 pointer-coarse:p-2 text-secondary-foreground hover:bg-muted transition-colors shrink-0 disabled:opacity-40 disabled:pointer-events-none\",\n\"relative\"),\"aria-label\":p?u===void 0?\"下载进行中\":`Downloads, ${Math.round(u*100)}% complete`:\"Downloads\""
+    ],
+    [
+        ":\"Chat\",settings:[\"verboseConversationSteps\"]},{title:\"Chat Layout\",settings:[\"themeMode\",\"conversationWidth\",\"artifactWidth\"",
+        ":\"Chat\",settings:[\"verboseConversationSteps\"]},{title:\"会话布局\",settings:[\"themeMode\",\"conversationWidth\",\"artifactWidth\""
+    ],
+    [
+        "eryStrategy\"]},{title:\"Chat Input\",settings:[\"enterToSendOnMobile\"]}]}],[\"Browser\",{sect",
+        "eryStrategy\"]},{title:\"会话输入\",settings:[\"enterToSendOnMobile\"]}]}],[\"Browser\",{sect"
+    ],
+    [
+        ")}}},\"Change\\u2026\"))})),g&&B.createElement(GO,{label:\"Browsing History\",description:c?\"Clear visited URLs and autocomplete suggestions from side panel preview.\":\"Clear visited URLs and autocomplete suggestions from the built-in browser.\",\nrightElement:B.createElement(ry,{variant:\"secondary\"",
+        ")}}},\"Change\\u2026\"))})),g&&B.createElement(GO,{label:\"浏览历史记录\",description:c?\"清除侧边面板预览中访问过的网址和自动补全建议。\":\"清除内置浏览器中访问过的网址和自动补全建议。\",\nrightElement:B.createElement(ry,{variant:\"secondary\""
+    ],
+    [
+        "return B.createElement(GO,{label:\"Voice\",description:b?\"The voice Jetski speaks with.\":\"The voice used in Voice mode. Powered by Gemini Live.\",rightElement:B.createElement(\"div\",{className:\"flex items-center gap-3\"",
+        "return B.createElement(GO,{label:\"Voice\",description:b?\"Jetski 使用的语音。\":\"语音模式使用的语音。由 Gemini Live 提供支持。\",rightElement:B.createElement(\"div\",{className:\"flex items-center gap-3\""
+    ],
+    [
+        "return B.createElement(GO,{label:\"Volume\",description:b?\"How loud Jetski's voice is.\":\"How loud Antigravity's voice is.\",rightElement:B.createElement(\"div\",{className:\"flex items-center gap-3\"",
+        "return B.createElement(GO,{label:\"Volume\",description:b?\"Jetski 语音的音量。\":\"Antigravity 语音的音量。\",rightElement:B.createElement(\"div\",{className:\"flex items-center gap-3\""
+    ],
+    [
+        "\"voiceVolume\");return d||f||c?B.createElement(HO,{title:b?\"Voice\":\"Voice mode\",id:\"voice\"},B.createElement(FO,null,d&&B.createElement",
+        "\"voiceVolume\");return d||f||c?B.createElement(HO,{title:b?\"Voice\":\"语音模式\",id:\"voice\"},B.createElement(FO,null,d&&B.createElement"
+    ],
+    [
+        "createElement(rP,{nativeOnMobile:!0,label:\"Remote\",\ndescription:\"Controls permissions for remote conversations.\",disabled:W,tooltip:ja,value:UA[ba.getEffectiveSettingValue",
+        "createElement(rP,{nativeOnMobile:!0,label:\"Remote\",\ndescription:\"控制远程会话的权限。\",disabled:W,tooltip:ja,value:UA[ba.getEffectiveSettingValue"
+    ],
+    [
+        ",{className:\"mt-1 text-xs text-red-500\",role:\"alert\"},\"Sign-in failed: \",Pa.lastSignInError),Ib&&B.createElement($Jb,{disabled",
+        ",{className:\"mt-1 text-xs text-red-500\",role:\"alert\"},\"登录失败：\",Pa.lastSignInError),Ib&&B.createElement($Jb,{disabled"
+    ],
+    [
+        "\"mt-1 text-xs text-muted-foreground\"},\nB.createElement(\"span\",{role:\"status\"},\"Finish signing in in your browser.\"),\" \",B.createElement(ry,{variant:\"link\",size:\"custom\"",
+        "\"mt-1 text-xs text-muted-foreground\"},\nB.createElement(\"span\",{role:\"status\"},\"请在浏览器中完成登录。\"),\" \",B.createElement(ry,{variant:\"link\",size:\"custom\""
+    ],
+    [
+        "disabled:cb,onClick:()=>{Ca(Pa.serverName,{paste:!0})}},\"Paste a code instead\"))),tb&&B.createElement(aKb,{label:Pa.displayName,value",
+        "disabled:cb,onClick:()=>{Ca(Pa.serverName,{paste:!0})}},\"改为粘贴验证码\"))),tb&&B.createElement(aKb,{label:Pa.displayName,value"
+    ],
+    [
+        "\"text-link hover:underline inline-flex items-center gap-1\"},B.createElement(\"span\",null,\"Get API key\"),B.createElement(Kp,{name:\"open_in_new\",size:13,className",
+        "\"text-link hover:underline inline-flex items-center gap-1\"},B.createElement(\"span\",null,\"获取 API 密钥\"),B.createElement(Kp,{name:\"open_in_new\",size:13,className"
+    ],
+    [
+        "useContext(Fz),c=b?.isGoogleInternal??!0?\"Live transcript\":\"Voice transcript\",d=b?.cascadeContext?.state?.agentStateProvider,f=ms(a",
+        "useContext(Fz),c=b?.isGoogleInternal??!0?\"Live transcript\":\"语音转写\",d=b?.cascadeContext?.state?.agentStateProvider,f=ms(a"
+    ],
+    [
+        "(RS,{iconName:b?\"check\":\"content_copy\",\"aria-label\":b?\"Copied transcript\":\"Copy transcript\",dataTestId:\"copy-voice-transcript\",dataTooltipId:d,onClick",
+        "(RS,{iconName:b?\"check\":\"content_copy\",\"aria-label\":b?\"已复制转写内容\":\"复制转写内容\",dataTestId:\"copy-voice-transcript\",dataTooltipId:d,onClick"
+    ],
+    [
+        "createElement(py,{id:d,place:\"bottom-end\"},b?\"Copied\":\"Copy transcript\")):null}\nfunction KNb({inputs:a}){var b=a.cascadeId,c=",
+        "createElement(py,{id:d,place:\"bottom-end\"},b?\"Copied\":\"复制转写内容\")):null}\nfunction KNb({inputs:a}){var b=a.cascadeId,c="
+    ],
+    [
+        "ype:\"googleSymbol\",name:\"article\"},text:a??(b?\"Live transcript\":\"Voice transcript\")})},Content:KNb,hideFindInPane:!0}};/*\n ",
+        "ype:\"googleSymbol\",name:\"article\"},text:a??(b?\"Live transcript\":\"语音转写\")})},Content:KNb,hideFindInPane:!0}};/*\n "
+    ],
+    [
+        "null};const L_b={id:\"devTooling.resetOnboarding\",label:\"Developer: Reset Onboarding\"},M_b={id:\"devTooling.resetNux\",label:\"Developer: Reset NUX\"};function N_b(){var a=Ni().get(\"devToolingFeature\"),b",
+        "null};const L_b={id:\"devTooling.resetOnboarding\",label:\"开发者：重置引导流程\"},M_b={id:\"devTooling.resetNux\",label:\"开发者：重置新用户体验\"};function N_b(){var a=Ni().get(\"devToolingFeature\"),b"
+    ],
+    [
+        "onSecondaryClick:u};case 65:return{primaryCtaText:a.primaryCtaText||\"Open Remote Control\",onPrimaryClick:v,secondaryCtaText:\"Dismiss\",onSecondaryClick",
+        "onSecondaryClick:u};case 65:return{primaryCtaText:a.primaryCtaText||\"打开远程控制\",onPrimaryClick:v,secondaryCtaText:\"Dismiss\",onSecondaryClick"
+    ],
+    [
+        "\"button\",variant:\"secondary\",size:\"icon-lg\",\"aria-label\":\"Open in tab\",tooltip:\"Open in tab\",\"data-testid\":\"agent-embed-open-button\",onClick:()=>g",
+        "\"button\",variant:\"secondary\",size:\"icon-lg\",\"aria-label\":\"在标签页中打开\",tooltip:\"在标签页中打开\",\"data-testid\":\"agent-embed-open-button\",onClick:()=>g"
+    ],
+    [
+        "\"VmNotRunning\";R=S||l&&!Q&&!R&&!H;R!==l&&m(R);var T=R?\"Click to load\":v;b=Q?B.createElement(B.Fragment,null,B.createElement",
+        "\"VmNotRunning\";R=S||l&&!Q&&!R&&!H;R!==l&&m(R);var T=R?\"点击加载\":v;b=Q?B.createElement(B.Fragment,null,B.createElement"
+    ],
+    [
+        "REMOTE_AGENT_AT_CAPACITY:{kind:\"capacity\",raisedAt:\"wake\",title:\"Remote agents are busy\"},REMOTE_AGENT_ENVIRONMENT_TIME_EXHAUSTED:{kind:\"limit\",raisedAt:\"wake\",title:\"Daily environment time used\"},REMOTE_AGENT_ENVIRONMENT_LIMIT:{kind:\"limit\",raisedAt:\"wake\",title:\"Too many environments running\"},REMOTE_AGENT_ACTIVE_CONVERSATION_LIMIT:{kind:\"limit\",raisedAt:\"send\",title:\"Daily conversation limit reached\"},REMOTE_AGENT_CONVERSATION_LIMIT:{kind:\"limit\",raisedAt:\"send\",title:\"Conversation limit reached\"}};function Wec(){var a=Vj();return(0,B.useMemo)(()=>(",
+        "REMOTE_AGENT_AT_CAPACITY:{kind:\"capacity\",raisedAt:\"wake\",title:\"远程智能体正忙\"},REMOTE_AGENT_ENVIRONMENT_TIME_EXHAUSTED:{kind:\"limit\",raisedAt:\"wake\",title:\"已用完每日环境时长\"},REMOTE_AGENT_ENVIRONMENT_LIMIT:{kind:\"limit\",raisedAt:\"wake\",title:\"正在运行的环境过多\"},REMOTE_AGENT_ACTIVE_CONVERSATION_LIMIT:{kind:\"limit\",raisedAt:\"send\",title:\"已达到每日会话上限\"},REMOTE_AGENT_CONVERSATION_LIMIT:{kind:\"limit\",raisedAt:\"send\",title:\"已达到会话上限\"}};function Wec(){var a=Vj();return(0,B.useMemo)(()=>("
+    ],
+    [
+        ",\"Local only\"):b?B.createElement(u2,{variant:\"muted\"},\"Remote only\"):null;ja=N?!!P.cloud?.connected:S||ja;return B.createElement",
+        ",\"Local only\"):b?B.createElement(u2,{variant:\"muted\"},\"仅限远程\"):null;ja=N?!!P.cloud?.connected:S||ja;return B.createElement"
+    ],
+    [
+        "\"flex-1 text-xs text-muted-foreground\",role:\"status\"},\n\"Finish signing in to \",G,\" in your browser.\"),t&&B.createElement(ry,{variant:\"ghost\",size:\"xs\",\"data-testid\":\"mcp-server-paste-code-instead\",onClick:t},\"Paste a code instead\"),B.createElement(ry,{variant:\"ghost\",size:\"xs\",onClick",
+        "\"flex-1 text-xs text-muted-foreground\",role:\"status\"},\n\"请完成登录：\",G,\"（在浏览器中）。\"),t&&B.createElement(ry,{variant:\"ghost\",size:\"xs\",\"data-testid\":\"mcp-server-paste-code-instead\",onClick:t},\"改为粘贴验证码\"),B.createElement(ry,{variant:\"ghost\",size:\"xs\",onClick"
+    ],
+    [
+        "createElement(\"p\",{className:\"text-xs text-muted-foreground\"},\"Pick one of these themes under Preset in Settings > Appearance.\"),B.createElement(ry,{variant:\"secondary\",size:\"xs\",className",
+        "createElement(\"p\",{className:\"text-xs text-muted-foreground\"},\"在“设置 > 外观”的“预设”中选择这些主题。\"),B.createElement(ry,{variant:\"secondary\",size:\"xs\",className"
+    ],
+    [
+        "\"plugin-themes-open-appearance\",onClick:()=>{g?.();m({targetScreen:\"Appearance\"})}},\"Open Appearance\")),B.createElement(\"div\",{className:\"flex flex-col gap-1.5 px-3\"",
+        "\"plugin-themes-open-appearance\",onClick:()=>{g?.();m({targetScreen:\"Appearance\"})}},\"打开外观设置\")),B.createElement(\"div\",{className:\"flex flex-col gap-1.5 px-3\""
+    ],
+    [
+        "Fragment,null,A(y,!0),z.length>0&&B.createElement(MR,{title:\"More cloud environments\"},B.createElement(NR,{\"data-testid\":\"location-more-cloud\"",
+        "Fragment,null,A(y,!0),z.length>0&&B.createElement(MR,{title:\"更多云端环境\"},B.createElement(NR,{\"data-testid\":\"location-more-cloud\""
+    ],
+    [
+        "\"shrink-0 text-secondary-foreground\"}),B.createElement(\"span\",{className:\"truncate\"},\"More cloud environments\"))),B.createElement(ER,{side:\"right\",align:\"start\",collisionBoundary",
+        "\"shrink-0 text-secondary-foreground\"}),B.createElement(\"span\",{className:\"truncate\"},\"更多云端环境\"))),B.createElement(ER,{side:\"right\",align:\"start\",collisionBoundary"
+    ],
+    [
+        "PROJECT_CREATE_FAILED,C);f({tag:\"new-cloud-project-error\",title:\"Failed to create remote project\",message:D})});return x}},[a,b,c,\nd,g,f,m,k,l])};const",
+        "PROJECT_CREATE_FAILED,C);f({tag:\"new-cloud-project-error\",title:\"创建远程项目失败\",message:D})});return x}},[a,b,c,\nd,g,f,m,k,l])};const"
+    ],
+    [
+        "searchTestId:\"project-selector-cloud-search\",searchPlaceholder:\"Search Remote\\u2026\"},Jb=>{var hc=W3(Ca,pa,Jb),Mc=!!H;return B.createElement",
+        "searchTestId:\"project-selector-cloud-search\",searchPlaceholder:\"搜索远程项目…\"},Jb=>{var hc=W3(Ca,pa,Jb),Mc=!!H;return B.createElement"
+    ],
+    [
+        "&&B.createElement(KR,null,Mc&&B.createElement(LR,null,\n\"Remote Projects\"),qDc(hc,Lc,bb,a,h)),Mc?B.createElement(ZCc,{listResourceProviders",
+        "&&B.createElement(KR,null,Mc&&B.createElement(LR,null,\n\"远程项目\"),qDc(hc,Lc,bb,a,h)),Mc?B.createElement(ZCc,{listResourceProviders"
+    ],
+    [
+        "B.useMemo)(()=>!v&&!w&&D.length>0&&WCc(u?.project,\nz)?\"Only GitHub repos are included in Remote\":void 0,[v,w,D.length,u?.project,z]);l=m?.[\"outside-of-project\"",
+        "B.useMemo)(()=>!v&&!w&&D.length>0&&WCc(u?.project,\nz)?\"远程仅包含 GitHub 仓库\":void 0,[v,w,D.length,u?.project,z]);l=m?.[\"outside-of-project\""
+    ],
+    [
+        "m,localMachine:n,environments:R,cloudDescription:w||v?\"Runs in a cloud environment\":\"Clones this repo in a cloud environment\",localUnavailableReason:T,localDescription:v&&\nF?B.createElement(B.Fragment,null,\"Uses your local clone,\",\" \",B.createElement(\"span\",{className:\"whitespace-nowrap\"",
+        "m,localMachine:n,environments:R,cloudDescription:w||v?\"在云端环境中运行\":\"在云端环境中克隆此仓库\",localUnavailableReason:T,localDescription:v&&\nF?B.createElement(B.Fragment,null,\"使用您的本地克隆，\",\" \",B.createElement(\"span\",{className:\"whitespace-nowrap\""
+    ],
+    [
+        "function lEc(a){if(a.isAdminDisabled&&!a.isReady)return\"Turned off by your admin\";if(!a.isReady){if(a.signInCount>0)return\"Needs sign-in\";if(a.errorCount>0)return\"Not responding\";if(a.isStarting)return\"Starting\\u2026\"}var b=a.toolCount",
+        "function lEc(a){if(a.isAdminDisabled&&!a.isReady)return\"已被管理员关闭\";if(!a.isReady){if(a.signInCount>0)return\"需要登录\";if(a.errorCount>0)return\"无响应\";if(a.isStarting)return\"Starting\\u2026\"}var b=a.toolCount"
+    ],
+    [
+        "createElement(\"div\",{className:\"text-xs text-muted-foreground\"},b,\" on for this conversation\")),a.length>5&&B.createElement(\"div\",\n{className:\"px-1 pb-1\"",
+        "createElement(\"div\",{className:\"text-xs text-muted-foreground\"},b,\"已对此会话启用\")),a.length>5&&B.createElement(\"div\",\n{className:\"px-1 pb-1\""
+    ],
+    [
+        "\"absolute left-2 text-muted-foreground\"}),B.createElement(\"input\",{type:\"text\",placeholder:\"Search connectors\",\"aria-label\":\"Search connectors\",value:m,onChange:C=>{n(C.target.value)},onKeyDown:C=>",
+        "\"absolute left-2 text-muted-foreground\"}),B.createElement(\"input\",{type:\"text\",placeholder:\"搜索连接器\",\"aria-label\":\"搜索连接器\",value:m,onChange:C=>{n(C.target.value)},onKeyDown:C=>"
+    ],
+    [
+        "\"px-2 py-3 text-xs text-muted-foreground\"},y?`No connectors match \\u201c${m}\\u201d`:p&&f?\"No connectors available in this project\":\"Loading connectors\\u2026\")),B.createElement(\"div\",{className:\"flex items-center justify-between gap-2 border-t border-border mt-1 pt-1\"",
+        "\"px-2 py-3 text-xs text-muted-foreground\"},y?`No connectors match \\u201c${m}\\u201d`:p&&f?\"此项目中没有可用的连接器\":\"正在加载连接器…\")),B.createElement(\"div\",{className:\"flex items-center justify-between gap-2 border-t border-border mt-1 pt-1\""
+    ],
+    [
+        "\"/customizations/browse\"})}},\nB.createElement(Kp,{name:\"add\",size:14}),\"Browse Connectors\"),B.createElement(ry,{variant:\"ghost\",size:\"xs\",onClick",
+        "\"/customizations/browse\"})}},\nB.createElement(Kp,{name:\"add\",size:14}),\"浏览连接器\"),B.createElement(ry,{variant:\"ghost\",size:\"xs\",onClick"
+    ],
+    [
+        ",B.useCallback)(ba=>M(\"permissionPreset\",ba),[M]);y=G?\"Remote Permissions\":\"Local Permissions\";var P=G&&l,{cloudPreset:R,selectCloudPreset",
+        ",B.useCallback)(ba=>M(\"permissionPreset\",ba),[M]);y=G?\"远程权限\":\"Local Permissions\";var P=G&&l,{cloudPreset:R,selectCloudPreset"
+    ],
+    [
+        "===\"project\"?`${n||x.capitalized} setting`:\nm===\"cloud\"?\"Your Remote setting\":\"Your This Computer setting\"}}))):J.label),M&&L&&B.createElement",
+        "===\"project\"?`${n||x.capitalized} setting`:\nm===\"cloud\"?\"您的远程设置\":\"Your This Computer setting\"}}))):J.label),M&&L&&B.createElement"
+    ],
+    [
+        "if(a.parentTrajectoryLength<=0){a.onValidationError?.(\"Send a message in the main conversation first to start a side question\");return}return{type:4,cascadeId:a.draftSideQuestion.parentCascadeId",
+        "if(a.parentTrajectoryLength<=0){a.onValidationError?.(\"先在主会话中发送一条消息，再发起分支提问\");return}return{type:4,cascadeId:a.draftSideQuestion.parentCascadeId"
+    ],
+    [
+        ".find(G=>G.envId===g.id):void 0;a=c?.label||c?.value||\"Select branch\";var w=u?\"new worktree\":v?v.envLabel:void 0,x=!!v||!c?.interactive,y=(0,B.useMemo",
+        ".find(G=>G.envId===g.id):void 0;a=c?.label||c?.value||\"选择分支\";var w=u?\"新工作树\":v?v.envLabel:void 0,x=!!v||!c?.interactive,y=(0,B.useMemo"
+    ],
+    [
+        "\"flex flex-col min-w-0\"},B.createElement(\"span\",{className:\"truncate\"},\"Work in a New Worktree\"),B.createElement(\"span\",{className:\"text-xs text-muted-foreground truncate\"},\"Keeps your checkout untouched\")))),h.length>0&&B.createElement(B.Fragment,\nnull,B.createElement",
+        "\"flex flex-col min-w-0\"},B.createElement(\"span\",{className:\"truncate\"},\"在新工作树中工作\"),B.createElement(\"span\",{className:\"text-xs text-muted-foreground truncate\"},\"保留当前检出状态\")))),h.length>0&&B.createElement(B.Fragment,\nnull,B.createElement"
+    ],
+    [
+        "\"previousWorktree\":return\"Worktree branch\";case \"cloud\":return\"Remote branch\"}}\nvar nGc=({availableResources:a,pill:b,isSaving:c=!1",
+        "\"previousWorktree\":return\"Worktree branch\";case \"cloud\":return\"远程分支\"}}\nvar nGc=({availableResources:a,pill:b,isSaving:c=!1"
+    ],
+    [
+        "?.product?.isGoogleInternal??!0,R=P?\"Start Live Chat\":\"Start Voice mode\";P=P?\"End Live chat\":\"End Voice mode\";var Q=()=>{g&&(kEb(g),D(g));window.clearTimeout(K.current",
+        "?.product?.isGoogleInternal??!0,R=P?\"Start Live Chat\":\"启动语音模式\";P=P?\"End Live chat\":\"结束语音模式\";var Q=()=>{g&&(kEb(g),D(g));window.clearTimeout(K.current"
+    ],
+    [
+        "useContext(hH)?.product?.isGoogleInternal??!0?\"Live chat\":\"Voice mode\";a=cIc(c-(a??c));return B.createElement(\"span\",{role:\"timer\"",
+        "useContext(hH)?.product?.isGoogleInternal??!0?\"Live chat\":\"语音模式\";a=cIc(c-(a??c));return B.createElement(\"span\",{role:\"timer\""
+    ],
+    [
+        "\"div\",{role:a?\"group\":void 0,\"aria-label\":a?f?\"Live chat\":\"Voice mode\":void 0,\"data-testid\":a?\"voice-pill\":void 0,className:",
+        "\"div\",{role:a?\"group\":void 0,\"aria-label\":a?f?\"Live chat\":\"语音模式\":void 0,\"data-testid\":a?\"voice-pill\":void 0,className:"
+    ],
+    [
+        "createElement(\"div\",{role:\"group\",\"aria-label\":d?\"Live chat\":\"Voice mode\",\"data-testid\":\"voice-call-controls\",className:\"@container/callbar flex min-w-0 items-center justify-between gap-2\"",
+        "createElement(\"div\",{role:\"group\",\"aria-label\":d?\"Live chat\":\"语音模式\",\"data-testid\":\"voice-call-controls\",className:\"@container/callbar flex min-w-0 items-center justify-between gap-2\""
+    ],
+    [
+        "\"button\",{type:\"button\",\"aria-label\":d?\"End Live chat\":\"End Voice mode\",\"data-testid\":\"voice-call-end\",onClick:nEb,className:",
+        "\"button\",{type:\"button\",\"aria-label\":d?\"End Live chat\":\"结束语音模式\",\"data-testid\":\"voice-call-end\",onClick:nEb,className:"
+    ],
+    [
+        "createElement(py,{id:b,place:\"top\"},\n\"Agent: \",a.name,\". Change it in the model menu.\")):null}function GIc({conversationAgentScript:a,isSubagent",
+        "createElement(py,{id:b,place:\"top\"},\n\"Agent: \",a.name,\"。可在模型菜单中更改。\")):null}function GIc({conversationAgentScript:a,isSubagent"
+    ],
+    [
+        "return B.createElement(\"section\",{\"aria-label\":h?\"Live\":\"Voice mode\",\"data-testid\":\"live-docked\",\"data-collapsed\":b?\"true\"",
+        "return B.createElement(\"section\",{\"aria-label\":h?\"Live\":\"语音模式\",\"data-testid\":\"live-docked\",\"data-collapsed\":b?\"true\""
+    ],
+    [
+        "\"flex items-center gap-2 truncate\"},c&&B.createElement(XKc,{icon:\"cloud\",label:\"Runs remotely\"}),B.createElement(\"span\",{className:\"text-sm text-foreground truncate\"",
+        "\"flex items-center gap-2 truncate\"},c&&B.createElement(XKc,{icon:\"cloud\",label:\"远程运行\"}),B.createElement(\"span\",{className:\"text-sm text-foreground truncate\""
+    ],
+    [
+        ":return\"Sign in required\";case \"error\":return b===1?\"1 MCP server failed to start\":`${b} MCP servers failed to start`;case \"starting\":return",
+        ":return\"Sign in required\";case \"error\":return b===1?\"1 个 MCP 服务器启动失败\":`${b} MCP servers failed to start`;case \"starting\":return"
+    ],
+    [
+        "xy,{isOpen:!0,onClose:a,onSubmit:b,finalFocus:c,title:\"Delete Side Question\",ariaDescribedBy:d},B.createElement(\"div\",null,B.createElement",
+        "xy,{isOpen:!0,onClose:a,onSubmit:b,finalFocus:c,title:\"删除分支提问\",ariaDescribedBy:d},B.createElement(\"div\",null,B.createElement"
+    ],
+    [
+        "\"text-foreground opacity-80 text-sm leading-relaxed mb-3\"},\"Are you sure you want to delete this side question? This action cannot be undone.\"),B.createElement(\"div\",{className:\"flex justify-end gap-3\"",
+        "\"text-foreground opacity-80 text-sm leading-relaxed mb-3\"},\"确定要删除此分支提问吗？此操作无法撤销。\"),B.createElement(\"div\",{className:\"flex justify-end gap-3\""
+    ],
+    [
+        "addSideQuestionCascadeId:k,sideQuestionTitles:n?{[k]:n}:void 0}}));f({title:\"Failed to delete side question\",message:Vm(p),tag:\"delete-side-question-error\"})}})},",
+        "addSideQuestionCascadeId:k,\nsideQuestionTitles:n?{[k]:n}:void 0}}));f({title:\"删除分支提问失败\",message:Vm(p),tag:\"delete-side-question-error\"})}})},"
+    ],
+    [
+        "testId:\"side-question-row-delete\",icon:\"delete\",tooltip:\"Delete Side Question\",ariaLabel:`Delete side question: ${a}`,onClick:()=>{f",
+        "testId:\"side-question-row-delete\",icon:\"delete\",tooltip:\"删除分支提问\",ariaLabel:`Delete side question: ${a}`,onClick:()=>{f"
+    ],
+    [
+        "return B.createElement(N4,{sectionId:\"sideQuestions\",title:\"Side Questions\",count:d,cascadeId:a,treeId:b,onOpened:c,Body:vOc})},backgroundTasks",
+        "return B.createElement(N4,{sectionId:\"sideQuestions\",title:\"分支提问\",count:d,cascadeId:a,treeId:b,onOpened:c,Body:vOc})},backgroundTasks"
+    ],
+    [
+        "createElement(ry,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"Previous card\",onClick:q},B.createElement(Kp,{name:\"chevron_left\",size",
+        "createElement(ry,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"上一张卡片\",onClick:q},B.createElement(Kp,{name:\"chevron_left\",size"
+    ],
+    [
+        "createElement(ry,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"Next card\",onClick:t},B.createElement(Kp,{name:\"chevron_right\",",
+        "createElement(ry,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"下一张卡片\",onClick:t},B.createElement(Kp,{name:\"chevron_right\","
+    ],
+    [
+        "size:16})))))};const X4=[{named:a=>`Hi ${a}.`,unnamed:\"Hi there.\"},{named:a=>`Hello, ${a}.`,unnamed:\"Hello.\"},{named:a=>`Welcome back, ${a}.`,unnamed:\"Welcome back.\"},{named:a=>`Good to see you, ${a}.`,unnamed:\"Good to see you.\"}];var hSc=X4.length;function iSc(a,b=0){a=a.trim().split",
+        "size:16})))))};const X4=[{named:a=>`你好，${a}。`,unnamed:\"您好。\"},{named:a=>`您好，${a}。`,unnamed:\"您好。\"},{named:a=>`欢迎回来，${a}。`,unnamed:\"欢迎回来。\"},{named:a=>`很高兴见到您，${a}。`,unnamed:\"很高兴见到您。\"}];var hSc=X4.length;function iSc(a,b=0){a=a.trim().split"
+    ],
+    [
+        "\"mt-auto w-full\",style:{maxWidth:YS}},\nB.createElement(gSc,{label:\"Announcements and tips\"},B.isValidElement(k)&&k.type===sSc?B.Children.toArray",
+        "\"mt-auto w-full\",style:{maxWidth:YS}},\nB.createElement(gSc,{label:\"公告与提示\"},B.isValidElement(k)&&k.type===sSc?B.Children.toArray"
+    ],
+    [
+        "{\"data-testid\":\"side-question-tab-header-title\",title:\"New Side Question\",\nclassName:\"flex items-center flex-1 w-full min-w-0 truncate text-sm font-medium leading-5\"},\"New Side Question\")};function RUc(a,b,c){var d=Xj(f=>Ao(f,a,b));c=c?.content",
+        "{\"data-testid\":\"side-question-tab-header-title\",title:\"新建分支提问\",\nclassName:\"flex items-center flex-1 w-full min-w-0 truncate text-sm font-medium leading-5\"},\"新建分支提问\")};function RUc(a,b,c){var d=Xj(f=>Ao(f,a,b));c=c?.content"
+    ],
+    [
+        "\"side-question-tab-delete-tooltip\",place:\"bottom-end\"},\"Delete Side Question\"),u)},accessibilityLabel:\"Side Question\",getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"Side Question\":\n\"New Side Question\",selectLiveTitle:(a,b,c)=",
+        "\"side-question-tab-delete-tooltip\",place:\"bottom-end\"},\"删除分支提问\"),u)},accessibilityLabel:\"Side Question\",getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"Side Question\":\n\"新建分支提问\",selectLiveTitle:(a,b,c)="
+    ],
+    [
+        "disabledReason:({paneConversationHasSteps:a})=>a?void 0:\"Send a message in the main conversation first to start a side question\",onSelect:({logEvent:a,openSidePanelTab:b,\ntreeId:c})=>",
+        "disabledReason:({paneConversationHasSteps:a})=>a?void 0:\"先在主会话中发送一条消息，再发起分支提问\",onSelect:({logEvent:a,openSidePanelTab:b,\ntreeId:c})=>"
+    ],
+    [
+        ").forEach(aa=>{ea.push({key:Sn(aa.forkCascadeId),group:\"Side Questions\",label:aa.title,\nicon:B.createElement(Kp,{name:\"chat_add_on\"",
+        ").forEach(aa=>{ea.push({key:Sn(aa.forkCascadeId),group:\"分支提问\",label:aa.title,icon:B.createElement(Kp,{name:\"chat_add_on\""
+    ],
+    [
+        "?.product?.isGoogleInternal??!0,pa=sa?\"End Live chat\":\"End Voice mode\";return B.createElement(\"div\",{ref:m,role:\"region\",\"aria-label\":sa?\"Live chat in progress\":\"Voice mode in progress\",\n\"data-testid\":\"voice-dock\",onPointerDown:ma=>{if(ma.",
+        "?.product?.isGoogleInternal??!0,pa=sa?\"End Live chat\":\"结束语音模式\";return B.createElement(\"div\",{ref:m,role:\"region\",\"aria-label\":sa?\"Live chat in progress\":\"语音模式进行中\",\n\"data-testid\":\"voice-dock\",onPointerDown:ma=>{if(ma."
+    ],
+    [
+        ");try{n(await m(k()))}catch(p){n();b(\"idle\");d(Vm(p)||\"Failed to save changes.\");return}l();b(\"saved\");gl(\"Automation saved\");f.current",
+        ");try{n(await m(k()))}catch(p){n();b(\"idle\");d(Vm(p)||\"保存更改失败。\");return}l();b(\"saved\");gl(\"Automation saved\");f.current"
+    ],
+    [
+        "Va=>{Ua(Va)},testId:\"automation-kind-toggle\",ariaLabel:\"Where it runs\"}):B.createElement(\"span\",null,Wa?\"This computer\":\"Remote\"",
+        "Va=>{Ua(Va)},testId:\"automation-kind-toggle\",ariaLabel:\"运行位置\"}):B.createElement(\"span\",null,Wa?\"This computer\":\"Remote\""
+    ],
+    [
+        "\"text-xs text-error\",\"data-testid\":\"new-sidecar-no-project\"},\"Create a project first.\"))),B.createElement(\"span\",{className:\"text-xs text-muted-foreground\"",
+        "\"text-xs text-error\",\"data-testid\":\"new-sidecar-no-project\"},\"请先创建项目。\"))),B.createElement(\"span\",{className:\"text-xs text-muted-foreground\""
+    ],
+    [
+        "variant:\"ghost\",size:\"icon-lg\",\nonClick:Qa,\"aria-label\":\"Remove trigger\",\"data-testid\":\"new-sidecar-remove-trigger\"},B.createElement",
+        "variant:\"ghost\",size:\"icon-lg\",\nonClick:Qa,\"aria-label\":\"移除触发器\",\"data-testid\":\"new-sidecar-remove-trigger\"},B.createElement"
+    ],
+    [
+        "\"h-12 w-full justify-start gap-2 rounded-xl px-3 text-sm font-normal\",\n\"data-testid\":\"new-sidecar-add-trigger\"},\"Add schedule\"):B.createElement(CR,null,B.createElement(DR,{asChild:",
+        "\"h-12 w-full justify-start gap-2 rounded-xl px-3 text-sm font-normal\",\n\"data-testid\":\"new-sidecar-add-trigger\"},\"添加计划\"):B.createElement(CR,null,B.createElement(DR,{asChild:"
+    ],
+    [
+        "\"h-12 w-full justify-start gap-2 rounded-xl px-3 text-sm font-normal\",\"data-testid\":\"new-sidecar-add-trigger\"},\"Add trigger\")),B.createElement(ER,{align:\"start\",className:\"w-72\"},B.createElement(OR,{placeholder:\"Search triggers\\u2026\"}),B.createElement(PR,null,B.createElement(FR,{onClick",
+        "\"h-12 w-full justify-start gap-2 rounded-xl px-3 text-sm font-normal\",\"data-testid\":\"new-sidecar-add-trigger\"},\"添加触发器\")),B.createElement(ER,{align:\"start\",className:\"w-72\"},B.createElement(OR,{placeholder:\"搜索触发器\"}),B.createElement(PR,null,B.createElement(FR,{onClick"
+    ],
+    [
+        "l_c,{prompt:Z,onPromptChange:ea,\nlabel:\"\",placeholder:\"What should the agent do on each run? For example: summarize new bugs assigned to me and anything that changed overnight.\"})),!Wa&&((J?.length??0)>0||(K?.length??0)>0)&&B.createElement",
+        "l_c,{prompt:Z,onPromptChange:ea,\nlabel:\"\",placeholder:\"智能体每次运行时应做什么？例如：汇总新分配给我的缺陷，以及昨夜发生的所有变化。\"})),!Wa&&((J?.length??0)>0||(K?.length??0)>0)&&B.createElement"
+    ],
+    [
+        ",B.createElement(\"span\",{className:\"text-foreground\"},\"Runs as\"),B.createElement(t5,{value:kb,label:K.find(Va=>Va.username",
+        ",B.createElement(\"span\",{className:\"text-foreground\"},\"运行身份\"),B.createElement(t5,{value:kb,label:K.find(Va=>Va.username"
+    ],
+    [
+        "onChange:Ca,testId:\"new-sidecar-cloud-identity\",ariaLabel:\"Runs as\"})))))):null:B.createElement(xy,{isOpen:a&&!(G&&D),onClose",
+        "onChange:Ca,testId:\"new-sidecar-cloud-identity\",ariaLabel:\"运行身份\"})))))):null:B.createElement(xy,{isOpen:a&&!(G&&D),onClose"
+    ],
+    [
+        ".createElement(l_c,{prompt:Z,onPromptChange:ea,label:\"What should it do?\",placeholder:\"For example: every morning, summarize new bugs assigned to me and anything that changed overnight.\",autoFocus:!0}),B.createElement(k_c,\n{name:ca,onNameChange",
+        ".createElement(l_c,{prompt:Z,onPromptChange:ea,label:\"应执行什么任务？\",placeholder:\"例如：每天早晨汇总新分配给我的缺陷，以及昨夜发生的所有变化。\",autoFocus:!0}),B.createElement(k_c,\n{name:ca,onNameChange"
+    ],
+    [
+        "nameExists:bb&&!Mc,entityLabelLower:Za,showId:bb,placeholder:\"For example: Morning bug summary\"})),Jb===\"where\"&&B.createElement(\"div\",{className:\"flex flex-col gap-2\"",
+        "nameExists:bb&&!Mc,entityLabelLower:Za,showId:bb,placeholder:\"例如：晨间缺陷汇总\"})),Jb===\"where\"&&B.createElement(\"div\",{className:\"flex flex-col gap-2\""
+    ],
+    [
+        "\"span\",{id:y,className:\"text-sm font-medium select-none\"},\"Where should it run?\"),B.createElement(NHb,{\"aria-labelledby\":y,value:U,onValueChange",
+        "\"span\",{id:y,className:\"text-sm font-medium select-none\"},\"应在哪里运行？\"),B.createElement(NHb,{\"aria-labelledby\":y,value:U,onValueChange"
+    ],
+    [
+        "\"text-xs text-error\",\"data-testid\":\"new-sidecar-name-exists\"},\"An \",Za,\" with this name already exists on this computer. Run it remotely, or go back and rename it.\")),Jb===\"when\"&&B.createElement(\"div\",{className:\"flex flex-col gap-2\"",
+        "\"text-xs text-error\",\"data-testid\":\"new-sidecar-name-exists\"},\"An \",Za,\"在此计算机上已存在同名项目。请改为远程运行，或返回后重命名。\")),Jb===\"when\"&&B.createElement(\"div\",{className:\"flex flex-col gap-2\""
+    ],
+    [
+        "(\"span\",{className:\"text-sm font-medium select-none\"},\"When should it run?\"),B.createElement(KZc,{options:X,selectedOptionId:ob",
+        "(\"span\",{className:\"text-sm font-medium select-none\"},\"应在何时运行？\"),B.createElement(KZc,{options:X,\nselectedOptionId:ob"
+    ],
+    [
+        "createElement(\"span\",{className:\"text-xs text-error\"},\"Create a project first.\"))),B.createElement(\"span\",{className:\"text-muted-foreground\"",
+        "createElement(\"span\",{className:\"text-xs text-error\"},\"请先创建项目。\"))),B.createElement(\"span\",{className:\"text-muted-foreground\""
+    ],
+    [
+        "createElement(\"span\",{className:\"text-muted-foreground\"},\"Runs as\"),B.createElement(\"div\",null,B.createElement(t5,{value",
+        "createElement(\"span\",{className:\"text-muted-foreground\"},\"运行身份\"),B.createElement(\"div\",null,B.createElement(t5,{value"
+    ],
+    [
+        "onChange:Ca,testId:\"new-sidecar-cloud-identity\",ariaLabel:\"Runs as\"}))))),Ab&&B.createElement(dRc,{isAuthorizingCredentials",
+        "onChange:Ca,testId:\"new-sidecar-cloud-identity\",ariaLabel:\"运行身份\"}))))),Ab&&B.createElement(dRc,{isAuthorizingCredentials"
+    ],
+    [
+        "\"skills\",S_c],[\"liveTranscript\",LNb(Q.appType===\"external\"?\"Voice transcript\":\"Live transcript\")],[\"browser\",b.critique||b.corpHost",
+        "\"skills\",S_c],[\"liveTranscript\",LNb(Q.appType===\"external\"?\"语音转写\":\"Live transcript\")],[\"browser\",b.critique||b.corpHost"
+    ]
+]

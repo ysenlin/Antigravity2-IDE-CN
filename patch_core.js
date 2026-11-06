@@ -56,7 +56,7 @@ function injectHubLoader(content, rules, macosRules, managedConfig) {
         + `const zhManagedConfig = ${JSON.stringify(managedConfig)};\nconst zhManagedRuntime = ${managedRuntimeExpression(managedConfig, 'zhHubRequire', 'zhManagedConfig')};\n`
         + `const zhHubRuntime = (${createHubLoader.toString()})({managedRuntime:zhManagedRuntime}, zhHubRequire);\n`;
     const hooked = content.replace(HUB_REQUEST_SEAM,
-        HUB_REQUEST_SEAM.replace(':g({cancel:!1})}),', ':zhHubRuntime.redirect(m,g)}),'));
+        HUB_REQUEST_SEAM.replace(':g({cancel:!1})}),', ':zhHubRuntime.redirect(m,g,(stage,ms)=>this.logService.warn("[Antigravity Chinese hub] main.js "+stage+" "+ms+"ms"))}),'));
     return hooked.replace(PATCH_MARKER + '\n', () => PATCH_MARKER + '\n' + bootstrap);
 }
 

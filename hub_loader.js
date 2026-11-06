@@ -61,7 +61,30 @@ function createHubLoader(config, requireFn, testAdapters) {
     const jobs = new Map();
     const routes = new Map();
     let server, starting, disposed = false, announced = false;
+    let hookActiveReported = false;
     let wmiScriptPath, wmiScriptPromise;
+    const reportStages = new Set(['hook_active', 'target_seen', 'eligible_ok', 'eligible_rejected', 'frame_ok', 'frame_missing',
+        'frame_url_invalid', 'frame_origin_mismatch',
+        'acquire_ok', 'acquire_rejected', 'owner_before_ok', 'owner_before_rejected', 'revalidate_ok', 'revalidate_rejected',
+        'owner_after_ok', 'owner_after_rejected', 'timeout', 'decision_redirect', 'decision_native', 'served_200', 'served_503']);
+    const reportStage = (report, stage, ms) => {
+        if (typeof report !== 'function' || !reportStages.has(stage)) return;
+        const duration = Number.isFinite(ms) ? Math.max(0, Math.floor(ms)) : 0;
+        try { report(stage, duration); } catch {}
+    };
+    const elapsedMs = started => started === undefined ? 0 : Number((process.hrtime.bigint() - started) / 1000000n);
+    async function measured(report, stage, work) {
+        if (typeof report !== 'function') return work();
+        const startedAt = process.hrtime.bigint();
+        try {
+            const result = await work();
+            reportStage(report, stage + '_ok', elapsedMs(startedAt));
+            return result;
+        } catch (error) {
+            reportStage(report, stage + '_rejected', elapsedMs(startedAt));
+            throw error;
+        }
+    }
     const diagnostic = code => {
         if (config.report !== false) console.warn('[Antigravity Chinese hub] ' + code);
     };
@@ -297,19 +320,33 @@ function createHubLoader(config, requireFn, testAdapters) {
             }
         });
     }
-    async function validate(origin, expectedOwner) {
-        if (!managed) throw Error('managed runtime unavailable');
-        const active = await managed.acquire();
-        const owner = await checkOwner(origin, active.path);
-        if (!owner || expectedOwner !== undefined && owner !== expectedOwner) throw Error('owner changed');
-        await managed.revalidate(active.path);
-        if (await checkOwner(origin, active.path) !== owner) throw Error('owner changed');
+    async function validate(origin, expectedOwner, report) {
+        const active = await measured(report, 'acquire', () => {
+            if (!managed) throw Error('managed runtime unavailable');
+            return managed.acquire();
+        });
+        const owner = await measured(report, 'owner_before', async () => {
+            const value = await checkOwner(origin, active.path);
+            if (!value || expectedOwner !== undefined && value !== expectedOwner) throw Error('owner changed');
+            return value;
+        });
+        await measured(report, 'revalidate', () => managed.revalidate(active.path));
+        await measured(report, 'owner_after', async () => {
+            if (await checkOwner(origin, active.path) !== owner) throw Error('owner changed');
+        });
         return { owner, candidate: active.candidate };
     }
 
-    function bounded(work) {
+    function bounded(work, report, timeoutState) {
+        const startedAt = typeof report === 'function' ? process.hrtime.bigint() : undefined;
         return new Promise((resolve, reject) => {
-            const timer = setTimeout(() => reject(Error('validation timeout')), timeout);
+            const timer = setTimeout(() => {
+                if (typeof report === 'function' && !timeoutState.reported) {
+                    timeoutState.reported = true;
+                    reportStage(report, 'timeout', elapsedMs(startedAt));
+                }
+                reject(Error('validation timeout'));
+            }, timeout);
             Promise.resolve().then(work).then(resolve, reject).finally(() => clearTimeout(timer));
         });
     }
@@ -323,12 +360,14 @@ function createHubLoader(config, requireFn, testAdapters) {
                 if (request.method !== 'GET' || !route || route.expires < Date.now() || disposed) {
                     response.writeHead(404); response.end(); return;
                 }
+                const report = route.report;
+                const startedAt = typeof route.report === 'function' ? process.hrtime.bigint() : undefined;
                 try {
-                    const fresh = await bounded(() => validate(route.origin, route.owner));
+                    const fresh = await bounded(() => validate(route.origin, route.owner, report), report, { reported: false });
                     if (disposed || response.destroyed) throw Error('disposed');
                     response.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8',
                         'content-length': fresh.candidate.length, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
-                    response.end(fresh.candidate);
+                    response.end(fresh.candidate, () => reportStage(report, 'served_200', elapsedMs(startedAt)));
                     if (!announced && config.report !== false) {
                         announced = true;
                         console.info('[Antigravity Chinese hub] active ' + JSON.stringify({
@@ -337,7 +376,8 @@ function createHubLoader(config, requireFn, testAdapters) {
                     }
                 } catch {
                     diagnostic('static validation rejected; backend unavailable or identity changed');
-                    response.writeHead(503, { 'cache-control': 'no-store' }); response.end();
+                    response.writeHead(503, { 'cache-control': 'no-store' });
+                    response.end(() => reportStage(report, 'served_503', elapsedMs(startedAt)));
                 }
             });
             service.once('error', reject);
@@ -348,36 +388,70 @@ function createHubLoader(config, requireFn, testAdapters) {
         });
         await starting;
     }
-    async function target(origin) {
-        const result = await bounded(() => validate(origin));
+    async function target(origin, report, timeoutState) {
+        const result = await bounded(() => validate(origin, undefined, report), report, timeoutState);
         if (disposed) throw Error('disposed');
         await ensureServer();
         if (disposed) throw Error('disposed');
         for (const [key, route] of routes) if (route.expires < Date.now()) routes.delete(key);
         const endpoint = '/' + crypto.randomBytes(24).toString('hex') + '/main.js';
-        routes.set(endpoint, { origin, owner: result.owner, expires: Date.now() + 30000 });
+        routes.set(endpoint, { origin, owner: result.owner, report, expires: Date.now() + 30000 });
         return 'http://' + loopbackHost + ':' + server.address().port + endpoint;
     }
-    function redirect(details, callback) {
+    function redirect(details, callback, report) {
+        if (typeof report === 'function' && !hookActiveReported) {
+            hookActiveReported = true;
+            reportStage(report, 'hook_active', 0);
+        }
         let url;
         try { url = new URL(details.url); } catch { callback({ cancel: false }); return; }
-        const eligible = details.method === 'GET' && details.resourceType === 'script' && url.protocol === 'http:' &&
-            url.hostname === '127.0.0.1' && url.port && url.pathname === '/main.js' &&
+        const canonical = url.protocol === 'http:' && url.hostname === '127.0.0.1' && url.port && url.pathname === '/main.js' &&
             !url.search && !url.hash && !url.username && !url.password && details.url === url.origin + '/main.js';
-        if (!eligible) { callback({ cancel: false }); return; }
-        try { if (new URL(details.frame.url).origin !== url.origin) throw Error('frame'); }
-        catch { diagnostic('frame rejected; native resource retained'); callback({ cancel: false }); return; }
-        if (disposed) { callback({ cancel: false }); return; }
+        if (!canonical) { callback({ cancel: false }); return; }
+        reportStage(report, 'target_seen', 0);
+        if (details.method !== 'GET' || details.resourceType !== 'script') {
+            reportStage(report, 'eligible_rejected', 0);
+            reportStage(report, 'decision_native', 0);
+            callback({ cancel: false }); return;
+        }
+        reportStage(report, 'eligible_ok', 0);
+        let frameReason;
+        try {
+            const frame = details.frame;
+            if (!frame) frameReason = 'frame_missing';
+            else if (new URL(frame.url).origin !== url.origin) frameReason = 'frame_origin_mismatch';
+        } catch { frameReason = 'frame_url_invalid'; }
+        if (frameReason) {
+            reportStage(report, frameReason, 0);
+            diagnostic('frame rejected; native resource retained');
+            reportStage(report, 'decision_native', 0);
+            callback({ cancel: false }); return;
+        }
+        reportStage(report, 'frame_ok', 0);
+        if (disposed) { reportStage(report, 'decision_native', 0); callback({ cancel: false }); return; }
+        const requestStartedAt = typeof report === 'function' ? process.hrtime.bigint() : undefined;
         if (!jobs.has(url.origin)) {
-            const job = target(url.origin).finally(() => jobs.delete(url.origin));
+            const timeoutState = { reported: false };
+            const job = { timeoutState };
+            job.promise = target(url.origin, report, timeoutState).finally(() => jobs.delete(url.origin));
             jobs.set(url.origin, job);
         }
         let done = false;
-        const finish = result => { if (!done) { done = true; clearTimeout(timer); callback(result); } };
+        const job = jobs.get(url.origin);
+        const finish = result => {
+            if (done) return;
+            done = true; clearTimeout(timer);
+            reportStage(report, result.redirectURL ? 'decision_redirect' : 'decision_native', elapsedMs(requestStartedAt));
+            callback(result);
+        };
         const timer = setTimeout(() => {
+            if (typeof report === 'function' && !job.timeoutState.reported) {
+                job.timeoutState.reported = true;
+                reportStage(report, 'timeout', elapsedMs(requestStartedAt));
+            }
             diagnostic('validation timeout; native resource retained'); finish({ cancel: false });
         }, timeout);
-        jobs.get(url.origin).then(redirectURL => {
+        job.promise.then(redirectURL => {
             finish(disposed ? { cancel: false } : { redirectURL });
         }, () => { diagnostic('validation rejected; native resource retained'); finish({ cancel: false }); });
     }

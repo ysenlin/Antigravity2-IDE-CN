@@ -1,0 +1,146 @@
+[
+    [
+        "U()}}:void 0;la=aA(m,E)?{id:V,label:ma?`Open in ${Z}`:la&&!sa&&qa?`${Z} (Default)`:Z,testId",
+        "U()}}:void 0;la=aA(m,E)?{id:V,label:ma?`在此打开：${Z}`:la&&!sa&&qa?`${Z} (Default)`:Z,testId"
+    ],
+    [
+        "\"link-context-menu-open-settings\",label:\"Link Settings\",onClick:Y}):\nfa.push({id:\"link-context-menu-open-in\"",
+        "\"link-context-menu-open-settings\",label:\"链接设置\",onClick:Y}):fa.push({id:\"link-context-menu-open-in\""
+    ],
+    [
+        "\"You are logged in using Application Default Credentials (ADC). To log out, undo any changes to ~/.gemini/config/config.json (or unset AGY_ADC_AUTH if launched from terminal) and restart the application.\":C?\"You are logged in using environment credentials and cannot sign out from the application.\":void 0;var F=d?\"Enterprise Gateway\":c&&",
+        "\"You are logged in using Application Default Credentials (ADC). To log out, undo any changes to ~/.gemini/config/config.json (or unset AGY_ADC_AUTH if launched from terminal) and restart the application.\":C?\"您当前使用环境凭据登录，无法从应用中退出登录。\":void 0;var F=d?\"Enterprise Gateway\":c&&"
+    ],
+    [
+        "\"reconnecting\"?\"Reconnecting\\u2026\":a.micPrompt?\"Allow microphone access to start Voice\":b-a.since>=5E3?\"Still connecting\\u2026\"",
+        "\"reconnecting\"?\"Reconnecting\\u2026\":a.micPrompt?\"允许访问麦克风以开始语音交互\":b-a.since>=5E3?\"Still connecting\\u2026\""
+    ],
+    [
+        ";\nfunction CFb(a){var b=BFb===\"windows\"?\"Privacy Settings\":\"System Settings\";return{message:`Microphone blocked. Allow in ${b}.`,settingsLink:{before:\"Microphone blocked. Allow in \",label:b,after:\".\",open:a}}}\nfunction DFb",
+        ";\nfunction CFb(a){var b=BFb===\"windows\"?\"隐私设置\":\"系统设置\";return{message:`麦克风已被阻止。请在以下位置允许访问：${b}.`,settingsLink:{before:\"麦克风已被阻止。请在以下位置允许访问：\",label:b,after:\".\",open:a}}}\nfunction DFb"
+    ],
+    [
+        "case \"SecurityError\":return b===\"denied\"?\"Microphone blocked in browser site settings.\":b===\"prompt\"?\"Allow microphone access to start Voice\":BFb===\"mac\"?\"Microphone off in System Settings > Privacy & Security > Microphone.\"",
+        "case \"SecurityError\":return b===\"denied\"?\"麦克风在浏览器网站设置中被阻止。\":b===\"prompt\"?\"允许访问麦克风以开始语音交互\":BFb===\"mac\"?\"Microphone off in System Settings > Privacy & Security > Microphone.\""
+    ],
+    [
+        "\"Microphone off in Settings > Privacy & security > Microphone.\":\"Microphone blocked in system settings.\";case \"NotFoundError\":case \"OverconstrainedError\":return\"No microphone found. Connect one.\";case \"NotReadableError\":case \"AbortError\":return\"Microphone is in use or unavailable.\";\ncase \"TimeoutError\":return\"Microphone didn't respond.\";default:return\"Couldn't connect\"}};var",
+        "\"Microphone off in Settings > Privacy & security > Microphone.\":\"麦克风在系统设置中被阻止。\";case \"NotFoundError\":case \"OverconstrainedError\":return\"未找到麦克风。请连接麦克风。\";case \"NotReadableError\":case \"AbortError\":return\"麦克风正被占用或不可用。\";\ncase \"TimeoutError\":return\"麦克风未响应。\";default:return\"Couldn't connect\"}};var "
+    ],
+    [
+        ";\nif(na===\"denied\")throw new DOMException(\"Microphone blocked\",\"NotAllowedError\");(L=na===\"prompt\")&&KQ",
+        ";if(na===\"denied\")throw new DOMException(\"麦克风已被阻止\",\"NotAllowedError\");(L=na===\"prompt\")&&KQ"
+    ],
+    [
+        "return{primaryCtaText:a.primaryCtaText||\"Invite now\",onPrimaryClick:y,secondaryCtaText:\"Not now\"",
+        "return{primaryCtaText:a.primaryCtaText||\"立即邀请\",onPrimaryClick:y,secondaryCtaText:\"Not now\""
+    ],
+    [
+        ",tabIndex:-1,role:\"region\",\"aria-label\":\"References\",\"data-testid\":\"lsp-peek-references-panel\"",
+        ",tabIndex:-1,role:\"region\",\"aria-label\":\"引用\",\"data-testid\":\"lsp-peek-references-panel\""
+    ],
+    [
+        "\"font-mono font-medium\"},c.symbol),\" \\u2014 \",c.truncated?`Showing first ${q} references`:`${q} ${q===1?\"reference\":\"references\"}`),B.createElement(\"button\"",
+        "\"font-mono font-medium\"},c.symbol),\" \\u2014 \",c.truncated?`仅显示前 ${q} 处引用`:`${q} 处引用`),B.createElement(\"button\""
+    ],
+    [
+        "\"lsp-peek-references-close\",\"aria-label\":\"Close references\",onClick:k,className:\"p-0.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer\"",
+        "\"lsp-peek-references-close\",\"aria-label\":\"关闭引用\",onClick:k,className:\"p-0.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer\""
+    ],
+    [
+        "\"flex items-center justify-center h-full w-full text-xs text-muted-foreground\"},\"Empty table\"):B.createElement(\"div\",{\"data-testid\":\"csv-file-viewer\"",
+        "\"flex items-center justify-center h-full w-full text-xs text-muted-foreground\"},\"空表格\"):B.createElement(\"div\",{\"data-testid\":\"csv-file-viewer\""
+    ],
+    [
+        "onChange:q=>{d(q.target.value)},placeholder:\"Filter rows...\",\"aria-label\":\"Filter rows\",\"data-testid\":\"csv-filter-input\",className",
+        "onChange:q=>{d(q.target.value)},placeholder:\"筛选行...\",\"aria-label\":\"筛选行\",\"data-testid\":\"csv-filter-input\",className"
+    ],
+    [
+        "\"data-testid\":\"csv-filter-clear\",\"aria-label\":\"Clear row filter\",onClick:()=>{d(\"\")},className:\"px-1.5 py-0.5 rounded text-muted-foreground hover:text-foreground hover:bg-secondary\"},\n\"Clear\"),B.createElement(\"span\",{\"data-testid\":\"csv-row-count\",className:\"text-muted-foreground tabular-nums shrink-0\"},c.trim().length>0?`${l.length} / ${k.rows.length} rows`:`${k.rows.length} rows`)),",
+        "\"data-testid\":\"csv-filter-clear\",\"aria-label\":\"清除行筛选\",onClick:()=>{d(\"\")},className:\"px-1.5 py-0.5 rounded text-muted-foreground hover:text-foreground hover:bg-secondary\"},\n\"清除\"),B.createElement(\"span\",{\"data-testid\":\"csv-row-count\",className:\"text-muted-foreground tabular-nums shrink-0\"},c.trim().length>0?`${l.length} / ${k.rows.length} 行`:`${k.rows.length} 行`)),"
+    ],
+    [
+        "\"flex items-center gap-1\"},N(\"mode-annotate\",\"Annotate\",\"ann\",!M),N(\"mode-pan\",\"Pan\",\"pan\",M),N(\"toggle-checkerboard\",\"Grid\",\"grid\",m,\"Toggle checkerboard background\")),",
+        "\"flex items-center gap-1\"},N(\"mode-annotate\",\"标注\",\"ann\",!M),N(\"mode-pan\",\"平移\",\"pan\",M),N(\"toggle-checkerboard\",\"网格\",\"grid\",m,\"切换棋盘格背景\")),"
+    ],
+    [
+        "\"flex items-center gap-1\"},N(\"zoom-out\",\"\\u2212\",\"out\",void 0,\"Zoom out\",d<=eBc),B.createElement(\"span\",{\"data-testid\"",
+        "\"flex items-center gap-1\"},N(\"zoom-out\",\"\\u2212\",\"out\",void 0,\"缩小\",d<=eBc),B.createElement(\"span\",{\"data-testid\""
+    ],
+    [
+        "d*100),\"%\"),N(\"zoom-in\",\"+\",\"in\",void 0,\"Zoom in\",d>=fBc),N(\"zoom-fit\",\"Fit\",\"fit\"),N(\"zoom-actual\",\n\"1:1\",\"1:1\")),B.",
+        "d*100),\"%\"),N(\"zoom-in\",\"+\",\"in\",void 0,\"放大\",d>=fBc),N(\"zoom-fit\",\n\"适应窗口\",\"fit\"),N(\"zoom-actual\",\"1:1\",\"1:1\")),B."
+    ],
+    [
+        "var m=b.current?.findReferences;\nm=m?{label:\"Find References\",testId:\"context-menu-find-references\",click",
+        "var m=b.current?.findReferences;m=m?{label:\"查找引用\",testId:\"context-menu-find-references\",click"
+    ],
+    [
+        "h.stopPropagation(),b(\"\"))},placeholder:\"Filter files...\",\"aria-label\":\"Filter files\",\"data-testid\":\"file-tree-filter-input\",",
+        "h.stopPropagation(),b(\"\"))},placeholder:\"筛选文件...\",\"aria-label\":\"筛选文件\",\"data-testid\":\"file-tree-filter-input\","
+    ],
+    [
+        "\"button\",{type:\"button\",onClick:f,\"aria-label\":\"Clear file filter\",\"data-testid\":\"file-tree-filter-clear\",",
+        "\"button\",{type:\"button\",onClick:f,\"aria-label\":\"清除文件筛选\",\"data-testid\":\"file-tree-filter-clear\","
+    ],
+    [
+        "\"px-1 pt-2 pb-0.5 text-xs text-muted-foreground\"},\"No matching files\"))};const IBc={},JBc=[],KBc={code:\"A\",title",
+        "\"px-1 pt-2 pb-0.5 text-xs text-muted-foreground\"},\"没有匹配的文件\"))};const IBc={},JBc=[],KBc={code:\"A\",title"
+    ],
+    [
+        ":\"A\",title:\"Added\"},MBc={code:\"U\",title:\"Untracked\"},NBc={code:\"D\",title:\"Deleted\"},OBc={code",
+        ":\"A\",title:\"Added\"},MBc={code:\"U\",title:\"未跟踪\"},NBc={code:\"D\",title:\"Deleted\"},OBc={code"
+    ],
+    [
+        "iconName:\"subdirectory_arrow_left\",tooltip:P?\"Disable Word Wrap (Alt+Z)\":\"Enable Word Wrap (Alt+Z)\",ariaLabel:\"Toggle Word Wrap (Alt+Z)\",state:P?\"selected\":\"normal\",dataTestId:",
+        "iconName:\"subdirectory_arrow_left\",tooltip:P?\"禁用自动换行 (Alt+Z)\":\"启用自动换行 (Alt+Z)\",ariaLabel:\"切换自动换行 (Alt+Z)\",state:P?\"selected\":\"normal\",dataTestId:"
+    ],
+    [
+        "&&G&&m.push({iconName:\"history\",tooltip:\"Open Blame in Code Search\",ariaLabel:\"Open Blame in Code Search\",dataTestId:\"open-blame-in-code-search\"",
+        "&&G&&m.push({iconName:\"history\",tooltip:\"在代码搜索中打开逐行追溯\",ariaLabel:\"在代码搜索中打开逐行追溯\",\ndataTestId:\"open-blame-in-code-search\""
+    ],
+    [
+        "\"side-question-popout\",onClick:m,\"aria-label\":\"Open in full conversation\",tooltip:\"Open in full conversation\"},B.createElement($p,{name:\"open_in_new\"",
+        "\"side-question-popout\",onClick:m,\"aria-label\":\"在完整会话中打开\",tooltip:\"在完整会话中打开\"},B.createElement($p,{name:\"open_in_new\""
+    ],
+    [
+        "var a=Sz()?.corpHost?.helpToolStatusText??\"Inspecting documentation, config, or issues...\";return B.createElement(\"div\",{\"data-testid\"",
+        "var a=Sz()?.corpHost?.helpToolStatusText??\"正在检查文档、配置或问题...\";return B.createElement(\"div\",{\"data-testid\""
+    ],
+    [
+        "\"shrink-0\"}),B.createElement(\"span\",null,\"Waiting for tool permission approval \\u2014 click Open in full conversation (\\u2197) to approve\"))}\nfunction nGc(a){var b=a.agentState,c",
+        "\"shrink-0\"}),B.createElement(\"span\",null,\"正在等待工具权限批准 — 点击“在完整会话中打开”(↗) 进行批准\"))}\nfunction nGc(a){var b=a.agentState,c"
+    ],
+    [
+        "\"side-question-reply-input\",\"aria-label\":\"Reply to /help\",value:p,placeholder:c?\"Waiting for response... (Esc to minimize)\":\"Reply to /help... (Esc to minimize)\",onChange:x=>{q(x.target.value)},onKeyDown",
+        "\"side-question-reply-input\",\"aria-label\":\"回复 /help\",value:p,placeholder:c?\"正在等待回复...（Esc 最小化）\":\"回复 /help...（Esc 最小化）\",onChange:x=>{q(x.target.value)},onKeyDown"
+    ],
+    [
+        "()||c||t,onClick:()=>{v()},\"aria-label\":\"Send reply\",tooltip:\"Send reply\"},B.createElement($p,{name:\"send\",size:14",
+        "()||c||t,onClick:()=>{v()},\"aria-label\":\"发送回复\",tooltip:\"发送回复\"},B.createElement($p,{name:\"send\",size:14"
+    ],
+    [
+        "conversationId,\nmode:\"help\",question:q.question||\"Help me self-troubleshoot an issue, configure Jetski, or file a bug or feature request from this conversation.\",modelConfig:a.currentModelConfig,startStepIndex",
+        "conversationId,\nmode:\"help\",question:q.question||\"帮我排查问题、配置 Jetski，或根据此会话提交缺陷或功能请求。\",modelConfig:a.currentModelConfig,startStepIndex"
+    ],
+    [
+        "TextOrScopeItemSchema,{chunk:{case:\"text\",value:\" Help me self-troubleshoot an issue, configure Jetski, or file a bug or feature request about Jetski.\"}}));\nreturn c}function BIc(a){if(a.finalizeProjectResources",
+        "TextOrScopeItemSchema,{chunk:{case:\"text\",value:\" 帮我排查问题、配置 Jetski，或提交有关 Jetski 的缺陷或功能请求。\"}}));\nreturn c}function BIc(a){if(a.finalizeProjectResources"
+    ],
+    [
+        "h=(k=!(!c||c.kind!==\"cascadeId\"||c.cascadeId===a))?\"the subagent conversation\":\"the main conversation\";k=k?\"subagent conversation\":\"main conversation\";l=SSc(n);g=g?.isMidTurn?\"Started during\":\"Started from\";var q=l?`${g} \\u201c${l}\\u201d`:`${g} ${h}`;",
+        "h=(k=!(!c||c.kind!==\"cascadeId\"||c.cascadeId===a))?\"子智能体会话\":\"主会话\";k=k?\"子智能体会话\":\"主会话\";l=SSc(n);g=g?.isMidTurn?\"开始于\":\"源自\";var q=l?`${g} \\u201c${l}\\u201d`:`${g} ${h}`;\n"
+    ],
+    [
+        "\"side-question-origin\",title:q,\"aria-label\":`${q}. Show in ${k}`,className:yi(\"agy-user-bubble-header w-full shrink-0 rounded-md bg-muted\"",
+        "\"side-question-origin\",title:q,\"aria-label\":`${q}。显示于 ${k}`,className:yi(\"agy-user-bubble-header w-full shrink-0 rounded-md bg-muted\""
+    ],
+    [
+        "\"Cannot promote during Battle Mode \\u2014 end the battle first\";else if(w)l=\"Cannot promote a subagent's side question\";else if(k||a)l=\"Cannot promote while side question is running\"",
+        "\"Cannot promote during Battle Mode \\u2014 end the battle first\";else if(w)l=\"无法提升子智能体的分支提问\";else if(k||a)l=\"Cannot promote while side question is running\""
+    ],
+    [
+        "\"keep-open\",testId:\"keep-open-tab\",label:\"Keep Open\",onClick:()=>{f()}}]:[]),...(C?[{id:p?\"unpin-tab\"",
+        "\"keep-open\",testId:\"keep-open-tab\",label:\"保持打开\",onClick:()=>{f()}}]:[]),...(C?[{id:p?\"unpin-tab\""
+    ]
+]

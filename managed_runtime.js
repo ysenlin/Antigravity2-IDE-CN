@@ -19,12 +19,14 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
     const root = path.resolve(config.root);
     if (root !== config.root || path.resolve(binding.installDir) !== binding.installDir) fail('canonical configuration');
     const windows = binding.platform === 'win32';
+    const productHints = windows || config.officialManifestURL !== undefined;
     if (windows) {
         const appRoot = path.resolve(binding.installDir, '../..');
         if (binding.arch !== 'x64' || binding.installDir !== path.join(appRoot, 'resources', 'app') ||
             process.execPath !== path.join(appRoot, 'Antigravity IDE.exe') || typeof windowsSecurityFactory !== 'function') fail('host installation identity');
         if (config.officialManifestURL !== 'https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json') fail('official manifest configuration');
     } else {
+        if (productHints && config.officialManifestURL !== 'https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/darwin_arm64.json') fail('official manifest configuration');
         const appRoot = path.resolve(binding.installDir, '../../..');
         const helperRoot = path.join(appRoot, 'Contents', 'Frameworks') + path.sep;
         const helper = process.execPath.startsWith(helperRoot) && /^([^/\\]+)\.app[/\\]Contents[/\\]MacOS[/\\]([^/\\]+)$/.exec(process.execPath.slice(helperRoot.length));
@@ -38,8 +40,8 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
     if (windows && (!security || typeof security.validatePathsAsync !== 'function')) fail('Windows security configuration');
     const privatePaths = entries => windows ? security.validatePathsAsync(entries) : Promise.resolve();
     let cached, pending, selected;
-    const catalogSha256 = digest(JSON.stringify({ policyVersion: windows ? 3 : 2, profiles: config.profiles,
-        officialManifestURL: windows ? config.officialManifestURL : undefined }), 'sha256');
+    const catalogSha256 = digest(JSON.stringify({ policyVersion: productHints ? 3 : 2, profiles: config.profiles,
+        officialManifestURL: productHints ? config.officialManifestURL : undefined }), 'sha256');
     let updateTask, updateTaskKey, lastUpdateAttempt, lastUpdateKey;
     let updateStatus = { status: 'not_checked' };
     const fingerprint = stat => [stat.dev, stat.ino, stat.size, stat.mtimeMs, stat.ctimeMs, stat.mode, stat.nlink].join(':');
@@ -104,7 +106,7 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
             !hex(profile.officialSha512, 128) || !hex(profile.officialSha256, 64) || !hex(profile.sourceSha256, 64) ||
             (manifest.frontendMode === undefined ? 'translated' : manifest.frontendMode) !== frontendMode ||
             !['translated', 'original'].includes(frontendMode) ||
-            (frontendMode === 'original' ? !windows || profile.rulesModule !== null || profile.rulesSha256 !== null ||
+            (frontendMode === 'original' ? profile.rulesModule !== null || profile.rulesSha256 !== null ||
                 profile.cacheSha256 !== profile.sourceSha256 : !hex(profile.rulesSha256, 64)) ||
             !Array.isArray(profile.runtimeSha512) || !profile.runtimeSha512.includes(manifest.runtimeSha512) ||
             !hex(manifest.runtimeSha512, 128) || !hex(manifest.cacheSha256, 64) ||
@@ -236,7 +238,7 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
                     /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version) && version.length <= 128)) throw Error('status_cache');
                 value.activeVersion = status.activeVersion;
                 value.availableVersion = status.availableVersion;
-                if (windows && status.verification === 'not_performed') {
+                if (productHints && status.verification === 'not_performed') {
                     if (typeof status.artifactKnown !== 'boolean' || status.supported !== undefined ||
                         (status.status === 'available_unverified') !== !status.artifactKnown || status.status === 'available_unsupported') throw Error('status_cache');
                     value.verification = status.verification; value.artifactKnown = status.artifactKnown;
@@ -250,7 +252,7 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
             if (status.catalogSha256 === undefined && status.generationID === undefined) return undefined;
             if (!hex(status.catalogSha256, 64) || !hex(status.generationID, 64)) throw Error('status_cache');
             if (status.catalogSha256 !== context.catalogSha256 || status.generationID !== context.generationID) return undefined;
-            if (windows && result && status.verification !== 'not_performed') throw Error('status_cache');
+            if (productHints && result && status.verification !== 'not_performed') throw Error('status_cache');
             value.catalogSha256 = status.catalogSha256;
             value.generationID = status.generationID;
             return value;
@@ -297,7 +299,7 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
                 return updateStatus = previous;
             }
             await writeUpdateStatus({ schemaVersion: 1, status: 'checking', attemptedAt, ...context });
-            const url = new URL(windows ? config.officialManifestURL : typeof base === 'function' ? base() : base);
+            const url = new URL(productHints ? config.officialManifestURL : typeof base === 'function' ? base() : base);
             if (url.username || url.password || url.hash || url.search ||
                 !(url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)))) throw Error('release_url');
             if (!url.pathname.endsWith('.json')) url.pathname = url.pathname.replace(/\/+$/, '') + '/manifests/' +
@@ -313,10 +315,10 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
                 manifest.platforms?.[fallback] || manifest.binaries?.[fallback];
             const knownProfile = knownAsset(manifest.version, binary);
             const supported = !!knownProfile;
-            const current = manifest.version === selection.version && (!windows || knownProfile?.officialSha512 === selection.manifest.originalSha512);
+            const current = manifest.version === selection.version && (!productHints || knownProfile?.officialSha512 === selection.manifest.originalSha512);
             updateStatus = { schemaVersion: 1, attemptedAt, ...context,
-                status: !supported ? windows ? 'available_unverified' : 'available_unsupported' : current ? 'up_to_date' : 'available',
-                ...(windows ? { artifactKnown: supported, verification: 'not_performed' } : { supported }),
+                status: !supported ? productHints ? 'available_unverified' : 'available_unsupported' : current ? 'up_to_date' : 'available',
+                ...(productHints ? { artifactKnown: supported, verification: 'not_performed' } : { supported }),
                 activeVersion: selection.version, availableVersion: manifest.version, checkedAt: new Date().toISOString() };
             await writeUpdateStatus(updateStatus);
             return updateStatus;
