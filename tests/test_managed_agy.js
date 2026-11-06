@@ -1301,7 +1301,8 @@ test('synthetic macOS catalog selects the current frontend for fixed raw pins an
     assert.deepEqual(f.manager.runtimeConfig({ ...options, trustedConfig: { ...config, profiles: [legacy] } }).profiles, [legacy, current]);
     assert.equal(f.state.requests.length, 0, 'macOS fixed raw admission must not use the Windows upstream manifest gate');
     fs.appendFileSync(f.options.sourcePath, 'unknown raw');
-    assert.throws(() => f.manager.findOfficialSource(options), error => error.code === 'official-identity');
+    assert.throws(() => f.manager.findOfficialSource(options), error => error.code === 'update-check-error');
+    assert.deepEqual(f.state.requests.map(request => request.url), [m.officialManifestURL(options.binding)]);
 });
 
 test('dynamic admission fixture reuses an authorized frontend map across backend versions', windowsOnly, t => {
