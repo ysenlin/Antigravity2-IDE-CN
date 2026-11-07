@@ -524,6 +524,29 @@ test('candidate metadata tolerates only the exact OS-managed provenance key and 
     assert.deepEqual(quarantine.metadata, [{ target: path.join('/temporary/Antigravity IDE.app'), before: '0102', after: null }]);
 });
 
+test('candidate metadata excludes symbolic links from quarantine changes so managed transactions reject linked paths cleanly', t => {
+    const compare = require('../patch_cli').compareCandidateAttributes;
+    const tempDir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-quarantine-link-test-')));
+    t.after(() => fs.rmSync(tempDir, { recursive: true, force: true }));
+    const realFile = path.join(tempDir, 'real-file.txt');
+    fs.writeFileSync(realFile, 'real content');
+    const symlinkFile = path.join(tempDir, 'symlink.txt');
+    fs.symlinkSync('real-file.txt', symlinkFile);
+
+    const before = {
+        '': { 'com.apple.quarantine': '0102' },
+        'real-file.txt': { 'com.apple.quarantine': '0102' },
+        'symlink.txt': { 'com.apple.quarantine': '0102' },
+    };
+    const after = { '': {}, 'real-file.txt': {}, 'symlink.txt': {} };
+
+    const result = compare(before, after, tempDir);
+    const targets = result.metadata.map(item => item.target);
+    assert.ok(targets.includes(tempDir), 'directory target is retained');
+    assert.ok(targets.includes(realFile), 'real file target is retained');
+    assert.equal(targets.includes(symlinkFile), false, 'symlink target must be strictly excluded');
+});
+
 test('manifest platform selection retains official priority and cannot turn unknown data into trust', () => {
     const exact = { url: 'exact' }, fallback = { url: 'fallback' };
     assert.deepEqual(m.resolvePlatformBinary({ binaries: { 'darwin-arm64': exact }, platforms: { 'darwin-arm': fallback } }), exact);

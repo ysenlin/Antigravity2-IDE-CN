@@ -394,6 +394,17 @@ function applicationAttributes(appPath) {
         .map(([relative, attrs]) => [relative, Object.fromEntries(Object.entries(attrs).sort(([a], [b]) => a.localeCompare(b)))]));
 }
 
+function hasSymbolicLink(target) {
+    for (let current = path.resolve(target); ; current = path.dirname(current)) {
+        let stat;
+        try { stat = fs.lstatSync(current); }
+        catch (error) { if (error.code !== 'ENOENT') throw error; }
+        if (stat?.isSymbolicLink()) return true;
+        if (path.dirname(current) === current) break;
+    }
+    return false;
+}
+
 function compareCandidateAttributes(before, after, appPath) {
     const metadata = [], transitions = new Map();
     const summarize = value => value === undefined ? { present: false } : {
@@ -415,7 +426,8 @@ function compareCandidateAttributes(before, after, appPath) {
         }
         delete beforeAttrs['com.apple.provenance']; delete afterAttrs['com.apple.provenance'];
         if (JSON.stringify(beforeAttrs) !== JSON.stringify(afterAttrs)) throw new Error('candidate changed unsupported extended attributes');
-        if (quarantineBefore !== quarantineAfter) metadata.push({ target: path.join(appPath, relative), before: quarantineBefore, after: quarantineAfter });
+        const target = path.join(appPath, relative);
+        if (quarantineBefore !== quarantineAfter && !hasSymbolicLink(target)) metadata.push({ target, before: quarantineBefore, after: quarantineAfter });
     }
     return { metadata, osMetadata: { key: 'com.apple.provenance', policy: 'os-managed-no-byte-restoration', transitions: [...transitions.values()] } };
 }
@@ -689,12 +701,14 @@ function runManagedInstallation(command, options, inspection) {
 function runInstallation(command, options) {
     const inspection = inspectInstallation(options);
     if (!inspection.ok) return inspection;
+    const platform = options.platform || process.platform;
     const appPath = path.resolve(inspection.installDir, '../../..');
-    if (process.platform === 'darwin' && (!appPath.endsWith('.app')
-        || path.join(appPath, 'Contents', 'Resources', 'app') !== inspection.installDir)) {
+    const isMacApp = appPath.endsWith('.app') && path.join(appPath, 'Contents', 'Resources', 'app') === inspection.installDir;
+    if (platform === 'darwin' && !isMacApp) {
+        if (command === 'check') return inspection;
         return { ok: false, reason: 'invalid macOS application bundle path' };
     }
-    if (['darwin', 'win32'].includes(options.platform || process.platform)) return runManagedInstallation(command, options, inspection);
+    if (['darwin', 'win32'].includes(platform)) return runManagedInstallation(command, options, inspection);
     if (command === 'check') return inspection;
     return { ok: false, reason: 'managed agy is not supported on this platform' };
 }
