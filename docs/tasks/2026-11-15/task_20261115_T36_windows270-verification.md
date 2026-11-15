@@ -3,7 +3,7 @@
 > 角色：coder
 > 负责人：Windows 接续
 > 需要技能：implementation-verification、releasing-antigravity-localization、git-workflow
-> 状态：blocked（安装与代码验证已完成，仅剩平台截图/交互与新版AX验收缺口）
+> 状态：completed（本轮定向范围；不含账户登录后所有页面）
 > 风险等级：L3
 > 审查策略：缺陷独立 reviewer，真实写入前 architect 核对门禁
 
@@ -50,3 +50,5 @@
 
 ## 验证结果
 真实安装/check/幂等已通过，旧保护101项不变；首轮真实AX部分中文通过；T38新版AX、截图和交互被平台接口错误阻塞。详情见 ../../work/20261115-T36-windows.md。
+
+T39最终续验：CUA恢复，三项残留均已真实观察为中文，截图无乱码；见 ../../work/20261115-T39-windows.md。未操作账户。

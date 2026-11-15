@@ -173,3 +173,9 @@ Windows/macOS 包装入口 ────────┘
 - 官方 Windows IDE 2.7.0 / 71bedb45923debaf49871bdcb7c7d3a47918e247 与 agy 1.5.9 原件摘要及 Google 签名通过。HTTP 原文与汉化缓存与 Mac 已准入映射一致；标题修改后运行件签名 HashMismatch 与原件 Valid 明确区分。
 - 独立生产候选安装/check/幂等/精确回退通过；真实安装/check/幂等通过。product 非 checksums 字段与原有键集合保持；旧备份/旧代/共享 agy 101项摘要保持。真实完整卸载未执行。
 - 首轮真实 CUA AX 确认多处外壳/登录中文；T38 精确补齐登录状态与辅助描述后已真实刷新，但新版 AX、截图和交互遭平台接口错误阻塞。历史 Windows 两项旧样本测试仍跳过，不宣称完整 UI 或两端交付。分层证据见 [T36](../work/20261115-T36-windows.md)。
+
+## HTTP 通知区域修订与 Windows 最终续验（T39）
+
+- 官方 1.5.9 HTTP 原文身份不变，当前1,019条规则生成 cache `eb8349a8b6f329b870c4280b263d4bffe47f78e35c7f126ffabc89b4828c9387`；只新增固定通知ARIA名称精确规则，旧三个授权tuple保留。
+- Windows隔离及真实前端refresh/check/幂等通过，后端original/runtime/title复用，旧generation与101项保护状态保持。当前新代9b3af594…，旧4ce912ed…保留。
+- CUA接口恢复后独立真实AX与截图确认通知region、登录状态及最近文件夹辅助描述中文、无乱码。账户问题按用户说明不属于汉化故障，未登录/注销/改账户；不宣称全部登录后操作覆盖。Mac须独立续验。见[T39 Windows](../work/20261115-T39-windows.md)。
