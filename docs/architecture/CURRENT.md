@@ -166,3 +166,10 @@ Windows/macOS 包装入口 ────────┘
 - **后期合并演进方案（Git 双分支 + `git worktree` 双工作树 → `core/ + hosts/` 合流）**：
   1. **过渡期（双分支 + 双工作树并行）**：启动合并时先建立双开发分支（如 `dev-ide-vscode` 与 `dev-desktop-2x`），使用 `git worktree` 挂载双工作树并行对齐目录结构，先把公共词典、工具卡片单一真相源与 Go 二进制等长补丁抽离为同构 `core/` 层；
   2. **合流期（单一核心 + 双宿主驱动）**：合流为 `core/`（共享静态词典、动态标签、前端重写器、`go-binary-patcher`）+ `hosts/ide-vscode/` 与 `hosts/desktop-2x/` 薄适配层，一套词源与门禁同时驱动两个客户端的汉化构建。
+
+## Windows IDE 2.7.0 与 agy 1.5.9 接续（T36/T37）
+
+- 以 Mac 最终 dev 906a7b6 接续，Windows 修复18cadfe封闭原生恢复 ready 文件发布竞态，恢复门禁保持，独立审查通过。
+- 官方 Windows IDE 2.7.0 / 71bedb45923debaf49871bdcb7c7d3a47918e247 与 agy 1.5.9 原件摘要及 Google 签名通过。HTTP 原文与汉化缓存与 Mac 已准入映射一致；标题修改后运行件签名 HashMismatch 与原件 Valid 明确区分。
+- 独立生产候选安装/check/幂等/精确回退通过；真实安装/check/幂等通过。product 非 checksums 字段与原有键集合保持；旧备份/旧代/共享 agy 101项摘要保持。真实完整卸载未执行。
+- UI 尚待独立 CUA 观察结论，历史 Windows 两项旧样本测试仍跳过，不宣称完整 UI 或两端交付。分层证据见 [T36](../work/20261115-T36-windows.md)。
