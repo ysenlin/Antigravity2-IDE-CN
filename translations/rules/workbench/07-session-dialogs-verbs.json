@@ -2866,5 +2866,9 @@
   [
     "a.startsWith(hO)?\"Drop to add to group\":\"No conversations yet\"",
     "a.startsWith(hO)?\"拖放以添加到分组\":\"暂无会话\""
+  ],
+  [
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"Notifications\"",
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"通知\""
   ]
 ]

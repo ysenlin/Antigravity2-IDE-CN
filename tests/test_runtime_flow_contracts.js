@@ -174,6 +174,28 @@ test('production notification candidate preserves localization and browser notif
     const jetski = candidate.files[JETSKI_PATH].toString('utf8');
     const messages = JSON.parse(candidate.files[NLS_PATH].toString('utf8'));
 
+    await t.test('signed-out status and accessibility labels preserve commands, regions and shortcut placeholders', () => {
+        const extension = candidate.files['extensions/agy/vscode/extension.js'].toString('utf8');
+        const signedOut = extension.match(/signedOut:(\{text:"\$\(sign-in\)[^}]+\})/);
+        assert.ok(signedOut);
+        const status = vm.runInNewContext('(' + signedOut[1] + ')');
+        assert.equal(status.text, '$(sign-in) Antigravity：登录');
+        assert.equal(status.tooltip, '尚未登录 Antigravity。点击登录。');
+        assert.equal(status.command, 'antigravity.signIn');
+        assert.ok(extension.includes('signedIn:{text:"Antigravity",tooltip:"Antigravity",command:"antigravity.statusMenu"}'));
+        assert.ok(workbench.includes('role:"region","aria-live":"polite","aria-atomic":!1,"aria-relevant":"additions text","aria-label":"通知"'));
+        assert.ok(workbench.includes('screen:"Notifications"'), 'internal screen IDs stay unchanged');
+        const originals = JSON.parse(fs.readFileSync(path.join(sampleRoot, NLS_PATH), 'utf8'));
+        const positions = originals.flatMap((value, index) => value === 'Show All Recent Folders {0}' ? [index] : []);
+        assert.equal(positions.length, 2);
+        for (const index of positions) assert.equal(messages[index], '显示所有最近使用的文件夹 {0}');
+        const languagePack = JSON.parse(candidate.externalFiles[activeLanguagePackPath].toString('utf8'));
+        for (const module of ['vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome',
+            'vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted']) {
+            assert.equal(languagePack.contents[module]['show more recents'], '显示所有最近使用的文件夹 {0}');
+        }
+    });
+
     await t.test('artifact policy resolves actual 2.7.0 option values without changing unknown semantics', () => {
         const { rules } = require('../rules_loader').loadRuleSet(PROJECT_ROOT);
         for (const [module, relative, optionsName, enumName] of [

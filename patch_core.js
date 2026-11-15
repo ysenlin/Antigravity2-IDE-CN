@@ -101,6 +101,7 @@ const NLS_PATH = 'out/nls.messages.json';
 const PRODUCT_PATH = 'product.json';
 const REQUIRED_EXTENSION_IDS = new Set(['google.google-antigravity']);
 const NLS_TRANSLATIONS = new Map([
+    ['Show All Recent Folders {0}', '显示所有最近使用的文件夹 {0}'],
     ['Open {0} User Settings', '打开 {0} 用户设置'],
     ['Provide Feedback', '提供反馈'],
     ['Download Diagnostics', '下载诊断信息'],
@@ -292,6 +293,7 @@ const ACTIVE_LANGUAGE_PACK_PATCHES = {
     },
     'vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome': {
         'antigravityWelcome.openFolder': '打开文件夹',
+        'show more recents': '显示所有最近使用的文件夹 {0}',
         'antigravityWelcome.cloneRepository': '克隆仓库',
         'antigravityWelcome.recentWorkspaces': '工作区列表',
         showAll: '显示更多...',
@@ -300,6 +302,7 @@ const ACTIVE_LANGUAGE_PACK_PATCHES = {
     },
     'vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted': {
         showMoreAntigravityShortcuts: '显示更多...',
+        'show more recents': '显示所有最近使用的文件夹 {0}',
     },
     'vs/workbench/contrib/chat/browser/chat.contribution': {
         'chat.notifyWindowOnResponseReceived': '控制窗口未聚焦时，会话收到回复是否向用户显示操作系统通知。包括窗口徽标和通知横幅。',

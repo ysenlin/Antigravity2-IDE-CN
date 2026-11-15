@@ -102,5 +102,9 @@
   [
     "setLoadingDetails('Reconnecting to Antigravity...');",
     "setLoadingDetails('正在重新连接 Antigravity…');"
+  ],
+  [
+    "signedOut:{text:\"$(sign-in) Antigravity: Sign in\",tooltip:\"Not signed in to Antigravity. Click to sign in.\",command:\"antigravity.signIn\"}",
+    "signedOut:{text:\"$(sign-in) Antigravity：登录\",tooltip:\"尚未登录 Antigravity。点击登录。\",command:\"antigravity.signIn\"}"
   ]
 ]
