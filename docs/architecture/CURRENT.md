@@ -172,4 +172,4 @@ Windows/macOS 包装入口 ────────┘
 - 以 Mac 最终 dev 906a7b6 接续，Windows 修复18cadfe封闭原生恢复 ready 文件发布竞态，恢复门禁保持，独立审查通过。
 - 官方 Windows IDE 2.7.0 / 71bedb45923debaf49871bdcb7c7d3a47918e247 与 agy 1.5.9 原件摘要及 Google 签名通过。HTTP 原文与汉化缓存与 Mac 已准入映射一致；标题修改后运行件签名 HashMismatch 与原件 Valid 明确区分。
 - 独立生产候选安装/check/幂等/精确回退通过；真实安装/check/幂等通过。product 非 checksums 字段与原有键集合保持；旧备份/旧代/共享 agy 101项摘要保持。真实完整卸载未执行。
-- UI 尚待独立 CUA 观察结论，历史 Windows 两项旧样本测试仍跳过，不宣称完整 UI 或两端交付。分层证据见 [T36](../work/20261115-T36-windows.md)。
+- 首轮真实 CUA AX 确认多处外壳/登录中文；T38 精确补齐登录状态与辅助描述后已真实刷新，但新版 AX、截图和交互遭平台接口错误阻塞。历史 Windows 两项旧样本测试仍跳过，不宣称完整 UI 或两端交付。分层证据见 [T36](../work/20261115-T36-windows.md)。

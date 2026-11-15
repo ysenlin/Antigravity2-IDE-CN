@@ -3,7 +3,7 @@
 > 角色：coder
 > 负责人：Windows 接续
 > 需要技能：implementation-verification、releasing-antigravity-localization、git-workflow
-> 状态：in_progress
+> 状态：blocked（安装与代码验证已完成，仅剩平台截图/交互与新版AX验收缺口）
 > 风险等级：L3
 > 审查策略：缺陷独立 reviewer，真实写入前 architect 核对门禁
 
@@ -27,7 +27,7 @@
 3. [x] 完整保留旧 2.6.0 app，官方升级获取干净样本。
 4. [x] 临时 app/backup/home/managed 隔离执行生产 CLI 安装、检查、幂等、恢复。
 5. [x] 缺陷修复与独立审查，精确目标门禁后真实补丁安装。
-6. [ ] UI 或明确缺口，Git 交付独立报告。
+6. [x] UI 或明确缺口，Git 交付独立报告。
 
 ## 验收标准
 原版 product 为 2.7.0 / 71bedb45923debaf49871bdcb7c7d3a47918e247。官方 agy 原件原生签名通过；未知字节及冲突写入必须拒绝。旧 app、版本绑定备份、旧代及共享程序保持。checksums 以外 product 字段保持。隔离样本可安装、幂等、恢复；真实 UI 不以单元测试替代。
@@ -49,5 +49,4 @@
 记录 passed/failed/skipped、真实安装/UI/Git 分层结果。连续两轮返修不收敛时停止机械重跑重新定位。未完成 Mac 最终 UI 或 Windows UI 时不得宣称两端已交付。
 
 ## 验证结果
-真实安装/check/幂等已通过，旧保护101项不变；UI待独立观察。详情见 ../../work/20261115-T36-windows.md。
-
+真实安装/check/幂等已通过，旧保护101项不变；首轮真实AX部分中文通过；T38新版AX、截图和交互被平台接口错误阻塞。详情见 ../../work/20261115-T36-windows.md。
