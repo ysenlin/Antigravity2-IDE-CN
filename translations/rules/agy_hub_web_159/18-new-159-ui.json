@@ -522,5 +522,6 @@
     [
         "c=[{value:2,slug:\"non-technical\",label:c.project4k.title,description:c.project4k.description,icon:\"work\"},{value:1,slug:\"developer\",label:c.default.title,description:c.default.description,icon:\"handyman\"}]",
         "c=[{value:2,slug:\"non-technical\",label:c.project4k.title===\"Knowledge Work\"?\"知识工作\":c.project4k.title,description:c.project4k.description===\"Simplified interface for research, writing, and everyday tasks.\"?\"适用于研究、写作和日常任务的简洁界面。\":c.project4k.description,icon:\"work\"},{value:1,slug:\"developer\",label:c.default.title===\"Software Engineering\"?\"软件工程\":c.default.title,description:c.default.description===\"Full interface for coding, developer tools, and managing agents.\"?\"适用于编程、使用开发工具和管理智能体的完整界面。\":c.default.description,icon:\"handyman\"}]"
-    ]
+    ],
+  ["role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"Notifications\"","role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"通知\""]
 ]

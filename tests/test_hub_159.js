@@ -299,12 +299,25 @@ test('macOS permission row translates visible prompts and calls the original hos
     assert.deepEqual(seen, ['accessibility', 'screenRecording']);
 });
 
+test('notification region translates only its accessible name and retains historical cache admission', () => {
+    const source = 'role:"region","aria-live":"polite","aria-atomic":!1,"aria-relevant":"additions text","aria-label":"Notifications"';
+    const value = vm.runInNewContext('({' + localized(source) + '})');
+    assert.equal(value['aria-label'], '通知');
+    assert.equal(value.role, 'region');
+    assert.equal(value['aria-live'], 'polite');
+    assert.equal(value['aria-atomic'], false);
+    assert.equal(value['aria-relevant'], 'additions text');
+    const profiles = require('../managed_agy_profiles').FRONTEND_PROFILES;
+    assert.ok(profiles.some(p => p.rulesSha256 === '28ea825fe8d931b21af3e6b8cf61c4d8a3dd614cb9eee17121bd30f1bef9c252'
+        && p.cacheSha256 === '2fb6dddb9d83ff0ef3d789baa112155f80192f62aa6380b5a7bb7be7635931e5'));
+});
+
 test('clean 1.5.9 sample consumes every production rule and compiles to the pinned cache', t => {
     const sample = process.env.ANTIGRAVITY_HUB_159_SAMPLE;
     if (!sample) return t.skip('explicit clean agy 1.5.9 HTTP frontend path required');
     const bytes = fs.readFileSync(sample), source = bytes.toString();
-    const rulesSha256 = '28ea825fe8d931b21af3e6b8cf61c4d8a3dd614cb9eee17121bd30f1bef9c252';
-    const cacheSha256 = '2fb6dddb9d83ff0ef3d789baa112155f80192f62aa6380b5a7bb7be7635931e5';
+    const rulesSha256 = '3e772758bfb82f6f9e262c120fe94664b69cd8a2159c50519b0fc9800c03d6fb';
+    const cacheSha256 = 'eb8349a8b6f329b870c4280b263d4bffe47f78e35c7f126ffabc89b4828c9387';
     assert.equal(sha(bytes), sourceSha256);
     assert.equal(sha(JSON.stringify(rules)), rulesSha256);
     for (const [name, context] of Object.entries(fixture)) {
