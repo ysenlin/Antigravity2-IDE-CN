@@ -3,7 +3,7 @@
 > 角色：coder
 > 负责人：Mac 实装主控
 > 需要技能：git-workflow、implementation-verification、releasing-antigravity-localization、code-review-checklist
-> 状态：in_progress（实装与部分 UI 通过，剩余 UI 待用户本机钥匙串验证）
+> 状态：completed（有界实装与可达 UI 验收完成，未触发状态按契约保留未验）
 > 风险等级：L3（授权真实安装）
 > 审查策略：独立 reviewer；主控 architect 最终验收
 
@@ -11,7 +11,7 @@
 接续 Windows 精确提交 `5958a90807ee827f26833700720589ec5de8c914`，在 Mac IDE 2.7.0 验证 signedOut、通知 ARIA region 和最近文件夹 NLS/语言包文案。来源见 [T38 Windows 交接](../../work/20261115-T38-ax-copy.md)。Windows 证据不替代 Mac 候选、安装和 UI。
 
 ## 允许修改
-- 本任务、`docs/work/20261115-T38-mac.md`、对应独立审查报告。
+- 本任务、`docs/work/20261115-T38-mac.md`、`docs/work/20261115-T38-mac-ui.md`、对应独立审查报告。
 - 仅确认缺陷后另列必要定向修复文件；当前产品源码候选固定为上述提交。
 - 已授权目标 `/Applications/Antigravity IDE.app` 的生产补丁安装与版本绑定备份；主控执行。
 
@@ -25,7 +25,7 @@
 3. [x] 独立核对新增规则唯一命中与无重叠、图标/命令/ID/ARIA 语义/{0}；确认 HTTP profile 未改。
 4. [x] 核对真实安装身份/备份、保护对象；协调 GUI，确认可见用户工作安全后正常退出。
 5. [x] 生产安装 changed=true、check/幂等 changed=false；14 项 current/original、签名、203 项保护对象及 8 项 generation 文件保持。
-6. [ ] 定向 UI/AX：欢迎页 Help 与最近列表通过；signedOut 不注销制造，原生通知 region、第二欢迎页及设置回归待系统验证。独立复核与主控只接受当前候选/安装证据，不宣称完整 UI。
+6. [x] 用户完成系统验证后接续 UI/AX：欢迎页 Help、最近列表及所见设置中文通过；恢复空欢迎页。原生通知空态不暴露目标 live region，第二欢迎页未呈现 showAll，signedOut 不注销制造，三项保留实机未验，不宣称完整 UI。
 7. [x] 本批仅以四份独立 Mac 验收文档交接到 dev，保留 Windows 的 `fb09be1` 进展；无产品修复、main、标签或发布。精确交接提交由本批 Git 历史与远端回读记录。
 
 ## 验收与验证契约

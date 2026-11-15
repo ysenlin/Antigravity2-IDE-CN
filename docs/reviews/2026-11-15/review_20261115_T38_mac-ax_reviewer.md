@@ -4,7 +4,7 @@
 
 ## 结论
 
-独立离线候选、真实安装前门禁和真实安装后校验通过。P0、P1 无发现。欢迎页一处 AX 实证通过，其余界面证据见下文。L3 最终验收由主控完成。
+独立离线候选、真实安装前门禁和真实安装后校验通过。P0、P1 无发现。用户完成系统验证后，可触达的定向 UI 验收已完成。三个未触发的目标状态保留为实机未验，符合原任务的只读验收边界。L3 最终验收由主控完成。
 
 ## 问题
 
@@ -32,8 +32,10 @@
 - 真实安装后通过严格签名验证，14 项 current/original 可验证，203 个受保护对象及 8 项 generation 文件保持。前后 `check` 中的完整活动代记录和安装／幂等操作返回的 manifest 均与 preflight 相同。既有 `product.json` 校验键集和其他字段保持，实机候选与当前文件逐字节一致。
 - 独立对比 `runtime-proof-t38.json` 和实装记录，实际启动的 1 个受管 1.5.9 后端由目标 IDE 派生，运行件与缓存摘要相符。后端持有的 1 个 loopback 监听返回与授权摘要相同的 `/main.js` 官方原文。本次 IDE 日志各有 1 次 `decision_redirect` 和 `served_200`，没有拒绝、原文回退、超时或 503 事件。交付依据为活动代缓存摘要与加载器日志。本次取证没有截获 GUI 的响应体。
 - 最终只读完整性复核 `final-proof.json` 除阶段名外与安装后证明完全相同，`final-before.json` 的完整 `check` 结果与 `install-after.json` 相同。
+- 用户完成系统验证后，`resume-identity-proof.json` 记录完整 `check` 与解锁前相同，14 个当前文件摘要继续通过。对照 `runtime-proof-resume.json`，受管后端可执行路径、目标 IDE 祖先、该后端监听所返回的 loopback 原文摘要及活动代的运行件与缓存摘要均与实装证据一致。当前 IDE 日志累计 `decision_redirect` 和 `served_200` 各 2 次，仍无拒绝、回退原文、超时或 503 事件。
 
 ## 真实 UI 与未验项
 
 - UI 执行者记录 editorGroupAntigravityWelcome 的 AX Help 由 `Show All Recent Folders ⌃R` 变为 `显示所有最近使用的文件夹 ⌃R`。点击后打开包含 24 个结果的最近列表，无结果被打开。详见 [Mac 真实 UI 与 AX 验收](../../work/20261115-T38-mac-ui.md)。
-- 后续 AX 查询和截图超时，主控的只读系统截图确认 Safe Storage 验证弹窗。系统验证由用户本机处理。当前尚缺 workbench 原生通知 region、gettingStarted 第二处最近文件夹描述，以及设置中文回归的实机 UI 证据。当前账号已登录，signedOut 的实机状态保留为未验。上述目标代码已通过干净样本断言。
+- 用户在本机完成 Safe Storage 验证后，目标窗口和 AX 恢复。HTTP 设置中的通用、外观、通知、模型、浏览器以及所见布局和权限文案显示中文。完成只读导航后恢复空编辑器欢迎页，第一处中文 AX Help 与 `⌃R` 再次可见。
+- workbench 原生通知中心能打开且显示“无新通知”。空态未暴露目标 live region，ARIA 名称仍为实机未验。gettingStarted 页显示五个最近文件夹，未出现“显示所有”入口，第二处 Help 未触发。当前账号保持登录，signedOut 未触发。三者均已有干净样本候选证据，实机覆盖以实际可触达状态为准。
