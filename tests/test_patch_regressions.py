@@ -10,15 +10,13 @@ SAMPLE_DIR_VALUE = os.environ.get("ANTIGRAVITY_SAMPLE_DIR") or os.environ.get(
     "ANTIGRAVITY_252_SAMPLE_DIR"
 )
 INSTALL_APP = Path(SAMPLE_DIR_VALUE).resolve() if SAMPLE_DIR_VALUE else None
-MACOS150_SAMPLE_VALUE = os.environ.get("ANTIGRAVITY_MACOS150_SAMPLE")
-MACOS150_MODULE = "agy_hub_web_macos150"
-MACOS150_SAMPLE_REL = Path(MACOS150_MODULE) / "main.js"
-MACOS151_SAMPLE_VALUE = os.environ.get("ANTIGRAVITY_MACOS151_SAMPLE")
-MACOS151_MODULE = "agy_hub_web_151"
-MACOS151_SAMPLE_REL = Path(MACOS151_MODULE) / "main.js"
-HUB152_SAMPLE_VALUE = os.environ.get("ANTIGRAVITY_HUB_152_SAMPLE")
-HUB152_MODULE = "agy_hub_web_152"
-HUB152_SAMPLE_REL = Path(HUB152_MODULE) / "main.js"
+HUB_SAMPLE_ENV = {
+    "agy_hub_web": "ANTIGRAVITY_HUB_SAMPLE",
+    "agy_hub_web_macos150": "ANTIGRAVITY_MACOS150_SAMPLE",
+    "agy_hub_web_151": "ANTIGRAVITY_MACOS151_SAMPLE",
+    "agy_hub_web_152": "ANTIGRAVITY_HUB_152_SAMPLE",
+    "agy_hub_web_159": "ANTIGRAVITY_HUB_159_SAMPLE",
+}
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RULES_ROOT = PROJECT_ROOT / "translations" / "rules"
 RULES_INDEX_PATH = RULES_ROOT / "index.json"
@@ -31,20 +29,15 @@ BUNDLE_RELS = {
 }
 RULE_SAMPLE_RELS = {
     **BUNDLE_RELS,
-    # Sample-only path; this HTTP source is not an installed file candidate.
-    "agy_hub_web": Path("agy_hub_web/main.js"),
-    # Optional HTTP source for the separately versioned macOS 1.5.0 frontend.
-    MACOS150_MODULE: MACOS150_SAMPLE_REL,
-    # Optional HTTP source for the shared Windows/macOS 1.5.1 frontend.
-    MACOS151_MODULE: MACOS151_SAMPLE_REL,
-    HUB152_MODULE: HUB152_SAMPLE_REL,
+    # These HTTP frontend samples are independent of the native IDE.
+    **{module: Path(module) / "main.js" for module in HUB_SAMPLE_ENV},
 }
 CORE_BUNDLES = ("out_main", "jetski_main", "workbench")
 EXTENSION_TRANSLATIONS = Path("translations/extensions/google.google-antigravity.i18n.json")
 ANTIGRAVITY_MANIFEST = (
     INSTALL_APP / "extensions/agy/package.json" if INSTALL_APP else None
 )
-PATCH_MARKER = "/* zh-hans-patched-v2.6.0.1 */"
+PATCH_MARKER = "/* zh-hans-patched-v2.7.0.1 */"
 
 
 def load_rule_index():
@@ -63,37 +56,14 @@ def load_rules():
     }
 
 
-RULE_SAMPLES = (
-    {
-        name: INSTALL_APP / rel
-        for name, rel in RULE_SAMPLE_RELS.items()
-        if name not in {MACOS150_MODULE, MACOS151_MODULE, HUB152_MODULE}
-    }
-    if INSTALL_APP
-    else {}
-)
-RULE_INDEX_MODULES = set(load_rule_index())
-if INSTALL_APP and MACOS150_MODULE in RULE_INDEX_MODULES:
-    if MACOS150_SAMPLE_VALUE:
-        RULE_SAMPLES[MACOS150_MODULE] = Path(MACOS150_SAMPLE_VALUE).resolve()
-    else:
-        macos150_sample = INSTALL_APP / MACOS150_SAMPLE_REL
-        if macos150_sample.is_file():
-            RULE_SAMPLES[MACOS150_MODULE] = macos150_sample
-if INSTALL_APP and MACOS151_MODULE in RULE_INDEX_MODULES:
-    if MACOS151_SAMPLE_VALUE:
-        RULE_SAMPLES[MACOS151_MODULE] = Path(MACOS151_SAMPLE_VALUE).resolve()
-    else:
-        macos151_sample = INSTALL_APP / MACOS151_SAMPLE_REL
-        if macos151_sample.is_file():
-            RULE_SAMPLES[MACOS151_MODULE] = macos151_sample
-if INSTALL_APP and HUB152_MODULE in RULE_INDEX_MODULES:
-    if HUB152_SAMPLE_VALUE:
-        RULE_SAMPLES[HUB152_MODULE] = Path(HUB152_SAMPLE_VALUE).resolve()
-    else:
-        hub152_sample = INSTALL_APP / HUB152_SAMPLE_REL
-        if hub152_sample.is_file():
-            RULE_SAMPLES[HUB152_MODULE] = hub152_sample
+RULE_SAMPLES = {}
+if INSTALL_APP:
+    RULE_SAMPLES.update({name: INSTALL_APP / rel for name, rel in BUNDLE_RELS.items()})
+    for module in set(load_rule_index()) & HUB_SAMPLE_ENV.keys():
+        explicit_sample = os.environ.get(HUB_SAMPLE_ENV[module])
+        sample = Path(explicit_sample).resolve() if explicit_sample else INSTALL_APP / RULE_SAMPLE_RELS[module]
+        if explicit_sample or sample.is_file():
+            RULE_SAMPLES[module] = sample
 
 
 def flatten_translation(document):
@@ -115,7 +85,7 @@ class LocalizationRuleCoverageTests(unittest.TestCase):
 
     def test_index_reassembles_ordered_shards_without_legacy_aggregate(self):
         index = load_rule_index()
-        optional_modules = {MACOS150_MODULE, MACOS151_MODULE, HUB152_MODULE}
+        optional_modules = set(HUB_SAMPLE_ENV)
         self.assertEqual(set(index) - optional_modules, set(RULE_SAMPLE_RELS) - optional_modules)
         self.assertLessEqual(set(index), set(RULE_SAMPLE_RELS))
         self.assertFalse((PROJECT_ROOT / "translations" / "patch_rules.json").exists())
@@ -159,10 +129,10 @@ class PatchRegressionTests(unittest.TestCase):
         required = [*RULE_SAMPLES.values(), INSTALL_APP / "product.json", INSTALL_APP / "out/nls.messages.json"]
         missing = [str(path) for path in required if not path.is_file()]
         if missing:
-            raise AssertionError(f"缺少显式 Antigravity IDE 2.6.0 样本文件: {missing}")
+            raise AssertionError(f"缺少显式 Antigravity IDE 2.7.0 样本文件: {missing}")
         product = json.loads((INSTALL_APP / "product.json").read_text(encoding="utf-8"))
-        if product.get("ideVersion") != "2.6.0" or product.get("commit") != "9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd":
-            raise AssertionError("显式样本版本/commit 不匹配 2.6.0")
+        if product.get("ideVersion") != "2.7.0" or product.get("commit") != "71bedb45923debaf49871bdcb7c7d3a47918e247":
+            raise AssertionError("显式样本版本/commit 不匹配 2.7.0")
         for path in required:
             if "zh-hans-patched" in path.read_text(encoding="utf-8"):
                 raise AssertionError(f"显式样本包含汉化 marker: {path}")
@@ -362,7 +332,7 @@ for (const [relative, content] of Object.entries(result.files)) {
             ], module)
 
     def test_all_rules_are_unique_exact_sources_for_sample_line_endings(self):
-        optional_modules = {MACOS150_MODULE, MACOS151_MODULE, HUB152_MODULE}
+        optional_modules = set(HUB_SAMPLE_ENV)
         self.assertEqual(
             set(self.rules) - optional_modules,
             set(RULE_SAMPLES) - optional_modules,
@@ -431,7 +401,7 @@ process.stdout.write(JSON.stringify([
 
 
     def test_settings_sidebar_translates_display_text_without_changing_route_keys(self):
-        # In 2.6.0, settings navigation decouples text (route keys like "Account", "General") from localized labels (a0e/_q/tct).
+        # In 2.7.0, settings navigation decouples text (route keys like "Account", "General") from localized labels (a0e/_q/tct).
         # We verify that route click handlers preserve original identifiers and screen switch statements retain canonical English keys.
         nav_seams = {
             "out_main": ("l.map(b=>h(ZEi,{text:b,label:a0e(b),onClick:()=>{E(b)}},b))", "onClick:()=>{E(b)}", 'case"General":return h(Hen,{isActive:!0})'),
@@ -902,7 +872,7 @@ const vm = require('node:vm');
 const { raw, patched } = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
 function errorText(bundle, details) {
     const start = bundle.indexOf('errorDetailsProp:');
-    assert.ok(start > 0, 'actual 2.6.0 MCP renderer');
+    assert.ok(start > 0, 'actual 2.7.0 MCP renderer');
     const renderer = bundle.slice(start, start + 4000);
     const fields = renderer.match(/\{errorCodePrefix:(\w+),userErrorMessage:(\w+)\}=([\w$]+)\(([et])\)/);
     assert.ok(fields, 'MCP renderer error-details mapper');
@@ -1343,13 +1313,13 @@ console.log('MCP runtime payload contracts passed');
                 self.assertNotIn(residual, patched, f"{module}: {residual}")
 
 
-    def test_google_antigravity_manifest_has_the_seven_new_translations(self):
+    def test_google_antigravity_manifest_command_titles_have_translations(self):
         translations = flatten_translation(
             json.loads(EXTENSION_TRANSLATIONS.read_text(encoding="utf-8"))
         )
         manifest = json.loads(ANTIGRAVITY_MANIFEST.read_text(encoding="utf-8"))
         commands = manifest.get("contributes", {}).get("commands", [])
-        self.assertTrue(len(commands) >= 20, "2.6.0 agy extension commands count")
+        self.assertTrue(len(commands) >= 20, "2.7.0 agy extension commands count")
         for cmd in commands:
             title = cmd.get("title")
             if title:

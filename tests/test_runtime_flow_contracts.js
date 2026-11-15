@@ -129,7 +129,7 @@ function createNotificationRuntime() {
 
 test('production notification candidate preserves localization and browser notification contracts', async (t) => {
     if (!SAMPLE_DIR) {
-        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.6.0 source sample');
+        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.7.0 source sample');
         return;
     }
 
@@ -139,8 +139,8 @@ test('production notification candidate preserves localization and browser notif
         assert.doesNotMatch(fs.readFileSync(path.join(sampleRoot, relative), 'utf8'), /zh-hans-patched/, `sample is contaminated: ${relative}`);
     }
     const product = JSON.parse(fs.readFileSync(path.join(sampleRoot, 'product.json'), 'utf8'));
-    assert.equal(product.ideVersion, '2.6.0', 'sample version');
-    assert.equal(product.commit, '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', 'sample commit');
+    assert.equal(product.ideVersion, '2.7.0', 'sample version');
+    assert.equal(product.commit, '71bedb45923debaf49871bdcb7c7d3a47918e247', 'sample commit');
 
     const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-runtime-flow-contracts-'));
     t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
@@ -174,7 +174,29 @@ test('production notification candidate preserves localization and browser notif
     const jetski = candidate.files[JETSKI_PATH].toString('utf8');
     const messages = JSON.parse(candidate.files[NLS_PATH].toString('utf8'));
 
-    await t.test('artifact policy resolves actual 2.6.0 option values without changing unknown semantics', () => {
+    await t.test('signed-out status and accessibility labels preserve commands, regions and shortcut placeholders', () => {
+        const extension = candidate.files['extensions/agy/vscode/extension.js'].toString('utf8');
+        const signedOut = extension.match(/signedOut:(\{text:"\$\(sign-in\)[^}]+\})/);
+        assert.ok(signedOut);
+        const status = vm.runInNewContext('(' + signedOut[1] + ')');
+        assert.equal(status.text, '$(sign-in) Antigravity：登录');
+        assert.equal(status.tooltip, '尚未登录 Antigravity。点击登录。');
+        assert.equal(status.command, 'antigravity.signIn');
+        assert.ok(extension.includes('signedIn:{text:"Antigravity",tooltip:"Antigravity",command:"antigravity.statusMenu"}'));
+        assert.ok(workbench.includes('role:"region","aria-live":"polite","aria-atomic":!1,"aria-relevant":"additions text","aria-label":"通知"'));
+        assert.ok(workbench.includes('screen:"Notifications"'), 'internal screen IDs stay unchanged');
+        const originals = JSON.parse(fs.readFileSync(path.join(sampleRoot, NLS_PATH), 'utf8'));
+        const positions = originals.flatMap((value, index) => value === 'Show All Recent Folders {0}' ? [index] : []);
+        assert.equal(positions.length, 2);
+        for (const index of positions) assert.equal(messages[index], '显示所有最近使用的文件夹 {0}');
+        const languagePack = JSON.parse(candidate.externalFiles[activeLanguagePackPath].toString('utf8'));
+        for (const module of ['vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome',
+            'vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted']) {
+            assert.equal(languagePack.contents[module]['show more recents'], '显示所有最近使用的文件夹 {0}');
+        }
+    });
+
+    await t.test('artifact policy resolves actual 2.7.0 option values without changing unknown semantics', () => {
         const { rules } = require('../rules_loader').loadRuleSet(PROJECT_ROOT);
         for (const [module, relative, optionsName, enumName] of [
             ['out_main', 'out/main.js', 'sYe', 'qh'],
@@ -257,10 +279,10 @@ test('production notification candidate preserves localization and browser notif
         const dynamicPath = 'C:\\workspace\\report.txt https://example.test/?q=%2F#payload';
         const extract = content => ({
             auto: content.match(/var g=b\(await c\(n\.window\.showInformationMessage\("(?:Inline diffs|内联差异)[\s\S]*?(?=\}\}\}finally)/)?.[0],
-            port: content.match(/xa\(await Pa\(n\.window\.showInformationMessage\("(?:Changing the Antigravity|更改 Antigravity)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
+            port: content.match(/Oa\(await Vb\(n\.window\.showInformationMessage\("(?:Changing the Antigravity|更改 Antigravity)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
             disk: content.match(/Promise\.resolve\(n\.window\.showWarningMessage\(b\?`\$\{d\}[\s\S]*?\.catch\(g=>\{console\.warn\("\[Antigravity\] Error handling the file change notice:",g\)\}\)/)?.[0],
             portFallback: content.match(/this\.notifiedPortFallbackFor!==a&&[\s\S]*?\)\)(?=\}async resolveStartupPort)/)?.[0],
-            diagnostics: content.match(/g\(await h\(n\.window\.showInformationMessage\("(?:A diagnostics report|过去 24 小时)[\s\S]*?g\(await h\(\$d\(a,b,c,\{force:!0\}\)\)\)/)?.[0],
+            diagnostics: content.match(/g\(await h\(n\.window\.showInformationMessage\("(?:A diagnostics report|过去 24 小时)[\s\S]*?g\(await h\(Zd\(a,b,c,\{force:!0\}\)\)\)/)?.[0],
             review: content.match(/try\{var g=n\.window\.showInformationMessage\(b,[\s\S]*?\}\)\(\)(?=\}\}async onChatSent)/)?.[0],
         });
         const original = extract(raw), translated = extract(patched);
@@ -274,9 +296,9 @@ test('production notification candidate preserves localization and browser notif
                     const context = {
                         a: kind === 'auto' ? { hasActiveDiffs: () => true } : uri,
                         b: kind === 'auto' ? identity : true, c: identity, d: kind === 'auto' ? uri : dynamicPath,
-                        xa: identity, Pa: identity,
+                        Oa: identity, Vb: identity,
                         g: identity, h: identity,
-                        $d: (a, b, c, options) => {
+                        Zd: (a, b, c, options) => {
                             assert.deepEqual(Object.keys(options), ['force']);
                             calls.push(['diagnostics', a, b, c, options.force]);
                         },

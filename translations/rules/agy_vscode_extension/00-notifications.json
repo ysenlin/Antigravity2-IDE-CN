@@ -16,12 +16,12 @@
     "this.notifiedPortFallbackFor!==a&&(this.notifiedPortFallbackFor=a,Promise.resolve(n.window.showInformationMessage(`Antigravity: 端口 ${a} (antigravity.serverPort) 已被其他窗口或进程占用。当前窗口改用端口 ${b}。`,\"打开设置\")).then(g=>{if(g===\r\n\"打开设置\")return n.commands.executeCommand(\"workbench.action.openSettings\","
   ],
   [
-    "xa(await Pa(n.window.showInformationMessage(\"Changing the Antigravity server port requires reloading the window to take effect.\",\"Reload Window\")))===\"Reload Window\"&&n.commands.executeCommand(\"workbench.action.reloadWindow\")",
-    "xa(await Pa(n.window.showInformationMessage(\"更改 Antigravity 服务器端口需要重新加载窗口才能生效。\",\"重新加载窗口\")))===\"重新加载窗口\"&&n.commands.executeCommand(\"workbench.action.reloadWindow\")"
+    "Oa(await Vb(n.window.showInformationMessage(\"Changing the Antigravity server port requires reloading the window to take effect.\",\"Reload Window\")))===\"Reload Window\"&&n.commands.executeCommand(\"workbench.action.reloadWindow\")",
+    "Oa(await Vb(n.window.showInformationMessage(\"更改 Antigravity 服务器端口需要重新加载窗口才能生效。\",\"重新加载窗口\")))===\"重新加载窗口\"&&n.commands.executeCommand(\"workbench.action.reloadWindow\")"
   ],
   [
-    "g(await h(n.window.showInformationMessage(\"A diagnostics report for this Antigravity version was already sent in the last 24 hours, so it was not sent again.\",\"Send anyway\")))===\"Send anyway\"&&g(await h($d(a,b,c,{force:!0})))",
-    "g(await h(n.window.showInformationMessage(\"过去 24 小时内已为此 Antigravity 版本发送过诊断报告，因此未重复发送。\",\"仍然发送\")))===\"仍然发送\"&&g(await h($d(a,b,c,{force:!0})))"
+    "g(await h(n.window.showInformationMessage(\"A diagnostics report for this Antigravity version was already sent in the last 24 hours, so it was not sent again.\",\"Send anyway\")))===\"Send anyway\"&&g(await h(Zd(a,b,c,{force:!0})))",
+    "g(await h(n.window.showInformationMessage(\"过去 24 小时内已为此 Antigravity 版本发送过诊断报告，因此未重复发送。\",\"仍然发送\")))===\"仍然发送\"&&g(await h(Zd(a,b,c,{force:!0})))"
   ],
   [
     "n.window.showInformationMessage(\"Thank you! Your feedback has been submitted successfully.\")",
@@ -36,12 +36,12 @@
     "n.window.showInformationMessage(\"Antigravity 会话状态已重置。\")"
   ],
   [
-    "n.window.showInformationMessage(`Antigravity Inline Diff ${pb?\"disabled\":\"enabled\"}.`)",
-    "n.window.showInformationMessage(`Antigravity 内联差异已${pb?\"禁用\":\"启用\"}。`)"
+    "n.window.showInformationMessage(`Antigravity Inline Diff ${Ja?\"disabled\":\"enabled\"}.`)",
+    "n.window.showInformationMessage(`Antigravity 内联差异已${Ja?\"禁用\":\"启用\"}。`)"
   ],
   [
-    "n.window.showErrorMessage(`Failed to open ThirdPartyNotices.txt: ${pb instanceof\r\nError?pb.message:pb}`)",
-    "n.window.showErrorMessage(`打开 ThirdPartyNotices.txt 失败: ${pb instanceof\r\nError?pb.message:pb}`)"
+    "n.window.showErrorMessage(`Failed to open ThirdPartyNotices.txt: ${Ja instanceof\r\nError?Ja.message:Ja}`)",
+    "n.window.showErrorMessage(`打开 ThirdPartyNotices.txt 失败: ${Ja instanceof\r\nError?Ja.message:Ja}`)"
   ],
   [
     "n.window.showWarningMessage(`Unable to open ${a.fileUri}: ${m instanceof Error?m.message:String(m)}`)",
@@ -64,8 +64,8 @@
     "try{if(g===\"从磁盘重新加载\")h(await m(this.forceReloadFromFile(a)));else if(g===\"保存智能体版本\")"
   ],
   [
-    "var g=n.window.showInformationMessage(b,\r\n\"Open review\")",
-    "var g=n.window.showInformationMessage(b,\r\n\"打开审查\")"
+    "var g=n.window.showInformationMessage(b,\"Open review\")",
+    "var g=n.window.showInformationMessage(b,\"打开审查\")"
   ],
   [
     "if(h(await m(g))===\"Open review\"){h(await m(this.revealDocument(d,!1)))",
@@ -78,5 +78,33 @@
   [
     "this.controller.options=\r\n{placeHolder:`Add a comment / instruction for ${this.displayName}...`};",
     "this.controller.options=\r\n{placeHolder:`为 ${this.displayName} 添加评论或指令...`};"
+  ],
+  [
+    "<div class=\"error-title\">Couldn\\'t load this view</div>\\n      <div class=\"error-message\">An unexpected error occurred while loading this view. Please reload or report an issue.</div>\\n      <span id=\"error-state-details\" class=\"error-details\"></span>\\n      <div class=\"error-actions\">\\n        <button id=\"error-reload-btn\" class=\"error-btn primary\" type=\"button\">Try again</button>\\n        <button id=\"error-report-btn\" class=\"error-btn ghost\" type=\"button\">Report issue</button>",
+    "<div class=\"error-title\">无法加载此视图</div>\\n      <div class=\"error-message\">加载此视图时发生意外错误。请重试或报告问题。</div>\\n      <span id=\"error-state-details\" class=\"error-details\"></span>\\n      <div class=\"error-actions\">\\n        <button id=\"error-reload-btn\" class=\"error-btn primary\" type=\"button\">重试</button>\\n        <button id=\"error-report-btn\" class=\"error-btn ghost\" type=\"button\">报告问题</button>"
+  ],
+  [
+    "<div class=\"error-title\">Couldn\\'t load this view</div>\\n      <div class=\"error-message\">An unexpected error occurred while loading this view. Please reload or report an issue.</div>\\n      <span id=\"error-message-text\" class=\"error-details\"></span>\\n      <div class=\"error-actions\">\\n        <button id=\"retry-button\" class=\"error-btn primary\" type=\"button\">Try again</button>\\n        <button id=\"report-button\" class=\"error-btn ghost\" type=\"button\">Report issue</button>",
+    "<div class=\"error-title\">无法加载此视图</div>\\n      <div class=\"error-message\">加载此视图时发生意外错误。请重试或报告问题。</div>\\n      <span id=\"error-message-text\" class=\"error-details\"></span>\\n      <div class=\"error-actions\">\\n        <button id=\"retry-button\" class=\"error-btn primary\" type=\"button\">重试</button>\\n        <button id=\"report-button\" class=\"error-btn ghost\" type=\"button\">报告问题</button>"
+  ],
+  [
+    "? 'Still reconnecting to Antigravity...'\n                : 'Reconnecting to Antigravity...';",
+    "? '仍在尝试重新连接 Antigravity…'\n                : '正在重新连接 Antigravity…';"
+  ],
+  [
+    "? 'Still connecting to Antigravity...'\n                : 'Connecting to Antigravity...';",
+    "? '仍在尝试连接 Antigravity…'\n                : '正在连接 Antigravity…';"
+  ],
+  [
+    "? 'Reconnecting to Antigravity (attempt ' + attempt + ' of ' + max + ')...'\n                : 'Reconnecting to Antigravity...');",
+    "? '正在重新连接 Antigravity（第 ' + attempt + ' 次，共 ' + max + ' 次）…'\n                : '正在重新连接 Antigravity…');"
+  ],
+  [
+    "setLoadingDetails('Reconnecting to Antigravity...');",
+    "setLoadingDetails('正在重新连接 Antigravity…');"
+  ],
+  [
+    "signedOut:{text:\"$(sign-in) Antigravity: Sign in\",tooltip:\"Not signed in to Antigravity. Click to sign in.\",command:\"antigravity.signIn\"}",
+    "signedOut:{text:\"$(sign-in) Antigravity：登录\",tooltip:\"尚未登录 Antigravity。点击登录。\",command:\"antigravity.signIn\"}"
   ]
 ]

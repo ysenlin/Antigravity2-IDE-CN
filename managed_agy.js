@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const cp = require('node:child_process');
 const zlib = require('node:zlib');
 const vm = require('node:vm');
-const { MANAGED_PROFILES, FRONTEND_PROFILES } = require('./managed_agy_profiles');
+const { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES } = require('./managed_agy_profiles');
 const { createTitlePromptCandidate } = require('./title_prompt_patch');
 const { createWindowsSecurity } = require('./managed_windows');
 const windows = process.platform === 'win32' ? createWindowsSecurity(require) : null;
@@ -77,26 +77,37 @@ function durable(target, content, mode = 0o600) {
 function atomic(target, content, mode = 0o600, beforeAtomicReplace, acl) {
     noLinks(target); windows?.noReparsePaths([target]); fs.mkdirSync(path.dirname(target), { recursive: true, mode: 0o700 });
     if (fs.existsSync(target)) regular(target);
+    const quarantine = process.platform === 'darwin' && fs.existsSync(target) ? quarantineValue(target) : undefined;
     const temp = `${target}.tmp-${crypto.randomBytes(8).toString('hex')}`;
     try {
-        if (process.platform === 'darwin' && fs.existsSync(target)) {
+        if (quarantine !== undefined) {
             cp.execFileSync('/bin/cp', ['-p', target, temp], { stdio: 'pipe' });
             fs.chmodSync(temp, 0o600);
             const fd = fs.openSync(temp, 'w');
-            try { fs.writeFileSync(fd, content); fs.fchmodSync(fd, mode); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+            try {
+                fs.writeFileSync(fd, content); fs.fchmodSync(fd, mode);
+                // copyfile can regenerate quarantine fields even with cp -p.
+                // Preserve this intermediate image until the journal's metadata phase.
+                if (quarantineValue(temp) !== quarantine) setQuarantine(temp, quarantine);
+                fs.fsyncSync(fd);
+            } finally { fs.closeSync(fd); }
         } else durable(temp, content, mode);
         if (windows) windows.restore(temp, acl || (fs.existsSync(target) ? windows.snapshot(target) : windows.snapshot(temp)));
         noLinks(target); beforeAtomicReplace?.(target, content);
+        if (quarantine !== undefined && quarantineValue(target) !== quarantine) refuse('recovery-conflict', 'quarantine changed during atomic replacement');
         if (windows) windows.replace(temp, target); else fs.renameSync(temp, target);
         syncDir(path.dirname(target));
     }
     finally { if (fs.existsSync(temp)) fs.unlinkSync(temp); }
 }
 const json = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
+const sameIDERelease = (release, binding) => release.ideVersion === binding.ideVersion && release.commit === binding.commit;
+const samePlatform = (profile, binding) => profile.platform === binding.platform && profile.arch === binding.arch;
 function bindingFor({ installDir, binding = {} }) {
     const result = { installDir: path.resolve(installDir), ideVersion: binding.ideVersion, commit: binding.commit,
         platform: binding.platform || process.platform, arch: binding.arch || process.arch };
-    if (!MANAGED_PROFILES.some(p => p.ideVersion === result.ideVersion && p.commit === result.commit && p.platform === result.platform && p.arch === result.arch)) {
+    if (!MANAGED_IDE_RELEASES.some(release => sameIDERelease(release, result))
+        || !(result.platform === 'darwin' && result.arch === 'arm64' || result.platform === 'win32' && result.arch === 'x64')) {
         refuse('binding-unsupported', 'managed agy does not support this IDE/platform binding');
     }
     noLinks(result.installDir);
@@ -117,7 +128,8 @@ function managedRoot(options) {
     return resolved;
 }
 function runtimeConfig(options) {
-    const root = managedRoot(options), binding = bindingFor(options), profiles = [...MANAGED_PROFILES];
+    const root = managedRoot(options), binding = bindingFor(options);
+    const profiles = MANAGED_PROFILES.filter(profile => sameIDERelease(profile, binding));
     // The CLI reads this from the existing trusted IDE code, never a generation manifest.
     const previous = options.trustedConfig;
     if (previous && (previous.schemaVersion !== 1 || previous.root !== root || JSON.stringify(previous.binding) !== JSON.stringify(binding) || !Array.isArray(previous.profiles))) refuse('trusted-config-binding', 'trusted installed configuration belongs to another root or IDE binding');
@@ -378,14 +390,17 @@ function assertMetadataState(record) {
     const current = quarantineValue(record.target);
     if (current !== record.before && current !== record.after) refuse('recovery-conflict', 'external quarantine changes block managed recovery');
 }
+function setQuarantine(target, value) {
+    const args = value === null ? ['-d', 'com.apple.quarantine', target] : ['-wx', 'com.apple.quarantine', value, target];
+    const result = cp.spawnSync('/usr/bin/xattr', args, { encoding: 'utf8', timeout: 30000 });
+    if (result.error || result.status !== 0 || quarantineValue(target) !== value) refuse('metadata-write', 'quarantine metadata publication failed');
+}
 function writeMetadata(record, phase, options) {
     const value = record[phase], current = quarantineValue(record.target);
     if (current !== record.before && current !== record.after) refuse('recovery-conflict', 'external quarantine changes block managed publication');
     if (current === value) return;
     assertStopped(options);
-    const args = value === null ? ['-d', 'com.apple.quarantine', record.target] : ['-wx', 'com.apple.quarantine', value, record.target];
-    const result = cp.spawnSync('/usr/bin/xattr', args, { encoding: 'utf8', timeout: 30000 });
-    if (result.error || result.status !== 0) refuse('metadata-write', 'quarantine metadata publication failed');
+    setQuarantine(record.target, value);
     const fd = fs.openSync(record.target, 'r'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
 }
 function beginTransaction(options) {
@@ -483,6 +498,8 @@ function assertJournalImage(record, target, content, phase, options) {
     const expected = phase === 'before' ? record?.beforeSha256 : record?.afterSha256;
     if (!record || record.target !== target || (content === null ? null : sha(Buffer.from(content))) !== expected) refuse('transaction-write-undeclared', 'atomic replacement does not match a declared journal image');
     assertRecordState(record);
+    const metadata = options.journal?.metadata.find(entry => entry.target === target);
+    if (metadata) assertMetadataState(metadata);
     assertStopped(options);
 }
 function assertTransactionWrite(transaction, target, content) {
@@ -579,7 +596,7 @@ function recoverTransactionLocked(options) {
         for (const r of journal.records) if (r.beforeSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, `${r.index}.before`))) !== r.beforeSha256) refuse('journal-content', 'managed rollback payload changed');
         if (pointer.beforeSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, 'active.before'))) !== pointer.beforeSha256) refuse('journal-content', 'managed pointer rollback payload changed');
         for (const r of [...journal.records].reverse()) writeState(r.target, r.beforeSha256, path.join(root, 'transactions', transaction.id, `${r.index}.before`), r.beforeMode,
-            (target, content) => assertJournalImage(r, target, content, 'before', options), r.beforeAcl);
+            (target, content) => assertJournalImage(r, target, content, 'before', transaction), r.beforeAcl);
         writeState(pointer.target, pointer.beforeSha256, path.join(root, 'transactions', transaction.id, 'active.before'), pointer.beforeMode,
             (target, content) => assertJournalImage(pointer, target, content, 'before', options), pointer.beforeAcl);
         journal.metadata.forEach(record => writeMetadata(record, 'before', options));
@@ -591,7 +608,7 @@ function recoverTransactionLocked(options) {
         for (const r of journal.records) if (r.afterSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, `${r.index}.after`))) !== r.afterSha256) refuse('journal-content', 'managed completion payload changed');
         if (pointer.afterSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, 'active.after'))) !== pointer.afterSha256) refuse('journal-content', 'managed completion pointer changed');
         for (const r of journal.records) writeState(r.target, r.afterSha256, path.join(root, 'transactions', transaction.id, `${r.index}.after`), r.mode,
-            (target, content) => assertJournalImage(r, target, content, 'after', options), r.afterAcl);
+            (target, content) => assertJournalImage(r, target, content, 'after', transaction), r.afterAcl);
         writeState(pointer.target, pointer.afterSha256, path.join(root, 'transactions', transaction.id, 'active.after'), pointer.mode,
             (target, content) => assertJournalImage(pointer, target, content, 'after', options), pointer.afterAcl);
         journal.metadata.forEach(record => writeMetadata(record, 'after', options));
@@ -658,18 +675,27 @@ function findOfficialSource(options) {
         const bytes = read(shared), p = sourceProfile(bytes, config.binding, config.profiles, false);
         if (p) return { sourcePath: shared, profileID: p.id, sourceProfile: p, migration: { source: 'official-import' } };
     }
-    const legacyRoot = path.join(options.backupRoot, 'agy-title-' + sha(Buffer.from(config.binding.platform === 'win32' ? shared.toLowerCase() : shared)));
-    const manifestPath = path.join(legacyRoot, 'manifest.json');
-    if (!fs.existsSync(manifestPath)) {
-        if (fs.existsSync(shared)) return config.binding.platform === 'win32'
-            ? admittedSource({ ...options, sourcePath: shared }, read(shared), readOfficialManifest(config.binding))
-            : macOfficialSource({ ...options, sourcePath: shared }, read(shared));
+    const legacyPatch = MANAGED_IDE_RELEASES.find(release => sameIDERelease(release, config.binding)).legacyTitlePatchVersion;
+    const legacyRoot = legacyPatch && path.join(options.backupRoot, 'agy-title-' + sha(Buffer.from(config.binding.platform === 'win32' ? shared.toLowerCase() : shared)));
+    const manifestPath = legacyRoot && path.join(legacyRoot, 'manifest.json');
+    if (!manifestPath || !fs.existsSync(manifestPath)) {
+        if (fs.existsSync(shared)) {
+            const bytes = read(shared), sourceOptions = { ...options, sourcePath: shared };
+            try {
+                return config.binding.platform === 'win32'
+                    ? admittedSource(sourceOptions, bytes, readOfficialManifest(config.binding))
+                    : macOfficialSource(sourceOptions, bytes);
+            } catch (error) {
+                if (error.code === 'official-product-identity') refuse(error.code, `${error.message}; use --update-managed to select the official product`);
+                throw error;
+            }
+        }
         refuse('official-source-missing', 'no supported official agy original is available; use --managed-source with --update-managed');
     }
     const manifestBytes = read(manifestPath), manifest = readJSON(manifestPath);
-    const p = config.profiles.find(profile => profile.officialSha512 === manifest.originalSha512);
+    const p = config.profiles.find(profile => samePlatform(profile, config.binding) && profile.officialSha512 === manifest.originalSha512);
     if (manifest.schemaVersion !== 1 || manifest.target !== shared || manifest.backup !== 'original.bin'
-        || manifest.binding?.ideVersion !== config.binding.ideVersion || manifest.binding?.commit !== config.binding.commit || manifest.binding?.patchVersion !== '2.6.0.1'
+        || !manifest.binding || !sameIDERelease(manifest.binding, config.binding) || manifest.binding.patchVersion !== legacyPatch
         || !['installed', 'restored'].includes(manifest.state) || !p || !p.runtimeSha512.includes(manifest.candidateSha512)) refuse('legacy-binding', 'legacy official backup does not match the supported target and IDE binding');
     const originalPath = path.join(legacyRoot, 'original.bin');
     if (sha(read(originalPath), 'sha512') !== p.officialSha512 || sha(read(originalPath)) !== p.officialSha256) refuse('legacy-content', 'legacy official original content changed');
@@ -679,8 +705,8 @@ function findOfficialSource(options) {
 }
 function sourceProfile(source, binding, profiles = MANAGED_PROFILES, required = true) {
     const digest512 = sha(source, 'sha512'), digest256 = sha(source);
-    const matches = profiles.filter(profile => profile.platform === binding.platform && profile.arch === binding.arch
-        && profile.ideVersion === binding.ideVersion && profile.commit === binding.commit && profile.officialSha512 === digest512 && profile.officialSha256 === digest256);
+    const matches = profiles.filter(profile => samePlatform(profile, binding) && sameIDERelease(profile, binding)
+        && profile.officialSha512 === digest512 && profile.officialSha256 === digest256);
     const p = matches[0];
     if (!p && required) refuse('official-identity', 'imported agy is not a supported official original');
     if (!p) return p;
@@ -848,11 +874,12 @@ function extractSupportedTransport(archivePath, profile) {
 }
 function downloadSupportedOriginal(options) {
     const config = runtimeConfig(options);
+    const fixedProfiles = MANAGED_PROFILES.filter(profile => sameIDERelease(profile, config.binding) && samePlatform(profile, config.binding));
     if (config.binding.platform === 'darwin') {
         if (!options.transportSourcePath) return macOfficialSource(options);
         if (regular(options.transportSourcePath).size > 128 * 1024 * 1024) refuse('transport-size', 'official archive exceeds its size limit');
         const digest = sha(read(options.transportSourcePath), 'sha512');
-        if (!MANAGED_PROFILES.some(p => p.platform === 'darwin' && p.arch === config.binding.arch && p.transport?.sha512 === digest)) return macOfficialSource(options);
+        if (!fixedProfiles.some(p => p.transport?.sha512 === digest)) return macOfficialSource(options);
     }
     if (config.binding.platform === 'win32' && !options.transportSourcePath) {
         const manifest = readOfficialManifest(config.binding), asset = windowsProductAsset(manifest, config.binding);
@@ -869,10 +896,10 @@ function downloadSupportedOriginal(options) {
     }
     let manifest, asset;
     if (options.transportSourcePath) {
-        const limit = Math.max(...MANAGED_PROFILES.filter(p => p.platform === config.binding.platform && p.arch === config.binding.arch).map(p => p.transport?.maxArchiveBytes || 0));
+        const limit = Math.max(0, ...fixedProfiles.map(p => p.transport?.maxArchiveBytes || 0));
         if (regular(options.transportSourcePath).size > limit) refuse('transport-size', 'local official archive exceeds the supported transport size limit');
         const digest = sha(read(options.transportSourcePath), 'sha512');
-        const profile = MANAGED_PROFILES.find(p => p.transport?.sha512 === digest && p.platform === config.binding.platform && p.arch === config.binding.arch);
+        const profile = fixedProfiles.find(p => p.transport?.sha512 === digest);
         if (!profile) refuse('transport-identity', 'local archive is not a pinned supported transport');
         asset = { profile, kind: 'transport' };
     } else {

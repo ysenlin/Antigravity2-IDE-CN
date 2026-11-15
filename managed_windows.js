@@ -184,7 +184,10 @@ class ManagedAgyNative {
  static int Main(string[] args) {
   try {
    Console.OutputEncoding=new System.Text.UTF8Encoding(false);
-   if(args.Length==4&&args[0]=="guard") {using(System.Threading.Mutex mutex=new System.Threading.Mutex(false,args[1])){bool acquired=false;try{try{acquired=mutex.WaitOne(1000);}catch(System.Threading.AbandonedMutexException){acquired=true;}File.WriteAllText(args[2],acquired?"OWNED":"BUSY");if(!acquired)return 1;using(Process owner=Process.GetProcessById(Int32.Parse(args[3]))){while(File.Exists(args[2])&&!owner.HasExited)System.Threading.Thread.Sleep(10);}return 0;}finally{if(acquired)mutex.ReleaseMutex();}}}
+   if(args.Length==4&&args[0]=="guard") {using(System.Threading.Mutex mutex=new System.Threading.Mutex(false,args[1])){bool acquired=false;try{try{acquired=mutex.WaitOne(1000);}catch(System.Threading.AbandonedMutexException){acquired=true;}
+    // Publish only after closing the file: observing existence must imply it is readable/deletable.
+    string pending=args[2]+".pending";File.WriteAllText(pending,acquired?"OWNED":"BUSY");File.Move(pending,args[2]);
+    if(!acquired)return 1;using(Process owner=Process.GetProcessById(Int32.Parse(args[3]))){while(File.Exists(args[2])&&!owner.HasExited)System.Threading.Thread.Sleep(10);}return 0;}finally{if(acquired)mutex.ReleaseMutex();}}}
    if(args.Length==3&&args[0]=="stop"){Console.WriteLine(Stop(args[1],Int32.Parse(args[2])));return 0;}
    if(args.Length==2&&args[0]=="snapshot"){Print(Snapshot(args[1]));return 0;}
    if(args.Length==3&&args[0]=="restore") {FileSecurity acl=new FileSecurity();acl.SetSecurityDescriptorSddlForm(args[2],AccessControlSections.Owner|AccessControlSections.Group|AccessControlSections.Access);if(!SetFileSecurity(args[1],acl.AreAccessRulesProtected?0x80000007u:0x20000007u,acl.GetSecurityDescriptorBinaryForm()))throw new System.ComponentModel.Win32Exception();Print(Snapshot(args[1]));return 0;}

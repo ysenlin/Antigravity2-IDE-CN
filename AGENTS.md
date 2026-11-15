@@ -44,7 +44,7 @@
 ## 当前交付不变量
 
 - 2.5.2 起只交付脚本补丁；对外提供仓库源码，tag 发布使用平台自动提供的源码归档；历史 VSIX 是归档，不得恢复为当前实现路径。
-- `translations/rules/index.json` 声明五个安装内 bundle 模块及 HTTP 前端有序分片，所列 JSON 分片是精确替换唯一规则源。`agy_hub_web` 对应 1.4.12 前端，`agy_hub_web_macos150` 对应 Windows/macOS 1.5.0，`agy_hub_web_151` 对应 Windows/macOS 1.5.1，`agy_hub_web_152` 对应 Windows/macOS 1.5.2；各共用模块均须经原文哈希确认相同，同内容复用同一源，不复制平台词典。`rules_loader.js`、`patch_core.js` / `patch_cli.js` 必须将真实原文哈希与对应规则同时绑定，未知前端不得模糊注入。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
+- `translations/rules/index.json` 声明五个安装内 bundle 模块及 HTTP 前端有序分片，所列 JSON 分片是精确替换唯一规则源。`agy_hub_web` 对应 1.4.12 前端，`agy_hub_web_macos150` 对应 1.5.0，`agy_hub_web_151` 对应 1.5.1，`agy_hub_web_152` 对应 1.5.2，`agy_hub_web_159` 对应 1.5.9；跨平台共用模块须经原文哈希确认相同，同内容复用同一源，不复制平台词典。`rules_loader.js`、`patch_core.js` / `patch_cli.js` 必须将真实原文哈希与对应规则同时绑定，未知前端不得模糊注入。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
 - 保留第三方动态 payload、命令/模型 ID、URL、路径、变量和占位符；禁止短裸词或模糊替换。规则声明数、源码命中数和真实 UI 覆盖率是三种不同证据。
 - `product.json` 只能 JSON 解析后更新已存在的 `checksums` 键并保留其他字段；不得整体覆盖，也不默认屏蔽官方更新。
 - 受管 agy 的准入策略和前端映射由源码维护。Windows/macOS 由可信 CLI 验证固定官方产品来源/摘要和原生 Google 签名，再将实际原件、运行件及前端/缓存摘要内嵌到 IDE；macOS 须区分官方归档与 raw 原件，本地未知原件也须绑定官方产品。generation manifest 只能选择内嵌 tuple，不能扩权。运行时保证已准入字节不变，不将清单自报哈希当作签名证明；未知前端仅保留原文，旧代所需身份和原始备份不就地改写。

@@ -1,0 +1,14 @@
+[
+    [
+        "cker\")},\"aria-label\":\"Search Conversations\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),",
+        "cker\")},\"aria-label\":\"搜索会话\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),"
+    ],
+    [
+        ".createElement(Oz,{id:k,delayShow:300,place:\"bottom\"},\"Search Conversations\",l&&D.createElement(\"span\",\n{className:\"ml-1 text-muted-foreground\"",
+        ".createElement(Oz,{id:k,delayShow:300,place:\"bottom\"},\"搜索会话\",l&&D.createElement(\"span\",\n{className:\"ml-1 text-muted-foreground\""
+    ],
+    [
+        "\"sidebar_search_button\");\nO?.executeCommand(\"openConvoPicker\")},\"aria-label\":\"Search Conversations\",dataTooltipId:oa,dataTestId:\"sidebar-search-button\"}),D.createElement(Oz,{id:oa,delayShow:300,place:\"bottom\"},\"Search Conversations\",C&&D.createElement(\"span\",{className:\"ml-1 text-muted-foreground\"",
+        "\"sidebar_search_button\");\nO?.executeCommand(\"openConvoPicker\")},\"aria-label\":\"搜索会话\",dataTooltipId:oa,dataTestId:\"sidebar-search-button\"}),D.createElement(Oz,{id:oa,delayShow:300,place:\"bottom\"},\"搜索会话\",C&&D.createElement(\"span\",{className:\"ml-1 text-muted-foreground\""
+    ]
+]

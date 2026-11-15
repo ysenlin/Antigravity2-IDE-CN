@@ -3,7 +3,7 @@
 /**
  * scripts/audit_untranslated_ui.js
  *
- * Antigravity IDE 2.6.0+ UI 深度未汉化审计工具
+ * Antigravity IDE UI 深度未汉化审计工具
  * 内置先进的伪阳性过滤引擎 (isBlockedPseudoPositive)，
  * 自动识别提取真实界面属性、弹窗提示、状态流文本，并核验是否已被当前补丁规则覆盖。
  */
@@ -100,17 +100,9 @@ function parseArgs() {
     }
 
     if (!sampleDir) {
-        // 自动探测临时样本目录或本地安装
-        const candidatePaths = [
-            'C:/Users/sl-ya/AppData/Local/Temp/ag260-T07-da6325cea9/t08/clean-sample',
-            path.join(process.env.LOCALAPPDATA || '', 'Programs/Antigravity IDE/resources/app')
-        ];
-        for (const p of candidatePaths) {
-            if (fs.existsSync(p)) {
-                sampleDir = p;
-                break;
-            }
-        }
+        const localAppData = process.env.LOCALAPPDATA;
+        sampleDir = process.env.ANTIGRAVITY_SAMPLE_DIR
+            || (localAppData && path.join(localAppData, 'Programs/Antigravity IDE/resources/app'));
     }
 
     return { sampleDir, jsonOutput };

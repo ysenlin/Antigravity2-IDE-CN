@@ -1,5 +1,10 @@
 'use strict';
 
+const MANAGED_IDE_RELEASES = Object.freeze([
+    Object.freeze({ ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', legacyTitlePatchVersion: '2.6.0.1' }),
+    Object.freeze({ ideVersion: '2.7.0', commit: '71bedb45923debaf49871bdcb7c7d3a47918e247' }),
+]);
+
 // Frontend authorization is independent of the backend version.
 const FRONTEND_PROFILES = Object.freeze([
     Object.freeze({ sourceSha256: "c30421a32a0c473db20fc5fb1a6b5b644242684689dc6283ce701d7581df5913", rulesModule: "agy_hub_web",
@@ -24,6 +29,14 @@ const FRONTEND_PROFILES = Object.freeze([
         rulesSha256: 'c72a33f3e6e7f98a06e15ee8e6c7e18a6f0ecdd68fff19172d485a5accf7eeeb', cacheSha256: '63a0d43daab6e4ced1db85b1e74f837e82739ce6e957815dd164e88d6cccc2ac' }),
     Object.freeze({ sourceSha256: 'feeac4a0159aa5bbabc2a6d1028ced1a4219678635891c1cb575574de97e5878', rulesModule: 'agy_hub_web_152',
         rulesSha256: '64ae2f22fd6666aeb2d353273608b2c87be81a4aab1ff9671bf467096ffe7e7b', cacheSha256: 'ac60559f852f951f88eef4ac348a2e615d1bb068f663a338eb7e61b145d0e51a' }),
+    Object.freeze({ sourceSha256: 'c3338e24f16fff5c72e3d46dc29389fd6b6bab2f839d5b254626e8bbd87627a1', rulesModule: 'agy_hub_web_159',
+        rulesSha256: '3e772758bfb82f6f9e262c120fe94664b69cd8a2159c50519b0fc9800c03d6fb', cacheSha256: 'eb8349a8b6f329b870c4280b263d4bffe47f78e35c7f126ffabc89b4828c9387' }),
+    Object.freeze({ sourceSha256: 'c3338e24f16fff5c72e3d46dc29389fd6b6bab2f839d5b254626e8bbd87627a1', rulesModule: 'agy_hub_web_159',
+        rulesSha256: '28ea825fe8d931b21af3e6b8cf61c4d8a3dd614cb9eee17121bd30f1bef9c252', cacheSha256: '2fb6dddb9d83ff0ef3d789baa112155f80192f62aa6380b5a7bb7be7635931e5' }),
+    Object.freeze({ sourceSha256: 'c3338e24f16fff5c72e3d46dc29389fd6b6bab2f839d5b254626e8bbd87627a1', rulesModule: 'agy_hub_web_159',
+        rulesSha256: 'c741625886dcabf2bdd6acb9362259c39743782f69d9c4606d74c5efdf22f952', cacheSha256: 'f0a0cf32daecb79673ee93153a013fefc46cec6ca4eb677147b1296d9a1efe07' }),
+    Object.freeze({ sourceSha256: 'c3338e24f16fff5c72e3d46dc29389fd6b6bab2f839d5b254626e8bbd87627a1', rulesModule: 'agy_hub_web_159',
+        rulesSha256: '80884263f85b6edda349fe5d5b494d2bd7db6bf22ea338fec768abb58c532d07', cacheSha256: 'e8b3f935203575d6f9a0ab6e49961c1915540f1f23971a0e784443de0c4aedca' }),
 ]);
 
 // Source-maintained fixed backend pins. New Windows releases are admitted by the CLI.
@@ -95,4 +108,4 @@ const MANAGED_PROFILES = Object.freeze([...LEGACY_PROFILES, ...LEGACY_PROFILES.f
     .map(frontend => Object.freeze({ ...profile, ...frontend,
         id: profile.id + '-frontend-' + require('node:crypto').createHash('sha256').update(JSON.stringify(frontend)).digest('hex') })))]);
 
-module.exports = { MANAGED_PROFILES, FRONTEND_PROFILES };
+module.exports = { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES };

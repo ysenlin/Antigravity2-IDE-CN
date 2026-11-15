@@ -104,6 +104,26 @@ test('installed Windows configuration is parsed from matching IDE code, never ad
     assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /disagree/);
 });
 
+test('native recovery lock publishes closed status and releases after success or failure', {
+    skip: process.platform !== 'win32' && 'Windows native recovery contract',
+}, t => {
+    const directory = temporary(t);
+    // A separate bounded process also proves guards do not leave referenced handles behind.
+    const source = `const assert = require('node:assert/strict');
+const security = require(${JSON.stringify(require.resolve('../managed_windows'))}).createWindowsSecurity(require);
+const root = ${JSON.stringify(directory)};
+for (let i = 0; i < 20; i++) assert.equal(security.withRecoveryLock(root, () => i), i);
+const failure = new Error('callback failure');
+assert.throws(() => security.withRecoveryLock(root, () => { throw failure; }), error => error === failure);
+security.withRecoveryLock(root, () => assert.throws(() => security.withRecoveryLock(root, () => {
+    throw new Error('competing callback must not run');
+}), { code: 'recovery-locked' }));
+assert.equal(security.withRecoveryLock(root, () => 'released'), 'released');`;
+    const result = cp.spawnSync(process.execPath, ['-e', source], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+});
+
 test('CLI recovery keeps published first-install backups in the fixed write set and refuses foreign changes', {
     skip: process.platform !== 'win32' && 'Windows native recovery contract',
 }, t => {
@@ -135,7 +155,7 @@ test('CLI recovery keeps published first-install backups in the fixed write set 
     fs.writeFileSync(backup, 'foreign backup');
     const refused = cli.runInstallation('recover-managed', options);
     assert.equal(refused.ok, false);
-    assert.equal(refused.code, 'recovery-conflict');
+    assert.equal(refused.code, 'recovery-conflict', refused.reason);
     assert.equal(fs.readFileSync(backup, 'utf8'), 'foreign backup');
     assert.deepEqual(fs.readFileSync(target), after);
     assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);

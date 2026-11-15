@@ -9,9 +9,9 @@ const { loadRuleSet } = require('./rules_loader');
 const { createHubLoader } = require('./hub_loader');
 const { createManagedRuntime } = require('./managed_runtime');
 
-const TARGET_IDE_VERSION = '2.6.0';
-const TARGET_COMMIT = '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd';
-const PATCH_VERSION = '2.6.0.1';
+const TARGET_IDE_VERSION = '2.7.0';
+const TARGET_COMMIT = '71bedb45923debaf49871bdcb7c7d3a47918e247';
+const PATCH_VERSION = '2.7.0.1';
 const PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 const ANY_PATCH_MARKER = /^\/\* zh-hans-patched[^*]*\*\//;
 const BUNDLE_PATHS = {
@@ -63,16 +63,16 @@ function injectHubLoader(content, rules, macosRules, managedConfig) {
 function injectManagedExtension(content, config) {
     if (!content.startsWith(PATCH_MARKER + '\n')) throw Error('managed extension marker mismatch');
     const replacements = [
-        ['async acquireInstalledBinaryPath(a,b,c,d){cd();ed(c);',
-            'async acquireInstalledBinaryPath(a,b,c,d){cd();ed(c);if(zhManagedRuntime){let managed=await zhManagedRuntime.acquire();this.lastCacheHit=!0;this.lastCliVersion=managed.version;this.lastVersionCheckMs=0;this.lastVersionCheckSource="managed_local";this.lastVersionCheckTimeout=!1;this.lastDownloadReason=void 0;this.lastLockWaitMs=0;this.preflightAcquisition=void 0;this.forceVersionCheckOnNextAcquire=!1;this.lastBinaryPath=managed.path;return managed.path;}'],
-        ['if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var M=this.lastBinaryPath;',
-            'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var M=zhManagedRuntime?B(await F(zhManagedRuntime.revalidate(this.lastBinaryPath))):this.lastBinaryPath;'],
+        ['async acquireInstalledBinaryPath(a,\nb,c,d){ad();cd(c);',
+            'async acquireInstalledBinaryPath(a,\nb,c,d){ad();cd(c);if(zhManagedRuntime){let managed=await zhManagedRuntime.acquire();this.lastCacheHit=!0;this.lastCliVersion=managed.version;this.lastVersionCheckMs=0;this.lastVersionCheckSource="managed_local";this.lastVersionCheckTimeout=!1;this.lastDownloadReason=void 0;this.lastLockWaitMs=0;this.preflightAcquisition=void 0;this.forceVersionCheckOnNextAcquire=!1;this.lastBinaryPath=managed.path;return managed.path;}'],
+        ['if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var O=this.lastBinaryPath;',
+            'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var O=zhManagedRuntime?B(await E(zhManagedRuntime.revalidate(this.lastBinaryPath))):this.lastBinaryPath;'],
         ['let c=this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;',
             'let c=zhManagedRuntime&&this.lastBinaryPath||this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;'],
-        ['lock_wait_ms:this.lastLockWaitMs,suspend_detected:ee,success:!0});return this.serverUrl}catch(fb)',
-            'lock_wait_ms:this.lastLockWaitMs,suspend_detected:ee,success:!0});if(zhManagedRuntime&&zhManagedRuntime.owns(this.lastBinaryPath))void Promise.resolve().then(()=>zhManagedRuntime.checkUpdates(()=>Va(fb,{appendLine(){}}),{appendLine:line=>{try{this.getOrCreateOutputChannel().appendLine(line)}catch{}}})).catch(()=>{});return this.serverUrl}catch(fb)'],
+        ['lock_wait_ms:this.lastLockWaitMs,suspend_detected:of,success:!0});return this.serverUrl}catch(Oa)',
+            'lock_wait_ms:this.lastLockWaitMs,suspend_detected:of,success:!0});if(zhManagedRuntime&&zhManagedRuntime.owns(this.lastBinaryPath))void Promise.resolve().then(()=>zhManagedRuntime.checkUpdates(()=>db(Oa,{appendLine(){}}),{appendLine:line=>{try{this.getOrCreateOutputChannel().appendLine(line)}catch{}}})).catch(()=>{});return this.serverUrl}catch(Oa)'],
     ];
-    for (const [from, to] of replacements) {
+    for (const [from, to] of normalizeExactRules(content, replacements)) {
         if (content.split(from).length !== 2) throw Error('managed extension safety seam mismatch');
         content = content.replace(from, to);
     }
@@ -101,6 +101,7 @@ const NLS_PATH = 'out/nls.messages.json';
 const PRODUCT_PATH = 'product.json';
 const REQUIRED_EXTENSION_IDS = new Set(['google.google-antigravity']);
 const NLS_TRANSLATIONS = new Map([
+    ['Show All Recent Folders {0}', '显示所有最近使用的文件夹 {0}'],
     ['Open {0} User Settings', '打开 {0} 用户设置'],
     ['Provide Feedback', '提供反馈'],
     ['Download Diagnostics', '下载诊断信息'],
@@ -292,6 +293,7 @@ const ACTIVE_LANGUAGE_PACK_PATCHES = {
     },
     'vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome': {
         'antigravityWelcome.openFolder': '打开文件夹',
+        'show more recents': '显示所有最近使用的文件夹 {0}',
         'antigravityWelcome.cloneRepository': '克隆仓库',
         'antigravityWelcome.recentWorkspaces': '工作区列表',
         showAll: '显示更多...',
@@ -300,6 +302,7 @@ const ACTIVE_LANGUAGE_PACK_PATCHES = {
     },
     'vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted': {
         showMoreAntigravityShortcuts: '显示更多...',
+        'show more recents': '显示所有最近使用的文件夹 {0}',
     },
     'vs/workbench/contrib/chat/browser/chat.contribution': {
         'chat.notifyWindowOnResponseReceived': '控制窗口未聚焦时，会话收到回复是否向用户显示操作系统通知。包括窗口徽标和通知横幅。',
