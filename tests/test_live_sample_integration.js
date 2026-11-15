@@ -49,7 +49,7 @@ function copyTranslatedExtensionManifests(sourceRoot, targetRoot) {
     }
 }
 
-test('explicit 2.6.0 clean sample completes install, idempotency, syntax, and exact revert in a temporary copy', (t) => {
+test('explicit 2.7.0 clean sample completes install, idempotency, syntax, and exact revert in a temporary copy', (t) => {
     if (!SAMPLE_DIR) {
         t.skip('set ANTIGRAVITY_SAMPLE_DIR to run; npm test has not performed clean-sample integration');
         return;
@@ -60,8 +60,8 @@ test('explicit 2.6.0 clean sample completes install, idempotency, syntax, and ex
         assert.doesNotMatch(fs.readFileSync(path.join(sourceRoot, relative), 'utf8'), /zh-hans-patched/, `sample is contaminated: ${relative}`);
     }
     const product = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'product.json'), 'utf8'));
-    assert.equal(product.ideVersion, '2.6.0', 'sample version');
-    assert.equal(product.commit, '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', 'sample commit');
+    assert.equal(product.ideVersion, '2.7.0', 'sample version');
+    assert.equal(product.commit, '71bedb45923debaf49871bdcb7c7d3a47918e247', 'sample commit');
 
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag252-live-sample-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -117,6 +117,33 @@ test('explicit 2.6.0 clean sample completes install, idempotency, syntax, and ex
         Object.fromEntries(Object.entries(candidates.ruleResults).map(([name, result]) => [name, result.missing.length])),
         { out_main: 0, jetski_main: 0, workbench: 0, antigravity_extension: 0, agy_vscode_extension: 0 },
     );
+    const nlsRaw = JSON.parse(fs.readFileSync(path.join(installDir, 'out/nls.messages.json'), 'utf8'));
+    const nlsPatched = JSON.parse(candidates.files['out/nls.messages.json']);
+    assert.equal(nlsPatched.length, nlsRaw.length);
+    const settingsMessage = 'Open {0} User Settings';
+    assert.ok(nlsRaw.includes(settingsMessage));
+    for (const [i, message] of nlsRaw.entries()) {
+        if (message === settingsMessage) assert.equal(nlsPatched[i], '打开 {0} 用户设置');
+    }
+    const agyManifest = 'extensions/agy/package.json';
+    const originalManifest = JSON.parse(fs.readFileSync(path.join(installDir, agyManifest), 'utf8'));
+    const translatedManifest = JSON.parse(candidates.files[agyManifest]);
+    const originalCommands = originalManifest.contributes.commands;
+    const translatedCommands = translatedManifest.contributes.commands;
+    assert.deepEqual(translatedCommands.map(({ title, category, ...command }) => command),
+        originalCommands.map(({ title, category, ...command }) => command));
+    assert.equal(translatedCommands.find(({ command }) => command === 'antigravity.inlineDiff.acceptAll').title, '接受当前文件中的更改');
+    assert.equal(translatedCommands.find(({ command }) => command === 'antigravity.signOut').title, '退出登录');
+
+    const candidateProduct = JSON.parse(candidates.files['product.json']);
+    const { checksums: originalChecksums, ...originalProduct } = product;
+    const { checksums: candidateChecksums, ...unchangedProduct } = candidateProduct;
+    assert.deepEqual(unchangedProduct, originalProduct);
+    assert.deepEqual(Object.keys(candidateChecksums), Object.keys(originalChecksums));
+    for (const [key, checksum] of Object.entries(candidateChecksums)) {
+        const bytes = candidates.files[`out/${key}`];
+        assert.equal(checksum, bytes ? crypto.createHash('sha256').update(bytes).digest('base64').replace(/=+$/, '') : originalChecksums[key], key);
+    }
     const tracked = Object.keys(candidates.files);
     const originalHashes = Object.fromEntries(tracked.map(relative => [relative, digest(path.join(installDir, relative))]));
 

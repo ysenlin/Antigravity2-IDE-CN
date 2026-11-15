@@ -73,3 +73,19 @@ test('exact equal-length pure transform patches all 4 prompts, preserves surroun
     assert.throws(() => prompts.createTitlePromptCandidate(candidate), /already modified/);
     assert.throws(() => prompts.padTarget('a', 'longer'), /exceeds/);
 });
+
+test('agy 1.5.9 keeps abbreviations and restores the full attachment title template', () => {
+    const previous = syntheticPE();
+    const original = Buffer.from(previous);
+    const template = prompts.CONVERSATION_TITLE_PROMPT_ATTACHMENTS.replace('Do not include markdown',
+        "Keep abbreviations and acronyms from the USER's request as-is rather than guessing what they stand for. Do not include markdown");
+    original.fill(0, 512, 1100);
+    original.write(template, 384, 'utf8');
+    assert.equal(prompts.inspectTitlePromptBytes(original).originalCount, 4);
+    const candidate = prompts.createTitlePromptCandidate(original);
+    assert.equal(candidate.length, original.length);
+    assert.ok(candidate.includes(Buffer.from("Preserve the USER's abbreviations and acronyms verbatim without guessing their meaning.")));
+    assert.equal(prompts.inspectTitlePromptBytes(candidate).isFullyPatched, true);
+    assert.deepEqual(prompts.restoreTitlePromptOriginal(candidate), original);
+    assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, Buffer.from(template)])).ok, false);
+});

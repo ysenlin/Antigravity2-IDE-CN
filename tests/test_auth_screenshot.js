@@ -11,16 +11,17 @@ const { loadRuleSet } = require('../rules_loader');
 
 const projectDir = path.resolve(__dirname, '..');
 const sampleDir = process.env.ANTIGRAVITY_SAMPLE_DIR;
+const explicitHub = process.env.ANTIGRAVITY_HUB_SAMPLE;
+const legacyHub = sampleDir && path.join(sampleDir, 'agy_hub_web/main.js');
+const hubSample = explicitHub || (legacyHub && fs.existsSync(legacyHub) ? legacyHub : undefined);
 
-function renderHub(source, product, rules) {
-    return compileHubSource(Buffer.from(source), rules, HUB_IDENTITY.expectedSourceSha256).toString();
+function renderHub() {
+    const rules = loadRuleSet(projectDir).rules.agy_hub_web;
+    return compileHubSource(fs.readFileSync(hubSample), rules, HUB_IDENTITY.expectedSourceSha256).toString();
 }
 
-test('2.6.0 authentication and conversation screenshot leaves translate without changing actions', async t => {
-    if (!sampleDir) return t.skip('explicit fixed 2.6.0 sample required');
-    const nativeSource = fs.readFileSync(path.join(sampleDir, 'extensions/agy/vscode/extension.js'), 'utf8');
-    const hubSource = fs.readFileSync(path.join(sampleDir, 'agy_hub_web/main.js'), 'utf8');
-    const product = JSON.parse(fs.readFileSync(path.join(sampleDir, 'product.json'), 'utf8'));
+test('the native settings tab title keeps the dynamic brand and route query', t => {
+    if (!sampleDir) return t.skip('set ANTIGRAVITY_SAMPLE_DIR for the native IDE sample');
     const candidates = buildCandidates({
         installDir: sampleDir,
         packageDir: projectDir,
@@ -30,11 +31,14 @@ test('2.6.0 authentication and conversation screenshot leaves translate without 
     });
     assert.equal(candidates.ok, true, candidates.reason);
     const nativeOutput = candidates.files['extensions/agy/vscode/extension.js'].toString();
-    const hubRules = loadRuleSet(projectDir).rules.agy_hub_web;
-    const hubOutput = await renderHub(hubSource, product, hubRules, t);
-
     assert.equal(nativeOutput.includes('b.title=`${m} Settings`'), false);
-    assert.ok(nativeOutput.includes('b.title=`${m} 设置`'), 'the editor tab title keeps its dynamic brand prefix');
+    assert.ok(nativeOutput.includes('b.title=`${m} 设置`;let p=new URLSearchParams(a.uri.query)'));
+    new vm.Script(nativeOutput, { filename: 'agy-vscode-extension.js' });
+});
+
+test('historical 1.4.12 authentication and conversation screenshot leaves translate without changing actions', t => {
+    if (!hubSample) return t.skip('set ANTIGRAVITY_HUB_SAMPLE for the historical 1.4.12 frontend');
+    const hubOutput = renderHub();
     for (const text of [
         '"Authentication Required"',
         '"Please sign in using the Antigravity sidebar panel to view this page."',
@@ -53,20 +57,16 @@ test('2.6.0 authentication and conversation screenshot leaves translate without 
     assert.ok(hubOutput.includes('"aria-label":"新建会话",\nclassName:"hover:bg-sidebar-secondary",onClick:()=>{ib("outside-of-project")}'));
     assert.ok(hubOutput.includes('place:"top"},"新建会话")),[ib,Ta]'));
 
-    assert.match(nativeOutput, /b\.text="Antigravity - Settings";b\.tooltip="Open Antigravity Settings";b\.command="antigravity\.openSettings"/);
     assert.ok(hubOutput.includes('tooltipKeybinding:x?.keybindings'));
     assert.ok(hubOutput.includes('f==="location"?"会话":xa'), 'the current history header uses the existing screenshot title rule');
     assert.ok(hubOutput.includes('"Continue with SSO"'));
     assert.ok(hubOutput.includes('"Conversation 3"'));
-    new vm.Script(nativeOutput, { filename: 'agy-vscode-extension.js' });
     new vm.Script(hubOutput, { filename: 'agy-hub-main.js' });
 });
 
-test('MCP server controls and plugin creation labels stay localized without changing data or actions', async t => {
-    if (!sampleDir) return t.skip('explicit fixed 2.6.0 sample required');
-    const source = fs.readFileSync(path.join(sampleDir, 'agy_hub_web/main.js'), 'utf8');
-    const product = JSON.parse(fs.readFileSync(path.join(sampleDir, 'product.json'), 'utf8'));
-    const output = await renderHub(source, product, loadRuleSet(projectDir).rules.agy_hub_web, t);
+test('historical 1.4.12 MCP server controls and plugin creation labels preserve data and actions', t => {
+    if (!hubSample) return t.skip('set ANTIGRAVITY_HUB_SAMPLE for the historical 1.4.12 frontend');
+    const output = renderHub();
 
     assert.ok(output.includes('title:"MCP 服务器",count:H?void 0:Pa.length'));
     assert.ok(output.includes('`${F} 个工具已启用`:`${a.tools.length} 个工具已停用`'));

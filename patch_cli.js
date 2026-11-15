@@ -671,8 +671,8 @@ function runManagedInstallation(command, options, inspection) {
         };
         const transactionOptions = { ...coreOptions, preparedCandidates: candidates, beforeWrite, verifyWrittenFiles,
             isProcessRunning: stopped, deferManagedRollback: true,
-            beforeAtomicReplace: (target, content) => managed.assertTransactionWrite(transaction, target, content) };
-        if (windows) transactionOptions.replaceAtomic = (temporary, target) => managed.writeTransactionFile(transaction, target, fs.readFileSync(temporary));
+            beforeAtomicReplace: (target, content) => managed.assertTransactionWrite(transaction, target, content),
+            replaceAtomic: (temporary, target) => managed.writeTransactionFile(transaction, target, fs.readFileSync(temporary)) };
         let result = command === 'revert' ? revertPatch(transactionOptions) : applyPatch(transactionOptions);
         // Active is committed after the core backup manifest and signature file set.
         if (result.ok) {

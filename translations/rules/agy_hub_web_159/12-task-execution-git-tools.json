@@ -1,0 +1,566 @@
+[
+    [
+        "n,p)=>({payload:n,error:(d&&d.serializeError||Toa)(k||\"Rejected\"),meta:{...(p||{}),arg:m,\nrequestId:l,rejectedWithValue",
+        "n,p)=>({payload:n,error:(d&&d.serializeError||Toa)(k||\"已拒绝\"),meta:{...(p||{}),arg:m,\nrequestId:l,rejectedWithValue"
+    ],
+    [
+        "title:d,body:p.summary?`Agent finished: ${p.summary}`:\"Agent finished\",\npayload:{cascadeId:l,type:\"request_action\",workspaceUri",
+        "title:d,body:p.summary?`Agent finished: ${p.summary}`:\"智能体已完成\",\npayload:{cascadeId:l,type:\"request_action\",workspaceUri"
+    ],
+    [
+        "\"var(--success)\";default:return\"#f9ab00\"}}var W4a={pending:\"Pending\",in_review:\"In review\",approved:\"Approved\",merged:\"Merged\"",
+        "\"var(--success)\";default:return\"#f9ab00\"}}var W4a={pending:\"等待中\",in_review:\"In review\",approved:\"Approved\",merged:\"Merged\""
+    ],
+    [
+        "ursorState,intent:g,label:k?q.cursorState.phase===\"thinking\"?\"Thinking\":void 0:c&&g?g:q.cursorState.label,showLabel:k?!1:q.cu",
+        "ursorState,intent:g,label:k?q.cursorState.phase===\"thinking\"?\"思考中\":void 0:c&&g?g:q.cursorState.label,showLabel:k?!1:q.cu"
+    ],
+    [
+        "ursorState,intent:g,label:h?p.cursorState.phase===\"thinking\"?\"Thinking\":void 0:q&&g?g:p.cursorState.label,showLabel:h?!1:p.cu",
+        "ursorState,intent:g,label:h?p.cursorState.phase===\"thinking\"?\"思考中\":void 0:q&&g?g:p.cursorState.label,showLabel:h?!1:p.cu"
+    ],
+    [
+        "uF(a)}}\nfunction ydb(a,b){var c=b.cursorState.intent||\"Thinking\";if(AF(a)){var d=(b.cursorMotionEndAt??0)-Date.now();d",
+        "uF(a)}}\nfunction ydb(a,b){var c=b.cursorState.intent||\"思考中\";if(AF(a)){var d=(b.cursorMotionEndAt??0)-Date.now();d"
+    ],
+    [
+        "active:!0,phase:\"thinking\",label:b.cursorState.intent||\"Thinking\",showLabel:!0}),DF(a,b))},d))}else TF(a,b,{active:!0,phase",
+        "active:!0,phase:\"thinking\",label:b.cursorState.intent||\"思考中\",showLabel:!0}),DF(a,b))},d))}else TF(a,b,{active:!0,phase"
+    ],
+    [
+        "h.stepIntent,label:q?t.cursorState.phase===\"thinking\"?\"Thinking\":void 0:t.cursorState.label,showLabel:q?!1:t.cursorState",
+        "h.stepIntent,label:q?t.cursorState.phase===\"thinking\"?\"思考中\":void 0:t.cursorState.label,showLabel:q?!1:t.cursorState"
+    ],
+    [
+        "intent:void 0,label:f?h.cursorState.phase===\"thinking\"?\"Thinking\":\nvoid 0:h.cursorState.label,showLabel:f?!1:h.cursorState",
+        "intent:void 0,label:f?h.cursorState.phase===\"thinking\"?\"思考中\":\nvoid 0:h.cursorState.label,showLabel:f?!1:h.cursorState"
+    ],
+    [
+        "===\"done\"?f&&uF(a):(TF(a,c,{active:!0,phase:\"thinking\",pressed:!1,intent:void 0,label:\"Thinking\",showLabel:!1}),DF(a,c))}\nasync fun",
+        "===\"done\"?f&&uF(a):(TF(a,c,{active:!0,phase:\"thinking\",pressed:!1,intent:void 0,label:\"思考中\",showLabel:!1}),DF(a,c))}\nasync fun"
+    ],
+    [
+        "intent:void 0,label:Xa?Ma.cursorState.phase===\"thinking\"?\"Thinking\":void 0:Ma.cursorState.label,showLabel:Xa?\n!1:Ma.cursorState",
+        "intent:void 0,label:Xa?Ma.cursorState.phase===\n\"thinking\"?\"思考中\":void 0:Ma.cursorState.label,showLabel:Xa?\n!1:Ma.cursorState"
+    ],
+    [
+        "intent:void 0,label:n.cursorState.phase===\"thinking\"?\"Thinking\":void 0,showLabel:!1}:{intent:void 0}):H&&uF(this));\nlet",
+        "intent:void 0,label:n.cursorState.phase===\"thinking\"?\n\"思考中\":void 0,showLabel:!1}:{intent:void 0}):H&&uF(this));\nlet"
+    ],
+    [
+        "active&&g.phase===\"done\"),[C,B]=(0,D.useState)(()=>f?\"\":\"Thinking\"),E=(0,D.useRef)(\"idle\"),G=(0,D.useRef)(g.clickSeq),\nH",
+        "active&&g.phase===\"done\"),[C,B]=(0,D.useState)(()=>f?\"\":\"思考中\"),E=(0,D.useRef)(\"idle\"),G=(0,D.useRef)(g.clickSeq),\nH"
+    ],
+    [
+        "\"thinking\"),W=f?R:U?Q:Ybb(g.label)??(d===\"loading\"?\"Loading\":\"Thinking\");(0,D.useEffect)(()=>{ba&&B(W)},[ba,W]);var",
+        "\"thinking\"),W=f?R:U?Q:Ybb(g.label)??(d===\"loading\"?\"正在加载\":\"思考中\");(0,D.useEffect)(()=>{ba&&B(W)},[ba,W]);var"
+    ],
+    [
+        ":\"settings-error-messages-copy-button\",\"aria-label\":n?\"Copied\":\"Copy error messages\",title:n?\"Copied\":\"Copy error messages\",onClick:()=>{vz",
+        ":\"settings-error-messages-copy-button\",\"aria-label\":n?\"已复制\":\"复制错误消息\",title:n?\"Copied\":\"Copy error messages\",onClick:()=>{vz"
+    ],
+    [
+        "\"Submitting...\":t||z!==\"paygo\"&&!l?\"Confirm Selection\":\"Continue\"))))};function GKb(){var a=Nl(),b=xj().get(\"enableFocusAgentPanel\"",
+        "\"Submitting...\":t||z!==\"paygo\"&&!l?\"Confirm Selection\":\"继续\"))))};function GKb(){var a=Nl(),b=xj().get(\"enableFocusAgentPanel\""
+    ],
+    [
+        "useCallback)(async(h,k)=>{var l=e,m=e;try{if(!h.agent)return\"Agent data is not available\";try{let n=Hc(J.AgentScriptItemSchema,h.agent);n.disabled",
+        "useCallback)(async(h,k)=>{var l=e,m=e;try{if(!h.agent)return\"智能体数据不可用\";try{let n=Hc(J.AgentScriptItemSchema,h.agent);n.disabled"
+    ],
+    [
+        ",{className:\"font-medium\"},\"MCP Servers Disabled\"),D.createElement(\"div\",{className:\"text-muted-foreground text-center max-w-xs\"},\"Your administrator has disabled MCP servers for this workspace.\"))))):D.createElement(aT,{title:\"Installed MCP Servers\",headerRight:D.createElement(\"di",
+        ",{className:\"font-medium\"},\"MCP 服务器已禁用\"),D.createElement(\"div\",{className:\"text-muted-foreground text-center max-w-xs\"},\"你的管理员已为此工作区禁用了 MCP 服务器。\"))))):D.createElement(aT,{title:\"已安装的 MCP 服务器\",headerRight:D.createElement(\"di"
+    ],
+    [
+        "searchQuery:u})));g(x.plugins)}catch(x){w(),console.error(\"Failed to fetch available MCP servers:\",x),g([])}finally{k(!1)}}finally{v()}},[b]);(0,D.useEffect",
+        "searchQuery:u})));g(x.plugins)}catch(x){w(),console.error(\"获取可用的 MCP 服务器失败：\",x),g([])}finally{k(!1)}}finally{v()}},[b]);(0,D.useEffect"
+    ],
+    [
+        "\"div\",{className:\"mb-2\"},D.createElement(JW,{title:\"MCP Install Error:\",message:H,onDismiss:()=>{I(null)}})),D.createElement(",
+        "\"div\",{className:\"mb-2\"},D.createElement(JW,{title:\"MCP 安装错误：\",message:H,onDismiss:()=>{I(null)}})),D.createElement("
+    ],
+    [
+        "createElement(Qz,{size:\"md\",variant:\"secondary\",onClick:f},\"Skip\"),D.createElement(Qz,{size:\"md\",variant:\"primary\",onClick",
+        "createElement(Qz,{size:\"md\",variant:\"secondary\",onClick:f},\"跳过\"),D.createElement(Qz,{size:\"md\",variant:\"primary\",onClick"
+    ],
+    [
+        ":\"preview\",\"data-testid\":\"code-block-preview-button\"},\"Preview\"),D.createElement(aU.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"Raw\")),t&&d&&D.createElement(D.Fragment,null,D.createElement",
+        ":\"preview\",\"data-testid\":\"code-block-preview-button\"},\"预览\"),D.createElement(aU.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"源码\")),t&&d&&D.createElement(D.Fragment,null,D.createElement"
+    ],
+    [
+        "\"h-3.5 w-3.5\"})),D.createElement(Oz,{id:l,place:\"top\"},\"Insert in Terminal\")),c&&D.createElement(D.Fragment,null,D.createElement(",
+        "\"h-3.5 w-3.5\"})),D.createElement(Oz,{id:l,place:\"top\"},\"在终端中插入\")),c&&D.createElement(D.Fragment,null,D.createElement("
+    ],
+    [
+        "\"h-3.5 w-3.5\"})),D.createElement(Oz,{id:m,place:\"top\"},\n\"At Mention Code Block\")),D.createElement(\"button\",{onClick:p,className:\"appearance-none bg-transparent border-0 p-0 cursor-pointer text-secondary-foreground hover:text-foreground transition-colors\"",
+        "\"h-3.5 w-3.5\"})),D.createElement(Oz,{id:m,place:\"top\"},\n\"@ 提及代码块\")),D.createElement(\"button\",{onClick:p,className:\"appearance-none bg-transparent border-0 p-0 cursor-pointer text-secondary-foreground hover:text-foreground transition-colors\""
+    ],
+    [
+        "\"h-3.5 w-3.5\"})),D.createElement(Oz,{id:n,place:\"top\"},h?\"Copied\":\"Copy code\")))};function egc(a){try{var b=Nf(a).path}catch{a=a.replace",
+        "\"h-3.5 w-3.5\"})),D.createElement(Oz,{id:n,place:\"top\"},h?\"已复制\":\"复制代码\")))};function egc(a){try{var b=Nf(a).path}catch{a=a.replace"
+    ],
+    [
+        "t-none flex items-center\"},\"Waiting for user input\",D.createElement(Rmc,\nnull))))};",
+        "t-none flex items-center\"},\"正在等待用户输入\",D.createElement(Rmc,\nnull))))};"
+    ],
+    [
+        "\"Error while editing\",D.createElement(KC,{fileUri:a})):\"Error editing file\";case \"viewFile\":return(a=a.step.value.absolutePathUri",
+        "\"Error while editing\",D.createElement(KC,{fileUri:a})):\"编辑文件时出错\";case \"viewFile\":return(a=a.step.value.absolutePathUri"
+    ],
+    [
+        "\"Error while viewing\",D.createElement(KC,{fileUri:a})):\"Error viewing file\";case \"editNotebook\":return(a=\na.step.value.args?.absolutePathUri",
+        "\"Error while viewing\",D.createElement(KC,{fileUri:a})):\"查看文件时出错\";case \"editNotebook\":return(a=\na.step.value.args?.absolutePathUri"
+    ],
+    [
+        "\"grepSearch\":return\"Error while searching\";case \"find\":return\"Error while searching filesystem\";case \"runCommand\":return\"Error while running command\";case \"mquery\":return\"Error while semantic searching\";",
+        "\"grepSearch\":return\"Error while searching\";case \"find\":return\"搜索文件系统时出错\";case \"runCommand\":return\"运行命令时出错\";case \"mquery\":return\"Error while semantic searching\";"
+    ],
+    [
+        ".metadata?.toolCall?.name)?`Error while running ${a}`:\"Error during tool execution\"}}\nvar vnc=({step:a,errorDetails:b,debugMode:c})=>{var",
+        ".metadata?.toolCall?.name)?`Error while running ${a}`:\"工具执行时出错\"}}\nvar vnc=({step:a,errorDetails:b,debugMode:c})=>{var"
+    ],
+    [
+        "\"flex-row flex-wrap items-center gap-1\"},\nz,A.map(x)):z?z+(y||\"The agent has encountered an internal error.\"):y,[A,y,z,x]),E=w&&f===J.CortexStepType.ERROR_MESSAGE",
+        "\"flex-row flex-wrap items-center gap-1\"},\nz,A.map(x)):z?z+(y||\"智能体遇到内部错误。\"):y,[A,y,z,x]),E=w&&f===J.CortexStepType.ERROR_MESSAGE"
+    ],
+    [
+        "localeCompare(q.uri)}),[m,l]);g=g?\"Auto-proceeded with\":\n\"Proceeded with\";return D.createElement(\"div\",{className:\"agy-user-bubble-frame relative p-px rounded-xl bg-card-border\"",
+        "localeCompare(q.uri)}),[m,l]);g=g?\"Auto-proceeded with\":\n\"已继续执行\";return D.createElement(\"div\",{className:\"agy-user-bubble-frame relative p-px rounded-xl bg-card-border\""
+    ],
+    [
+        "\"Undo restores your entire workspace to its state at this point.\",\nq=p?\"The files below were changed by the agent and will be reverted, but other files may also be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\":\"The agent made no code changes, but other files may still be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\"):g=p?\"Confirming this undo action will make the following changes:\"",
+        "\"Undo restores your entire workspace to its state at this point.\",\nq=p?\"以下文件已被智能体修改，将被还原；但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件也可能受到影响。\":\"智能体未修改代码，但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件仍可能受到影响。\"):g=p?\"Confirming this undo action will make the following changes:\""
+    ],
+    [
+        "\"Bookmarking\":b?\"Canceled bookmark of\":\"Bookmarked\":d?\"Editing\":b?\"Canceled edit to\":\"Edited\";case \"createFile\":return c?d?\"Bookmarking\":b",
+        "\"Bookmarking\":b?\"Canceled bookmark of\":\"Bookmarked\":d?\"Editing\":b?\"已取消编辑\":\"Edited\";case \"createFile\":return c?d?\"Bookmarking\":b"
+    ],
+    [
+        "\"Editing\":b?\"Canceled edit to\":\"Edited\":d?\"Creating\":b?\"Canceled creation of\":\"Created\";case \"deleteFile\":return c?d?\"Removing bookmark\"",
+        "\"Editing\":b?\"Canceled edit to\":\"Edited\":d?\"Creating\":b?\"已取消创建\":\"Created\";case \"deleteFile\":return c?d?\"Removing bookmark\""
+    ],
+    [
+        "\"Canceled removal of bookmark\":\n\"Removed bookmark\":d?\"Deleting\":b?\"Canceled deletion of\":\"Deleted\";default:return\"\"}};var upc=()=>{var a=i_(),",
+        "\"Canceled removal of bookmark\":\n\"Removed bookmark\":d?\"Deleting\":b?\"已取消删除\":\"Deleted\";default:return\"\"}};var upc=()=>{var a=i_(),"
+    ],
+    [
+        "(),{cancelStepIndices:f}=upc();d=!!d?.();var g=dY(b);b=tpc(b.actionSpec,c,g);var h=a?.sourceTrajectoryStepInfo?.stepIndex,k=(0,D.useCallback",
+        "(),{cancelStepIndices:f}=upc();d=!!d?.();var g=dY(b);b=_agZhHubActivityPrefix(tpc(b.actionSpec,c,g));var h=a?.sourceTrajectoryStepInfo?.stepIndex,k=(0,D.useCallback"
+    ],
+    [
+        "\"button\",variant:\"ghost\",size:\"icon\",onClick:L,\"aria-label\":\"Cancel questionnaire\",\"data-testid\":\"ask-question-dismiss-button\",\"data-tooltip-id\"",
+        "\"button\",variant:\"ghost\",size:\"icon\",onClick:L,\"aria-label\":\"取消问卷\",\"data-testid\":\"ask-question-dismiss-button\",\"data-tooltip-id\""
+    ],
+    [
+        "absolutePathUri;b=bY(a);d=D.createElement(g2,{prefix:`${c?\"Failed to execute\":b?\"Executing\":\"Executed\"} notebook`,content:d?D.createElement(KC,{fileUri:d}):D.createElement(\"span\",null,\"Unknown Notebook\")});return D.createElement(d2,{loading:b,status:a,error",
+        "absolutePathUri;b=bY(a);d=D.createElement(g2,{prefix:`${c?\"执行失败\":b?\"正在执行\":\"已执行\"}笔记本`,content:d?D.createElement(KC,{fileUri:d}):D.createElement(\"span\",null,\"未知笔记本\")});return D.createElement(d2,{loading:b,status:a,error"
+    ],
+    [
+        ",[a,f,g,h,l,n,p,m]);d=D.createElement(g2,{prefix:`${c?\"Failed to execute\":b?\"Executing\":\"Executed\"} notebook cells`,content:f?D.createElement(KC,{fileUri:f}):D.createElement(\"span\",null,\"Unknown Notebook\")});return D.createElement(d2,{loading:b,status:a,error",
+        ",[a,f,g,h,l,n,p,m]);d=D.createElement(g2,{prefix:`${c?\"执行失败\":b?\"正在执行\":\"已执行\"}笔记本单元格`,content:f?D.createElement(KC,{fileUri:f}):D.createElement(\"span\",null,\"未知笔记本\")});return D.createElement(d2,{loading:b,status:a,error"
+    ],
+    [
+        "\"text-muted-foreground shrink-0\"},D.createElement(f2,{text:d||(bY(a)?\"Searching\":\"Searched\")})),D.createElement(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap text-muted-foreground\"",
+        "\"text-muted-foreground shrink-0\"},D.createElement(f2,{text:d||(bY(a)?\"正在搜索\":\"已搜索\")})),D.createElement(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap text-muted-foreground\""
+    ],
+    [
+        "rounded-full bg-muted px-1.5 py-0.5 text-sm leading-none text-muted-foreground\"},f,\" \",f===1?\"result\":\"results\"",
+        "rounded-full bg-muted px-1.5 py-0.5 text-sm leading-none text-muted-foreground\"},f,\" 项结果\""
+    ],
+    [
+        "Qz,{variant:\"ghost\",size:\"xs\",type:\"button\",onClick:c},\"Decline\"),D.createElement(Qz,{variant:\"primary\",type:\"submit\",",
+        "Qz,{variant:\"ghost\",size:\"xs\",type:\"button\",onClick:c},\"拒绝\"),D.createElement(Qz,{variant:\"primary\",type:\"submit\","
+    ],
+    [
+        "&&(!a||!!g?.isLoading);k=!!a&&!k;var q=(0,D.useId)(),t=b||c||\"Subagent\",u=h?c===\"browser\"?t2(b):h.label:t;t=k?b&&c?`Open Subagent: ${b} (${c})`:`Open Subagent: ${t}`:void 0;var v=(0,D.useCallback)(x=>{x?.stopPropagation",
+        "&&(!a||!!g?.isLoading);k=!!a&&!k;var q=(0,D.useId)(),t=(b===\"Parent Agent\"?\"主智能体\":b)||c||\"子智能体\",u=h?c===\"browser\"?t2(b):h.label:t;t=k?b&&c?`打开子智能体：${b===\"Parent Agent\"?\"主智能体\":b} (${c})`:`打开子智能体：${t}`:void 0;var v=(0,D.useCallback)(x=>{x?.stopPropagation"
+    ],
+    [
+        "contentBlocks?.some(b=>b.block.case===\"terminal\")}\nfunction Xqc(a,b){var c=a?.titleParts??[];return c.length===0?a?.",
+        "contentBlocks?.some(b=>b.block.case===\"terminal\")}\nfunction _agZhHubWorked(a){if(typeof a!==\"string\"||!/^(?:\\d+[smh]|\\d+h \\d+m|\\d+d \\d+h \\d+m)$/.test(a))return`Worked for ${a}`;return\"已工作 \"+a.replace(/(\\d+)([dhms])/g,(_,b,c)=>b+({d:\" 天\",h:\" 小时\",m:\" 分钟\",s:\" 秒\"})[c])}function _agZhHubActivityPrefix(a){switch(a){case\"Listing\":return\"正在列出\";case\"Listed\":return\"已列出\";case\"Analyzing\":return\"正在分析\";case\"Analyzed\":return\"已分析\";case\"Writing\":return\"正在写入\";case\"Running\":return\"正在运行\";case\"Ran\":return\"已运行\";case\"Editing\":return\"正在编辑\";case\"Edited\":return\"已编辑\";case\"Creating\":return\"正在创建\";case\"Created\":return\"已创建\";case\"Deleting\":return\"正在删除\";case\"Deleted\":return\"已删除\";case\"Bookmarking\":return\"正在添加书签\";case\"Bookmarked\":return\"已添加书签\";case\"Removing bookmark\":return\"正在移除书签\";case\"Removed bookmark\":return\"已移除书签\";case\"Canceled bookmark of\":return\"已取消添加书签\";case\"Canceled removal of bookmark\":return\"已取消移除书签\";case\"Canceled edit to\":return\"已取消编辑\";case\"Canceled creation of\":return\"已取消创建\";case\"Canceled deletion of\":return\"已取消删除\";case\"Rejected\":return\"已拒绝\";case\"Canceled\":return\"已取消\";case\"Interrupted\":return\"已中断\";case\"Errored\":return\"出错\";default:return a}}function _agZhHubGenericPrefix(a,b,c,d,f,g,r){if(a!==b?.toolCall?.name||typeof c!==\"number\"||!Object.values(J.CortexStepStatus).includes(c))return d;var h=a===\"run_command\",k=a===\"read_file\",l=a===\"write_file\"||a===\"edit_file\";if(!h&&!k&&!l)return d;if(k&&!(f?.titleParts?.length===1&&f.titleParts[0].part.case===\"file\")||l&&!(f?.titleParts?.length===2&&f.titleParts[0].part.case===\"file\"&&f.titleParts[1].part.case===\"fileDiff\"))return d;if(r&&d===\"Rejected\"||c===J.CortexStepStatus.CANCELED&&d===\"Canceled\"||c===J.CortexStepStatus.INTERRUPTED&&d===\"Interrupted\"||c===J.CortexStepStatus.ERROR&&d===\"Errored\")return _agZhHubActivityPrefix(d);var m=c===J.CortexStepStatus.DONE||c===J.CortexStepStatus.RUNNING&&g===\"Running\"&&d===\"Ran\";if(!m&&c!==J.CortexStepStatus.RUNNING)return d;var n=h?m?d===\"Ran\":d===\"Running\":k?m?d===\"Analyzed\":d===\"Analyzing\":a===\"write_file\"?m?d===\"Created\"||d===\"Edited\":d===\"Writing\":m?d===\"Edited\":d===\"Editing\";return n?_agZhHubActivityPrefix(d):d}function _agZhHubRunInfo(a){var b=a?.titleParts;if(!Array.isArray(b)||b.length<2||a.titlePrefix!==\"Ran\")return a;var c=b[b.length-1];if(c?.part?.case!==\"text\"||typeof c.part.value!==\"string\"||!/^· Exited with code -?\\d+$/.test(c.part.value))return a;return{...a,titleParts:[...b.slice(0,-1),{...c,part:{...c.part,value:c.part.value.replace(\"· Exited with code \",\"· 退出代码 \")}}]}}function _agZhHubIsPluginAccounts(a,b,c){return a===\"list_plugin_accounts\"&&b?.toolCall?.name===\"list_plugin_accounts\"&&c?.title===\"plugin accounts\"&&(c.titleParts?.length??0)===0&&(c.titlePrefix===\"Listing\"||c.titlePrefix===\"Listed\")}function Xqc(a,b){var c=a?.titleParts??[];return c.length===0?a?."
+    ],
+    [
+        "\"Canceled\":B?\"Interrupted\":void 0)||(l&&H===\n\"Running\"?\"Ran\":H);H=f?.interaction?.case===\"permission\"?f.interaction.value",
+        "\"Canceled\":B?\"Interrupted\":void 0)||(l&&H===\n\"Running\"?\"Ran\":H);l=_agZhHubGenericPrefix(a,d,c,l,n,H,z);if(_agZhHubIsPluginAccounts(a,d,n))l=_agZhHubActivityPrefix(l);H=f?.interaction?.case===\"permission\"?f.interaction.value"
+    ],
+    [
+        "toolSummary:d?.toolSummary,toolName:a,isRunning:m});g=(H=Xqc(n,c===J.CortexStepStatus.DONE?{cascadeId:C,stepIndex:A}",
+        "toolSummary:d?.toolSummary,toolName:a,isRunning:m});g=(H=Xqc(a===\"run_command\"&&d?.toolCall?.name===\"run_command\"&&c===J.CortexStepStatus.DONE&&!v&&!k?_agZhHubRunInfo(n):a===\"list_plugin_accounts\"&&_agZhHubIsPluginAccounts(a,d,n)?{...n,title:\"插件账号\"}:n,c===J.CortexStepStatus.DONE?{cascadeId:C,stepIndex:A}"
+    ],
+    [
+        "ext-secondary-foreground\"},\"Full output written to\"),D.createElement(KC,{fileUri:h}",
+        "ext-secondary-foreground\"},\"完整输出已写入\"),D.createElement(KC,{fileUri:h}"
+    ],
+    [
+        "\"span\",{className:\"overflow-hidden text-ellipsis\"},a||\"Agent encountered an internal error.\"))})));\nreturn c.length===0?null:D.createElement(\"div\"",
+        "\"span\",{className:\"overflow-hidden text-ellipsis\"},a||\"智能体遇到内部错误。\"))})));\nreturn c.length===0?null:D.createElement(\"div\""
+    ],
+    [
+        "\"Cannot start best-of-N mode while the agent is running\";case \"SUBAGENTS_RUNNING\":return\"Cannot start best-of-N mode: some subagents are still running.\";case \"BACKGROUND_TASKS_RUNNING\":return\"Cannot start best-of-N mode: background tasks are still running.\"}}var Iuc=()=>{var a=$I(),b=AA(a);a=eJ(a);b=Nk(b,xea,a",
+        "\"Cannot start best-of-N mode while the agent is running\";case \"SUBAGENTS_RUNNING\":return\"仍有部分子智能体在运行，无法启动 N 选优模式。\";case \"BACKGROUND_TASKS_RUNNING\":return\"仍有后台任务在运行，无法启动 N 选优模式。\"}}var Iuc=()=>{var a=$I(),b=AA(a);a=eJ(a);b=Nk(b,xea,a"
+    ],
+    [
+        "sourceTrajectoryStepInfo;b=D.createElement(f2,{text:b??(d>=0?`Thinking for ${Math.max(1,d)}s`:\"Thinking\"),persistKey:a?`thinking:${a.trajectoryId}:${a.stepIndex",
+        "sourceTrajectoryStepInfo;b=D.createElement(f2,{text:b??(d>=0?`已思考 ${Math.max(1,d)} 秒`:\"正在思考\"),persistKey:a?`thinking:${a.trajectoryId}:${a.stepIndex"
+    ],
+    [
+        "null,D.createElement(Jwc,{metadata:c}))):null;var p=b?`Thought for ${Math.max(1,Number(b.seconds))}s`:\"Thought Process\";b=(q,t)=>D.createElement(\"div\",{className:\"cursor-edit group relative text-secondary-foreground pl-2\"",
+        "null,D.createElement(Jwc,{metadata:c}))):null;var p=b?`已思考 ${Math.max(1,Number(b.seconds))} 秒`:\"思维过程\";b=(q,t)=>D.createElement(\"div\",{className:\"cursor-edit group relative text-secondary-foreground pl-2\""
+    ],
+    [
+        "createElement(\"span\",{className:\"flex items-center\",\"aria-label\":\"This command ran in the sandbox.\"},D.createElement(Mq,{name:\"shield\",size:16,className:",
+        "createElement(\"span\",{className:\"flex items-center\",\"aria-label\":\"此命令在沙箱中运行。\"},D.createElement(Mq,{name:\"shield\",size:16,className:"
+    ],
+    [
+        "\"Learn more\"),\".\"))))):null};var Uwc=(a,b)=>{if(b)return\"Rejected\";if(a===J.CortexStepStatus.CANCELED)return\"Canceled\";if(a===J.CortexStepStatus.INTERRUPTED)return\"Interrupted\";if(a===J.CortexStepStatus.ERROR)return\"Errored\"};var Vwc=({step:a})=>{var b=(0,D.useId)(),{devModeEnabled",
+        "\"Learn more\"),\".\"))))):null};var Uwc=(a,b)=>{if(b)return\"已拒绝\";if(a===J.CortexStepStatus.CANCELED)return\"已取消\";if(a===J.CortexStepStatus.INTERRUPTED)return\"已中断\";if(a===J.CortexStepStatus.ERROR)return\"出错\"};var Vwc=({step:a})=>{var b=(0,D.useId)(),{devModeEnabled"
+    ],
+    [
+        "var b=a.renderInfo,c=a.eventType,d=a.message;a=Xqc(b);if(a!==void 0)return(b=b?.titlePrefix)?typeof a===\"string\"",
+        "var b=a.renderInfo,c=a.eventType,d=a.message;a=Xqc(b);if(c===\"task_notification\"&&!b?.titlePrefix&&!b?.titleParts?.length&&typeof b?.title===\"string\"&&b.title.endsWith(\" finished\")&&b.title.slice(0,-9).trim())return b.title.slice(0,-9)+\" 已完成\";if(a!==void 0)return(b=b?.titlePrefix)?typeof a===\"string\""
+    ],
+    [
+        "\"inline-flex items-center gap-1\"},b,a):a;if(c)switch(c){case \"goal_stop\":return\"Goal Verification\";case \"idle_no_message\":return\"Idle Guard Warning\";case \"fork_notice\":return\"Fork Environment Notice\";default",
+        "\"inline-flex items-center gap-1\"},b,a):a;if(c)switch(c){case \"goal_stop\":return\"目标验证\";case \"idle_no_message\":return\"空闲保护警告\";case \"fork_notice\":return\"Fork Environment Notice\";default"
+    ],
+    [
+        "fileUri:h,isDirectory:!0},k);k=D.createElement(g2,{prefix:\"Analyzed\",content:k});m=n>0?D.createElement(\"div\",{className:\"w-full flex flex-col gap-1\"",
+        "fileUri:h,isDirectory:!0},k);k=D.createElement(g2,{prefix:\"已分析\",content:k});m=n>0?D.createElement(\"div\",{className:\"w-full flex flex-col gap-1\""
+    ],
+    [
+        "createElement(Mq,{name:\"add\",className:\"shrink-0 h-4 w-4\"}),\"Show \",n-p,\" more\"):null):null;return D.createElement(d2,{loading:t,title",
+        "createElement(Mq,{name:\"add\",className:\"shrink-0 h-4 w-4\"}),\"再显示 \",n-p,\" 项\"):null):null;return D.createElement(d2,{loading:t,title"
+    ],
+    [
+        "createElement(Wpc,{status:b,error:c,query:k,prefixOverride:bY(b)?\"Semantic searching\":\"Semantic searched\",numResults:a.numItemsScored})}},codeAction:{isRendered",
+        "createElement(Wpc,{status:b,error:c,query:k,prefixOverride:bY(b)?\"语义搜索中\":\"已完成语义搜索\",numResults:a.numItemsScored})}},codeAction:{isRendered"
+    ],
+    [
+        "status:c,error:f,title:v&&y?D.createElement(g2,{prefix:y,content:!k&&b.diffStats",
+        "status:c,error:f,title:v&&y?D.createElement(g2,{prefix:_agZhHubActivityPrefix(y),content:!k&&b.diffStats"
+    ],
+    [
+        "createElement(g2,\n{content:\"Unknown file edit\"}),cta:q?null:v&&c===J.CortexSte",
+        "createElement(g2,\n{content:\"未知文件编辑\"}),cta:q?null:v&&c===J.CortexSte"
+    ],
+    [
+        "k;a=h?D.createElement(g2,{content:c?.toolSummary||(k?\"Analyzing Task Log\":\"Analyzed Task Log\")}):D.createElement(g2,{prefix:k?\"Analyzing\":\"Analyzed\",content:D.createElement(KC,{className:\"text-muted-foreground\"",
+        "k;a=h?D.createElement(g2,{content:c?.toolSummary||(k?\"正在分析任务日志\":\"已分析任务日志\")}):D.createElement(g2,{prefix:k?\"正在分析\":\"已分析\",content:D.createElement(KC,{className:\"text-muted-foreground\""
+    ],
+    [
+        "oreground\"},c.commandLine||\"terminal\");k=c.commandLine?k?`${k} \\u2014",
+        "oreground\"},c.commandLine||\"终端\");k=c.commandLine?k?`${k} \\u2014"
+    ],
+    [
+        "testId:\"run-command-step\",title:D.createElement(g2,\n{prefix:\"Run\",tooltipText:k,content:D.createElement(\"span\",{className",
+        "testId:\"run-command-step\",title:D.createElement(g2,\n{prefix:\"运行\",tooltipText:k,content:D.createElement(\"span\",{className"
+    ],
+    [
+        "===J.CortexStepStatus.RUNNING?a.waitDurationSeconds>0?`Waiting for command completion (up to ${a.waitDurationSeconds} seconds)`:\"Checking command status\":\"Checked command status\")),loading:bY(b),cta:null,supplementaryView:null})},sendCommandInput",
+        "===J.CortexStepStatus.RUNNING?a.waitDurationSeconds>0?`正在等待命令完成（最长 ${a.waitDurationSeconds} 秒）`:\"正在检查命令状态\":\"已检查命令状态\")),loading:bY(b),cta:null,supplementaryView:null})},sendCommandInput"
+    ],
+    [
+        "step:a,status:b,error:c,metadata:d})=>{var f=a.terminate?\"termination request\":\"input\";f=a.userRejected?`Rejected sending ${f} to command`:b===J.CortexStepStatus.DONE?`Sent ${f} to command`:\nb===J.CortexStepStatus.WAITING?`Suggested sending ${f} to command`:b===J.CortexStepStatus.ERROR?`Error sending ${f} to command`:`Sending ${f} to command`;var {sendInteraction:g,error:h,clearError:k}=l2();return",
+        "step:a,status:b,error:c,metadata:d})=>{var f=a.terminate?\"终止请求\":\"输入\";f=a.userRejected?`已拒绝向命令发送${f}`:b===J.CortexStepStatus.DONE?`已向命令发送${f}`:\nb===J.CortexStepStatus.WAITING?`建议向命令发送${f}`:b===J.CortexStepStatus.ERROR?`向命令发送${f}时出错`:`正在向命令发送${f}`;var {sendInteraction:g,error:h,clearError:k}=l2();return"
+    ],
+    [
+        ".createElement(\"span\",null,\"Error Details:\"),D.createElement(\"div\",{classNa",
+        ".createElement(\"span\",null,\"错误详情：\"),D.createElement(\"div\",{classNa"
+    ],
+    [
+        "createElement(\"span\",{className:\"text-secondary-foreground\"},`${c?\"Reading\":\"Read\"} terminal:`),D.createElement(\"span\",null,` ${a.name}`)),supplementaryView",
+        "createElement(\"span\",{className:\"text-secondary-foreground\"},`${c?\"正在读取\":\"已读取\"}终端：`),D.createElement(\"span\",null,` ${a.name}`)),supplementaryView"
+    ],
+    [
+        "createElement(\"span\",{className:\"text-secondary-foreground\"},\"Found references to\"),D.createElement(KC,{className:\"text-secondary-foreground\"",
+        "createElement(\"span\",{className:\"text-secondary-foreground\"},\"已找到以下位置的引用\"),D.createElement(KC,{className:\"text-secondary-foreground\""
+    ],
+    [
+        ".line)},c)),cta:D.createElement(\"span\",null,d.length,\" result\",\nd.length===1?\"\":\"s\",\" \"),supplementaryView:null})}},browserClickElement:{",
+        ".line)},c)),cta:D.createElement(\"span\",null,d.length,\" 项结果\",\" \"),supplementaryView:null})}},browserClickElement:{"
+    ],
+    [
+        "status:a,error:c,title:D.createElement(g2,{prefix:bY(a)?\"Searching\":\"Searched\",content:D.createElement(D.Fragment,\nnull,k,D.createElement(\"span\",{className:\"text-secondary-foreground mx-1\"},\"for\"),D.createElement(\"span\",null,'\"',b.query,'\"'))}),cta:",
+        "status:a,error:c,title:D.createElement(g2,{prefix:bY(a)?\"正在搜索\":\"已搜索\",content:D.createElement(D.Fragment,\nnull,k,D.createElement(\"span\",{className:\"text-secondary-foreground mx-1\"},\"查找\"),D.createElement(\"span\",null,'\"',b.query,'\"'))}),cta:"
+    ],
+    [
+        "absolutePathUri;var g=!!c;b=D.createElement(g2,{prefix:bY(a)?\"Editing\":g?\"Failed to edit\":\"Edited\",content:b?D.createElement(KC,{fileUri:b}):\"Unknown Notebook\"});var h=d&&g?D.createElement(\"p\",{className:\"text-vscode-errorForeground\"",
+        "absolutePathUri;\nvar g=!!c;b=D.createElement(g2,{prefix:bY(a)?\"正在编辑\":g?\"编辑失败\":\"已编辑\",content:b?D.createElement(KC,{fileUri:b}):\"未知笔记本\"});var h=d&&g?D.createElement(\"p\",{className:\"text-vscode-errorForeground\""
+    ],
+    [
+        "createElement(g2,{prefix:a===J.CortexStepStatus.ERROR?\"Failed to read\":b?\"Reading\":\"Read\",content:g?D.createElement(KC,{fileUri:g}):\"Notebook\"});var h=c?D.createElement(\"p\",{className:\"text-vscode-errorForeground\"",
+        "createElement(g2,{prefix:a===J.CortexStepStatus.ERROR?\"读取失败\":b?\"正在读取\":\"已读取\",content:g?D.createElement(KC,{fileUri:g}):\"笔记本\"});var h=c?D.createElement(\"p\",{className:\"text-vscode-errorForeground\""
+    ],
+    [
+        "handleUserInteraction:h}))};const fxc={context_summary:\"Compacting\"};function gxc(a){a=Math.floor(a/1E3);return a<60?`${a",
+        "handleUserInteraction:h}))};const fxc={context_summary:\"正在压缩\"};function gxc(a){a=Math.floor(a/1E3);return a<60?`${a"
+    ],
+    [
+        "teElement(TX,null,g??k??(c?\"Compacting\":b??\"Working\")))};var nxc=()=>{var [a,b]=(0,D",
+        "teElement(TX,null,g??k??(c?\"正在压缩\":b??\"正在工作\")))};var nxc=()=>{var [a,b]=(0,D"
+    ],
+    [
+        "&&!u)return null;m=u?q:n?k?\"Waiting for your approval\":f??\"Working\":b;h=[];n?u&&h.push(\"browserSuba",
+        "&&!u)return null;m=u?q:n?k?\"等待您批准\":f??\"正在工作\":b;h=[];n?u&&h.push(\"browserSuba"
+    ],
+    [
+        "null,grepSearch:a=>a.query?`Searched for \"${a.query}\"`:\"Searched files\",find:a=>a.pattern?`Searched for files: ${a.pattern}`:\"Searched for files\",codeSearch:a=>a.query?`Code search: \"${a.query}\"`:\"Code search\"",
+        "null,grepSearch:a=>a.query?`Searched for \"${a.query}\"`:\"已搜索文件\",find:a=>a.pattern?`Searched for files: ${a.pattern}`:\"已搜索文件\",codeSearch:a=>a.query?`Code search: \"${a.query}\"`:\"Code search\""
+    ],
+    [
+        "\"Browser task\",\nopenBrowserUrl:a=>a.url?`Opened browser: ${a.url}`:\"Opened browser\",readUrlContent:a=>a.url?`Read URL: ${a.url}`:\"Read URL\"",
+        "\"Browser task\",\nopenBrowserUrl:a=>a.url?`Opened browser: ${a.url}`:\"已打开浏览器\",readUrlContent:a=>a.url?`Read URL: ${a.url}`:\"Read URL\""
+    ],
+    [
+        "query}\"`:\"Searched web\",invokeSubagent:a=>a.subagentName?`Invoked subagent: ${a.subagentName}`:\"Invoked subagent\",gitCommit:()=>\"Git commit\"};\nfunction cyc(a){var b=Pn",
+        "query}\"`:\"Searched web\",invokeSubagent:a=>a.subagentName?`已调用子智能体：${a.subagentName}`:\"已调用子智能体\",gitCommit:()=>\"Git commit\"};\nfunction cyc(a){var b=Pn"
+    ],
+    [
+        "return D.createElement(\"span\",null,a.config?.description||\"Command execution\");a=a.config?.args?.[0];if(!a)return D.createElement(\"span\"",
+        "return D.createElement(\"span\",null,a.config?.description||\"命令执行\");a=a.config?.args?.[0];if(!a)return D.createElement(\"span\""
+    ],
+    [
+        "createElement(\"span\",{role:\"status\",className:\"sr-only\"},a?\"Artifact updated by agent\":\"\"),D.createElement(\"div\",{\"aria-hidden\":!a,\"data-testid\"",
+        "createElement(\"span\",{role:\"status\",className:\"sr-only\"},a?\"智能体已更新制品\":\"\"),D.createElement(\"div\",{\"aria-hidden\":!a,\"data-testid\""
+    ],
+    [
+        "variant:\"ghost\",size:\"icon-sm\",tabIndex:a?0:-1,\"aria-label\":\"Dismiss artifact update notice\",onClick:b},D.createElement(Mq,{name:\"close\",size:14})",
+        "variant:\"ghost\",size:\"icon-sm\",tabIndex:a?0:-1,\"aria-label\":\"关闭制品更新通知\",onClick:b},D.createElement(Mq,{name:\"close\",size:14})"
+    ],
+    [
+        ",[a,l]),L=(0,D.useCallback)(()=>a?cg.basename(Nf(a))||\"Artifact\":\"Artifact\",[a]),{exportSuccess:M,handleExport:N}=VHc({dialogService:k,getSourceUri:K,getDefaultPath:L,dialogTitle:\"Export Artifact\"});k=(0,D.useCallback)(async()=>{var ea=e,ca=e;try{if(",
+        ",[a,l]),L=(0,D.useCallback)(()=>a?cg.basename(Nf(a))||\"交付件\":\"交付件\",[a]),{exportSuccess:M,handleExport:N}=VHc({dialogService:k,getSourceUri:K,getDefaultPath:L,dialogTitle:\"导出交付件\"});k=(0,D.useCallback)(async()=>{var ea=e,ca=e;try{if("
+    ],
+    [
+        "className:\"flex items-center gap-1 whitespace-nowrap\"},\n\"Proceed\",d.length>0&&D.createElement(D.Fragment,null,\" \",\"\\u2022 \"",
+        "className:\"flex items-center gap-1 whitespace-nowrap\"},\n\"继续\",d.length>0&&D.createElement(D.Fragment,null,\" \",\"\\u2022 \""
+    ],
+    [
+        "paneId:b,inputs:d})};var dLc=()=>D.createElement(aY,{text:\"Background Task Output\"});function eLc(){return D.createElement(aY,{text:\"File explorer\"",
+        "paneId:b,inputs:d})};var dLc=()=>D.createElement(aY,{text:\"后台任务输出\"});function eLc(){return D.createElement(aY,{text:\"File explorer\""
+    ],
+    [
+        "getTime():0))},[f]);return c?D.createElement(n5,{title:\"Artifacts\",count:h?.length??0,collapsible:a,showCountBadge:b},k=>",
+        "getTime():0))},[f]);return c?D.createElement(n5,{title:\"交付件\",count:h?.length??0,collapsible:a,showCountBadge:b},k=>"
+    ],
+    [
+        "useMemo)(()=>p.length!==0&&c?[{icon:\"stop_circle\",tooltip:\"Cancel All Tasks\",onClick:()=>{g(c,p)}}]:[],[c,g,p]);return D.createElement(n5,{title:\"Background Tasks\",count:n.length,badgeCount:d,collapsible:a,showCountBadge",
+        "useMemo)(()=>p.length!==0&&c?[{icon:\"stop_circle\",tooltip:\"取消所有任务\",onClick:()=>{g(c,p)}}]:[],[c,g,p]);return D.createElement(n5,{title:\"后台任务\",count:n.length,badgeCount:d,collapsible:a,showCountBadge"
+    ],
+    [
+        "\"flex flex-col gap-px\"},a.length===0?D.createElement(p5,null,\"No background tasks\"):a.slice(0,h).map(k=>{var l=b===`bgtask__${k.taskId}`",
+        "\"flex flex-col gap-px\"},a.length===0?D.createElement(p5,null,\"没有后台任务\"):a.slice(0,h).map(k=>{var l=b===`bgtask__${k.taskId}`"
+    ],
+    [
+        ".stepIndex!==void 0&&g(d,[k.stepIndex])},\"aria-label\":\"Cancel Task\",\"data-tooltip-id\":`stop-task-${k.stepIndex}`,className",
+        ".stepIndex!==void 0&&g(d,[k.stepIndex])},\"aria-label\":\"取消任务\",\"data-tooltip-id\":`stop-task-${k.stepIndex}`,className"
+    ],
+    [
+        "=>a?Object.keys(a).length===0?D.createElement(p5,null,\"No file changes\"):D.createElement(\"div\",{className:\"flex flex-col gap-px\"",
+        "=>a?Object.keys(a).length===0?D.createElement(p5,null,\"无文件更改\"):D.createElement(\"div\",{className:\"flex flex-col gap-px\""
+    ],
+    [
+        "firstWaitingStepIndex:l?.firstWaitingStepIndex,subtitle:O?\"Killed\":N?void 0:M?\"Working...\":l?.createdAtMs&&l?.lastModifiedAtMs?`Worked for ${At(l.lastModifiedAtMs-l.createdAtMs)}`:\"\"}},[l,w]),y=x.toolSummary||x.subagentName,z=b===a,A=",
+        "firstWaitingStepIndex:l?.firstWaitingStepIndex,subtitle:O?\"已终止\":N?void 0:M?\"正在工作…\":l?.createdAtMs&&l?.lastModifiedAtMs?_agZhHubWorked(At(l.lastModifiedAtMs-l.createdAtMs)):\"\"}},[l,w]),y=x.toolSummary||x.subagentName,z=b===a,A="
+    ],
+    [
+        ":\"subagent-expand\",\"data-cascade-id\":a,\"aria-label\":p?\"Collapse subagents\":\"Expand subagents\",className:\"w-5 h-5 flex items-center justify-center rounded hover:bg-sidebar-muted transition-colors shrink-0\"",
+        ":\"subagent-expand\",\"data-cascade-id\":a,\"aria-label\":p?\"折叠子智能体\":\"展开子智能体\",className:\"w-5 h-5 flex items-center justify-center rounded hover:bg-sidebar-muted transition-colors shrink-0\""
+    ],
+    [
+        "u=(0,D.useMemo)(()=>c&&q?[{icon:\"stop_circle\",tooltip:\"Stop All Subagents\",onClick:()=>{l({conversationId:c})}}]:[],[c,q,l]);return c?D.createElement(n5,{title:\"Subagents\",count:p.length,collapsible:a,showCountBadge:b,actions",
+        "u=(0,D.useMemo)(()=>c&&q?[{icon:\"stop_circle\",tooltip:\"停止所有子智能体\",onClick:()=>{l({conversationId:c})}}]:[],[c,q,l]);return c?D.createElement(n5,{title:\"子智能体\",count:p.length,collapsible:a,showCountBadge:b,actions"
+    ],
+    [
+        "useId)(),u=(0,D.useId)(),v=n?\"Copied!\":\"Copy command\",w=f?\"Collapse command\":\"Show full command\",x=f||l;return D.createElement(\"div\",{className:\"flex shrink-0 items-start gap-1 border-b border-border py-2 pl-3 pr-2\"",
+        "useId)(),u=(0,D.useId)(),v=n?\"Copied!\":\"Copy command\",w=f?\"折叠命令\":\"展开完整命令\",x=f||l;return D.createElement(\"div\",{className:\"flex shrink-0 items-start gap-1 border-b border-border py-2 pl-3 pr-2\""
+    ],
+    [
+        "=SX(a.steps.at(-1)?.metadata);a=(f=f&&!b)?\"Waiting for your approval\":a.isSubagent?a.focus||\"Working\":iMc({steps:a.steps,isRunning:!0,artifactsDir:c,focus:a.focus});return D.cr",
+        "=SX(a.steps.at(-1)?.metadata);a=(f=f&&!b)?\"等待您批准\":a.isSubagent?a.focus||\"正在工作\":iMc({steps:a.steps,isRunning:!0,artifactsDir:c,focus:a.focus});return D.cr"
+    ],
+    [
+        "toolSummary,isRunning:!0});if(b&&!qg(b))return b;var c;if(!(c=sg(pg(a))))a:{c=a.completedInteractions??[];for(let d=c.length-1;d>=0;d--){let {request:f,response:g}=c[d],h=f?.interaction,k=g?.interaction;if(k?.case===\"permission\"&&k.value.allow&&h?.case===\"permission\"&&h.value.actionDescription){c=h.value.actionDescription;break a}}c=void 0}return c?c:a.status===J.CortexStepStatus.RUNNING?b||\"Working\":\"\"}\nfunction FNc(a,b,c){var {getStepRendererConfig:d,",
+        "toolSummary,isRunning:!0});if(b&&!qg(b))return b;var c;if(!(c=sg(_agZhHubReadInfo(a,pg(a)))))a:{c=a.completedInteractions??[];for(let d=c.length-1;d>=0;d--){let {request:f,response:g}=c[d],h=f?.interaction,k=g?.interaction;if(k?.case===\"permission\"&&k.value.allow&&h?.case===\"permission\"&&h.value.actionDescription){c=h.value.actionDescription;break a}}c=void 0}return c?c:a.status===J.CortexStepStatus.RUNNING?b||\"正在工作\":\"\"}\nfunction FNc(a,b,c){var {getStepRendererConfig:d,"
+    ],
+    [
+        ",\nC=y&&!A?ENc(y):\"\",B=n&&z===void 0&&!c&&(b||!!g),E=g||\"Working\";(0,D.useEffect)(()=>{u.current!==t&&(u.current=t,v.current",
+        ",\nC=y&&!A?ENc(y):\"\",B=n&&z===void 0&&!c&&(b||!!g),E=g||\"正在工作\";(0,D.useEffect)(()=>{u.current!==t&&(u.current=t,v.current"
+    ],
+    [
+        "});G?am(q===J.ExecutorTerminationReason.USER_CANCELED?\"User cancelled agent execution.\":\"Agent execution failed.\",{clearQueue:!0}):!H&&a.slice",
+        "});G?am(q===J.ExecutorTerminationReason.USER_CANCELED?\"用户已取消智能体执行。\":\"Agent execution failed.\",{clearQueue:!0}):!H&&a.slice"
+    ],
+    [
+        "proceedPlanArtifact\",label:\"Proceed with Plan\",keybindings:{binding:{mod:!0,ke",
+        "proceedPlanArtifact\",label:\"按方案继续\",keybindings:{binding:{mod:!0,ke"
+    ],
+    [
+        "originalArgs?.fetchVersion===b.fetchVersion)return{error:\"Diff contents are no longer available.\"}}return a.isError?{error:\"Failed to load diff contents.\"}:{}}\nfunction bRc(a,b=a){var {getTrajectoryFileDiffs:",
+        "originalArgs?.fetchVersion===b.fetchVersion)return{error:\"差异内容已不可用。\"}}return a.isError?{error:\"加载差异内容失败。\"}:{}}\nfunction bRc(a,b=a){var {getTrajectoryFileDiffs:"
+    ],
+    [
+        "createElement(\"span\",{className:\"font-medium text-foreground\"},\"Failed to load some diffs\"),D.createElement(\"div\",\n{className:\"flex flex-col gap-1\"",
+        "createElement(\"span\",{className:\"font-medium text-foreground\"},\"部分差异加载失败\"),D.createElement(\"div\",\n{className:\"flex flex-col gap-1\""
+    ],
+    [
+        "className:\"mt-1 shrink-0\"},b?\"Resuming environment\\u2026\":\"Resume environment\"));var zRc=({fileContents:a,customNotFoundView:b,onReveal",
+        "className:\"mt-1 shrink-0\"},b?\"Resuming environment\\u2026\":\"恢复环境\"));var zRc=({fileContents:a,customNotFoundView:b,onReveal"
+    ],
+    [
+        "\"relative w-full h-full\"},D.createElement(yRc,{description:\"Resume it to load this file.\",resuming:g,onResume:f})):D.createElement(\"div\",{className",
+        "\"relative w-full h-full\"},D.createElement(yRc,{description:\"恢复环境以加载此文件。\",resuming:g,onResume:f})):D.createElement(\"div\",{className"
+    ],
+    [
+        "t-medium text-foreground\"},\"Failed to fetch diffs\"),D.createElement(\"span\",{classN",
+        "t-medium text-foreground\"},\"获取差异失败\"),D.createElement(\"span\",{classN"
+    ],
+    [
+        "\"Delete Permanently\",place:\"top\"})):Db?D.createElement(Oz,{id:H,content:\"Stop Execution\",place:\"top\"}):da&&D.createElement(Oz,{id:B,place:\"top\"",
+        "\"Delete Permanently\",place:\"top\"})):Db?D.createElement(Oz,{id:H,content:\"停止执行\",place:\"top\"}):da&&D.createElement(Oz,{id:B,place:\"top\""
+    ],
+    [
+        "createElement(\"span\",{className:\"opacity-70 animate-pulse\"},\"Thinking...\"),g.error&&D.createElement(\"span\",{className:\"text-red-500\"",
+        "createElement(\"span\",\n{className:\"opacity-70 animate-pulse\"},\n\"正在思考...\"),g.error&&D.createElement(\"span\",{className:\"text-red-500\""
+    ],
+    [
+        ".thinkingDuration:void 0)?`Thought for ${Math.max(1,Number(T.seconds))}s`:\"Thought Process\";var ba=D.createElement(\"span\",{",
+        ".thinkingDuration:void 0)?`已思考 ${Math.max(1,Number(T.seconds))} 秒`:\"思考过程\";var ba=D.createElement(\"span\",{"
+    ],
+    [
+        "{size:\"md\",variant:\"secondary\",onClick:c,disabled:f},\"Proceed Anyway\"),D.createElement(Qz,{size:\"md\",variant:\"primary\",onClick",
+        "{size:\"md\",variant:\"secondary\",onClick:c,disabled:f},\"仍然继续\"),D.createElement(Qz,{size:\"md\",variant:\"primary\",onClick"
+    ],
+    [
+        "var y=()=>({label:\"Copy debug info\",onClick:",
+        "var y=()=>({label:\"复制调试信息\",onClick:"
+    ],
+    [
+        "ateElement(D.Fragment,null,\"You can prompt the model to try again or start a new conversation if the error persists.\",h&&D.createElement(\"span\",null,\" \",\"See our\",\" \",D.createElement(\"a\",{href:h,tar",
+        "ateElement(D.Fragment,null,\"您可以让模型重试；如果错误持续出现，请新建会话。\",h&&D.createElement(\"span\",null,\" \",\"更多帮助请参阅\",\"\",D.createElement(\"a\",{href:h,tar"
+    ],
+    [
+        "inter underline-offset-2\"},\"troubleshooting guide\"),\" \",\"for more help.\")),primaryAction:z(\"Retry\"),secondaryAction:y()}}},Z8b=()=",
+        "inter underline-offset-2\"},\"故障排查指南\"),\"\",\"。\")),primaryAction:z(\"重试\"),secondaryAction:y()}}},Z8b=()="
+    ],
+    [
+        "ext-ellipsis font-normal\"},\"Sends after agent finishes working\")),\nheaderActions:D.createElemen",
+        "ext-ellipsis font-normal\"},\"在智能体完成工作后发送\")),\nheaderActions:D.createElemen"
+    ],
+    [
+        "()=>{n(!m)},\"aria-label\":m?\"Collapse queued messages\":\"Expand queued messages\",\"aria-expanded\":m,\"data-testid\"",
+        "()=>{n(!m)},\"aria-label\":m?\"收起排队消息\":\"展开排队消息\",\"aria-expanded\":m,\"data-testid\""
+    ],
+    [
+        "D.createElement(l0c,{title:\"Error fetching MCP prompt\",errorMessage:sb,onDismiss:()=>D",
+        "D.createElement(l0c,{title:\"获取 MCP 提示词失败\",errorMessage:sb,onDismiss:()=>D"
+    ],
+    [
+        "push(Y):S.push(Y)});return[{id:\"status-blocked\",label:\"Blocked\",items:Z,icon:D.createElement(Mq,{name:\"error\",size:16",
+        "push(Y):S.push(Y)});return[{id:\"status-blocked\",label:\"已受阻\",items:Z,icon:D.createElement(Mq,{name:\"error\",size:16"
+    ],
+    [
+        "\"text-muted-foreground\"})},{id:\"status-in-progress\",label:\"In Progress\",items:V,icon:D.createElement(Mq,{name:\"schedule\",size",
+        "\"text-muted-foreground\"})},{id:\"status-in-progress\",label:\"进行中\",items:V,icon:D.createElement(Mq,{name:\"schedule\",size"
+    ],
+    [
+        "detail:!W&&O?D.createElement(D.Fragment,null,\"(\",q.length,\" subagent\",q.length===1?\"\":\"s\",\")\",\" \",D.createElement(\"span\",{\"data-testid\":\"subagent-expand\"",
+        "detail:!W&&O?D.createElement(D.Fragment,null,\"(\",q.length,\" 个子智能体\",\")\",\" \",D.createElement(\"span\",{\"data-testid\":\"subagent-expand\""
+    ],
+    [
+        "nName:\"bug_report\",tooltip:\"Trajectory Debug View\",onClick:p});q&&t.push({iconName:\"settings\",tooltip:\"Settings\",onClick:()=>{q()}});return t},[",
+        "nName:\"bug_report\",tooltip:\"轨迹调试视图\",onClick:p});q&&t.push({iconName:\"settings\",tooltip:\"设置\",onClick:()=>{q()}});return t},["
+    ],
+    [
+        "tooltipId:`stop-subagent-${I.conversationId}`,tooltipContent:\"Stop Subagent\",labelTooltipId:`label-subagent-${I.conversationId}`,needsAttention",
+        "tooltipId:`stop-subagent-${I.conversationId}`,tooltipContent:\"停止子智能体\",labelTooltipId:`label-subagent-${I.conversationId}`,needsAttention"
+    ],
+    [
+        ",tooltipId:`stop-task-${L?.stepIndex}`,tooltipContent:\"Stop Task\",labelTooltipId:`label-task-${L?.stepIndex}`,fontClass",
+        ",tooltipId:`stop-task-${L?.stepIndex}`,tooltipContent:\"停止任务\",labelTooltipId:`label-task-${L?.stepIndex}`,fontClass"
+    ],
+    [
+        "!a&&k;h=!!a&&h;var {subagentMessaging:R}=dH(a??g);k=h?\"This subagent was killed and can no longer be messaged.\":!a||R||k?l?m:null:\"Messaging subagents isn't supported in remote conversations yet.\";R=null;!h&&M?R=D.createElement(Qpc,{key:L,questions:t",
+        "!a&&k;h=!!a&&h;var {subagentMessaging:R}=dH(a??g);k=h?\"此子智能体已终止，无法再向其发送消息。\":!a||R||k?l?m:null:\"远程会话中暂不支持向子智能体发送消息。\";R=null;!h&&M?R=D.createElement(Qpc,{key:L,questions:t"
+    ],
+    [
+        "=Ycd(a,b,d,f);return D.createElement(yRc,{description:\"Resume it to open a new terminal. Anything that was running in this one has stopped.\",resuming:h,onResume:()=>{g(c)}})};function add(a,b,c,",
+        "=Ycd(a,b,d,f);return D.createElement(yRc,{description:\"恢复环境以打开新终端。当前终端中正在运行的所有任务均已停止。\",resuming:h,onResume:()=>{g(c)}})};function add(a,b,c,"
+    ],
+    [
+        "center h-full opacity-50\"},\"Connecting to terminal...\"),z&&D.createElement($cd,{conver",
+        "center h-full opacity-50\"},\"正在连接到终端...\"),z&&D.createElement($cd,{conver"
+    ],
+    [
+        "\"subagent-tab-open-full-view\"},\"Full View\"):null},accessibilityLabel:\"Subagent Conversation\",getTabTitle:a=>a.type===\"subagentView\"?a.subagentView",
+        "\"subagent-tab-open-full-view\"},\"Full View\"):null},accessibilityLabel:\"子智能体会话\",getTabTitle:a=>a.type===\"subagentView\"?a.subagentView"
+    ],
+    [
+        "\"flex h-full w-full items-center justify-center p-4\"},\"Loading trajectory...\");var q=h?$ca(h):void 0;if(n||!h||!q)return D.createElement",
+        "\"flex h-full w-full items-center justify-center p-4\"},\"正在加载轨迹...\");var q=h?$ca(h):void 0;if(n||!h||!q)return D.createElement"
+    ],
+    [
+        "\"Lost connection to the remote instance. Please wait a minute or refresh the page.\":\"Lost connection to the language server. Agent features may not work.\",...(void 0)};a.onDidChange(f=>{f?(c&&(clearTimeout(c)",
+        "\"Lost connection to the remote instance. Please wait a minute or refresh the page.\":\"与语言服务器断开连接。智能体功能可能无法正常工作。\",...(void 0)};a.onDidChange(f=>{f?(c&&(clearTimeout(c)"
+    ],
+    [
+        "ref:Ra},element(\"div\",{className:\"pdf-viewer-loading\"},\"Initializing...\")))}function IJd({config:a,viewerConfig:b,...c}){return",
+        "ref:Ra},element(\"div\",{className:\"pdf-viewer-loading\"},\"正在初始化...\")))}function IJd({config:a,viewerConfig:b,...c}){return"
+    ],
+    [
+        "D.createElement(\"span\",null,\"Commit \",c,\" file\",\" \",c===1?\"change\":\"changes\",\" to\")",
+        "D.createElement(\"span\",null,\"提交 \",c,\" 个文件更改至\")"
+    ],
+    [
+        "\"pt-0.5\"},D.createElement(pA,{checked:h,onChange:k,label:\"Include unstaged changes\"})));return D.createElement(b8b,{...a,onResolve:m=>{var",
+        "\"pt-0.5\"},D.createElement(pA,{checked:h,onChange:k,label:\"包含未暂存的更改\"})));return D.createElement(b8b,{...a,onResolve:m=>{var"
+    ],
+    [
+        "commitsAhead??0,d=(a?.stagedChanges?.length??0)>0,f=d?\"Amend staged changes into the current commit\":\n\"Stage and amend all changes into the current commit\";return[{key:\"git-commit\",label:\"Commit\",tooltip:d?\"Commit staged changes\":\"Stage and commit all changes\",precedence:2,predicate:g=>!(g?.inConflict??!1)&&E8b(g",
+        "commitsAhead??0,d=(a?.stagedChanges?.length??0)>0,f=d?\"将已暂存更改追加到当前提交中\":\n\"暂存并追加所有更改到当前提交中\";return[{key:\"git-commit\",label:\"Commit\",tooltip:d?\"提交已暂存更改\":\"暂存并提交所有更改\",precedence:2,predicate:g=>!(g?.inConflict??!1)&&E8b(g"
+    ],
+    [
+        "stagedChanges,...(u?k.workingDirectoryChanges:[])],B=l(\"Generating commit message...\",\"generate-commit-message\");try{w=q(await p(n({files:C",
+        "stagedChanges,...(u?k.workingDirectoryChanges:[])],B=l(\"正在生成提交信息…\",\"generate-commit-message\");try{w=q(await p(n({files:C"
+    ],
+    [
+        "u})))}catch(E){q();B.reportError({message:Tn(E),title:\"Failed to Generate Commit Message\"});return}B.reportFinished()}var x=l(\"Committing...\")",
+        "u})))}catch(E){q();B.reportError({message:Tn(E),title:\"生成提交信息失败\"});return}B.reportFinished()}var x=\nl(\"Committing...\")"
+    ],
+    [
+        "message:w}))));var y=k.currentRef;x.reportFinished({title:\"Commit succeeded\",message:y?`Committed to ${y}.`:\"\"})}catch(C){q(),x.reportError({message:Tn(C),title:\"Failed to Commit\"})}}}finally{p()}}},{key:\"git-amend\",label:\"Amend\",tooltip",
+        "message:w}))));var y=k.currentRef;x.reportFinished({title:\"提交成功\",message:y?`已提交至 ${y}。`:\"\"})}catch(C){q(),x.reportError({message:Tn(C),title:\"提交失败\"})}}}finally{p()}}},{key:\"git-amend\",\nlabel:\"Amend\",tooltip"
+    ],
+    [
+        "h,state:k,startProgress:l})=>{var m=e,n=e;try{let p=l(\"Amending...\");try{if(!((k?.stagedChanges?.length??0)>0)&&(k.workingDirectoryChanges",
+        "h,state:k,startProgress:l})=>{var m=e,n=e;try{let p=l(\"正在追加提交…\");try{if(!((k?.stagedChanges?.length??0)>0)&&(k.workingDirectoryChanges"
+    ],
+    [
+        "currentRef))}catch(q){n(),p.reportError({message:Tn(q),title:\"Failed to Amend\"})}}finally{m()}}},{key:\"git-push\",label:\"Push\",tooltip",
+        "currentRef))}catch(q){n(),p.reportError({message:Tn(q),title:\"追加提交失败\"})}}finally{m()}}},{key:\"git-push\",label:\"Push\",tooltip"
+    ],
+    [
+        "h,state:k,startProgress:l})=>{var m=e,n=e;try{let v=l(\"Pushing...\");try{if(!g.gitPush)throw Error(\"gitPush is not supported by this agent service\"",
+        "h,state:k,startProgress:l})=>{var m=e,n=e;try{let v=l(\"正在推送…\");try{if(!g.gitPush)throw Error(\"gitPush is not supported by this agent service\""
+    ],
+    [
+        "pushMode})})}catch(w){n(),v.reportError({message:Tn(w),title:\"Failed to Push\",telemetry:D8b(w)})}}finally{m()}}}]},getFileActions(a",
+        "pushMode})})}catch(w){n(),v.reportError({message:Tn(w),title:\"推送失败\",telemetry:D8b(w)})}}finally{m()}}}]},getFileActions(a"
+    ],
+    [
+        "\"staged\"?[{key:\"unstage\",label:\"-\",icon:\"remove\",tooltip:\"Unstage change\",run:async()=>{var g=e,h=e;try{d.gitUnstage&&h(await g",
+        "\"staged\"?[{key:\"unstage\",label:\"-\",icon:\"remove\",tooltip:\"取消暂存更改\",run:async()=>{var g=e,h=e;try{d.gitUnstage&&h(await g"
+    ],
+    [
+        "\"workingDirectory\"?[{key:\"stage\",label:\"+\",icon:\"add\",tooltip:\"Stage change\",run:async()=>{var g=e,h=e;try{d.gitStage&&h(await g(d",
+        "\"workingDirectory\"?[{key:\"stage\",label:\"+\",icon:\"add\",tooltip:\"暂存更改\",run:async()=>{var g=e,h=e;try{d.gitStage&&h(await g(d"
+    ],
+    [
+        "}},{key:\"discard\",label:\"Discard\",icon:\"undo\",tooltip:\"Discard unstaged changes\",\nrun:async()=>{var g=e,h=e;try{d.gitDiscard&&h(await g",
+        "}},{key:\"discard\",label:\"Discard\",icon:\"undo\",tooltip:\"放弃未暂存更改\",\nrun:async()=>{var g=e,h=e;try{d.gitDiscard&&h(await g"
+    ],
+    [
+        "b=a?.targetBranch;return[{id:\"staged_unstaged\",label:\"Uncommitted\",subtitle:\"Staged index changes and working tree changes\",groups:[{type:\"preset\",key:\"staged\"},{type:\"preset\",key",
+        "b=a?.targetBranch;return[{id:\"staged_unstaged\",label:\"未提交\",subtitle:\"暂存区索引更改与工作区更改\",groups:[{type:\"preset\",key:\"staged\"},{type:\"preset\",key"
+    ]
+]

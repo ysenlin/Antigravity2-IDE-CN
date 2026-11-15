@@ -107,5 +107,26 @@
     "agy_hub_web_152/15-new-components.json",
     "agy_hub_web_152/16-new-ui.json",
     "agy_hub_web_152/17-new-152-ui.json"
+  ],
+  "agy_hub_web_159": [
+    "agy_hub_web_159/00-navigation-display.json",
+    "agy_hub_web_159/01-settings-core.json",
+    "agy_hub_web_159/02-account-models-notifications.json",
+    "agy_hub_web_159/03-permissions-projects.json",
+    "agy_hub_web_159/04-agent-core.json",
+    "agy_hub_web_159/05-model-usage.json",
+    "agy_hub_web_159/06-search-entry.json",
+    "agy_hub_web_159/07-worktree-labels.json",
+    "agy_hub_web_159/08-screenshot-followup.json",
+    "agy_hub_web_159/09-feedback.json",
+    "agy_hub_web_159/10-permissions-settings-drilldown.json",
+    "agy_hub_web_159/11-customizations.json",
+    "agy_hub_web_159/12-task-execution-git-tools.json",
+    "agy_hub_web_159/13-context-menus-cards-dialogs.json",
+    "agy_hub_web_159/14-marketplace-descriptions.json",
+    "agy_hub_web_159/15-new-components.json",
+    "agy_hub_web_159/16-new-ui.json",
+    "agy_hub_web_159/17-new-152-ui.json",
+    "agy_hub_web_159/18-new-159-ui.json"
   ]
 }

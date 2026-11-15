@@ -1,0 +1,154 @@
+[
+    [
+        "createElement(\"img\",{\"data-testid\":\"pill-comment-cropped-screenshot\",src:a.croppedImageDataUrl,alt:\"Selected element preview\",className:\"my-1 max-h-20 max-w-ful",
+        "createElement(\"img\",{\"data-testid\":\"pill-comment-cropped-screenshot\",src:a.croppedImageDataUrl,alt:\"所选元素预览\",className:\"my-1 max-h-20 max-w-ful"
+    ],
+    [
+        "createElement(\"img\",{\"data-testid\":\"comment-cropped-screenshot\",src:f,alt:\"Selected element preview\",className:\"max-h-32 max-w-full rou",
+        "createElement(\"img\",{\"data-testid\":\"comment-cropped-screenshot\",src:f,alt:\"所选元素预览\",className:\"max-h-32 max-w-full rou"
+    ],
+    [
+        "one\",\nonClick:u,disabled:!B||w===!1,\"aria-label\":\"Inspect element to comment\",\"aria-pressed\":!!v,title:v?\"Exit inspect element mode (Esc)\":\"Inspect element to comment\",\"data-testid\":\"webview-url-bar-inspect-button\"},D.createElement(Mq,{name:\"ads_cli",
+        "one\",\nonClick:u,disabled:!B||w===!1,\"aria-label\":\"检查元素以添加评论\",\"aria-pressed\":!!v,title:v?\"退出元素检查模式 (Esc)\":\"检查元素以添加评论\",\"data-testid\":\"webview-url-bar-inspect-button\"},D.createElement(Mq,{name:\"ads_cli"
+    ],
+    [
+        "lement(ZS,null,D.createElement(gU,{action:\"download_url\",label:\"Download files\",description:\"Allow/deny agent browser file downloads from specific sites.\",grants:c,onChangeGrants:h,placehol",
+        "lement(ZS,null,D.createElement(gU,{action:\"download_url\",label:\"下载文件\",description:\"允许或拒绝智能体浏览器从指定网站下载文件。\",grants:c,onChangeGrants:h,placehol"
+    ],
+    [
+        "reateElement(XS,{title:\"Developer\",description:\"Developer-only tools. These settings do not affect other users.\"},D.createElement(\"div\",{className:",
+        "reateElement(XS,{title:\"Developer\",description:\"仅供开发者使用的工具。这些设置不会影响其他用户。\"},D.createElement(\"div\",{className:"
+    ],
+    [
+        "line text-left truncate\"},\n\"Missing a repository? Configure on GitHub\"):D.createElement(\"span\",null),D",
+        "line text-left truncate\"},\n\"缺少仓库？前往 GitHub 配置\"):D.createElement(\"span\",null),D"
+    ],
+    [
+        "-0 text-muted-foreground\"},\"Missing a repository? Configure on GitHub\"))))};function UWc({isMagicWorks",
+        "-0 text-muted-foreground\"},\"缺少仓库？前往 GitHub 配置\"))))};function UWc({isMagicWorks"
+    ],
+    [
+        "ute_url\",label:\"Browser actions\"},{action:\"download_url\",label:\"Browser downloads\",icon:\"download\"},{action:\"mcp\",label:\"MCP tools\"},",
+        "ute_url\",label:\"Browser actions\"},{action:\"download_url\",label:\"浏览器下载\",icon:\"download\"},{action:\"mcp\",label:\"MCP tools\"},"
+    ],
+    [
+        "lassName:\"sr-only select-none m-0\",\"data-find-ignore\":!0},\"You said\"),D.createElement(Qoc,{cascadeId:c,",
+        "lassName:\"sr-only select-none m-0\",\"data-find-ignore\":!0},\"您说\"),D.createElement(Qoc,{cascadeId:c,"
+    ],
+    [
+        "-ignore\":!0},a.isLatest&&b?\"Agent working\":\"Agent said\"),D.createElement(\"div\",{\"data-s",
+        "-ignore\":!0},a.isLatest&&b?\"智能体正在工作\":\"智能体说\"),D.createElement(\"div\",{\"data-s"
+    ],
+    [
+        "ding&&(Z({...W,stage:\"failed\"}),ea(l.lastSignInError?`Sign-in failed: ${l.lastSignInError}`:\"Sign-in didn't finish. Try again.\"))}var ma=W?.stage===\"redirect\"&&W.",
+        "ding&&(Z({...W,stage:\"failed\"}),ea(l.lastSignInError?`登录失败：${l.lastSignInError}`:\"登录未完成。请重试。\"))}var ma=W?.stage===\"redirect\"&&W."
+    ],
+    [
+        "-pointer p-0 font-normal\"},\"Trouble signing in? Enter authorization code\")}\nfunction b3c({onSubmitCode:a,",
+        "-pointer p-0 font-normal\"},\"登录遇到问题？输入授权码\")}\nfunction b3c({onSubmitCode:a,"
+    ],
+    [
+        ";if(n.current&&\n!v.accepted){let w=v.retryError||\"Authorization code was rejected. Paste a fresh code and try again.\";k(w);am(w,\"assertive\")}}finally{t(",
+        ";if(n.current&&\n!v.accepted){let w=v.retryError||\"授权码已被拒绝。请粘贴新的授权码后重试。\";k(w);am(w,\"assertive\")}}finally{t("
+    ],
+    [
+        "t-center leading-relaxed\"},\"Sign in in your browser, then paste the authorization code shown on the callback page.\"),D.createElement(\"div\",\n{classN",
+        "t-center leading-relaxed\"},\"在浏览器中登录，然后粘贴回调页面显示的授权码。\"),D.createElement(\"div\",\n{classN"
+    ],
+    [
+        "t-medium text-foreground\"},\"Authorization code\"),D.createElement(\"input\",{ref:l",
+        "t-medium text-foreground\"},\"授权码\"),D.createElement(\"input\",{ref:l"
+    ],
+    [
+        "efault(),q.stopPropagation(),p())},placeholder:\"Paste authorization code\",\"aria-invalid\":!!h,\n\"aria-describe",
+        "efault(),q.stopPropagation(),p())},placeholder:\"粘贴授权码\",\"aria-invalid\":!!h,\n\"aria-describe"
+    ],
+    [
+        "ize:14,className:\"flex-shrink-0\"}),\"Submit code\"))}\nfunction c3c(a){return!a.isLoading||a.isSuccess",
+        "ize:14,className:\"flex-shrink-0\"}),\"提交授权码\"))}\nfunction c3c(a){return!a.isLoading||a.isSuccess"
+    ],
+    [
+        "vice.writeClipboardText(kc):vz(kc),am(\"Copied sign-in link to clipboard\",\n\"polite\"))},[za?.clipboardService]),Pd=(0,D.",
+        "vice.writeClipboardText(kc):vz(kc),am(\"已将登录链接复制到剪贴板\",\n\"polite\"))},[za?.clipboardService]),Pd=(0,D."
+    ],
+    [
+        "ode&&(da.switchLoginToAuthCode(!0),am(\"Switched to authorization code sign-in\",\"polite\"))},[da]),pc=(0,D.useCallback)(async",
+        "ode&&(da.switchLoginToAuthCode(!0),am(\"已切换为授权码登录\",\"polite\"))},[da]),pc=(0,D.useCallback)(async"
+    ],
+    [
+        "de!==\"function\")return{accepted:!1,retryError:\"Authorization code sign-in is unavailable in this version.\"};try{let d=c(await b(this._lsClien",
+        "de!==\"function\")return{accepted:!1,retryError:\"此版本不支持授权码登录。\"};try{let d=c(await b(this._lsClien"
+    ],
+    [
+        "c):{accepted:!1,retryError:\"Authorization code sign-in is unavailable in this version.\"},[da]),od=(0,D.useCallback)(()=",
+        "c):{accepted:!1,retryError:\"此版本不支持授权码登录。\"},[da]),od=(0,D.useCallback)(()="
+    ],
+    [
+        "\",id:t.id}})),...(b?[{key:\"custom\",testId:\"persona-option-custom\",label:\"Other\",description:b.description,selection:{kind:\"custom\"}}]:[])],p",
+        "\",id:t.id}})),...(b?[{key:\"custom\",testId:\"persona-option-custom\",label:\"其他\",description:b.description,selection:{kind:\"custom\"}}]:[])],p"
+    ],
+    [
+        "d)),q=p>=0?n[p].description:void 0;a=`Hey ${g?.trim().split(/\\s+/)[0]||\"there\"}!`;return D.createElement(\"div\",{clas",
+        "d)),q=p>=0?n[p].description:void 0;a=`您好${g?.trim().split(/\\s+/)[0]?\"，\"+g.trim().split(/\\s+/)[0]:\"\"}！`;return D.createElement(\"div\",{clas"
+    ],
+    [
+        "ground mb-6\",style:p3c(1)},\"Let's tailor the experience for you. What best describes your work?\"),D.createElement(\"div\",{ref:m,r",
+        "ground mb-6\",style:p3c(1)},\"让我们为您定制体验。哪一项最符合您的工作？\"),D.createElement(\"div\",{ref:m,r"
+    ],
+    [
+        "\"button\",{type:\"button\",disabled:x,\"aria-label\":\"Dismiss suggestion\",\"data-testid\":`suggested-action-dismiss-${y.pluginId}`,onClick:()=>w(A),className:`absolu",
+        "\"button\",{type:\"button\",disabled:x,\"aria-label\":\"忽略建议\",\"data-testid\":`suggested-action-dismiss-${y.pluginId}`,onClick:()=>w(A),className:`absolu"
+    ],
+    [
+        "ext-secondary-foreground\"},\"Task not found\")};const YLc=({items:a})=>D.crea",
+        "ext-secondary-foreground\"},\"未找到任务\")};const YLc=({items:a})=>D.crea"
+    ],
+    [
+        "),a=(b>300?a.slice(0,b):a).trim());return`${a}\\u2026 Text truncated, use headings to navigate.`}\nfunction am(a,b=\"polite\"){var c=t",
+        "),a=(b>300?a.slice(0,b):a).trim());return`${a}…文本已截断，请使用标题导航。`}\nfunction am(a,b=\"polite\"){var c=t"
+    ],
+    [
+        "pArrayIdx);t=DYb(t);var v=u.length;v=`${v} ${v===1?\"update\":\"updates\"}`;t=t>0?`Worked for ${At(t)} \\u00b7 ${v}`:v;v=SX(u[0].step.metadata);h.push({t",
+        "pArrayIdx);t=DYb(t);var v=u.length;v=`${v} 条进展`;t=t>0?`已工作 ${At(t)} · ${v}`:v;v=SX(u[0].step.metadata);h.push({t"
+    ],
+    [
+        ".createElement(D.Fragment,{key:pa},D.createElement(\"dt\",{className:\"text-secondary-foreground\"},pa),D.createElement(\"dd\",{className:\"m",
+        ".createElement(D.Fragment,{key:pa},D.createElement(\"dt\",{className:\"text-secondary-foreground\"},new Map([[\"File\",\"文件\"],[\"From\",\"来源\"],[\"Redirected from\",\"重定向来源\"],[\"Type\",\"类型\"],[\"Save to\",\"保存到\"]]).get(pa)??pa),D.createElement(\"dd\",{className:\"m"
+    ],
+    [
+        "\",{type:\"text\",placeholder:\"Enter authorization code...\",\n\"aria-label\":`Auth code for ${G}`,value:k,onChange:P=>l(P.target",
+        "\",{type:\"text\",placeholder:\"输入授权码...\",\n\"aria-label\":`${G} 的授权码`,value:k,onChange:P=>l(P.target"
+    ],
+    [
+        "abled:!k.trim(),onClick:m},\"Submit\"),D.createElement(Qz,{variant:\"g",
+        "abled:!k.trim(),onClick:m},\"提交\"),D.createElement(Qz,{variant:\"g"
+    ],
+    [
+        "nd hover:text-foreground\"},\"Cancel\")),b&&a.tools.length>\n0&&!M&&D.c",
+        "nd hover:text-foreground\"},\"取消\")),b&&a.tools.length>\n0&&!M&&D.c"
+    ],
+    [
+        "r$c={read_file:\"read access to this path\",write_file:\"write access to this path\",read_url:\"reading this URL\",execute_url:\"executing actions on this URL\",download_url:\"browser downloads from this site\",command:\"running this command\",unsandboxed:\"running this command outside the sandbox\",mcp:\"using this MCP tool\",\nescalate_admin:\"a one-time administrator (UAC) elevation\"};var s$c=(a,b,c,d={})=>{if((c=c?.trim())&&(a===\"command\"||a===\"unsandboxed\"||a===\"custom\")){if(d.verbatim&&!b)return c;a=c.charAt(0).toLowerCase()+c.slice(1);a.endsWith(\".\")&&(a=a.slice(0,-1));return b?`Save rule to always allow ${a}?`:`Allow ${a}?`}if(a===\"download_url\"&&!b)return\"Allow the browser agent to download a file?\";a=r$c[a]??\"access to this resource\";return b?`Save rule to always allow ${a}?`:`Allow ${a}?`}",
+        "r$c={read_file:\"读取此路径\",write_file:\"写入此路径\",read_url:\"读取此网址\",execute_url:\"在此网址上执行操作\",download_url:\"浏览器从此网站下载文件\",command:\"运行此命令\",unsandboxed:\"在沙盒外运行此命令\",mcp:\"使用此 MCP 工具\",\nescalate_admin:\"一次性管理员 (UAC) 提权\"};var s$c=(a,b,c,d={})=>{if((c=c?.trim())&&(a===\"command\"||a===\"unsandboxed\"||a===\"custom\")){if(d.verbatim&&!b)return c;a=c.charAt(0).toLowerCase()+c.slice(1);a.endsWith(\".\")&&(a=a.slice(0,-1));return b?`保存规则以始终允许${a}？`:`允许${a}？`}if(a===\"download_url\"&&!b)return\"允许浏览器智能体下载文件吗？\";a=r$c[a]??\"访问此资源\";return b?`保存规则以始终允许${a}？`:`允许${a}？`}"
+    ],
+    [
+        "n||(pa?ma(\"Yes, allow\",J.PermissionScope.ONCE):y?ma(\"Yes, allow this download\",J.PermissionScope.ONCE):x&&ua?ma(`Yes, allow downloads from ${ua} for this run`,J.PermissionScope.ONCE):ma(\"Yes, allow this time\",J.PermissionScope.ONCE));u||pa||(g.action!==\"custom\"&&ma(n?ra?`Yes, save rule for '${ra}' in this conversation`:\"Yes, save rule in this conversation\":x&&ua?`Yes, allow downloads from ${ua} in this conversation`:\nw&&ua?`Yes, allow ${ua} in this conversation`:ra?`Yes, and always allow '${ra}' in this conversation`:\"Yes, and always allow in this conversation\",J.PermissionScope.CONVERSATION),ma(n?ra?`Yes, save rule for '${ra}' globally`:\"Yes, save rule globally\":x&&ua?`Yes, always allow downloads from ${ua}`:w&&ua?`Yes, always allow ${ua}`:ra?`Yes, and always allow '${ra}'`:\"Yes, and always allow\",J.PermissionScope.GLOBAL));",
+        "n||(pa?ma(\"是，允许\",J.PermissionScope.ONCE):y?ma(\"是，允许此次下载\",J.PermissionScope.ONCE):x&&ua?ma(`是，在本次运行中允许从 ${ua} 下载`,J.PermissionScope.ONCE):ma(\"是，本次允许\",J.PermissionScope.ONCE));u||pa||(g.action!==\"custom\"&&ma(n?ra?`是，在此会话中保存 '${ra}' 的规则`:\"是，在此会话中保存规则\":x&&ua?`是，在此会话中允许从 ${ua} 下载`:\nw&&ua?`是，在此会话中允许 ${ua}`:ra?`是，并在此会话中始终允许 '${ra}'`:\"是，并在此会话中始终允许\",J.PermissionScope.CONVERSATION),ma(n?ra?`是，全局保存 '${ra}' 的规则`:\"是，全局保存规则\":x&&ua?`是，始终允许从 ${ua} 下载`:w&&ua?`是，始终允许 ${ua}`:ra?`是，并始终允许 '${ra}'`:\"是，并始终允许\",J.PermissionScope.GLOBAL));"
+    ],
+    [
+        "function RNb(a,b,c){if(a!==0){b=b||\"Something went wrong\";let d=a!==5&&a!==9;return c&&a===5&&b===\"Your sign-in needs an update. Sign in again to use Voice.\"?{message:b,retryable:d,settingsLink:{before:\"Your sign-in needs an update. \",label:\"Sign in again\",after:\" to use Voice.\",open:c}}:{message:b,retryable:d}}return{message:kU?\"Disconnected\":\"Couldn't connect\",retryable:!0}}",
+        "function RNb(a,b,c){if(a!==0){b=b||\"Something went wrong\";let d=a!==5&&a!==9;return c&&a===5&&b===\"Your sign-in needs an update. Sign in again to use Voice.\"?{message:\"您的登录状态需要更新。请重新登录以使用语音。\",retryable:d,settingsLink:{before:\"您的登录状态需要更新。\",label:\"重新登录\",after:\"以使用语音。\",open:c}}:{message:b,retryable:d}}return{message:kU?\"Disconnected\":\"Couldn't connect\",retryable:!0}}"
+    ],
+    [
+        "ript-card\",\"aria-label\":m?`Open ${c}, ${b}. ${m}`:a.summaryPending?`Open ${c}, ${b}. Summarizing call`:`Open ${c}, ${b}`,onClick:()=>{var n=hea(d.g",
+        "ript-card\",\"aria-label\":m?`打开${c}，${b}。${m}`:a.summaryPending?`打开${c}，${b}。正在总结通话`:`打开${c}，${b}`,onClick:()=>{var n=hea(d.g"
+    ],
+    [
+        "up-hover:text-foreground\"},\"Open\")),l&&D.createElement(\"span\",{\"d",
+        "up-hover:text-foreground\"},\"打开\")),l&&D.createElement(\"span\",{\"d"
+    ],
+    [
+        "e:\"text-muted-foreground\"},\"Summarizing call\\u2026\")))))};var $X=`max(30vw, var(--m",
+        "e:\"text-muted-foreground\"},\"正在总结通话…\")))))};var $X=`max(30vw, var(--m"
+    ]
+]

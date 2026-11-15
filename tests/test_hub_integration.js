@@ -12,8 +12,8 @@ const { loadRuleSet } = require('../rules_loader');
 const { HUB_IDENTITY } = require('../patch_core');
 
 function watcherHarness(content) {
-    const start = content.indexOf('function kq(');
-    const end = content.indexOf('hq.getErrorWatcherScript=kq;', start);
+    const start = content.indexOf('function sq(');
+    const end = content.indexOf('pq.getErrorWatcherScript=sq;', start);
     assert.ok(start >= 0 && end > start, 'actual watcher function required');
     const render = vm.runInNewContext('(' + content.slice(start, end) + ')');
     const script = render('http://127.0.0.1:12345/settings-standalone?targetScreen=General', 'antigravity-iframe')
@@ -53,6 +53,8 @@ function watcherHarness(content) {
         message(data, source = iframe.contentWindow) { for (const handler of listeners) handler({ data, source }); },
         retry() { elements.get('error-reload-btn').handlers.click(); },
         errorVisible() { return elements.get('error-state').classList.contains('visible'); },
+        loadingText() { return elements.get('loading-details').textContent; },
+        errorDetail() { return elements.get('error-state-details').textContent; },
     };
 }
 
@@ -126,7 +128,15 @@ test('production candidate applies the watcher change across platforms', t => {
     assert.equal(windows.ok, true, windows.reason);
     const watcher = 'extensions/agy/vscode/extension.js';
     assert.equal(windows.files[watcher].toString(), native.files[watcher].toString());
-    assert.equal(watcherHarness(native.files[watcher].toString()).navigations.length, 0);
+    const loading = watcherHarness(native.files[watcher].toString());
+    loading.advance(1800);
+    assert.equal(loading.navigations.length, 0, 'blind reload stays disabled in the production candidate');
+    assert.equal(loading.loadingText(), '正在连接 Antigravity…');
+    loading.message({ source: 'antigravity-error', type: 'recovering', attempt: 1, maxAttempts: 3 });
+    assert.equal(loading.loadingText(), '正在重新连接 Antigravity（第 1 次，共 3 次）…');
+    const detail = 'backend 503: retry http://127.0.0.1:34567/_healthz';
+    loading.message({ source: 'antigravity-error', type: 'showError', detail });
+    assert.equal(loading.errorDetail(), detail);
     assert.equal(watcherHarness(windows.files[watcher].toString()).navigations.length, 0);
     assert.equal(fs.existsSync(isolated), false, 'candidate generation must not write into any profile or backup');
 });
@@ -208,10 +218,10 @@ test('non-script requests never query or fetch a backend', async () => {
 
 test('real HTTP frontend consumes the full batch as a classic script and retains the CSRF identifier', async t => {
     const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
-    const sampleFile = sample ? path.join(sample, 'agy_hub_web/main.js') : null;
-    if (!sampleFile || !fs.existsSync(sampleFile)) return t.skip('explicit HTTP frontend sample required');
+    const explicitSample = process.env.ANTIGRAVITY_HUB_SAMPLE;
+    const sampleFile = explicitSample || (sample ? path.join(sample, 'agy_hub_web/main.js') : null);
+    if (!explicitSample && (!sampleFile || !fs.existsSync(sampleFile))) return t.skip('set ANTIGRAVITY_HUB_SAMPLE for the historical 1.4.12 frontend');
     const source = fs.readFileSync(sampleFile);
-    const product = JSON.parse(fs.readFileSync(path.join(sample, 'product.json'), 'utf8'));
     const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
     assert.ok(rules.length > 100, 'exercise the complete batch');
     assert.equal(crypto.createHash('sha256').update(source).digest('hex'), HUB_IDENTITY.expectedSourceSha256);

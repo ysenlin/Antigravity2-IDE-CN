@@ -14,6 +14,7 @@ const MODULE_PATHS = Object.freeze({
     agy_hub_web_macos150: 'agy_hub_web_macos150/main.js',
     agy_hub_web_151: 'agy_hub_web_151/main.js',
     agy_hub_web_152: 'agy_hub_web_152/main.js',
+    agy_hub_web_159: 'agy_hub_web_159/main.js',
 });
 
 const INDEX_PATH = 'translations/rules/index.json';

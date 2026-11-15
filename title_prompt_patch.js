@@ -7,6 +7,8 @@ const LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN = "You are a conversation title 
 
 const CONVERSATION_TITLE_PROMPT_ATTACHMENTS = CONVERSATION_TITLE_PROMPT_PLAIN.replace('Respond with ONLY', 'The USER may attach images and other files or media; use them to make the title specific to what the USER is asking about. Respond with ONLY');
 const LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS = LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN.replace('Respond with ONLY', 'Use images and other attached files or media to make the title specific. Respond with ONLY');
+const CONVERSATION_TITLE_PROMPT_ABBREVIATIONS = CONVERSATION_TITLE_PROMPT_ATTACHMENTS.replace('Do not include markdown', "Keep abbreviations and acronyms from the USER's request as-is rather than guessing what they stand for. Do not include markdown");
+const LOCALIZED_CONVERSATION_TITLE_PROMPT_ABBREVIATIONS = LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS.replace('Do not include a prefix', "Preserve the USER's abbreviations and acronyms verbatim without guessing their meaning. Do not include a prefix");
 
 const SUBAGENT_ROLE_DESCRIPTION = "A 2-5 word description of the subagent's role. Should read similar to a job title, e.g. 'Codebase Researcher', 'Database Debugger', etc. Should also be detailed enough to distinguish between different subagents who might share similar purposes.";
 const LOCALIZED_SUBAGENT_ROLE_DESCRIPTION = "A concise display label for the subagent's role, in the USER's language; use Simplified Chinese for Chinese requests. Use 2-5 words for alphabetic languages. Distinguish similar subagents. Keep TypeName and internal identifiers unchanged.";
@@ -23,9 +25,14 @@ const PREVIOUS_COMMAND_TOOL_SUMMARY_DESCRIPTION = "Brief command task noun phras
 // Match the runtime field tag, not the escaped copies inside Go type symbol names.
 const COMMAND_TOOL_SUMMARY_FIELD = 'json:"toolSummary" jsonschema:"required" jsonschema_description:"';
 
-const PROMPT_PAIRS = [
+const TITLE_PROMPT_PAIRS = [
     [CONVERSATION_TITLE_PROMPT_ATTACHMENTS, LOCALIZED_CONVERSATION_TITLE_PROMPT_ATTACHMENTS],
     [CONVERSATION_TITLE_PROMPT_PLAIN, LOCALIZED_CONVERSATION_TITLE_PROMPT_PLAIN],
+    [CONVERSATION_TITLE_PROMPT_ABBREVIATIONS, LOCALIZED_CONVERSATION_TITLE_PROMPT_ABBREVIATIONS],
+];
+
+const PROMPT_PAIRS = [
+    ...TITLE_PROMPT_PAIRS,
     [SUBAGENT_ROLE_DESCRIPTION, LOCALIZED_SUBAGENT_ROLE_DESCRIPTION],
     [TOOL_SUMMARY_DESCRIPTION, LOCALIZED_TOOL_SUMMARY_DESCRIPTION, PREVIOUS_TOOL_SUMMARY_DESCRIPTION],
     [COMMAND_TOOL_SUMMARY_FIELD + COMMAND_TOOL_SUMMARY_DESCRIPTION, COMMAND_TOOL_SUMMARY_FIELD + LOCALIZED_COMMAND_TOOL_SUMMARY_DESCRIPTION, COMMAND_TOOL_SUMMARY_FIELD + PREVIOUS_COMMAND_TOOL_SUMMARY_DESCRIPTION],
@@ -75,7 +82,8 @@ function getConversationTitlePromptState(content) {
     const previousCount = prompts.reduce((n, prompt) => n + prompt.previousCount, 0);
     const currentLocalizedCount = prompts.reduce((n, prompt) => n + prompt.currentLocalizedCount, 0);
     const generatorCount = countBufferOccurrences(content, Buffer.from('You are a conversation title generator.'));
-    const titleCount = prompts.slice(0, 2).reduce((n, prompt) => n + prompt.originalCount + prompt.localizedCount, 0);
+    const titleCount = prompts.slice(0, TITLE_PROMPT_PAIRS.length).reduce((n, prompt) => n + prompt.originalCount + prompt.localizedCount, 0);
+    const [role, summary, commandSummary] = prompts.slice(TITLE_PROMPT_PAIRS.length);
     const roleCount = countBufferOccurrences(content, Buffer.from("A 2-5 word description of the subagent's role."))
         + countBufferOccurrences(content, Buffer.from("A concise display label for the subagent's role,"));
     const roleFieldCount = countBufferOccurrences(content, Buffer.from('json:"Role" jsonschema:"required" jsonschema_description:"'));
@@ -86,10 +94,10 @@ function getConversationTitlePromptState(content) {
     const valid = titleCount >= 1
         && prompts.every(prompt => prompt.originalCount + prompt.localizedCount <= 1)
         && generatorCount === titleCount
-        && roleCount === prompts[2].originalCount + prompts[2].localizedCount
+        && roleCount === role.originalCount + role.localizedCount
         && (roleFieldCount === 0 || roleFieldCount === roleCount)
-        && summaryCount === prompts[3].originalCount + prompts[3].localizedCount
-        && commandSummaryFieldCount === prompts[4].originalCount + prompts[4].localizedCount;
+        && summaryCount === summary.originalCount + summary.localizedCount
+        && commandSummaryFieldCount === commandSummary.originalCount + commandSummary.localizedCount;
     return { prompts, originalCount, localizedCount, previousCount, currentLocalizedCount, valid };
 }
 

@@ -56,7 +56,7 @@ test('IDE JSONC editor changes only the top-level locale and refuses invalid or 
     assert.match(added, /"locale"\s*:\s*"zh-cn"/);
 });
 
-const TARGET_COMMIT = '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd';
+const TARGET_COMMIT = '71bedb45923debaf49871bdcb7c7d3a47918e247';
 const SETTINGS_MODULE = 'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution';
 const RULE_MODULES = ['out_main', 'jetski_main', 'workbench', 'antigravity_extension', 'agy_vscode_extension'];
 
@@ -73,7 +73,7 @@ test('explicit invalid clean samples fail instead of skipping in Node and Python
                 const filepath = path.join(sample, relative);
                 fs.mkdirSync(path.dirname(filepath), { recursive: true });
                 fs.writeFileSync(filepath, relative === 'product.json'
-                    ? JSON.stringify({ ideVersion: mode === 'wrong-version' ? '2.5.5' : '2.6.0', commit: mode === 'wrong-commit' ? 'wrong' : TARGET_COMMIT })
+                    ? JSON.stringify({ ideVersion: mode === 'wrong-version' ? '2.5.5' : '2.7.0', commit: mode === 'wrong-commit' ? 'wrong' : TARGET_COMMIT })
                     : relative.endsWith('.json') ? '[]' : 'void 0;');
             }
             if (mode === 'missing-file') fs.unlinkSync(path.join(sample, 'out/nls.messages.json'));
@@ -191,7 +191,7 @@ function createFixture(t, options = {}) {
         'untouched/file.js': 'keep-this',
     };
     const product = {
-        ideVersion: options.ideVersion || '2.6.0',
+        ideVersion: options.ideVersion || '2.7.0',
         commit: options.commit || TARGET_COMMIT,
         customSetting: { preserved: true },
     };
@@ -255,7 +255,7 @@ test('managed publication uses frozen candidates and runs the activation hook af
     const result = applyPatch({ ...f.options, preparedCandidates: candidates, managedRuntime: {},
         afterManifestWrite({ manifest }) {
             called++;
-            const manifestFile = path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json');
+            const manifestFile = path.join(f.backupRoot, '2.7.0-' + TARGET_COMMIT, 'manifest.json');
             assert.deepEqual(JSON.parse(fs.readFileSync(manifestFile, 'utf8')), manifest);
             for (const record of Object.values(manifest.files)) assert.equal(digest(fs.readFileSync(record.target)), record.patchedSha256);
         } });
@@ -284,7 +284,7 @@ test('managed post-manifest failure restores app bytes and the previous manifest
     assert.equal(result.ok, false);
     assert.equal(result.partial, false);
     for (const [relative, bytes] of Object.entries(f.original)) assert.equal(fs.readFileSync(path.join(f.installDir, relative), 'utf8'), bytes);
-    assert.equal(fs.existsSync(path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json')), false);
+    assert.equal(fs.existsSync(path.join(f.backupRoot, '2.7.0-' + TARGET_COMMIT, 'manifest.json')), false);
 });
 
 test('journal-owned apply and revert leave the complete write set untouched until full recovery preflight', async t => {
@@ -294,7 +294,7 @@ test('journal-owned apply and revert leave the complete write set untouched unti
         if (command === 'revert') assert.equal(applyPatch(f.options).ok, true);
         const candidates = buildCandidates(f.options);
         assert.equal(candidates.ok, true);
-        const manifestFile = path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json');
+        const manifestFile = path.join(f.backupRoot, '2.7.0-' + TARGET_COMMIT, 'manifest.json');
         const manifestBefore = fs.existsSync(manifestFile) ? fs.readFileSync(manifestFile) : null;
         let records;
         if (command === 'apply') {
@@ -315,7 +315,7 @@ test('journal-owned apply and revert leave the complete write set untouched unti
         records.push({ target: extra, after: Buffer.from('signature-after') });
         const options = { ...f.options, root: path.join(path.dirname(f.backupRoot), 'managed'),
             allowedTargets: records.map(record => record.target),
-            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT,
+            binding: { ideVersion: '2.7.0', commit: TARGET_COMMIT,
                 platform: process.platform === 'win32' ? 'win32' : 'darwin', arch: process.platform === 'win32' ? 'x64' : 'arm64' } };
         const transaction = managed.beginTransaction({ ...options, files: records });
         const failed = (command === 'apply' ? applyPatch : revertPatch)({ ...f.options, managedRuntime: {},
@@ -354,7 +354,7 @@ test('journal-owned post-manifest failure retains the published manifest and app
         afterManifestWrite({ manifest }) { publishedManifest = manifest; throw Error('outer transaction must recover'); } });
     assert.equal(result.rollbackDeferred, true);
     assert.equal(result.partial, true);
-    const manifestFile = path.join(f.backupRoot, '2.6.0-' + TARGET_COMMIT, 'manifest.json');
+    const manifestFile = path.join(f.backupRoot, '2.7.0-' + TARGET_COMMIT, 'manifest.json');
     assert.deepEqual(JSON.parse(fs.readFileSync(manifestFile)), publishedManifest);
     for (const [relative, bytes] of Object.entries(candidates.files)) assert.deepEqual(fs.readFileSync(path.join(f.installDir, relative)), bytes);
 });
@@ -376,7 +376,7 @@ test('production core publication guards every journal target immediately before
         if (revert) records.push({ target: plan.manifestPath, after: fs.readFileSync(plan.manifestPath) });
         const options = { ...f.options, root: path.join(path.dirname(f.backupRoot), 'managed'),
             allowedTargets: records.map(record => record.target),
-            binding: { ideVersion: '2.6.0', commit: TARGET_COMMIT,
+            binding: { ideVersion: '2.7.0', commit: TARGET_COMMIT,
                 platform: process.platform === 'win32' ? 'win32' : 'darwin', arch: process.platform === 'win32' ? 'x64' : 'arm64' } };
         const transaction = managed.beginTransaction({ ...options, files: records });
         const backup = plan.files.find(record => record.target !== plan.manifestPath)?.target;
@@ -469,8 +469,12 @@ test('Windows atomic publication flushes a writable file handle without opening 
     assert.deepEqual(opens, ['r+']);
 });
 
-test('inspectInstallation rejects any version or commit outside the 2.6.0 target', (t) => {
-    for (const [ideVersion, commit] of [['2.5.5', TARGET_COMMIT], ['2.6.0', 'wrong']]) {
+test('inspectInstallation rejects any version or commit outside the 2.7.0 target', (t) => {
+    for (const [ideVersion, commit] of [
+        ['2.6.0', '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd'],
+        ['2.6.0', TARGET_COMMIT],
+        ['2.7.0', '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd'],
+    ]) {
         const fixture = createFixture(t, { ideVersion, commit });
         const result = inspectInstallation(fixture.options);
         assert.equal(result.ok, false);
@@ -915,9 +919,9 @@ test('applyPatch creates a version-bound external backup manifest', (t) => {
     assert.equal(result.ok, true);
     assert.equal(path.relative(fixture.installDir, result.manifestPath).startsWith('..'), true);
     const manifest = JSON.parse(fs.readFileSync(result.manifestPath, 'utf8'));
-    assert.equal(manifest.ideVersion, '2.6.0');
+    assert.equal(manifest.ideVersion, '2.7.0');
     assert.equal(manifest.commit, TARGET_COMMIT);
-    assert.equal(manifest.patchVersion, '2.6.0.1');
+    assert.equal(manifest.patchVersion, '2.7.0.1');
     assert.equal(manifest.files['out/main.js'].originalSha256, digest(fixture.original['out/main.js']));
 });
 
@@ -1013,7 +1017,7 @@ test('applyPatch rejects foreign or partial markers and a patched state without 
 
 test('applyPatch validates an existing manifest before reusing backups or returning idempotently', (t) => {
     for (const mutate of [
-        manifest => { manifest.patchVersion = '2.6.0.0'; },
+        manifest => { manifest.patchVersion = '2.7.0.0'; },
         manifest => { manifest.schemaVersion = 99; },
         manifest => { manifest.files['out/main.js'].target = path.join(os.tmpdir(), 'outside.js'); },
         manifest => { manifest.files['out/main.js'].patchedSha256 = 'wrong'; },
@@ -1377,7 +1381,7 @@ test('CLI hooks run after IDE preflight and signature failures roll back install
 test('package metadata is script-only and legacy delivery entrypoints are removed', () => {
     const repoRoot = path.resolve(__dirname, '..');
     const metadata = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
-    assert.equal(metadata.version, '2.6.0');
+    assert.equal(metadata.version, '2.7.0');
     assert.equal(metadata.private, true);
     for (const key of ['engines', 'main', 'activationEvents', 'contributes', 'localizations']) {
         assert.equal(Object.hasOwn(metadata, key), false, key);
@@ -1607,12 +1611,13 @@ test('applyPatch and revertPatch report progress and CLI outputs detailed stage 
 test('native bundle paths match loader paths and the hub source has an explicit HTTP sample path', () => {
     const { BUNDLE_PATHS } = require('../patch_core');
     const { MODULE_PATHS } = require('../rules_loader');
-    const { agy_hub_web, agy_hub_web_macos150, agy_hub_web_151, agy_hub_web_152, ...nativePaths } = MODULE_PATHS;
+    const { agy_hub_web, agy_hub_web_macos150, agy_hub_web_151, agy_hub_web_152, agy_hub_web_159, ...nativePaths } = MODULE_PATHS;
     assert.deepEqual(BUNDLE_PATHS, nativePaths);
     assert.equal(agy_hub_web, 'agy_hub_web/main.js');
     assert.equal(agy_hub_web_macos150, 'agy_hub_web_macos150/main.js');
     assert.equal(agy_hub_web_151, 'agy_hub_web_151/main.js');
     assert.equal(agy_hub_web_152, 'agy_hub_web_152/main.js');
+    assert.equal(agy_hub_web_159, 'agy_hub_web_159/main.js');
 });
 
 test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign Antigravity product directory', (t) => {
@@ -1627,7 +1632,7 @@ test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign An
     assert.equal(inspectResult.ok, false);
     assert.match(inspectResult.reason, /missing installation files/i);
 
-    // 2. Foreign product: product.json is missing or not 2.6.0
+    // 2. Foreign product: product.json is missing or not 2.7.0
     const foreign = createFixture(t);
     fs.writeFileSync(path.join(foreign.installDir, 'product.json'), JSON.stringify({ name: 'AntigravityNonIDE', version: '1.0.0' }));
     const foreignResult = inspectInstallation(foreign.options);

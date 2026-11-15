@@ -1,10 +1,10 @@
 # 当前架构事实
 
-> 更新日期：2026-11-07。本文记录当前仓库与已观察的运行架构。
+> 更新日期：2026-11-15。本文记录当前仓库与已观察的运行架构。
 
 ## 交付形态
 
-- 当前脚本面向 Antigravity IDE `2.6.0`，内部 commit `9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd`，补丁标记 `2.6.0.1`。
+- 当前脚本面向 Antigravity IDE `2.7.0`，内部 commit `71bedb45923debaf49871bdcb7c7d3a47918e247`，补丁标记 `2.7.0.1`。本机升级验收见 [T35](../tasks/2026-11-15/task_20261115_T35_upgrade-270.md)；下方 2.6.0 记录保留其历史证据边界。
 - 2.5.2 起只交付脚本补丁。Windows/macOS 入口调用 IDE 自带运行时执行 `patch_cli.js`，核心事务在 `patch_core.js`；历史 VSIX/Python 路径只存在于历史记录。
 - 对外交付仓库源码，tag 发布使用平台自动提供的源码归档；不再维护自定义运行时 ZIP 构建入口。
 
@@ -17,13 +17,23 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 共用的 `agy_hub_web_151` 和 1.5.2 共用的 `agy_hub_web_152` HTTP 前端模块。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
+- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 的 `agy_hub_web_151`、1.5.2 的 `agy_hub_web_152` 和 1.5.9 的 `agy_hub_web_159` HTTP 前端模块；1.5.9 官方 Windows/macOS 原文已核对逐字节相同。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。
 - `out/nls.messages.json` 和当前活动语言包的少量补充映射仍由 `patch_core.js` 内的 `NLS_TRANSLATIONS` / `ACTIVE_LANGUAGE_PACK_PATCHES` 维护；修改时必须同步相应测试。
 - `antigravity_extension` 对应 `extensions/agy/dist/extension.js` 的精确 UI 规则；`agy_vscode_extension` 对应 `extensions/agy/vscode/extension.js` 的稳定通知与操作分支规则；原旧版本跨工作区会话恢复补丁因官方后端重构已移除。
 - 备份位于 IDE 安装目录之外，并与安装路径、IDE 版本/commit、补丁版本、文件集和哈希绑定。
+
+## 2.7.0 与 agy 1.5.9（T35）
+
+- 官方 macOS 2.7.0 DMG 的产品身份和 Google Developer ID 严格签名已验证。前四个 bundle 仅 source map commit 变化，NLS 原文保持；新版 agy 扩展为 1.11.0，启动/恢复/只读更新提示锚点和原生文案按真实源码重绑定。
+- `MANAGED_IDE_RELEASES` 明确列出已支持的外壳 version/commit，平台仍限 macOS arm64、Windows x64。2.7.0 不复制 2.6.0 后端 profile 或旧 title 备份；新代从固定官方产品清单、产品摘要和原生签名动态准入。运行时仍只接受安装时内嵌 tuple，同路径升级使用不同版本绑定目录。
+- agy 1.5.9 的 macOS 归档和 Windows EXE 分别匹配官方清单摘要；严格提取的 HTTP 前端均为 12,328,812 bytes，SHA-256 `c3338e24f16fff5c72e3d46dc29389fd6b6bab2f839d5b254626e8bbd87627a1`。macOS Google 签名已验；Windows 原生验签、运行与 UI 尚未执行。
+- 标题模板增加缩写保持要求，新增精确等长变体保留该语义；旧模板与历史恢复继续支持。真实原件上的 4 段转换和逐字节恢复通过。
+- 本机已用冻结候选完成真实 2.7.0 + 1.5.9 的安装、检查和幂等；14 项 current/original、严格签名、product 非 checksums 字段及 203 项旧保护对象通过，旧 2.6.0 完整 app 留存。首次官方入口暴露的 quarantine 复制中间值已修复，精确属性保留与外部第三值拒绝回归通过；保留完整实际属性的临时 app 安装/幂等/恢复及标准原生 10 项测试通过。
+- 当前真实运行 1.5.9 的进程路径、IDE 祖先链、运行件摘要、owned loopback 原文及选中缓存已核对；初版和最终补词刷新后均记录 redirect/served_200 各 2 次，无拒绝或超时。最终实装为 1,018 条 / rules `28ea825fe8d931b21af3e6b8cf61c4d8a3dd614cb9eee17121bd30f1bef9c252` / cache `2fb6dddb9d83ff0ef3d789baa112155f80192f62aa6380b5a7bb7be7635931e5`。刷新复用同一原件、运行件和标题状态，旧代、两版先前授权 tuple 及原始备份保留。
+- 用户完成第一轮钥匙串验证后，壳菜单、通用、账户、模型/用量、MCP/权限与 HTTP 插件页初验可用；随后集中补词已实装，重签后第二次 Safe Storage 系统验证仍待用户完成，最终补词的完整交互复验尚未收口。源码、前端、临时 app、真实安装和 UI 证据分别见 T35 及其独立审查，不从前端同源或 HTTP 200 推导全部 API/界面兼容。
 
 ## 2.6.0 实机发现与覆盖边界
 
