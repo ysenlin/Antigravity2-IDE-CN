@@ -1,5 +1,81 @@
 [
   [
+    "var l=c===J.CortexStepStatus.WAITING,m=E.createElement(q4,{prefix:l?\"Asking\":\n\"Asked\",content:`${a.length} question${a.length===1?\"\":\"s\"}`}),n=E.createElement",
+    "var l=c===J.CortexStepStatus.WAITING,m=E.createElement(q4,{prefix:l?\"正在提出\":\n\"已提出\",content:`${a.length} 个问题`}),n=E.createElement"
+  ],
+  [
+    "E.createElement(tx,{name:\"live_help\",size:14,className:\"shrink-0 opacity-70\"}),E.createElement(\"span\",null,a.length,\" question\",a.length===1?\"\":\"s\"))",
+    "E.createElement(tx,{name:\"live_help\",size:14,className:\"shrink-0 opacity-70\"}),E.createElement(\"span\",null,a.length,\" 个问题\"))"
+  ],
+  [
+    "E.createElement(oW,{checked:l.includes(\"scheduled\"),onCheckedChange:()=>{m(\"scheduled\")}},E.createElement(\"span\",{\"data-testid\":\"filter-option-scheduled\"},\"Automations\"))",
+    "E.createElement(oW,{checked:l.includes(\"scheduled\"),onCheckedChange:()=>{m(\"scheduled\")}},E.createElement(\"span\",{\"data-testid\":\"filter-option-scheduled\"},\"自动化任务\"))"
+  ],
+  [
+    "V=c?{id:\"pin\",label:`${C?\"Unpin\":\n\"Pin\"}${K?\" This Conversation\":\"\"}`,icon:B5(C?\"keep_off\":\"keep\"),testId:\"conversation-pin-menu-item\",accelerator:B?M:void 0,onClick:c}",
+    "V=c?{id:\"pin\",label:`${C?\"取消固定\":\n\"固定\"}${K?\"此会话\":\"\"}`,icon:B5(C?\"keep_off\":\"keep\"),testId:\"conversation-pin-menu-item\",accelerator:B?M:void 0,onClick:c}"
+  ],
+  [
+    "placeholder:I?\"Search or enter a URL\":\"Search tabs, files and more\",\"aria-label\":\"Search for content to open\",\"data-testid\":\"new-tab-search-input\"",
+    "placeholder:I?\"搜索或输入网址\":\"搜索标签页、文件等\",\"aria-label\":\"搜索要打开的内容\",\"data-testid\":\"new-tab-search-input\""
+  ],
+  [
+    "dataTestId:\"new-tab-search-clear\",\"aria-label\":\"Clear search\",onClick:()=>{h(\"\");l(0)",
+    "dataTestId:\"new-tab-search-clear\",\"aria-label\":\"清除搜索\",onClick:()=>{h(\"\");l(0)"
+  ],
+  [
+    "className:\"text-muted-foreground px-3\"},\"No results\"):E.createElement(\"div\",{className:\"flex flex-col gap-px\",role:\"listbox\",\"aria-label\":\"Search results\"},U.map",
+    "className:\"text-muted-foreground px-3\"},\"无搜索结果\"):E.createElement(\"div\",{className:\"flex flex-col gap-px\",role:\"listbox\",\"aria-label\":\"搜索结果\"},U.map"
+  ],
+  [
+    "{type:\"sideQuestionView\",id:\"side-question\",title:\"Side Question\",icon:E.createElement(tx,{name:\"chat_add_on\",size:16}),",
+    "{type:\"sideQuestionView\",id:\"side-question\",title:\"Side Question\",displayTitle:\"分支提问\",icon:E.createElement(tx,{name:\"chat_add_on\",size:16}),"
+  ],
+  [
+    "d.filter(ja=>!ja.disabledReason?.(f)&&ja.title.toLowerCase().includes(da)).forEach(ja=>{W.push({key:`action__${ja.id}`,group:\"Actions\",label:ja.title,icon:ja.icon,onSelect:()=>{ja.onSelect(f)}})});",
+    "d.filter(ja=>!ja.disabledReason?.(f)&&(ja.title.toLowerCase().includes(da)||ja.displayTitle?.includes(da))).forEach(ja=>{W.push({key:`action__${ja.id}`,group:\"Actions\",displayGroup:\"操作\",label:ja.title,displayLabel:ja.displayTitle,icon:ja.icon,onSelect:()=>{ja.onSelect(f)}})});"
+  ],
+  [
+    "fa=ja=>ha.get(ja.id)??KZb(ja.content,S)??P[ja.id]??z6[ja.content.type].getTabTitle(ja.content,w);",
+    "fa=(ja,original)=>{const entry=z6[ja.content.type];return ha.get(ja.id)??KZb(ja.content,S)??P[ja.id]??(original?entry.getOriginalTabTitle?.(ja.content):void 0)??entry.getTabTitle(ja.content,w)};"
+  ],
+  [
+    "var aa=O.filter(ja=>!mq(ja.content,y)&&fa(ja).toLowerCase().includes(da)).slice(0,5);aa.forEach",
+    "var aa=O.filter(ja=>!mq(ja.content,y)&&(fa(ja).toLowerCase().includes(da)||ja.content.type===\"sideQuestionView\"&&fa(ja,!0).toLowerCase().includes(da))).slice(0,5);aa.forEach"
+  ],
+  [
+    "b=f.selectLiveTitle?.(b,d,c)??f.getTabTitle(d);return{type:\"conversation\",conversationId:a,title:b}",
+    "b=f.selectLiveTitle?.(b,d,c)??f.getOriginalTabTitle?.(d)??f.getTabTitle(d);return{type:\"conversation\",conversationId:a,title:b}"
+  ],
+  [
+    "(V===0||U[V-1].group!==T.group)&&E.createElement(\"div\",{\"data-testid\":`new-tab-group-${T.group}`,\nclassName:\"px-3 pt-2 pb-1 text-sm text-muted-foreground select-none\"},T.group)",
+    "(V===0||U[V-1].group!==T.group||U[V-1].displayGroup!==T.displayGroup)&&E.createElement(\"div\",{\"data-testid\":`new-tab-group-${T.group}`,\nclassName:\"px-3 pt-2 pb-1 text-sm text-muted-foreground select-none\"},T.displayGroup??T.group)"
+  ],
+  [
+    "\"aria-label\":m?.accessibilityLabel?`${m.accessibilityLabel} header`:\n\"Header\"},E.createElement(\"div\",{className:l===\"reviewChanges\"?",
+    "\"aria-label\":l===\"sideQuestionView\"?`${m.accessibilityLabel}标题栏`:m?.accessibilityLabel?`${m.accessibilityLabel} header`:\n\"Header\"},E.createElement(\"div\",{className:l===\"reviewChanges\"?"
+  ],
+  [
+    "className:T.detail?\"shrink-0 max-w-[60%] truncate\":\"truncate\"},T.label),T.detail&&E.createElement(JJ,{path:T.detail",
+    "className:T.detail?\"shrink-0 max-w-[60%] truncate\":\"truncate\"},T.displayLabel??T.label),T.detail&&E.createElement(JJ,{path:T.detail"
+  ],
+  [
+    "E.createElement(\"span\",null,T.title)),V&&E.createElement(fJ,{id:W},V))}),w&&E.createElement(kW,null",
+    "E.createElement(\"span\",null,T.displayTitle??T.title)),V&&E.createElement(fJ,{id:W},V))}),w&&E.createElement(kW,null"
+  ],
+  [
+    "b=(a=rl(k=>fE(k,f,d))??\"\")?`Side Question: ${a}`:\"Side Question\";var g=(0,E.useCallback)",
+    "b=(a=rl(k=>fE(k,f,d))??\"\")?`分支提问：${a}`:\"分支提问\";var g=(0,E.useCallback)"
+  ],
+  [
+    "\"side-question-tab-header-prefix\",className:\"shrink-0 whitespace-pre leading-5\"},a||h.isEditing?\"Side Question: \":\"Side Question\"),(a||h.isEditing)",
+    "\"side-question-tab-header-prefix\",className:\"shrink-0 whitespace-pre leading-5\"},a||h.isEditing?\"分支提问：\":\"分支提问\"),(a||h.isEditing)"
+  ],
+  [
+    "\"aria-label\":h.isEditing?void 0:`Edit side question title: ${a}`,className:\"inline-flex items-center flex-1 min-w-0\"",
+    "\"aria-label\":h.isEditing?void 0:`编辑分支提问标题：${a}`,className:\"inline-flex items-center flex-1 min-w-0\""
+  ],
+  [
     ";else c=void 0;return{remainingFraction:b,\nrefreshText:a.description||\"\",subtext:c,disabled:a.disabled??!1}}function Tqa(a,",
     ";else c=void 0;return{remainingFraction:b,\nrefreshText:_agZhHubUsageLabel(a.description)||\"\",subtext:c,disabled:a.disabled??!1}}function Tqa(a,"
   ],

@@ -321,7 +321,7 @@
   ],
   [
     "\"side-question-tab-delete-tooltip\",place:\"bottom-end\"},\"Delete Side Question\"),\nu)},accessibilityLabel:\"Side Question\",getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"Side Question\":\"New Side Question\",selectLiveTitle:(a,b,c)=>",
-    "\"side-question-tab-delete-tooltip\",place:\"bottom-end\"},\"删除分支提问\"),\nu)},accessibilityLabel:\"Side Question\",getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"Side Question\":\"新建分支提问\",selectLiveTitle:(a,b,c)=>"
+    "\"side-question-tab-delete-tooltip\",place:\"bottom-end\"},\"删除分支提问\"),\nu)},accessibilityLabel:\"分支提问\",getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"分支提问\":\"新建分支提问\",getOriginalTabTitle:a=>a.type===\"sideQuestionView\"&&a.sideQuestionView.cascadeId?\"Side Question\":void 0,selectLiveTitle:(a,b,c)=>"
   ],
   [
     "disabledReason:({paneConversationHasSteps:a})=>a?void 0:\"Send a message in the main conversation first to start a side question\",\nonSelect:({logEvent:a,openSidePanelTab:b,panelScope:c})=>",

@@ -27,6 +27,12 @@ test('1.5.14 source identity selects only the bound rules and preserves the prio
     const revisions = FRONTEND_PROFILES.filter(entry => entry.rulesModule === rulesModule);
     assert.equal(revisions[0], profile);
     assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
+        && entry.rulesSha256 === '8f16ef7db90d7d0fa968e97e86ac202600fe6cf44e391f653e19a4be4b1a3250'
+        && entry.cacheSha256 === 'e6cace0d83546764f8e79a491950849d190f8f66462802e09c8e369244a1d059'));
+    assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
+        && entry.rulesSha256 === '08c7f94c793d2cc4a0d1e8c4c557b7e31f27f0856796c2e578ad4fea38a4ba02'
+        && entry.cacheSha256 === 'f10c153fcee92f895f4d54ebf6a67b1df2cbaef09254dead34d87e96ef3bbc26'));
+    assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
         && entry.rulesSha256 === 'a34391b08b13bc0c78744e20b0108344708a50d98e8e6c83ac3fc9d730269786'
         && entry.cacheSha256 === 'db5a44896c2f0aabcc71ed26a6e21ff28404bbf9c4fe7c9c590f9524ac647144'));
     assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
@@ -603,4 +609,187 @@ test('FastPick translates rendered search scopes and keeps all four query routes
     assert.equal(actions.at(-1), 'last_user_prompt');
     sortFilter.children[1].children[1].children[1].props.onCheckedChange();
     assert.equal(actions.at(-1), 'unread');
+});
+
+test('reported question cards, sidebar controls, and auxiliary tab search render localized fixed labels', async t => {
+    const sample = process.env.ANTIGRAVITY_HUB_1514_SAMPLE;
+    if (!sample) return t.skip('explicit clean agy 1.5.14 HTTP frontend required');
+    const localized = compileHubSource(fs.readFileSync(sample), rules, sourceSha256).toString('utf8');
+    const value = argument => argument;
+    const no = () => false;
+    const empty = () => [];
+    const actions = [];
+    const markdown = 'markdown';
+    let query = '', browser = false, pinned = false, project = false, sideTitle = '', hasSteps = true;
+    const sideScope = { kind: 'cascadeId', cascadeId: 'raw-main' };
+    const sideEffect = (...args) => actions.push(args);
+
+    function nodes(tree) {
+        if (Array.isArray(tree)) return tree.flatMap(nodes);
+        return tree && typeof tree === 'object' ? [tree, ...nodes(tree.children)] : [];
+    }
+    const byId = (tree, id) => nodes(tree).find(node => node.props?.['data-testid'] === id);
+    const strings = tree => Array.isArray(tree) ? tree.flatMap(strings).join('')
+        : tree && typeof tree === 'object' ? strings(tree.children)
+            : typeof tree === 'string' || typeof tree === 'number' ? String(tree) : '';
+    const renderQuestion = 'const renderQuestion = ({' + fragment(localized, 'askQuestion:{isRendered:n1()', '};class U7c') + '}).askQuestion.renderer;';
+    const actionResults = 'function actionResults(d,f,query){var W=[],da=query.toLowerCase();'
+        + fragment(localized, 'd.filter(ja=>!ja.disabledReason?.(f)', 'var aa=O.filter') + 'return W}';
+    const openTabResults = 'function openTabResults(O,query,ha){var W=[],P={},S,w,y,da=query.toLowerCase();var '
+        + fragment(localized, 'fa=(ja,original)=>', ';d.filter') + ';'
+        + fragment(localized, 'var aa=O.filter(ja=>!mq(', 'var ba=!1') + 'return W}';
+    const sideQuestionRegistry = 'const z6={sideQuestionView:{'
+        + fragment(localized, 'accessibilityLabel:"分支提问",getTabTitle:', ',backgroundTaskView:{Content:')
+        + ',customView:{accessibilityLabel:"Provider",getTabTitle:()=>"Side Question",getTabIcon:()=>"tab"}};';
+    let providerGroup = false;
+    const js = [
+        fragment(localized, 'var P5c=({entry:a})', 'var S5c='), renderQuestion,
+        fragment(localized, 'function Yqd({groupBy:a', 'function Zqd('),
+        fragment(localized, 'const B5=a=>', 'function T8c('),
+        fragment(localized, 'function U8c(a,{onRenameClick:', 'const V8c='),
+        fragment(localized, 'var Wud=[', ';const Yud=') + ';', actionResults, openTabResults, sideQuestionRegistry,
+        'function hvd({cards,cardDeps,trimmedQuery}){return {results:[...actionResults(cards,cardDeps,trimmedQuery),...customGroups()]}}',
+        fragment(localized, 'function lvd({panelScope:a})', 'const mvd='),
+        fragment(localized, 'function nvd(a,b,c)', 'function ovd('),
+        fragment(localized, 'const rvd={all:', 'function tvd('),
+        fragment(localized, 'const Rud=({panelScope:', 'var Tud='),
+        fragment(localized, 'var aud=({panelScope:', 'function bud('),
+        '({ renderQuestion, P5c, Yqd, U8c, C5, lvd, aud, z6, Rud, svd, nvd, openTabResults })',
+    ];
+    const api = vm.runInNewContext(js.join('\n'), {
+        E: {
+            createElement: (tag, props, ...children) => ({ tag, props, children }),
+            useMemo: fn => fn(), useCallback: value, useRef: current => ({ current }), useEffect() {},
+            useState: initial => [initial === '' ? query : initial, value], useContext: () => true, Fragment: 'fragment',
+        },
+        J: { CortexStepStatus: { WAITING: 'waiting', DONE: 'done', ERROR: 'error' } }, n1: no,
+        xK: () => ({ renderers: { markdown } }), q4: 'summary', n4: 'tool card', tx: 'icon',
+        Tj: () => ({ get: key => key === 'customSidePanels' ? new Map([
+            ['provider', { plusMenuEntry: { label: 'Side Question', icon: 'tab', serializedInputs: '{"raw":true}' } }],
+        ]) : undefined }),
+        cnc: () => [false, value], G0: () => project, W0: () => true, Wqd: () => ({ isAvailable: false }), Xqd: () => ({}), Uxc: empty,
+        Tqd: {}, Uqd: {}, kW: 'menu', lW: 'trigger', hJ: 'button', mW: 'content', uW: 'submenu', vW: 'submenu item',
+        Vqd: 'indicator', pW: 'radio group', qW: 'radio', rW: 'separator', oW: 'toggle', Rqd: 'settings',
+        nW: 'menu item', dgb: value, $mc: 'scope', R8c: empty, F8c: empty, Q8c: empty, H8c: no, P8c: no, C8c: () => true,
+        pS: () => pinned, YAb: () => 'raw-workspace', Zmc: () => [[]], anc: () => sideEffect, RX: () => ({ capitalized: 'Workspace' }),
+        jQ: value, Pj: { 'conversationView.pinConversation': 'official-pin', 'conversationView.unpinConversation': 'official-unpin' },
+        J8c: () => ({}), qS: no, Vz: 'terminal', ZR: no, mQ: no, CU: () => sideEffect, qL: () => ({ logEvent: sideEffect }),
+        hM() {}, oT: no, nkd: no, oq: () => true,
+        Old: () => ({ allSections: [], visibleSections: [] }), kvd: value, TJ: no, sl: () => Number(hasSteps), oea: {},
+        N_: () => ({ isBrowserPaneAvailable: browser }), t5c: () => ({ extensionViews: [], mcpAppTools: [] }),
+        customGroups: () => providerGroup ? [{ key: 'provider-group', group: 'Actions', label: 'Provider result' }] : [],
+        jj: (...values) => values.join(' '), $X: 'icon button', I3: 'key handler', Qld: 'sections', OJ: 'scroll area', fJ: 'tooltip',
+        I1: () => sideEffect, Vtd: () => ({ forkCascadeId: 'raw-child', ownerCascadeId: 'raw-main' }),
+        rl: fn => fn({}), fE: () => sideTitle, QX: editValue => ({ editValue }), OX: 'title editor',
+        gE: no, mq: no, KZb: () => undefined, gvd: value, iX: no, Rp: no, Slc: () => undefined, MI: 'context menu',
+        ql: no, sL: no, zya: no, pl: no, Wj: no, tMc: no, ML: no, Nq: no, Hud: 'header title',
+    });
+
+    await t.test('question count keeps waiting, replayed and completed data', () => {
+        const questions = Array.from({ length: 3 }, (_, index) => ({
+            question: 'Case ' + (index + 1),
+            options: [{ id: 'raw-option', text: 'Raw choice' }], selectedOptionIds: [], writeInResponse: '',
+        }));
+        for (const count of [1, 3]) {
+            const step = { questions: questions.slice(0, count) };
+            const actual = status => api.renderQuestion({ step, status, completedInteractions: [] });
+            assert.equal(actual('waiting').props.title.props.prefix, '正在提出');
+            assert.equal(actual('waiting').props.title.props.content, `${count} 个问题`);
+            assert.equal(actual('waiting').props.supplementaryView, null);
+            assert.equal(actual('error').props.title.props.content, `${count} 个问题`);
+            assert.equal(actual('error').props.title.props.prefix, '已提出');
+            const done = actual('done');
+            assert.equal(strings(done.children[0]), `${count} 个问题`);
+            assert.equal(done.children[1].children[0][0].props.entry, questions[0]);
+        }
+        assert.equal(api.renderQuestion({ step: { questions: [] }, status: 'waiting', completedInteractions: [] }), null);
+    });
+
+    await t.test('side filter and pin selections use their original IDs and callbacks', () => {
+        const displayed = api.Yqd({ groupBy: 'none', filterBy: ['scheduled'], toggleFilter: sideEffect, customFilters: [] });
+        const automation = byId(displayed, 'filter-option-scheduled');
+        assert.equal(strings(automation), '自动化任务');
+        const toggle = nodes(displayed).find(node => node.children.includes(automation));
+        assert.equal(toggle.props.checked, true);
+        toggle.props.onCheckedChange();
+        assert.deepEqual(actions.at(-1), ['scheduled']);
+        for (const state of [false, true]) {
+            pinned = state;
+            for (const hasProject of [false, true]) {
+                project = hasProject;
+                const items = api.U8c('raw-conversation', { onPinClick: sideEffect, onDeleteClick: no });
+                const item = items.find(entry => entry.id === 'pin');
+                const menuRow = byId(api.C5({ items }), 'conversation-pin-menu-item');
+                assert.equal(strings(menuRow), (state ? '取消固定' : '固定') + (hasProject ? '此会话' : '')
+                    + (state ? 'official-unpin' : 'official-pin'));
+                assert.equal(item.icon.props.name, state ? 'keep_off' : 'keep');
+                assert.equal(menuRow.props.onClick, sideEffect);
+            }
+        }
+    });
+
+    await t.test('new-tab card, query and header separate official labels from provider and user titles', () => {
+        const screen = () => api.lvd({ panelScope: sideScope });
+        assert.equal(byId(screen(), 'new-tab-search-input').props.placeholder, '搜索标签页、文件等');
+        const card = byId(screen(), 'new-tab-card-side-question');
+        assert.equal(strings(card), '分支提问');
+        assert.equal(strings(byId(screen(), 'new-tab-card-custom-provider')), 'Side Question');
+        card.props.onClick();
+        assert.equal(actions.at(-2)[0], 'aux_new_tab_side_question_click');
+        assert.equal(actions.at(-1)[0].type, 'sideQuestionView');
+        assert.equal(actions.at(-1)[2].panelScope, sideScope);
+        for (const term of ['side question', '分支提问']) {
+            query = term;
+            const tree = screen();
+            const input = byId(tree, 'new-tab-search-input');
+            assert.equal(input.props.value, term);
+            assert.equal(input.props['aria-label'], '搜索要打开的内容');
+            const result = byId(tree, 'new-tab-result-action__side-question');
+            assert.equal(strings(result), '分支提问');
+            const provider = byId(tree, 'new-tab-result-action__custom-provider');
+            assert.equal(provider ? strings(provider) : undefined, term === 'side question' ? 'Side Question' : undefined);
+        }
+        browser = true;
+        assert.equal(byId(screen(), 'new-tab-search-input').props.placeholder, '搜索或输入网址');
+        hasSteps = false;
+        assert.equal(byId(screen(), 'new-tab-result-action__side-question'), undefined);
+        query = '';
+        assert.equal(byId(screen(), 'new-tab-card-side-question').props['aria-disabled'], 'true');
+        sideTitle = 'Side Question';
+        const header = api.aud({ panelScope: sideScope, tabId: 'raw-tab' });
+        assert.equal(header.props.title, '分支提问：Side Question');
+        assert.equal(strings(byId(header, 'side-question-tab-header-prefix')), '分支提问：');
+        assert.equal(byId(header, 'side-question-tab-header-name').children[0].props.editValue, sideTitle);
+    });
+
+    await t.test('auxiliary tabs use localized fallbacks while queries, drag payloads and section IDs remain compatible', () => {
+        const content = { type: 'sideQuestionView', sideQuestionView: { cascadeId: 'raw-child' } };
+        const sideTab = { id: 'raw-tab', content };
+        const providerTab = { id: 'provider-tab', content: { type: 'customView' } };
+        assert.equal(api.z6.sideQuestionView.accessibilityLabel, '分支提问');
+        assert.equal(api.z6.sideQuestionView.getTabTitle({ type: 'sideQuestionView', sideQuestionView: {} }), '新建分支提问');
+        assert.equal(api.Rud({ panelScope: sideScope, content }).props['aria-label'], '分支提问标题栏');
+        assert.equal(api.Rud({ panelScope: sideScope, content: providerTab.content }).props['aria-label'], 'Provider header');
+        sideTitle = undefined;
+        const stripTitle = () => nodes(api.svd({ tab: sideTab, panelScope: sideScope })).find(node => node.props?.['data-tab-id'] === sideTab.id).props.title;
+        assert.equal(stripTitle(), '分支提问');
+        const rawPayload = api.nvd(sideTab, {}, sideScope);
+        assert.equal(rawPayload.conversationId, 'raw-child');
+        assert.equal(rawPayload.title, 'Side Question');
+        const tabs = [sideTab, providerTab];
+        const search = (term, titles = new Map()) => Array.from(api.openTabResults(tabs, term, titles), row => [row.key, row.label]);
+        assert.deepEqual(search('side question'), [['tab__raw-tab', '分支提问'], ['tab__provider-tab', 'Side Question']]);
+        assert.deepEqual(search('分支提问'), [['tab__raw-tab', '分支提问']]);
+        const rawTitles = new Map([[sideTab.id, 'Custom user title']]);
+        assert.deepEqual(search('分支提问', rawTitles), []);
+        assert.deepEqual(search('custom user title', rawTitles), [['tab__raw-tab', 'Custom user title']]);
+        sideTitle = 'Side Question';
+        assert.equal(stripTitle(), sideTitle);
+        assert.equal(api.nvd(sideTab, {}, sideScope).title, sideTitle);
+        hasSteps = true;
+        query = '分支提问';
+        providerGroup = true;
+        const sections = nodes(api.lvd({ panelScope: sideScope })).filter(node => node.props?.['data-testid'] === 'new-tab-group-Actions');
+        assert.deepEqual(sections.map(strings), ['操作', 'Actions']);
+    });
 });
