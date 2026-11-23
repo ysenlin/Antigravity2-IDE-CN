@@ -1,10 +1,13 @@
 # 当前架构事实
 
-> 更新日期：2026-11-15。本文记录当前仓库与已观察的运行架构。
+> 更新日期：2026-11-22。本文记录当前仓库与已观察的运行架构。
 
 ## 交付形态
 
-- 当前脚本面向 Antigravity IDE `2.7.0`，内部 commit `71bedb45923debaf49871bdcb7c7d3a47918e247`，补丁标记 `2.7.0.1`。本机升级验收见 [T35](../tasks/2026-11-15/task_20261115_T35_upgrade-270.md)；下方 2.6.0 记录保留其历史证据边界。
+- 当前适配目标为 Antigravity IDE `2.8.0`，内部 commit `8dc5315afe097a21a6cb38dda76edc0835dfabfa`，补丁标记 `2.8.0.1`。两端隔离安装、真实 GUI 与恢复记录见 [T41](../tasks/2026-11-22/task_20261122_T41_upgrade-280.md)。
+- 日常 Mac 首次升级 2.8.0 时使用 agy 1.5.14，14 项现用文件和新备份、重复安装及首次中文前端交付均通过；旧版应用和补丁状态单独归档。见 [T42 实机验收](../tasks/2026-11-22/task_20261122_T42_mac280-live.md)。
+- 1.5.14 的插件市场补词后共有 1,212 条规则。登录后模型菜单、新建会话、输入框和项目设置以及搜索、工具卡的注入和 DOM 结果见 [T43 验收](../tasks/2026-11-22/task_20261122_T43_logged-in-ui.md)。提问卡片、会话菜单及新标签页的补词见 [T44](../tasks/2026-11-23/task_20261123_T44_screenshot-followup.md)。
+- 当前 Mac 日常安装运行 1.5.15。此版本在 macOS arm64 和 Windows x64 使用相同的 HTTP 前端原文，按独立哈希选择 1,268 条规则。两个版本的插件市场、安装与回退证据见 [T46](../tasks/2026-11-23/task_20261123_T46_plugins-agy1515.md)。
 - 2.5.2 起只交付脚本补丁。Windows/macOS 入口调用 IDE 自带运行时执行 `patch_cli.js`，核心事务在 `patch_core.js`；历史 VSIX/Python 路径只存在于历史记录。
 - 对外交付仓库源码，tag 发布使用平台自动提供的源码归档；不再维护自定义运行时 ZIP 构建入口。
 
@@ -17,7 +20,7 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 的 `agy_hub_web_151`、1.5.2 的 `agy_hub_web_152` 和 1.5.9 的 `agy_hub_web_159` HTTP 前端模块；1.5.9 官方 Windows/macOS 原文已核对逐字节相同。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
+- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 的 `agy_hub_web_151`、1.5.2 的 `agy_hub_web_152`、1.5.9 的 `agy_hub_web_159`、1.5.14 的 `agy_hub_web_1514` 和 1.5.15 的 `agy_hub_web_1515` HTTP 前端模块；1.5.9、1.5.14、1.5.15 各自的官方 Windows/macOS 原文已核对逐字节相同。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。

@@ -38,6 +38,7 @@
             "Save Comment": "保存评论",
             "Cancel Edit": "取消编辑",
             "Comment for Antigravity": "为 Antigravity 添加评论",
+            "Find in Conversation": "在会话中查找",
             "Accept Completion": "接受补全",
             "Escape Completion": "退出补全",
             "Generate Commit Message": "生成提交消息",
@@ -56,7 +57,8 @@
             "Base URL for CLI downloads (used for testing and internal overrides).": "CLI 下载的基础 URL（用于测试和内部覆盖）。",
             "Additional command line arguments passed to the language server.": "传递给语言服务器的附加命令行参数。",
             "The release channel for this extension build": "此扩展版本的发布渠道",
-            "Explicit URL for the Antigravity backend language server (e.g. http://127.0.0.1:4242). Overrides automatic port allocation.": "Antigravity 后端语言服务器的显式 URL（例如 http://127.0.0.1:4242）。将覆盖自动端口分配。"
+            "Explicit URL for the Antigravity backend language server (e.g. http://127.0.0.1:4242). Overrides automatic port allocation.": "Antigravity 后端语言服务器的显式 URL（例如 http://127.0.0.1:4242）。将覆盖自动端口分配。",
+            "Path to a PEM-encoded CA certificate file (for example, a corporate TLS inspection root CA) trusted by the Antigravity extension and language server alongside system root certificates.": "PEM 编码的 CA 证书文件路径（例如企业 TLS 检查使用的根 CA）。Antigravity 扩展和语言服务器会同时信任此证书和系统根证书。"
         }
     }
 }

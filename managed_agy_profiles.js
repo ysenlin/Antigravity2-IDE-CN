@@ -3,6 +3,7 @@
 const MANAGED_IDE_RELEASES = Object.freeze([
     Object.freeze({ ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', legacyTitlePatchVersion: '2.6.0.1' }),
     Object.freeze({ ideVersion: '2.7.0', commit: '71bedb45923debaf49871bdcb7c7d3a47918e247' }),
+    Object.freeze({ ideVersion: '2.8.0', commit: '8dc5315afe097a21a6cb38dda76edc0835dfabfa' }),
 ]);
 
 // Frontend authorization is independent of the backend version.
@@ -37,6 +38,24 @@ const FRONTEND_PROFILES = Object.freeze([
         rulesSha256: 'c741625886dcabf2bdd6acb9362259c39743782f69d9c4606d74c5efdf22f952', cacheSha256: 'f0a0cf32daecb79673ee93153a013fefc46cec6ca4eb677147b1296d9a1efe07' }),
     Object.freeze({ sourceSha256: 'c3338e24f16fff5c72e3d46dc29389fd6b6bab2f839d5b254626e8bbd87627a1', rulesModule: 'agy_hub_web_159',
         rulesSha256: '80884263f85b6edda349fe5d5b494d2bd7db6bf22ea338fec768abb58c532d07', cacheSha256: 'e8b3f935203575d6f9a0ab6e49961c1915540f1f23971a0e784443de0c4aedca' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: '3d4d3c5d4ab59c8c1bf119900f268658421d8118b5914de970d13baba252038b', cacheSha256: '0f0faad66c40fa593eb9f9a79f2d1fa54a3d7443b7dfe5f5cfd7172c1b8d33bb' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: '839663e76e3d392cbf60f65fdd86c9c063b64a0c05b3c96ee9f543cce9cd4905', cacheSha256: 'ed5cd1d95d5c9ecae47da267c3e84a08f3580c41ec60cf8ec75bcfdbfe43d7d9' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: '439005d6ef78047149cea9bf58a3876bf58b65f36c1a9be09dbbd5dd915ac3eb', cacheSha256: '1f43f957c63a1b4088f573bba769cd05396a6a8f480d40ae3735de14128bd2af' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: '8f16ef7db90d7d0fa968e97e86ac202600fe6cf44e391f653e19a4be4b1a3250', cacheSha256: 'e6cace0d83546764f8e79a491950849d190f8f66462802e09c8e369244a1d059' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: '08c7f94c793d2cc4a0d1e8c4c557b7e31f27f0856796c2e578ad4fea38a4ba02', cacheSha256: 'f10c153fcee92f895f4d54ebf6a67b1df2cbaef09254dead34d87e96ef3bbc26' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: '207fcc14340d1abe4a68ba3163115918c6abdcc13e68a31f58122b0a1c079936', cacheSha256: '442970fe2b8c1a3ca98048b5bde0b5ef8a8ba79cb3061332ba3c895d0ea1ae10' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: 'e4ae3ef99c6f22976b6bbf272c61a4074bb508e7f85205c8764f251b983f066c', cacheSha256: '791a406d49519e4ab88d0a37ca622623fe489ef82ad905a5932d099643127799' }),
+    Object.freeze({ sourceSha256: '80bae21f2cf90c2a2fdad3aa6272b93437eea12f9e830fa80c96b4f830f4af61', rulesModule: 'agy_hub_web_1514',
+        rulesSha256: 'a34391b08b13bc0c78744e20b0108344708a50d98e8e6c83ac3fc9d730269786', cacheSha256: 'db5a44896c2f0aabcc71ed26a6e21ff28404bbf9c4fe7c9c590f9524ac647144' }),
+    Object.freeze({ sourceSha256: 'f039eca519f153aeac9a0f1d10abc7afd8ff4b8009ef78d684669a3c7955f54d', rulesModule: 'agy_hub_web_1515',
+        rulesSha256: '356c98e447887299125e6f1fdbd8499090997613d3c31a87271e0efc57bd69c3', cacheSha256: '889e9d0927b7c7f78cfbdf57e9e55fbe86e44b966cd8073306841a73329e021c' }),
 ]);
 
 // Source-maintained fixed backend pins. New Windows releases are admitted by the CLI.
