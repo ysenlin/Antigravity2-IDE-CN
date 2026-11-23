@@ -200,6 +200,10 @@
     "\"text-sm text-red-500 break-words mt-1\"},\"错误：\",O)),q&&L&&!h&&E.createElement(\"div\""
   ],
   [
+    "canUninstall:h,onUninstall:k,disabled:l,busyLabel:m,uninstallLabel:n=\"Remove\",uninstallVeRef:p",
+    "canUninstall:h,onUninstall:k,disabled:l,busyLabel:m,uninstallLabel:n=\"移除\",uninstallVeRef:p"
+  ],
+  [
     "??[]);var r=(0,E.useCallback)(()=>{f&&(g?g(f):NI(f),Nm(\"Copied to clipboard\"))},[f,g]),u=d!==void 0&&c!==void 0,v=u||!!f||!!h&&!!k",
     "??[]);var r=(0,E.useCallback)(()=>{f&&(g?g(f):NI(f),Nm(\"已复制到剪贴板\"))},[f,g]),u=d!==void 0&&c!==void 0,v=u||!!f||!!h&&!!k"
   ],
@@ -209,7 +213,7 @@
   ],
   [
     "marketplace),\ncatalogs:d};break a}}c=void 0}return c},[b])}\nfunction r_c({text:a,className:b}){var c=JK(\"https://policies.google.com/privacy\"),d=a.indexOf",
-    "marketplace),\ncatalogs:d};break a}}c=void 0}return c},[b])}\nconst _agZhHubMarketLabels=new Map([[\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.\",\"连接 Google Workspace 中的文档、表格、幻灯片、云端硬盘和日历等服务。\"],[\"Build with Google\",\"使用 Google 平台开发\"],[\"Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.\",\"使用 Android、Chrome、Gemini 和 Google Cloud 等 Google 开发者平台构建应用。\"],[\"Design, Creative & Media\",\"设计、创意与媒体\"],[\"Design, creative, and media tools.\",\"设计、创意和媒体工具。\"],[\"Productivity & Project Management\",\"效率与项目管理\"],[\"Plan work, track issues, sign documents, and manage your notes and files.\",\"规划工作、跟踪问题、签署文档，并管理笔记和文件。\"],[\"Cloud Hosting & Deployment\",\"云托管与部署\"],[\"Deploy and host your apps, sites, and their backends.\",\"部署并托管应用、网站及其后端服务。\"],[\"Developer Tools\",\"开发者工具\"],[\"APIs, services, and tools to build, test, secure, and run your apps.\",\"用于构建、测试、保护和运行应用的 API、服务和工具。\"],[\"Business\",\"业务\"],[\"Payments, CRM, accounting, data, identity, customer support, marketing, and workflow automation.\",\"支付、CRM、会计、数据、身份管理、客户支持、营销和工作流自动化。\"]]);function _agZhHubMarketLabel(a){return _agZhHubMarketLabels.get(a)??a}function r_c({text:a,className:b}){const p=\"Google does not control the availability or functionality of third party developer tools. Your data from third party developer tools connected to your Antigravity instance may be shared with Google. Google will protect any such data in accordance with the Google Privacy Policy, found here:\",q=\"Google 不控制第三方开发者工具的可用性或功能。您连接到 Antigravity 实例的第三方开发者工具中的数据可能会与 Google 共享。Google 将根据 Google 隐私政策保护此类数据，政策见：\";if(a===p||a===p+\" \"||a===p+\" {privacyPolicyLink}\")a=q+a.slice(p.length);var c=JK(\"https://policies.google.com/privacy\"),d=a.indexOf"
+    "marketplace),\ncatalogs:d};break a}}c=void 0}return c},[b])}\nconst _agZhHubMarketLabels=new Map([[\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.\",\"连接 Google Workspace 中的文档、表格、幻灯片、云端硬盘和日历等服务。\"],[\"Build with Google\",\"使用 Google 平台开发\"],[\"Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.\",\"使用 Android、Chrome、Gemini 和 Google Cloud 等 Google 开发者平台构建应用。\"],[\"Design, Creative & Media\",\"设计、创意与媒体\"],[\"Design, creative, and media tools.\",\"设计、创意和媒体工具。\"],[\"Productivity & Project Management\",\"效率与项目管理\"],[\"Plan work, track issues, sign documents, and manage your notes and files.\",\"规划工作、跟踪问题、签署文档，并管理笔记和文件。\"],[\"Cloud Hosting & Deployment\",\"云托管与部署\"],[\"Deploy and host your apps, sites, and their backends.\",\"部署并托管应用、网站及其后端服务。\"],[\"Developer Tools\",\"开发者工具\"],[\"APIs, services, and tools to build, test, secure, and run your apps.\",\"用于构建、测试、保护和运行应用的 API、服务和工具。\"],[\"Business\",\"业务\"],[\"Payments, CRM, accounting, data, identity, customer support, marketing, and workflow automation.\",\"支付、CRM、会计、数据、身份管理、客户支持、营销和工作流自动化。\"]]);function _agZhHubMarketLabel(label,shelf){\n  if(shelf?.id===\"more\"&&shelf.displayName===\"More Plugins\"&&shelf.description===\"Explore other marketplace customizations\"){\n    if(label===shelf.displayName)return \"更多插件\";\n    if(label===shelf.description)return \"探索插件市场中的其他自定义项\";\n  }\n  return _agZhHubMarketLabels.get(label)??label;\n}\nfunction _agZhHubMarketCategoryLabel(category){\n  return category.id===\"more\"&&category.label===\"More Plugins\"?\"更多插件\":category.label;\n}\nfunction r_c({text:a,className:b}){const p=\"Google does not control the availability or functionality of third party developer tools. Your data from third party developer tools connected to your Antigravity instance may be shared with Google. Google will protect any such data in accordance with the Google Privacy Policy, found here:\",q=\"Google 不控制第三方开发者工具的可用性或功能。您连接到 Antigravity 实例的第三方开发者工具中的数据可能会与 Google 共享。Google 将根据 Google 隐私政策保护此类数据，政策见：\";if(a===p||a===p+\" \"||a===p+\" {privacyPolicyLink}\")a=q+a.slice(p.length);var c=JK(\"https://policies.google.com/privacy\"),d=a.indexOf"
   ],
   [
     "disabledReason:S});F&&m.push({iconName:\"content_copy\",tooltip:\"Copy Path\",onClick:ca});V&&m.push({iconName:\"download\",tooltip:\"Download\"",
@@ -348,6 +352,10 @@
     "tx,{name:\"check\",size:16}),\"已安装\")}\nfunction vjd({name:a,processing"
   ],
   [
+    "tooltip:a?\"Adding...\":\"Add\",disabled:a,onClick:c,\"aria-label\":`Install ${b}`",
+    "tooltip:a?\"正在添加...\":\"添加\",disabled:a,onClick:c,\"aria-label\":`安装 ${b}`"
+  ],
+  [
     "=>{f||d()},\"aria-label\":f?`Adding ${a}`:`Add ${a}`},f?\"Adding...\":\"Add\")}\nfunction wjd({running:a,reducedMotion",
     "=>{f||d()},\"aria-label\":f?`正在添加 ${a}`:`添加 ${a}`},f?\"正在添加...\":\"添加\")}\nfunction wjd({running:a,reducedMotion"
   ],
@@ -360,20 +368,16 @@
     ".isDisabled?E.createElement(R4,{variant:\"muted\",title:\"已禁用。打开详情以完成配置或启用。\",\"aria-label\":\"已禁用。打开详情以完成配置或启用。\"},\"已禁用\"):\na.isReadyInstalled?E.createElement(ujd,{health:a.health"
   ],
   [
-    ");return b?a:void 0}\n;const Cjd={id:\"more\",displayName:\"More Plugins\",description:\"Explore other marketplace customizations\",items:[],nextPageToken:\"\",isLoadingMore:!1};\nfunction",
-    ");return b?a:void 0}\n;const Cjd={id:\"more\",displayName:\"更多插件\",description:\"探索其他插件市场自定义项\",items:[],nextPageToken:\"\",isLoadingMore:!1};\nfunction"
-  ],
-  [
     ".createElement(\"section\",{key:fb.id,\"aria-label\":fb.displayName,className:\"flex flex-col gap-3\"},\nE.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},E.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},fb.displayName),fb.description&&E.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},fb.description))",
-    ".createElement(\"section\",{key:fb.id,\"aria-label\":_agZhHubMarketLabel(fb.displayName),className:\"flex flex-col gap-3\"},E.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},\nE.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},_agZhHubMarketLabel(fb.displayName)),fb.description&&E.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},fb.id===\"google-workspace\"&&fb.displayName===\"Google Workspace\"&&fb.description===\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, Calendar, and Gmail.\"?\"连接 Google Workspace 中的文档、表格、幻灯片、云端硬盘、日历和 Gmail。\":_agZhHubMarketLabel(fb.description)))"
+    ".createElement(\"section\",{key:fb.id,\"aria-label\":_agZhHubMarketLabel(fb.displayName,fb),className:\"flex flex-col gap-3\"},E.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},\nE.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},_agZhHubMarketLabel(fb.displayName,fb)),fb.description&&E.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},fb.id===\"google-workspace\"&&fb.displayName===\"Google Workspace\"&&fb.description===\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, Calendar, and Gmail.\"?\"连接 Google Workspace 中的文档、表格、幻灯片、云端硬盘、日历和 Gmail。\":_agZhHubMarketLabel(fb.description,fb)))"
   ],
   [
     "0)).map(ua)),(Ya||bb>6)&&E.createElement(b6,{label:Ya?`See more in ${fb.displayName}`:\n`See less in ${fb.displayName}`,isLoading:fb.isLoadingMore,count:!fb.nextPageToken&&vb",
-    "0)).map(ua)),(Ya||bb>6)&&E.createElement(b6,{label:Ya?`在 ${_agZhHubMarketLabel(fb.displayName)} 中查看更多`:`在 ${_agZhHubMarketLabel(fb.displayName)} 中收起`,isLoading:fb.isLoadingMore,\ncount:!fb.nextPageToken&&vb"
+    "0)).map(ua)),(Ya||bb>6)&&E.createElement(b6,{label:Ya?`在 ${_agZhHubMarketLabel(fb.displayName,fb)} 中查看更多`:`在 ${_agZhHubMarketLabel(fb.displayName,fb)} 中收起`,isLoading:fb.isLoadingMore,\ncount:!fb.nextPageToken&&vb"
   ],
   [
-    "\"text-lg font-medium text-foreground\"},\"More Plugins\"),E.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"Explore other marketplace customizations\")),E.createElement(\"div\",{className",
-    "\"text-lg font-medium text-foreground\"},\"更多插件\"),E.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"探索其他插件市场自定义项\")),E.createElement(\"div\",{className"
+    "{\"aria-label\":\"More Plugins\",className:\"flex flex-col gap-3\"},E.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},E.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},\"More Plugins\"),E.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"Explore other marketplace customizations\")),E.createElement(\"div\",{className",
+    "{\"aria-label\":\"更多插件\",className:\"flex flex-col gap-3\"},E.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},E.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},\"更多插件\"),E.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"探索插件市场中的其他自定义项\")),E.createElement(\"div\",{className"
   ],
   [
     "Aa(fb,mb,Ja)),oa.map(ua)),n&&E.createElement(b6,{label:\"See more results\",isLoading:p,onClick:()=>\n{ta(Ja);q()}}))):E.createElement",
@@ -394,6 +398,14 @@
   [
     "\"customizations-empty-state\"},d?\"No plugins match your search.\":\"No plugins available in the marketplace.\"),!b&&!xa&&ya&&E.createElement(\"footer\"",
     "\"customizations-empty-state\"},d?\"没有匹配搜索条件的插件。\":\"插件市场中暂无可用插件。\"),!b&&!xa&&ya&&E.createElement(\"footer\""
+  ],
+  [
+    "onCheckedChange:g=>{d(f.id,g);b(g?f:null)}},f.label)))))};const Kjd",
+    "onCheckedChange:g=>{d(f.id,g);b(g?f:null)}},_agZhHubMarketCategoryLabel(f))))))};const Kjd"
+  ],
+  [
+    "chips:w&&q?[{id:\"category\",label:q.label,removeLabel:\"Clear category\",onRemove:()=>{v(null)},testId:\"marketplace-category-chip\"}]",
+    "chips:w&&q?[{id:\"category\",label:_agZhHubMarketCategoryLabel(q),removeLabel:\"Clear category\",onRemove:()=>{v(null)},testId:\"marketplace-category-chip\"}]"
   ],
   [
     "createElement(\"span\",{role:\"status\",className:\"sr-only\"},\"Loading available plugins...\"),E.createElement(\"div\",{className:\"flex flex-col gap-10\"",

@@ -1,0 +1,138 @@
+[
+  [
+    "cker\")},\"aria-label\":\"Search Conversations\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),",
+    "cker\")},\"aria-label\":\"搜索会话\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),"
+  ],
+  [
+    ".createElement(jJ,{id:k,delayShow:300,place:\"bottom\"},\"Search Conversations\",l&&E.createElement(\"span\",\n{className:\"ml-1 text-muted-foreground\"",
+    ".createElement(jJ,{id:k,delayShow:300,place:\"bottom\"},\"搜索会话\",l&&E.createElement(\"span\",\n{className:\"ml-1 text-muted-foreground\""
+  ],
+  [
+    "\"sidebar_search_button\");Y?.executeCommand(\"openConvoPicker\")},\n\"aria-label\":\"Search Conversations\",dataTooltipId:na,dataTestId:\"sidebar-search-button\"}),E.createElement(jJ,{id:na,delayShow:300,place:\"bottom\"},\"Search Conversations\",C&&E.createElement(\"span\",{className:\"ml-1 text-muted-foreground\"",
+    "\"sidebar_search_button\");Y?.executeCommand(\"openConvoPicker\")},\n\"aria-label\":\"搜索会话\",dataTooltipId:na,dataTestId:\"sidebar-search-button\"}),E.createElement(jJ,{id:na,delayShow:300,place:\"bottom\"},\"搜索会话\",C&&E.createElement(\"span\",{className:\"ml-1 text-muted-foreground\""
+  ],
+  [
+    "\"Code Search\":{prefix:[\"search:\"],hasSections:!1,title:\"Code Search\"}};function Xic(a,b)",
+    "\"Code Search\":{prefix:[\"search:\"],hasSections:!1,title:\"Code Search\"}};const _agZhFastPickText=Symbol(),_agZhFastPickCategory=Symbol();function _agZhFastPickTitle(a){switch(a){case S_.Commands:case\"Commands\":return\"命令\";case S_.Files:case\"Files\":return\"文件\";case S_.Conversations:case\"Conversations\":return\"会话\";case S_.Projects:case\"Projects\":return\"项目\";case S_[\"Code Search\"]:case\"Code Search\":return\"代码搜索\";case\"Recent Conversations\":return\"最近会话\";default:return typeof a===\"string\"?a:a.title}}function _agZhFastPickSearchItem(query,item){if(!item[_agZhFastPickCategory]||Y_.filter(query,item))return item;const alias={...item,label:item[_agZhFastPickText]};return Y_.filter(query,alias)?alias:item}const _agZhFastPickCategoryScorer={filter:(query,item)=>Y_.filter(query,_agZhFastPickSearchItem(query,item)),score:(query,item)=>Y_.score(query,_agZhFastPickSearchItem(query,item))};function Xic(a,b)"
+  ],
+  [
+    "E.createElement(LJ,{text:a.label,matches:a.labelMatch})),a.iconRight",
+    "E.createElement(LJ,{text:a[_agZhFastPickText]??a.label,matches:a[_agZhFastPickText]===void 0?a.labelMatch:void 0})),a.iconRight"
+  ],
+  [
+    "d.push({title:\"Recent Files\",items:u})}return d}",
+    "d.push({title:\"Recent Files\",[_agZhFastPickText]:\"最近文件\",items:u})}return d}"
+  ],
+  [
+    "id:n.title||\"files_group\",barrier:n.title?\n{type:\"label\",label:n.title}:void 0",
+    "id:n.title||\"files_group\",barrier:n.title?\n{type:\"label\",label:n[_agZhFastPickText]??n.title}:void 0"
+  ],
+  [
+    "g(f)}},\"Show \",d,\" more...\"):null)}",
+    "g(f)}},\"再显示 \",d,\" 项…\"):null)}"
+  ],
+  [
+    "var Ojc=({emptyMessage:a=\"No results found\",isLoading:b})",
+    "var Ojc=({emptyMessage:a=\"未找到结果。\",isLoading:b})"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search for commands...\",\nprefix:S_.Commands",
+    "inputBoxProps:{placeholder:\"搜索命令…\",\nprefix:S_.Commands"
+  ],
+  [
+    "inputBoxProps:{placeholder:f?\"Search for files in the project...\":\"Search files...\",prefix:S_.Files",
+    "inputBoxProps:{placeholder:f?\"在项目中搜索文件…\":\"搜索文件…\",prefix:S_.Files"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search projects...\",prefix:S_.Projects",
+    "inputBoxProps:{placeholder:\"搜索项目…\",prefix:S_.Projects"
+  ],
+  [
+    "inputBoxProps:{placeholder:c?\"Search conversations, commands, and code...\":\"Select category to search...\",\nisLoading",
+    "inputBoxProps:{placeholder:c?\"搜索会话、命令和代码…\":\"选择搜索类别…\",\nisLoading"
+  ],
+  [
+    "initialInput:a,onInputChange:l,scorer:Y_})};var yBc=",
+    "initialInput:a,onInputChange:l,scorer:c?Y_:_agZhFastPickCategoryScorer})};var yBc="
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search file contents...\",prefix:S_[\"Code Search\"]",
+    "inputBoxProps:{placeholder:\"搜索文件内容…\",prefix:S_[\"Code Search\"]"
+  ],
+  [
+    "id:\"code_search_recent_files\",barrier:{type:\"label\",label:\"Recent files\"}",
+    "id:\"code_search_recent_files\",barrier:{type:\"label\",label:\"最近文件\"}"
+  ],
+  [
+    "emptyMessage:l?void 0:\"Type to search file contents\",\nselectOrClose",
+    "emptyMessage:l?void 0:\"输入关键词以搜索文件内容。\",\nselectOrClose"
+  ],
+  [
+    "id:f,barrier:{type:\"label\",label:f},preScored:!0,items:[...g.slice(0,5)",
+    "id:f,barrier:{type:\"label\",label:_agZhFastPickTitle(f)},preScored:!0,items:[...g.slice(0,5)"
+  ],
+  [
+    "id:f,barrier:{type:\"label\",label:f},preScored:!0,items:g.map(({item:h})",
+    "id:f,barrier:{type:\"label\",label:_agZhFastPickTitle(f)},preScored:!0,items:g.map(({item:h})"
+  ],
+  [
+    "type:\"basic\",item:{id:h,label:\"See all\",muted:!0}",
+    "type:\"basic\",item:{id:h,label:\"See all\",[_agZhFastPickText]:\"查看全部\",muted:!0}"
+  ],
+  [
+    "item:{id:\"Conversations\",label:\"Conversations\",detail:B",
+    "item:{id:\"Conversations\",label:\"Conversations\",[_agZhFastPickText]:_agZhFastPickTitle(S_.Conversations),[_agZhFastPickCategory]:!0,detail:B"
+  ],
+  [
+    "item:{id:\"Files\",label:\"Files\",detail:A",
+    "item:{id:\"Files\",label:\"Files\",[_agZhFastPickText]:_agZhFastPickTitle(S_.Files),[_agZhFastPickCategory]:!0,detail:A"
+  ],
+  [
+    "item:{id:\"Code Search\",label:\"Code Search\",detail:D",
+    "item:{id:\"Code Search\",label:\"Code Search\",[_agZhFastPickText]:_agZhFastPickTitle(S_[\"Code Search\"]),[_agZhFastPickCategory]:!0,detail:D"
+  ],
+  [
+    "item:{id:\"Projects\",label:\"Projects\",detail:C",
+    "item:{id:\"Projects\",label:\"Projects\",[_agZhFastPickText]:_agZhFastPickTitle(S_.Projects),[_agZhFastPickCategory]:!0,detail:C"
+  ],
+  [
+    "item:{id:\"Commands\",label:\"Commands\",detail:z",
+    "item:{id:\"Commands\",label:\"Commands\",[_agZhFastPickText]:_agZhFastPickTitle(S_.Commands),[_agZhFastPickCategory]:!0,detail:z"
+  ],
+  [
+    "\"aria-label\":d.length>0?`Sort and filter conversations (${d.length} active)`:\"Sort and filter conversations\",\"data-testid\":\"conversations-palette-filter-trigger\"",
+    "\"aria-label\":d.length>0?`排序与筛选会话（已启用 ${d.length} 项）`:\"排序与筛选会话\",\"data-testid\":\"conversations-palette-filter-trigger\""
+  ],
+  [
+    "E.createElement(qW,null,\"Sort Conversations\"),\nE.createElement(mW,{value:b,onValueChange:l=>{c(l);k(!1)}}",
+    "E.createElement(qW,null,\"会话排序\"),\nE.createElement(mW,{value:b,onValueChange:l=>{c(l);k(!1)}}"
+  ],
+  [
+    "\"data-testid\":\"palette-sort-last_updated\"},\"Last Updated\"",
+    "\"data-testid\":\"palette-sort-last_updated\"},\"最近更新\""
+  ],
+  [
+    "\"data-testid\":\"palette-sort-last_user_prompt\"},\"Last Prompt\"",
+    "\"data-testid\":\"palette-sort-last_user_prompt\"},\"最近提示\""
+  ],
+  [
+    "E.createElement(qW,null,\"Filter\"),E.createElement(lW,{checked:d.includes(\"unread\")",
+    "E.createElement(qW,null,\"筛选\"),E.createElement(lW,{checked:d.includes(\"unread\")"
+  ],
+  [
+    "\"data-testid\":\"palette-filter-unread\"},\"Only Unread\"",
+    "\"data-testid\":\"palette-filter-unread\"},\"仅未读\""
+  ],
+  [
+    "\"data-testid\":\"palette-filter-archived\"},\"Only Archived\"",
+    "\"data-testid\":\"palette-filter-archived\"},\"仅已归档\""
+  ],
+  [
+    "\"data-testid\":\"palette-filter-scheduled\"},\"Only Automations\"",
+    "\"data-testid\":\"palette-filter-scheduled\"},\"仅自动化任务\""
+  ],
+  [
+    "let n=VD(d)||\"Untitled Conversation\";l.push({type:\"basic\",item:{id:m,label:n,searchText:Xyc",
+    "let n=VD(d);l.push({type:\"basic\",item:{id:m,label:n||\"Untitled Conversation\",...(!n&&{[_agZhFastPickText]:\"未命名会话\"}),searchText:Xyc"
+  ]
+]

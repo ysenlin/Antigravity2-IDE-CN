@@ -27,6 +27,12 @@ test('1.5.14 source identity selects only the bound rules and preserves the prio
     const revisions = FRONTEND_PROFILES.filter(entry => entry.rulesModule === rulesModule);
     assert.equal(revisions[0], profile);
     assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
+        && entry.rulesSha256 === '839663e76e3d392cbf60f65fdd86c9c063b64a0c05b3c96ee9f543cce9cd4905'
+        && entry.cacheSha256 === 'ed5cd1d95d5c9ecae47da267c3e84a08f3580c41ec60cf8ec75bcfdbfe43d7d9'));
+    assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
+        && entry.rulesSha256 === '439005d6ef78047149cea9bf58a3876bf58b65f36c1a9be09dbbd5dd915ac3eb'
+        && entry.cacheSha256 === '1f43f957c63a1b4088f573bba769cd05396a6a8f480d40ae3735de14128bd2af'));
+    assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
         && entry.rulesSha256 === '8f16ef7db90d7d0fa968e97e86ac202600fe6cf44e391f653e19a4be4b1a3250'
         && entry.cacheSha256 === 'e6cace0d83546764f8e79a491950849d190f8f66462802e09c8e369244a1d059'));
     assert.ok(revisions.some(entry => entry.sourceSha256 === sourceSha256
@@ -78,9 +84,14 @@ test('official agy 1.5.14 main.js consumes the exact rules and dictation example
 });
 
 test('official agy 1.5.14 title templates round-trip without changing the embedded frontend', t => {
-    const sample = process.env.ANTIGRAVITY_MANAGED_CURRENT_AGY_SOURCE;
+    const historicalSample = process.env.ANTIGRAVITY_MANAGED_AGY_1514_SOURCE;
+    const sample = historicalSample || process.env.ANTIGRAVITY_MANAGED_CURRENT_AGY_SOURCE;
     if (!sample) return t.skip('explicit official agy 1.5.14 raw binary required');
-    const raw = fs.readFileSync(sample), original = title.inspectTitlePromptBytes(raw);
+    const raw = fs.readFileSync(sample);
+    if (!historicalSample && sha(extractMainJS(raw)) !== sourceSha256) {
+        return t.skip('current raw is a different Hub version; set ANTIGRAVITY_MANAGED_AGY_1514_SOURCE');
+    }
+    const original = title.inspectTitlePromptBytes(raw);
     assert.ok(original.ok, original.reason);
     assert.equal(original.originalCount, 3);
     const patched = title.createTitlePromptCandidate(raw);
@@ -792,4 +803,173 @@ test('reported question cards, sidebar controls, and auxiliary tab search render
         const sections = nodes(api.lvd({ panelScope: sideScope })).filter(node => node.props?.['data-testid'] === 'new-tab-group-Actions');
         assert.deepEqual(sections.map(strings), ['操作', 'Actions']);
     });
+});
+
+test('plugin marketplace translates the More Plugins shelf and exact catalog descriptions while menu actions retain their data', t => {
+    const sample = process.env.ANTIGRAVITY_HUB_1514_SAMPLE;
+    if (!sample) return t.skip('explicit clean agy 1.5.14 HTTP frontend required');
+    const bytes = fs.readFileSync(sample);
+    const original = bytes.toString('utf8');
+    const localized = compileHubSource(bytes, rules, sourceSha256).toString('utf8');
+    const rows = [
+        ['antigravity-plugins-official', 'looker', 'Looker',
+            'Connect to your managed Looker MCP server to explore data, run saved Looks, build dashboards, and validate LookML.',
+            '连接到您托管的 Looker MCP 服务器，探索数据、运行已保存的 Look、构建信息中心并验证 LookML。'],
+        ['antigravity-plugins-partners', 'n8n-skills', 'n8n',
+            'Build, test, and manage n8n workflows and Agents through your instance MCP server. Use official skills for node setup, credentials, and debugging.',
+            '通过您的 n8n 实例的 MCP 服务器构建、测试和管理工作流及智能体。使用官方技能配置节点和凭据，并排查问题。'],
+        ['antigravity-plugins-partners', 'descrybe-legal-engine', 'Descrybe Legal Engine',
+            'Research U.S. case law, statutes, regulations, and court rules. Find authorities, check quotations against opinions, and see how later courts cite a case.',
+            '研究美国判例法、成文法、法规及法院规则。查找法律依据，核对引文与裁判意见原文，并查看后续法院如何引用该案。'],
+        ['antigravity-plugins-partners', 'midpage', 'Midpage Legal Research',
+            'Research US case law, statutes, and regulations, plus live dockets from federal and state courts. A Midpage account is required.',
+            '研究美国判例法、成文法和法规，并查询联邦及州法院的实时案卷。需要 Midpage 账号。'],
+    ];
+    const entries = rows.map(([marketplace, name, displayName, description]) => ({
+        id: marketplace + '/plugin/' + name, marketplace, displayName, description, kind: { case: 'plugin' },
+    }));
+    entries.push({ ...entries[0], id: 'custom-catalog/plugin/looker', marketplace: 'custom-catalog' },
+        { ...entries[0], description: entries[0].description + ' Updated.' });
+    const shelf = { id: 'more', displayName: 'More Plugins', description: 'Explore other marketplace customizations',
+        items: entries, nextPageToken: 'cursor', isLoadingMore: false };
+    const originalShelf = JSON.stringify(shelf);
+    const localizedTitle = '更多插件';
+    const localizedDescription = '探索插件市场中的其他自定义项';
+    const no = () => false;
+    const nothing = () => {};
+    const id = entry => entry.id;
+    const E = {
+        createElement: (tag, props, ...children) => ({ tag, props, children }),
+        Fragment: 'fragment', useCallback: callback => callback, useEffect: nothing, useId: () => 'test-id',
+        useState: value => [value, nothing],
+    };
+    function nodes(node) {
+        if (Array.isArray(node)) return node.flatMap(nodes);
+        return typeof node === 'object' && node !== null ? [node, ...nodes(node.children)] : [];
+    }
+    function renderMarket(source, patched, shelves, featuredCards = [], unmatched = []) {
+        const selected = [];
+        const helpers = patched ? fragment(source, 'const _agZhHubMarketLabels=', 'function r_c(')
+            + '\n' + fragment(source, 'const _agZhHubCatalogDescriptions=', 'function T4({name:') : '';
+        const api = vm.runInNewContext([
+            helpers, fragment(source, 'const Cjd=', 'function Ejd('),
+            fragment(source, 'function T4({name:', ';const $Yc='),
+            fragment(source, 'function UYc(', 'function Q4('), '({Djd,T4,UYc})',
+        ].join('\n'), {
+            E, nL: () => ({ product: { isGoogleInternal: false } }), X5: () => '  ',
+            $id: () => ({ shelves, catalogEntries: entries, featuredCards, rankedMarketplace: true,
+                selectCategory: item => selected.push(item) }),
+            R5: () => ({ installedPlugins: [], processingIds: new Set() }), Y4: () => ({}), Bjd: nothing,
+            Tj: () => new Map(), V4: () => ({}), pX: () => ({}), hjd: nothing, fjd: () => ({ unmatched }),
+            p_c: no, q_c: nothing, W4: () => ({ logShowMore: nothing }), OW: id, WW: id, PW: no,
+            XW: nothing, zZc: no, y_: entry => ({ to: '/customizations/marketplaces/$marketplace/plugins/$pluginId',
+                params: { pluginId: entry.id.split('/').at(-1) }, search: { id: entry.id, marketplace: entry.marketplace } }),
+            Vhd: nothing, Ajd: 'featured', U4: 'flow', b6: 'show-more', hJ: 'button', LE: 'spinner',
+            P4: no, N3: 'logo', NR: 'link', S4: 'highlight', WYc: 'new', ZYc: 'count', tx: 'icon', jj: () => '',
+        });
+        return { ...api, selected, tree: nodes(api.Djd({})) };
+    }
+    function assertHeader(market, title, description, key) {
+        const section = market.tree.find(node => node.tag === 'section' && (key === undefined || node.props.key === key));
+        assert.equal(section.props['aria-label'], title);
+        assert.equal(nodes(section).find(node => node.tag === 'h2').children[0], title);
+        assert.equal(nodes(section).find(node => node.tag === 'p').children[0], description);
+    }
+    const before = renderMarket(original, false, [shelf]);
+    const after = renderMarket(localized, true, [shelf]);
+    assertHeader(before, shelf.displayName, shelf.description);
+    assertHeader(after, localizedTitle, localizedDescription);
+    const originalCards = before.tree.filter(node => node.tag === before.T4);
+    assert.deepEqual(originalCards.map(card => card.props.description), entries.map(entry => entry.description));
+    const cards = after.tree.filter(node => node.tag === after.T4);
+    assert.equal(cards.length, entries.length);
+    cards.forEach((card, index) => {
+        const entry = entries[index];
+        const description = rows[index]?.[4] ?? entry.description;
+        const cardNodes = nodes(after.T4(card.props));
+        const highlights = cardNodes.filter(node => node.tag === 'highlight');
+        assert.deepEqual(highlights.map(node => node.props.text), [entry.displayName, description]);
+        assert.ok(highlights.every(node => node.props.query === '  '));
+        const link = cardNodes.find(node => node.tag === 'link');
+        assert.equal(link.props.search, card.props.search);
+        assert.equal(link.props.search.id, entry.id);
+        assert.equal(link.props.search.marketplace, entry.marketplace);
+        for (const processing of [false, true]) {
+            const action = card.props.action;
+            const button = after.UYc({ ...action.props, processing });
+            assert.equal(button.props['aria-label'], '安装 ' + entry.displayName);
+            assert.equal(button.props.tooltip, processing ? '正在添加...' : '添加');
+            assert.equal(button.props.disabled, processing);
+            assert.equal(button.props.onClick, action.props.onInstall);
+        }
+    });
+    const expand = after.tree.find(node => node.tag === 'show-more');
+    assert.equal(expand.props.label, '在 更多插件 中查看更多');
+    expand.props.onClick();
+    assert.equal(after.selected[0].id, shelf.id);
+    assert.equal(after.selected[0].label, shelf.displayName);
+    assert.equal(JSON.stringify(shelf), originalShelf);
+
+    const category = after.selected[0], sameTitle = { id: 'custom', label: category.label };
+    const renamed = { id: category.id, label: 'Updated catalog label' };
+    const categoryActions = [];
+    const marketHelpers = fragment(localized, 'const _agZhHubMarketLabels=', 'function r_c(');
+    const filters = vm.runInNewContext(marketHelpers + fragment(localized, 'function Jjd(', ';const Kjd=') + ';Jjd', {
+        E, $id: () => ({ categories: [category, sameTitle, renamed] }), W4: () => ({
+            logCategoryFilter: (...args) => categoryActions.push(args),
+        }),
+        kW: 'menu', lW: 'trigger', hJ: 'button', mW: 'content', sW: 'group', tW: 'label',
+        oW: 'option', tx: 'icon', jj: () => '',
+    });
+    const options = nodes(filters({ category, onCategoryChange: value => categoryActions.push(value) }))
+        .filter(node => node.tag === 'option');
+    assert.deepEqual(options.map(node => node.children[0]), [localizedTitle, sameTitle.label, renamed.label]);
+    options[0].props.onCheckedChange(true);
+    assert.deepEqual(categoryActions[0], [category.id, true]);
+    assert.equal(categoryActions[1], category);
+    const chip = fragment(localized, 'chips:w&&q?', '}),{logTabToggle');
+    for (const [q, expected] of [[category, localizedTitle], [sameTitle, sameTitle.label], [renamed, renamed.label]]) {
+        const result = vm.runInNewContext(marketHelpers + ';({' + chip + '}).chips[0]', {
+            w: true, q, v: value => categoryActions.push(value),
+        });
+        assert.equal(result.label, expected);
+        result.onRemove();
+        assert.equal(categoryActions.at(-1), null);
+    }
+    for (const other of [{ ...shelf, id: 'third-party' }, { ...shelf, description: shelf.description + ' Updated.' }]) {
+        assertHeader(renderMarket(localized, true, [other]), other.displayName, other.description);
+    }
+    const synthetic = renderMarket(localized, true, [{ ...shelf, id: 'another-shelf' }], [], [{}]);
+    assertHeader(synthetic, localizedTitle, localizedDescription, 'more');
+    const featured = [{ id: 'featured', items: [entries[0]] }];
+    assertHeader(renderMarket(localized, true, [], featured), localizedTitle, localizedDescription);
+
+    const plugin = { name: 'custom-remove', displayName: 'Remove 用户插件', description: 'Raw custom description',
+        path: '/test/Remove', disabled: false };
+    for (const [source, expected] of [[original, 'Remove'], [localized, '移除']]) {
+        const removed = [];
+        const helpers = source === localized ? fragment(source, 'const _agZhHubCatalogDescriptions=', 'function T4({name:') : '';
+        const { jjd, a5 } = vm.runInNewContext([
+            helpers, fragment(source, 'function jjd(', 'function kjd('),
+            fragment(source, 'function a5(', ';function c_c('), '({jjd,a5})',
+        ].join('\n'), {
+            E, RW: no, WW: entry => entry.path, i0b: nothing, yZc: value => value,
+            kW: 'menu', lW: 'trigger', hJ: 'button', mW: 'content', nW: 'item', tx: 'icon',
+            T4: 'card', b6: 'show-more', LE: 'spinner',
+        });
+        const card = nodes(jjd({ plugins: [plugin], pluginsRequiringSetup: new Set(), pluginsNeedingSignIn: new Set(),
+            processingIds: new Set(), searchQuery: 'Remove', onUninstall: item => removed.push(item) }))
+            .find(node => node.tag === 'card');
+        assert.equal(card.props.name, plugin.displayName);
+        assert.equal(card.props.description, plugin.description);
+        const menu = a5(card.props.action.props);
+        const remove = nodes(menu).find(node => node.tag === 'item');
+        assert.equal(remove.children[0].children[1], expected);
+        remove.props.onClick();
+        assert.equal(removed[0], plugin);
+        const override = a5({ ...card.props.action.props, uninstallLabel: '自定义显示', disabled: true });
+        const overridden = nodes(override).find(node => node.tag === 'item');
+        assert.equal(overridden.children[0].children[1], '自定义显示');
+        assert.equal(overridden.props.disabled, true);
+    }
 });

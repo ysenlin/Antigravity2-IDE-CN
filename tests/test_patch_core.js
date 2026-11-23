@@ -1699,7 +1699,7 @@ test('applyPatch and revertPatch report progress and CLI outputs detailed stage 
 test('native bundle paths match loader paths and the hub source has an explicit HTTP sample path', () => {
     const { BUNDLE_PATHS } = require('../patch_core');
     const { MODULE_PATHS } = require('../rules_loader');
-    const { agy_hub_web, agy_hub_web_macos150, agy_hub_web_151, agy_hub_web_152, agy_hub_web_159, agy_hub_web_1514, ...nativePaths } = MODULE_PATHS;
+    const { agy_hub_web, agy_hub_web_macos150, agy_hub_web_151, agy_hub_web_152, agy_hub_web_159, agy_hub_web_1514, agy_hub_web_1515, ...nativePaths } = MODULE_PATHS;
     assert.deepEqual(BUNDLE_PATHS, nativePaths);
     assert.equal(agy_hub_web, 'agy_hub_web/main.js');
     assert.equal(agy_hub_web_macos150, 'agy_hub_web_macos150/main.js');
@@ -1707,6 +1707,7 @@ test('native bundle paths match loader paths and the hub source has an explicit 
     assert.equal(agy_hub_web_152, 'agy_hub_web_152/main.js');
     assert.equal(agy_hub_web_159, 'agy_hub_web_159/main.js');
     assert.equal(agy_hub_web_1514, 'agy_hub_web_1514/main.js');
+    assert.equal(agy_hub_web_1515, 'agy_hub_web_1515/main.js');
 });
 
 test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign Antigravity product directory', (t) => {
