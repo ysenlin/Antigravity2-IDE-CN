@@ -49,7 +49,7 @@ function copyTranslatedExtensionManifests(sourceRoot, targetRoot) {
     }
 }
 
-test('explicit 2.7.0 clean sample completes install, idempotency, syntax, and exact revert in a temporary copy', (t) => {
+test('explicit 2.8.0 clean sample completes install, idempotency, syntax, and exact revert in a temporary copy', (t) => {
     if (!SAMPLE_DIR) {
         t.skip('set ANTIGRAVITY_SAMPLE_DIR to run; npm test has not performed clean-sample integration');
         return;
@@ -60,8 +60,8 @@ test('explicit 2.7.0 clean sample completes install, idempotency, syntax, and ex
         assert.doesNotMatch(fs.readFileSync(path.join(sourceRoot, relative), 'utf8'), /zh-hans-patched/, `sample is contaminated: ${relative}`);
     }
     const product = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'product.json'), 'utf8'));
-    assert.equal(product.ideVersion, '2.7.0', 'sample version');
-    assert.equal(product.commit, '71bedb45923debaf49871bdcb7c7d3a47918e247', 'sample commit');
+    assert.equal(product.ideVersion, '2.8.0', 'sample version');
+    assert.equal(product.commit, '8dc5315afe097a21a6cb38dda76edc0835dfabfa', 'sample commit');
 
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ag252-live-sample-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));

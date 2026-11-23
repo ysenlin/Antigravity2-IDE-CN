@@ -2870,5 +2870,13 @@
   [
     "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"Notifications\"",
     "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"通知\""
+  ],
+  [
+    "_showMessage(e,i,n,r){return new Promise(s=>{const o=n.map(h=>hr({id:`_extension_message_handle_${h.handle}`,label:h.title,enabled:!0,run:()=>(s(h.handle),Promise.resolve())}));",
+    "_showMessage(e,i,n,r){return new Promise(s=>{const isIdeMigrationNotice=r.source?.identifier.value===\"antigravity.ideMigration\"&&i===\"Your terminal auto-execution setting is now Default (was Require Review).\";if(isIdeMigrationNotice)i=\"终端自动执行设置已由“需要审查”改为“默认”。\";const o=n.map(h=>hr({id:`_extension_message_handle_${h.handle}`,label:isIdeMigrationNotice&&h.title===\"Open Settings\"?\"打开设置\":h.title,enabled:!0,run:()=>(s(h.handle),Promise.resolve())}));"
+  ],
+  [
+    "l.classList.add(Zhe.Actionable),l.textContent=\"Try Antigravity 2.0\",this._register(Fe(l,St.CLICK,()=>{this.commandService.executeCommand(\"vscode.open\",ie.parse(\"https://antigravity.google/download\")),this.storageService.store(\"antigravity2.nudge.clicked\",!0,-1,0),l.remove()}))",
+    "l.classList.add(Zhe.Actionable),l.textContent=\"试用 Antigravity 2.0\",this._register(Fe(l,St.CLICK,()=>{this.commandService.executeCommand(\"vscode.open\",ie.parse(\"https://antigravity.google/download\")),this.storageService.store(\"antigravity2.nudge.clicked\",!0,-1,0),l.remove()}))"
   ]
 ]

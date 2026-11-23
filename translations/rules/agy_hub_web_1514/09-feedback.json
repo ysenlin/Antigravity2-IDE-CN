@@ -1,0 +1,58 @@
+[
+  [
+    "\"No diagnostics main service found\");return a};const zUb={\"bug-report\":\"Bug Report\",\"feature-request\":\"Feature Request\",\"auth-and-billing\":\"Auth and Billing\",\"remote-control-issue\":\"Remote Control Issue\",\"general-feedback\":\"General Feedback\"},AUb={\"bug-report\":E.createElement(E.Fragment,null,\"Please describe the issue in detail. The more actionable your feedback, the quicker our team can address your request. Some helpful information includes:\",E.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",null,\"Steps to reproduce the issue\"),\nE.createElement(\"li\",null,\"Expected behavior\"),E.createElement(\"li\",null,\"Actual behavior\"),E.createElement(\"li\",null,\"Any error messages\"),E.createElement(\"li\",null,\"Any relevant information\"))),\"feature-request\":E.createElement(E.Fragment,null,\"Please describe the feature you'd like to see. The more detailed the requirements, the easier it will be for our team to incorporate your ideas. Some helpful information includes:\",E.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",\nnull,\"What is missing in your workflow\"),E.createElement(\"li\",null,\"What you would like to see to address this gap in your workflow\"),E.createElement(\"li\",null,\"How this feature would help you and other users\"))),\"auth-and-billing\":E.createElement(E.Fragment,null,\"Please describe your auth or billing issue. More details will help our support team resolve your issue quicker. Some helpful information includes:\",E.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",\nnull,\"What quota or feature is being incorrectly limited\"),E.createElement(\"li\",null,\"What functionality you expect your account tier to have available that is missing\"),E.createElement(\"li\",null,\"Any error messages seen when trying to log in\"))),\"remote-control-issue\":E.createElement(E.Fragment,null,\"Use this form if you cannot connect to Remote Control. If your instance is already connected and you are experiencing issues in the browser, report directly from the Remote Control web page so that relevant logs are included. Some helpful information includes:\",\nE.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",null,\"Whether it never connects or is intermittent/flaky\"),E.createElement(\"li\",null,\"Did restarting the desktop app help?\"))),\"general-feedback\":\"For any feedback that does not fit into the above categories.\"},BUb={\"bug-report\":\"Describe the bug you encountered...\",\"feature-request\":\"Describe the feature you would like to see...\",\"auth-and-billing\":\"Describe your auth or billing issue...\",\"remote-control-issue\":\"Describe your Remote Control issue...\",\n\"general-feedback\":\"Enter your feedback here...\"},CUb=Object.keys(zUb);var EUb=E.memo(function(){var",
+    "\"No diagnostics main service found\");return a};const zUb={\"bug-report\":\"错误报告\",\"feature-request\":\"功能建议\",\"auth-and-billing\":\"认证与账单\",\"remote-control-issue\":\"远程控制问题\",\"general-feedback\":\"通用反馈\"},AUb={\"bug-report\":E.createElement(E.Fragment,null,\"请详细描述该问题。您的反馈越具可操作性，我们的团队就能越快处理您的请求。一些有帮助的信息包括：\",E.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",null,\"复现此问题的步骤\"),\nE.createElement(\"li\",null,\"预期行为\"),E.createElement(\"li\",null,\"实际行为\"),E.createElement(\"li\",null,\"所有错误信息\"),E.createElement(\"li\",null,\"任何相关信息\"))),\"feature-request\":E.createElement(E.Fragment,null,\"请描述您希望看到的功能。需求越详细，我们的团队就越容易采纳您的想法。一些有帮助的信息包括：\",E.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",\nnull,\"您的工作流中缺少什么\"),E.createElement(\"li\",null,\"您希望看到什么来弥补工作流中的这一空白\"),E.createElement(\"li\",null,\"此功能将如何帮助您和其他用户\"))),\"auth-and-billing\":E.createElement(E.Fragment,null,\"请描述您的认证或账单问题。更详尽的细节将帮助我们的支持团队更快解决您的问题。一些有帮助的信息包括：\",E.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",\nnull,\"哪些配额或功能被错误地限制了\"),E.createElement(\"li\",null,\"您期望当前账户等级拥有但实际缺失的功能\"),E.createElement(\"li\",null,\"尝试登录时看到的任何错误信息\"))),\"remote-control-issue\":E.createElement(E.Fragment,null,\"如果您无法连接到远程控制，请使用此表单。如果您的实例已连接且在浏览器中遇到问题，请直接从远程控制网页端报告，以便包含相关日志。一些有帮助的信息包括：\",\nE.createElement(\"ul\",{className:\"list-disc pl-5 mt-1 space-y-0.5\"},E.createElement(\"li\",null,\"是完全无法连接还是连接断断续续/不稳定\"),E.createElement(\"li\",null,\"重启桌面应用是否有帮助？\"))),\"general-feedback\":\"适用于不属于上述类别的任何反馈。\"},BUb={\"bug-report\":\"描述您遇到的错误...\",\"feature-request\":\"描述您希望实现的功能...\",\"auth-and-billing\":\"描述您的认证或账单问题...\",\"remote-control-issue\":\"描述您的远程控制问题...\",\n\"general-feedback\":\"在此输入您的反馈...\"},CUb=Object.keys(zUb);var EUb=E.memo(function(){var"
+  ],
+  [
+    "ideVersion:F,...N},P=vUb(k,10);I=P.problem===\"too-short\"?\"Please provide a more detailed description (at least 10 characters).\":void 0;var R=p===\"bug-report\",Q=vUb(m,5);F=R?Q.problem===\"too-short\"?\"Please provide more detailed steps to reproduce (at least 5 characters).\":void 0:void 0;P=P.valid&&(!R||Q.valid);R=U=>{n(U.target",
+    "ideVersion:F,...N},P=vUb(k,10);I=P.problem===\"too-short\"?\"请提供更详细的描述（至少 10 个字符）。\":void 0;var R=p===\"bug-report\",Q=vUb(m,5);F=R?Q.problem===\"too-short\"?\"请提供更详细的复现步骤（至少 5 个字符）。\":void 0:void 0;P=P.valid&&(!R||Q.valid);R=U=>{n(U.target"
+  ],
+  [
+    "className:\"font-medium truncate\"},\"Join the Google Chat space\"),E.createElement(\"span\",{className:\"text-sm text-secondary-foreground truncate\"},\"Ask questions, report issues, and discuss features\"))),\nE.createElement(tx,{name:\"open_in_new\"",
+    "className:\"font-medium truncate\"},\"加入 Google Chat 空间\"),E.createElement(\"span\",{className:\"text-sm text-secondary-foreground truncate\"},\"提问、报告问题及讨论功能\"))),\nE.createElement(tx,{name:\"open_in_new\""
+  ],
+  [
+    "\"block font-medium opacity-70\"},\"Feedback Type\"),E.createElement(\"div\",{className",
+    "\"block font-medium opacity-70\"},\"反馈类型\"),E.createElement(\"div\",{className"
+  ],
+  [
+    "\"block font-medium opacity-70\"},\"Description\"),E.createElement(\"div\",{className",
+    "\"block font-medium opacity-70\"},\"描述\"),E.createElement(\"div\",{className"
+  ],
+  [
+    "\"block font-medium opacity-70\"},\"Steps to Reproduce\"),E.createElement(\"div\",{className",
+    "\"block font-medium opacity-70\"},\"复现步骤\"),E.createElement(\"div\",{className"
+  ],
+  [
+    "value:m,onChange:R,placeholder:\"Please list the steps to reproduce the issue\",\"aria-invalid\":F!==void 0,\"aria-describedby\"",
+    "value:m,onChange:R,placeholder:\"请列出复现此问题的步骤\",\"aria-invalid\":F!==void 0,\"aria-describedby\""
+  ],
+  [
+    "&&E.createElement(fJ,{id:f,place:\"bottom\",noArrow:!0},\"Screenshot must be under 10 MB\")):E.createElement(\"button\",{type:\"button\",onClick",
+    "&&E.createElement(fJ,{id:f,place:\"bottom\",noArrow:!0},\"屏幕截图大小必须小于 10 MB\")):E.createElement(\"button\",{type:\"button\",onClick"
+  ],
+  [
+    "\"attach_file\",className:\"w-4 h-4\"}),E.createElement(\"span\",null,\"Attach a screenshot (optional)\"))),E.createElement(\"div\",{className:\"space-y-2\"},E.createElement(IJ,{label:\"Attach Antigravity server logs\",checked:x,onChange:U=>{y(U);U&&u(!0)}}),a.email&&E.createElement",
+    "\"attach_file\",className:\"w-4 h-4\"}),E.createElement(\"span\",null,\"附加屏幕截图（可选）\"))),E.createElement(\"div\",{className:\"space-y-2\"},E.createElement(IJ,{label:\"附加 Antigravity 服务端日志\",checked:x,onChange:U=>{y(U);U&&u(!0)}}),a.email&&E.createElement"
+  ],
+  [
+    "\"data-tooltip-id\":x?d:void 0},E.createElement(IJ,{label:\"Send feedback as \"+a.email,checked:r,onChange:u,disabled:x})),x&&E.createElement(fJ,{id:d,place:\"right\",noArrow:!0},\n\"Attaching logs requires an email address\"))),E.createElement(\"div\",{className:\"space-y-3\"},E.createElement",
+    "\"data-tooltip-id\":x?d:void 0},E.createElement(IJ,{label:\"作为 \"+a.email+\" 发送反馈\",checked:r,onChange:u,disabled:x})),x&&E.createElement(fJ,{id:d,place:\"right\",noArrow:!0},\n\"附加日志需要提供邮箱地址\"))),E.createElement(\"div\",{className:\"space-y-3\"},E.createElement"
+  ],
+  [
+    "if(V.ok)A({type:\"success\",message:\"Thank you! Your feedback has been submitted successfully.\"}),l(\"\"),n(\"\"),C(void 0),D.current&&(D.current.value=\"\"",
+    "if(V.ok)A({type:\"success\",message:\"感谢您！您的反馈已成功提交。\"}),l(\"\"),n(\"\"),C(void 0),D.current&&(D.current.value=\"\""
+  ],
+  [
+    ".createElement(\"span\",null,\"Submitting...\")):\"Submit\"),!x&&E.createElement(\"p\",{className",
+    ".createElement(\"span\",null,\"正在提交…\")):\"提交\"),!x&&E.createElement(\"p\",{className"
+  ],
+  [
+    "\"p\",{className:\"opacity-70\"},\"Visit\",\" \",E.createElement(\"a\",{href:\"https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658\"",
+    "\"p\",{className:\"opacity-70\"},\"如需因法律原因申请更改内容，请访问\",\" \",E.createElement(\"a\",{href:\"https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658\""
+  ],
+  [
+    "ext-link hover:underline\"},\"Legal Help\"),\" \",\"to ask for content changes for legal reasons.\"),z.message&&z.type===\"success\"&",
+    "ext-link hover:underline\"},\"法律帮助\"),\" \",\"。\"),z.message&&z.type===\"success\"&"
+  ]
+]

@@ -1,0 +1,190 @@
+[
+  [
+    "function WUb(a,b){var {name:c,effortLabel:d}=UUb(a,b);return d?`${c} ${d}`:c}",
+    "function _agZhModelEffort(a){switch(a){case\"Low\":return\"低\";case\"Medium\":return\"中\";case\"High\":return\"高\";case\"Extra\":case\"Extra High\":return\"极高\";case\"Max\":return\"最高\";default:return a}}const _agZhModelFamilies={\"gemini-4-neon\":[\"Gemini 4 Neon\",[\"low\",\"medium\",\"high\",\"xhigh\"],\"For most deep reasoning and complex problems\",\"适合需要深入推理和解决复杂问题的多数任务。\"],\"gemini-4-argon\":[\"Gemini 4 Argon\",[\"low\",\"medium\",\"high\"],\"The original Gemini 4 model for advanced workflows\",\"初代 Gemini 4 模型，适用于高级工作流。\"],\"gemini-4-hydrogen\":[\"Gemini 4 Hydrogen\",[\"low\",\"medium\",\"high\",\"xhigh\"],\"For speed and efficiency in execution tasks\",\"适合注重速度和效率的执行任务。\"],\"gemini-4-carbon\":[\"Gemini 4 Carbon\",[\"low\",\"medium\",\"high\"],\"Gemini 4 Carbon is currently available to Ultra plan subscribers.\",\"Gemini 4 Carbon 目前向 Ultra 套餐订阅用户开放。\"]};function _agZhModelFamily(a){if(!a||a.isCustom||typeof a.modelId!==\"string\"||typeof a.label!==\"string\")return;const level=VUb.exec(a.modelId)?.[1],id=a.modelId.replace(VUb,\"\"),group=Object.hasOwn(_agZhModelFamilies,id)?_agZhModelFamilies[id]:void 0,label=KUb(a.label);if(group&&(!level||group[1].includes(level))&&(a.label===group[0]||label?.base===group[0]&&level===label.effort))return group}function _agZhModelName(a){if(a&&!a.isCustom&&a.value===G.Model.OPENAI_GPT_OSS_120B_MEDIUM&&a.label===\"GPT-OSS 120B (Medium)\")return\"GPT-OSS 120B（中）\";const label=_agZhModelFamily(a)&&KUb(a.label);return label?`${label.base}（${_agZhModelEffort(HUb[label.effort])}）`:a?.label}function _agZhUnavailableCarbon(a){return !a.isCustom&&a.value===G.Model.PLACEHOLDER_M670&&a.modelId===\"gemini-4-carbon-disabled\"&&a.label===\"Gemini 4 Carbon\"&&a.disabled===!0&&a.tagTitle===\"Unavailable\"&&a.tagDescription===_agZhModelFamilies[\"gemini-4-carbon\"][2]}function _agZhModelTag(a){const group=_agZhModelFamily(a)??(_agZhUnavailableCarbon(a)?_agZhModelFamilies[\"gemini-4-carbon\"]:void 0);if(group&&a.tagDescription===group[2])return group[3];return !a.isCustom&&$V(a)&&a.tagDescription===\"Offloads routine steps to a faster executor. Same quality, fewer tokens used.\"?\"将常规步骤交给更快的执行模型，在保持质量的同时减少词元消耗。\":a.tagDescription}function WUb(a,b,zh=!1){var {name:c,effortLabel:d}=UUb(a,b);return d?`${c} ${zh&&!a.isCustom?_agZhModelEffort(d):d}`:c}"
+  ],
+  [
+    "f.onPick();h()}},E.createElement(\"span\",{className:\"truncate\"},\"Default (Gemini Pro)\")",
+    "f.onPick();h()}},E.createElement(\"span\",{className:\"truncate\"},\"默认（Gemini Pro）\")"
+  ],
+  [
+    "E.createElement(\"span\",{className:\"truncate\"},l.option.label));var m=l.group",
+    "E.createElement(\"span\",{className:\"truncate\"},_agZhModelName(l.option)));var m=l.group"
+  ],
+  [
+    "r=u=>{var v=m.byEffort.get(u);return v?YV(u,b,v):u}",
+    "r=u=>{var v=m.byEffort.get(u);return v?v.isCustom?YV(u,b,v):_agZhModelEffort(YV(u,b,v)):_agZhModelEffort(HUb[u]??u)}"
+  ],
+  [
+    "r?UUb(r,p):{name:\"Default\",effortLabel:void 0}",
+    "r?UUb(r,p):{name:\"默认\",effortLabel:void 0}"
+  ],
+  [
+    "E.createElement(\"span\",{className:\"shrink-0 opacity-70\"},v))),E.createElement(tx,{name:\"keyboard_arrow_down\"",
+    "E.createElement(\"span\",{className:\"shrink-0 opacity-70\"},r?.isCustom?v:_agZhModelEffort(v)))),E.createElement(tx,{name:\"keyboard_arrow_down\""
+  ],
+  [
+    "effortLabel:L,plannerLabel:M}=(0,E.useMemo)",
+    "effortLabel:L,plannerLabel:M,localizedPlannerLabel:zhPlanner}=(0,E.useMemo)"
+  ],
+  [
+    "U=\"\",ca=\"\",Z=\"\",X=h?.selectedBestOfNModels??[];",
+    "U=\"\",ca=\"\",Z=\"\",zh=\"\",X=h?.selectedBestOfNModels??[];"
+  ],
+  [
+    "v?\"Default (Gemini Pro)\":(Z=l.find(T=>T.value===w)??p)?WUb(Z,n):\"\")",
+    "v?(zh=\"默认（Gemini Pro）\",\"Default (Gemini Pro)\"):(Z=l.find(T=>T.value===w)??p)?(zh=WUb(Z,n,!0),WUb(Z,n)):\"\")"
+  ],
+  [
+    "return{label:Y,tooltipContent:U,effortLabel:ca,plannerLabel:Z}},[g,h,k,u,l,n,p,v,w])",
+    "return{label:Y,tooltipContent:U,effortLabel:ca,plannerLabel:Z,localizedPlannerLabel:zh}},[g,h,k,u,l,n,p,v,w])"
+  ],
+  [
+    "S=`${I}${L?` ${L}`:\"\"}${M?` ${M}`:\"\"}${R}`;return E.createElement(\"button\"",
+    "S=`${I}${L?` ${L}`:\"\"}${M?` ${M}`:\"\"}${R}`;const zhSelected=h?.isBestOfNEnabled?h.selectedBestOfNModels??[]:[],zhLabel=zhSelected.length>=3?`已选择 ${zhSelected.length} 个模型`:zhSelected.length?zhSelected.map(_agZhModelName).join(\"、\"):u&&I===\"Orchestrator\"?\"编排器\":g&&I===g.label?_agZhModelName(g):I,zhEffort=g?.isCustom?L:_agZhModelEffort(L),zhSummary=`${zhLabel}${zhEffort?` ${zhEffort}`:\"\"}${zhPlanner?` ${zhPlanner}`:\"\"}${R}`;return E.createElement(\"button\""
+  ],
+  [
+    "\"data-tooltip-id\":B,\"aria-label\":Q?`Model: ${S}, ${b}`:`Select model, current: ${S}`",
+    "\"data-tooltip-id\":B,\"aria-label\":Q?`模型：${zhSummary}，${b}`:`选择模型，当前：${zhSummary}`"
+  ],
+  [
+    "},I,L&&E.createElement(\"span\",{className:\"opacity-70\"},\" \",L+R),M&&E.createElement(\"span\",{className:\"opacity-70\"},\" \",M))",
+    "},zhLabel,zhEffort&&E.createElement(\"span\",{className:\"opacity-70\"},\" \",zhEffort+R),zhPlanner&&E.createElement(\"span\",{className:\"opacity-70\"},\" \",zhPlanner))"
+  ],
+  [
+    "name:\"refresh\",size:14,className:b?\"animate-spin\":\"\"})},\"Refresh\")",
+    "name:\"refresh\",size:14,className:b?\"animate-spin\":\"\"})},\"刷新\")"
+  ],
+  [
+    "const jdd={tagTitle:\"New\",tagDescription:\"Offloads routine steps to a faster executor. Same quality, fewer tokens used.\"}",
+    "const jdd={tagTitle:\"新功能\",tagDescription:\"将常规步骤交给更快的执行模型，在保持质量的同时减少词元消耗。\"}"
+  ],
+  [
+    "E.createElement(\"span\",{className:\"truncate text-sm text-left\"},a.label),N&&E.createElement(idd",
+    "E.createElement(\"span\",{className:\"truncate text-sm text-left\"},_agZhModelName(a)),N&&E.createElement(idd"
+  ],
+  [
+    "H=x?\"Default (Gemini Pro)\":F?WUb(F,k):\"The Orchestrator's own planner\";M=()=>{z(w?\"default\":G.Model.UNSPECIFIED);b(r)};return E.createElement(uW,{title:\"Orchestrator\"}",
+    "H=x?\"默认（Gemini Pro）\":F?WUb(F,k,!0):\"编排器自带规划模型\";M=()=>{z(w?\"default\":G.Model.UNSPECIFIED);b(r)};return E.createElement(uW,{title:\"编排器\"}"
+  ],
+  [
+    "E.createElement(\"span\",{className:\"shrink-0 text-sm text-left\"},\"Orchestrator\")",
+    "E.createElement(\"span\",{className:\"shrink-0 text-sm text-left\"},\"编排器\")"
+  ],
+  [
+    "E.createElement(\"span\",{className:\"shrink-0 opacity-70 text-sm\"},YV(S,f,Q.byEffort.get(S)??a))",
+    "E.createElement(\"span\",{className:\"shrink-0 opacity-70 text-sm\"},_agZhModelEffort(YV(S,f,Q.byEffort.get(S)??a)))"
+  ],
+  [
+    "E.createElement(\"span\",{className:\"whitespace-nowrap\"},\n\"Thinking effort\"),E.createElement(\"span\",{\"data-testid\":\"model-selector-effort-info\"",
+    "E.createElement(\"span\",{className:\"whitespace-nowrap\"},\n\"思考强度\"),E.createElement(\"span\",{\"data-testid\":\"model-selector-effort-info\""
+  ],
+  [
+    "\"data-tooltip-id\":F,role:\"img\",\"aria-label\":\"Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.\"",
+    "\"data-tooltip-id\":F,role:\"img\",\"aria-label\":\"控制模型回答前用于推理的时间和配额。提高思考强度有助于准确解决复杂问题，但响应会更慢、消耗的配额也更多。\""
+  ],
+  [
+    "className:\"max-w-[240px] whitespace-normal\"},\"Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.\"",
+    "className:\"max-w-[240px] whitespace-normal\"},\"控制模型回答前用于推理的时间和配额。提高思考强度有助于准确解决复杂问题，但响应会更慢、消耗的配额也更多。\""
+  ],
+  [
+    "\"data-effort\":U,className:\"truncate\"},YV(U,f,ca))",
+    "\"data-effort\":U,className:\"truncate\"},_agZhModelEffort(YV(U,f,ca)))"
+  ],
+  [
+    "\"data-effort\":U},YV(U,f,Q.byEffort.get(U)??a))",
+    "\"data-effort\":U},_agZhModelEffort(YV(U,f,Q.byEffort.get(U)??a)))"
+  ],
+  [
+    "y=x?\"Model cannot be changed while the agent is running\":void 0",
+    "y=x?\"智能体运行期间无法切换模型\":void 0"
+  ],
+  [
+    "openNewConversation:{label:\"New Conversation\",\nicon:\"chat_add_on\"}",
+    "openNewConversation:{label:\"新建会话\",\nicon:\"chat_add_on\"}"
+  ],
+  [
+    "select-text truncate text-left block w-full\"},\"New Conversation\")",
+    "select-text truncate text-left block w-full\"},\"新建会话\")"
+  ],
+  [
+    "[{label:\"New Conversation\",shortcut:q,onClick:()=>{f?f(g):d(g)}},{label:\"Create Project\",onClick:p}",
+    "[{label:\"新建会话\",shortcut:q,onClick:()=>{f?f(g):d(g)}},{label:\"创建项目\",onClick:p}"
+  ],
+  [
+    "variant:g?\"outline\":\"secondary\",text:\"New Conversation\",badge:S(H,\"new-conversation-shortcut\")",
+    "variant:g?\"outline\":\"secondary\",text:\"新建会话\",badge:S(H,\"new-conversation-shortcut\")"
+  ],
+  [
+    "selected:!g&&k,tooltipText:g?\nvoid 0:\"New Conversation\",tooltipKeybinding:g?void 0:F?.keybindings",
+    "selected:!g&&k,tooltipText:g?\nvoid 0:\"新建会话\",tooltipKeybinding:g?void 0:F?.keybindings"
+  ],
+  [
+    "\"aria-label\":\"New Conversation\",\"data-testid\":\"app-icon-new-conversation-button\"",
+    "\"aria-label\":\"新建会话\",\"data-testid\":\"app-icon-new-conversation-button\""
+  ],
+  [
+    "E.createElement(\"span\",{className:\"truncate\"},\"New conversation\")),E.createElement(btd",
+    "E.createElement(\"span\",{className:\"truncate\"},\"新建会话\")),E.createElement(btd"
+  ],
+  [
+    "newChatLabel:Y?\"New Conversation in Workspace\":\"New Conversation in Project\"",
+    "newChatLabel:Y?\"在工作区中新建会话\":\"在项目中新建会话\""
+  ],
+  [
+    "Xb&&(Ed=Y?\"New Conversation in Workspace\":\n\"New Conversation in Project\"",
+    "Xb&&(Ed=Y?\"在工作区中新建会话\":\n\"在项目中新建会话\""
+  ],
+  [
+    "description:`Opens the New Conversation screen for this ${sa.lowercase}`,\nhref:g",
+    "description:`打开${sa.lowercase===\"workspace\"?\"此工作区\":sa.lowercase===\"project\"?\"此项目\":sa.lowercase}的新建会话页面`,\nhref:g"
+  ],
+  [
+    "E.createElement(aKb,{\"aria-label\":\"Message input\",role:c?\"combobox\":\"textbox\"",
+    "E.createElement(aKb,{\"aria-label\":\"消息输入框\",role:c?\"combobox\":\"textbox\""
+  ],
+  [
+    "E.createElement(\"span\",null,\"Ask a side question without interrupting the main conversation\")",
+    "E.createElement(\"span\",null,\"提出分支问题，主会话继续进行\")"
+  ],
+  [
+    "b=h??(b?\"Get started\":\"Next\");return E.createElement(\"div\"",
+    "b=h??(b?\"开始使用\":\"下一步\");return E.createElement(\"div\""
+  ],
+  [
+    "r?a:`Welcome to ${a}!`),u!=null&&E.createElement(\"div\",{\"data-testid\":\"onboarding-welcome-subtitle\"",
+    "r?a:`欢迎使用 ${a}！`),u!=null&&E.createElement(\"div\",{\"data-testid\":\"onboarding-welcome-subtitle\""
+  ],
+  [
+    "[\"sendMessageShortcut\",{isProviderSetting:!0,screen:\"General\",label:\"Send message\",description:\"Choose which key sends a message in the chat composer.\",\noptions:[\"enter\",\"modEnter\"],resolveSelectedOption:g=>g===\"modEnter\"?\"modEnter\":\"enter\",resolveOptionToString:g=>{switch(g){case \"modEnter\":return a?.isMac?\"Cmd+Enter\":\"Ctrl+Enter\";default:return\"Enter\"}},resolveOptionToDescription:g=>{switch(g){case \"modEnter\":return a?.isMac?\"Press Cmd+Enter to send, Enter for a new line.\":\"Press Ctrl+Enter to send, Enter for a new line.\";default:return\"Press Enter to send, Shift+Enter for a new line.\"}},settingType:\"toggle-group\"}]",
+    "[\"sendMessageShortcut\",{isProviderSetting:!0,screen:\"General\",label:\"Send message\",description:\"选择在聊天输入框中按哪个键发送消息。\",\noptions:[\"enter\",\"modEnter\"],resolveSelectedOption:g=>g===\"modEnter\"?\"modEnter\":\"enter\",resolveOptionToString:g=>{switch(g){case \"modEnter\":return a?.isMac?\"Cmd+Enter\":\"Ctrl+Enter\";default:return\"Enter\"}},resolveOptionToDescription:g=>{switch(g){case \"modEnter\":return a?.isMac?\"按 Cmd+Enter 发送，按 Enter 换行。\":\"按 Ctrl+Enter 发送，按 Enter 换行。\";default:return\"按 Enter 发送，按 Shift+Enter 换行。\"}},settingType:\"toggle-group\"}]"
+  ],
+  [
+    "Ia?`Manage ${A.lowercase} ${Ea?\"resources\":\"folders\"}, agent settings, and permissions.`:`Manage ${A.lowercase} ${Ea?\"resources\":\"folders\"} and settings.`;ha=E.createElement(E.Fragment,null,oa,!H2b",
+    "Ia?`管理${A.lowercase===\"workspace\"?\"工作区\":A.lowercase===\"project\"?\"项目\":A.lowercase}${Ea?\"资源\":\"文件夹\"}、智能体设置和权限。`:`管理${A.lowercase===\"workspace\"?\"工作区\":A.lowercase===\"project\"?\"项目\":A.lowercase}${Ea?\"资源\":\"文件夹\"}和设置。`;ha=E.createElement(E.Fragment,null,oa,!H2b"
+  ],
+  [
+    "K&&E.createElement(fJ,{id:C,place:\"top\"},Q?b:K)",
+    "K&&E.createElement(fJ,{id:C,place:\"top\"},Q?b:zhSelected.length?zhSelected.map(_agZhModelName).join(\"、\"):K)"
+  ],
+  [
+    "function q5(a){return rl(b=>a?WD(b,a)||\"Untitled Conversation\":\"\")}",
+    "function q5(a,fallback=\"Untitled Conversation\"){return rl(b=>a?WD(b,a)||fallback:\"\")}"
+  ],
+  [
+    "projectId:Z,isCloud:X}=lBb(a),T=q5(a)||\"\",V=!!v.get(\"coordinatorAgents\")",
+    "projectId:Z,isCloud:X}=lBb(a),T=q5(a,\"未命名会话\")||\"\",V=!!v.get(\"coordinatorAgents\")"
+  ],
+  [
+    "\"data-testid\":\"project-selector-trigger\",\"data-tooltip-id\":Na,\"aria-label\":`Select project, current: ${cb}${nb?` (${nb.tooltip})`:\"\"}`",
+    "\"data-testid\":\"project-selector-trigger\",\"data-tooltip-id\":Na,\"aria-label\":`${Wa}，当前：${cb}${nb?`（${nb.tooltip}）`:\"\"}`"
+  ],
+  [
+    "max-w-[220px]\"},\"Google3 projects are being deprecated. Select a CitC workspace instead.\"):na===\"magicWorkspace\"",
+    "max-w-[220px]\"},\"Google3 项目即将停用，请选择 CitC 工作区。\"):na===\"magicWorkspace\""
+  ],
+  [
+    "d$c(ha),E.createElement(\"div\",null,\"Change VCS in General settings, under Advanced\"))",
+    "d$c(ha),E.createElement(\"div\",null,\"可在通用设置的高级选项中切换版本控制系统。\"))"
+  ]
+]

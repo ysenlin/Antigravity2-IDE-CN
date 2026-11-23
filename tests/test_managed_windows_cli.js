@@ -175,14 +175,16 @@ test('native explicit stop ends only the owned selected test installation', {
     skip: process.platform !== 'win32' && 'Windows native process contract',
 }, async t => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-windows-cli-stop-')), children = [];
+    const closed = new Set();
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     const exited = child => child.exitCode !== null || child.signalCode !== null;
     t.after(async () => {
         for (const child of children) if (!exited(child)) child.kill();
-        for (let attempt = 0; attempt < 80 && children.some(child => !exited(child)); attempt++) await wait(25);
-        assert.ok(children.every(exited));
+        for (let attempt = 0; attempt < 80 && closed.size < children.length; attempt++) await wait(25);
+        assert.equal(closed.size, children.length, 'all owned child processes must close before removing the fixture');
         assert.equal(path.dirname(directory), path.resolve(os.tmpdir()));
-        fs.rmSync(directory, { recursive: true, force: true });
+        // Windows may still hold an executable briefly after the child closes.
+        await fs.promises.rm(directory, { recursive: true, force: true, maxRetries: 8, retryDelay: 50 });
     });
     const installations = [];
     for (const name of ['selected', 'other']) {
@@ -192,6 +194,7 @@ test('native explicit stop ends only the owned selected test installation', {
         fs.copyFileSync(process.execPath, executable);
         const child = cp.spawn(executable, ['-e', 'require("node:fs").writeFileSync(' + JSON.stringify(ready) + ',"ready");setInterval(()=>{},1000);'],
             { stdio: 'ignore', windowsHide: true });
+        child.once('close', () => closed.add(child));
         children.push(child); installations.push({ installDir, child, ready });
     }
     for (let attempt = 0; attempt < 80 && installations.some(item => !fs.existsSync(item.ready)); attempt++) await wait(25);

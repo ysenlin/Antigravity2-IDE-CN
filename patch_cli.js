@@ -14,6 +14,7 @@ const {
     inspectInstallation,
     managedRecoveryTargets,
     PATCH_VERSION,
+    prepareRestore,
     TARGET_IDE_VERSION,
     TARGET_COMMIT,
     revertPatch,
@@ -606,20 +607,14 @@ function runManagedInstallation(command, options, inspection) {
             common = { ...common, ...configOptions };
         }
         const coreOptions = { ...options, managedRuntime: config };
-        let candidates, files, plan;
+        let candidates, files, plan, restoreEntries;
         if (command === 'revert') {
-            if (!inspection.patched) return { ok: true, changed: false, managed: selected?.manifest };
-            const manifestPath = path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`, 'manifest.json');
-            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-            files = {};
-            for (const [key, record] of Object.entries(manifest.files)) {
-                if (key === '@active-language-pack') continue;
-                if (record.target !== path.join(options.installDir, key) || record.backup !== `files/${key}` || key.split(/[\\/]/).includes('..')) throw new Error('unsafe core revert manifest');
-                const original = fs.readFileSync(path.join(path.dirname(manifestPath), record.backup));
-                if (managed.sha(original) !== record.originalSha256) throw new Error('core revert original changed');
-                files[key] = original;
-            }
-            plan = { manifestPath, files: [], entries: [] };
+            const restoration = prepareRestore(coreOptions);
+            if (!restoration.ok) return restoration;
+            if (!restoration.changed) return { ...restoration, managed: selected?.manifest };
+            restoreEntries = restoration.restoreEntries;
+            files = Object.fromEntries(restoreEntries.filter(entry => entry.key !== '@active-language-pack')
+                .map(({ key, content }) => [key, content]));
         } else {
             candidates = buildCandidates(coreOptions);
             if (!candidates.ok) return candidates;
@@ -649,9 +644,8 @@ function runManagedInstallation(command, options, inspection) {
             for (const [target, after] of Object.entries(candidates.externalFiles)) journalFiles.push({ target, after, mode: publicationMode(target) });
             journalFiles.push(...plan.files);
         } else {
-            const manifest = JSON.parse(fs.readFileSync(plan.manifestPath, 'utf8'));
-            const external = manifest.files['@active-language-pack'];
-            if (external) journalFiles.push({ target: external.target, after: fs.readFileSync(path.join(path.dirname(plan.manifestPath), external.backup)), mode: fs.statSync(external.target).mode & 0o777 });
+            const external = restoreEntries.find(entry => entry.key === '@active-language-pack');
+            if (external) journalFiles.push({ target: external.target, after: external.content, mode: publicationMode(external.target) });
         }
         const sourceUnchanged = clone.sourceUnchanged || (() => JSON.stringify(applicationInventory(appPath)) === JSON.stringify(clone.baseline)
             && JSON.stringify(applicationAttributes(appPath)) === JSON.stringify(clone.attributes));

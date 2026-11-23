@@ -22,7 +22,8 @@ function fixture(t) {
         binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', platform: 'darwin', arch: 'arm64' },
         isProcessRunning: () => false };
 }
-const upgradedIDE = { ideVersion: '2.7.0', commit: '71bedb45923debaf49871bdcb7c7d3a47918e247' };
+const previousIDE = { ideVersion: '2.7.0', commit: '71bedb45923debaf49871bdcb7c7d3a47918e247' };
+const upgradedIDE = { ideVersion: '2.8.0', commit: '8dc5315afe097a21a6cb38dda76edc0835dfabfa' };
 function zip(source, options = {}) {
     const name = Buffer.from('main.js'), data = options.method === 0 ? source : zlib.deflateRawSync(source);
     const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50); local.writeUInt16LE(options.flags || 0, 6); local.writeUInt16LE(options.method ?? 8, 8);
@@ -143,23 +144,27 @@ test('source trust catalog fixes architecture, source, rules and compiled cache 
     assert.notEqual(m.managedRoot({ ...options, root: undefined }), m.managedRoot({ ...options, root: undefined, installDir: options.installDir + '-other' }));
 });
 
-test('2.7 IDE bindings use separate managed roots and cannot inherit trust from the 2.6 shell', t => {
-    const options = { ...fixture(t), root: undefined };
-    const old = m.runtimeConfig(options), next = { ...options, binding: { ...options.binding, ...upgradedIDE } };
-    const upgraded = m.runtimeConfig(next);
-    assert.ok(old.profiles.length);
-    assert.notEqual(upgraded.root, old.root);
+test('IDE 2.8 uses a separate managed root and cannot inherit trust from an earlier shell', t => {
+    const f = fixture(t);
+    const options = { ...f, root: undefined, managedBase: path.join(f.directory, 'isolated-managed-store') };
+    const prior = { ...options, binding: { ...options.binding, ...previousIDE } };
+    const next = { ...options, binding: { ...options.binding, ...upgradedIDE } };
+    const legacy = m.runtimeConfig(options), old = m.runtimeConfig(prior), upgraded = m.runtimeConfig(next);
+    assert.ok(legacy.profiles.length);
+    assert.equal(new Set([upgraded.root, old.root, legacy.root]).size, 3);
     assert.deepEqual(upgraded.profiles, [], 'new IDE requires a verified product admission');
-    assert.throws(() => m.runtimeConfig({ ...next, trustedConfig: old }), { code: 'trusted-config-binding' });
-    assert.throws(() => m.runtimeConfig({ ...next, trustedConfig: { ...upgraded, profiles: old.profiles } }), { code: 'profile-invalid' });
+    for (const trustedConfig of [old, legacy]) {
+        assert.throws(() => m.runtimeConfig({ ...next, trustedConfig }), { code: 'trusted-config-binding' });
+    }
+    assert.throws(() => m.runtimeConfig({ ...next, trustedConfig: { ...upgraded, profiles: legacy.profiles } }), { code: 'profile-invalid' });
     assert.equal(m.bindingFor({ ...next, binding: { ...next.binding, platform: 'win32', arch: 'x64' } }).ideVersion, upgradedIDE.ideVersion);
-    for (const binding of [{ ...upgradedIDE, commit: options.binding.commit }, { ...upgradedIDE, ideVersion: '2.7.1' },
+    for (const binding of [{ ...upgradedIDE, commit: previousIDE.commit }, { ...upgradedIDE, ideVersion: '2.8.1' },
         { ...upgradedIDE, arch: 'x64' }, { ...upgradedIDE, platform: 'linux' }]) {
         assert.throws(() => m.bindingFor({ ...next, binding: { ...next.binding, ...binding } }), { code: 'binding-unsupported' });
     }
 });
 
-test('2.7 dynamically admits the official archive and rejects a mismatched shared binary despite a legacy backup', posixOnly, t => {
+test('IDE 2.8 dynamically admits the official archive and rejects a mismatched shared binary despite a legacy backup', posixOnly, t => {
     const f = macAdmissionFixture(t), { manager } = f;
     const backupRoot = path.join(f.options.directory, 'backups'), sharedPath = path.join(f.options.directory, 'shared-agy');
     const transportSourcePath = path.join(f.options.directory, 'official.tar.gz');
@@ -182,6 +187,7 @@ test('2.7 dynamically admits the official archive and rejects a mismatched share
     assert.equal(imported.sourceProfile.commit, upgradedIDE.commit);
     assert.equal(imported.migration.source, 'official-product-manifest');
     assert.throws(() => manager.prepareGeneration({ ...f.options, ...imported, rules: [] }), { code: 'source-unadmitted' });
+    assert.throws(() => manager.prepareGeneration({ ...options, binding: { ...options.binding, ...previousIDE }, ...imported, rules: [] }), { code: 'source-unadmitted' });
     const selected = manager.prepareGeneration({ ...options, ...imported, rules: [], title: false });
     assert.equal(selected.manifest.frontendMode, 'original');
     assert.equal(selected.manifest.cacheSha256, m.sha(f.sourceJS));
