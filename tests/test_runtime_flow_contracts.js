@@ -129,7 +129,7 @@ function createNotificationRuntime() {
 
 test('production notification candidate preserves localization and browser notification contracts', async (t) => {
     if (!SAMPLE_DIR) {
-        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.7.0 source sample');
+        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.9.0 source sample');
         return;
     }
 
@@ -139,8 +139,8 @@ test('production notification candidate preserves localization and browser notif
         assert.doesNotMatch(fs.readFileSync(path.join(sampleRoot, relative), 'utf8'), /zh-hans-patched/, `sample is contaminated: ${relative}`);
     }
     const product = JSON.parse(fs.readFileSync(path.join(sampleRoot, 'product.json'), 'utf8'));
-    assert.equal(product.ideVersion, '2.7.0', 'sample version');
-    assert.equal(product.commit, '71bedb45923debaf49871bdcb7c7d3a47918e247', 'sample commit');
+    assert.equal(product.ideVersion, '2.9.0', 'sample version');
+    assert.equal(product.commit, '021820754b38bd33967f549fa46e3962c493e320', 'sample commit');
 
     const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-runtime-flow-contracts-'));
     t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
@@ -196,7 +196,7 @@ test('production notification candidate preserves localization and browser notif
         }
     });
 
-    await t.test('artifact policy resolves actual 2.7.0 option values without changing unknown semantics', () => {
+    await t.test('artifact policy resolves actual 2.9.0 option values without changing unknown semantics', () => {
         const { rules } = require('../rules_loader').loadRuleSet(PROJECT_ROOT);
         for (const [module, relative, optionsName, enumName] of [
             ['out_main', 'out/main.js', 'sYe', 'qh'],
@@ -278,15 +278,16 @@ test('production notification candidate preserves localization and browser notif
         const uri = { fsPath: 'C:\\workspace\\report.txt', toString: () => 'file:///C:/workspace/report.txt' };
         const dynamicPath = 'C:\\workspace\\report.txt https://example.test/?q=%2F#payload';
         const extract = content => ({
-            auto: content.match(/var g=b\(await c\(n\.window\.showInformationMessage\("(?:Inline diffs|内联差异)[\s\S]*?(?=\}\}\}finally)/)?.[0],
-            port: content.match(/Oa\(await Vb\(n\.window\.showInformationMessage\("(?:Changing the Antigravity|更改 Antigravity)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
-            disk: content.match(/Promise\.resolve\(n\.window\.showWarningMessage\(b\?`\$\{d\}[\s\S]*?\.catch\(g=>\{console\.warn\("\[Antigravity\] Error handling the file change notice:",g\)\}\)/)?.[0],
-            portFallback: content.match(/this\.notifiedPortFallbackFor!==a&&[\s\S]*?\)\)(?=\}async resolveStartupPort)/)?.[0],
-            diagnostics: content.match(/g\(await h\(n\.window\.showInformationMessage\("(?:A diagnostics report|过去 24 小时)[\s\S]*?g\(await h\(Zd\(a,b,c,\{force:!0\}\)\)\)/)?.[0],
-            review: content.match(/try\{var g=n\.window\.showInformationMessage\(b,[\s\S]*?\}\)\(\)(?=\}\}async onChatSent)/)?.[0],
+            auto: content.match(/var g=b\(await c\(l\.window\.showInformationMessage\("(?:Inline diffs|内联差异)[\s\S]*?(?=\}\}\}finally)/)?.[0],
+            port: content.match(/Ua\(await Ia\(l\.window\.showInformationMessage\("(?:Changing the Antigravity|更改 Antigravity)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
+            proxy: content.match(/Ua\(await Ia\(l\.window\.showInformationMessage\("(?:Changing proxy or CA certificate|更改代理或 CA 证书)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
+            disk: content.match(/Promise\.resolve\(l\.window\.showWarningMessage\(b\?`\$\{d\}[\s\S]*?\.catch\(g=>\{console\.warn\("\[Antigravity\] Error handling the file change notice:",g\)\}\)/)?.[0],
+            portFallback: content.match(/this\.notifiedPortFallbackFor!==\s*a&&[\s\S]*?\)\)(?=\}async resolveStartupPort)/)?.[0],
+            diagnostics: content.match(/g\(await h\(l\.window\.showInformationMessage\("(?:A diagnostics report|过去 24 小时)[\s\S]*?g\(await h\(Yf\(a,b,c,\{force:!0\}\)\)\)/)?.[0],
+            review: content.match(/try\{var g=l\.window\.showInformationMessage\(b,[\s\S]*?\}\)\(\)(?=\}\}async onChatSent)/)?.[0],
         });
         const original = extract(raw), translated = extract(patched);
-        for (const kind of ['auto', 'port', 'disk', 'portFallback', 'diagnostics', 'review']) {
+        for (const kind of ['auto', 'port', 'proxy', 'disk', 'portFallback', 'diagnostics', 'review']) {
             assert.ok(original[kind] && translated[kind], `${kind} actual notification branch`);
             const choices = kind === 'auto' ? [0, 1, 2, undefined] : kind === 'disk' ? [0, 1, undefined] : [0, undefined];
             for (const choice of choices) {
@@ -296,15 +297,15 @@ test('production notification candidate preserves localization and browser notif
                     const context = {
                         a: kind === 'auto' ? { hasActiveDiffs: () => true } : uri,
                         b: kind === 'auto' ? identity : true, c: identity, d: kind === 'auto' ? uri : dynamicPath,
-                        Oa: identity, Vb: identity,
+                        Ua: identity, Ia: identity,
                         g: identity, h: identity,
-                        Zd: (a, b, c, options) => {
+                        Yf: (a, b, c, options) => {
                             assert.deepEqual(Object.keys(options), ['force']);
                             calls.push(['diagnostics', a, b, c, options.force]);
                         },
                         ja: document => calls.push(['autoSaveOff', document]),
                         f: { asyncContextStart: () => function resume(value) { return arguments.length === 0 || value === 1 ? resume : value; } },
-                        n: {
+                        l: {
                             ConfigurationTarget: { Global: 1 },
                             window: {
                                 showInformationMessage: (...args) => { notices.push(args); return Promise.resolve(args[choice === undefined ? -1 : choice + 1]); },
@@ -336,6 +337,7 @@ test('production notification candidate preserves localization and browser notif
                 assert.deepEqual(after.calls, before.calls, `${kind} choice ${choice}`);
                 assert.equal(after.calls.length > 0, choice !== undefined, `${kind} cancel/action`);
                 assert.ok(after.notices[0].slice(kind === 'review' ? 1 : 0).every(isChinese), `${kind} displayed message and buttons`);
+                if (['port', 'proxy'].includes(kind) && choice !== undefined) assert.deepEqual(after.calls, [['command', 'workbench.action.reloadWindow']]);
                 if (kind === 'disk') assert.ok(after.notices[0][0].includes(dynamicPath));
                 if (kind === 'portFallback') {
                     assert.ok(after.notices[0][0].includes('42100') && after.notices[0][0].includes('42101'));

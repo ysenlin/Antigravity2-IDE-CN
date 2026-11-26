@@ -1,0 +1,154 @@
+[
+  [
+    "\"data-testid\":\"plugin-permissions-row\",label:\"Plugin permissions\",badge:jc>0?jc:void 0,description:\"Changes plugins can make without asking.\",rightElement:F.createElement(DK,{variant:\"secondary\",size:\"sm\",onClick:()=>{ob(\"plugins\")}},\"Open\")",
+    "\"data-testid\":\"plugin-permissions-row\",label:\"插件权限\",badge:jc>0?jc:void 0,description:\"插件无需询问即可执行的更改。\",rightElement:F.createElement(DK,{variant:\"secondary\",size:\"sm\",onClick:()=>{ob(\"plugins\")}},\"打开\")"
+  ],
+  [
+    "nb===\"plugins\"&&$c)return F.createElement($U,{title:\"Plugin permissions\",onBack",
+    "nb===\"plugins\"&&$c)return F.createElement($U,{title:\"插件权限\",onBack"
+  ],
+  [
+    "ub=O?\"Select Workspace\":\"Select Project\",Hb=(()=>{switch(ja){case \"magicWorkspace\":return\"New Workspace\";case \"pseudoProject\":return w??ub;case \"standalone\":return\"No Project\";",
+    "ub=O?\"选择工作区\":\"选择项目\",Hb=(()=>{switch(ja){case \"magicWorkspace\":return\"新建工作区\";case \"pseudoProject\":return w??ub;case \"standalone\":return\"无项目\";"
+  ],
+  [
+    "title:\"GitHub Repositories\",icon:\"cloud\",triggerTestId:\"project-selector-github-repos-trigger\",search:{testId:\"project-selector-github-repos-search\",placeholder:\"Search Repositories\\u2026\"}",
+    "title:\"GitHub 仓库\",icon:\"cloud\",triggerTestId:\"project-selector-github-repos-trigger\",search:{testId:\"project-selector-github-repos-search\",placeholder:\"搜索仓库…\"}"
+  ],
+  [
+    "f.trim()?\"No matching repositories\":\"No repositories found\"):w.map(y=>",
+    "f.trim()?\"没有匹配的仓库\":\"未找到仓库\"):w.map(y=>"
+  ],
+  [
+    "title:\"Clone from Remote\",triggerIcon:\"cloud\",triggerTestId:\"project-selector-clone-from-remote-trigger\"",
+    "title:\"从远程克隆\",triggerIcon:\"cloud\",triggerTestId:\"project-selector-clone-from-remote-trigger\""
+  ],
+  [
+    "title:\"Clone from This Computer\",triggerIcon:\"monitor\",triggerTestId:\"project-selector-clone-from-local-trigger\"",
+    "title:\"从本机克隆\",triggerIcon:\"monitor\",triggerTestId:\"project-selector-clone-from-local-trigger\""
+  ],
+  [
+    "itemTestId:\"project-selector-clone-remote-item\",itemIcon:\"cloud\",actionLabel:\"Clone locally\"",
+    "itemTestId:\"project-selector-clone-remote-item\",itemIcon:\"cloud\",actionLabel:\"克隆到本机\""
+  ],
+  [
+    "itemTestId:\"project-selector-clone-local-item\",itemIcon:\"folder\",actionLabel:\"Open in Remote\"",
+    "itemTestId:\"project-selector-clone-local-item\",itemIcon:\"folder\",actionLabel:\"在远程环境中打开\""
+  ],
+  [
+    "f=a.resourceName||(a.anyResource?\"Any resource\":\"\"),g=F.createElement",
+    "f=a.resourceName||(a.anyResource?\"任意资源\":\"\"),g=F.createElement"
+  ],
+  [
+    "f||\"Name unavailable\");a:switch(a.scope){case 2:var m=`Allowed in ${a.projectName||\na.projectId}`;break a;default:m=\"Always allowed\"}",
+    "f||\"名称不可用\");a:switch(a.scope){case 2:var m=`在 ${a.projectName||\na.projectId} 中允许`;break a;default:m=\"始终允许\"}"
+  ],
+  [
+    "\"aria-label\":`Revoke: ${a.description||f||a.grant}`,className:",
+    "\"aria-label\":`撤销：${a.description||f||a.grant}`,className:"
+  ],
+  [
+    "\"aria-label\":`Revoke all: ${a}`,onClick:()=>\n{h(!0)}},\"Revoke all\"",
+    "\"aria-label\":`全部撤销：${a}`,onClick:()=>\n{h(!0)}},\"全部撤销\""
+  ],
+  [
+    "title:`Revoke all: ${a}`,className:\"bg-background rounded-lg max-w-md\"},F.createElement(\"div\",{\"data-testid\":\"plugin-permission-revoke-all-modal\"},F.createElement(\"div\",{className:\"text-secondary-foreground text-sm mb-4\"},`All ${b.length} will be revoked. The plugin will ask before doing this again.`)",
+    "title:`全部撤销：${a}`,className:\"bg-background rounded-lg max-w-md\"},F.createElement(\"div\",{\"data-testid\":\"plugin-permission-revoke-all-modal\"},F.createElement(\"div\",{className:\"text-secondary-foreground text-sm mb-4\"},`将撤销全部 ${b.length} 项权限。插件下次执行相关操作前会再次询问。`)"
+  ],
+  [
+    "onClick:()=>{h(!1)}},\"Cancel\"),F.createElement(DK,{size:\"md\",variant:\"destructive\",\"data-autofocus\":\"true\",\"data-testid\":\"confirm-revoke-all\",onClick:m},\"Revoke all\"",
+    "onClick:()=>{h(!1)}},\"取消\"),F.createElement(DK,{size:\"md\",variant:\"destructive\",\"data-autofocus\":\"true\",\"data-testid\":\"confirm-revoke-all\",onClick:m},\"全部撤销\""
+  ],
+  [
+    "F.createElement(W_b,null,\"Allowed by you\"),f.length===0?F.createElement(\"div\",{className:\"px-1 text-sm text-muted-foreground\"},\n\"Nothing is always allowed. You'll be asked before this plugin makes changes.\")",
+    "F.createElement(W_b,null,\"您已授予\"),f.length===0?F.createElement(\"div\",{className:\"px-1 text-sm text-muted-foreground\"},\n\"暂无始终允许的权限。此插件在执行更改前会询问您。\")"
+  ],
+  [
+    "F.createElement(W_b,null,\"Included with plugin\"),\nF.createElement(\"div\",{className:\"px-1 text-xs text-muted-foreground\"},\"These come with the plugin and can't be revoked.\")",
+    "F.createElement(W_b,null,\"插件自带权限\"),\nF.createElement(\"div\",{className:\"px-1 text-xs text-muted-foreground\"},\"这些是插件自带权限，无法撤销。\")"
+  ],
+  [
+    "const VZc=[[K.PermissionScope.CONVERSATION,\"Yes, allow in this conversation\"],[K.PermissionScope.PROJECT,\"Yes, always allow in this project\"],[K.PermissionScope.GLOBAL,\"Yes, always allow\"]];",
+    "const VZc=[[K.PermissionScope.CONVERSATION,\"是，在此会话中允许\"],[K.PermissionScope.PROJECT,\"是，在此项目中始终允许\"],[K.PermissionScope.GLOBAL,\"是，始终允许\"]];"
+  ],
+  [
+    "const l8c=new Map([[K.PermissionScope.CONVERSATION,\"Allowed in this conversation\"],[K.PermissionScope.PROJECT,\"Always allowed in this project\"],[K.PermissionScope.GLOBAL,\"Always allowed\"]]);",
+    "const l8c=new Map([[K.PermissionScope.CONVERSATION,\"在此会话中允许\"],[K.PermissionScope.PROJECT,\"在此项目中始终允许\"],[K.PermissionScope.GLOBAL,\"始终允许\"]]);"
+  ],
+  [
+    "g.displayName||g.name,\" can now \",c),F.createElement",
+    "g.displayName||g.name,\" 现在可以 \",c),F.createElement"
+  ],
+  [
+    "k(g.name,void 0,{pluginTab:\"permissions\"})}},\"Manage permissions\"",
+    "k(g.name,void 0,{pluginTab:\"permissions\"})}},\"管理权限\""
+  ],
+  [
+    "className:\"truncate flex-1 min-w-0\"},\"New Remote Project\"",
+    "className:\"truncate flex-1 min-w-0\"},\"新建远程项目\""
+  ],
+  [
+    "description:n?\"Cloning locally\\u2026\":m.name===m.repoLabel?",
+    "description:n?\"正在克隆到本机…\":m.name===m.repoLabel?"
+  ],
+  [
+    ",busyLabel:U?\"Cloning locally\\u2026\":void 0",
+    ",busyLabel:U?\"正在克隆到本机…\":void 0"
+  ],
+  [
+    "var k=c?\"Sends after background work finishes.\":\"Sends after agent finishes working.\";a>d.current?jp(`${a===1?\"Message queued.\":`Message queued. ${a} messages in queue.`} ${k} Actions available: Send Now, Edit, Delete.`,\"polite\"):h&&a>0&&jp(\"Agent finished. Queued messages send after background work finishes.\",\"polite\")",
+    "var k=c?\"将在后台任务完成后发送。\":\"将在智能体完成工作后发送。\";a>d.current?jp(`${a===1?\"消息已排队。\":`消息已排队，队列中有 ${a} 条消息。`} ${k} 可立即发送、编辑或删除。`,\"polite\"):h&&a>0&&jp(\"智能体已完成工作。排队消息将在后台任务完成后发送。\",\"polite\")"
+  ],
+  [
+    "h=h&&`Waiting on ${h}`;return F.createElement(K5",
+    "h=h&&`正在等待 ${h}`;return F.createElement(K5"
+  ],
+  [
+    "\"aria-label\":\"Working Section\",\"data-tooltip-id\":A?void 0:y,\"data-testid\":\"customize-fold-working\"}",
+    "\"aria-label\":\"工作中分区\",\"data-tooltip-id\":A?void 0:y,\"data-testid\":\"customize-fold-working\"}"
+  ],
+  [
+    "F.createElement(\"span\",null,\"Working Section\"),!A&&F.createElement(std,{testId:\"customize-working-section-info\"})",
+    "F.createElement(\"span\",null,\"工作中分区\"),!A&&F.createElement(std,{testId:\"customize-working-section-info\"})"
+  ],
+  [
+    "\"max-w-[220px] whitespace-normal\"},\"Keep running conversations in a separate Working section instead of in the Inbox.\"",
+    "\"max-w-[220px] whitespace-normal\"},\"将运行中的会话放在独立的「工作中」分区。\""
+  ],
+  [
+    "title:\"Auto-Resolve\"},F.createElement(uW,{\"data-tooltip-id\":A?void 0:z,\"data-testid\":\"customize-auto-resolve\"},F.createElement(\"span\",null,\"Auto-Resolve\")",
+    "title:\"自动标记为已解决\"},F.createElement(uW,{\"data-tooltip-id\":A?void 0:z,\"data-testid\":\"customize-auto-resolve\"},F.createElement(\"span\",null,\"自动标记为已解决\")"
+  ],
+  [
+    "otd.find(J=>J.value===D)?.label??\"3 days\"",
+    "otd.find(J=>J.value===D)?.label??\"3 天\""
+  ],
+  [
+    "const otd=[{value:0,label:\"Never\"},{value:3,label:\"3 days\"},{value:7,label:\"7 days\"},{value:14,label:\"14 days\"}]",
+    "const otd=[{value:0,label:\"从不\"},{value:3,label:\"3 天\"},{value:7,label:\"7 天\"},{value:14,label:\"14 天\"}]"
+  ],
+  [
+    "\"max-w-[220px] whitespace-normal\"},\"Move idle Inbox conversations to Resolved automatically after the selected time.\"",
+    "\"max-w-[220px] whitespace-normal\"},\"收件箱中的闲置会话将在所选时间后自动移入「已解决」。\""
+  ],
+  [
+    "{id:\"permissions\",label:\"Permissions\"}",
+    "{id:\"permissions\",label:\"权限\"}"
+  ],
+  [
+    "title:M,\"data-testid\":\"permission-trigger-command\"},\"Command: \",F.createElement",
+    "title:M,\"data-testid\":\"permission-trigger-command\"},\"命令：\",F.createElement"
+  ],
+  [
+    "title:v,\"data-testid\":\"permission-trigger-command\"},\"Command: \",F.createElement",
+    "title:v,\"data-testid\":\"permission-trigger-command\"},\"命令：\",F.createElement"
+  ],
+  [
+    "let Ka=\"this plugin\";Aa&&(Ka=/plugin$/i.test(Aa)?`the ${Aa}`:`the ${Aa} plugin`);Aa=`Allow ${Ka} to ${ma}?`",
+    "let Ka=\"此插件\";Aa&&(Ka=/plugin$/i.test(Aa)?Aa:`插件 ${Aa}`);Aa=`允许 ${Ka} ${ma} 吗？`"
+  ],
+  [
+    "function Zgd({taskTitles:a,subagents:b},{hideSubagents:c=!1}={}){var d=c||b===\"uncounted\"?0:b;c=a.length;if(b!==0&&d===0&&c===0)return\"background work\";b=[];d>0&&b.push(d===1?\"1 subagent\":`${d} subagents`);c>0&&b.push(c===1?\"1 background task\":`${c} background tasks`);if(b.length!==0){if(c===0)return b.join(\" and \");a=a.slice(0,2).join(\", \");c=c>2?`, +${c-2} more`:\"\";return`${b.join(\" and \")}: ${a}${c}`}}",
+    "function Zgd({taskTitles:a,subagents:b},{hideSubagents:c=!1}={}){var d=c||b===\"uncounted\"?0:b;c=a.length;if(b!==0&&d===0&&c===0)return\"后台工作\";b=[];d>0&&b.push(d===1?\"1 个子智能体\":`${d} 个子智能体`);c>0&&b.push(c===1?\"1 项后台任务\":`${c} 项后台任务`);if(b.length!==0){if(c===0)return b.join(\" 和 \");a=a.slice(0,2).join(\", \");c=c>2?`，另有 ${c-2} 项`:\"\";return`${b.join(\" 和 \")}：${a}${c}`}}"
+  ]
+]

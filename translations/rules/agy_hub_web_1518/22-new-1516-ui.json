@@ -1,0 +1,38 @@
+[
+  [
+    "t(!1),w(\"\"),A(null)):A(\"No KEY=VALUE entries found in .env text.\")",
+    "t(!1),w(\"\"),A(null)):A(\".env 文本中未找到 KEY=VALUE 条目。\")"
+  ],
+  [
+    "{value:\"__global__\",label:\"Global (all projects)\"},...k.map(Q=>({value:Q.id,label:`Project: ${Q.name}`})",
+    "{value:\"__global__\",label:\"全局（所有项目）\"},...k.map(Q=>({value:Q.id,label:`项目：${Q.name}`})"
+  ],
+  [
+    "bg-muted/30 px-2.5 text-sm text-muted-foreground\"},\"Global (all projects)\"",
+    "bg-muted/30 px-2.5 text-sm text-muted-foreground\"},\"全局（所有项目）\""
+  ],
+  [
+    "className:\"text-xs text-muted-foreground\"},\"Paste a single KEY=VALUE line or fill fields below\"",
+    "className:\"text-xs text-muted-foreground\"},\"粘贴一行 KEY=VALUE，或填写下方字段\""
+  ],
+  [
+    "id:\"cred-location-label\",className:\"text-xs font-semibold\"},\"Auth format\"",
+    "id:\"cred-location-label\",className:\"text-xs font-semibold\"},\"认证格式\""
+  ],
+  [
+    "\"credential-env-input\",\"Env var (optional)\",\"envVarName\",\n\"MY_API_KEY\"",
+    "\"credential-env-input\",\"环境变量（可选）\",\"envVarName\",\n\"MY_API_KEY\""
+  ],
+  [
+    "kind:\"unread\",label:\"Unread message\"",
+    "kind:\"unread\",label:\"未读消息\""
+  ],
+  [
+    "\"aria-label\":\"Conversation input\",\"data-testid\":\"aux-pane-floating-composer\"",
+    "\"aria-label\":\"会话输入框\",\"data-testid\":\"aux-pane-floating-composer\""
+  ],
+  [
+    "sac=[{value:\"vscode\",label:\"VS Code Default\",recommended:!0,description:a=>`Honors standard VS Code shortcuts without collisions (e.g. ${a?\"\\u2318L Focus Input, \\u2318\\u21e7L New Conversation, \\u2318\\u21e7A Picker, \\u2318\\u21e7, Settings\":\"Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings\"}).`},{value:\"agy\",label:\"Antigravity (AGY) Style\",description:a=>`Uses standalone Antigravity chords (e.g. ${a?\"\\u2318I Focus Input, \\u2318\\u21e7O New Conversation, \\u2318K Picker in chat, \\u2318, Settings, \\u2318[/] History). Replaces Go to Symbol (\\u2318\\u21e7O) and Trigger Suggest (\\u2318I), and rebinds VS Code Settings to \\u2318\\u2325,.\":\n\"Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.\"}`",
+    "sac=[{value:\"vscode\",label:\"VS Code 默认\",recommended:!0,description:a=>`沿用 VS Code 标准快捷键以避免冲突（例如 ${a?\"\\u2318L 聚焦输入框, \\u2318\\u21e7L 新建会话, \\u2318\\u21e7A 选取会话, \\u2318\\u21e7, 打开设置\":\"Ctrl+L 聚焦输入框, Ctrl+Shift+L 新建会话, Ctrl+Shift+A 选取会话, Ctrl+Shift+, 打开设置\"}）。`},{value:\"agy\",label:\"Antigravity（AGY）风格\",description:a=>`使用 Antigravity 独立版组合键（例如 ${a?\"\\u2318I 聚焦输入框, \\u2318\\u21e7O 新建会话, \\u2318K 在会话中选取会话, \\u2318, 打开设置， \\u2318[/] 浏览历史记录）。此方案替换“转到符号”（\\u2318\\u21e7O）和“触发建议”（\\u2318I），并将 VS Code 设置改绑到 \\u2318\\u2325,。\":\n\"Ctrl+I 聚焦输入框, Ctrl+Shift+O 新建会话, Ctrl+K 在会话中选取会话, Ctrl+, 打开设置， Ctrl+[/] 浏览历史记录）。此方案替换“转到符号”（Ctrl+Shift+O）和“触发建议”（Ctrl+I），并将 VS Code 设置改绑到 Ctrl+Alt+,。\"}`"
+  ]
+]

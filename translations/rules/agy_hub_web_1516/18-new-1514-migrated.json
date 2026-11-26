@@ -1,0 +1,454 @@
+[
+  [
+    ":!0,screen:\"Browser\",label:\"Enable browser agent\",description:\"Let the agent open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.\",\nsettingType:\"switch\"}],[\"browserJsExecutionPolicy\"",
+    ":!0,screen:\"Browser\",label:\"Enable browser agent\",description:\"允许智能体打开网址、读取网页并与网页内容交互。这可让智能体获取重要信息和验证手段，但集成浏览器也会增加外部恶意方利用漏洞的风险。\",\nsettingType:\"switch\"}],[\"browserJsExecutionPolicy\""
+  ],
+  [
+    "createElement(mRb,{\"aria-label\":\"Toggle Google Cloud projects\",...LRb,\"data-testid\":\"gcp-project-combobox-trigger\"",
+    "createElement(mRb,{\"aria-label\":\"切换 Google Cloud 项目列表\",...LRb,\"data-testid\":\"gcp-project-combobox-trigger\""
+  ],
+  [
+    "}},\"Delete all\")",
+    "}},\"全部删除\")"
+  ],
+  [
+    "ariaDescribedBy:l,title:\"Clear Browsing Data?\"",
+    "ariaDescribedBy:l,title:\"清除浏览数据？\""
+  ],
+  [
+    "\"Choose what to clear from the built-in browser. It can't be undone.\"),F.createElement(\"div\",{className:\"flex flex-col gap-3 mb-3\"}",
+    "\"选择要从内置浏览器清除的数据。此操作无法撤销。\"),F.createElement(\"div\",{className:\"flex flex-col gap-3 mb-3\"}"
+  ],
+  [
+    "\"data-testid\":\"browser-clear-data-agent-warning\",className:\"text-warning leading-relaxed mb-3\"},\"An agent is using the built-in browser. Clearing its data signs the agent out of sites and may interrupt its task.\"",
+    "\"data-testid\":\"browser-clear-data-agent-warning\",className:\"text-warning leading-relaxed mb-3\"},\"有智能体正在使用内置浏览器。清除浏览数据会让智能体退出网站登录，并可能中断其任务。\""
+  ],
+  [
+    "\"data-testid\":\"browser-clear-data-error\",className:\"text-error mb-3\"},\"Couldn't clear browsing data. Try again.\"",
+    "\"data-testid\":\"browser-clear-data-error\",className:\"text-error mb-3\"},\"无法清除浏览数据，请重试。\""
+  ],
+  [
+    "createElement(iG,{size:16}),\"Loading cookies\\u2026\"):\nh.status===\"error\"?F.createElement",
+    "createElement(iG,{size:16}),\"正在加载 Cookie…\"):\nh.status===\"error\"?F.createElement"
+  ],
+  [
+    "\"browser-site-data-error\",className:\"text-error\"},\"Couldn't load cookies.\"),F.createElement(DK,{variant:\"secondary\"",
+    "\"browser-site-data-error\",className:\"text-error\"},\"无法加载 Cookie。\"),F.createElement(DK,{variant:\"secondary\""
+  ],
+  [
+    "\"p-3 text-muted-foreground outline-none\"},\"No sites have cookies in the built-in browser.\"):\nF.createElement(F.Fragment,null",
+    "\"p-3 text-muted-foreground outline-none\"},\"目前没有网站在内置浏览器中保存 Cookie。\"):\nF.createElement(F.Fragment,null"
+  ],
+  [
+    "className:\"px-3 pt-3 text-error\"},\"Couldn't delete cookies for \",u,\". Try again.\"),B.length===0?",
+    "className:\"px-3 pt-3 text-error\"},\"无法删除以下网站的 Cookie：\",u,\". Try again.\"),B.length===0?"
+  ],
+  [
+    "\"p-3 text-muted-foreground outline-none\"},\"No sites match \\u201c\",n.trim(),\"\\u201d.\"):F.createElement(\"ul\",{ref:y,\"aria-label\":\"Sites with cookies\",\"data-testid\":\"browser-site-data-list\"",
+    "\"p-3 text-muted-foreground outline-none\"},\"没有匹配的网站：“\",n.trim(),\"\\u201d.\"):F.createElement(\"ul\",{ref:y,\"aria-label\":\"保存了 Cookie 的网站\",\"data-testid\":\"browser-site-data-list\""
+  ],
+  [
+    "title:\"Cookies by Site\",ariaDescribedBy:k,scrollToBottomOnOpen:!1",
+    "title:\"按网站查看 Cookie\",ariaDescribedBy:k,scrollToBottomOnOpen:!1"
+  ],
+  [
+    "\"Search sites...\"",
+    "\"搜索网站…\""
+  ],
+  [
+    "ariaLabel:\"Search sites\"",
+    "ariaLabel:\"搜索网站\""
+  ],
+  [
+    "title:\"Shortcuts\",description:\"Manage your keybinding scheme and customize shortcuts in VS Code.\"},F.createElement(\"div\",{className",
+    "title:\"Shortcuts\",description:\"管理快捷键方案，在 VS Code 中自定义快捷键。\"},F.createElement(\"div\",{className"
+  ],
+  [
+    ",F.createElement(dV,{title:\"Keybinding Scheme\",subtitle:\"Choose between non-colliding VS Code defaults or standalone Antigravity chords.\"},F.createElement(rYb,{\"aria-label\":\"Keybinding Scheme\",value:g,\ndisabled:!k,onValueChange",
+    ",F.createElement(dV,{title:\"快捷键方案\",subtitle:\"选择无冲突的 VS Code 默认快捷键或独立版 Antigravity 的组合键。\"},F.createElement(rYb,{\"aria-label\":\"快捷键方案\",value:g,\ndisabled:!k,onValueChange"
+  ],
+  [
+    ",F.createElement(dV,{title:\"Customize Shortcuts\",subtitle:\"All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.\"},F.createElement(bV,null,F.createElement",
+    ",F.createElement(dV,{title:\"自定义快捷键\",subtitle:\"当前生效的 Antigravity 快捷键和用户自定义规则均由 VS Code 管理。\"},F.createElement(bV,null,F.createElement"
+  ],
+  [
+    "\"text-xs text-muted-foreground leading-relaxed\"},\"Inspect live bindings or record custom key chords filtered to\",\" \",F.createElement(\"code\",{className",
+    "\"text-xs text-muted-foreground leading-relaxed\"},\"查看当前快捷键或录制自定义组合键，范围为\",\" \",F.createElement(\"code\",{className"
+  ],
+  [
+    "Shortcut ${L} for ${b}`,tooltip:w?\n\"Managed by application menu\":void 0}),w&&F.createElement(\"span\"",
+    "Shortcut ${L} for ${b}`,tooltip:w?\n\"由应用菜单管理\":void 0}),w&&F.createElement(\"span\""
+  ],
+  [
+    "\"conversation\",description:\"Enter always submits. This adds a second shortcut.\"},{commandId:\"conversationView.j",
+    "\"conversation\",description:\"Enter 始终用于提交。此处可添加第二个快捷键。\"},{commandId:\"conversationView.j"
+  ],
+  [
+    "ersation\",overrides:{label:\"Pin / Unpin Conversation\"}},{commandId:\"conversationView.",
+    "ersation\",overrides:{label:\"固定或取消固定会话\"}},{commandId:\"conversationView."
+  ],
+  [
+    ":\"layout\",overrides:{label:\"Terminal: Select All\"}},{commandId:\"zoomIn\",category:",
+    ":\"layout\",overrides:{label:\"终端：全选\"}},{commandId:\"zoomIn\",category:"
+  ],
+  [
+    "d\":d?b:void 0,\"aria-label\":\"Interface Layout\",disabled:n,value:m,onValueChang",
+    "d\":d?b:void 0,\"aria-label\":\"界面布局\",disabled:n,value:m,onValueChang"
+  ],
+  [
+    "&&F.createElement(dV,{title:\"Interface Layout\"},F.createElement(N_b,null)),A?F",
+    "&&F.createElement(dV,{title:\"界面布局\"},F.createElement(N_b,null)),A?F"
+  ],
+  [
+    "\"Services this plugin connects to on your behalf.\"",
+    "\"此插件代表您连接的服务。\""
+  ],
+  [
+    "createElement(sUb,{key:a,label:Z?\"Setup script\":\"Command setup script\",description",
+    "createElement(sUb,{key:a,label:Z?\"初始化脚本\":\"Command setup script\",description"
+  ],
+  [
+    "sm text-muted-foreground\"},\"Enter [user@]host[:port], or pick a host from your SSH config.\",b===\"newProject\"&&\" Then create",
+    "sm text-muted-foreground\"},\"输入 [user@]host[:port]，或从 SSH 配置中选择主机。\",b===\"newProject\"&&\" Then create"
+  ],
+  [
+    "\"px-2 text-sm text-muted-foreground\"},\"Couldn't load your SSH hosts. You can still type one.\"),ia&&F.createElement(\"p\",{className",
+    "\"px-2 text-sm text-muted-foreground\"},\"无法加载 SSH 主机列表，您仍可手动输入。\"),ia&&F.createElement(\"p\",{className"
+  ],
+  [
+    "\"failed\"?F.createElement(Iad,null,\"Couldn't load your SSH hosts\"):F.createElement(mW,{disabled:!",
+    "\"failed\"?F.createElement(Iad,null,\"无法加载 SSH 主机列表\"):F.createElement(mW,{disabled:!"
+  ],
+  [
+    ":12,className:\"shrink-0\"}),\"Loading hosts\\u2026\"),\np===\"failed\"&&F.createElement(",
+    ":12,className:\"shrink-0\"}),\"正在加载主机…\"),\np===\"failed\"&&F.createElement("
+  ],
+  [
+    "\"truncate flex-1 min-w-0 text-muted-foreground\"},\"Loading Hosts\\u2026\"));\nreturn F.createElement(F.Fragment",
+    "\"truncate flex-1 min-w-0 text-muted-foreground\"},\"正在加载主机…\"));\nreturn F.createElement(F.Fragment"
+  ],
+  [
+    "function Jad(a,b){return a?\"No matching hosts\":b>0?b===1?\"1 hidden host\":`${b} hidden hosts`:\"No hosts in ~/.ssh/config yet\"}\nfunction Iad({children:a}){return",
+    "function Jad(a,b){return a?\"没有匹配的主机\":b>0?b===1?\"1 hidden host\":`${b} hidden hosts`:\"~/.ssh/config 中暂无主机\"}\nfunction Iad({children:a}){return"
+  ],
+  [
+    "e:m,title:l===\"newProject\"?\"Open SSH Host\":\"Connect to SSH Host\",className:\"max-w-md\",innerConte",
+    "e:m,title:l===\"newProject\"?\"打开 SSH 主机\":\"连接到 SSH 主机\",className:\"max-w-md\",innerConte"
+  ],
+  [
+    "\"sshRemote.connectToHost\"]:{label:\"Connect to SSH Host\\u2026\",icon:\"terminal\"},[\"sshRemote.stopServer\"",
+    "\"sshRemote.connectToHost\"]:{label:\"连接到 SSH 主机…\",icon:\"terminal\"},[\"sshRemote.stopServer\""
+  ],
+  [
+    "className:\"truncate flex-1 min-w-0\",title:b},\"Connect to SSH Host\\u2026\"",
+    "className:\"truncate flex-1 min-w-0\",title:b},\"连接到 SSH 主机…\""
+  ],
+  [
+    "\"user@host:port\",\"aria-label\":\"SSH host\",\"aria-describedby\":m?`${S} ${B}",
+    "\"user@host:port\",\"aria-label\":\"SSH 主机\",\"aria-describedby\":m?`${S} ${B}"
+  ],
+  [
+    "oa=>({kind:\"forget\",tooltip:\"Remove from Recent\",\nlabel:`Remove ${oa.host} from Recent",
+    "oa=>({kind:\"forget\",tooltip:\"从最近使用中移除\",\nlabel:`Remove ${oa.host} from Recent"
+  ],
+  [
+    "\"hide\":\"unhide\",tooltip:oa?\"Hide from this list\":\"Show in the list again\",\nlabel:oa?`Hide ${ya.host} from this list",
+    "\"hide\":\"unhide\",tooltip:oa?\"从此列表隐藏\":\"重新在列表中显示\",\nlabel:oa?`Hide ${ya.host} from this list"
+  ],
+  [
+    ",role:\"group\",\"aria-label\":\"Hidden hosts\",hidden:!L,className:\"flex flex-",
+    ",role:\"group\",\"aria-label\":\"已隐藏的主机\",hidden:!L,className:\"flex flex-"
+  ],
+  [
+    "void 0,onClick:()=>{c||d()}},\"Choose File\\u2026\"),a&&F.createElement(DK,{size:\"xs\"",
+    "void 0,onClick:()=>{c||d()}},\"选择文件…\"),a&&F.createElement(DK,{size:\"xs\""
+  ],
+  [
+    "&&h.current?.focus(),f())}},\"Use Default\"),a&&F.createElement(BK,{id:g,content",
+    "&&h.current?.focus(),f())}},\"使用默认配置\"),a&&F.createElement(BK,{id:g,content"
+  ],
+  [
+    "\"px-2 text-sm text-muted-foreground\"},\"No hosts in \",ca??\"~/.ssh/config\",\" yet. Type one above.\"",
+    "\"px-2 text-sm text-muted-foreground\"},\"没有主机，配置文件：\",ca??\"~/.ssh/config\",\" yet. Type one above.\""
+  ],
+  [
+    "placeholder:\"Search Hosts\\u2026\",\"data-testid\":\"project-selector-ssh-host-search\"",
+    "placeholder:\"搜索主机…\",\"data-testid\":\"project-selector-ssh-host-search\""
+  ],
+  [
+    "\"SSH Host\\u2026\",tooltipText:\"Create a project on a machine you reach over SSH. It opens in that host's own window.\",disabled:!1,icon:Qad,onClick:a.",
+    "\"SSH Host\\u2026\",tooltipText:\"在可通过 SSH 访问的主机上创建项目。项目将在该主机的独立窗口中打开。\",disabled:!1,icon:Qad,onClick:a."
+  ],
+  [
+    "PROJECT_SETTINGS_SAVE_FAILED,I);h({title:\"Failed to unarchive local project\",message:lq(mq(I)).trim()||\"Unknown error\"",
+    "PROJECT_SETTINGS_SAVE_FAILED,I);h({title:\"取消归档本地项目失败\",message:lq(mq(I)).trim()||\"Unknown error\""
+  ],
+  [
+    "||\"Unknown error\";h({title:\"Failed to clone project locally\",message:`${ca}${L.length>0?` (${",
+    "||\"Unknown error\";h({title:\"在本地克隆项目失败\",message:`${ca}${L.length>0?` (${"
+  ],
+  [
+    "Name:\"w-full\",\"aria-label\":\"Project location\",\"data-testid\":\"project-location",
+    "Name:\"w-full\",\"aria-label\":\"项目位置\",\"data-testid\":\"project-location"
+  ],
+  [
+    "\"text-xs font-semibold\"},b.allReady?\"macOS Permissions Ready\":\"Enable macOS Permissions\"),F.createElement(\"span\",{\"data-testid\"",
+    "\"text-xs font-semibold\"},b.allReady?\"macOS 权限已就绪\":\"启用 macOS 权限\"),F.createElement(\"span\",{\"data-testid\""
+  ],
+  [
+    "D?`Relaunch ${n} to finish Screen Recording.`:b.allReady?\"\\u2713 macOS permissions granted\":AUc(r,w,n,A)",
+    "D?`重新启动 ${n} 以完成屏幕录制授权。`:b.allReady?\"✓ 已授予 macOS 权限\":AUc(r,w,n,A)"
+  ],
+  [
+    "\"data-testid\":\"computer-permissions-relaunch\",onClick:()=>{C.call(a).catch(H=>{f(Ng.COMPUTER_APP_RELAUNCH_FAILED,H)})}},\"Relaunch \\u21bb\"),\n!D&&b.allReady&&c&&F.createElement",
+    "\"data-testid\":\"computer-permissions-relaunch\",onClick:()=>{C.call(a).catch(H=>{f(Ng.COMPUTER_APP_RELAUNCH_FAILED,H)})}},\"重新启动 ↻\"),\n!D&&b.allReady&&c&&F.createElement"
+  ],
+  [
+    "\"data-testid\":\"computer-permissions-continue\",disabled:m!==\"ready\",onClick:E},\"Continue Task \\u2192\")))};function CUc(a,b){a=a?.trajectorySummaries",
+    "\"data-testid\":\"computer-permissions-continue\",disabled:m!==\"ready\",onClick:E},\"继续任务 →\")))};function CUc(a,b){a=a?.trajectorySummaries"
+  ],
+  [
+    ":\"\"))?`Wants to run: ${a}`:\"Needs your approval\"}\nfunction p8c({conversationId:a",
+    ":\"\"))?`Wants to run: ${a}`:\"需要您批准\"}\nfunction p8c({conversationId:a"
+  ],
+  [
+    "createElement(oZc,{statusText:p?\"Waiting for subagent\":k,leadingIcon:r,shimmerActive:!",
+    "createElement(oZc,{statusText:p?\"正在等待子智能体\":k,leadingIcon:r,shimmerActive:!"
+  ],
+  [
+    "\"text-xl font-medium mb-2\"},\"Access restricted\"),F.createElement(\"p\",{className",
+    "\"text-xl font-medium mb-2\"},\"访问受限\"),F.createElement(\"p\",{className"
+  ],
+  [
+    "\"secondary\",disabled:g,onClick:k},g?\"Checking access...\":\"Try again\"))};var YDc=()=>{var",
+    "\"secondary\",disabled:g,onClick:k},g?\"正在检查访问权限…\":\"Try again\"))};var YDc=()=>{var"
+  ],
+  [
+    "\"side-question-unavailable\",title:\"This side question isn't available in this conversation.\"}):\nr===void 0&&(p=pF(p,m),c&&(n",
+    "\"side-question-unavailable\",title:\"此会话中无法查看这条分支提问。\"}):\nr===void 0&&(p=pF(p,m),c&&(n"
+  ],
+  [
+    "\"artifact-export-error-toast\",title:\"Failed to export artifact\",message:mq(da)})}}finally{ea()}",
+    "\"artifact-export-error-toast\",title:\"导出交付件失败\",message:mq(da)})}}finally{ea()}"
+  ],
+  [
+    "items:b}));const hVc={pending:\"Not started\",in_progress:\"In progress\",done:\"Done\",skipped:\"Skipped\",failed",
+    "items:b}));const hVc={pending:\"未开始\",in_progress:\"进行中\",done:\"Done\",skipped:\"Skipped\",failed"
+  ],
+  [
+    "\"px-1 pt-2 pb-0.5 text-xs text-muted-foreground\"},\"Couldn't search files\"),c&&F.createElement(\"div\",{role",
+    "\"px-1 pt-2 pb-0.5 text-xs text-muted-foreground\"},\"无法搜索文件\"),c&&F.createElement(\"div\",{role"
+  ],
+  [
+    "\"review-plugin-source-caution\"},\"Review contents\"):F.createElement(DK,{asChild:!0",
+    "\"review-plugin-source-caution\"},\"查看内容\"):F.createElement(DK,{asChild:!0"
+  ],
+  [
+    ",className:\"no-underline\"},\"Review contents\")),F.createElement(DK,{size:\"md\"",
+    ",className:\"no-underline\"},\"查看内容\")),F.createElement(DK,{size:\"md\""
+  ],
+  [
+    ",className:\"no-underline\"},\"Review contents\")),\nF.createElement(DK,{size:\"md\"",
+    ",className:\"no-underline\"},\"查看内容\")),\nF.createElement(DK,{size:\"md\""
+  ],
+  [
+    "\"confirm-plugin-source-caution\"},\"Add anyway\"))))};function W4({flow:a}){var",
+    "\"confirm-plugin-source-caution\"},\"仍然添加\"))))};function W4({flow:a}){var"
+  ],
+  [
+    "variant:\"primary\",onClick:c,\"data-autofocus\":\"true\",\"data-testid\":\"confirm-plugin-source-caution\"},\"Add anyway\")",
+    "variant:\"primary\",onClick:c,\"data-autofocus\":\"true\",\"data-testid\":\"confirm-plugin-source-caution\"},\"仍然添加\")"
+  ],
+  [
+    "message:`${ig}.`,action:{label:\"View MCP servers\",onClick:()=>{y(\"mcp\")}}}),wa.suggestedPrompts",
+    "message:`${ig}.`,action:{label:\"查看 MCP 服务器\",onClick:()=>{y(\"mcp\")}}}),wa.suggestedPrompts"
+  ],
+  [
+    "F.createElement(djd,{label:\"No longer available\",tooltip:\"Removed from the marketplace. Stays installed until you uninstall it.\",testId:\"bundle-unavailable-note\"",
+    "F.createElement(djd,{label:\"已下架\",tooltip:\"已从市场下架，已安装的插件可保留至您卸载为止。\",testId:\"bundle-unavailable-note\""
+  ],
+  [
+    "F.createElement(djd,{label:\"Installed separately\",tooltip:\"Disabling or removing this bundle doesn't affect it.\",testId:\"bundle-installed-separately\"",
+    "F.createElement(djd,{label:\"单独安装\",tooltip:\"停用或移除此插件集不会影响单独安装的插件。\",testId:\"bundle-installed-separately\""
+  ],
+  [
+    ":()=>\n{O(Q)},uninstallLabel:\"Remove bundle\",disabled:na,busyLabel:Z===\"remove\"",
+    ":()=>\n{O(Q)},uninstallLabel:\"移除插件集\",disabled:na,busyLabel:Z===\"remove\""
+  ],
+  [
+    "onUninstall:r,uninstallLabel:\"Remove bundle\",disabled:k,busyLabel:l===\"remove\"",
+    "onUninstall:r,uninstallLabel:\"移除插件集\",disabled:k,busyLabel:l===\"remove\""
+  ],
+  [
+    "Z===\"install\"?\"Adding...\":\"Add bundle\"))),F.createElement(\"p\",{className",
+    "Z===\"install\"?\"Adding...\":\"添加插件集\"))),F.createElement(\"p\",{className"
+  ],
+  [
+    ",l===\"install\"?\"Adding...\":\"Add bundle\"))))};function yjd({bundle:a,cautionedMembers",
+    ",l===\"install\"?\"Adding...\":\"添加插件集\"))))};function yjd({bundle:a,cautionedMembers"
+  ],
+  [
+    "onClose:d,onSubmit:c,title:\"Review bundle before adding\",className:\"bg-background rounde",
+    "onClose:d,onSubmit:c,title:\"添加前查看插件集\",className:\"bg-background rounde"
+  ],
+  [
+    "\"text-muted-foreground px-3 py-4\"},\"No bundles available.\"))),F.createElement(W4,{flow:k})",
+    "\"text-muted-foreground px-3 py-4\"},\"暂无插件集。\"))),F.createElement(W4,{flow:k})"
+  ],
+  [
+    "\"status\",className:\"sr-only\"},\"Loading bundles...\"),F.createElement(\"div\",{\"data-testid\"",
+    "\"status\",className:\"sr-only\"},\"正在加载插件集…\"),F.createElement(\"div\",{\"data-testid\""
+  ],
+  [
+    "\"Choose icon and color\"",
+    "\"选择图标和颜色\""
+  ],
+  [
+    "\"Couldn't create the coordinator. Try again.\"",
+    "\"无法创建协调智能体。请重试。\""
+  ],
+  [
+    "\"New Coordinator\"",
+    "\"新建协调智能体\""
+  ],
+  [
+    "\"aria-label\":\"Coordinator name\"",
+    "\"aria-label\":\"协调智能体名称\""
+  ],
+  [
+    "placeholder:E?\"What should this agent accomplish?\":\"What should this coordinator accomplish?\",\"aria-label\":E?\"Agent goal\":\"Coordinator goal\"",
+    "placeholder:E?\"希望智能体完成什么？\":\"希望协调智能体完成什么？\",\"aria-label\":E?\"智能体目标\":\"协调智能体目标\""
+  ],
+  [
+    "\"Create Coordinator\"",
+    "\"创建协调智能体\""
+  ],
+  [
+    "title:\"Coordinator settings\"",
+    "title:\"协调智能体设置\""
+  ],
+  [
+    "bod={status:\"pending\",label:\"Starting the conversation\\u2026\"};\nfunction cod(a){var b=eab(),c",
+    "bod={status:\"pending\",label:\"正在开始会话…\"};\nfunction cod(a){var b=eab(),c"
+  ],
+  [
+    "nName:\"smartphone\",tooltip:\"Open on phone\",onClick:()=>{u({kind:\"remoteCon",
+    "nName:\"smartphone\",tooltip:\"在手机上打开\",onClick:()=>{u({kind:\"remoteCon"
+  ],
+  [
+    "\"remoteConversation\",onClose:h,title:\"Open on another device\",description:\"Pick up this remote conversation on your phone or in any browser. Scan the QR code or open the link below.\",qrAriaLabel:\"Conversation link\",link:l})):null};function ood(){",
+    "\"remoteConversation\",onClose:h,title:\"在其他设备上打开\",description:\"扫描二维码或打开下方链接，即可在手机或浏览器中继续此远程会话。\",qrAriaLabel:\"会话链接\",link:l})):null};function ood(){"
+  ],
+  [
+    "\"aria-pressed\":p,\"aria-label\":\"Toggle Virtual Machine\"}),F.createElement(BK,{id:f,delayShow:300,place:\"bottom\"},\"Toggle Virtual Machine\")):null};function tod({cascadeId",
+    "\"aria-pressed\":p,\"aria-label\":\"切换虚拟机面板\"}),F.createElement(BK,{id:f,delayShow:300,place:\"bottom\"},\"切换虚拟机面板\")):null};function tod({cascadeId"
+  ],
+  [
+    "\"Couldn't start the coordinator:\"",
+    "\"无法启动协调智能体：\""
+  ],
+  [
+    "nt=null,A(null),h?.({title:\"Account connection was not completed.\",tag:\"remote-automation-authoriz",
+    "nt=null,A(null),h?.({title:\"尚未完成账户连接。\",tag:\"remote-automation-authoriz"
+  ],
+  [
+    "ounded bg-secondary\",title:\"Pause this agent; it keeps its place and streams. Resume to continue.\",\"aria-label\":\"Pause\",onClick:()",
+    "ounded bg-secondary\",title:\"暂停此智能体。其当前位置和画面流会保留，恢复后可继续。\",\"aria-label\":\"Pause\",onClick:()"
+  ],
+  [
+    "\"agy-tile-handback shrink-0 px-2 py-0.5 rounded bg-secondary\",title:\"Resume this agent where it paused\",\"aria-label\":\"Resume\",onClick:(",
+    "\"agy-tile-handback shrink-0 px-2 py-0.5 rounded bg-secondary\",title:\"从暂停位置恢复此智能体\",\"aria-label\":\"Resume\",onClick:("
+  ],
+  [
+    "-red-600 text-white\",title:\"Stop this agent\",\"aria-label\":\"Stop\",onClick:()=",
+    "-red-600 text-white\",title:\"停止此智能体\",\"aria-label\":\"Stop\",onClick:()="
+  ],
+  [
+    ":!1,showAgentLabel:!0};c=c?\"Back to all agents\":\"Focus this tile\";return F.createElement",
+    ":!1,showAgentLabel:!0};c=c?\"返回所有智能体\":\"Focus this tile\";return F.createElement"
+  ],
+  [
+    "ole:\"toolbar\",\"aria-label\":\"Filter agents\",\"data-agy-agent-filter\":\"\",onKe",
+    "ole:\"toolbar\",\"aria-label\":\"筛选智能体\",\"data-agy-agent-filter\":\"\",onKe"
+  ],
+  [
+    "f===0?\"bg-secondary\":\"\"}`},\"All agents\"),a.map(({provider:k,tile:l},m)=",
+    "f===0?\"bg-secondary\":\"\"}`},\"所有智能体\"),a.map(({provider:k,tile:l},m)="
+  ],
+  [
+    "}),\"Stop all agents\")):",
+    "}),\"停止所有智能体\")):"
+  ],
+  [
+    "\"absolute inset-0 flex items-center justify-center text-sm text-muted-foreground\"},\"Waiting for the agents\\u2019 windows\\u2026\"))};const IQd=new Set([\"127.0.0.1\"",
+    "\"absolute inset-0 flex items-center justify-center text-sm text-muted-foreground\"},\"正在等待智能体窗口…\"))};const IQd=new Set([\"127.0.0.1\""
+  ],
+  [
+    "minimized:\"Minimized\",redacted:\"Hidden by policy\",starting:\"Starting preview\\u2026\",ended:\"Stream ended\",waiting:\"Waiting for video\\u2026\"},xRd=new Map([[\"secure_field\",\"A password or secure field is on screen.\"",
+    "minimized:\"Minimized\",redacted:\"已按策略隐藏\",starting:\"正在启动预览…\",ended:\"画面传输已结束\",waiting:\"正在等待画面…\"},xRd=new Map([[\"secure_field\",\"A password or secure field is on screen.\""
+  ],
+  [
+    "`Hidden by policy (${g}).`:\"Hidden by the preview policy.\":void 0;a=d.call(F,\"div\",{className",
+    "`Hidden by policy (${g}).`:\"已按预览策略隐藏。\":void 0;a=d.call(F,\"div\",{className"
+  ],
+  [
+    ".createElement(\"span\",null,\"Code Preview\"),\nF.createElement(Ty,{name:\"chevron_right\"",
+    ".createElement(\"span\",null,\"代码预览\"),\nF.createElement(Ty,{name:\"chevron_right\""
+  ],
+  [
+    ":\"Font size\",description:l?\"Appears larger on mobile\":void 0,value:Buc(k),options:$i,",
+    ":\"Font size\",description:l?\"在移动设备上显示更大\":void 0,value:Buc(k),options:$i,"
+  ],
+  [
+    "\"shrink-0 text-muted-foreground\"}),ariaLabel:\"GitHub: not signed in\",action:F.createElement(Dob,{onConnect",
+    "\"shrink-0 text-muted-foreground\"}),ariaLabel:\"GitHub：未登录\",action:F.createElement(Dob,{onConnect"
+  ],
+  [
+    "ndow?[{id:\"switch\",heading:\"Switch To\",items:[{id:\"this-computer\",labe",
+    "ndow?[{id:\"switch\",heading:\"切换到\",items:[{id:\"this-computer\",labe"
+  ],
+  [
+    "reason===\"no_audio_detected\"?\"Microphone silent\":\"Microphone problem\",message:ed.message||\"Check that the microphone is unmuted and the right input device is selected.\"",
+    "reason===\"no_audio_detected\"?\"麦克风无声\":\"麦克风异常\",message:ed.message||\"Check that the microphone is unmuted and the right input device is selected.\""
+  ],
+  [
+    "F.createElement(Gfd,{title:\"Voice dictation unavailable\",errorMessage:yb,onDismiss:()=>Sc",
+    "F.createElement(Gfd,{title:\"语音听写不可用\",errorMessage:yb,onDismiss:()=>Sc"
+  ],
+  [
+    "Retrying transcription (attempt ${oe})\\u2026`:\"Transcribing audio\\u2026\"),F.createElement(DK,{type:\"button\"",
+    "Retrying transcription (attempt ${oe})\\u2026`:\"正在转写音频…\"),F.createElement(DK,{type:\"button\""
+  ],
+  [
+    "\"icon-sm\",onClick:nc,\"aria-label\":\"Stop transcription\"},F.createElement(Ty,{name:\"close\"",
+    "\"icon-sm\",onClick:nc,\"aria-label\":\"停止转写\"},F.createElement(Ty,{name:\"close\""
+  ],
+  [
+    "{id:\"interruptAgent\",label:\"Interrupt Agent\"};\nvar gid=({isLoading:a,dropdownPlacement",
+    "{id:\"interruptAgent\",label:\"中断智能体\"};\nvar gid=({isLoading:a,dropdownPlacement"
+  ],
+  [
+    "label:\"App version\",rightElement:F.createElement(\"span\",{\"data-testid\":\"app-version\"",
+    "label:\"应用版本\",rightElement:F.createElement(\"span\",{\"data-testid\":\"app-version\""
+  ],
+  [
+    "F.createElement(\"span\",{className:\"text-sm opacity-50\"},\"No models available\"),F.createElement(Qed",
+    "F.createElement(\"span\",{className:\"text-sm opacity-50\"},\"没有可用模型\"),F.createElement(Qed"
+  ],
+  [
+    "granted:\"Allowed \\u2713\",missing:\"Missing\",waiting:\"Waiting\\u2026\",relaunch:\"Needs relaunch\"",
+    "granted:\"已授权 ✓\",missing:\"未授权\",waiting:\"等待授权…\",relaunch:\"需要重新启动\""
+  ],
+  [
+    "F.createElement(\"span\",{className:\"text-sm font-medium text-foreground\"},\n\"VS Code keyboard shortcuts\")",
+    "F.createElement(\"span\",{className:\"text-sm font-medium text-foreground\"},\n\"VS Code 快捷键\")"
+  ],
+  [
+    "c=[{value:2,slug:\"non-technical\",label:c.project4k.title,description:c.project4k.description,icon:\"work\"},{value:1,slug:\"developer\",label:c.default.title,description:c.default.description,icon:\"handyman\"}]",
+    "c=[{value:2,slug:\"non-technical\",label:c.project4k.title===\"Knowledge Work\"?\"知识工作\":c.project4k.title,description:c.project4k.description===\"Simplified interface for research, writing, and everyday tasks.\"?\"适用于研究、写作和日常任务的简洁界面。\":c.project4k.description,icon:\"work\"},{value:1,slug:\"developer\",label:c.default.title===\"Software Engineering\"?\"软件工程\":c.default.title,description:c.default.description===\"Full interface for coding, developer tools, and managing agents.\"?\"适用于编程、使用开发工具和管理智能体的完整界面。\":c.default.description,icon:\"handyman\"}]"
+  ],
+  [
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"Notifications\"",
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"通知\""
+  ]
+]

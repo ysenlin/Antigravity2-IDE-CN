@@ -1,10 +1,13 @@
 # 当前架构事实
 
-> 更新日期：2026-11-15。本文记录当前仓库与已观察的运行架构。
+> 更新日期：2026-11-26。本文记录当前仓库与已观察的运行架构。
 
 ## 交付形态
 
-- 当前脚本面向 Antigravity IDE `2.7.0`，内部 commit `71bedb45923debaf49871bdcb7c7d3a47918e247`，补丁标记 `2.7.0.1`。本机升级验收见 [T35](../tasks/2026-11-15/task_20261115_T35_upgrade-270.md)；下方 2.6.0 记录保留其历史证据边界。
+- 当前源码目标为 Antigravity IDE `2.9.0`，内部 commit `021820754b38bd33967f549fa46e3962c493e320`，补丁标记 `2.9.0.1`。两端安装内 agy 扩展为 1.13.0。官方移除了 iframe 加载中途的自动重载，补丁沿用官方等待和重试逻辑。试验与验证记录见 [T47](../tasks/2026-11-25/task_20261125_T47_upgrade-290.md)。
+- 官方清单在适配期间切换至 agy 1.5.17。1.5.16 和 1.5.17 各自的 Windows x64 与 macOS arm64 前端原文逐字节相同，分别选择 `agy_hub_web_1516` 和 `agy_hub_web_1517`。1.5.17 的设置和模型菜单按真实渲染位置执行精确替换，设置搜索保留中英文匹配。新旧缓存分别使用独立的规则摘要和缓存摘要，历史受管代继续按安装时的元组验证。见 [T49](../tasks/2026-11-25/task_20261125_T49_hub1517-visible-localization.md)。
+- 1.5.18 的 macOS arm64 和 Windows x64 官方前端原文逐字节相同，绑定 `agy_hub_web_1518` 与独立缓存身份。升级场景保留 11 项基线，市场专项加入必需检查。[T54](../tasks/2026-11-26/task_20261126_T54_upgrade-agy1518.md)
+- 2.8.0 的隔离安装和恢复见 [T41](../tasks/2026-11-22/task_20261122_T41_upgrade-280.md)，日常安装、登录后的覆盖及 1.5.15 验收分别见 [T42](../tasks/2026-11-22/task_20261122_T42_mac280-live.md)、[T43](../tasks/2026-11-22/task_20261122_T43_logged-in-ui.md) 和 [T46](../tasks/2026-11-23/task_20261123_T46_plugins-agy1515.md)。
 - 2.5.2 起只交付脚本补丁。Windows/macOS 入口调用 IDE 自带运行时执行 `patch_cli.js`，核心事务在 `patch_core.js`；历史 VSIX/Python 路径只存在于历史记录。
 - 对外交付仓库源码，tag 发布使用平台自动提供的源码归档；不再维护自定义运行时 ZIP 构建入口。
 
@@ -17,7 +20,7 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 的 `agy_hub_web_151`、1.5.2 的 `agy_hub_web_152` 和 1.5.9 的 `agy_hub_web_159` HTTP 前端模块；1.5.9 官方 Windows/macOS 原文已核对逐字节相同。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
+- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 的 `agy_hub_web_151`、1.5.2 的 `agy_hub_web_152`、1.5.9 的 `agy_hub_web_159`、1.5.14 的 `agy_hub_web_1514`、1.5.15 的 `agy_hub_web_1515`、1.5.16 的 `agy_hub_web_1516`、1.5.17 的 `agy_hub_web_1517` 和 1.5.18 的 `agy_hub_web_1518` HTTP 前端模块；1.5.9、1.5.14、1.5.15、1.5.16、1.5.17、1.5.18 各自的官方 Windows/macOS 原文已核对逐字节相同。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。

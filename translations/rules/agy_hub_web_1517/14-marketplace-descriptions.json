@@ -1,0 +1,18 @@
+[
+  [
+    "\"text-sm text-muted-foreground mt-0.5 line-clamp-2\"},z.plugin?.description||\"No description available.\")),F.createElement(\"div\",{className",
+    "\"text-sm text-muted-foreground mt-0.5 line-clamp-2\"},z.plugin?.description||\"暂无描述。\")),F.createElement(\"div\",{className"
+  ],
+  [
+    ".createElement(R4,{text:b||\"No description available.\",query:l}))),F.createElement(\"div\"",
+    ".createElement(R4,{text:b||\"暂无描述。\",query:l}))),F.createElement(\"div\""
+  ],
+  [
+    "\"text-muted-foreground leading-relaxed m-0\"},ba.description||\"No description available.\")),Aa&&F.createElement(\"div\",{className",
+    "\"text-muted-foreground leading-relaxed m-0\"},_agZhHubCatalogDescription(ba)||\"暂无描述。\")),Aa&&F.createElement(\"div\",{className"
+  ],
+  [
+    "createElement(R4,{text:a.description||\"No description available.\",query:u}))),F.createElement(\"div\"",
+    "createElement(R4,{text:a.description||\"暂无描述。\",query:u}))),F.createElement(\"div\""
+  ]
+]

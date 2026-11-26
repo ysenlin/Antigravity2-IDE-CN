@@ -5,19 +5,19 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { injectHubLoader, preserveHubNavigation, buildCandidates, PATCH_MARKER } = require('../patch_core');
+const { injectHubLoader, applyPatch, buildCandidates, PATCH_MARKER } = require('../patch_core');
 const { createHubLoader, compileHubSource } = require('../hub_loader');
 const crypto = require('node:crypto');
 const { loadRuleSet } = require('../rules_loader');
 const { HUB_IDENTITY } = require('../patch_core');
 
 function watcherHarness(content) {
-    const start = content.indexOf('function sq(');
-    const end = content.indexOf('pq.getErrorWatcherScript=sq;', start);
+    const end = content.indexOf('ts.getErrorWatcherScript=ws;');
+    const start = content.lastIndexOf('function ws(', end);
     assert.ok(start >= 0 && end > start, 'actual watcher function required');
     const render = vm.runInNewContext('(' + content.slice(start, end) + ')');
     const script = render('http://127.0.0.1:12345/settings-standalone?targetScreen=General', 'antigravity-iframe')
-        .replace(/^\s*<script>/, '').replace(/<\/script>\s*$/, '');
+        .replace(/^\s*(?:\/\/[^\n]*\n\s*)?<script>/, '').replace(/<\/script>\s*$/, '');
     let now = 0, sequence = 0;
     const timers = new Map(), listeners = [], messages = [], navigations = [];
     const elements = new Map();
@@ -35,7 +35,7 @@ function watcherHarness(content) {
         document: { getElementById: name => elements.get(name) },
         window: { addEventListener: (_event, handler) => listeners.push(handler) },
         acquireVsCodeApi: () => ({ postMessage: data => messages.push({ at: now, ...data }) }),
-        Date: { now: () => now }, URL, console: { debug() {}, warn() {} },
+        Date: { now: () => now }, URL, URLSearchParams, console: { debug() {}, warn() {} },
         setTimeout(handler, delay) { const id = ++sequence; timers.set(id, { handler, at: now + delay }); return id; },
         clearTimeout: id => timers.delete(id),
     });
@@ -62,12 +62,7 @@ test('actual hub watcher keeps a valid in-flight load and preserves timeout, ret
     const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
     if (!sample) return t.skip('explicit original watcher sample required');
     const original = fs.readFileSync(path.join(sample, 'extensions/agy/vscode/extension.js'), 'utf8');
-    const patched = preserveHubNavigation(PATCH_MARKER + '\n' + original);
-    const native = watcherHarness(original);
-    native.advance(1800);
-    assert.equal(native.navigations.length, 1, 'original fault: blind navigation interrupts the pending script');
-
-    const loading = watcherHarness(patched);
+    const loading = watcherHarness(original);
     loading.advance(3000);
     assert.equal(loading.navigations.length, 0);
     loading.message({ source: 'antigravity-iframe' }, {});
@@ -78,27 +73,27 @@ test('actual hub watcher keeps a valid in-flight load and preserves timeout, ret
     assert.equal(loading.messages.find(message => message.type === 'connected').at, 3000);
     assert.equal(loading.messages.some(message => message.type === 'connectTimeout'), false);
 
-    const late = watcherHarness(patched);
-    late.advance(6699);
+    const late = watcherHarness(original);
+    late.advance(14399);
     assert.equal(late.errorVisible(), false);
-    late.advance(6700);
+    late.advance(14400);
     assert.equal(late.errorVisible(), true, 'genuine timeout remains visible at the original deadline');
-    assert.equal(late.messages.find(message => message.type === 'connectTimeout').at, 6700);
-    late.advance(7500);
+    assert.equal(late.messages.find(message => message.type === 'connectTimeout').at, 14400);
+    late.advance(15500);
     late.message({ source: 'antigravity-iframe' });
     assert.equal(late.errorVisible(), false, 'late successful connection still restores the view');
 
-    const retry = watcherHarness(patched);
-    retry.advance(6700);
+    const retry = watcherHarness(original);
+    retry.advance(14400);
     retry.retry();
     assert.equal(retry.errorVisible(), false);
     assert.equal(retry.navigations.length, 1, 'manual retry still navigates');
     assert.equal(retry.messages.some(message => message.type === 'reload'), true);
-    retry.advance(7500);
+    retry.advance(15500);
     retry.message({ source: 'antigravity-iframe' });
     assert.equal(retry.messages.some(message => message.type === 'connected'), true);
 
-    const recovery = watcherHarness(patched);
+    const recovery = watcherHarness(original);
     recovery.message({ source: 'antigravity-error', type: 'showError', detail: 'fixture failure' });
     assert.equal(recovery.navigations.at(-1).value, 'about:blank');
     recovery.message({ source: 'antigravity-iframe' });
@@ -106,17 +101,14 @@ test('actual hub watcher keeps a valid in-flight load and preserves timeout, ret
     recovery.message({ source: 'antigravity-error', type: 'recovering', attempt: 1, maxAttempts: 3 });
     assert.equal(recovery.errorVisible(), false);
     assert.equal(recovery.navigations.at(-1).value, 'about:blank');
-    recovery.message({ source: 'antigravity-error', type: 'serverChanged', origin: 'http://127.0.0.1:54321' });
-    assert.equal(recovery.navigations.at(-1).value, 'http://127.0.0.1:54321/settings-standalone?targetScreen=General');
+    recovery.message({ source: 'antigravity-error', type: 'serverChanged', origin: 'http://127.0.0.1:54321',
+        bootstrapToken: 'fixture-only' });
+    assert.equal(recovery.navigations.at(-1).value, 'http://127.0.0.1:54321/settings-standalone?targetScreen=General#t=fixture-only');
     recovery.message({ source: 'antigravity-iframe' });
     assert.equal(recovery.messages.find(message => message.type === 'connected').reconnect, true);
-
-    assert.throws(() => preserveHubNavigation(original), /marker/);
-    assert.throws(() => preserveHubNavigation(PATCH_MARKER + '\nno watcher'), /seam/);
-    assert.throws(() => preserveHubNavigation(PATCH_MARKER + '\n' + original + original), /seam/);
 });
 
-test('production candidate applies the watcher change across platforms', t => {
+test('production candidate localizes the official watcher across platforms', t => {
     const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
     if (!sample) return t.skip('explicit clean sample required for production candidate');
     const isolated = path.join(require('node:os').tmpdir(), 'ag-hub-watcher-' + crypto.randomBytes(8).toString('hex'));
@@ -139,6 +131,151 @@ test('production candidate applies the watcher change across platforms', t => {
     assert.equal(loading.errorDetail(), detail);
     assert.equal(watcherHarness(windows.files[watcher].toString()).navigations.length, 0);
     assert.equal(fs.existsSync(isolated), false, 'candidate generation must not write into any profile or backup');
+});
+
+test('the production extension starts and recovers from the managed generation without staging or downloading', async t => {
+    const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
+    if (!sample) return t.skip('explicit clean sample required for managed startup and recovery');
+    const installDir = path.resolve(sample);
+    const isolated = path.join(require('node:os').tmpdir(), 'ag-managed-start-' + crypto.randomBytes(8).toString('hex'));
+    const relative = 'extensions/agy/vscode/extension.js';
+    const options = { installDir, packageDir: path.resolve(__dirname, '..'), backupRoot: path.join(isolated, 'backups'),
+        languagePacksPath: path.join(isolated, 'no-languagepacks.json'), managedRuntime: { binding: { platform: 'darwin' } } };
+    const result = buildCandidates(options);
+    assert.equal(result.ok, true, result.reason);
+    const source = result.files[relative].toString();
+    new vm.Script(source, { filename: relative });
+
+    const methods = [
+        ['async getHostDiagnostics(){', 'getInstalledTargetPath(){'],
+        ['schedulePeriodicUpdateCheck(){', 'triggerPeriodicUpdateCheck(){'],
+        ['async acquireInstalledBinaryPath(a,b,c,d){', 'async waitForServerReady('],
+        ['async start(a,b,c,d){', 'async stop(a){'],
+    ].map(([start, next]) => {
+        const begin = source.indexOf(start), end = source.indexOf(next, begin + start.length);
+        assert.ok(begin >= 0 && end > begin, start);
+        return source.slice(begin, end);
+    });
+    const calls = [], log = [];
+    const selection = { path: '/fixture/managed/agy', version: '9.8.7' };
+    const runtime = {
+        async acquire() { calls.push('acquire'); return selection; },
+        async revalidate(binary) { calls.push('revalidate'); assert.equal(binary, selection.path); return selection.path; },
+        owns: binary => binary === selection.path,
+        async checkUpdates(base, output) { assert.equal(base, undefined); calls.push('read-only hint'); output.appendLine('checked'); },
+    };
+    function server(managed) {
+        const Type = vm.runInNewContext(`(class { ${methods.join('\n')} })`, {
+            zhManagedRuntime: managed, process,
+            f: { asyncContextStart: () => () => value => value },
+            ne: () => calls.push('security'), pe: () => calls.push('proxy'),
+            na: { existsSync: () => true }, ve: () => undefined, ye: () => 100,
+            l: { workspace: { workspaceFolders: [], getConfiguration: () => ({ get: () => [] }) } },
+            re: () => '/fixture', qe: () => ({}), We: () => false, $e: () => 'fixture failure', Ye: () => false,
+            qa: { CdeAuthService: { getInstance: () => ({ isCdeEnvironment: () => false }) } },
+            cc: () => assert.fail('managed diagnostics must not execute a path for its version'),
+            setTimeout: () => { calls.push('native timer'); return {}; },
+        });
+        return Object.assign(new Type(), {
+            getOrCreateOutputChannel: () => ({ appendLine: line => log.push(line) }), getOutputChannelLogs: () => [],
+            getInstalledTargetPath: () => assert.fail('managed startup must not resolve the shared binary path'),
+            binaryAcquirer: () => assert.fail('managed startup must not use the native downloader'),
+            promoteStagedBinaryOnSkipAcquire: async () => { calls.push('native promotion'); return true; },
+            cancelPendingRecovery() {}, startHeartbeat() {}, maybePromptStaleServerUpgrade() {}, cancelPeriodicUpdateTimer() {},
+            resolvePeriodicUpdateCheckIntervalMs: () => 100, wasSuspendedSince: () => false,
+            recordRunningServerVersion(version) { this.runningCliVersion = version; },
+            async resolveStartupPort() { return { port: 12345 }; },
+            async spawnAndWaitForPort({ binaryPath }) {
+                assert.equal(binaryPath, selection.path);
+                calls.push('spawn');
+                this.serverProcess = {};
+                return { ready: true };
+            },
+        });
+    }
+    const startOptions = { context: { extensionPath: '/fixture' } };
+    const first = server(runtime);
+    assert.equal((await first.getHostDiagnostics()).binaryPath, '');
+    assert.equal(await first.start(startOptions), 'http://127.0.0.1:12345');
+    assert.equal((await first.getHostDiagnostics()).binaryVersion, selection.version);
+    assert.equal((await first.getHostDiagnostics()).binaryPath, selection.path);
+    assert.deepEqual(calls.splice(0), ['security', 'proxy', 'acquire', 'spawn', 'read-only hint']);
+    assert.deepEqual(log.splice(0), ['checked']);
+
+    const recovered = server(runtime);
+    recovered.lastBinaryPath = selection.path;
+    recovered.lastCliVersion = selection.version;
+    recovered.backgroundInstalledCliVersion = '9.9.0';
+    assert.equal(await recovered.start({ ...startOptions, skipAcquire: true }), 'http://127.0.0.1:12345');
+    assert.deepEqual(calls.splice(0), ['revalidate', 'spawn', 'read-only hint']);
+    assert.equal(recovered.runningCliVersion, selection.version);
+
+    const refused = new Error('fixture generation identity changed');
+    for (const stage of ['acquire', 'revalidate']) {
+        const rejected = server({ ...runtime, async [stage]() { throw refused; } });
+        if (stage === 'revalidate') rejected.lastBinaryPath = selection.path;
+        assert.equal(await rejected.start({ ...startOptions, skipAcquire: stage === 'revalidate' }).catch(error => error), refused);
+        assert.deepEqual(calls.splice(0), stage === 'acquire' ? ['security', 'proxy'] : []);
+    }
+
+    const native = server(undefined);
+    native.lastBinaryPath = selection.path;
+    native.lastCliVersion = selection.version;
+    await native.start({ ...startOptions, skipAcquire: true });
+    assert.deepEqual(calls.splice(0), ['native promotion', 'spawn', 'native timer']);
+    assert.equal(native.lastDownloadReason, 'staged_promoted');
+
+    const micStart = source.indexOf('async spawnLocalMicServe()');
+    const micVersionGate = source.indexOf('if(!c||!Kb(c,this.minBinaryVersion))', micStart);
+    assert.ok(micStart !== -1 && micVersionGate > micStart, 'real microphone version gate');
+    const micSelection = source.slice(micStart, micVersionGate) + 'return { path: d, version: c };}finally{b()}}';
+    function microphone(managed, lookup) {
+        const Type = vm.runInNewContext('(class { ' + micSelection + ' })', {
+            zhManagedRuntime: managed,
+            f: { asyncContextStart: () => () => value => value },
+        });
+        return Object.assign(new Type(), {
+            acquireBinaryPathFn: async () => selection.path,
+            enforceSpawnRateLimit() {},
+            getBinaryVersionFn: lookup,
+        });
+    }
+    const sharedLookup = () => assert.fail('managed microphone must use the admitted version of its executable');
+    assert.deepEqual({ ...await microphone(runtime, sharedLookup).spawnLocalMicServe() }, selection);
+    await assert.rejects(microphone({ acquire: async () => ({ ...selection, path: '/fixture/other' }) },
+        sharedLookup).spawnLocalMicServe(), /microphone binary changed/);
+    assert.deepEqual({ ...await microphone(undefined, async () => '9.8.6').spawnLocalMicServe() },
+        { path: selection.path, version: '9.8.6' });
+    assert.equal(fs.existsSync(isolated), false);
+});
+
+test('missing or duplicated recovery seam stops patching before any write', t => {
+    const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
+    if (!sample) return t.skip('explicit clean sample required for the managed recovery seam');
+    const installDir = path.resolve(sample), target = path.join(installDir, 'extensions/agy/vscode/extension.js');
+    const raw = fs.readFileSync(target, 'utf8');
+    const seam = [
+        'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var ua= // secret-detector:ignore',
+        'this.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=T(await V(this.promoteStagedBinaryOnSkipAcquire(ua)))?"staged_promoted":v;let Dd;this.lastCliVersion=(Dd=this.backgroundInstalledCliVersion)!=null?Dd:H;',
+    ].join(raw.includes('\r\n') ? '\r\n' : '\n');
+    assert.equal(raw.split(seam).length - 1, 1);
+    const isolated = path.join(require('node:os').tmpdir(), 'ag-managed-seam-' + crypto.randomBytes(8).toString('hex'));
+    for (const replacement of [seam.replace('var ua=', 'var ua ='), '/*' + seam + '*/' + seam]) {
+        let enteredWrite = false;
+        const drift = raw.replace(seam, replacement);
+        const result = applyPatch({ installDir, backupRoot: path.join(isolated, 'backups'),
+            languagePacksPath: path.join(isolated, 'no-languagepacks.json'), managedRuntime: { binding: { platform: 'darwin' } },
+            isProcessRunning: () => false, beforeWrite() { enteredWrite = true; throw Error('unexpected publication'); },
+            fs: { ...fs, readFileSync(file, encoding) {
+                return file === target ? encoding === 'utf8' ? drift : Buffer.from(drift) : fs.readFileSync(file, encoding);
+            } },
+        });
+        assert.equal(result.ok, false);
+        assert.match(result.reason, /managed extension safety seam mismatch/);
+        assert.equal(enteredWrite, false);
+        assert.equal(fs.existsSync(isolated), false);
+        assert.equal(fs.readFileSync(target, 'utf8'), raw);
+    }
 });
 
 test('actual main safety handler preserves all original refusals before the hub seam', t => {

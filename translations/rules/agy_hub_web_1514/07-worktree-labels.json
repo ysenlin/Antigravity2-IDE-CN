@@ -1,0 +1,14 @@
+[
+  [
+    ",K=(0,E.useMemo)(()=>{switch(c.type){case \"sot\":return\"Local\";case \"copy\":return\"New Worktree\";case \"environment\":let L=k.find(M=>M.type===\"environment\"",
+    ",K=(0,E.useMemo)(()=>{switch(c.type){case \"sot\":return\"本机\";case \"copy\":return\"新建工作树\";case \"environment\":let L=k.find(M=>M.type===\"environment\""
+  ],
+  [
+    ":return nA(c.worktreeUri)??\"Unknown Worktree\";\ndefault:return\"Local\"}},[c,k]);return E.createElement",
+    ":return nA(c.worktreeUri)??\"未知工作树\";\ndefault:return\"本机\"}},[c,k]);return E.createElement"
+  ],
+  [
+    "E.createElement(zcd,{title:\"New Worktree\",icon:E.createElement(tx,{name:\"call_split\"",
+    "E.createElement(zcd,{title:\"新建工作树\",icon:E.createElement(tx,{name:\"call_split\""
+  ]
+]

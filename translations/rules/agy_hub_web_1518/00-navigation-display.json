@@ -1,0 +1,38 @@
+[
+  [
+    "email?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"Account\";return F.createElement(\"button\",{type:\"button\",\"data-testid\"",
+    "email?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"账户\";return F.createElement(\"button\",{type:\"button\",\"data-testid\""
+  ],
+  [
+    "push(\"Account\")}})):void 0},F.createElement(vec,{text:\"Settings\"}),c.map(w=>F.createElement(uec,{key:w,text:w,label:a",
+    "push(\"Account\")}})):void 0},F.createElement(vec,{text:\"设置\"}),c.map(w=>F.createElement(uec,{key:w,text:w,label:a"
+  ],
+  [
+    "createElement(F.Fragment,null,F.createElement(vec,{text:\"Workspaces\"}),g.map(w=>F.createElement(uec,{key:w.uri,text:w.name",
+    "createElement(F.Fragment,null,F.createElement(vec,{text:\"工作区\"}),g.map(w=>F.createElement(uec,{key:w.uri,text:w.name"
+  ],
+  [
+    "return b?[\"Workspaces\",OB(b)]:c&&c!==\"outside-of-project\"?[\"Projects\",g]:d===\"outside-of-project\"?[\"Not in Project\",\"Conversations\"]:[\"Settings\",f(a)]",
+    "return b?[\"工作区\",OB(b)]:c&&c!==\"outside-of-project\"?[\"项目\",g]:d===\"outside-of-project\"?[\"不在项目中\",\"会话\"]:[\"设置\",f(a)]"
+  ],
+  [
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"Settings\")),F.createElement(\"div\",{className",
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"设置\")),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"Workspaces\")),\nF.createElement(\"div\",{className",
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"工作区\")),\nF.createElement(\"div\",{className"
+  ],
+  [
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"Projects\")),F.createElement(\"div\",{className",
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"项目\")),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"text-sm text-muted-foreground hover:text-foreground mx-4 py-1 cursor-pointer border-none bg-transparent text-left transition-colors select-none hover:underline font-medium outline-none\",onClick:()=>{y(!x)}},x?\"Show Less\":\"Show All\"))),t&&F.createElement(F.Fragment",
+    "\"text-sm text-muted-foreground hover:text-foreground mx-4 py-1 cursor-pointer border-none bg-transparent text-left transition-colors select-none hover:underline font-medium outline-none\",onClick:()=>{y(!x)}},x?\"收起\":\"显示全部\"))),t&&F.createElement(F.Fragment"
+  ],
+  [
+    "({type:\"section-header\",id:\"section-standalone\",title:\"Conversations\",headerActions:k,isCollapsed:Z,isCollapsible:!0,collapseId",
+    "({type:\"section-header\",id:\"section-standalone\",title:\"会话\",headerActions:k,isCollapsed:Z,isCollapsible:!0,collapseId"
+  ]
+]

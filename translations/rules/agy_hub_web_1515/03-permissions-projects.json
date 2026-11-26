@@ -1,0 +1,362 @@
+[
+  [
+    "!1,getDisabledReason:a=>a.sandboxSupported??!0?void 0:\"Terminal sandbox is not supported in this environment\"},cascadeAutoExecutionPolicy:{getEffectiveValue:(a,b)=>",
+    "!1,getDisabledReason:a=>a.sandboxSupported??!0?void 0:\"当前环境不支持终端沙箱\"},cascadeAutoExecutionPolicy:{getEffectiveValue:(a,b)=>"
+  ],
+  [
+    "void 0:\"Terminal sandbox is not supported in this environment\"},permissionPreset",
+    "void 0:\"当前环境不支持终端沙箱\"},permissionPreset"
+  ],
+  [
+    ")?\"managed by your organization\"",
+    ")?\"由您的组织管理\""
+  ],
+  [
+    "return\"Terminal sandbox is not supported in this environment\"",
+    "return\"当前环境不支持终端沙箱\""
+  ],
+  [
+    "\"Checking availability\\u2026\"",
+    "\"正在检查可用性…\""
+  ],
+  [
+    "))return\"Disabled by organization policy\"}}},",
+    "))return\"已被组织策略禁用\"}}},"
+  ],
+  [
+    ":b,getDisabledReason:a=>a.permissionPresetLocked===!0?\"managed by your organization\":void 0}};\nfunction aob(a){var b=a.sandboxSupported??!",
+    ":b,getDisabledReason:a=>a.permissionPresetLocked===!0?\"由您的组织管理\":void 0}};\nfunction aob(a){var b=a.sandboxSupported??!"
+  ],
+  [
+    "E.createElement(bV,{id:C.id,title:SOb(C,{browserPaneEngine:c})},E.createElement($U",
+    "E.createElement(bV,{id:C.id,title:ZU(SOb(C,{browserPaneEngine:c}))},E.createElement($U"
+  ],
+  [
+    "[\"builtinBrowserDownloadDir\",{isProviderSetting:!1,screen:\"Browser\",label:\"Download location\"}]",
+    "[\"builtinBrowserDownloadDir\",{isProviderSetting:!1,screen:\"Browser\",label:\"下载位置\"}]"
+  ],
+  [
+    ":\"flex flex-col gap-0.5\"},E.createElement(\"span\",null,\"Folder where files downloaded in the built-in browser are saved.\"),E.createElement(\"span\",{\"data-testid\":\"builtin-browser-download-dir-value\"",
+    ":\"flex flex-col gap-0.5\"},E.createElement(\"span\",null,\"内置浏览器下载文件的保存文件夹。\"),E.createElement(\"span\",{\"data-testid\":\"builtin-browser-download-dir-value\""
+  ],
+  [
+    "null);b.setPrefValue(\"builtinBrowserDownloadDir\",\"\")}},\"Reset\"),E.createElement(lJ,{type:\"button\",variant:\"secondary\"",
+    "null);b.setPrefValue(\"builtinBrowserDownloadDir\",\"\")}},\"重置\"),E.createElement(lJ,{type:\"button\",variant:\"secondary\""
+  ],
+  [
+    "title:C.title,id:C.id,subtitle:n?\"The browser subagent has been disabled by your administrator. Contact your administrator to enable browser use.\":",
+    "title:ZU(C.title),id:C.id,subtitle:n?\"您的管理员已禁用浏览器子智能体。请联系管理员以启用浏览器。\":"
+  ],
+  [
+    "label:\"Browser actuation rules\",description:l?\"Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.\":E.createElement(E.Fragment,\nnull,\"Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires\",\" \",",
+    "label:\"浏览器操作规则\",description:l?\"配置浏览器子智能体允许和拒绝访问的网址。它在内置浏览器中运行，无需另行安装浏览器。\":E.createElement(E.Fragment,\nnull,\"配置浏览器子智能体允许和拒绝访问的网址（通过 /browser 调用）。需要安装\",\" \","
+  ],
+  [
+    "}},\"Edit\")})));return",
+    "}},\"编辑\")})));return"
+  ],
+  [
+    "{title:\"Browser\"",
+    "{title:\"浏览器\""
+  ],
+  [
+    "\"Configure built-in browser, link opening, and browser subagent preferences.\"",
+    "\"配置内置浏览器、链接打开方式和浏览器子智能体偏好。\""
+  ],
+  [
+    "[pa,na]=(0,E.useState)(\"local\"),Aa=[{id:\"local\",label:\"This Computer\"},{id:\"cloud\",label:\"Remote\"}],{cloudPreset:Ma,cloudGrants",
+    "[pa,na]=(0,E.useState)(\"local\"),Aa=[{id:\"local\",label:\"本机\"},{id:\"cloud\",label:\"Remote\"}],{cloudPreset:Ma,cloudGrants"
+  ],
+  [
+    "=Q?\"custom\":md,je=(0,E.useMemo)(()=>md===\"use_global\"?\"Inherit Global\":md===\n\"custom\"?\"Custom\":eX[gd][md]?.displayName??\"Custom\",[md,gd]),yb=(0,E.useMemo)(()=>md===\"use_global\"?`Inherits your Global Permissions when working ${I}.`:md===\"custom\"?\"Manually customize individual settings.\":eX[gd][md]?.longDescription??\"\",[md,gd,I]),Bc=(0,E.useMemo",
+    "=Q?\"custom\":md,je=(0,E.useMemo)(()=>md===\"use_global\"?\"继承全局设置\":md===\n\"custom\"?\"自定义\":eX[gd][md]?.displayName??\"自定义\",[md,gd]),yb=(0,E.useMemo)(()=>md===\"use_global\"?`Inherits your Global Permissions when working ${I}.`:md===\"custom\"?\"手动自定义各项设置。\":eX[gd][md]?.longDescription??\"\",[md,gd,I]),Bc=(0,E.useMemo"
+  ],
+  [
+    "className:\"flex flex-col gap-1\"},C?E.createElement(y_b,null):\"Controls the actions the agent can take.\",Fd!==\"custom\"&&E.createElement(\"span\",{className:\"flex items-center gap-1 mt-0.5\"},E.createElement(\"span\",\nnull,\"Learn more about\",\" \",E.createElement(\"span\",{className:\"font-semibold\"",
+    "className:\"flex flex-col gap-1\"},C?E.createElement(y_b,null):\"控制智能体可以执行的操作。\",Fd!==\"custom\"&&E.createElement(\"span\",{className:\"flex items-center gap-1 mt-0.5\"},E.createElement(\"span\",\nnull,\"了解更多关于\",\" \",E.createElement(\"span\",{className:\"font-semibold\""
+  ],
+  [
+    "))};var y_b=()=>E.createElement(x_b,{description:\"Controls the actions the agent can take.\",setting:\"securityPresetV1\",testId:\"security-preset-overrides-trigger\"}),z_b=()=>E.createElement(x_b,{description:\"Controls the actions the agent can take.\",setting:\"permissionPresetV2\",testId:\"permission-preset-overrides-trigger\"",
+    "))};var y_b=()=>E.createElement(x_b,{description:\"控制智能体可以执行的操作。\",setting:\"securityPresetV1\",testId:\"security-preset-overrides-trigger\"}),z_b=()=>E.createElement(x_b,{description:\"控制智能体可以执行的操作。\",setting:\"permissionPresetV2\",testId:\"permission-preset-overrides-trigger\""
+  ],
+  [
+    "createElement(E.Fragment,null,C?E.createElement(z_b,null):\"Controls the actions the agent can take.\",Te&&E.createElement(\"span\",{className:\"block\"},",
+    "createElement(E.Fragment,null,C?E.createElement(z_b,null):\"控制智能体可以执行的操作。\",Te&&E.createElement(\"span\",{className:\"block\"},"
+  ],
+  [
+    "createElement(E.Fragment,null,\"Also includes\",\" \",E.createElement(\"span\",{onClick",
+    "createElement(E.Fragment,null,\"还包括\",\" \",E.createElement(\"span\",{onClick"
+  ],
+  [
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"Global Permissions\"),\n\" \",\"when working \",I,\".\",\" \",",
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"全局权限\"),\n\" \",\"when working \",I,\".\",\" \","
+  ],
+  [
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"Learn more\"),\".\")),te=D?E.createElement(\"span\",null,\"This project was created for\"",
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"了解更多\"),\".\")),te=D?E.createElement(\"span\",null,\"This project was created for\""
+  ],
+  [
+    "read_file-${$a?\"cloud\":\"local\"}`,action:\"read_file\",label:\"File reads\",description:\"Allow/deny agent read access to specific files or directories.\",grants:Xa,onChangeGrants:mb,disabled:gb,onItemChange:xa(\"File Permissions\",\"File Reads\"),placeholder:\"e.g., /path/to/file\",borderless:!0}),E.",
+    "read_file-${$a?\"cloud\":\"local\"}`,action:\"read_file\",label:\"文件读取\",description:\"允许或拒绝智能体读取特定文件或目录。\",grants:Xa,onChangeGrants:mb,disabled:gb,onItemChange:xa(\"File Permissions\",\"File Reads\"),placeholder:\"e.g., /path/to/file\",borderless:!0}),E."
+  ],
+  [
+    "write_file-${$a?\"cloud\":\"local\"}`,action:\"write_file\",label:\"File writes\",description:\"Allow/deny agent write access to specific files or directories.\",grants:Xa,\nonChangeGrants:mb,disabled:gb,onItemChange:xa(\"File Permissions\",\"File Writes\"),placeholder:\"e.g., /path/to/file\",borderless:!0})),Jh",
+    "write_file-${$a?\"cloud\":\"local\"}`,action:\"write_file\",label:\"文件写入\",description:\"允许或拒绝智能体写入特定文件或目录。\",grants:Xa,\nonChangeGrants:mb,disabled:gb,onItemChange:xa(\"File Permissions\",\"File Writes\"),placeholder:\"e.g., /path/to/file\",borderless:!0})),Jh"
+  ],
+  [
+    "createElement(PV,{key:$a?\"cloud\":\"local\",action:\"read_url\",label:\"Read URLs\",description:\"Allow/deny agent read access to specific URLs or domains.\",grants:Xa,onChangeGrants:mb,disabled:gb,onItemChange:xa(\"Network Permissions\",\"Read URLs\"),placeholder:\"e.g., https://example.com\",borderless:!",
+    "createElement(PV,{key:$a?\"cloud\":\"local\",action:\"read_url\",label:\"读取网址\",description:\"允许或拒绝智能体读取指定网址或域名。\",grants:Xa,onChangeGrants:mb,disabled:gb,onItemChange:xa(\"Network Permissions\",\"Read URLs\"),placeholder:\"e.g., https://example.com\",borderless:!"
+  ],
+  [
+    ",label:\"Terminal commands\",\ndescription",
+    ",label:\"终端命令\",\ndescription"
+  ],
+  [
+    "\"Allow/deny specific terminal commands.\"",
+    "\"允许或拒绝执行特定的终端命令。\""
+  ],
+  [
+    ",label:\"Commands outside sandbox\"",
+    ",label:\"沙箱外命令\""
+  ],
+  [
+    "\"Allow/deny agent command execution outside the sandbox.\"",
+    "\"允许或拒绝智能体在沙箱外执行命令。\""
+  ],
+  [
+    ",label:\"MCP tools\",",
+    ",label:\"MCP 工具\","
+  ],
+  [
+    "\"External tools the agent can call via Model Context Protocol.\"",
+    "\"智能体可通过模型上下文协议调用的外部工具。\""
+  ],
+  [
+    "\"Enter tool name or server...\"",
+    "\"输入工具名称或服务器…\""
+  ],
+  [
+    "\"File access rules\"",
+    "\"文件访问规则\""
+  ],
+  [
+    "\"Configure allowed and denied paths for file reads and writes.\"",
+    "\"配置文件读写的允许和拒绝路径。\""
+  ],
+  [
+    "}},\"Open\")}),Lf=",
+    "}},\"打开\")}),Lf="
+  ],
+  [
+    "\"Network access rules\"",
+    "\"网络访问规则\""
+  ],
+  [
+    "\"Configure allowed and denied URLs for reading.\"",
+    "\"配置允许和拒绝读取的网址。\""
+  ],
+  [
+    "}},\"Open\")}),qg=",
+    "}},\"打开\")}),qg="
+  ],
+  [
+    ",label:\"Terminal commands\",badge",
+    ",label:\"终端命令\",badge"
+  ],
+  [
+    "\"Configure allowed terminal commands.\"",
+    "\"配置允许执行的终端命令。\""
+  ],
+  [
+    "}},\"Open\")}),Df=",
+    "}},\"打开\")}),Df="
+  ],
+  [
+    "{label:\"Commands outside sandbox\"",
+    "{label:\"沙箱外命令\""
+  ],
+  [
+    "\"Configure allowed commands outside the sandbox.\"",
+    "\"配置允许在沙箱外执行的命令。\""
+  ],
+  [
+    "}},\"Open\")}),Ih=",
+    "}},\"打开\")}),Ih="
+  ],
+  [
+    "\"Configure external tools via Model Context Protocol.\"",
+    "\"通过模型上下文协议配置外部工具。\""
+  ],
+  [
+    "}},\"Open\")}),$f=",
+    "}},\"打开\")}),$f="
+  ],
+  [
+    "\"Configure GitHub access policies.\"",
+    "\"配置 GitHub 访问策略。\""
+  ],
+  [
+    "\"Modify permissions for file, terminal, and MCP tools.\"",
+    "\"修改文件、终端和 MCP 工具的权限。\""
+  ],
+  [
+    "\"Modify permissions for file and terminal tools.\"",
+    "\"修改文件和终端工具的权限。\""
+  ],
+  [
+    "createElement(aV,{\"data-testid\":\"tool-permissions-row\",label:\"Tool permissions\",badge:ed>0?ed:void 0,description:Vc,rightElement:E.createElement",
+    "createElement(aV,{\"data-testid\":\"tool-permissions-row\",label:\"工具权限\",badge:ed>0?ed:void 0,description:Vc,rightElement:E.createElement"
+  ],
+  [
+    "\"Tool Permissions\"",
+    "\"工具权限\""
+  ],
+  [
+    ":\"File Permissions\"",
+    ":\"文件权限\""
+  ],
+  [
+    ");if(fb===\"network\")return E.createElement(YU,{title:\"Network Permissions\",onBack:()=>{nb(\"main\")}},Dd(E.createElement($U,null,Jh",
+    ");if(fb===\"network\")return E.createElement(YU,{title:\"网络权限\",onBack:()=>{nb(\"main\")}},Dd(E.createElement($U,null,Jh"
+  ],
+  [
+    "));if(fb===\n\"command\")return E.createElement(YU,{title:\"Terminal Commands\",onBack:()=>{nb(Gc)}},Dd(E.createElement($U,null,Ag",
+    "));if(fb===\n\"command\")return E.createElement(YU,{title:\"终端命令\",onBack:()=>{nb(Gc)}},Dd(E.createElement($U,null,Ag"
+  ],
+  [
+    ")));if(fb===\"unsandboxed\")return E.createElement(YU,{title:\"Commands Outside Sandbox\",onBack:()=>{nb(\"main\")}},E.createElement($U,null,tc))",
+    ")));if(fb===\"unsandboxed\")return E.createElement(YU,{title:\"沙箱外命令\",onBack:()=>{nb(\"main\")}},E.createElement($U,null,tc))"
+  ],
+  [
+    "createElement(E.Fragment,null,E.createElement(JV,{label:\"Outside of folders file access policy\",description:\"Configures how the agent tries to access files outside of its working folders.\",value:Oc===G.AgentSettingPolicy.UNSPECIFIED?\"Inherit Global\":Oc===G.AgentSettingPolicy.ALLOW?\"Allow\":Oc===G.AgentSettingPolicy.DENY?\n\"Deny\":\"Always Ask\",options:[...(m===\"project\"?[G.AgentSettingPolicy.UNSPECIFIED",
+    "createElement(E.Fragment,null,E.createElement(JV,{label:\"文件夹外文件访问策略\",description:\"配置智能体访问工作文件夹之外文件的方式。\",value:Oc===G.AgentSettingPolicy.UNSPECIFIED?\"继承全局设置\":Oc===G.AgentSettingPolicy.ALLOW?\"允许\":Oc===G.AgentSettingPolicy.DENY?\n\"拒绝\":\"始终询问\",options:[...(m===\"project\"?[G.AgentSettingPolicy.UNSPECIFIED"
+  ],
+  [
+    "=>!Xnb(ec,ca,m),getOptionTooltip:ec=>Xnb(ec,ca,m)?void 0:\"Disabled by organization policy\",displayResolver:ec=>ec===G.AgentSettingPolicy.UNSPECIFIED?\"Inherit Global\":ec===G.AgentSettingPolicy.ALLOW?\"Allow\":ec===G.AgentSettingPolicy.DENY?\"Deny\":\"Always Ask\",onSelect:ec=>{ka(\"Outside of folders file access policy\"",
+    "=>!Xnb(ec,ca,m),getOptionTooltip:ec=>Xnb(ec,ca,m)?void 0:\"已被组织策略禁用\",displayResolver:ec=>ec===G.AgentSettingPolicy.UNSPECIFIED?\"继承全局设置\":ec===G.AgentSettingPolicy.ALLOW?\"允许\":ec===G.AgentSettingPolicy.DENY?\"拒绝\":\"始终询问\",onSelect:ec=>{ka(\"Outside of folders file access policy\""
+  ],
+  [
+    ");Ua(ec);k?.(ec)},wide:!0}),E.createElement(JV,{label:\"Terminal command auto execution\",description:\"Controls whether terminal commands require your approval before running.\",value:Dc===G.CascadeCommandsAutoExecution.UNSPECIFIED?\"Inherit Global\":Onb(ea||Dc!==G.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX",
+    ");Ua(ec);k?.(ec)},wide:!0}),E.createElement(JV,{label:\"终端命令自动执行\",description:\"控制终端命令运行前是否需要您的批准。\",value:Dc===G.CascadeCommandsAutoExecution.UNSPECIFIED?\"继承全局设置\":Onb(ea||Dc!==G.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX"
+  ],
+  [
+    "CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX?ZL(ec,U,m,ea)?void 0:\"Disabled by organization policy\":\"Terminal sandbox is not supported in this environment\",\ndisplayResolver:ec=>ec===G.CascadeCommandsAutoExecution.UNSPECIFIED?\"Inherit Global\":ec===G.CascadeCommandsAutoExecution.EAGER?\"Always Proceed\":ec===G.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX?\"Proceed in Sandbox\":\"Require Review\",onSelect:ec=>{ka(\"Terminal Command Auto Execution\",ec",
+    "CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX?ZL(ec,U,m,ea)?void 0:\"已被组织策略禁用\":\"当前环境不支持终端沙箱\",\ndisplayResolver:ec=>ec===G.CascadeCommandsAutoExecution.UNSPECIFIED?\"继承全局设置\":ec===G.CascadeCommandsAutoExecution.EAGER?\"始终执行\":ec===G.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX?\"在沙箱中执行\":\"需要审查\",onSelect:ec=>{ka(\"Terminal Command Auto Execution\",ec"
+  ],
+  [
+    "\"project\"?E.createElement(JV,{nativeOnMobile:!0,label:\"Enable sandbox mode\",description:\"Restricts agent tools to a secure, isolated local sandbox.\",disabled:!ea||W,tooltip:ea?W?\"managed by your organization\":void 0:\"Terminal sandbox is not supported in this environment\",value:ea?W?\"Enabled\":Sc===void 0?\"Inherit Global\":Sc?\"Enabled\":\"Disabled\":\"Disabled\",options:[void 0,!0,!1],displayResolver:ec=>ec===void 0?\"Inherit Global\":\nec===!0?\"Enabled\":\"Disabled\",onSelect:ec=>{ka(\"Enable Sandbox Mode\",ec===void 0?\"Inherit Global\"",
+    "\"project\"?E.createElement(JV,{nativeOnMobile:!0,label:\"启用沙箱模式\",description:\"将智能体工具限制在安全、隔离的本地沙箱中。\",disabled:!ea||W,tooltip:ea?W?\"由您的组织管理\":void 0:\"当前环境不支持终端沙箱\",value:ea?W?\"已启用\":Sc===void 0?\"继承全局设置\":Sc?\"已启用\":\"已禁用\":\"已禁用\",options:[void 0,!0,!1],displayResolver:ec=>ec===void 0?\"继承全局设置\":\nec===!0?\"已启用\":\"已禁用\",onSelect:ec=>{ka(\"Enable Sandbox Mode\",ec===void 0?\"Inherit Global\""
+  ],
+  [
+    "\"sandbox mode value\");xd(ec);b(ec)},wide:!0}):E.createElement(aV,{label:\"Enable sandbox mode\",labelId:ee,description:\"Restricts agent tools to a secure, isolated local sandbox.\",rightElement:E.createElement(dV,{checked:ea?",
+    "\"sandbox mode value\");xd(ec);b(ec)},wide:!0}):E.createElement(aV,{label:\"启用沙箱模式\",labelId:ee,description:\"将智能体工具限制在安全、隔离的本地沙箱中。\",rightElement:E.createElement(dV,{checked:ea?"
+  ],
+  [
+    "W?!0:Sc??!1:!1,disabled:!ea||W,tooltip:ea?W?\"managed by your organization\":void 0:\"Terminal sandbox is not supported in this environment\",\"aria-labelledby\":ee,onCheckedChange:ec=>\n{ka(\"Enable Sandbox Mode\"",
+    "W?!0:Sc??!1:!1,disabled:!ea||W,tooltip:ea?W?\"由您的组织管理\":void 0:\"当前环境不支持终端沙箱\",\"aria-labelledby\":ee,onCheckedChange:ec=>\n{ka(\"Enable Sandbox Mode\""
+  ],
+  [
+    "xd(ec);b(ec)}})}))),Sd=()=>E.createElement(bV,{title:C?\"Global Permissions\":\"Agent Settings\"},E.createElement($U,null,E.createElement(JV,{nativeOnMobile:!0,label:\"Security preset\",description:Bc,disabled:Q,tooltip:Q?\"managed by your organization\":void 0,value:Fd===\"use_global\"?\"Inherit Global\":Fd===\"custom\"?\"Custom\":eX[gd][Fd]?.displayName??\"Custom\",options:[...(m===\"project\"?[\"use_global\"]:[]),...fd.presets,\"custom\"],displayResolver:ec=>\nec===\"use_global\"?\"Inherit Global\":ec===\"custom\"?\"Custom\":eX[gd][ec]?.displayName??\"Custom\",resolveOptionToDescription:ec=>ec===\"use_global\"?`Inherits your Global Permissions when working ${I}.`:ec===\"custom\"?\"Manually customize individual settings.\":eX[gd][ec]?.shortDescription,onSelect:ec=>{ka(\"Security Preset\"",
+    "xd(ec);b(ec)}})}))),Sd=()=>E.createElement(bV,{title:C?\"全局权限\":\"智能体设置\"},E.createElement($U,null,E.createElement(JV,{nativeOnMobile:!0,label:\"安全预设\",description:Bc,disabled:Q,tooltip:Q?\"由您的组织管理\":void 0,value:Fd===\"use_global\"?\"继承全局设置\":Fd===\"custom\"?\"自定义\":eX[gd][Fd]?.displayName??\"自定义\",options:[...(m===\"project\"?[\"use_global\"]:[]),...fd.presets,\"custom\"],displayResolver:ec=>\nec===\"use_global\"?\"继承全局设置\":ec===\"custom\"?\"自定义\":eX[gd][ec]?.displayName??\"自定义\",resolveOptionToDescription:ec=>ec===\"use_global\"?`Inherits your Global Permissions when working ${I}.`:ec===\"custom\"?\"手动自定义各项设置。\":eX[gd][ec]?.shortDescription,onSelect:ec=>{ka(\"Security Preset\""
+  ],
+  [
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"Learn more\"),\".\"))},E.createElement($U,null,E.createElement(JV,{nativeOnMobile:!0,label:O?\"This computer\":\"Permission preset\",description:wf,disabled:oa,tooltip:ba,value:RL[ja(r&&r",
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"了解更多\"),\".\"))},E.createElement($U,null,E.createElement(JV,{nativeOnMobile:!0,label:O?\"本机\":\"权限预设\",description:wf,disabled:oa,tooltip:ba,value:RL[ja(r&&r"
+  ],
+  [
+    "createElement(E.Fragment,null,E.createElement(bV,{title:\"Network Permissions\"},E.createElement($U,null,Lf)),!z&&E.createElement(bV,{title:\"Terminal & Tooling Permissions\"},E.createElement($U,null,Df)))):!Ra||Eb||se?E.createElement",
+    "createElement(E.Fragment,null,E.createElement(bV,{title:\"网络权限\"},E.createElement($U,null,Lf)),!z&&E.createElement(bV,{title:\"终端与工具权限\"},E.createElement($U,null,Df)))):!Ra||Eb||se?E.createElement"
+  ],
+  [
+    "createElement(E.Fragment,null,(Eb||se)&&E.createElement(bV,{title:\"Permission Settings\",subtitle:te},E.createElement($U,null,Eb&&E.createElement(JV,{nativeOnMobile:!0,label:\"Permission preset\",description:wf,disabled:oa,tooltip:ba,value:r!==\"use_global\"&&r?RL[ja(r)]?.label??r:\"Inherit Global\",options:Pd,isOptionDisabled:qa,getOptionTooltip:va,displayResolver:ec=>ec===\"use_global\"?\"Inherit Global\":RL[ec]?.label??ec,resolveOptionToDescription:ec=>\nec===\"use_global\"?`Inherits your Global Permissions when working ",
+    "createElement(E.Fragment,null,(Eb||se)&&E.createElement(bV,{title:\"权限设置\",subtitle:te},E.createElement($U,null,Eb&&E.createElement(JV,{nativeOnMobile:!0,label:\"权限预设\",description:wf,disabled:oa,tooltip:ba,value:r!==\"use_global\"&&r?RL[ja(r)]?.label??r:\"继承全局设置\",options:Pd,isOptionDisabled:qa,getOptionTooltip:va,displayResolver:ec=>ec===\"use_global\"?\"继承全局设置\":RL[ec]?.label??ec,resolveOptionToDescription:ec=>\nec===\"use_global\"?`Inherits your Global Permissions when working "
+  ],
+  [
+    ",E.createElement(bV,{title:\"Local Permissions\",subtitle:te},E.createElement($U",
+    ",E.createElement(bV,{title:\"本地权限\",subtitle:te},E.createElement($U"
+  ],
+  [
+    ":null;if(C&&w){let ec=Za?Ra?O?null:E.createElement(bV,{title:\"Permission Details\"},\nE.createElement($U,null,vc,Lf)):E.createElement(bV,{title:\"Permission Details\"},E.createElement($U,null,Qd,vc,Lf,!z&&Df)):null;return",
+    ":null;if(C&&w){let ec=Za?Ra?O?null:E.createElement(bV,{title:\"权限详情\"},\nE.createElement($U,null,vc,Lf)):E.createElement(bV,{title:\"权限详情\"},E.createElement($U,null,Qd,vc,Lf,!z&&Df)):null;return"
+  ],
+  [
+    "content:Qe})}return C&&!l?E.createElement(YU,{title:O?\"Permissions\":\"Global Permissions\",description:E.createElement(\"span\",null,O?\"Configure what the agent can do in local and remote conversations.\":\"Configure global allowed and denied resource permissions.\",\" \",y.product.customLinks.docsPermissions&&E.createElement",
+    "content:Qe})}return C&&!l?E.createElement(YU,{title:O?\"权限\":\"全局权限\",description:E.createElement(\"span\",null,O?\"配置智能体在本地和远程会话中可以执行的操作。\":\"配置全局允许和拒绝的资源权限。\",\" \",y.product.customLinks.docsPermissions&&E.createElement"
+  ],
+  [
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"Learn more\"),\".\"))},Qe):Qe};var G_b=[\"newWorkspace\",\"noProject\",\"lastWorkspace\"",
+    "\"text-link hover:underline cursor-pointer font-medium\"},\"了解更多\"),\".\"))},Qe):Qe};var G_b=[\"newWorkspace\",\"noProject\",\"lastWorkspace\""
+  ],
+  [
+    "];function H_b(a){switch(a){case \"newWorkspace\":return\"New Workspace\";case \"noProject\":return\"No Project\";case \"lastWorkspace\":return\"Last Workspace\"}}function I_b(a){switch(a){case \"newWorkspace\":return\"Create a new workspace from your first message.\";case \"noProject\":return\"Start without a workspace, for general questions.\";case \"lastWorkspace\":return\"Reuse your last workspace.\"}}function J_b(a){return G_b.includes(a)?a:\"newWorkspace\"",
+    "];function H_b(a){switch(a){case \"newWorkspace\":return\"New Workspace\";case \"noProject\":return\"No Project\";case \"lastWorkspace\":return\"Last Workspace\"}}function I_b(a){switch(a){case \"newWorkspace\":return\"根据您的首条消息创建工作区。\";case \"noProject\":return\"不使用工作区开始会话，适用于一般问题。\";case \"lastWorkspace\":return\"重复使用上次的工作区。\"}}function J_b(a){return G_b.includes(a)?a:\"newWorkspace\""
+  ],
+  [
+    "\"div\",{\"data-testid\":\"new-conversation-default-setting\"},E.createElement(JV,{label:\"New conversation button\",description:\"Which workspace the New Conversation button and keyboard shortcut start you in.\",value:H_b(m),options:[...G_b],displayResolver:H_b,resolveOptionToDescription",
+    "\"div\",{\"data-testid\":\"new-conversation-default-setting\"},E.createElement(JV,{label:\"新建会话按钮\",description:\"选择通过新建会话按钮和快捷键开始会话时使用的工作区。\",value:_agZhSettingOption(H_b(m)),options:[...G_b],displayResolver:x=>_agZhSettingOption(H_b(x)),resolveOptionToDescription"
+  ],
+  [
+    "\"Environment\":\"Terminal\"",
+    "\"Environment\":\"终端\""
+  ],
+  [
+    "title:\"Workspaces\"",
+    "title:\"工作区\""
+  ],
+  [
+    "{title:\"Labs\",id",
+    "{title:\"实验功能\",id"
+  ],
+  [
+    "\"Try out early-stage features before they ship. These may be changed or removed at any time. These features are experimental, and we make no guarantees about performance or functionality.\"",
+    "\"在正式推出前试用早期功能。这些功能随时可能更改或移除。它们属于实验功能，我们不保证其性能或功能。\""
+  ],
+  [
+    "content:ca})=>E.createElement(YU,{title:\"General\",description:\"Configure agent execution, queued message delivery, and permissions.\"},\nE.createElement(\"div\",{className:\"space-y-6\"",
+    "content:ca})=>E.createElement(YU,{title:\"通用\",description:\"配置智能体执行、排队消息发送和权限。\"},\nE.createElement(\"div\",{className:\"space-y-6\""
+  ],
+  [
+    "\"p-0.5 hover:bg-secondary rounded transition-colors flex-shrink-0\",\"aria-label\":\"Dismiss error\"},\nE.createElement(sx,{name:\"close\",className:\"w-3 h-3 opacity-60\"",
+    "\"p-0.5 hover:bg-secondary rounded transition-colors flex-shrink-0\",\"aria-label\":\"关闭错误提示\"},\nE.createElement(sx,{name:\"close\",className:\"w-3 h-3 opacity-60\""
+  ],
+  [
+    "E.createElement(lJ,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"Remove resource\",onClick:c,className:\"flex items-center justify-center h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground\"},\nE.createElement(sx,{name:\"close\",size:14}))",
+    "E.createElement(lJ,{variant:\"ghost\",size:\"icon\",\"aria-label\":\"移除资源\",onClick:c,className:\"flex items-center justify-center h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground\"},\nE.createElement(sx,{name:\"close\",size:14}))"
+  ],
+  [
+    "\"p-6 text-muted-foreground\"},\"No project selected or project management not available.\");ka=E.createElement(F_b,{key:a,",
+    "\"p-6 text-muted-foreground\"},\"未选择项目或项目管理不可用。\");ka=E.createElement(F_b,{key:a,"
+  ],
+  [
+    "onActiveSubviewChange:h});if(g!==\"main\")return ka;ja=l?\"Conversations\":E.createElement(\"div\",{className:\"flex items-center gap-2 h-7\"",
+    "onActiveSubviewChange:h});if(g!==\"main\")return ka;ja=l?\"会话\":E.createElement(\"div\",{className:\"flex items-center gap-2 h-7\""
+  ],
+  [
+    "E.createElement(\"button\",{onClick:N,className:\"text-muted-foreground hover:text-foreground transition-colors border-none bg-transparent cursor-pointer p-0.5 flex items-center justify-center rounded-md\",\n\"aria-label\":`Edit ${A.lowercase} name`}",
+    "E.createElement(\"button\",{onClick:N,className:\"text-muted-foreground hover:text-foreground transition-colors border-none bg-transparent cursor-pointer p-0.5 flex items-center justify-center rounded-md\",\n\"aria-label\":`编辑${A.lowercase===\"project\"?\"项目\":A.lowercase===\"workspace\"?\"工作区\":A.lowercase}名称`}"
+  ],
+  [
+    "createElement(\"option\",{value:\"all\"},\"All Workspaces\"),T.map(fb=>{var nb=hA(fb)||\"Workspace\"",
+    "createElement(\"option\",{value:\"all\"},\"所有工作区\"),T.map(fb=>{var nb=hA(fb)||\"Workspace\""
+  ],
+  [
+    "createElement(E.Fragment,null,!l&&E.createElement(bV,{title:Ea?\"Resources\":\"Folders\"},E.createElement($U,null,I.length===0&&E.createElement",
+    "createElement(E.Fragment,null,!l&&E.createElement(bV,{title:Ea?\"资源\":\"文件夹\"},E.createElement($U,null,I.length===0&&E.createElement"
+  ],
+  [
+    "\"text-sm text-muted-foreground text-center py-4 select-none\"},Ea?\"No resources added yet.\":\"No folders added yet.\"),I.map((fb,nb)=>{var bb=\"uri\"in",
+    "\"text-sm text-muted-foreground text-center py-4 select-none\"},Ea?\"尚未添加资源。\":\"尚未添加文件夹。\"),I.map((fb,nb)=>{var bb=\"uri\"in"
+  ],
+  [
+    "\" automation and can only be deleted by deleting that automation.\"):E.createElement(\"span\",null,\"Permanently delete\",\" \",E.createElement(\"strong\",null,H||`this ${A.lowercase",
+    "\" automation and can only be deleted by deleting that automation.\"):E.createElement(\"span\",null,\"永久删除\",\" \",E.createElement(\"strong\",null,H||`this ${A.lowercase"
+  ],
+  [
+    "current)},[]);var d=(0,E.useCallback)(f=>{RI(f);b(!0);Hm(\"Copied to clipboard\");clearTimeout(c.current);c.current=setTimeout(()=>{b(",
+    "current)},[]);var d=(0,E.useCallback)(f=>{RI(f);b(!0);Hm(\"已复制到剪贴板\");clearTimeout(c.current);c.current=setTimeout(()=>{b("
+  ],
+  [
+    "b,copy:c}=VU(),d=`${a.version} \\u00b7 ${a.track}`,f=b?\"Copied version details\":\"Copy version details\";return E.createElement(\"div\",{className:\"group relative flex items-center mx-2\"",
+    "b,copy:c}=VU(),d=`${a.version} \\u00b7 ${a.track}`,f=b?\"已复制版本详情\":\"复制版本详情\";return E.createElement(\"div\",{className:\"group relative flex items-center mx-2\""
+  ]
+]

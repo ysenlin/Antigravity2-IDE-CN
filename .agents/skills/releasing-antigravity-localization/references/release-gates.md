@@ -15,6 +15,7 @@ Use this checklist as evidence, not as a substitute for user authorization. Keep
 
 - [ ] Build and test in a temporary copy; do not modify the live install during offline work.
 - [ ] All exact translation rules match; no fuzzy or broad replacement is accepted.
+- [ ] For a Hub version upgrade, run the [localization upgrade check](../../auditing-antigravity-localization/SKILL.md) on official clean frontend samples extracted independently on macOS and Windows. Identical source digests use the same rules module.
 - [ ] JSON parses, `node --check` passes, marker appears exactly once per patched bundle, and a second run is byte-identical.
 - [ ] Existing `product.json.checksums` keys are updated only for their existing targets; unrelated keys and fields remain unchanged.
 - [ ] The reviewed source revision contains the wrappers, CLI, loader, indexed rule shards, and extension translations needed for direct script installation.
@@ -35,6 +36,7 @@ Use this checklist as evidence, not as a substitute for user authorization. Keep
 - [ ] BAT and macOS `.command` wrappers use source-directory-relative paths, handle spaces, set/clear `ELECTRON_RUN_AS_NODE`, and propagate the CLI exit code; macOS process detection matches the exact app executable and fails closed if `ps` cannot be trusted.
 - [ ] `node --test` and syntax/JSON checks are labeled offline evidence only.
 - [ ] Real launch observes window, background processes, crash/black-screen symptoms, and user-visible settings/chat/errors/MCP shell separately.
+- [ ] For a Hub version upgrade, record the candidate gate for each platform before any authorized real install. Carry the IDE version and commit, agy version, and candidate cache digest into the install and live UI records. Record the UI result for each required surface, including keyboard shortcuts, quick search, plugin permissions, and the personalization marketplace. A surface blocked by sign-in or feature availability stays pending with the reason. Use the Windows VM for its own window evidence when that is the designated test environment.
 - [ ] Git staging is task-only; `git diff --check` is clean; annotated tag peeled commit equals the intended release HEAD.
 - [ ] Commit/tag/push are individually authorized. Historical `v2.1.1` remains untouched.
 

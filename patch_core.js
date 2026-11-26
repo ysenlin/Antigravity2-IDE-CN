@@ -9,9 +9,9 @@ const { loadRuleSet } = require('./rules_loader');
 const { createHubLoader } = require('./hub_loader');
 const { createManagedRuntime } = require('./managed_runtime');
 
-const TARGET_IDE_VERSION = '2.7.0';
-const TARGET_COMMIT = '71bedb45923debaf49871bdcb7c7d3a47918e247';
-const PATCH_VERSION = '2.7.0.1';
+const TARGET_IDE_VERSION = '2.9.0';
+const TARGET_COMMIT = '021820754b38bd33967f549fa46e3962c493e320';
+const PATCH_VERSION = '2.9.0.1';
 const PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 const ANY_PATCH_MARKER = /^\/\* zh-hans-patched[^*]*\*\//;
 const BUNDLE_PATHS = {
@@ -63,14 +63,18 @@ function injectHubLoader(content, rules, macosRules, managedConfig) {
 function injectManagedExtension(content, config) {
     if (!content.startsWith(PATCH_MARKER + '\n')) throw Error('managed extension marker mismatch');
     const replacements = [
-        ['async acquireInstalledBinaryPath(a,\nb,c,d){ad();cd(c);',
-            'async acquireInstalledBinaryPath(a,\nb,c,d){ad();cd(c);if(zhManagedRuntime){let managed=await zhManagedRuntime.acquire();this.lastCacheHit=!0;this.lastCliVersion=managed.version;this.lastVersionCheckMs=0;this.lastVersionCheckSource="managed_local";this.lastVersionCheckTimeout=!1;this.lastDownloadReason=void 0;this.lastLockWaitMs=0;this.preflightAcquisition=void 0;this.forceVersionCheckOnNextAcquire=!1;this.lastBinaryPath=managed.path;return managed.path;}'],
-        ['if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var O=this.lastBinaryPath;',
-            'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var O=zhManagedRuntime?B(await E(zhManagedRuntime.revalidate(this.lastBinaryPath))):this.lastBinaryPath;'],
-        ['let c=this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;',
-            'let c=zhManagedRuntime&&this.lastBinaryPath||this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;'],
-        ['lock_wait_ms:this.lastLockWaitMs,suspend_detected:of,success:!0});return this.serverUrl}catch(Oa)',
-            'lock_wait_ms:this.lastLockWaitMs,suspend_detected:of,success:!0});if(zhManagedRuntime&&zhManagedRuntime.owns(this.lastBinaryPath))void Promise.resolve().then(()=>zhManagedRuntime.checkUpdates(()=>db(Oa,{appendLine(){}}),{appendLine:line=>{try{this.getOrCreateOutputChannel().appendLine(line)}catch{}}})).catch(()=>{});return this.serverUrl}catch(Oa)'],
+        ['async acquireInstalledBinaryPath(a,b,c,d){var g=f.asyncContextStart(),h=g();g=g(1);try{ne(process.platform,na.existsSync,c);pe();',
+            'async acquireInstalledBinaryPath(a,b,c,d){var g=f.asyncContextStart(),h=g();g=g(1);try{ne(process.platform,na.existsSync,c);pe();if(zhManagedRuntime){let managed=g(await h(zhManagedRuntime.acquire()));this.lastCacheHit=!0;this.lastCliVersion=managed.version;this.lastVersionCheckMs=0;this.lastVersionCheckSource="managed_local";this.lastVersionCheckTimeout=!1;this.lastDownloadReason=void 0;this.lastLockWaitMs=0;this.preflightAcquisition=void 0;this.forceVersionCheckOnNextAcquire=!1;this.lastBinaryPath=managed.path;return managed.path;}'],
+        ['if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var ua= // secret-detector:ignore\nthis.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=T(await V(this.promoteStagedBinaryOnSkipAcquire(ua)))?"staged_promoted":v;let Dd;this.lastCliVersion=(Dd=this.backgroundInstalledCliVersion)!=null?Dd:H;',
+            'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var ua= // secret-detector:ignore\nzhManagedRuntime?T(await V(zhManagedRuntime.revalidate(this.lastBinaryPath))):this.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=!zhManagedRuntime&&T(await V(this.promoteStagedBinaryOnSkipAcquire(ua)))?"staged_promoted":v;let Dd;this.lastCliVersion=zhManagedRuntime?H:(Dd=this.backgroundInstalledCliVersion)!=null?Dd:H;'],
+        ['let c=this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;try{g=a(await b(cc(c)))}catch{a()}',
+            'let c=zhManagedRuntime?this.lastBinaryPath||"":this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;try{g=zhManagedRuntime?this.runningCliVersion||this.lastCliVersion:a(await b(cc(c)))}catch{a()}'],
+        ['let d=a(await b(this.acquireBinaryPathFn()));if(this.disposed)throw Error("HostMicServer is disposed");var c=a(await b(this.getBinaryVersionFn()));',
+            'let d=a(await b(this.acquireBinaryPathFn()));if(this.disposed)throw Error("HostMicServer is disposed");const managed=zhManagedRuntime?a(await b(zhManagedRuntime.acquire())):void 0;if(managed&&managed.path!==d)throw Error("managed microphone binary changed");var c=managed?managed.version:a(await b(this.getBinaryVersionFn()));'],
+        ['schedulePeriodicUpdateCheck(){this.cancelPeriodicUpdateTimer();if(this.serverProcess&&this.serverUrl&&!this.isStopping){',
+            'schedulePeriodicUpdateCheck(){this.cancelPeriodicUpdateTimer();if(!zhManagedRuntime&&this.serverProcess&&this.serverUrl&&!this.isStopping){'],
+        ['m==null||m.logEvent(fa.AntigravityEvent.SERVER_START_SUCCESS,Hi);return this.serverUrl}catch(Gb)',
+            'm==null||m.logEvent(fa.AntigravityEvent.SERVER_START_SUCCESS,Hi);if(zhManagedRuntime&&zhManagedRuntime.owns(this.lastBinaryPath))void Promise.resolve().then(()=>zhManagedRuntime.checkUpdates(void 0,{appendLine:line=>{try{this.getOrCreateOutputChannel().appendLine(line)}catch{}}})).catch(()=>{});return this.serverUrl}catch(Gb)'],
     ];
     for (const [from, to] of normalizeExactRules(content, replacements)) {
         if (content.split(from).length !== 2) throw Error('managed extension safety seam mismatch');
@@ -80,23 +84,6 @@ function injectManagedExtension(content, config) {
         `const zhManagedConfig = ${JSON.stringify(config)};\nconst zhManagedRuntime = ${managedRuntimeExpression(config, 'require', 'zhManagedConfig')};\n`);
 }
 
-function preserveHubNavigation(content) {
-    if (!content.startsWith(PATCH_MARKER + '\n')) throw new Error('hub watcher marker mismatch');
-    const newline = content.includes('\r\n') ? '\r\n' : '\n';
-    const reload = [
-        '            if (attempts === Math.floor(MAX_ATTEMPTS / 2)) {',
-        '              iframe.src = IFRAME_URL;',
-        '            }',
-    ].join(newline);
-    if (content.split(reload).length !== 2) throw new Error('hub watcher reload seam mismatch');
-    const attempts = '        const MAX_ATTEMPTS = 6;';
-    if (content.split(attempts).length !== 2) throw new Error('hub watcher attempts seam mismatch');
-    // The early automatic navigation cancels in-flight validation; manual retries remain intact.
-    // Extend timeout from 3.9s (6 attempts) to 6.7s (10 attempts) to eliminate false-positive error flash during cold validation.
-    return content
-        .replace(reload, '            // Keep the current hub navigation while its script is being validated.')
-        .replace(attempts, '        const MAX_ATTEMPTS = 10;');
-}
 const NLS_PATH = 'out/nls.messages.json';
 const PRODUCT_PATH = 'product.json';
 const REQUIRED_EXTENSION_IDS = new Set(['google.google-antigravity']);
@@ -643,8 +630,6 @@ function buildCandidates(options = {}) {
         if (rules.agy_hub_web) {
             files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web,
                 rules.agy_hub_web_macos150, options.managedRuntime), 'utf8');
-            const watcherPath = BUNDLE_PATHS.agy_vscode_extension;
-            files[watcherPath] = Buffer.from(preserveHubNavigation(files[watcherPath].toString('utf8')), 'utf8');
             reportProgress(options, 'verify',
                 options.managedRuntime ? '已配置受管 agy 预编译前端缓存；启动时校验受管运行文件与缓存身份。' :
                     '仅生成原生汉化候选；未配置受管 agy，未注入 Hub 交付。');
@@ -714,6 +699,14 @@ function targetEntries(candidates, installDir) {
 
 function safeBackupName(key) {
     return key === '@active-language-pack' ? 'external/active-language-pack.json' : `files/${key}`;
+}
+
+function matchesRestoreTarget(options, key, recorded, target) {
+    if (recorded === target) return true;
+    // The IDE may rewrite the drive letter of the active language pack on startup.
+    return key === '@active-language-pack' && (options.platform || process.platform) === 'win32'
+        && typeof recorded === 'string' && /^[A-Za-z]:\\/.test(recorded) && /^[A-Za-z]:\\/.test(target)
+        && recorded[0].toUpperCase() === target[0].toUpperCase() && recorded.slice(1) === target.slice(1);
 }
 
 function allowedRestoreTargets(options, fsApi, installDir) {
@@ -829,7 +822,7 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
         const entry = expected.get(key);
         const record = manifest.files[key];
         const expectedBackup = safeBackupName(key);
-        if (!record || typeof record.target !== 'string' || path.resolve(record.target) !== path.resolve(entry.target)
+        if (!record || !matchesRestoreTarget(options, key, record.target, path.resolve(entry.target))
             || record.backup !== expectedBackup) {
             return { ok: false, reason: `invalid backup manifest entry for ${key}` };
         }
@@ -1032,7 +1025,7 @@ function applyPatch(options = {}) {
     }
 }
 
-function revertPatch(options = {}) {
+function prepareRestore(options = {}) {
     const fsApi = io(options);
     if (processIsRunning(options)) return { ok: false, reason: 'Antigravity IDE is running' };
     const inspection = inspectInstallation(options);
@@ -1064,7 +1057,7 @@ function revertPatch(options = {}) {
     }
     for (const [key, record] of Object.entries(manifest.files || {})) {
         const target = allowedTargets.get(key);
-        if (!target || typeof record.target !== 'string' || path.resolve(record.target) !== target) {
+        if (!target || !matchesRestoreTarget(options, key, record?.target, target)) {
             return { ok: false, reason: `invalid restore target for ${key}` };
         }
         if (typeof record.backup !== 'string' || record.backup !== safeBackupName(key)) {
@@ -1081,7 +1074,14 @@ function revertPatch(options = {}) {
         if (sha256(original) !== record.originalSha256) return { ok: false, reason: `backup hash does not match manifest for ${key}` };
         restoreEntries.push({ key, target, content: original });
     }
+    return { ok: true, changed: true, manifestPath: manifestFile, restoreEntries };
+}
 
+function revertPatch(options = {}) {
+    const restoration = prepareRestore(options);
+    if (!restoration.ok || !restoration.changed) return restoration;
+    const { manifestPath: manifestFile, restoreEntries } = restoration;
+    const fsApi = io(options);
     const patched = new Map(restoreEntries.map(entry => [entry.target, fsApi.readFileSync(entry.target)]));
     try {
         options.beforeWrite?.();
@@ -1134,7 +1134,6 @@ module.exports = {
     backupRoot,
     writeAtomic,
     injectHubLoader,
-    preserveHubNavigation,
     HUB_IDENTITY,
     BUNDLE_PATHS,
     PATCH_MARKER,
@@ -1145,6 +1144,7 @@ module.exports = {
     buildCandidates,
     inspectInstallation,
     managedRecoveryTargets,
+    prepareRestore,
     verifyCurrentPatch,
     revertPatch,
 };
