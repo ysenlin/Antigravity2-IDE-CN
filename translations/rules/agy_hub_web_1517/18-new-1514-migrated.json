@@ -61,7 +61,7 @@
   ],
   [
     "title:\"Shortcuts\",description:\"Manage your keybinding scheme and customize shortcuts in VS Code.\"},F.createElement(\"div\",{className",
-    "title:\"Shortcuts\",description:\"管理快捷键方案，在 VS Code 中自定义快捷键。\"},F.createElement(\"div\",{className"
+    "title:\"快捷键\",description:\"管理快捷键方案，在 VS Code 中自定义快捷键。\"},F.createElement(\"div\",{className"
   ],
   [
     ",F.createElement(pW,{title:\"Keybinding Scheme\",subtitle:\"Choose between non-colliding VS Code defaults or standalone Antigravity chords.\"},F.createElement(W9b,{\"aria-label\":\"Keybinding Scheme\",value:g,\ndisabled:!k,onValueChange",

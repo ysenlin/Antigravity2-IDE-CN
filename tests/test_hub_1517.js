@@ -8,6 +8,8 @@ const vm = require('node:vm');
 const { compileHubSource } = require('../hub_loader');
 const { FRONTEND_PROFILES, sha } = require('../managed_agy');
 const { loadRuleSet } = require('../rules_loader');
+const { verifyHubChecks } = require('./hub_upgrade_contract');
+const { marketplaceFixture } = require('./hub_upgrade_surfaces');
 
 const sourceSha256 = 'd9cdb336b22314733942ad6ebd35d268aca0bf464f98c181d0789b164ae58670';
 const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_1517;
@@ -41,18 +43,15 @@ test('agy 1.5.17 selects its indexed UI rules without replacing agy 1.5.16', () 
         '1a7fbd2adc26cf69664c07a42e872e5265fca34e11f9cd5f06d4376ce522e45d')?.rulesModule, 'agy_hub_web_1516');
 });
 
-test('[hub-upgrade:login-and-environment] official agy 1.5.17 translates its fixed login and environment strings', t => {
+test('[hub-upgrade:login-and-environment] official agy 1.5.17 translates its fixed login and environment strings', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const localized = compileSample();
     new vm.Script(localized);
-    assert.match(localized, /继续使用 Google/);
-    assert.match(localized, /登录遇到问题/);
-    assert.match(localized, /"add-env-var-button":"add-network-secret-button",onClick:\(\)=>\{O\(U\)\}\},V\?"\+ 添加变量":"\+ 添加密钥"/);
-    assert.match(localized, /onSubmit:\(\)=>\{N\(\)\},title:B\?\.kind==="raw_secret"\?"删除环境变量":"删除网络密钥"/);
-    assert.match(localized, /null,B\?\.label\),"吗？密钥删除后无法恢复。"/);
+    const credentialBindings = { addButton: 'O', addArgument: 'U', isVariable: 'V', removeButton: 'N', removing: 'B' };
+    await verifyHubChecks(t, 'login-and-environment', { candidate: localized, credentialBindings });
 });
 
-test('[hub-upgrade:settings-controls] official agy 1.5.17 renders Chinese settings without changing dropdown values or telemetry', t => {
+test('[hub-upgrade:settings-controls] official agy 1.5.17 renders Chinese settings without changing dropdown values or telemetry', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const candidate = compileSample();
     const saved = [];
@@ -68,40 +67,11 @@ test('[hub-upgrade:settings-controls] official agy 1.5.17 renders Chinese settin
     const labels = fragment(candidate, 'const v1b=new Map', ';var nW=');
     const dropdown = fragment(candidate, 'var WW=({value:', ';var X5b=');
     const search = fragment(candidate, 'function Hfc(', 'const Jfc=');
-    const view = vm.runInContext(`${labels};${dropdown};${search};({WW,W5b,mW,Hfc,Ifc,_agZhSection,_agZhSettingLabel})`, context);
-    assert.equal(view.mW('Notifications'), '通知');
-    assert.equal(view.mW('Provide Feedback'), '提交反馈');
-    assert.equal(view._agZhSection('Browser Subagent'), '浏览器子智能体');
-    assert.equal(view._agZhSettingLabel('Enable notifications for agent'), '启用智能体通知');
-    assert.equal(view._agZhSettingLabel('Enable sounds for agent'), '启用智能体提示音');
-    assert.equal(view._agZhSettingLabel('Unrecognized plugin settings'), 'Unrecognized plugin settings');
-    const settingsEntry = { screen: 'Browser', label: 'Browser JavaScript execution policy',
-        section: 'Browser Subagent', targetSection: 'browserJsExecutionPolicy' };
-    const screenEntry = { screen: 'Appearance', label: '外观' };
-    assert.equal(view.Hfc([settingsEntry, screenEntry], '浏览器 JavaScript 执行策略')[0], settingsEntry);
-    assert.equal(view.Hfc([screenEntry], 'Appearance')[0], screenEntry);
-    assert.equal(view.Hfc([screenEntry], '外观')[0], screenEntry);
-    assert.equal(view.Ifc(settingsEntry), '浏览器 › 浏览器子智能体');
-
-    const optionLabels = new Map([[0, 'Disabled'], [1, 'Request Review'], [2, '已禁用']]);
-    const setting = view.W5b({
-        settingKey: 'browserJsExecutionPolicy', label: 'Browser JavaScript execution policy',
-        options: [0, 1, 2], resolveOptionToString: option => optionLabels.get(option),
-    });
-    assert.equal(setting.props.label, '浏览器 JavaScript 执行策略');
-    const dropdownProps = setting.component(setting.props).props.rightElement.props;
-    const select = view.WW(dropdownProps);
-    assert.equal(select.props.value, 'Disabled');
-    assert.equal(select.children[0].children[0].children[0].children[0], '已禁用');
-    assert.deepEqual(Array.from(select.children[1].children[0], item => [item.props.value, item.children[0]]),
-        [['Disabled', '已禁用'], ['Request Review', '请求审查'], ['已禁用', '已禁用']]);
-    select.props.onValueChange('Request Review');
-    assert.deepEqual(saved, [['browserJsExecutionPolicy', 1]]);
-    assert.deepEqual(JSON.parse(JSON.stringify(events)),
-        [['SETTING_CHANGED', { extra: { setting: 'Browser JavaScript execution policy', value: 'Request Review' } }]]);
+    const view = vm.runInContext(`${labels};${dropdown};${search};({dropdown:WW,setting:W5b,screen:mW,search:Hfc,breadcrumb:Ifc,section:_agZhSection,settingLabel:_agZhSettingLabel})`, context);
+    await verifyHubChecks(t, 'settings-controls', { view, saved, events });
 });
 
-test('[hub-upgrade:model-selector] official agy 1.5.17 renders model badges and effort while preserving custom labels and selection', t => {
+test('[hub-upgrade:model-selector] official agy 1.5.17 renders model badges and effort while preserving custom labels and selection', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const candidate = compileSample();
     const effort = fragment(candidate, 'function iX(', 'function L7b(');
@@ -119,81 +89,11 @@ test('[hub-upgrade:model-selector] official agy 1.5.17 renders model badges and 
             return parsed && { base: parsed[1], effort: parsed[2].toLowerCase() };
         },
     });
-    const view = vm.runInContext(`${effort}\n${modelLogic}\n${picker};({q8b,iX,_agZhModelLabel,_agZhModelBadge})`, context);
-    const official = { modelId: 'gemini-4-neon-high', value: 17, label: 'Gemini 4 Neon (High)',
-        tagTitle: 'New', tagDescription: 'For most deep reasoning and complex problems' };
-    const custom = { ...official, isCustom: true };
-    const unknown = { ...official, modelId: 'provider-model-high', tagTitle: 'Leaving Soon' };
-    assert.equal(view._agZhModelLabel(official), 'Gemini 4 Neon（高）');
-    assert.equal(view._agZhModelBadge(official).tagTitle, '新');
-    assert.equal(view._agZhModelBadge(official).tagDescription, '适合大多数深入推理和复杂问题。');
-    assert.equal(view._agZhModelBadge({ ...official, tagDescription: 'Other text' }).tagDescription, 'Other text');
-    assert.equal(view._agZhModelLabel(custom), custom.label);
-    assert.equal(view._agZhModelBadge(custom), custom);
-    assert.equal(view._agZhModelBadge(unknown), unknown);
-    const carbon = { modelId: 'gemini-4-carbon-disabled', value: 1670, label: 'Gemini 4 Carbon',
-        disabled: true, tagTitle: 'Unavailable',
-        tagDescription: 'Gemini 4 Carbon is currently available to Ultra plan subscribers.' };
-    assert.equal(view._agZhModelBadge(carbon).tagTitle, '不可用');
-    assert.equal(view._agZhModelBadge({ ...carbon, value: 1 }).tagTitle, 'Unavailable');
-    const sonnet = { modelId: 'claude-sonnet-5-5-medium', label: 'Claude Sonnet 5.5 Medium', tagTitle: 'New' };
-    const flash = { modelId: 'gemini-3.8-flash-high', label: 'Gemini 3.8 Flash (High)', tagTitle: 'Leaving Soon' };
-    const gptOss = { value: 342, label: 'GPT-OSS 120B (Medium)', tagTitle: 'Notice' };
-    assert.equal(view._agZhModelLabel(sonnet), 'Claude Sonnet 5.5（中）');
-    assert.equal(view._agZhModelBadge(sonnet).tagTitle, '新');
-    assert.equal(view._agZhModelBadge(flash).tagTitle, '即将下线');
-    assert.equal(view._agZhModelLabel(gptOss), 'GPT-OSS 120B（中）');
-    assert.equal(view._agZhModelBadge(gptOss).tagTitle, '提示');
-    assert.equal(view._agZhModelBadge({ ...gptOss, value: 0 }).tagTitle, 'Notice');
-    const featuredCarbon = { modelId: 'gemini-4-carbon-medium', label: 'Gemini 4 Carbon Medium',
-        tagTitle: 'New', tagDescription: 'For your hardest, long-horizon tasks' };
-    assert.equal(view._agZhModelBadge(featuredCarbon).tagDescription, '适用于最困难的长周期任务。');
-    const flashDetails = { ...flash,
-        tagDescription: 'Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.' };
-    assert.equal(view._agZhModelBadge(flashDetails).tagDescription,
-        '使用 Gemini 4 Hydrogen 可获得更好的质量，同时消耗更少额度。将于 11 月 30 日下线。');
-    const gptOssDetails = { ...gptOss, tagDescription: 'GPT-OSS will be removed from Antigravity on November 30, 2026.' };
-    assert.equal(view._agZhModelBadge(gptOssDetails).tagDescription, 'GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 移除。');
-    assert.equal(view._agZhModelBadge({ ...gptOssDetails, value: 0 }).tagDescription, gptOssDetails.tagDescription);
-    assert.equal(view._agZhModelBadge({ ...featuredCarbon, isCustom: true }).tagDescription, featuredCarbon.tagDescription);
-    const argon = { modelId: 'gemini-4-argon-medium', label: 'Gemini 4 Argon (Medium)', tagTitle: 'Leaving Soon',
-        tagDescription: 'The original Gemini 4 model for advanced workflows. Leaving on Nov 30.' };
-    assert.equal(view._agZhModelBadge(argon).tagDescription, '初代 Gemini 4 模型，适用于高级工作流。将于 11 月 30 日下线。');
-    const otherDate = { ...argon, tagDescription: argon.tagDescription.replace('Nov 30', 'Dec 1') };
-    assert.equal(view._agZhModelBadge(otherDate).tagDescription, otherDate.tagDescription);
-    assert.equal(view._agZhModelBadge({ ...argon, isCustom: true }).tagDescription, argon.tagDescription);
-    const providerIndex = {};
-    context.eX.set(providerIndex, {
-        groupsByKey: new Map([['partner', { labels: new Map([['high', 'High']]) }]]),
-    });
-    assert.equal(view.iX('high', providerIndex, unknown, true), 'High');
-    assert.equal(view.iX('high', providerIndex, official, false), 'High');
-    assert.equal(view.iX('high', providerIndex, official, true), '高');
-    assert.equal(view.iX('high', providerIndex, flash, true), '高');
-    assert.equal(view.iX('high', {}, custom, true), 'High');
-
-    const menu = view.q8b({ rows: [
-        { kind: 'model', option: official },
-        { kind: 'family', groupKey: 'gemini-4-neon', group: {
-            base: 'Gemini 4 Neon', byEffort: new Map([['high', official]]), efforts: ['high'],
-        } },
-    ], onPick: model => picked.push(model) });
-    const [row, family] = menu.children[1];
-    assert.equal(row.props['data-model-label'], official.label);
-    assert.equal(row.children[0].children[0], 'Gemini 4 Neon（高）');
-    row.props.onClick({});
-    const radioGroup = family.children[1].children[0];
-    const effortOption = radioGroup.children[0][0];
-    assert.equal(effortOption.props.value, 'high');
-    assert.equal(effortOption.children[0].props['data-effort'], 'high');
-    assert.equal(effortOption.children[0].children[0], '高');
-    radioGroup.props.onValueChange('high');
-    assert.deepEqual(picked, [official, official]);
-    assert.equal(picked[0], official);
-    assert.equal(picked[1], official);
+    const view = vm.runInContext(`${effort}\n${modelLogic}\n${picker};({picker:q8b,effort:iX,label:_agZhModelLabel,badge:_agZhModelBadge})`, context);
+    await verifyHubChecks(t, 'model-selector', { view, providerGroups: context.eX, picked });
 });
 
-test('[hub-upgrade:conversation-time] official agy 1.5.17 formats conversation and reply times with the original units and local time zone', t => {
+test('[hub-upgrade:conversation-time] official agy 1.5.17 formats conversation and reply times with the original units and local time zone', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const candidate = compileSample();
     const time = fragment(candidate, 'const _agZhRelativeUnits=', 'var bF=');
@@ -206,45 +106,19 @@ test('[hub-upgrade:conversation-time] official agy 1.5.17 formats conversation a
     }
     const context = { Date: FixedDate, KE: () => {}, ME: date => new FixedDate(date),
         R6a: Object.assign, NE: {}, K6a: { formatDistance: () => 'upstream fallback' } };
-    const { aF, g8a, h8a } = vm.runInNewContext(
-        `${timeZoneOffset};${compareDate};${difference};${time};({aF,g8a,h8a})`, context);
-    const before = milliseconds => new FixedDate(now - milliseconds);
-    const beforeDays = count => {
-        const date = new FixedDate(now);
-        date.setDate(date.getDate() - count);
-        return date;
-    };
-    const hour = 60 * 60 * 1000;
-    assert.equal(aF(beforeDays(18)), '18 天');
-    assert.equal(aF(beforeDays(19)), '19 天');
-    assert.equal(g8a(beforeDays(10)), '10 天前');
-    assert.equal(aF(before(5000)), '刚刚');
-    assert.equal(g8a(before(5000)), '刚刚');
-    assert.equal(g8a(before(hour - 1000)), '60 分钟前');
-    assert.equal(g8a(before(hour)), '1 小时前');
-    assert.equal(g8a(beforeDays(45)), '2 个月前');
-    assert.equal(g8a(beforeDays(395)), '1 年前');
-    assert.equal(g8a(new FixedDate(now + 2 * hour)), '2 小时后');
-    assert.equal(h8a.resolvedOptions().timeZone, new Intl.DateTimeFormat().resolvedOptions().timeZone);
-    assert.ok(h8a.format(before(hour)).includes('11月25日'));
+    const view = vm.runInNewContext(
+        `${timeZoneOffset};${compareDate};${difference};${time};({compactTime:aF,replyTime:g8a,absoluteTime:h8a})`, context);
+    await verifyHubChecks(t, 'conversation-time', { view, FixedDate, now });
 });
 
-test('[hub-upgrade:conversation-controls] official agy 1.5.17 localizes conversation and overview controls without changing IDs', t => {
+test('[hub-upgrade:conversation-controls] official agy 1.5.17 localizes conversation and overview controls without changing IDs', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const candidate = compileSample();
     const title = vm.runInNewContext(`${fragment(candidate, 'function _agZhAccumulatedSectionTitle(', 'function hpd(')};_agZhAccumulatedSectionTitle`);
-    assert.equal(title({ key: 'skill_used', title: 'Skills Used' }), '已用技能');
-    assert.equal(title({ key: 'external', title: 'Skills Used' }), 'Skills Used');
-    assert.equal(title({ key: 'skill_used', title: 'Provider title' }), 'Provider title');
-    assert.ok(candidate.includes('label:`${D?"取消固定":"固定"}${L?"此会话":""}`,icon:A5(D?"keep_off":"keep"),testId:"conversation-pin-menu-item"'));
-    assert.ok(candidate.includes('label:"拉取请求",persistentKey:"conversationDecorationPullRequests"'));
-    assert.ok(candidate.includes('"aria-label":"自定义栏目","data-testid":"overview-panel-customize-trigger"'));
-    assert.ok(candidate.includes('type:"sideQuestionView",id:"side-question",title:"分支提问"'));
-    assert.ok(candidate.includes('{id:f,place:"top-start"},r?"已复制":"复制"'));
-    assert.ok(candidate.includes('{id:d,place:"top-start"},"差评"'));
+    await verifyHubChecks(t, 'conversation-controls', { candidate, title, pinIcon: 'A5' });
 });
 
-test('[hub-upgrade:tool-cards] official agy 1.5.17 renders tool summaries, elapsed time, approval and failure', t => {
+test('[hub-upgrade:tool-cards] official agy 1.5.17 renders tool summaries, elapsed time, approval and failure', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const candidate = compileSample();
     const duration = fragment(candidate, 'dF=a=>{a=Math.max(1,Math.floor(a/1E3))', ';const j8a=');
@@ -260,7 +134,7 @@ test('[hub-upgrade:tool-cards] official agy 1.5.17 renders tool summaries, elaps
     const status = { CANCELED: 1, INTERRUPTED: 2, ERROR: 3 };
     const view = vm.runInNewContext([
         `const ${duration};`, workLabel, files, summaryLabel, stateLabel, approvalCard, backgroundLabel,
-        `({whc,mZc,obd,s$c,dF,Mjd,${runText},${mcpText}})`,
+        `({workLabel:whc,summary:mZc,state:obd,approvalCard:s$c,duration:dF,background:Mjd,${runText},${mcpText}})`,
     ].join('\n'), {
         F: { createElement, Fragment: 'fragment', useCallback: callback => callback },
         NK: 'button', j2c: 'error', K: { CortexStepStatus: status }, kc: (schema, data) => data,
@@ -269,47 +143,11 @@ test('[hub-upgrade:tool-cards] official agy 1.5.17 renders tool summaries, elaps
         Yhc: value => value.step.case === 'viewFile', CHb: value => [value.step.value.absolutePathUri],
         bic: uri => uri, u4: () => '', mR: () => false,
     });
-    const path = 'file:///tmp/English%20Fixture/probe.txt';
-    const file = { category: 'other', step: { case: 'viewFile', value: { absolutePathUri: path } } };
-    const command = { category: 'terminal', step: { case: 'runCommand', value: {
-        commandLine: 'printf "%s" "Original payload"',
-    } } };
-    assert.equal(view.whc({ durationMs: 5000 }), '已工作 5 秒');
-    assert.equal(view.whc({ active: true, durationMs: 5000 }), '正在工作');
-    assert.equal(view.dF(60_000), '1 分钟');
-    assert.equal(view.dF(3_660_000), '1 小时 1 分钟');
-    assert.equal(view.dF(90_060_000), '1 天 1 小时 1 分钟');
-    assert.equal(view.mZc({ steps: [file, command], isRunning: false }), '已探索文件，已运行命令');
-    assert.equal(view.mZc({ steps: [file, { ...command, error: 'Provider error' }], isRunning: false }), '已探索文件');
-    assert.equal(view.mZc({ steps: [file], isRunning: true, focus: 'Provider focus' }), 'Provider focus');
-    assert.equal(view.Mjd({ taskTitles: [], subagents: 'uncounted' }), '后台工作');
-    assert.equal(view.Mjd({ taskTitles: ['Index A', 'Watch /repo', 'third task'], subagents: 2 }),
-        '2 个子智能体 和 3 项后台任务：Index A, Watch /repo，另有 1 项');
-    assert.equal(view.runCommand(command), '运行命令：`printf "%s" "Original payload"`');
-    assert.equal(view.mcpTool({ step: { case: 'mcpTool', value: {
-        serverName: 'Server A', toolCall: { name: 'lookup' },
-    } } }), '使用 MCP 工具：Server A/lookup');
-    assert.equal(view.obd(status.ERROR, false), '出错');
-    assert.equal(view.obd(status.CANCELED, false), '已取消');
-    assert.equal(view.obd(status.ERROR, true), '已拒绝');
-    const approval = view.s$c({ sourceTrajectoryStepInfo: { cascadeId: 'c', trajectoryId: 't', stepIndex: 17 },
-        sendInteraction: (...args) => operations.push(args) });
-    assert.match(JSON.stringify(approval), /确认是否执行此步骤/);
-    const buttons = approval.children[0].children[1].children;
-    assert.deepEqual(buttons.map(button => button.children[0]), ['拒绝', '确认']);
-    buttons[0].props.onClick({ stopPropagation() {}, preventDefault() {} });
-    buttons[1].props.onClick({ stopPropagation() {}, preventDefault() {} });
-    assert.deepEqual(operations.map(([cascade, trajectory, step, interaction]) =>
-        [cascade, trajectory, step, interaction.case, interaction.value.confirm]), [
-        ['c', 't', 17, 'browserAction', false], ['c', 't', 17, 'browserAction', true],
-    ]);
-    assert.ok(candidate.includes('prefix:k?"正在分析":"已分析",content:F.createElement(rN,{className:"text-muted-foreground",fileUri:d,startLine:f,endLine:g'));
-    assert.ok(candidate.includes('(l&&I==="Running"?"已运行":I)'));
-    assert.ok(candidate.includes('`正在请求${nEc[q]??"访问"}权限：${r}`'));
-    assert.ok(!candidate.includes('`Requesting permission to ${(nEc[q]'));
+    const toolBindings = { fileCard: 'rN', commandStatus: 'I', permissionNames: 'nEc' };
+    await verifyHubChecks(t, 'tool-cards', { view, status, operations, candidate, toolBindings });
 });
 
-test('[hub-upgrade:model-quota] official agy 1.5.17 renders recognized quota groups and refresh durations', t => {
+test('[hub-upgrade:model-quota] official agy 1.5.17 renders recognized quota groups and refresh durations', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const localized = compileSample();
     const quotaView = fragment(localized, 'const _agZhQuotaGroups=', ';var x8b=');
@@ -317,36 +155,14 @@ test('[hub-upgrade:model-quota] official agy 1.5.17 renders recognized quota gro
         F: { createElement, useId: () => 'tooltip' }, pW: 'section', nW: 'card', v8b: 'bucket',
         ewa: bucket => ({ remainingFraction: bucket.remaining, refreshText: bucket.description, disabled: false }),
     });
-    const english = 'You have used some of your weekly limit, it will fully refresh in 6 days, 15 hours.';
-    const bucket = { bucketId: 'weekly', displayName: 'Weekly Limit Remaining', remaining: 0.98, description: english };
-    const group = { displayName: 'Gemini Models', buckets: [bucket] };
-    const localizedGroup = render({ group });
-    assert.equal(localizedGroup.props.title.children[0].children[0], 'Gemini 模型');
-    const [localizedBucket] = localizedGroup.children[0].children[1];
-    assert.equal(localizedBucket.props.label, '每周剩余额度');
-    assert.equal(localizedBucket.props.refreshText, '已使用部分每周额度，将在 6 天 15 小时后完全恢复。');
-    assert.equal(localizedBucket.props.remainingFraction, 0.98);
-    assert.equal(localizedBucket.props.key, 'weekly');
-    const hourly = 'You have used some of your 5-hour limit, it will fully refresh in 1 hour, 1 minute.';
-    const view = description => render({ group: { ...group, buckets: [{ ...bucket,
-        displayName: 'Five Hour Limit Remaining', description }] } }).children[0].children[1][0].props;
-    assert.equal(view(hourly).refreshText, '已使用部分五小时额度，将在 1 小时 1 分钟后完全恢复。');
-    assert.equal(view(english).refreshText, english);
-    assert.equal(view(hourly + '\nProvider note').refreshText, hourly + '\nProvider note');
-    for (const duration of ['1 hour, 2 hours', '4 minutes, 3 days']) {
-        const nonstandard = hourly.replace('1 hour, 1 minute', duration);
-        assert.equal(view(nonstandard).refreshText, nonstandard);
-    }
-    const unknown = render({ group: { ...group, displayName: 'Custom provider' } });
-    assert.equal(unknown.children[0].children[1][0].props.refreshText, english);
-    assert.equal(unknown.children[0].children[1][0].props.label, bucket.displayName);
+    await verifyHubChecks(t, 'model-quota', { render });
 });
 
-test('[hub-upgrade:composer-menus] official agy 1.5.17 localizes built-in composer menu descriptions and preserves invocation data', t => {
+test('[hub-upgrade:composer-menus] official agy 1.5.17 localizes built-in composer menu descriptions and preserves invocation data', async t => {
     if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
     const localized = compileSample();
     const commands = fragment(localized, 'const Axb=', 'function Dxb(');
-    const commandMenu = vm.runInNewContext(`${commands};({Cxb,gP})`, {
+    const commandMenu = vm.runInNewContext(`${commands};({options:Cxb,search:gP})`, {
         G: { SlashCommandType: { SYSTEM: 1, SKILL: 2 } },
         K: { McpPromptSpecSchema: 'prompt', WorkflowSpecSchema: 'workflow' },
         ui: 'command', fc: (item, kind) => item.kind === kind, kc: (schema, data) => data,
@@ -359,35 +175,111 @@ test('[hub-upgrade:composer-menus] official agy 1.5.17 localizes built-in compos
             return { data, description, label, getRenderInfo: () => ({ description: { text: description } }) };
         },
     });
-    const text = 'Plan carefully before executing a task.';
-    const system = { kind: 'command', title: 'plan', description: text, info: { name: 'plan', type: 1 } };
-    const provider = { ...system, info: { ...system.info, plugin: { name: 'partner' } } };
-    const skill = { ...system, info: { ...system.info, type: 2 } };
-    const altered = { ...system, description: text + ' Custom note.' };
-    const views = commandMenu.Cxb([system, provider, skill, altered]);
-    assert.equal(views[0].label, 'plan');
-    assert.equal(views[0].description, '执行任务前先制定计划。');
-    assert.equal(views[0].data.scopeItem.case, 'slashCommand');
-    assert.equal(views[0].data.scopeItem.value.info, system.info);
-    assert.equal(views[1].description, text);
-    assert.equal(views[2].description, text);
-    assert.equal(views[3].description, altered.description);
-    assert.equal(commandMenu.gP([views[0]], 'carefully', {}, false)[0], views[0]);
-    assert.equal(views[0].queryMatches.description, undefined);
-    assert.equal(commandMenu.gP([views[0]], '制定', {}, false)[0], views[0]);
-    assert.equal(views[0].queryMatches.description.length, 1);
-
     const categories = fragment(localized, 'const _agZhMentionTriggers=', 'function k5c(');
     const MentionCategory = vm.runInNewContext(`${categories};i5`, { bP: class {} });
-    const known = Object.assign(new MentionCategory(), { trigger: 'rules', getRenderInfo: () => ({ label: '规则' }) });
-    const unknown = Object.assign(new MentionCategory(), { trigger: 'partner', getRenderInfo: () => ({ label: '规则' }) });
-    assert.equal(known.shouldShow('规则'), true);
-    assert.equal(known.shouldShow('rule'), true);
-    assert.equal(known.shouldTrigger('rules:'), true);
-    assert.equal(unknown.shouldShow('规则'), false);
+    const mentionBindings = { triggers: 'rfd', descriptions: 'sfd', categories: 'z' };
+    await verifyHubChecks(t, 'composer-menus', { commandMenu, MentionCategory, candidate: localized, mentionBindings });
+});
 
-    assert.ok(localized.includes('this.trigger=rfd[this.type]}getRenderInfo(){var a=this.type===0?"文件":"文件夹"'));
-    assert.ok(localized.includes('sfd={[0]:"搜索工作区文件",[1]:"搜索工作区文件夹"}'));
-    assert.ok(localized.includes('z[0].sectionHeader="浏览"'));
-    assert.ok(localized.includes('trigger:"drive",categoryLabel:"Google Drive",categoryIconUri:"drive",description:"在“自定义”中安装或启用 Google Drive 插件，即可使用 @drive: 搜索文件，或粘贴 Google Drive 链接"'));
+test('[hub-upgrade:keyboard-profiles] actual shortcut panel preserves both platform bindings and scheme actions', async t => {
+    if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
+    const raw = fs.readFileSync(samplePath, 'utf8');
+    const localized = compileSample();
+    const scope = {
+        F: { createElement, useId: () => 'keyboard', useState: v => [v, () => {}],
+            useEffect() {}, useCallback: f => f },
+        lW: 'settingsPage', pW: 'settingsGroup', W9b: 'schemeGroup', 'b$b': 'scheme', Yy: 'icon',
+        nW: 'settingsCard', NK: 'button', XF: () => () => {},
+    };
+    const render = (source, isMac, actions) => vm.runInNewContext(fragment(source, 'const d$b=[{value:', 'function f$b(') + ';e$b', {
+        ...scope,
+        ap: () => ({
+            async setKeybindingScheme({ scheme }) { actions.push(scheme); },
+            async openKeyboardShortcuts() { actions.push('open'); },
+        }),
+    })({ isMac });
+    await verifyHubChecks(t, 'keyboard-profiles', { render, raw, candidate: localized });
+});
+
+test('[hub-upgrade:quick-search] actual fast picker retains stable IDs, bilingual category scoring and user content', async t => {
+    if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
+    const candidate = compileSample();
+    const selected = [];
+    const filters = feature => ({ codeSearchFeature: {}, codeSearchPalette: { enabled: true } })[feature];
+    const context = {
+        F: { createElement, useMemo: fn => fn(), useRef: current => ({ current }),
+            useCallback: fn => fn, useContext() {}, useEffect() {} },
+        A: 'command chord', B: 'file chord', C: 'conversation chord', D: 'project chord', E: 'code chord', f: true,
+        q: option => selected.push(option.title), z0: () => ({
+            state: { currentInput: '' }, events: { select: (_, id) => selected.push(id) },
+        }),
+        gk: () => ({ get: filters }), wwc: {}, SW: 'prefixSelect', TW: 'prefixTrigger', UW: 'prefixOptions',
+        VW: 'prefixOption', NK: 'button', Yy: 'icon', E2b: 'pickerInputWrapper', j3b: 'pickerInput',
+        tG: 'searchIcon', H2b: 'item', nL: 'match', oj: (...classes) => classes.join(' '),
+        YFc: (_, groups) => ({ groups }), B0: 'palette', IFc: 'warning',
+        AFc: ranges => ranges, BFc: snippet => ({ snippet }), zFc: 'conversationIcon',
+        GFc: 'subtitle', yFc: 'rightMenu',
+    };
+    const categories = fragment(candidate, 'var O=(0,F.useMemo)(()=>[{id:"default_group"',
+        'P=(0,F.useCallback)(R=>{var S=Object.values(U_)').trimEnd().slice(0, -1);
+    const view = vm.runInNewContext([
+        fragment(candidate, 'var U_={Commands:', 'function crc('),
+        fragment(candidate, 'function Iwc(', 'const D0='),
+        fragment(candidate, 'var Cwc=({item:', 'const Bwc='),
+        fragment(candidate, 'const Gwc=({placeholder:', 'var Hwc='),
+        fragment(candidate, 'function QFc(', 'function YFc('),
+        fragment(candidate, 'function FFc(', 'function HFc('),
+        fragment(candidate, 'const fGc=({query:', 'var hGc='),
+        categories,
+        ';({metadata:U_,groups:O,item:Cwc,prefix:Gwc,defaultResults:QFc,unifiedResults:XFc,searchHit:FFc,palette:fGc})',
+    ].join('\n'), context);
+    await verifyHubChecks(t, 'quick-search', { view, selected });
+});
+
+test('[hub-upgrade:plugin-permissions] actual permission UI preserves raw grants and the revoke callback', async t => {
+    if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
+    const candidate = compileSample();
+    const fixture = {
+        F: { createElement, useState: value => [value, () => {}] }, NK: 'button', Yy: 'icon',
+        QK: 'confirmDialog', e: value => value,
+    };
+    const view = vm.runInNewContext(fragment(candidate, 'function Dbc(', 'function Mbc(') +
+        ';({ row:Hbc,group:Ibc,page:Lbc })', fixture);
+    await verifyHubChecks(t, 'plugin-permissions', { view, candidate });
+});
+
+test('[hub-upgrade:plugin-marketplace] actual personalization marketplace localizes shelves, ranking and verified catalog descriptions', async t => {
+    if (!samplePath) return t.skip('explicit clean agy 1.5.17 HTTP frontend required');
+    const candidate = compileSample();
+    const fixture = marketplaceFixture();
+    const { more, unknown, developer, entries, categories, selections, log } = fixture;
+    const scope = {
+        F: { createElement, Fragment: 'fragment', useState: value => [value, () => {}], useEffect() {},
+            useRef: current => ({ current }), useCallback: fn => fn, useId: () => 'card-id' },
+        VM: () => ({ product: { isGoogleInternal: false } }), X5: () => fixture.query, Hnd: () => ({
+            shelves: [more, unknown, developer], featuredCards: [], catalogEntries: entries,
+            categories, searchBundles: [], rankedMarketplace: true, selectCategory: value => selections.push(value),
+        }),
+        Q5: () => ({ installedPlugins: [], processingIds: new Set() }), Y4: () => ({}), iod: () => undefined,
+        U4: () => ({ installedSkills: [] }), gk: () => new Map(), nY: () => ({ states: {} }), Cl: value => value,
+        Pnd: () => new Set(), Nnd: () => ({ unmatched: [] }), N3c: () => null, O3c: () => null,
+        V4: () => ({ logShowMore: (...args) => log.push(args), logCategoryFilter: (...args) => log.push(args) }),
+        iV: () => () => {}, JX: entry => entry.id, KX: () => false, YX: () => undefined, XX: entry => entry.id,
+        d0: entry => ({ to: '/customizations/plugins/$pluginId', params: { pluginId: entry.id },
+            search: { marketplace: entry.marketplace } }),
+        V2c: () => false, SX: () => false, OX: () => false, RX: () => false,
+        N4: 'error', T4: 'setup', b6: 'showMore', p2c: 'install', N3: 'logo', Yn: 'link',
+        R4: 'highlight', r2c: 'new', u2c: 'userCount', TQ: 'menu', UQ: 'menuTrigger',
+        NK: 'button', Yy: 'icon', VQ: 'menuContent', WQ: 'menuAction', U2c: values => values, aR: 'group', bR: 'menuLabel', XQ: 'menuOption',
+        oj: (...classes) => classes.join(' '),
+    };
+    const view = vm.runInNewContext([
+        fragment(candidate, 'const _agZhHubCatalogDescriptions=', ';const v2c='),
+        fragment(candidate, 'const _agZhHubMarketShelves=', 'function lod('),
+        fragment(candidate, 'function qod(', ';const rod='),
+        fragment(candidate, 'function a5({name:a,sources:', ';function A3c('),
+        ';({ market:kod, actions:a5, card:S4, filter:qod, description:_agZhHubCatalogDescription })',
+    ].join('\n'), scope);
+    fixture.view = view;
+    await verifyHubChecks(t, 'plugin-marketplace', fixture, 'agy_hub_web_1517');
 });

@@ -1,0 +1,114 @@
+[
+  [
+    "?\"Voice recording is unavailable while the Chief of Staff mic is on\"",
+    "?\"Chief of Staff 麦克风开启时无法录制语音\""
+  ],
+  [
+    "null,\"Record Audio\"",
+    "null,\"录制音频\""
+  ],
+  [
+    "):\"Record Audio\"",
+    "):\"录制音频\""
+  ],
+  [
+    "\"Stop Recording\"",
+    "\"停止录音\""
+  ],
+  [
+    ")):\"Recording\";var",
+    ")):\"正在录音\";var"
+  ],
+  [
+    "=>{if(q===\"recording\")return\"Stop Recording and Send\";\nif(!I)return`Send Message ${N}`;var P=L===K.MessageDeliveryStrategy.NEXT_INVOCATION,Q=P?\"Queue Message\":\"Send Immediately\";return F.createElement(\"div\",{className",
+    "=>{if(q===\"recording\")return\"停止录音并发送\";\nif(!I)return`发送消息 ${N}`;var P=L===K.MessageDeliveryStrategy.NEXT_INVOCATION,Q=P?\"将消息加入队列\":\"立即发送\";return F.createElement(\"div\",{className"
+  ],
+  [
+    "createElement(\"div\",null,P?\"Send Message\":\"Queue Message\",\" \",N),F.createElement(\"div\",{className",
+    "createElement(\"div\",null,P?\"发送消息\":\"将消息加入队列\",\" \",N),F.createElement(\"div\",{className"
+  ],
+  [
+    ":P?\"Send Message\":\"Queue Message\",accelerator",
+    ":P?\"发送消息\":\"将消息加入队列\",accelerator"
+  ],
+  [
+    ":P?\"Queue Message\":\"Send Immediately\",",
+    ":P?\"将消息加入队列\":\"立即发送\","
+  ],
+  [
+    "\"w-4 h-4 text-muted-foreground\"}),F.createElement(gp,null,\"Finalizing transcription...\")),F.createElement(YK,{id:\"input-send-button-finalizing-tooltip\",\ncontent:\"Finalizing...\"})):F.createElement(vL,{isRecording:q===\"recording\",audioLevel",
+    "\"w-4 h-4 text-muted-foreground\"}),F.createElement(gp,null,\"正在完成转写…\")),F.createElement(YK,{id:\"input-send-button-finalizing-tooltip\",\ncontent:\"正在完成…\"})):F.createElement(vL,{isRecording:q===\"recording\",audioLevel"
+  ],
+  [
+    "var yL=F.forwardRef(({loading:a=!1,disabled:b=!1,className:c,\"aria-label\":d=\"Send message\",type:f=\"button\",...g},h)=>",
+    "var yL=F.forwardRef(({loading:a=!1,disabled:b=!1,className:c,\"aria-label\":d=\"发送消息\",type:f=\"button\",...g},h)=>"
+  ],
+  [
+    "\"w-4 h-4 text-muted-foreground\"}),F.createElement(gp,null,\"Sending transcribed message...\")):w?F.createElement(dld,{onClick:g,className:l?\"ml-1.5\"",
+    "\"w-4 h-4 text-muted-foreground\"}),F.createElement(gp,null,\"正在发送转写消息…\")):w?F.createElement(dld,{onClick:g,className:l?\"ml-1.5\""
+  ],
+  [
+    "))};\nconst dld=({onClick:a,className:b})=>{var c=dQ()?\"Cancel (\\u2303C)\":\"Cancel (Ctrl+D)\";return F.createElement(F.Fragment,null,F.createElement",
+    "))};\nconst dld=({onClick:a,className:b})=>{var c=dQ()?\"取消 (⌃C)\":\"取消 (Ctrl+D)\";return F.createElement(F.Fragment,null,F.createElement"
+  ],
+  [
+    "=(f=f.length>60?`${f.slice(0,57)}...`:f)?`Edit: ${f}`:\"Edit\",h=f?`Delete: ${f}`:\"Delete\";return F.createElement(\"div\",{\"data-testid\":\"queued-decorators\"",
+    "=(f=f.length>60?`${f.slice(0,57)}...`:f)?`Edit: ${f}`:\"编辑\",h=f?`Delete: ${f}`:\"删除\";return F.createElement(\"div\",{\"data-testid\":\"queued-decorators\""
+  ],
+  [
+    "tooltip:\"Send Now\"",
+    "tooltip:\"立即发送\""
+  ],
+  [
+    "`:\"Send Now\",\"data-queued-action\"",
+    "`:\"立即发送\",\"data-queued-action\""
+  ],
+  [
+    "$K,{variant:\"ghost\",size:\"icon-sm\",onClick:b,tooltip:\"Edit\",\"aria-label\":g},F.createElement(iz,{name:\"edit\",size:",
+    "$K,{variant:\"ghost\",size:\"icon-sm\",onClick:b,tooltip:\"编辑\",\"aria-label\":g},F.createElement(iz,{name:\"edit\",size:"
+  ],
+  [
+    ",tooltip:\"Delete\",",
+    ",tooltip:\"删除\","
+  ],
+  [
+    "\"span\",{className:\"shrink-0\"},\"Queued Messages\"),F.createElement(\"span\",{className",
+    "\"span\",{className:\"shrink-0\"},\"排队消息\"),F.createElement(\"span\",{className"
+  ],
+  [
+    "focus()}catch(y){g(Wg.QUEUED_MESSAGE_EDIT_FAILED,y)}pp(\"Queued message loaded into editor\");n=!0;if(t){m(y=>y+1);try{n=r(await q(t))===!0}finally",
+    "focus()}catch(y){g(Wg.QUEUED_MESSAGE_EDIT_FAILED,y)}pp(\"排队消息已载入编辑器\");n=!0;if(t){m(y=>y+1);try{n=r(await q(t))===!0}finally"
+  ],
+  [
+    "setEditorState(w));h({title:\"Couldn't edit queued message\",message:\"It was already sent or couldn't be removed from the queue.\",\ntag:\"queued-edit-failed\"})}}finally{q()}},[f,a,k,g,b",
+    "setEditorState(w));h({title:\"Couldn't edit queued message\",message:\"消息已发送或无法从队列中移除。\",\ntag:\"queued-edit-failed\"})}}finally{q()}},[f,a,k,g,b"
+  ],
+  [
+    ":a,activeAgentScript:b,supportsWorkflows:c}){return a?\"Message subagent, @ to mention\"+(c?\", / for actions\":\"\"):b?.inputPlaceholder||\"Ask anything, @ to mention\"+(c?\", / for actions\":\"\")}function smd({sendDisabledReason:a,attachmentsError",
+    ":a,activeAgentScript:b,supportsWorkflows:c}){return a?\"向子智能体发送消息，使用 @ 提及\"+(c?\"，使用 / 执行操作\":\"\"):b?.inputPlaceholder||\"随时提问，使用 @ 提及\"+(c?\"，使用 / 执行操作\":\"\")}function smd({sendDisabledReason:a,attachmentsError"
+  ],
+  [
+    "\"extension-new-conversation\",dataTooltipId:m,\"aria-label\":\"New Conversation\"}),\nF.createElement(YK,{id:m,delayShow:300,place:\"bottom\"},\"New Conversation\"),c?.showOpenInHub&&f&&F.createElement(F.Fragment,null",
+    "\"extension-new-conversation\",dataTooltipId:m,\"aria-label\":\"新建会话\"}),\nF.createElement(YK,{id:m,delayShow:300,place:\"bottom\"},\"新建会话\"),c?.showOpenInHub&&f&&F.createElement(F.Fragment,null"
+  ],
+  [
+    ".createElement(YK,{id:n,delayShow:300,place:\"bottom\"},\"Open in Hub\"))):null};function Ltd({isOpen:a,onClose:b,onConfirm:c",
+    ".createElement(YK,{id:n,delayShow:300,place:\"bottom\"},\"在中心打开\"))):null};function Ltd({isOpen:a,onClose:b,onConfirm:c"
+  ],
+  [
+    "createElement(cL,{isOpen:a,onClose:b,onSubmit:c,title:\"Update Available\",className:\"rounded-lg max-w-md\"},F.createElement(\"div\"",
+    "createElement(cL,{isOpen:a,onClose:b,onSubmit:c,title:\"有可用更新\",className:\"rounded-lg max-w-md\"},F.createElement(\"div\""
+  ],
+  [
+    " conversations in progress. Updating will cancel them and you'll need to manually restart them.`:d.length===1?f?\"You have a conversation in progress. Updating will interrupt it, and it will automatically resume once the update completes.\":\"You have a conversation in progress. Updating will cancel it and you'll need to manually restart it.\":\n\"Updating will restart the server and apply the latest changes.\"),d.length>0&&F.createElement(\"div\",{className:\"mt-3 bg-background/50 border border-border/50 rounded p-2 max-h-40 overflow-y-auto\"",
+    " conversations in progress. Updating will cancel them and you'll need to manually restart them.`:d.length===1?f?\"您有正在进行的会话。更新将中断会话，更新完成后会自动恢复。\":\"您有正在进行的会话。更新将取消会话，您需要手动重新开始。\":\n\"更新将重启服务器并应用最新更改。\"),d.length>0&&F.createElement(\"div\",{className:\"mt-3 bg-background/50 border border-border/50 rounded p-2 max-h-40 overflow-y-auto\""
+  ],
+  [
+    "\"text-sm font-semibold opacity-70 block mb-1\"},\"Active Tasks & Conversations:\"),F.createElement(\"ul\",{className",
+    "\"text-sm font-semibold opacity-70 block mb-1\"},\"活动任务与会话：\"),F.createElement(\"ul\",{className"
+  ],
+  [
+    "createElement($K,{size:\"md\",variant:\"secondary\",onClick:b},\"Cancel\"),F.createElement($K,{size:\"md\",variant:\"primary\",onClick:c,\"data-autofocus\":\"true\"},d.length>0?\"Update Anyway\":\"Update\"))))};function Mtd(){var {shouldShow:a,isUpdating:b=!1",
+    "createElement($K,{size:\"md\",variant:\"secondary\",onClick:b},\"取消\"),F.createElement($K,{size:\"md\",variant:\"primary\",onClick:c,\"data-autofocus\":\"true\"},d.length>0?\"仍然更新\":\"更新\"))))};function Mtd(){var {shouldShow:a,isUpdating:b=!1"
+  ]
+]

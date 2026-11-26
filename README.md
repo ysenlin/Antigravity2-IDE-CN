@@ -123,7 +123,7 @@ macOS 备份位于 `~/Library/Application Support/Antigravity IDE Chinese Patch/
 
 受管 Hub 的规则只在显式安装/更新时编译为中文缓存；IDE 启动注入不再携带两套 HTTP 词典、即时翻译器或共享槽回退。修改词典后需要显式重装以刷新受管缓存，当前运行中的安装不会因源码变化自动更新。此项减少注入体积，不代表已经测得启动耗时改善。
 
-`translations/rules/index.json` 为五个安装内 bundle 模块及各版 HTTP 前端列出有序 JSON 分片。agy 1.5.16 和 1.5.17 分别使用 `agy_hub_web_1516` 和 `agy_hub_web_1517`。1.5.17 覆盖登录、常用设置及环境凭据等固定文案，部分登录后动态界面保留官方文案。译文只编辑对应分片。每片承接模块内一段连续规则，保留 source/target、模块归属和原始顺序。跨平台复用依据真实原文哈希。
+`translations/rules/index.json` 为五个安装内 bundle 模块及各版 HTTP 前端列出有序 JSON 分片。agy 1.5.16、1.5.17 和 1.5.18 分别使用 `agy_hub_web_1516`、`agy_hub_web_1517` 和 `agy_hub_web_1518`。1.5.18 继承设置、快速搜索、插件权限与个性化插件市场的覆盖。译文只编辑对应分片。每片承接模块内一段连续规则，保留 source/target、模块归属和原始顺序。跨平台复用依据真实原文哈希。
 
 版本更新时先运行 `npm run rules:audit -- --sample-dir <干净样本目录>`，按报告的分片路径和片内序号定位失配规则。新增分片同步更新索引；缺片、多余片或旧新格式混放会被拒绝。规则审计通过不代表所有真实界面已经覆盖。
 

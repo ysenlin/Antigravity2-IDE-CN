@@ -9,7 +9,7 @@
   ],
   [
     "\"text-muted-foreground leading-relaxed m-0\"},ba.description||\"No description available.\")),Aa&&F.createElement(\"div\",{className",
-    "\"text-muted-foreground leading-relaxed m-0\"},ba.description||\"暂无描述。\")),Aa&&F.createElement(\"div\",{className"
+    "\"text-muted-foreground leading-relaxed m-0\"},_agZhHubCatalogDescription(ba)||\"暂无描述。\")),Aa&&F.createElement(\"div\",{className"
   ],
   [
     "createElement(R4,{text:a.description||\"No description available.\",query:u}))),F.createElement(\"div\"",

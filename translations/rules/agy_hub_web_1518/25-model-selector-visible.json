@@ -1,0 +1,66 @@
+[
+  [
+    "function j9b(a,b,c=!1){var {name:d,effortLabel:f}=h9b(a,b);return f&&!c?`${d} ${f}`:d}",
+    "function j9b(a,b,c=!1){var {name:d,effortLabel:f}=h9b(a,b);return f&&!c?`${d} ${f}`:d}\nfunction _agZhEffortLabel(label,model){if(model?.isCustom)return label;switch(label){case\"Low\":return\"低\";case\"Medium\":return\"中\";case\"High\":return\"高\";case\"Extra\":case\"Extra High\":return\"极高\";case\"Max\":return\"最高\";default:return label}}\nfunction _agZhPlannerLabel(model,index,hideEffort){const {name,effortLabel}=h9b(model,index,true);return effortLabel&&!hideEffort?`${name} ${effortLabel}`:name}\nconst _agZhModelFamilies=new Map([\n[\"gemini-4-neon\",[\"Gemini 4 Neon\",[\"low\",\"medium\",\"high\",\"xhigh\"],\"For most deep reasoning and complex problems\",\"适合大多数深入推理和复杂问题。\"]],\n[\"gemini-4-argon\",[\"Gemini 4 Argon\",[\"low\",\"medium\",\"high\"],\"The original Gemini 4 model for advanced workflows\",\"初代 Gemini 4 模型，适用于高级工作流。\"]],\n[\"gemini-4-hydrogen\",[\"Gemini 4 Hydrogen\",[\"low\",\"medium\",\"high\",\"xhigh\"],\"For speed and efficiency in execution tasks\",\"适合注重速度和效率的执行任务。\"]],\n[\"gemini-4-carbon\",[\"Gemini 4 Carbon\",[\"low\",\"medium\",\"high\"],\"Gemini 4 Carbon is currently available to Ultra plan subscribers.\",\"Gemini 4 Carbon 目前向 Ultra 套餐订阅用户开放。\"]],\n[\"gemini-3.8-flash\",[\"Gemini 3.8 Flash\",[\"low\",\"medium\",\"high\"]]],\n[\"claude-opus-5-5\",[\"Claude Opus 5.5\",[\"low\",\"medium\",\"high\",\"max\"]]],\n[\"claude-sonnet-5-5\",[\"Claude Sonnet 5.5\",[\"low\",\"medium\",\"high\",\"max\"]]]\n]);\nfunction _agZhModelFamily(model){if(!model||model.isCustom||typeof model.modelId!==\"string\"||typeof model.label!==\"string\")return;const effort=i9b.exec(model.modelId)?.[1],family=_agZhModelFamilies.get(model.modelId.replace(i9b,\"\")),parsed=V8b(model.label);if(family&&(!effort||family[1].includes(effort))&&(model.label===family[0]||parsed?.base===family[0]&&parsed.effort===effort||effort&&model.label===`${family[0]} ${S8b[effort]}`))return family}\nfunction _agZhGptOss(model){return !model.isCustom&&model.value===G.Model.OPENAI_GPT_OSS_120B_MEDIUM&&model.label===\"GPT-OSS 120B (Medium)\"}\nfunction _agZhModelLabel(model){if(_agZhGptOss(model))return \"GPT-OSS 120B（中）\";const family=_agZhModelFamily(model),effort=family&&i9b.exec(model.modelId)?.[1];return effort&&model.label!==family[0]?`${family[0]}（${_agZhEffortLabel(S8b[effort],model)}）`:model.label}\nconst _agZhModelBadgeTitles=new Map([[\"New\",\"新\"],[\"Leaving Soon\",\"即将下线\"],[\"Notice\",\"提示\"]]);\nconst _agZhModelBadgeDetails=new Map([\n[\"Gemini 4 Carbon\",[\"For your hardest, long-horizon tasks\",\"适用于最困难的长周期任务。\"]],\n[\"Gemini 4 Argon\",[\"The original Gemini 4 model for advanced workflows. Leaving on Nov 30.\",\"初代 Gemini 4 模型，适用于高级工作流。将于 11 月 30 日下线。\"]],\n[\"Gemini 3.8 Flash\",[\"Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.\",\"使用 Gemini 4 Hydrogen 可获得更好的质量，同时消耗更少额度。将于 11 月 30 日下线。\"]]\n]);\nfunction _agZhModelBadge(model){\n    if(_agZhGptOss(model)&&model.tagTitle===\"Notice\"){\n        const description=model.tagDescription===\"GPT-OSS will be removed from Antigravity on November 30, 2026.\"?\"GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 移除。\":model.tagDescription;\n        return {...model,tagTitle:\"提示\",tagDescription:description};\n    }\n    const carbon=_agZhModelFamilies.get(\"gemini-4-carbon\");\n    if(!model.isCustom&&model.value===G.Model.PLACEHOLDER_M670&&model.modelId===\"gemini-4-carbon-disabled\"&&model.label===carbon[0]&&model.disabled===true&&model.tagTitle===\"Unavailable\"&&model.tagDescription===carbon[2])return {...model,tagTitle:\"不可用\",tagDescription:carbon[3]};\n    const family=_agZhModelFamily(model);\n    if(!family)return model;\n    const detail=_agZhModelBadgeDetails.get(family[0]);\n    const description=detail&&model.tagDescription===detail[0]?detail[1]:family[2]!==void 0&&model.tagDescription===family[2]?family[3]:model.tagDescription;\n    return {...model,tagTitle:_agZhModelBadgeTitles.get(model.tagTitle)??model.tagTitle,tagDescription:description};\n}\n"
+  ],
+  [
+    "function aX(a,b,c){if(b=XW.get(b))if(c=(c=YW(b,c))?b.groupsByKey.get(c.groupKey)?.labels.get(a):void 0)return c;return(Object.hasOwn(S8b,a)?S8b[a]:void 0)??a}",
+    "function aX(a,b,c,zh=!1){const model=c;if(b=XW.get(b))if(c=(c=YW(b,c))?b.groupsByKey.get(c.groupKey)?.labels.get(a):void 0)return zh&&_agZhModelFamily(model)?_agZhEffortLabel(c,model):c;const label=Object.hasOwn(S8b,a)?S8b[a]:void 0;return label===void 0?a:zh?_agZhEffortLabel(label,model):label}"
+  ],
+  [
+    "function h9b(a,b){var {name:c,effort:d}=b9b(a,b);if(d)return{name:c,effortLabel:aX(d,b,a)};var f=c9b(a,b);if(f)return{name:f.name,effortLabel:aX(f.effort,b,a)};f=WW(a);var g=(a.modelId?i9b.exec(a.modelId)?.[1]:void 0)??f?.effort;if(!g)return{name:c};a=aX(g,b,a);if((b=f?.base)!=null)var h=b;else a:{b=c.toLowerCase();f=a.toLowerCase();for(h of[`(${f})`,f])if(b.endsWith(` ${h}`)){h=c.slice(0,c.length-h.length).trimEnd();break a}h=c}return{name:h,effortLabel:a}}",
+    "function h9b(a,b,zh=!1){var {name:c,effort:d}=b9b(a,b);if(d)return{name:c,effortLabel:aX(d,b,a,zh)};var f=c9b(a,b);if(f)return{name:f.name,effortLabel:aX(f.effort,b,a,zh)};f=WW(a);var g=(a.modelId?i9b.exec(a.modelId)?.[1]:void 0)??f?.effort;if(!g)return{name:c};const zhLabel=zh?aX(g,b,a,true):void 0;a=aX(g,b,a);if((b=f?.base)!=null)var h=b;else a:{b=c.toLowerCase();f=a.toLowerCase();for(h of[`(${f})`,f])if(b.endsWith(` ${h}`)){h=c.slice(0,c.length-h.length).trimEnd();break a}h=c}return{name:h,effortLabel:zhLabel??a}}"
+  ],
+  [
+    "f(z);m()}},F.createElement(\"span\",{className:\"truncate\"},A))}var w=t.group",
+    "f(z);m()}},F.createElement(\"span\",{className:\"truncate\"},k?A:_agZhModelLabel(z)))}var w=t.group"
+  ],
+  [
+    "y=z=>{var A=w.byEffort.get(z);return A?aX(z,b,A):z};return F.createElement(MQ",
+    "y=z=>{var A=w.byEffort.get(z);return A?aX(z,b,A,true):z};return F.createElement(MQ"
+  ],
+  [
+    "F.createElement(\"span\",{className:\"truncate text-sm text-left\"},\nZ),E&&F.createElement(djd,{modelWarning:E}),F.createElement(D5,{option:a}));if(L)",
+    "F.createElement(\"span\",{className:\"truncate text-sm text-left\"},\nZ===a.label?_agZhModelLabel(a):Z),E&&F.createElement(djd,{modelWarning:E}),F.createElement(D5,{option:_agZhModelBadge(a)}));if(L)"
+  ],
+  [
+    "I=y?\"Default (Gemini Pro)\":J?j9b(J,l,g):\"The Orchestrator's own planner\";L=()=>",
+    "I=y?\"默认（Gemini Pro）\":J?_agZhPlannerLabel(J,l,g):\"编排器自带的规划模型\";L=()=>"
+  ],
+  [
+    "return F.createElement(MQ,{title:\"Orchestrator\"},F.createElement(NQ,{selected:r",
+    "return F.createElement(MQ,{title:\"编排器\"},F.createElement(NQ,{selected:r"
+  ],
+  [
+    "className:\"shrink-0 text-sm text-left\"},\"Orchestrator\")",
+    "className:\"shrink-0 text-sm text-left\"},\"编排器\")"
+  ],
+  [
+    "F.createElement(D5,{option:Q?a:ejd})),F.createElement(CQ",
+    "F.createElement(D5,{option:Q?_agZhModelBadge(a):ejd})),F.createElement(CQ"
+  ],
+  [
+    "aX(W,f,V.byEffort.get(W)??a)),E&&F.createElement(djd,{modelWarning:E}),F.createElement(D5,{option:a})",
+    "aX(W,f,V.byEffort.get(W)??a,true)),E&&F.createElement(djd,{modelWarning:E}),F.createElement(D5,{option:_agZhModelBadge(a)})"
+  ],
+  [
+    "className:\"truncate\"},aX(da,f,fa)))}):F.createElement(FQ",
+    "className:\"truncate\"},aX(da,f,fa,true)))}):F.createElement(FQ"
+  ],
+  [
+    "\"data-effort\":da},aX(da,f,V.byEffort.get(da)??a))))))):Y",
+    "\"data-effort\":da},aX(da,f,V.byEffort.get(da)??a,true))))))):Y"
+  ],
+  [
+    "S=M?` ${M}${S}`:S;return F.createElement(\"button\",{ref:f,type:\"button\",...d,\"data-testid\":\"model-selector-trigger\"",
+    "const zhModels=h?.isBestOfNEnabled?h.selectedBestOfNModels??[]:[],zhOrchestrator=!zhModels.length&&v,zhPlanner=zhOrchestrator&&O?(w?\"默认（Gemini Pro）\":_agZhPlannerLabel(m.find(T=>T.value===x)??q,p,l)):O,zhLabel=zhModels.length>=3?`已选择 ${zhModels.length} 个模型`:zhModels.length?zhModels.map(_agZhModelLabel).join(\"、\"):zhOrchestrator?\"编排器\":!g?\"未选择模型\":I===g.label?_agZhModelLabel(g):I,zhEffort=M?aX(b9b(g,k).effort,k,g,true):M,zhDetails=zhEffort?` ${zhEffort}${S}`:S,zhSummary=`${zhLabel}${zhPlanner?` ${zhPlanner}`:\"\"}${zhDetails}`;\nreturn F.createElement(\"button\",{ref:f,type:\"button\",...d,\"data-testid\":\"model-selector-trigger\""
+  ],
+  [
+    "\"data-model-label\":U,\"data-context-window\":P,\"data-tooltip-id\":C,\"aria-disabled\":c?\"true\":void 0,\"aria-label\":`${c?\"Model\":\"Select model, current\"}: ${U}${b?`. ${b}`:\"\"}`",
+    "\"data-model-label\":U,\"data-context-window\":P,\"data-tooltip-id\":C,\"aria-disabled\":c?\"true\":void 0,\"aria-label\":`${c?\"模型\":\"选择模型，当前\"}：${zhSummary}${b?`。${b}`:\"\"}`"
+  ],
+  [
+    "text-ellipsis whitespace-nowrap\"},I,S&&F.createElement(\"span\",{className:\"opacity-70\"},S),O&&F.createElement(\"span\",{className:\"opacity-70\"},\" \",O)",
+    "text-ellipsis whitespace-nowrap\"},zhLabel,zhDetails&&F.createElement(\"span\",{className:\"opacity-70\"},zhDetails),zhPlanner&&F.createElement(\"span\",{className:\"opacity-70\"},\" \",zhPlanner)"
+  ]
+]

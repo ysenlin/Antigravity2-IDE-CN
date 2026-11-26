@@ -1,0 +1,230 @@
+[
+  [
+    "const F9b=[{value:\"default\",label:\"Default\"},{value:\"custom\",label:\"Custom\"}]",
+    "const F9b=[{value:\"default\",label:\"默认\"},{value:\"custom\",label:\"自定义\"}]"
+  ],
+  [
+    "size:14}),F.createElement(\"span\",null,\"Auto-detect (browser defaults)\"))",
+    "size:14}),F.createElement(\"span\",null,\"自动检测（浏览器默认）\"))"
+  ],
+  [
+    "\"aria-label\":\"Toggle language list\",\"data-testid\":\"dictation-languages-toggle\"",
+    "\"aria-label\":\"显示或隐藏语言列表\",\"data-testid\":\"dictation-languages-toggle\""
+  ],
+  [
+    "pp(I?\"Cleared built-in browser data\":\"Cleared built-in browser history\")",
+    "pp(I?\"已清除内置浏览器数据\":\"已清除内置浏览器历史记录\")"
+  ],
+  [
+    "place:\"bottom-end\"},\"Match Case (Aa)\"",
+    "place:\"bottom-end\"},\"区分大小写（Aa）\""
+  ],
+  [
+    "place:\"bottom-end\"},\"Match Whole Word (ab)\"",
+    "place:\"bottom-end\"},\"全字匹配（ab）\""
+  ],
+  [
+    "\"aria-label\":\"Use regular expression\",\"aria-pressed\":b.useRegex",
+    "\"aria-label\":\"使用正则表达式\",\"aria-pressed\":b.useRegex"
+  ],
+  [
+    "place:\"bottom-end\"},\"Use Regular Expression (.*)\"",
+    "place:\"bottom-end\"},\"使用正则表达式（.*）\""
+  ],
+  [
+    "onClick:a,\"aria-label\":\"Close\",className:\"group outline-none w-6 h-6 flex items-center justify-center rounded-md hover:bg-secondary transition-[background]\"",
+    "onClick:a,\"aria-label\":\"关闭\",className:\"group outline-none w-6 h-6 flex items-center justify-center rounded-md hover:bg-secondary transition-[background]\""
+  ],
+  [
+    "place:\"bottom-end\"},\"Close (Escape)\"",
+    "place:\"bottom-end\"},\"关闭（Escape）\""
+  ],
+  [
+    "\"data-testid\":\"browsing-data-row\",label:\"Browsing data\",descriptionId:k,description:\"Clear history, cookies and site data from the built-in browser, or manage cookies for each site.\"",
+    "\"data-testid\":\"browsing-data-row\",label:\"浏览数据\",descriptionId:k,description:\"清除内置浏览器的浏览记录、Cookie 和网站数据，或按网站管理 Cookie。\""
+  ],
+  [
+    "\"data-testid\":\"browser-site-data-manage-button\",onClick:()=>{r(b);p(!0)}},\"Manage\"",
+    "\"data-testid\":\"browser-site-data-manage-button\",onClick:()=>{r(b);p(!0)}},\"管理\""
+  ],
+  [
+    "Q=!1}N(Q);J(!0);L(!0);C(null);y(t)}},\"Clear\"",
+    "Q=!1}N(Q);J(!0);L(!0);C(null);y(t)}},\"清除\""
+  ],
+  [
+    "F.createElement(\"span\",\nnull,\"Browsing history\"),F.createElement(\"span\",{className:\"text-sm text-muted-foreground\"},\"Visited URLs and autocomplete suggestions.\"))",
+    "F.createElement(\"span\",\nnull,\"浏览记录\"),F.createElement(\"span\",{className:\"text-sm text-muted-foreground\"},\"访问过的网址和自动补全建议。\"))"
+  ],
+  [
+    "F.createElement(\"span\",null,\"Cookies and other site data\"),F.createElement(\"span\",{className:\"text-sm text-muted-foreground\"},\"Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.\"))",
+    "F.createElement(\"span\",null,\"Cookie 和其他网站数据\"),F.createElement(\"span\",{className:\"text-sm text-muted-foreground\"},\"清除 Cookie、网站存储和缓存后，内置浏览器会退出所有网站的登录并重新加载已打开的标签页。\"))"
+  ],
+  [
+    "\"data-testid\":\"browser-clear-data-cancel\",onClick:O},\"Cancel\"",
+    "\"data-testid\":\"browser-clear-data-cancel\",onClick:O},\"取消\""
+  ],
+  [
+    "\"data-testid\":\"browser-clear-data-confirm\",className:\"flex flex-row items-center gap-2\",onClick:()=>{P()}},\"Clear\"",
+    "\"data-testid\":\"browser-clear-data-confirm\",className:\"flex flex-row items-center gap-2\",onClick:()=>{P()}},\"清除\""
+  ],
+  [
+    "title:\"Orchestrator Settings\",subtitle:\"Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.\"",
+    "title:\"编排器设置\",subtitle:\"选择编排器使用的模型。将能力更强的编排模型与更快、更经济的执行模型搭配，可用较少的词元获得高质量结果。\""
+  ],
+  [
+    "\"data-testid\":\"orchestrator-mode\",label:\"Model selection\",description:\"Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.\"",
+    "\"data-testid\":\"orchestrator-mode\",label:\"模型选择\",description:\"默认使用服务端管理的路由和编排器配额。自定义可为编排和执行指定模型。\""
+  ],
+  [
+    "value:t?\"custom\":\"default\",onValueChange:x,\"aria-label\":\"Orchestrator model selection\",options:F9b",
+    "value:t?\"custom\":\"default\",onValueChange:x,\"aria-label\":\"编排器模型选择\",options:F9b"
+  ],
+  [
+    "testId:\"orchestrator-model\",label:\"Orchestrator Model\",\ndescription:\"Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.\"",
+    "testId:\"orchestrator-model\",label:\"编排模型\",\ndescription:\"规划工作、作出设计决策并审查结果。请选择能力较强的模型，也可在模型菜单的编排器一栏为每个会话单独选择。\""
+  ],
+  [
+    "testId:\"orchestrator-executor-model\",label:\"Executor Model\",description:\"Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.\"",
+    "testId:\"orchestrator-executor-model\",label:\"执行模型\",description:\"执行计划，包括搜索、编辑、构建和测试。请选择较快、成本较低的模型。\""
+  ],
+  [
+    "placeholder:\"Search languages to add (e.g. English, Spanish, \\u4e2d\\u6587, yue)...\",\"data-testid\":\"dictation-languages-search-input\"",
+    "placeholder:\"搜索要添加的语言（例如 English、Español、中文或 yue）…\",\"data-testid\":\"dictation-languages-search-input\""
+  ],
+  [
+    "pane:\"accessibility\",label:\"1. Accessibility\",state:r.accessibility",
+    "pane:\"accessibility\",label:\"1. 辅助功能\",state:r.accessibility"
+  ],
+  [
+    "pane:\"screenRecording\",label:\"2. Screen Recording\",state:r.screenRecording",
+    "pane:\"screenRecording\",label:\"2. 屏幕录制\",state:r.screenRecording"
+  ],
+  [
+    "tag:\"side-question-composer-unavailable\",title:\"The main conversation's input isn't available right now.\"",
+    "tag:\"side-question-composer-unavailable\",title:\"主会话当前无法输入。\""
+  ],
+  [
+    "ariaLabel:\"Permission decision\"},Q.map((V,X)=>",
+    "ariaLabel:\"权限决定\"},Q.map((V,X)=>"
+  ],
+  [
+    "\"aria-label\":\"Match case\",\"aria-pressed\":b.caseSensitive",
+    "\"aria-label\":\"区分大小写\",\"aria-pressed\":b.caseSensitive"
+  ],
+  [
+    "\"aria-label\":\"Match whole word\",\"aria-pressed\":b.wholeWord",
+    "\"aria-label\":\"全字匹配\",\"aria-pressed\":b.wholeWord"
+  ],
+  [
+    "\"aria-label\":\"Find\",value:g,onInput:m=>l(m.target.value),onKeyDown:b,placeholder:\"Find\"",
+    "\"aria-label\":\"查找\",value:g,onInput:m=>l(m.target.value),onKeyDown:b,placeholder:\"查找\""
+  ],
+  [
+    "()=>b===0?\"No Results\":`${a+1} of ${c!==void 0&&b>=c?`${c}+`:`${b}`}`",
+    "()=>b===0?\"没有匹配结果\":`第 ${a+1} 项，共 ${c!==void 0&&b>=c?`${c}+`:`${b}`} 项`"
+  ],
+  [
+    "disabled:a===0,\"aria-label\":\"Previous match\",className:\"group outline-none",
+    "disabled:a===0,\"aria-label\":\"上一项匹配\",className:\"group outline-none"
+  ],
+  [
+    "place:\"bottom-end\"},\"Previous Match (Shift+Enter)\"",
+    "place:\"bottom-end\"},\"上一项匹配（Shift+Enter）\""
+  ],
+  [
+    "disabled:a===0,\"aria-label\":\"Next match\",className:\"group outline-none",
+    "disabled:a===0,\"aria-label\":\"下一项匹配\",className:\"group outline-none"
+  ],
+  [
+    "place:\"bottom-end\"},\"Next Match (Enter)\"",
+    "place:\"bottom-end\"},\"下一项匹配（Enter）\""
+  ],
+  [
+    "placeholder:\"Search by name or username\",\"aria-label\":\"Search identities\",\"data-testid\":",
+    "placeholder:\"按姓名或用户名搜索\",\"aria-label\":\"搜索身份\",\"data-testid\":"
+  ],
+  [
+    "tag:\"queued-message-send-failed\",title:\"Failed to send queued message\",message:Y",
+    "tag:\"queued-message-send-failed\",title:\"发送排队消息失败\",message:Y"
+  ],
+  [
+    "fb(Wg.QUEUED_MESSAGE_SEND_FAILED,Sf.error),pp(\"Failed to send queued message\")",
+    "fb(Wg.QUEUED_MESSAGE_SEND_FAILED,Sf.error),pp(\"发送排队消息失败\")"
+  ],
+  [
+    "Sf.status===\n\"sent\"&&pp(\"Queued message sent\")",
+    "Sf.status===\n\"sent\"&&pp(\"排队消息已发送\")"
+  ],
+  [
+    "error:a.isError||h.isError||k.isError?\"Failed to load your customizations. Please try again.\":null",
+    "error:a.isError||h.isError||k.isError?\"加载自定义项失败，请重试。\":null"
+  ],
+  [
+    "f===void 0?\"No agent is working right now.\":F.createElement(\"span\",{\"data-agy-empty-working\":\"\"}",
+    "f===void 0?\"当前没有工作中的智能体。\":F.createElement(\"span\",{\"data-agy-empty-working\":\"\"}"
+  ],
+  [
+    "F.createElement(G9b,null),l?F.createElement(eW,{title:\"Model Quota\",subtitle:x}",
+    "F.createElement(G9b,null),l?F.createElement(eW,{title:\"模型配额\",subtitle:x}"
+  ],
+  [
+    "\"data-testid\":\"filter-mark-all-read\",onClick:()=>{b()}},\"Mark All as Read\"",
+    "\"data-testid\":\"filter-mark-all-read\",onClick:()=>{b()}},\"全部标为已读\""
+  ],
+  [
+    "id:\"mark-read\",label:h?\"Mark Read\":\"Mark Unread\",icon:y5(h?\"mark_chat_read\":\"mark_chat_unread\")",
+    "id:\"mark-read\",label:h?\"标为已读\":\"标为未读\",icon:y5(h?\"mark_chat_read\":\"mark_chat_unread\")"
+  ],
+  [
+    "id:bh,content:\"Archive Conversation\",place:\"top\"",
+    "id:bh,content:\"归档会话\",place:\"top\""
+  ],
+  [
+    "id:`empty-placeholder-${O.id}`,groupId:O.id,label:\"No conversations yet\",isIndented:!0",
+    "id:`empty-placeholder-${O.id}`,groupId:O.id,label:\"暂无会话\",isIndented:!0"
+  ],
+  [
+    "\"aria-label\":J?\"Agent name\":\"Coordinator name\",className:wj(\"min-w-0 flex-1\"",
+    "\"aria-label\":J?\"智能体名称\":\"协调智能体名称\",className:wj(\"min-w-0 flex-1\""
+  ],
+  [
+    "H4(\"Yes, and always allow '\",Va,\"'\"):\"Yes, and always allow\";",
+    "H4(\"是，始终允许「\",Va,\"」\"):\"是，始终允许\";"
+  ],
+  [
+    "\"aria-label\":\"Dismiss suggestion\",\"data-testid\":\"suggested-action-dismiss-cloud-env-setup\"",
+    "\"aria-label\":\"关闭建议\",\"data-testid\":\"suggested-action-dismiss-cloud-env-setup\""
+  ],
+  [
+    "F.createElement(MQ,{title:\"Group By\"},F.createElement(NQ,{\"data-testid\":\"customize-group-by\"},\nF.createElement(\"span\",null,\"Group By\")",
+    "F.createElement(MQ,{title:\"分组方式\"},F.createElement(NQ,{\"data-testid\":\"customize-group-by\"},\nF.createElement(\"span\",null,\"分组方式\")"
+  ],
+  [
+    "\"aria-label\":\"Auto Pin\",\"data-tooltip-id\":B?void 0:y,\"data-testid\":\"customize-auto-pin\"},F.createElement(\"span\",{className:\"inline-flex items-center gap-1.5\"},F.createElement(\"span\",null,\"Auto Pin\")",
+    "\"aria-label\":\"自动固定\",\"data-tooltip-id\":B?void 0:y,\"data-testid\":\"customize-auto-pin\"},F.createElement(\"span\",{className:\"inline-flex items-center gap-1.5\"},F.createElement(\"span\",null,\"自动固定\")"
+  ],
+  [
+    "\"aria-label\":\"Archived Only\",\"data-testid\":\"customize-archived-only\"},\"Archived Only\"",
+    "\"aria-label\":\"仅显示已归档\",\"data-testid\":\"customize-archived-only\"},\"仅显示已归档\""
+  ],
+  [
+    "testId:\"new-sidecar-cloud-identity\",ariaLabel:\"Runs as\",align:\"end\"",
+    "testId:\"new-sidecar-cloud-identity\",ariaLabel:\"运行身份\",align:\"end\""
+  ],
+  [
+    "\"When should it run?\",F.createElement(G6,{missing:ub,testId:\"new-sidecar-trigger-required\"})",
+    "\"应在何时运行？\",F.createElement(G6,{missing:ub,testId:\"new-sidecar-trigger-required\"})"
+  ],
+  [
+    "g.stopAll()}},F.createElement(iz,{name:\"stop_circle\",size:14}),\"Stop all agents\"))}\nfunction HVd",
+    "g.stopAll()}},F.createElement(iz,{name:\"stop_circle\",size:14}),\"停止所有智能体\"))}\nfunction HVd"
+  ],
+  [
+    "var zf=T?.description||S?.description||\"No description available.\",hg=T?.logo||S?.logo",
+    "var zf=T?.description||S?.description||\"暂无描述。\",hg=T?.logo||S?.logo"
+  ],
+  [
+    "label:M?`Show ${O.items.length-I} More`:\"Show Less\",groupId:O.id",
+    "label:M?`再显示 ${O.items.length-I} 项`:\"收起\",groupId:O.id"
+  ]
+]
