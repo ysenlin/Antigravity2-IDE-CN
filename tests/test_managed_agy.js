@@ -23,7 +23,7 @@ function fixture(t) {
         isProcessRunning: () => false };
 }
 const previousIDE = { ideVersion: '2.7.0', commit: '71bedb45923debaf49871bdcb7c7d3a47918e247' };
-const upgradedIDE = { ideVersion: '2.8.0', commit: '8dc5315afe097a21a6cb38dda76edc0835dfabfa' };
+const upgradedIDE = { ideVersion: '2.9.0', commit: '021820754b38bd33967f549fa46e3962c493e320' };
 function zip(source, options = {}) {
     const name = Buffer.from('main.js'), data = options.method === 0 ? source : zlib.deflateRawSync(source);
     const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50); local.writeUInt16LE(options.flags || 0, 6); local.writeUInt16LE(options.method ?? 8, 8);
@@ -144,7 +144,7 @@ test('source trust catalog fixes architecture, source, rules and compiled cache 
     assert.notEqual(m.managedRoot({ ...options, root: undefined }), m.managedRoot({ ...options, root: undefined, installDir: options.installDir + '-other' }));
 });
 
-test('IDE 2.8 uses a separate managed root and cannot inherit trust from an earlier shell', t => {
+test('IDE 2.9 uses a separate managed root and cannot inherit trust from an earlier shell', t => {
     const f = fixture(t);
     const options = { ...f, root: undefined, managedBase: path.join(f.directory, 'isolated-managed-store') };
     const prior = { ...options, binding: { ...options.binding, ...previousIDE } };
@@ -158,13 +158,13 @@ test('IDE 2.8 uses a separate managed root and cannot inherit trust from an earl
     }
     assert.throws(() => m.runtimeConfig({ ...next, trustedConfig: { ...upgraded, profiles: legacy.profiles } }), { code: 'profile-invalid' });
     assert.equal(m.bindingFor({ ...next, binding: { ...next.binding, platform: 'win32', arch: 'x64' } }).ideVersion, upgradedIDE.ideVersion);
-    for (const binding of [{ ...upgradedIDE, commit: previousIDE.commit }, { ...upgradedIDE, ideVersion: '2.8.1' },
+    for (const binding of [{ ...upgradedIDE, commit: previousIDE.commit }, { ...upgradedIDE, ideVersion: '2.9.1' },
         { ...upgradedIDE, arch: 'x64' }, { ...upgradedIDE, platform: 'linux' }]) {
         assert.throws(() => m.bindingFor({ ...next, binding: { ...next.binding, ...binding } }), { code: 'binding-unsupported' });
     }
 });
 
-test('IDE 2.8 dynamically admits the official archive and rejects a mismatched shared binary despite a legacy backup', posixOnly, t => {
+test('IDE 2.9 dynamically admits the official archive and rejects a mismatched shared binary despite a legacy backup', posixOnly, t => {
     const f = macAdmissionFixture(t), { manager } = f;
     const backupRoot = path.join(f.options.directory, 'backups'), sharedPath = path.join(f.options.directory, 'shared-agy');
     const transportSourcePath = path.join(f.options.directory, 'official.tar.gz');

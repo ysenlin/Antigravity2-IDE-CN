@@ -1,0 +1,114 @@
+[
+  [
+    "cascadeModelConfigData:{...b,clientModelConfigs:c}}};const cwa={daily:\"Daily limit\",weekly:\"Weekly limit\"};function dwa(a){var b=a.window.trim().toLowerCase();return cwa[b]?cwa[b]:/^\\d+[smhd]$/.test(b)?`${b} limit`:a.displayName}\nfunction ewa(a){var b=a.remaining.case",
+    "cascadeModelConfigData:{...b,clientModelConfigs:c}}};const cwa={daily:\"每日额度\",weekly:\"每周额度\"};function dwa(a){var b=a.window.trim().toLowerCase();return cwa[b]?cwa[b]:/^\\d+[smhd]$/.test(b)?`${b} 额度`:a.displayName}\nfunction ewa(a){var b=a.remaining.case"
+  ],
+  [
+    "diffMs:k})}var {days:d,hours:f,mins:g,diffMs:h}=c;c=h<=0?\"Resets in <1m\":`Resets in ${d>0?f>0?`${d}d ${f}h`:`${d}d`:f>0?g>0?`${f}h ${g}m`:`",
+    "diffMs:k})}var {days:d,hours:f,mins:g,diffMs:h}=c;c=h<=0?\"重置倒计时：<1m\":`重置倒计时：${d>0?f>0?`${d}d ${f}h`:`${d}d`:f>0?g>0?`${f}h ${g}m`:`"
+  ],
+  [
+    "createElement(\"span\",{className:\"truncate min-w-0\",title:Ldd(ja)},\"New Workspace\"),F.createElement(F5,{option:Jdd,iconOnly:!0}))),Ya&&F.createElement",
+    "createElement(\"span\",{className:\"truncate min-w-0\",title:Ldd(ja)},\"新建工作区\"),F.createElement(F5,{option:Jdd,iconOnly:!0}))),Ya&&F.createElement"
+  ],
+  [
+    "r=d.name??\"This Computer\",u=a.kind===\"local\"?r:\"Remote\"",
+    "r=d.name??\"本机\",u=a.kind===\"local\"?r:\"远程\""
+  ],
+  [
+    "\"truncate flex-grow min-w-0\"},\"No Project\"",
+    "\"truncate flex-grow min-w-0\"},\"无项目\""
+  ],
+  [
+    ".join(\", \")}`:void 0;return F.createElement(fhd,{title:\"Local Checkout\",icon:F.createElement(Yy,{name:\"computer\",size:14,className",
+    ".join(\", \")}`:void 0;return F.createElement(fhd,{title:\"本地工作区\",icon:F.createElement(Yy,{name:\"computer\",size:14,className"
+  ],
+  [
+    ".join(\", \"):void 0;return F.createElement(fhd,{title:f?\"New Workspace\":\"New Worktree\",icon:F.createElement(Yy,{name:\"call_split\",size:14,className",
+    ".join(\", \"):void 0;return F.createElement(fhd,{title:f?\"新建工作区\":\"新建工作树\",icon:F.createElement(Yy,{name:\"call_split\",size:14,className"
+  ],
+  [
+    "const jhd=(a,b,c=[])=>{switch(a.type){case \"sot\":return\"Local Checkout\";case \"copy\":return c.some(d=>d.type===2)?\"New Workspace\":\"New Worktree\";case \"environment\":return(b=b.find(d=>d.envId===a.id)",
+    "const jhd=(a,b,c=[])=>{switch(a.type){case \"sot\":return\"本地工作区\";case \"copy\":return c.some(d=>d.type===2)?\"新建工作区\":\"新建工作树\";case \"environment\":return(b=b.find(d=>d.envId===a.id)"
+  ],
+  [
+    "createElement(\"span\",null,b?null:\"Usage\"),F.createElement(\"span\",{role:\"status\"",
+    "createElement(\"span\",null,b?null:\"用量\"),F.createElement(\"span\",{role:\"status\""
+  ],
+  [
+    "\"true\"}),F.createElement(\"span\",{className:\"sr-only\"},\"Refreshing...\")))),m?F.createElement(\"div\",{className:\"flex flex-col gap-1 min-h-0 overflow-y-auto custom-scrollbar\"",
+    "\"true\"}),F.createElement(\"span\",{className:\"sr-only\"},\"正在刷新…\")))),m?F.createElement(\"div\",{className:\"flex flex-col gap-1 min-h-0 overflow-y-auto custom-scrollbar\""
+  ],
+  [
+    ".createElement(\"span\",null,\"Refreshing...\")):F.createElement(\"div\",{className:\"px-3 py-4 text-sm text-muted-foreground text-center\"},\"No quota information available.\"))};\nfunction c8b({bucket:a,title",
+    ".createElement(\"span\",null,\"正在刷新…\")):F.createElement(\"div\",{className:\"px-3 py-4 text-sm text-muted-foreground text-center\"},\"暂无配额信息。\"))};\nfunction c8b({bucket:a,title"
+  ],
+  [
+    "??\"No Model Selected\"",
+    "??\"未选择模型\""
+  ],
+  [
+    "\"Your quota for this model is running low.\"",
+    "\"此模型的剩余配额已不多。\""
+  ],
+  [
+    ".createElement(\"span\",null,\"Select Model\"),A&&F.createElement(\"span\",{className",
+    ".createElement(\"span\",null,\"选择模型\"),A&&F.createElement(\"span\",{className"
+  ],
+  [
+    "\"button\",tabIndex:-1,\"data-tooltip-id\":h,\"aria-label\":\"Edit Model\",className:\"absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center rounded p-1 opacity-0 transition-opacity hover:bg-secondary group-hover:opacity-100\"",
+    "\"button\",tabIndex:-1,\"data-tooltip-id\":h,\"aria-label\":\"编辑模型\",className:\"absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center rounded p-1 opacity-0 transition-opacity hover:bg-secondary group-hover:opacity-100\""
+  ],
+  [
+    "(Yy,{name:\"edit\",size:12})),F.createElement(LK,{id:h},\"Edit Model\")))};var Ahd=({customModels:a,onAddCustomModel:b,onEditCustomModel",
+    "(Yy,{name:\"edit\",size:12})),F.createElement(LK,{id:h},\"编辑模型\")))};var Ahd=({customModels:a,onAddCustomModel:b,onEditCustomModel"
+  ],
+  [
+    ":\"\")},F.createElement(\"span\",{className:\"opacity-50\"},\"Custom\"),b&&(d?F.createElement(F.Fragment,null,F.createElement",
+    ":\"\")},F.createElement(\"span\",{className:\"opacity-50\"},\"自定义\"),b&&(d?F.createElement(F.Fragment,null,F.createElement"
+  ],
+  [
+    "createElement(Yy,{name:\"add\",size:12})),F.createElement(LK,{id:f},\"Add Model\")):F.createElement(F.Fragment,null,F.createElement(\"div\"",
+    "createElement(Yy,{name:\"add\",size:12})),F.createElement(LK,{id:f},\"添加模型\")):F.createElement(F.Fragment,null,F.createElement(\"div\""
+  ],
+  [
+    "LK,{id:g,className:\"max-w-[250px] whitespace-normal\"},\"Custom models are only supported on Linux machines.\")))),\nF.createElement(\"div\",{className:\"flex flex-col gap-px\"",
+    "LK,{id:g,className:\"max-w-[250px] whitespace-normal\"},\"自定义模型仅支持 Linux 计算机。\")))),\nF.createElement(\"div\",{className:\"flex flex-col gap-px\""
+  ],
+  [
+    ".createElement(\"span\",null,\"Loading models...\"),F.createElement(Bhd,{refreshModels",
+    ".createElement(\"span\",null,\"正在加载模型…\"),F.createElement(Bhd,{refreshModels"
+  ],
+  [
+    "\"text-sm px-2 pb-1 text-muted-foreground font-medium\"},p?\"Best of N Models\":\"Model\"),\nq?a.map(r=>r.options.length>0",
+    "\"text-sm px-2 pb-1 text-muted-foreground font-medium\"},p?\"Best of N 模型\":\"模型\"),\nq?a.map(r=>r.options.length>0"
+  ],
+  [
+    "className:\"text-sm flex-1\"},\"View Usage\")),F.createElement(VQ,{side:\"right\"",
+    "className:\"text-sm flex-1\"},\"查看用量\")),F.createElement(VQ,{side:\"right\""
+  ],
+  [
+    "F.createElement(Pud,{isOpen:k,onOpenChange:z,label:b?.name??\"Main Agent\"}",
+    "F.createElement(Pud,{isOpen:k,onOpenChange:z,label:b?.name??\"主智能体\"}"
+  ],
+  [
+    "\"flex items-center gap-1\"},F.createElement(\"span\",null,\"Agents\"),q&&F.createElement(F.Fragment,null,F.createElement(LK,{id:\"custom-agents-docs-tooltip\",place:\"top\"},\"Click to Open Docs\"),F.createElement(\"a\",{href:q,\ntarget:\"_blank\",rel:\"noopener noreferrer\"",
+    "\"flex items-center gap-1\"},F.createElement(\"span\",null,\"智能体列表\"),q&&F.createElement(F.Fragment,null,F.createElement(LK,{id:\"custom-agents-docs-tooltip\",place:\"top\"},\"点击打开文档\"),F.createElement(\"a\",{href:q,\ntarget:\"_blank\",rel:\"noopener noreferrer\""
+  ],
+  [
+    "\"data-tooltip-id\":\"custom-agents-docs-tooltip\",\"aria-label\":\"Click to open docs\",className:\"text-muted-foreground hover:text-foreground inline-flex items-center p-0.5 rounded hover:bg-secondary transition-colors\"",
+    "\"data-tooltip-id\":\"custom-agents-docs-tooltip\",\"aria-label\":\"点击打开文档\",className:\"text-muted-foreground hover:text-foreground inline-flex items-center p-0.5 rounded hover:bg-secondary transition-colors\""
+  ],
+  [
+    "F.createElement(q6,{icon:Hud,label:\"Main Agent\",onSelect:()=>{c(void 0)}})",
+    "F.createElement(q6,{icon:Hud,label:\"主智能体\",onSelect:()=>{c(void 0)}})"
+  ],
+  [
+    "createElement(q6,{icon:Iud,iconClassNames:\"animate-spin\",label:\"Getting scripts...\",disabled:!0}):h?F.createElement(q6,{icon:Jud,iconClassNames",
+    "createElement(q6,{icon:Iud,iconClassNames:\"animate-spin\",label:\"正在获取脚本…\",disabled:!0}):h?F.createElement(q6,{icon:Jud,iconClassNames"
+  ],
+  [
+    "disabled:!0}):u&&!v&&F.createElement(q6,{icon:Kud,label:\"New Agent Script\",onSelect:()=>{n({})}}))):null};\nconst Pud=({onOpenChange:a,label:b,children:c})=>F.createElement(cR,{title:\"Agent\",onOpenChange:a},F.createElement(dR,{\"data-testid\":\"agent-selector-submenu\"",
+    "disabled:!0}):u&&!v&&F.createElement(q6,{icon:Kud,label:\"新建智能体脚本\",onSelect:()=>{n({})}}))):null};\nconst Pud=({onOpenChange:a,label:b,children:c})=>F.createElement(cR,{title:\"智能体\",onOpenChange:a},F.createElement(dR,{\"data-testid\":\"agent-selector-submenu\""
+  ]
+]

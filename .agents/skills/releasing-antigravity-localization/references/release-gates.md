@@ -15,6 +15,7 @@ Use this checklist as evidence, not as a substitute for user authorization. Keep
 
 - [ ] Build and test in a temporary copy; do not modify the live install during offline work.
 - [ ] All exact translation rules match; no fuzzy or broad replacement is accepted.
+- [ ] For a version upgrade, the inherited frontend display scenarios pass the [localization upgrade check](../../auditing-antigravity-localization/SKILL.md) for every distinct official frontend source digest.
 - [ ] JSON parses, `node --check` passes, marker appears exactly once per patched bundle, and a second run is byte-identical.
 - [ ] Existing `product.json.checksums` keys are updated only for their existing targets; unrelated keys and fields remain unchanged.
 - [ ] The reviewed source revision contains the wrappers, CLI, loader, indexed rule shards, and extension translations needed for direct script installation.

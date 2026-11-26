@@ -1,0 +1,398 @@
+[
+  [
+    ",toggleTooltip:l,isLast:m=!1,onDelete:n,deleteTitle:p=\"Delete\",onToggle:q,toggleChecked:r,toggleDisabled:u=!1,expandableContent",
+    ",toggleTooltip:l,isLast:m=!1,onDelete:n,deleteTitle:p=\"删除\",onToggle:q,toggleChecked:r,toggleDisabled:u=!1,expandableContent"
+  ],
+  [
+    "variant:\"ghost\",size:\"icon-sm\",onClick:D,\"aria-label\":\"Copy path\",className:\"rounded opacity-20 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 hover:!text-foreground\"",
+    "variant:\"ghost\",size:\"icon-sm\",onClick:D,\"aria-label\":\"复制路径\",className:\"rounded opacity-20 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 hover:!text-foreground\""
+  ],
+  [
+    ":\"w-4 h-4\"})),F.createElement(LK,{id:C,delayShow:200},\"Copy Path\")),!w&&n&&F.createElement(F.Fragment,null,F.createElement",
+    ":\"w-4 h-4\"})),F.createElement(LK,{id:C,delayShow:200},\"复制路径\")),!w&&n&&F.createElement(F.Fragment,null,F.createElement"
+  ],
+  [
+    "onCheckedChange:q,disabled:u,tooltip:l??(u?k:void 0),\"aria-label\":`Toggle ${a}`}),y&&F.createElement(\"div\",{className:\"absolute top-full right-0 mt-1 bg-black/80 text-white text-[10px] px-2 py-1 rounded whitespace-nowrap shadow-md z-50 pointer-events-none\"},\"Path copied!\")))};var Aac=({pluginName:a})=>F.createElement(\"span\",",
+    "onCheckedChange:q,disabled:u,tooltip:l??(u?k:void 0),\"aria-label\":`切换 ${a}`}),y&&F.createElement(\"div\",{className:\"absolute top-full right-0 mt-1 bg-black/80 text-white text-[10px] px-2 py-1 rounded whitespace-nowrap shadow-md z-50 pointer-events-none\"},\"路径已复制！\")))};var Aac=({pluginName:a})=>F.createElement(\"span\","
+  ],
+  [
+    "\"text-[10px] px-1.5 py-0.5 rounded shrink-0 bg-purple-500/10 text-purple-400\"},\"Plugin: \",a);const Bac=({isGlobal:a,workspaceName:b})=>F.createElement",
+    "\"text-[10px] px-1.5 py-0.5 rounded shrink-0 bg-purple-500/10 text-purple-400\"},\"插件：\",a);const Bac=({isGlobal:a,workspaceName:b})=>F.createElement"
+  ],
+  [
+    "\"bg-blue-500/10 text-blue-400\":\"bg-green-500/10 text-green-400\"}`},a?\"Global\":b?b.length>15?b.substring(0,15)+\"\\u2026\":b:\"Workspace\");\nfunction Cac(a){var b=[],c=[];for(let d of a)(d.isGlobal",
+    "\"bg-blue-500/10 text-blue-400\":\"bg-green-500/10 text-green-400\"}`},a?\"全局\":b?b.length>15?b.substring(0,15)+\"\\u2026\":b:\"工作区\");\nfunction Cac(a){var b=[],c=[];for(let d of a)(d.isGlobal"
+  ],
+  [
+    "isLast:f,onDelete:!k&&c&&h?()=>{c(h)}:void 0,deleteTitle:\"Delete agent\",onToggle:b&&h?l=>b(h,l):void 0,toggleChecked:!a.disabled",
+    "isLast:f,onDelete:!k&&c&&h?()=>{c(h)}:void 0,deleteTitle:\"删除智能体\",onToggle:b&&h?l=>b(h,l):void 0,toggleChecked:!a.disabled"
+  ],
+  [
+    "\"text-muted-foreground mb-4\"},\"Plugins are packaged collections of skills and MCPs to help the Agent in \",\na,\" work with Google developer products. You can always change your choices in Settings.\"),p&&F.createElement(\"div\",{className:\"mb-2\"},F.createElement(mY,{title:\"Plugin Operation Error:\",message:p,onDismiss:()=>{q(null",
+    "\"text-muted-foreground mb-4\"},\"插件将技能与 MCP 打包在一起，帮助 \",\na,\" 中的智能体使用 Google 开发者产品。您可以随时在设置中更改选择。\"),p&&F.createElement(\"div\",{className:\"mb-2\"},F.createElement(mY,{title:\"插件操作错误:\",message:p,onDismiss:()=>{q(null"
+  ],
+  [
+    "variant:\"primary\",size:\"sm\",disabled:C,onClick:()=>x(A)},C?\"Downloading...\":\"Download\")))})):F.createElement(\"div\",{className:\"flex flex-col items-center justify-center py-4 gap-1\"",
+    "variant:\"primary\",size:\"sm\",disabled:C,onClick:()=>x(A)},C?\"正在下载...\":\"下载\")))})):F.createElement(\"div\",{className:\"flex flex-col items-center justify-center py-4 gap-1\""
+  ],
+  [
+    ",{className:\"font-medium\"},\"No Plugins Available\"),F.createElement(\"div\",{className:\"text-muted-foreground text-center\"},\"There are currently no Build with \",a,\" plugins available.\")))))};const vcc=a=>{switch(a){case",
+    ",{className:\"font-medium\"},\"暂无可用插件\"),F.createElement(\"div\",{className:\"text-muted-foreground text-center\"},\"当前暂无可用 \",a,\" 插件。\")))))};const vcc=a=>{switch(a){case"
+  ],
+  [
+    "\"flex items-center gap-1.5 mt-1 w-full\"},F.createElement(\"input\",{type:\"text\",placeholder:\"Paste auth code\",\"aria-label\":`Auth code for ${x}`,value:n[x]||\"\",onChange",
+    "\"flex items-center gap-1.5 mt-1 w-full\"},F.createElement(\"input\",{type:\"text\",placeholder:\"粘贴授权码\",\"aria-label\":`${x} 的授权码`,value:n[x]||\"\",onChange"
+  ],
+  [
+    "disabled:!n[x]?.trim(),className:\"text-sm px-2 py-1 rounded border bg-muted hover:bg-secondary transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0\"},\"Submit\"",
+    "disabled:!n[x]?.trim(),className:\"text-sm px-2 py-1 rounded border bg-muted hover:bg-secondary transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0\"},\"提交\""
+  ],
+  [
+    "\n                        `,style:{fontSize:\"10px\"}},D.name);var H=y?E?\"Click to disable tool\":\"Click to enable tool\":\"Blocked by organization policy\",I=`tool-${x}-${D.name}`;return F.createElement(\"span\"",
+    "\n                        `,style:{fontSize:\"10px\"}},D.name);var H=y?E?\"点击禁用工具\":\"点击启用工具\":\"受组织策略拦截\",I=`tool-${x}-${D.name}`;return F.createElement(\"span\""
+  ],
+  [
+    "createElement(Yy,{name:\"lock\",className:\"w-3.5 h-3.5\"}),\"Blocked by organization policy\");return F.createElement(zac,{key:x,name:x,disabled:!z&&",
+    "createElement(Yy,{name:\"lock\",className:\"w-3.5 h-3.5\"}),\"受组织策略拦截\");return F.createElement(zac,{key:x,name:x,disabled:!z&&"
+  ],
+  [
+    "createElement(Yy,{name:\"open_in_new\",className:\"w-3 h-3\"}),\"Authenticate\"),v.hasAuthToken&&\ny&&F.createElement(\"button\",{onClick",
+    "createElement(Yy,{name:\"open_in_new\",className:\"w-3 h-3\"}),\"认证\"),v.hasAuthToken&&\ny&&F.createElement(\"button\",{onClick"
+  ],
+  [
+    "opagation();window.confirm(\"Sign out of this server?\")&&l?.(x)},className:\"flex items",
+    "opagation();window.confirm(\"要退出此服务器的登录吗？\")&&l?.(x)},className:\"flex items"
+  ],
+  [
+    "ition-all cursor-pointer\"},\"Sign out\")),isLast:w,onDelete:f?()=>f(x):void 0,deleteTitle:\"Delete server\",onToggle:d?()=>{y&&d(x,!z)}:voi",
+    "ition-all cursor-pointer\"},\"退出登录\")),isLast:w,onDelete:f?()=>f(x):void 0,deleteTitle:\"删除服务器\",onToggle:d?()=>{y&&d(x,!z)}:voi"
+  ],
+  [
+    "\"flex flex-col items-center justify-center py-12 gap-3\"},F.createElement(\"div\",{className:\"p-3 rounded-full bg-muted\"},F.createElement(Yy,{name:\"lock\",className:\"w-6 h-6 text-muted-foreground\"",
+    "\"flex flex-col items-center justify-center py-12 gap-3\"},F.createElement(\"div\",{className:\"MCP 服务器\"},F.createElement(Yy,{name:\"lock\",className:\"w-6 h-6 text-muted-foreground\""
+  ],
+  [
+    ".createElement(\"span\",null,\"Loading MCP servers...\")))),f&&d.length===0&&F.createElement",
+    ".createElement(\"span\",null,\"正在加载 MCP 服务器...\")))),f&&d.length===0&&F.createElement"
+  ],
+  [
+    "{className:\"font-medium\"},\n\"No MCP servers installed\"),F.createElement(\"div\",{className:\"text-muted-foreground max-w-sm\"},c.openConfigFile?\"Use Add MCP to browse the store, or add a custom server via the MCP config.\":\"Use Add MCP to browse the store.\")))),f&&d.length>0&&F.createElement",
+    "{className:\"font-medium\"},\n\"未安装任何 MCP 服务器\"),F.createElement(\"div\",{className:\"text-muted-foreground max-w-sm\"},c.openConfigFile?\"使用“添加 MCP”浏览商店，或通过 MCP 配置文件添加自定义服务器。\":\"使用“添加 MCP”浏览商店。\")))),f&&d.length>0&&F.createElement"
+  ],
+  [
+    "(Yy,{name:\"lock\",size:14}),\" Organization MCP Allowlist (Read-Only)\"),F.createElement(\"div\",{className",
+    "(Yy,{name:\"lock\",size:14}),\" 组织 MCP 允许列表（只读）\"),F.createElement(\"div\",{className"
+  ],
+  [
+    "]))}\nconst Kcc={PreToolUse:\"Pre Tool Use\",PostToolUse:\"Post Tool Use\",PreInvocation:\"Pre Invocation\",PostInvocation:\"Post Invocation\",Stop:\"Stop\"},Lcc=[{value:\"*\",label:\"All tools (*)\",description:\"Hook will trigger if any tool is executed.\"",
+    "]))}\nconst Kcc={PreToolUse:\"工具使用前 (Pre Tool Use)\",PostToolUse:\"工具使用后 (Post Tool Use)\",PreInvocation:\"模型调用前 (Pre Invocation)\",PostInvocation:\"模型调用后 (Post Invocation)\",Stop:\"停止执行 (Stop)\"},Lcc=[{value:\"*\",label:\"所有工具 (*)\",description:\"Hook will trigger if any tool is executed.\""
+  ],
+  [
+    "\"Hook will only trigger if the tool name starts with browser_.\"}],Mcc={PreToolUse:\"Fires before a tool step executes.\",PostToolUse:\"Fires after a tool step completes.\",PreInvocation:\"Fires before the model is called.\",PostInvocation:\"Fires after tool calls finish.\",Stop:\"Fires when the execution loop terminates.\"};\nfunction Ncc({actions:a}){var [b,c]=(0,F.useState)(",
+    "\"Hook will only trigger if the tool name starts with browser_.\"}],Mcc={PreToolUse:\"在工具步骤执行之前触发。\",PostToolUse:\"在工具步骤执行完成之后触发。\",PreInvocation:\"在调用模型之前触发。\",PostInvocation:\"在所有工具调用完成之后触发。\",Stop:\"在执行循环终止时触发。\"};\nfunction Ncc({actions:a}){var [b,c]=(0,F.useState)("
+  ],
+  [
+    "timeout:30,\"s\"))),F.createElement(Ncc,{actions:[{label:\"Edit\",icon:\"edit\",onClick:()=>f(!0)},{label:\"Delete\",icon:\"delete\",onClick:c,destructive:!0}]}))}\nfunction",
+    "timeout:30,\"s\"))),F.createElement(Ncc,{actions:[{label:\"编辑\",icon:\"edit\",onClick:()=>f(!0)},{label:\"删除\",icon:\"delete\",onClick:c,destructive:!0}]}))}\nfunction"
+  ],
+  [
+    "\"aria-labelledby\":A})),F.createElement(Ncc,{actions:[{label:\"Delete Hook\",icon:\"delete\",\nonClick:()=>d(a),destructive:!0}]}))),F.createElement",
+    "\"aria-labelledby\":A})),F.createElement(Ncc,{actions:[{label:\"删除钩子\",icon:\"delete\",\nonClick:()=>d(a),destructive:!0}]}))),F.createElement"
+  ],
+  [
+    "\"Handler #\",E+1),F.createElement(Ncc,{actions:[{label:\"Add Hook Card\",icon:\"add\",onClick:()=>h(a,n,E)},{label:\"Delete Handler\",icon:\"delete\",onClick:()=>k(a,n,E),destructive:!0}]})",
+    "\"Handler #\",E+1),F.createElement(Ncc,{actions:[{label:\"添加钩子卡片\",icon:\"add\",onClick:()=>h(a,n,E)},{label:\"删除处理程序\",icon:\"delete\",onClick:()=>k(a,n,E),destructive:!0}]})"
+  ],
+  [
+    ".createElement(\"span\",null,\"No handlers configured for \",Kcc[n],\".\"),F.createElement(NK,{variant:\"secondary\",size:\"xs\",onClick:()=>{r(!0)}},\"Add Handler\")),q&&F.createElement(\"div\",{className",
+    ".createElement(\"span\",null,\"未为 \",Kcc[n],\".\"),F.createElement(NK,{variant:\"secondary\",size:\"xs\",onClick:()=>{r(!0)}},\"添加处理程序\")),q&&F.createElement(\"div\",{className"
+  ],
+  [
+    "\"font-semibold mb-3 text-foreground/80\"},\n\"Add New Handler to \",Kcc[n]),F.createElement(\"div\",{",
+    "\"font-semibold mb-3 text-foreground/80\"},\n\"添加新处理程序到 \",Kcc[n]),F.createElement(\"div\",{"
+  ],
+  [
+    ":\"text-muted-foreground\"},\n\"Loading hooks...\")):F.createElement(\"div\",{className",
+    ":\"text-muted-foreground\"},\n\"正在加载钩子...\")):F.createElement(\"div\",{className"
+  ],
+  [
+    ":\"xs\",onClick:()=>{h(!0)}},\"+ Add Hook\")),g&&F.createElement(\"div\",\n{className",
+    ":\"xs\",onClick:()=>{h(!0)}},\"+ 添加钩子\")),g&&F.createElement(\"div\",\n{className"
+  ],
+  [
+    "\",{type:\"text\",placeholder:\"New hook name\",value:d,onChange:M=>f(M.target.",
+    "\",{type:\"text\",placeholder:\"新钩子名称\",value:d,onChange:M=>f(M.target."
+  ],
+  [
+    "\"primary\",size:\"xs\",onClick:z,disabled:k},k?\"Saving...\":\"Save Configuration\")))};var Rcc=({template:a,command:b,title:c,description",
+    "\"primary\",size:\"xs\",onClick:z,disabled:k},k?\"Saving...\":\"正在保存...\")))};var Rcc=({template:a,command:b,title:c,description"
+  ],
+  [
+    "?F.createElement(lW,{title:\"Customizations\"},F.createElement(\"div\",{className",
+    "?F.createElement(lW,{title:\"个性化\"},F.createElement(\"div\",{className"
+  ],
+  [
+    ":\"text-muted-foreground\"}),\"Connecting to language server...\")):\nF.createElement(Vcc,{key:b,geminiDir",
+    ":\"text-muted-foreground\"}),\"正在连接到语言服务器...\")):\nF.createElement(Vcc,{key:b,geminiDir"
+  ],
+  [
+    "\"div\",{key:\"add_mcp\",ref:x},F.createElement(lW,{title:\"Add MCP Servers\",onBack:S},F.createElement(\"div\",{className:\"agy-card flex flex-col border border-border rounded-xl overflow-hidden\"",
+    "\"div\",{key:\"add_mcp\",ref:x},F.createElement(lW,{title:\"添加 MCP 服务器\",onBack:S},F.createElement(\"div\",{className:\"agy-card flex flex-col border border-border rounded-xl overflow-hidden\""
+  ],
+  [
+    "\"py-8 text-muted-foreground text-center\"},'No MCP servers found for \"',A,'\"'),!D&&C.length===0&&!A&&F.createElement(\"div\",{className:\"py-8 text-muted-foreground text-center\"},\"Search for MCP servers to add to your configuration\"))),U)):P===\"hooks\"?F.createElement",
+    "\"py-8 text-muted-foreground text-center\"},'未找到与 \"',A,'\" 相关的 MCP 服务器'),!D&&C.length===0&&!A&&F.createElement(\"div\",{className:\"py-8 text-muted-foreground text-center\"},\"搜索要添加到配置中的 MCP 服务器\"))),U)):P===\"hooks\"?F.createElement"
+  ],
+  [
+    "\"Customizations\",description:F.createElement(\"span\",null,\"Configure default behaviors, skills, and MCP servers.\",w?.docsCustomizations&&F.createElement(F.Fragment,null",
+    "\"Customizations\",description:F.createElement(\"span\",null,\"管理钩子\",w?.docsCustomizations&&F.createElement(F.Fragment,null"
+  ],
+  [
+    "createElement(oW,\n{label:\"Build With Google plugins\",description:\"Browse and enable plugins from the Build With Google catalog.\",rightElement:F.createElement(NK,{variant:\"secondary\",",
+    "createElement(oW,\n{label:\"Build With Google plugins\",description:\"浏览并启用来自 Build With Google 目录的插件。\",rightElement:F.createElement(NK,{variant:\"secondary\","
+  ],
+  [
+    "{title:\"Hooks\"},",
+    "{title:\"钩子\"},"
+  ],
+  [
+    "label:\"Manage hooks\"",
+    "label:\"管理钩子\""
+  ],
+  [
+    "\"Configure hooks that run on agent lifecycle events.\"",
+    "\"配置在智能体生命周期事件上运行的钩子。\""
+  ],
+  [
+    "\"Copy\",\nonClick:P?U:S}),T.push({iconName:\"link_2\",tooltip:\"Copy Path\",onClick:V}),R&&u&&z&&T.push({iconName:\"drive_folder_upload\"",
+    "\"Copy\",\nonClick:P?U:S}),T.push({iconName:\"link_2\",tooltip:\"复制路径\",onClick:V}),R&&u&&z&&T.push({iconName:\"drive_folder_upload\""
+  ],
+  [
+    "spec?.pluginName&&F.createElement(Q4,{variant:\"purple\"},\"Plugin: \",a.spec.pluginName),y&&d&&F.createElement(NK,{variant:",
+    "spec?.pluginName&&F.createElement(Q4,{variant:\"purple\"},\"插件：\",a.spec.pluginName),y&&d&&F.createElement(NK,{variant:"
+  ],
+  [
+    "variant:\"outline\",size:\"xs\",onClick:Q=>\n{Q.preventDefault();Q.stopPropagation();p()},icon:F.createElement(Yy,{name:\"open_in_new\",size:12})},\"Authenticate\"),u&&a.hasAuthToken&&d&&F.createElement(NK,{variant:\"outline\"",
+    "variant:\"outline\",size:\"xs\",onClick:Q=>\n{Q.preventDefault();Q.stopPropagation();p()},icon:F.createElement(Yy,{name:\"open_in_new\",size:12})},\"认证\"),u&&a.hasAuthToken&&d&&F.createElement(NK,{variant:\"outline\""
+  ],
+  [
+    "\"text-sm text-red-500 break-words min-w-0 flex-1\"},\"Error: \",O),F.createElement(w3c,{state:a",
+    "\"text-sm text-red-500 break-words min-w-0 flex-1\"},\"错误：\",O),F.createElement(w3c,{state:a"
+  ],
+  [
+    "\"text-sm text-red-500 break-words mt-1\"},\"Error: \",O)),q&&L&&!h&&F.createElement(\"div\"",
+    "\"text-sm text-red-500 break-words mt-1\"},\"错误：\",O)),q&&L&&!h&&F.createElement(\"div\""
+  ],
+  [
+    "canUninstall:h,onUninstall:k,disabled:l,busyLabel:m,uninstallLabel:n=\"Remove\",uninstallVeRef:p",
+    "canUninstall:h,onUninstall:k,disabled:l,busyLabel:m,uninstallLabel:n=\"移除\",uninstallVeRef:p"
+  ],
+  [
+    "\"flex items-center gap-1.5\"},F.createElement(Yy,{name:\"content_copy\",size:16}),\"Copy Path\")),v&&F.createElement(WQ,{onClick:()=>{d(!!c)},disabled",
+    "\"flex items-center gap-1.5\"},F.createElement(Yy,{name:\"content_copy\",size:16}),\"复制路径\")),v&&F.createElement(WQ,{onClick:()=>{d(!!c)},disabled"
+  ],
+  [
+    "disabledReason:S});E&&m.push({iconName:\"content_copy\",tooltip:\"Copy Path\",onClick:Y});W&&m.push({iconName:\"download\",tooltip:\"Download\"",
+    "disabledReason:S});E&&m.push({iconName:\"content_copy\",tooltip:\"复制路径\",onClick:Y});W&&m.push({iconName:\"download\",tooltip:\"Download\""
+  ],
+  [
+    "dataTestId:\"directory-view-refresh\"}),q.push({iconName:\"content_copy\",tooltip:\"Copy Path\",onClick:m}));m=XL()?.codeSearch?.getCodeSearchUrl",
+    "dataTestId:\"directory-view-refresh\"}),q.push({iconName:\"content_copy\",tooltip:\"复制路径\",onClick:m}));m=XL()?.codeSearch?.getCodeSearchUrl"
+  ],
+  [
+    "\"text-secondary-foreground\"},\"Loading plugins...\"):m?F.createElement(\"div\",{className",
+    "\"text-secondary-foreground\"},\"正在加载插件...\"):m?F.createElement(\"div\",{className"
+  ],
+  [
+    "className:\"text-muted-foreground\"},\"No plugins available.\"):\nF.createElement(\"div\",{ref:p,",
+    "className:\"text-muted-foreground\"},\"暂无可用插件。\"):\nF.createElement(\"div\",{ref:p,"
+  ],
+  [
+    "\"section\",{\"aria-label\":\"What's in this bundle\",className:\"mt-12 flex flex-col gap-3\"},F.createElement(\"div\",{className:\"flex flex-col gap-1\"",
+    "\"section\",{\"aria-label\":\"What's in this bundle\",className:\"包含内容\"},F.createElement(\"div\",{className:\"flex flex-col gap-1\""
+  ],
+  [
+    "\"text-muted-foreground py-6\"},\"This bundle has no plugins yet.\"):F.createElement(\"div\",{className",
+    "\"text-muted-foreground py-6\"},\"此插件集暂无包含插件。\"):F.createElement(\"div\",{className"
+  ],
+  [
+    "createElement(NK,{size:\"xs\",variant:\"ghost\",onClick:d,tooltip:\"Create a Plugin with the Agent\",\"aria-label\":\"Create plugin\",\"data-testid\":\"plugins-create-with-prompt\"",
+    "createElement(NK,{size:\"xs\",variant:\"ghost\",onClick:d,tooltip:\"让智能体创建插件\",\"aria-label\":\"Create plugin\",\"data-testid\":\"plugins-create-with-prompt\""
+  ],
+  [
+    "(Yy,{name:\"add\",size:16}),F.createElement(\"span\",null,\"Create\"))};const Fmd={label:\"Global\",className:\"bg-blue-500/10 text-blue-400\"},Gmd=new Map([[K.DiscoveryCategory.BUILTIN,{label:\"Built In\",className:\"bg-muted text-muted-foreground\"}],[K.DiscoveryCategory.INSTALLED,Fmd],[K.DiscoveryCategory.CONFIG,Fmd],[K.DiscoveryCategory.GOOGLE3,{label:\"Google3\",className:\"bg-green-500/10 text-green-400\"}],[K.DiscoveryCategory.WORKSPACE,{label:\"Workspace\",className:\"bg-pink-500/10 text-pink-400\"}]]);\nvar Hmd",
+    "(Yy,{name:\"add\",size:16}),F.createElement(\"span\",null,\"创建\"))};const Fmd={label:\"全局\",className:\"bg-blue-500/10 text-blue-400\"},Gmd=new Map([[K.DiscoveryCategory.BUILTIN,{label:\"内置\",className:\"bg-muted text-muted-foreground\"}],[K.DiscoveryCategory.INSTALLED,Fmd],[K.DiscoveryCategory.CONFIG,Fmd],[K.DiscoveryCategory.GOOGLE3,{label:\"Google3\",className:\"bg-green-500/10 text-green-400\"}],[K.DiscoveryCategory.WORKSPACE,{label:\"工作区\",className:\"bg-pink-500/10 text-pink-400\"}]]);\nvar Hmd"
+  ],
+  [
+    "toLowerCase(),a=`${b.endsWith(\".json\")||b.endsWith(\".txt\")?\"Included by\":\"Installed in\"} ${a}`):a=void 0;return F.createElement(F.Fragment,null",
+    "toLowerCase(),a=`${b.endsWith(\".json\")||b.endsWith(\".txt\")?\"包含来源: \":\"安装位置: \"} ${a}`):a=void 0;return F.createElement(F.Fragment,null"
+  ],
+  [
+    ",b-c)):void 0;switch(a){case \"expiring_soon\":return b?`Credentials expire in ${b}. Refresh credentials to keep this automation running`:\"Credentials expiring soon. Refresh credentials to keep this automation running\";case \"expired\":return\"Credentials expired. This automation will not run until credentials are refreshed\"}}\nfunction cnd({trigger:a,rows:b,showKind:c,addNotification",
+    ",b-c)):void 0;switch(a){case \"expiring_soon\":return b?`凭据将在 ${b} 后过期。请刷新凭据以保持此自动化运行`:\"凭据即将过期。请刷新凭据以保持此自动化运行\";case \"expired\":return\"凭据已过期。在刷新凭据之前，此自动化将不会运行\"}}\nfunction cnd({trigger:a,rows:b,showKind:c,addNotification"
+  ],
+  [
+    "leading:l&&F.createElement($md,{icon:\"computer\",label:\"Runs on this computer\"})})})),...(m?m.triggers.map(n=>({name:n.displayName,node",
+    "leading:l&&F.createElement($md,{icon:\"computer\",label:\"在此计算机上运行\"})})})),...(m?m.triggers.map(n=>({name:n.displayName,node"
+  ],
+  [
+    "(tG,{className:\"w-4 h-4\"}),\"Loading MCP servers...\"),!k&&h.length===0&&F.createElement",
+    "(tG,{className:\"w-4 h-4\"}),\"正在加载 MCP 服务器...\"),!k&&h.length===0&&F.createElement"
+  ],
+  [
+    "isOpen:a,onClose:()=>{c||d()},onSubmit:()=>{c||f(b)},title:\"Delete MCP Server\",className:\"bg-background rounded-lg max-w-md\"},F.createElement",
+    "isOpen:a,onClose:()=>{c||d()},onSubmit:()=>{c||f(b)},title:\"删除 MCP 服务器\",className:\"bg-background rounded-lg max-w-md\"},F.createElement"
+  ],
+  [
+    "\"text-secondary-foreground mb-3\"},\n\"Delete \",F.createElement(\"strong\",null,b.name),\"? This removes it from your config directory.\"),n&&F.createElement(\"div\",{className",
+    "\"text-secondary-foreground mb-3\"},\n\"删除 \",F.createElement(\"strong\",null,b.name),\"？这将从您的配置目录中移除该技能。\"),n&&F.createElement(\"div\",{className"
+  ],
+  [
+    ".createElement(\"span\",null,\"This skill came from the marketplace, so you can add it again whenever you need it.\")):\nF.createElement(\"div\",{className",
+    ".createElement(\"span\",null,\"此技能来自插件市场，您可以随时重新添加。\")):\nF.createElement(\"div\",{className"
+  ],
+  [
+    "onClick:a,\"aria-label\":b??(g?\"See less\":d!==void 0&&d>0?c?`See ${d} more ${c}`:`See ${d} more`:c?`See more ${c}`:\"See more\"),className:oj(\"px-3 py-1 text-sm text-muted-foreground hover:text-foreground focus-visible:text-foreground focus-visible:underline inline-flex items-center gap-1 cursor-pointer\",\nh)},f?\"Loading...\":g?F.createElement(F.Fragment,null,F.createElement(Yy,{name:\"remove\",size:13}),\"See less\"):F.createElement(F.Fragment,null,F.createElement(Yy,{name:\"add\",size:13}),d?`See ${d} more`:\"See more\")))};function lnd({name:a,path:b",
+    "onClick:a,\"aria-label\":b??(g?\"收起\":d!==void 0&&d>0?c?`查看更多 ${d} 项 ${c}`:`查看更多 ${d} 项`:c?`查看更多 ${c}`:\"查看更多\"),className:oj(\"px-3 py-1 text-sm text-muted-foreground hover:text-foreground focus-visible:text-foreground focus-visible:underline inline-flex items-center gap-1 cursor-pointer\",\nh)},f?\"正在加载...\":g?F.createElement(F.Fragment,null,F.createElement(Yy,{name:\"remove\",size:13}),\"收起\"):F.createElement(F.Fragment,null,F.createElement(Yy,{name:\"add\",size:13}),d?`查看更多 ${d} 项`:\"查看更多\")))};function lnd({name:a,path:b"
+  ],
+  [
+    "useCallback)(()=>{c?c(b):sK(b);lp(\"Copied to clipboard\")},[b,c]);return F.createElement",
+    "useCallback)(()=>{c?c(b):sK(b);lp(\"已复制到剪贴板\")},[b,c]);return F.createElement"
+  ],
+  [
+    "\"xs\",\"data-testid\":\"skills-rules-filter\",\"aria-label\":`Filter skills and rules: ${c6[a]}`,className:\"rounded-full font-medium\"},F.createElement",
+    "\"xs\",\"data-testid\":\"skills-rules-filter\",\"aria-label\":`筛选技能与规则: ${c6[a]}`,className:\"rounded-full font-medium\"},F.createElement"
+  ],
+  [
+    "createElement(F.Fragment,null,c&&F.createElement(b5,{path:c,label:\"Copy Path\",stopPropagation:!0,onCopy:b.onCopyPath}),a.isGlobal&&",
+    "createElement(F.Fragment,null,c&&F.createElement(b5,{path:c,label:\"复制路径\",stopPropagation:!0,onCopy:b.onCopyPath}),a.isGlobal&&"
+  ],
+  [
+    "},\"Loading customizations...\"",
+    "},\"正在加载自定义项...\""
+  ],
+  [
+    "?\"Your administrator has disabled MCP servers for this workspace.\"",
+    "?\"您的管理员已为此工作区禁用 MCP 服务器。\""
+  ],
+  [
+    "\"No MCP servers yet. Use Add to browse the store.\"",
+    "\"暂无 MCP 服务器。点击添加从市场中浏览。\""
+  ],
+  [
+    "\"w-4 h-4 text-muted-foreground\"}),\nF.createElement(\"span\",null,\"Loading customizations...\")):y&&!fb&&F.createElement(\"div\",{role:\"alert\",className",
+    "\"w-4 h-4 text-muted-foreground\"}),\nF.createElement(\"span\",null,\"正在加载自定义项...\")):y&&!fb&&F.createElement(\"div\",{role:\"alert\",className"
+  ],
+  [
+    "\"pl-3 py-4 text-muted-foreground\"},\"No customizations match your search.\"),\na.includes(\"skills\")&&F.createElement(e5,{title:\"Skills & Rules\",count:Sa.length,isFirst:a[0]===",
+    "\"pl-3 py-4 text-muted-foreground\"},\"未找到符合搜索条件的自定义项。\"),\na.includes(\"skills\")&&F.createElement(e5,{title:\"技能与规则\",count:Sa.length,isFirst:a[0]==="
+  ],
+  [
+    "createElement(F.Fragment,null,F.createElement(b5,\n{path:q,label:\"Copy Config File Path\"}),F.createElement(NK,{variant:\"ghost\",size:\"icon\",\"data-testid\":\"add-mcp-button\",tooltip:\"Add MCP Server\",\"aria-label\":\"Add MCP Server\",onClick:()=>{Q(!0)}},F.createElement(Yy,{name:\"add\",",
+    "createElement(F.Fragment,null,F.createElement(b5,\n{path:q,label:\"复制配置文件路径\"}),F.createElement(NK,{variant:\"ghost\",size:\"icon\",\"data-testid\":\"add-mcp-button\",tooltip:\"添加 MCP 服务器\",\"aria-label\":\"添加 MCP 服务器\",onClick:()=>{Q(!0)}},F.createElement(Yy,{name:\"add\","
+  ],
+  [
+    "createElement(Yy,{name:c?\"search\":\"stacks\",size:16}),children:c?`Search for \"${b}\" in the Marketplace`:\"Browse the Marketplace\"});return a?F.createElement(F4c,{message:c?`No plugins found for \"${b}\".`:\"Find skills, agents, and more in the Marketplace.\"},F.createElement(Yn,{to:\"/customizations\",search:c?{q",
+    "createElement(Yy,{name:c?\"search\":\"stacks\",size:16}),children:c?`在插件市场中搜索 \"${b}\"`:\"浏览插件市场\"});return a?F.createElement(F4c,{message:c?`未找到 \"${b}\" 相关的插件。`:\"在插件市场中发现技能、智能体及更多内容。\"},F.createElement(Yn,{to:\"/customizations\",search:c?{q"
+  ],
+  [
+    "&&F.createElement(e5,{title:\"Plugins\",count:S?void 0:Q.length+E.connected",
+    "&&F.createElement(e5,{title:\"插件\",count:S?void 0:Q.length+E.connected"
+  ],
+  [
+    "\"Loading installed plugins...\"",
+    "\"正在加载已安装插件...\""
+  ],
+  [
+    "\"customizations-empty-state\"},\"No matching plugins found.\"),v&&F.createElement(Dnd,{pluginsSectionShown",
+    "\"customizations-empty-state\"},\"未找到匹配的插件。\"),v&&F.createElement(Dnd,{pluginsSectionShown"
+  ],
+  [
+    "Yy,{name:\"check\",size:16}),\"Installed\")}\nfunction cod({name:a,processing",
+    "Yy,{name:\"check\",size:16}),\"已安装\")}\nfunction cod({name:a,processing"
+  ],
+  [
+    "tooltip:a?\"Adding...\":\"Add\",disabled:a,onClick:c,\"aria-label\":`Install ${b}`",
+    "tooltip:a?\"正在添加...\":\"添加\",disabled:a,onClick:c,\"aria-label\":`安装 ${b}`"
+  ],
+  [
+    "=>{f||d()},\"aria-label\":f?`Adding ${a}`:`Add ${a}`},f?\"Adding...\":\"Add\")}\nfunction dod({running:a,reducedMotion",
+    "=>{f||d()},\"aria-label\":f?`正在添加 ${a}`:`添加 ${a}`},f?\"正在添加...\":\"添加\")}\nfunction dod({running:a,reducedMotion"
+  ],
+  [
+    "l,inner:m}=MK({variant:\"secondary\",size:\"sm\",children:\"Details\"});F.useEffect(()=>{if(h.current&&!a.processing){var n",
+    "l,inner:m}=MK({variant:\"secondary\",size:\"sm\",children:\"详情\"});F.useEffect(()=>{if(h.current&&!a.processing){var n"
+  ],
+  [
+    ".isDisabled?F.createElement(Q4,{variant:\"muted\",title:\"Disabled. Open Details to finish setup or enable.\",\"aria-label\":\"Disabled. Open Details to finish setup or enable.\"},\"Disabled\"):\na.isReadyInstalled?F.createElement(bod,{health:a.health",
+    ".isDisabled?F.createElement(Q4,{variant:\"muted\",title:\"已禁用。打开详情以完成配置或启用。\",\"aria-label\":\"已禁用。打开详情以完成配置或启用。\"},\"已禁用\"):\na.isReadyInstalled?F.createElement(bod,{health:a.health"
+  ],
+  [
+    "{\"aria-label\":\"More Plugins\",className:\"flex flex-col gap-3\"},F.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},\nF.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},\"More Plugins\"),F.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"Explore other marketplace customizations\")),F.createElement(\"div\",{className",
+    "{\"aria-label\":\"更多插件\",className:\"flex flex-col gap-3\"},F.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},\nF.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},\"更多插件\"),F.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},\"探索插件市场中的其他自定义项\")),F.createElement(\"div\",{className"
+  ],
+  [
+    "Na(cb,Ib,Oa)),za.map(va)),p&&F.createElement(b6,{label:\"See more results\",isLoading:q,onClick:()=>{ua(Oa);r()}}))):F.createElement",
+    "Na(cb,Ib,Oa)),za.map(va)),p&&F.createElement(b6,{label:\"查看更多结果\",isLoading:q,onClick:()=>{ua(Oa);r()}}))):F.createElement"
+  ],
+  [
+    ",Ib,Oa)),za.map(va)),mb&&F.createElement(b6,{label:Ua?\"See more in Plugins\":\"See less in Plugins\",count:Math.max(Za.length-Ya,0),collapse:!Ua,onClick:(",
+    ",Ib,Oa)),za.map(va)),mb&&F.createElement(b6,{label:Ua?\"在插件中查看更多\":\"在插件中收起\",count:Math.max(Za.length-Ya,0),collapse:!Ua,onClick:("
+  ],
+  [
+    "nt(\"section\",{\"aria-label\":\"Skills\",className:\"flex flex-col gap-3\"",
+    "nt(\"section\",{\"aria-label\":\"技能\",className:\"flex flex-col gap-3\""
+  ],
+  [
+    "\"text-lg font-medium text-foreground\"},\"Skills\")),F.createElement(\"div\",{className",
+    "\"text-lg font-medium text-foreground\"},\"技能\")),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"customizations-empty-state\"},d?\"No plugins match your search.\":\"No plugins available in the marketplace.\"),!b&&!xa&&ta&&F.createElement(\"footer\"",
+    "\"customizations-empty-state\"},d?\"没有匹配搜索条件的插件。\":\"插件市场中暂无可用插件。\"),!b&&!xa&&ta&&F.createElement(\"footer\""
+  ],
+  [
+    "createElement(\"span\",{role:\"status\",className:\"sr-only\"},\"Loading available plugins...\"),F.createElement(\"div\",{className:\"flex flex-col gap-10\"",
+    "createElement(\"span\",{role:\"status\",className:\"sr-only\"},\"正在加载可用插件...\"),F.createElement(\"div\",{className:\"flex flex-col gap-10\""
+  ],
+  [
+    "description:n.description||\"No description available.\"}),F.createElement(\"div\",{className",
+    "description:n.description||\"暂无描述。\"}),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"mt-8 flex flex-col gap-6\"},m?F.createElement(\"section\",{\"aria-label\":\"Connections\",className:\"flex flex-col gap-2\"},F.createElement(\"h2\",\n{className",
+    "\"mt-8 flex flex-col gap-6\"},m?F.createElement(\"section\",{\"aria-label\":\"连接\",className:\"flex flex-col gap-2\"},F.createElement(\"h2\",\n{className"
+  ],
+  [
+    ",message:\"Account connected.\",action:{label:\"Disconnect\",ariaLabel:`Disconnect ",
+    ",message:\"账号已连接。\",action:{label:\"断开连接\",ariaLabel:`断开连接 "
+  ],
+  [
+    "\"Connect an account so the agent can use this app.\"",
+    "\"连接账号以使智能体可以使用此应用。\""
+  ],
+  [
+    "};const ood=[{tab:\"browse\",to:\"/customizations\",label:\"Marketplace\"},{tab:\"installed\",to:\"/customizations/installed\",label:\"Installed\"}];\nfunction pod({tab:a,onSelect:b}){return F.createElement(\"nav\",{\"aria-label\":\"Customizations views\",className:\"agy-pill inline-flex items-center h-8 rounded-lg border border-border bg-secondary/20 p-0.5 gap-0.5 select-none\"",
+    "};const ood=[{tab:\"browse\",to:\"/customizations\",label:\"插件市场\"},{tab:\"installed\",to:\"/customizations/installed\",label:\"已安装\"}];\nfunction pod({tab:a,onSelect:b}){return F.createElement(\"nav\",{\"aria-label\":\"个性化视图\",className:\"agy-pill inline-flex items-center h-8 rounded-lg border border-border bg-secondary/20 p-0.5 gap-0.5 select-none\""
+  ],
+  [
+    "Y5(m,p.displayName,p.name,p.description)),[c,a,m]);l=l?`No apps found for \"${l}\".`:a===\"browse\"?\"No apps available.\":\"No apps connected yet. Connect one from Marketplace.\";return F.createElement(\"div\",\n{className:\"flex flex-col gap-6\"},F.createElement(tod,null),F.createElement(e5,{title:a===\"browse\"?\"Apps\":\"Connected\",count:c?n.length:void 0,isFirst:!0},c?F.createElement",
+    "Y5(m,p.displayName,p.name,p.description)),[c,a,m]);l=l?`未找到与 \"${l}\" 相关的应用。`:a===\"browse\"?\"暂无可用应用。\":\"尚未连接任何应用。请从插件市场连接应用。\";return F.createElement(\"div\",\n{className:\"flex flex-col gap-6\"},F.createElement(tod,null),F.createElement(e5,{title:a===\"browse\"?\"应用\":\"已连接\",count:c?n.length:void 0,isFirst:!0},c?F.createElement"
+  ],
+  [
+    "error:d,onRetry:()=>{g()}}):F.createElement(D4c,{label:\"Loading apps...\"})),\na===\"installed\"&&k&&F.createElement(Dnd,{MarkdownRenderer",
+    "error:d,onRetry:()=>{g()}}):F.createElement(D4c,{label:\"正在加载应用...\"})),\na===\"installed\"&&k&&F.createElement(Dnd,{MarkdownRenderer"
+  ],
+  [
+    "\"font-medium text-foreground m-0\"},\"Apps connected to your account\"),F.createElement(\"p\",{className:\"text-sm text-muted-foreground m-0\"},\"Sign in to an app once and your agent can use it on any device. Open an app to see the account it uses or to disconnect it.\")))}\n;function uod({searchQuery:",
+    "\"font-medium text-foreground m-0\"},\"已连接到您账户的应用\"),F.createElement(\"p\",{className:\"text-sm text-muted-foreground m-0\"},\"只需在应用中登录一次，您的智能体即可在任何设备上使用。打开应用可查看其使用的账户或断开连接。\")))}\n;function uod({searchQuery:"
+  ],
+  [
+    "\"text-xl font-medium text-foreground select-none sm:px-3 m-0\"},\"Customizations\"),F.createElement(\"div\",{className",
+    "\"text-xl font-medium text-foreground select-none sm:px-3 m-0\"},\"个性化\"),F.createElement(\"div\",{className"
+  ],
+  [
+    "hQueryChange:m,placeholder:\"Search customizations...\",inputTestId:\"customizations-sea",
+    "hQueryChange:m,placeholder:\"搜索自定义项...\",inputTestId:\"customizations-sea"
+  ]
+]

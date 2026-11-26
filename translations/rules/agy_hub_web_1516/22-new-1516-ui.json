@@ -1,0 +1,90 @@
+[
+  [
+    "p(!1),r(\"\"),x(null)):x(\"No KEY=VALUE entries found in .env text.\")",
+    "p(!1),r(\"\"),x(null)):x(\".env 文本中未找到 KEY=VALUE 条目。\")"
+  ],
+  [
+    "{value:\"__global__\",label:\"Global (all projects)\"},...f.map(M=>({value:M.id,label:`Project: ${M.name}`})",
+    "{value:\"__global__\",label:\"全局（所有项目）\"},...f.map(M=>({value:M.id,label:`项目：${M.name}`})"
+  ],
+  [
+    "bg-muted/30 px-2.5 text-sm text-muted-foreground\"},\"Global (all projects)\"",
+    "bg-muted/30 px-2.5 text-sm text-muted-foreground\"},\"全局（所有项目）\""
+  ],
+  [
+    "className:\"text-xs text-muted-foreground\"},\"Paste a single KEY=VALUE line or fill fields below\"",
+    "className:\"text-xs text-muted-foreground\"},\"粘贴一行 KEY=VALUE，或填写下方字段\""
+  ],
+  [
+    "k?\"New secret value\":\"Secret value\",\"secretValue\",\"Paste secret key (write-only)\",\"password\"",
+    "k?\"新密钥值\":\"密钥值\",\"secretValue\",\"粘贴密钥（仅写入）\",\"password\""
+  ],
+  [
+    "id:\"cred-location-label\",className:\"text-xs font-semibold\"},\n\"Auth format\"",
+    "id:\"cred-location-label\",className:\"text-xs font-semibold\"},\n\"认证格式\""
+  ],
+  [
+    "\"credential-env-input\",\"Env var (optional)\",\"envVarName\",\"MY_API_KEY\"",
+    "\"credential-env-input\",\"环境变量（可选）\",\"envVarName\",\"MY_API_KEY\""
+  ],
+  [
+    "\" Saving...\"):k?\"Replace Secret\":\"Save Secret\"",
+    "\" 正在保存…\"):k?\"替换密钥\":\"保存密钥\""
+  ],
+  [
+    "{title:\"Credentials\",description:\"Encrypted credentials for your remote environments. Secrets are write-only and never displayed.\"",
+    "{title:\"凭据\",description:\"存放远程环境的加密凭据。密钥只能写入，界面不会显示其值。\""
+  ],
+  [
+    "\"aria-label\":\"Environment scope\",\"data-testid\":\"credentials-scope-filter\"",
+    "\"aria-label\":\"环境范围\",\"data-testid\":\"credentials-scope-filter\""
+  ],
+  [
+    "\"data-testid\":\"credentials-scope-filter-option-all\"},\"All Environments\"",
+    "\"data-testid\":\"credentials-scope-filter-option-all\"},\"所有环境\""
+  ],
+  [
+    "\"data-testid\":\"credentials-scope-filter-option-global\"},\"Global\"",
+    "\"data-testid\":\"credentials-scope-filter-option-global\"},\"全局\""
+  ],
+  [
+    "className:\"font-medium\"},\"Credentials error\"),F.createElement(\"span\",null,M)",
+    "className:\"font-medium\"},\"凭据出错\"),F.createElement(\"span\",null,M)"
+  ],
+  [
+    "\" Loading credentials...\"):F.createElement(dV,{title:\"Network Secrets\",count:I.length,subtitle:\"Stored outside the VM. The proxy swaps a placeholder for your real key only on HTTPS requests to allowed hosts.\"",
+    "\" 正在加载凭据…\"):F.createElement(dV,{title:\"网络密钥\",count:I.length,subtitle:\"密钥存放在虚拟机外部。代理仅在向允许的主机发送 HTTPS 请求时，才会用真实密钥替换占位符。\""
+  ],
+  [
+    "onClick:()=>{A(void 0);\ny(!0)}},\"+ Add secret\"",
+    "onClick:()=>{A(void 0);\ny(!0)}},\"+ 添加密钥\""
+  ],
+  [
+    "className:\"p-3 text-sm text-muted-foreground\"},\"No network secrets saved for this scope yet.\"",
+    "className:\"p-3 text-sm text-muted-foreground\"},\"此范围内还没有保存网络密钥。\""
+  ],
+  [
+    "onSubmit:()=>{E()},title:\"Delete Network Secret\"",
+    "onSubmit:()=>{E()},title:\"删除网络密钥\""
+  ],
+  [
+    "\"Are you sure you want to delete\",\" \",F.createElement(\"strong\",\nnull,B?.label),\"? Write-only secrets cannot be recovered after deletion.\"",
+    "\"确定要删除\",\" \",F.createElement(\"strong\",\nnull,B?.label),\"吗？仅写入的密钥在删除后无法恢复。\""
+  ],
+  [
+    "l?\"Saved\":\"Add secret\"),F.createElement(dVb,{isOpen:h,mode:l?\"rotate\":\"create\"",
+    "l?\"已保存\":\"添加密钥\"),F.createElement(dVb,{isOpen:h,mode:l?\"rotate\":\"create\""
+  ],
+  [
+    "kind:\"unread\",label:\"Unread message\"",
+    "kind:\"unread\",label:\"未读消息\""
+  ],
+  [
+    "\"aria-label\":\"Conversation input\",\"data-testid\":\"aux-pane-floating-composer\"",
+    "\"aria-label\":\"会话输入框\",\"data-testid\":\"aux-pane-floating-composer\""
+  ],
+  [
+    "zYb=[{value:\"vscode\",label:\"VS Code Default\",recommended:!0,description:a=>`Honors standard VS Code shortcuts without collisions (e.g. ${a?\"\\u2318L Focus Input, \\u2318\\u21e7L New Conversation, \\u2318\\u21e7A Picker, \\u2318\\u21e7, Settings\":\"Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings\"}).`},{value:\"agy\",label:\"Antigravity (AGY) Style\",description:a=>`Uses standalone Antigravity chords (e.g. ${a?\"\\u2318I Focus Input, \\u2318\\u21e7O New Conversation, \\u2318K Picker in chat, \\u2318, Settings, \\u2318[/] History). Replaces Go to Symbol (\\u2318\\u21e7O) and Trigger Suggest (\\u2318I), and rebinds VS Code Settings to \\u2318\\u2325,.\":\n\"Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.\"}`",
+    "zYb=[{value:\"vscode\",label:\"VS Code 默认\",recommended:!0,description:a=>`沿用 VS Code 标准快捷键以避免冲突（例如 ${a?\"\\u2318L 聚焦输入框, \\u2318\\u21e7L 新建会话, \\u2318\\u21e7A 选取会话, \\u2318\\u21e7, 打开设置\":\"Ctrl+L 聚焦输入框, Ctrl+Shift+L 新建会话, Ctrl+Shift+A 选取会话, Ctrl+Shift+, 打开设置\"}）。`},{value:\"agy\",label:\"Antigravity（AGY）风格\",description:a=>`使用 Antigravity 独立版组合键（例如 ${a?\"\\u2318I 聚焦输入框, \\u2318\\u21e7O 新建会话, \\u2318K 在会话中选取会话, \\u2318, 打开设置， \\u2318[/] 浏览历史记录）。此方案替换“转到符号”（\\u2318\\u21e7O）和“触发建议”（\\u2318I），并将 VS Code 设置改绑到 \\u2318\\u2325,。\":\n\"Ctrl+I 聚焦输入框, Ctrl+Shift+O 新建会话, Ctrl+K 在会话中选取会话, Ctrl+, 打开设置， Ctrl+[/] 浏览历史记录）。此方案替换“转到符号”（Ctrl+Shift+O）和“触发建议”（Ctrl+I），并将 VS Code 设置改绑到 Ctrl+Alt+,。\"}`"
+  ]
+]

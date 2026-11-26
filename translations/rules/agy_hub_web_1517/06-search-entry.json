@@ -1,0 +1,82 @@
+[
+  [
+    "cker\")},\"aria-label\":\"Search Conversations\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),",
+    "cker\")},\"aria-label\":\"搜索会话\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),"
+  ],
+  [
+    ".createElement(LK,{id:k,delayShow:300,place:\"bottom\"},\"Search Conversations\",l&&F.createElement(\"span\",\n{className:\"ml-1 text-muted-foreground\"",
+    ".createElement(LK,{id:k,delayShow:300,place:\"bottom\"},\"搜索会话\",l&&F.createElement(\"span\",\n{className:\"ml-1 text-muted-foreground\""
+  ],
+  [
+    "\"sidebar_search_button\");aa?.executeCommand(\"openConvoPicker\")},\n\"aria-label\":\"Search Conversations\",dataTooltipId:ma,dataTestId:\"sidebar-search-button\"}),F.createElement(LK,{id:ma,delayShow:300,place:\"bottom\"},\"Search Conversations\",C&&F.createElement(\"span\",{className:\"ml-1 text-muted-foreground\"",
+    "\"sidebar_search_button\");aa?.executeCommand(\"openConvoPicker\")},\n\"aria-label\":\"搜索会话\",dataTooltipId:ma,dataTestId:\"sidebar-search-button\"}),F.createElement(LK,{id:ma,delayShow:300,place:\"bottom\"},\"搜索会话\",C&&F.createElement(\"span\",{className:\"ml-1 text-muted-foreground\""
+  ],
+  [
+    "g(f)}},\"Show \",d,\" more...\"):null)}",
+    "g(f)}},\"再显示 \",d,\" 项…\"):null)}"
+  ],
+  [
+    "var Fwc=({emptyMessage:a=\"No results found\",isLoading:b})",
+    "var Fwc=({emptyMessage:a=\"未找到结果。\",isLoading:b})"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search for commands...\",\nprefix:U_.Commands",
+    "inputBoxProps:{placeholder:\"搜索命令…\",\nprefix:U_.Commands"
+  ],
+  [
+    "inputBoxProps:{placeholder:f?\"Search for files in the project...\":\n\"Search files...\",prefix:U_.Files",
+    "inputBoxProps:{placeholder:f?\"在项目中搜索文件…\":\n\"搜索文件…\",prefix:U_.Files"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search projects...\",prefix:U_.Projects",
+    "inputBoxProps:{placeholder:\"搜索项目…\",prefix:U_.Projects"
+  ],
+  [
+    "inputBoxProps:{placeholder:c?\"Search conversations, commands, and code...\":\"Select category to search...\",\nisLoading",
+    "inputBoxProps:{placeholder:c?\"搜索会话、命令和代码…\":\"选择搜索类别…\",\nisLoading"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search file contents...\",prefix:U_[\"Code Search\"]",
+    "inputBoxProps:{placeholder:\"搜索文件内容…\",prefix:U_[\"Code Search\"]"
+  ],
+  [
+    "id:\"code_search_recent_files\",barrier:{type:\"label\",label:\"Recent files\"}",
+    "id:\"code_search_recent_files\",barrier:{type:\"label\",label:\"最近文件\"}"
+  ],
+  [
+    "emptyMessage:l?void 0:\"Type to search file contents\",\nselectOrClose",
+    "emptyMessage:l?void 0:\"输入关键词以搜索文件内容。\",\nselectOrClose"
+  ],
+  [
+    "\"aria-label\":d.length>0?`Sort and filter conversations (${d.length} active)`:\"Sort and filter conversations\",\"data-testid\":\"conversations-palette-filter-trigger\"",
+    "\"aria-label\":d.length>0?`排序与筛选会话（已启用 ${d.length} 项）`:\"排序与筛选会话\",\"data-testid\":\"conversations-palette-filter-trigger\""
+  ],
+  [
+    "F.createElement(bR,null,\"Sort Conversations\"),\nF.createElement(YQ,{value:b,onValueChange:l=>{c(l);k(!1)}}",
+    "F.createElement(bR,null,\"会话排序\"),\nF.createElement(YQ,{value:b,onValueChange:l=>{c(l);k(!1)}}"
+  ],
+  [
+    "\"data-testid\":\"palette-sort-last_updated\"},\"Last Updated\"",
+    "\"data-testid\":\"palette-sort-last_updated\"},\"最近更新\""
+  ],
+  [
+    "\"data-testid\":\"palette-sort-last_user_prompt\"},\"Last Prompt\"",
+    "\"data-testid\":\"palette-sort-last_user_prompt\"},\"最近提示\""
+  ],
+  [
+    "F.createElement(bR,null,\"Filter\"),F.createElement(XQ,{checked:d.includes(\"unread\")",
+    "F.createElement(bR,null,\"筛选\"),F.createElement(XQ,{checked:d.includes(\"unread\")"
+  ],
+  [
+    "\"data-testid\":\"palette-filter-unread\"},\"Only Unread\"",
+    "\"data-testid\":\"palette-filter-unread\"},\"仅未读\""
+  ],
+  [
+    "\"data-testid\":\"palette-filter-archived\"},\"Only Archived\"",
+    "\"data-testid\":\"palette-filter-archived\"},\"仅已归档\""
+  ],
+  [
+    "\"data-testid\":\"palette-filter-scheduled\"},\"Only Automations\"",
+    "\"data-testid\":\"palette-filter-scheduled\"},\"仅自动化任务\""
+  ]
+]

@@ -1,0 +1,50 @@
+[
+  [
+    "email?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"Account\";return F.createElement(\"button\",{type:\"button\",\"data-testid\"",
+    "email?.trim();f=f?.profilePictureUrl||void 0;var k=g||h||\"账户\";return F.createElement(\"button\",{type:\"button\",\"data-testid\""
+  ],
+  [
+    "void 0).map(a=>[a.screen,a.label]),[\"Provide Feedback\",\"Give Feedback\"]]);function aV(a){return PPb.get(a)??a};var bV=({children",
+    "void 0).map(a=>[a.screen,a.label]),[\"Provide Feedback\",\"提供反馈\"],[\"General\",\"通用\"],[\"Input Box\",\"输入框\"],[\"Appearance\",\"外观\"],[\"Notifications\",\"通知\"],[\"Models\",\"模型\"],[\"Account\",\"账户\"],[\"App\",\"应用\"],[\"Projects\",\"项目\"],[\"Conversations\",\"会话\"],[\"Settings\",\"设置\"],[\"Not in Project\",\"不在项目中\"],[\"Shortcuts\",\"快捷键\"],[\"Customizations\",\"个性化\"],[\"Developer\",\"开发者\"],[\"Running\",\"运行中\"],[\"Execution\",\"执行\"],[\"Chat\",\"会话\"],[\"Chat Width\",\"会话宽度\"],[\"Terminal\",\"终端\"],[\"Accessibility\",\"辅助功能\"],[\"Quota\",\"配额\"],[\"Advanced\",\"高级\"],[\"Browser\",\"浏览器\"],[\"Chat Layout\",\"会话布局\"],[\"Application\",\"应用\"],[\"Agents\",\"智能体\"],[\"Sound\",\"声音\"],[\"Built-in Browser\",\"内置浏览器\"],[\"Side Panel Preview\",\"侧边面板预览\"],[\"Browser Subagent\",\"浏览器子智能体\"],[\"Model Credits\",\"模型额度\"],[\"Workspaces\",\"工作区\"],[\"Environments\",\"环境\"]]);function aV(a){return PPb.get(a)??a};var bV=({children"
+  ],
+  [
+    "title:d.title,id:d.id,collapsible:d.collapsible,defaultCollapsed:d.defaultCollapsed}",
+    "title:aV(d.title),id:d.id,collapsible:d.collapsible,defaultCollapsed:d.defaultCollapsed}"
+  ],
+  [
+    "push(\"Account\")}})):void 0},F.createElement(s1b,{text:\"Settings\"}),b.map(v=>F.createElement(r1b,{key:v,text:v,label:aV",
+    "push(\"Account\")}})):void 0},F.createElement(s1b,{text:\"设置\"}),b.map(v=>F.createElement(r1b,{key:v,text:v,label:aV"
+  ],
+  [
+    "createElement(F.Fragment,null,F.createElement(s1b,{text:\"Workspaces\"}),f.map(v=>F.createElement(r1b,{key:v.uri,text:v.name",
+    "createElement(F.Fragment,null,F.createElement(s1b,{text:\"工作区\"}),f.map(v=>F.createElement(r1b,{key:v.uri,text:v.name"
+  ],
+  [
+    "(YF);c=d||c;var f=Xo(c?c:void 0)??\"Project\";return b?[\"Workspaces\",wB(b)]:c&&c!==\"outside-of-project\"?[\"Projects\",f]:d===\"outside-of-project\"?[\"Not in Project\",\"Conversations\"]:[\"Settings\",aV(a)]};var w1b=({projectId:a})=>{var b=pp(),c=io(),d",
+    "(YF);c=d||c;var f=Xo(c?c:void 0)??\"Project\";return b?[\"工作区\",wB(b)]:c&&c!==\"outside-of-project\"?[\"项目\",f]:d===\"outside-of-project\"?[\"不在项目中\",\"会话\"]:[\"设置\",aV(a)]};var w1b=({projectId:a})=>{var b=pp(),c=io(),d"
+  ],
+  [
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"Settings\")),F.createElement(\"div\",{className",
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"设置\")),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"Workspaces\")),F.createElement(\"div\",{className",
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"工作区\")),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"Projects\")),F.createElement(\"div\",{className",
+    "\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"项目\")),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"text-sm text-muted-foreground hover:text-foreground mx-4 py-1 cursor-pointer border-none bg-transparent text-left transition-colors select-none hover:underline font-medium outline-none\",onClick:()=>{w(!v)}},v?\"Show Less\":\"Show All\"))),\nq&&F.createElement(F.Fragment",
+    "\"text-sm text-muted-foreground hover:text-foreground mx-4 py-1 cursor-pointer border-none bg-transparent text-left transition-colors select-none hover:underline font-medium outline-none\",onClick:()=>{w(!v)}},v?\"收起\":\"显示全部\"))),\nq&&F.createElement(F.Fragment"
+  ],
+  [
+    "F.createElement(\"h2\",{className:\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"Not in Project\")),F.createElement(\"div\",{className:\"flex flex-col gap-0.5\"},F.createElement(VX,{text:\"Conversations\",onClick:()=>{M(VF({projectId:\"outside-of-project\"",
+    "F.createElement(\"h2\",{className:\"m-0 text-sm font-medium text-muted-foreground select-none\"},\"不在项目中\")),F.createElement(\"div\",{className:\"flex flex-col gap-0.5\"},F.createElement(VX,{text:\"Conversations\",label:aV(\"Conversations\"),onClick:()=>{M(VF({projectId:\"outside-of-project\""
+  ],
+  [
+    "({type:\"section-header\",id:\"section-standalone\",title:\"Conversations\",headerActions:k,isCollapsed:Y,isCollapsible:!0,collapseId",
+    "({type:\"section-header\",id:\"section-standalone\",title:\"会话\",headerActions:k,isCollapsed:Y,isCollapsible:!0,collapseId"
+  ]
+]
