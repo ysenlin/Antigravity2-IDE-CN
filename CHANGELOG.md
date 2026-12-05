@@ -125,8 +125,8 @@
 ### 架构与命名重构 (脱钩 Editorss)
 - **项目独立化**：将插件包名简化为 `antigravity-cn`，显示名称变更为 `Antigravity Chinese Pack`，发布者更改为 `antigravity-cn`，彻底从原版 editorss 项目脱钩。
 - **宿主版本对齐**：版本号升级为 `2.0.4.7`，其中前三位 `2.0.4` 完全绑定宿主 Antigravity IDE 版本，末位 `.7` 代表补丁构建号。
-- **全新图标设计**：重新生成融合 Antigravity 主题与中文“中”字元素的太空星轨主题插件图标 [languagepack.png](file:///Users/ysl/projects/Antigravity2-IDE-CN/languagepack.png)。
-- **动态版本解析**：重构 [extension.js](file:///Users/ysl/projects/Antigravity2-IDE-CN/extension.js) 与 [patch_zh.py](file:///Users/ysl/projects/Antigravity2-IDE-CN/patch_zh.py)，彻底移除硬编码版本号，改为动态加载 [package.json](file:///Users/ysl/projects/Antigravity2-IDE-CN/package.json) 中的版本，降低后期同步出错率。
+- **全新图标设计**：重新生成融合 Antigravity 主题与中文“中”字元素的太空星轨主题插件图标 `languagepack.png`。
+- **动态版本解析**：重构 `extension.js` 与 `patch_zh.py`，彻底移除硬编码版本号，改为动态加载 [package.json](package.json) 中的版本，降低后期同步出错率。
 
 ### 汉化覆盖与实机适配
 - **覆盖深度提升**：当前包含 1210 条硬编码替换规则与 6 个核心扩展的 NLS 翻译，完美适配 Agent 安全模式、终端审查与差异预览面板。

@@ -8,7 +8,7 @@
 
 - 审查从聚合规则迁移为 19 个模块内有序分片和唯一 `translations/rules/index.json` 的实现：`rules_loader.js`、`patch_core.js`、默认规则审计、PowerShell 运行时打包，以及 Node/Python/临时样本回归。
 - 核对 4 个模块、3,638 条规则的组合顺序、旧聚合移除、审计定位、运行时包自包含及不完整输入的写入前失败边界。
-- 对照独立快照 `C:/Users/sl-ya/AppData/Local/Temp/ag-rule-shards-baseline-kgf4D8/review-snapshot-hashes.json`。审查时 89 个快照文件中只有任务与工作记录两份收口文档变更；运行时、规则、测试和打包实现与冻结快照一致。
+- 对照独立快照 `<temp>/ag-rule-shards-baseline-kgf4D8/review-snapshot-hashes.json`。审查时 89 个快照文件中只有任务与工作记录两份收口文档变更；运行时、规则、测试和打包实现与冻结快照一致。
 - 未修改产品、测试、样本、备份或运行时包；未执行真实 IDE 安装、启动/UI 验收、进程操作、提交、推送、签名或发布。
 
 ## 审查结果
