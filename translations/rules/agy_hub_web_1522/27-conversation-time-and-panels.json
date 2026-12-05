@@ -1,0 +1,74 @@
+[
+  [
+    "id:\"pin\",label:`${C?\"Unpin\":\"Pin\"}${K?\" This Conversation\":\"\"}`,icon:l5(C?\"keep_off\":\"keep\"),testId:\"conversation-pin-menu-item\"",
+    "id:\"pin\",label:`${C?\"取消固定\":\"固定\"}${K?\"此会话\":\"\"}`,icon:l5(C?\"keep_off\":\"keep\"),testId:\"conversation-pin-menu-item\""
+  ],
+  [
+    "displayOption:{label:\"Pull Requests\",persistentKey:\"conversationDecorationPullRequests\",defaultOn:!1}},overview:{header:\"Pull Requests\",ownsUrl:a=>yA(a)!==void 0}",
+    "displayOption:{label:\"拉取请求\",persistentKey:\"conversationDecorationPullRequests\",defaultOn:!1}},overview:{header:\"拉取请求\",ownsUrl:a=>yA(a)!==void 0}"
+  ],
+  [
+    "\"aria-label\":\"Customize Sections\",\"data-testid\":\"overview-panel-customize-trigger\"",
+    "\"aria-label\":\"自定义栏目\",\"data-testid\":\"overview-panel-customize-trigger\""
+  ],
+  [
+    "F.createElement(xK,{id:m,place:\"top\"},\"Customize Sections\")",
+    "F.createElement(xK,\n{id:m,place:\"top\"},\"自定义栏目\")"
+  ],
+  [
+    "F.createElement(LP,null,\"Customize Sections\"),c.map(q=>",
+    "F.createElement(LP,null,\"自定义栏目\"),c.map(q=>"
+  ],
+  [
+    "function UCd({section:a,panelScope:b,onOpened:c}){",
+    "function _agZhAccumulatedSectionTitle(section){return section.key===\"skill_used\"&&section.title===\"Skills Used\"?\"已用技能\":section.title}\nfunction UCd({section:a,panelScope:b,onOpened:c}){"
+  ],
+  [
+    "n=a.title||a.key||\"Accumulated State\",{open:p,toggle:q,expanded:r,setExpanded:v}=MCd",
+    "n=_agZhAccumulatedSectionTitle(a)||a.key||\"汇总状态\",{open:p,toggle:q,expanded:r,setExpanded:v}=MCd"
+  ],
+  [
+    "kind:\"server\",id:p.key,title:p.title||p.key,defaultEnabled:p.locations?.includes(M.RenderLocation.ABOVE_INPUT)",
+    "kind:\"server\",id:p.key,title:_agZhAccumulatedSectionTitle(p)||p.key,defaultEnabled:p.locations?.includes(M.RenderLocation.ABOVE_INPUT)"
+  ],
+  [
+    "type:\"sideQuestionView\",id:\"side-question\",title:\"Side Question\",icon:F.createElement(lA,{name:\"chat_add_on\",size:16})",
+    "type:\"sideQuestionView\",id:\"side-question\",title:\"分支提问\",icon:F.createElement(lA,{name:\"chat_add_on\",size:16})"
+  ],
+  [
+    "F.createElement(xK,{id:f,place:\"top-start\"},r?\"Copied\":\"Copy\"),z&&F.createElement(lbd",
+    "F.createElement(xK,{id:f,place:\"top-start\"},r?\"已复制\":\"复制\"),z&&F.createElement(lbd"
+  ],
+  [
+    "F.createElement(xK,{id:d,place:\"top-start\"},\"Bad Response\"))),k&&F.createElement(ubd",
+    "F.createElement(xK,{id:d,place:\"top-start\"},\"差评\"))),k&&F.createElement(ubd"
+  ],
+  [
+    "id:\"feedback-good\",label:\"Good Response\",checked:O===\"positive\"",
+    "id:\"feedback-good\",label:\"好评\",checked:O===\"positive\""
+  ],
+  [
+    "F.createElement(\"span\",{className:\"text-sm whitespace-nowrap\"},\"Side Question\"),\nh&&F.createElement(\"span\"",
+    "F.createElement(\"span\",{className:\"text-sm whitespace-nowrap\"},\"分支提问\"),\nh&&F.createElement(\"span\""
+  ],
+  [
+    "F.createElement(\"span\",{className:\"whitespace-nowrap\"},\"Side Question\"),h&&F.createElement(\"span\"",
+    "F.createElement(\"span\",{className:\"whitespace-nowrap\"},\"分支提问\"),h&&F.createElement(\"span\""
+  ],
+  [
+    "let z=b.conversationId;\nb=b.title||\"Side Question\";a=!!f&&l",
+    "let z=b.conversationId;\nb=b.title||\"分支提问\";a=!!f&&l"
+  ],
+  [
+    "id:\"feedback-bad\",label:\"Bad Response\",checked:O===\"negative\"",
+    "id:\"feedback-bad\",label:\"差评\",checked:O===\"negative\""
+  ],
+  [
+    "id:\"copy-agent-message\",label:\"Copy\",icon:F.createElement(lA,{name:\"content_copy\"",
+    "id:\"copy-agent-message\",label:\"复制\",icon:F.createElement(lA,{name:\"content_copy\""
+  ],
+  [
+    "var uG=a=>{a=Z8a(a);if(a.endsWith(\"second\")||a.endsWith(\"seconds\"))return\"now\";var b={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let [c,d]of Object.entries(b)){b=c;let f=d;if(a.endsWith(` ${b}s`)||a.endsWith(` ${b}`))return a.replace(new RegExp(`\\\\s*${b}s?$`),f)}return a},n$a=a=>{a=uG(a);return a===\"now\"?\"just now\":`${a} ago`};const vG=new Intl.DateTimeFormat(void 0,{dateStyle:\"long\",timeStyle:\"short\"}),o$a=new Intl.DateTimeFormat(void 0,{timeStyle:\"short\"});",
+    "const _agZhRelativeUnits={xMinutes:\"分钟\",xHours:\"小时\",xDays:\"天\",xMonths:\"个月\",xYears:\"年\"};\nconst _agZhRelativeLocale={formatDistance(unit,count,options){\n    if(unit===\"xSeconds\")return \"刚刚\";\n    const name=_agZhRelativeUnits[unit];\n    if(name===void 0)return Q8a.formatDistance(unit,count,options);\n    const text=`${count} ${name}`;\n    return options.addSuffix?`${text}${options.comparison>0?\"后\":\"前\"}`:text;\n}};\nvar uG=a=>Z8a(a,{locale:_agZhRelativeLocale}),n$a=a=>Z8a(a,{locale:_agZhRelativeLocale,addSuffix:!0});\nconst vG=new Intl.DateTimeFormat(\"zh-CN\",{dateStyle:\"long\",timeStyle:\"short\"}),o$a=new Intl.DateTimeFormat(\"zh-CN\",{timeStyle:\"short\"});\n"
+  ]
+]

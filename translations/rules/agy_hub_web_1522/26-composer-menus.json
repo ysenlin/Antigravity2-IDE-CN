@@ -1,0 +1,66 @@
+[
+  [
+    "var c=b.info?.plugin?.displayName||b.info?.plugin?.name;return new gO(tc(H.ContextScopeItemSchema,{scopeItem:{case:\"slashCommand\",value:{info:b.info,argumentValues:{}}}}),[],b.description,b.title,b.info?.icon",
+    "var c=b.info?.plugin?.displayName||b.info?.plugin?.name;const zhDescription=_agZhSystemCommandDescription(b),option=new gO(tc(H.ContextScopeItemSchema,{scopeItem:{case:\"slashCommand\",value:{info:b.info,argumentValues:{}}}}),[],zhDescription,b.title,b.info?.icon"
+  ],
+  [
+    "c,c?{subtitle:c,description:b.description||b.info?.modelFacingText}:void 0)}if(qc(b,M.WorkflowSpecSchema))",
+    "c,c?{subtitle:c,description:b.description||b.info?.modelFacingText}:void 0);if(zhDescription!==b.description)_agZhSystemCommandSource.set(option,b.description);return option}if(qc(b,M.WorkflowSpecSchema))"
+  ],
+  [
+    "g.queryMatches={label:h.labelMatch,description:h.descriptionMatch};return{item:g,score:Math.max(h.score,k.score>>2)}",
+    "g.queryMatches={label:h.labelMatch,description:h.descriptionMatch};const sourceScore=_agZhSystemCommandSource.has(g)?yDb(g,f,d,_agZhSystemCommandSearch,c).score:0;return{item:g,score:Math.max(h.score,k.score>>2,sourceScore)}"
+  ],
+  [
+    "var T4=class extends RCb{constructor(){super(...arguments);this.isCategoryOption=!0",
+    "const _agZhMentionTriggers=new Set([\"file\",\"directory\",\"rules\",\"conversation\",\"terminal\",\"plugins\"]);\nvar T4=class extends RCb{constructor(){super(...arguments);this.isCategoryOption=!0"
+  ],
+  [
+    "shouldShow(a){return this.trigger.startsWith(a)}onSelect(a,b,c,d){this.isInert",
+    "shouldShow(a){return this.trigger.startsWith(a)||/^[\\u3400-\\u9fff]/.test(a)&&_agZhMentionTriggers.has(this.trigger)&&this.getRenderInfo().label.startsWith(a)}onSelect(a,b,c,d){this.isInert"
+  ],
+  [
+    "P.length>0&&L.length>0&&(P[0].sectionHeader=\"Browse\");let Q",
+    "P.length>0&&L.length>0&&(P[0].sectionHeader=\"浏览\");let Q"
+  ],
+  [
+    "B&&(z[0].sectionHeader=\"Browse\");return{visibleCategories:z",
+    "B&&(z[0].sectionHeader=\"浏览\");return{visibleCategories:z"
+  ],
+  [
+    "getRenderInfo(){var a=this.type===0?\"Files\":\"Directories\",b=this.type===0?",
+    "getRenderInfo(){var a=this.type===0?\"文件\":\"文件夹\",b=this.type===0?"
+  ],
+  [
+    "Esd={[0]:\"Search workspace files\",[1]:\"Search workspace folders\"}",
+    "Esd={[0]:\"搜索工作区文件\",[1]:\"搜索工作区文件夹\"}"
+  ],
+  [
+    "getRenderInfo(){return{label:\"Rules\",icon:F.createElement(lA,{name:\"book\",size:14}),description:{text:\"Browse rules\"}}}",
+    "getRenderInfo(){return{label:\"规则\",icon:F.createElement(lA,{name:\"book\",size:14}),description:{text:\"浏览规则\"}}}"
+  ],
+  [
+    "getRenderInfo(){return{label:\"Conversation\",icon:F.createElement(lA,{name:\"chat_bubble\",size:12}),description:{text:\"Search conversations\"}}}",
+    "getRenderInfo(){return{label:\"会话\",icon:F.createElement(lA,{name:\"chat_bubble\",size:12}),description:{text:\"搜索会话\"}}}"
+  ],
+  [
+    "getRenderInfo(){return{label:\"Terminal\",icon:F.createElement(lA,{name:\"terminal\",size:14}),description:{text:\"Attach terminal output\"}}}",
+    "getRenderInfo(){return{label:\"终端\",icon:F.createElement(lA,{name:\"terminal\",size:14}),description:{text:\"附加终端输出\"}}}"
+  ],
+  [
+    "getRenderInfo(){return{label:\"Plugins\",icon:F.createElement(lA,{name:\"extension\",size:14})}}filterOptions",
+    "getRenderInfo(){return{label:\"插件\",icon:F.createElement(lA,{name:\"extension\",size:14})}}filterOptions"
+  ],
+  [
+    "categoryLabel:\"Google Drive\",categoryIconUri:\"drive\",description:\"Install or enable the Google Drive plugin in Customizations to search files with @drive: or paste Drive links\"",
+    "categoryLabel:\"Google Drive\",categoryIconUri:\"drive\",description:\"在“自定义”中安装或启用 Google Drive 插件，即可使用 @drive: 搜索文件，或粘贴 Google Drive 链接\""
+  ],
+  [
+    "function GDb(a){return a.map(b=>{if(qc(b,M.McpPromptSpecSchema))",
+    "const _agZhSystemCommands=new Map([\n[\"goal\",[\"Run until the specified goal is completely finished.\",\"持续运行，直到完成指定目标。\"]],\n[\"compact\",[\"Compact the conversation now (summarize history to free up the context window).\",\"立即压缩会话并总结历史记录，以释放上下文空间。\"]],\n[\"schedule\",[\"Run an instruction on a recurring schedule or as a one-time timer.\",\"按周期运行指令，或设置一次性定时器。\"]],\n[\"browser\",[\"Invoke a browser agent for web tasks.\",\"调用浏览器智能体处理网页任务。\"]],\n[\"plan\",[\"Plan carefully before executing a task.\",\"执行任务前先制定计划。\"]],\n[\"grill-me\",[\"Interview me to align on a plan.\",\"通过提问与我对齐计划。\"]],\n[\"teamwork\",[\"Invoke a team of agents to autonomously tackle large projects.\",\"调用多个智能体协作完成大型项目。\"]],\n[\"learn\",[\"Reflect on recent successes or corrections to capture reusable skills or rules.\",\"回顾近期经验和修正，提炼可复用的技能或规则。\"]],\n[\"boost\",[\"Invoke the Boost multi-agent orchestrator for complex tasks.\",\"调用 Boost 多智能体编排器处理复杂任务。\"]]\n]);\nconst _agZhSystemCommandSource=new WeakMap(),_agZhSystemCommandSearch={...EDb,getItemDescription:option=>_agZhSystemCommandSource.get(option)};\nfunction _agZhSystemCommandDescription(command){const info=command.info;if(info?.type!==H.SlashCommandType.SYSTEM||info.definitionPath||info.plugin||info.name!==command.title)return command.description;const known=_agZhSystemCommands.get(info.name);return known?.[0]===command.description?known?.[1]:command.description}\nfunction GDb(a){return a.map(b=>{if(qc(b,M.McpPromptSpecSchema))"
+  ],
+  [
+    "O.length>0&&L.length>0&&(O[0].sectionHeader=\"Browse\"),[...O,...L]",
+    "O.length>0&&L.length>0&&(O[0].sectionHeader=\"浏览\"),[...O,...L]"
+  ]
+]
