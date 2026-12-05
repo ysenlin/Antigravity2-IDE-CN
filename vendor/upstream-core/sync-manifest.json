@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "upstreamRepo": "antigravity2-cn",
-  "upstreamCommit": "5dd6dde372e2a654312ff8dd999c63600416e56e",
+  "upstreamCommit": "84512ab67fd6a077eb0b69a9d19b282cf509994e",
   "fileCount": 47,
   "files": {
     "lib/constants.js": {
@@ -41,8 +41,8 @@
       "sha256": "7aa8a6b335cc185ca1d07984faea033f26fa12031cdc3e600fd2b22527753a92"
     },
     "dicts/common.03-conversation-actions.json": {
-      "bytes": 28131,
-      "sha256": "ce319f3a7b21887b2a28753ec11373f335c71749211164880a4981735a41a0ab"
+      "bytes": 29817,
+      "sha256": "50f9ae51d4ba647df79ca501d6436009b11af579463f9d3e114b8f1a92c27ede"
     },
     "dicts/common.04-editor-tools.json": {
       "bytes": 15505,
@@ -65,8 +65,8 @@
       "sha256": "b84c21c3e508471e117f30c373a8b42059307f8a873346a8bc34184738a57ca3"
     },
     "dicts/common.09-browser-conversations.json": {
-      "bytes": 14879,
-      "sha256": "bfe193ba6923ef6266e666414d64b13e80c376220f76e5009f2c47cb79649ced"
+      "bytes": 16764,
+      "sha256": "ae4de994f0136f5b9b49e2ffd0686aac22af0bca36836399c140a41c6f7f8ddd"
     },
     "dicts/common.10-access-notifications.json": {
       "bytes": 13682,
@@ -93,8 +93,8 @@
       "sha256": "0826ebcb94d0feb284d39b8cf4908d1991fde3676f86b689dc743ddf64b1f178"
     },
     "dicts/page_settings.01-agent-model-editor.json": {
-      "bytes": 15461,
-      "sha256": "c6bbb2ed71a1181408df0f48852cb128b1ef39853a7c45c94c82d1525f1c3bfd"
+      "bytes": 18384,
+      "sha256": "9a63f106c10da93d788e1070de8b9101932b1079b0ebc9244a5c97405708d732"
     },
     "dicts/page_settings.02-quota-customizations.json": {
       "bytes": 17810,
