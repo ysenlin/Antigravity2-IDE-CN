@@ -8,7 +8,7 @@
 
 - T30 源码适配、隔离验证、独立审查及主控验收完成。任务和 reviewer 报告为当前结论入口；原关机段落与私有原始检查点保持，不覆盖历史证据。
 - 续审修复 152 项目选择器四处空态条件，补真实消费者回归；旧 151 规则及 T29 行为不变，新 tuple 优先、旧 152 中文 tuple 完整保留。当前 source/rules/cache 为 `feeac4a0159aa5bbabc2a6d1028ced1a4219678635891c1cb575574de97e5878` / `c72a33f3e6e7f98a06e15ee8e6c7e18a6f0ecdd68fff19172d485a5accf7eeeb` / `63a0d43daab6e4ced1db85b1e74f837e82739ce6e957815dd164e88d6cccc2ac`，缓存 11,826,837 bytes。
-- 新证据目录：`/Users/ysl/.codex/checkpoints/Antigravity2-IDE-CN/2026-11-06-T30-resume-c6u3g8vw/`；冻结源码为其 `source-repaired-_i3j06_w/`，manifest SHA-256 `6e0aab84dac5e7cb668955d36512cba98011d380506fa94886110a62b7e7c1bc`。`source-path.txt`、`final-owned-files.json`、`repair-incremental.diff` 可核验当前产品；收口文档另存 `closure-docs/`。
+- 新证据目录：`<local-checkpoints>/Antigravity2-IDE-CN/2026-11-06-T30-resume-c6u3g8vw/`；冻结源码为其 `source-repaired-_i3j06_w/`，manifest SHA-256 `6e0aab84dac5e7cb668955d36512cba98011d380506fa94886110a62b7e7c1bc`。`source-path.txt`、`final-owned-files.json`、`repair-incremental.diff` 可核验当前产品；收口文档另存 `closure-docs/`。
 - 最终定向测试 38/38、868 条定向生产审计、完整语法通过；新原生 cache proof 验证新旧 tuple 可选、后端/旧代不变及精确 HTTP 新缓存。安装/回退事务复用原九阶段健康证据。独立 reviewer 已设 `review_passed`；两项日志/无障碍英文 P3 非阻塞，细节见报告。
 - 真实安装 40 项基线保持；本机仍为 1.5.1。未真实安装 152、未控制进程、未做 Windows 原生验收，未暂存/提交/推送/发布。后续若要求实装，须按实装任务重新核验实时状态，不能直接拿本次隔离证明代替真实门禁。
 
@@ -18,8 +18,8 @@
 
 ## 已保存位置
 
-- 工作区：`/Users/ysl/projects/Antigravity2-IDE-CN`，分支 `dev`，HEAD `5cc50995172ec9a38938915e0dea1ced0f61091a`。
-- 持久检查点：`/Users/ysl/.codex/checkpoints/Antigravity2-IDE-CN/2026-11-06-T30-agy152-ibaa9s5m/`；最近指针为同级目录的 `LATEST-T30.txt`。该私有目录保存完整工作区源码归档、Git 差异/状态、T28/T29/T30 样本与证据、干净签名 app 和 SHA-256 校验清单。
+- 工作区：`<workspace>/Antigravity2-IDE-CN`，分支 `dev`，HEAD `5cc50995172ec9a38938915e0dea1ced0f61091a`。
+- 持久检查点：`<local-checkpoints>/Antigravity2-IDE-CN/2026-11-06-T30-agy152-ibaa9s5m/`；最近指针为同级目录的 `LATEST-T30.txt`。该私有目录保存完整工作区源码归档、Git 差异/状态、T28/T29/T30 样本与证据、干净签名 app 和 SHA-256 校验清单。
 - Git 未提交/未推送；T28、T29 和 T30 的工作区变更全部保留。恢复前先检查状态，不丢弃并发改动，不自动覆盖工作区。
 - 仓库任务：[T30](../../tasks/2026-11-06/task_20261106_T30_agy152-localization.md)；审查：[T30 partial reviewer](../../reviews/2026-11-06/review_20261106_T30_agy152_reviewer.md)。报告若仍标 partial 就不是最终通过。
 
