@@ -3,8 +3,8 @@
 ## 2.9.0 源码追加（2026-12-05）
 
 - **适配 agy 1.5.22 与 macOS 中文 locale 修复（T57）**：新增 `agy_hub_web_1522`（30 分片 / 1,274 条精确规则，双平台官方前端原文逐字节一致，通过 11 场景 / 40 项升级门禁及插件市场专项）；修复 `hub_loader.js` 在 macOS `LANG=zh_CN.UTF-8` 下调用 `/bin/ps` 输出中文日期导致 `owner_before_rejected` 回退英文的问题（强制 `LC_ALL=C`、`LANG=C`），已由本机实机 `main.log` 验证 `served_200`。
-- **单向同步 `antigravity2-cn` 与未知内核 DOM 兜底双轨（T58）**：新增 `scripts/sync_upstream_core.js` 将上游 47 项核心词典与 DOM 引擎单向同步至 `vendor/upstream-core/`（锁定上游 `84512ab6`），叠加极薄 `translations/ide_overlay.json`（合并词典 4,700+ 条）；已知内核继续走 Native 精确主轨，未知未来官方内核经标准准入验签后自动走 `fallback_dom` 兜底轨并锁定规则与缓存摘要，同时保留旧代离线回退与原生安全边界。
-- **7 处 Go 提示词与实机跟进**：升级 `title_prompt_patch.js` 支持全部 7 处等长提示词模板（含 `UPDATE_FOCUS`、`UPDATE_STEPS`、`BROWSER_INTENTION`，兼容历史 4 处二进制），并放宽官方二进制下载超时至 180 秒；官方 `agy 1.5.24` 已通过干净 2.9.0 临时副本全链路（更新/核验/幂等/严格验签/回滚）及 macOS 实机 GUI 验收，实机发现的 `Pin Project`、`Pin Entire Project`、`Your plan:`、`Hide name and email` 与浏览器规则说明 5 处遗漏已补齐（Windows 端 `1.5.24` 实机未验）。
+- **单向同步 `antigravity2-cn` 与未知内核 DOM 兜底双轨（T58）**：新增 `scripts/sync_upstream_core.js` 将上游 47 项核心词典与 DOM 引擎单向同步至 `vendor/upstream-core/`（锁定上游 `1fbb7e09`，含 `Your plan:` 动态规则与 `Show N More` 扩展），叠加极薄 `translations/ide_overlay.json`（35 条）；已知内核继续走 Native 精确主轨，未知未来官方内核经标准准入验签后自动走 `fallback_dom` 兜底轨并锁定规则与缓存摘要，同时保留旧代离线回退与原生安全边界。
+- **7 处 Go 提示词与实机跟进**：升级 `title_prompt_patch.js` 支持全部 7 处等长提示词模板（含 `UPDATE_FOCUS`、`UPDATE_STEPS`、`BROWSER_INTENTION`，兼容历史 4 处二进制），并放宽官方二进制下载超时至 180 秒；官方 `agy 1.5.24` 已通过干净 2.9.0 临时副本全链路（更新/核验/幂等/严格验签/回滚）及 macOS 实机 GUI 验收，实机发现的 5 类共用 Hub 漏译（`Pin/Unpin [Entire] Project/Workspace`、`Your plan:`、`Hide name and email` 与浏览器规则说明）已由上游吸收并单向同步回本仓（Windows 端 `1.5.24` 实机未验）。
 
 ## 2.9.0 / 补丁 2.9.0.1（2026-11-26）
 

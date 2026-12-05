@@ -329,9 +329,9 @@
             return valNorm.replace(/^Rules \((\d+)\)$/i, (match, num) => {
                 return "规则 (" + num + ")";
             });
-        } else if (/^Show (\d+) more(\.\.\.|…)$/i.test(valNorm)) {
-            return valNorm.replace(/^Show (\d+) more(\.\.\.|…)$/i, (match, num) => {
-                return "再显示 " + num + " 项...";
+        } else if (/^Show (\d+) more(\.\.\.|…)?$/i.test(valNorm)) {
+            return valNorm.replace(/^Show (\d+) more(\.\.\.|…)?$/i, (match, num, dots) => {
+                return "再显示 " + num + " 项" + (dots ? "..." : "");
             });
         } else if (/^(\+)?\s*(\d+)\s+more\s+lines?$/i.test(valNorm)) {
             return valNorm.replace(/^(\+)?\s*(\d+)\s+more\s+lines?$/i, (match, plus, num) => {

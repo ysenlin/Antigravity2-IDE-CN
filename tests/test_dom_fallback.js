@@ -53,18 +53,19 @@ test('dom_fallback merges upstream dictionary with IDE overlay and produces vali
     assert.equal(merged['VS Code Default'], 'VS Code 默认');
     assert.equal(merged['Switch IDE Workspace'], '切换 IDE 工作区');
     assert.equal(merged['Search conversations, commands, and code...'], '搜索会话、命令和代码…');
+    // Verify upstream-absorbed shared Hub entries are present directly from vendored dicts
     assert.equal(merged['Pin Project'], '固定项目');
     assert.equal(merged['Pin Entire Project'], '固定整个项目');
-    assert.equal(merged['Your plan: Google AI Ultra'], '您的计划：Google AI Ultra');
     assert.equal(
         merged['Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires'],
-        '为浏览器子智能体（通过 /browser 调用）配置允许和禁止访问的 URL。需要安装 '
+        '配置浏览器子智能体（通过 /browser 调用）允许和拒绝访问的 URL。需要'
     );
     assert.equal(merged['Hide name and email'], '隐藏姓名和邮箱');
 
     const bundle = buildDomFallbackBundle();
     assert.equal(bundle.engineSha256, currentDomFallbackSha256());
     assert.ok(bundle.script.startsWith(FALLBACK_MARKER));
+    assert.ok(bundle.script.includes("Your [Pp]lan:"), 'DOM fallback bundle should include upstream Your plan dynamic rule');
     new vm.Script(bundle.script);
 });
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "upstreamRepo": "antigravity2-cn",
-  "upstreamCommit": "84512ab67fd6a077eb0b69a9d19b282cf509994e",
+  "upstreamCommit": "1fbb7e09d250a6751f1b308d03623d77f3e25f87",
   "fileCount": 47,
   "files": {
     "lib/constants.js": {
@@ -41,8 +41,8 @@
       "sha256": "7aa8a6b335cc185ca1d07984faea033f26fa12031cdc3e600fd2b22527753a92"
     },
     "dicts/common.03-conversation-actions.json": {
-      "bytes": 29817,
-      "sha256": "50f9ae51d4ba647df79ca501d6436009b11af579463f9d3e114b8f1a92c27ede"
+      "bytes": 30185,
+      "sha256": "715bad2ec9f7daf55ce7079288899a9191a85b6223171f4b260407af72b5425f"
     },
     "dicts/common.04-editor-tools.json": {
       "bytes": 15505,
@@ -93,8 +93,8 @@
       "sha256": "0826ebcb94d0feb284d39b8cf4908d1991fde3676f86b689dc743ddf64b1f178"
     },
     "dicts/page_settings.01-agent-model-editor.json": {
-      "bytes": 18384,
-      "sha256": "9a63f106c10da93d788e1070de8b9101932b1079b0ebc9244a5c97405708d732"
+      "bytes": 19672,
+      "sha256": "e5a4f6fa08b9c1ea02601825046ab61f31871824b928b7322804c1ec68b280ba"
     },
     "dicts/page_settings.02-quota-customizations.json": {
       "bytes": 17810,
@@ -145,12 +145,12 @@
       "sha256": "47c06391fb884d97dc990fb3ad230ed36b4d06aba47a3f3b3945ba407ce916b6"
     },
     "lib/renderer/dynamic-counts-time.js": {
-      "bytes": 32054,
-      "sha256": "a16c7aa494ab9f8b481e12aed198440ebc39147ddd426e579c2a57564f23107a"
+      "bytes": 32081,
+      "sha256": "7b62a37dba79c443a4d0b70f85602a7a004f1fb04a340c9dc8eeba065f61a2e9"
     },
     "lib/renderer/dynamic-quota-settings.js": {
-      "bytes": 15611,
-      "sha256": "0b9ba108d2a87b94004e2a65dfe7821caf1e91f66475b7a78491809440eb47a9"
+      "bytes": 15955,
+      "sha256": "44ac7552c62aa0905ea46ddb013a061ea8d50c292fbd4d9b27ae1516e09206c3"
     },
     "lib/renderer/guards.js": {
       "bytes": 8635,
