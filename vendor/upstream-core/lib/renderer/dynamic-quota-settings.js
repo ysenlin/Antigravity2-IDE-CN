@@ -48,6 +48,10 @@
         } else if (/^Models within this group:\s*(.+)$/i.test(valNorm)) {
             const prefix = map.get('Models within this group:') || lowerMap.get('models within this group:') || 'Models within this group:';
             return originalVal.replace(/^Models within this group:\s*/i, prefix);
+        } else if (/^Your plan:\s*\S/i.test(valNorm)) {
+            const match = originalVal.match(/^(\s*)Your [Pp]lan:\s*([A-Za-z0-9][A-Za-z0-9 .+/_-]{0,60}(?:\s*\([A-Za-z0-9 _-]{1,20}\))?)(\s*)$/);
+            if (!match || /[.!?]\s/.test(match[2])) return originalVal;
+            return match[1] + '您的计划：' + match[2] + match[3];
         } else if (/^(.+?)\s+is currently available to\s+(.+?)\s+plan subscribers\.?$/i.test(valNorm)) {
             return originalVal.replace(/^(.+?)\s+is currently available to\s+(.+?)\s+plan subscribers\.?$/i, (match, model, plan) => {
                 return model + " 目前仅向 " + plan + " 计划订阅者开放。";

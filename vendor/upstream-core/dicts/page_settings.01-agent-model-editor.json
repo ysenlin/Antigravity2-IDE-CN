@@ -188,5 +188,11 @@
     "Open SSH Host": "打开 SSH 主机",
     "Use Default": "使用默认配置",
     "System Settings": "系统设置",
-    "Appears larger on mobile": "在移动设备上显示得更大"
+    "Appears larger on mobile": "在移动设备上显示得更大",
+    "Hide name and email": "隐藏姓名和邮箱",
+    "Hide your name, email, and profile photo from the greeting, settings, and feedback screens.": "在欢迎界面、设置和反馈界面中隐藏您的姓名、电子邮箱和头像。",
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires": "配置浏览器子智能体（通过 /browser 调用）允许和拒绝访问的 URL。需要",
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires Google Chrome.": "配置浏览器子智能体（通过 /browser 调用）允许和拒绝访问的 URL。需要 Google Chrome。",
+    "Configure the websites the agent can visit in the browser or read directly (same list as General → Permissions). Browser subagent requires": "配置智能体可在浏览器中访问或直接读取的网站（与「常规 → 权限」使用同一列表）。浏览器子智能体需要",
+    "Configure the websites the agent can visit in the browser or read directly (same list as General → Permissions). Browser subagent requires Google Chrome.": "配置智能体可在浏览器中访问或直接读取的网站（与「常规 → 权限」使用同一列表）。浏览器子智能体需要 Google Chrome。"
 }

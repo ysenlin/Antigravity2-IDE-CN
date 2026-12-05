@@ -547,5 +547,13 @@
   "Coordinator goal": "协调器目标",
   "Delete all": "全部删除",
   "Authenticate": "身份验证",
-  "Marketplace notice": "市场声明"
+  "Marketplace notice": "市场声明",
+  "Pin Project": "固定项目",
+  "Unpin Project": "取消固定项目",
+  "Pin Entire Project": "固定整个项目",
+  "Unpin Entire Project": "取消固定整个项目",
+  "Pin Workspace": "固定工作区",
+  "Unpin Workspace": "取消固定工作区",
+  "Pin Entire Workspace": "固定整个工作区",
+  "Unpin Entire Workspace": "取消固定整个工作区"
 }
