@@ -9,6 +9,7 @@ const zlib = require('node:zlib');
 const vm = require('node:vm');
 const { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES } = require('./managed_agy_profiles');
 const { createTitlePromptCandidate } = require('./title_prompt_patch');
+const { compileDomFallbackSource, currentDomFallbackSha256 } = require('./dom_fallback');
 const { createWindowsSecurity } = require('./managed_windows');
 const windows = process.platform === 'win32' ? createWindowsSecurity(require) : null;
 
@@ -148,8 +149,14 @@ function profileFor(binding, id, profiles = MANAGED_PROFILES) {
     if (!profile) refuse('profile-unsupported', 'generation profile is not supported');
     return profile;
 }
-function frontendFor(sourceSha256) {
-    return FRONTEND_PROFILES.find(p => p.sourceSha256 === sourceSha256) || { sourceSha256, rulesModule: null, rulesSha256: null, cacheSha256: sourceSha256 };
+function frontendFor(sourceSha256, sourceJS = null, options = {}) {
+    const exact = FRONTEND_PROFILES.find(p => p.sourceSha256 === sourceSha256);
+    if (exact) return { ...exact, frontendMode: 'translated' };
+    if (options?.enableDomFallback === true && Buffer.isBuffer(sourceJS)) {
+        const built = compileDomFallbackSource(sourceJS, sourceSha256);
+        return { sourceSha256, rulesModule: 'dom_fallback', rulesSha256: built.rulesSha256, cacheSha256: built.cacheSha256, frontendMode: 'fallback_dom' };
+    }
+    return { sourceSha256, rulesModule: null, rulesSha256: null, cacheSha256: sourceSha256, frontendMode: 'original' };
 }
 function admittedID(profile) {
     const { id, ...identity } = profile;
@@ -170,7 +177,9 @@ function validateAdmittedProfile(p, binding) {
     const original = p.frontendMode === 'original' && p.rulesModule === null && p.rulesSha256 === null && p.cacheSha256 === p.sourceSha256;
     const translated = p.frontendMode === 'translated' && FRONTEND_PROFILES.some(frontend => p.sourceSha256 === frontend.sourceSha256
         && p.rulesModule === frontend.rulesModule && p.rulesSha256 === frontend.rulesSha256 && p.cacheSha256 === frontend.cacheSha256);
-    if (!original && !translated) refuse('frontend-identity', 'an admitted backend cannot authorize a new frontend translation');
+    const fallbackDom = p.frontendMode === 'fallback_dom' && p.rulesModule === 'dom_fallback'
+        && ID.test(p.rulesSha256 || '') && ID.test(p.cacheSha256 || '') && p.cacheSha256 !== p.sourceSha256;
+    if (!original && !translated && !fallbackDom) refuse('frontend-identity', 'an admitted backend cannot authorize a new frontend translation');
 }
 function verifySignature(target, official, profile) {
     if (windows) {
@@ -284,7 +293,7 @@ function inspectManaged(options) {
 }
 function prepareGeneration(options) {
     const config = runtimeConfig(options), source = read(options.sourcePath);
-    let p = sourceProfile(source, config.binding, config.profiles, false);
+    let p = sourceProfile(source, config.binding, config.profiles, false, options);
     const admission = p ? null : admissions.get(options.admissionToken);
     if (!p && (!admission || admission.binding !== JSON.stringify(config.binding) || admission.sourceProfile.officialSha512 !== sha(source, 'sha512') || admission.sourceProfile.officialSha256 !== sha(source))) refuse('source-unadmitted', 'new backend requires an official product admission from this installer');
     const dynamic = !p || !config.profiles.includes(p); p ||= admission.sourceProfile;
@@ -295,6 +304,11 @@ function prepareGeneration(options) {
     if (frontendMode === 'original') {
         if (!Array.isArray(options.rules) || options.rules.length) refuse('rules-identity', 'unknown frontend must retain its original source without translation rules');
         cache = sourceJS;
+    } else if (frontendMode === 'fallback_dom') {
+        if (p.rulesModule !== 'dom_fallback' || p.rulesSha256 !== currentDomFallbackSha256()) refuse('rules-identity', 'managed DOM fallback engine differs from the trusted source bundle');
+        const built = compileDomFallbackSource(sourceJS, p.sourceSha256);
+        if (built.rulesSha256 !== p.rulesSha256) refuse('rules-identity', 'managed DOM fallback engine differs from the trusted source bundle');
+        cache = built.compiled;
     } else {
         if (sha(Buffer.from(JSON.stringify(options.rules))) !== p.rulesSha256) refuse('rules-identity', 'managed frontend rules differ from the supported profile');
         cache = options.compileHubSource(sourceJS, options.rules, p.sourceSha256);
@@ -664,7 +678,7 @@ function findOfficialSource(options) {
     const shared = options.sharedPath || path.join(options.homeDir || os.homedir(), '.gemini', 'bin', config.binding.platform === 'win32' ? 'agy.exe' : 'agy');
     if (options.sourcePath) {
         if (regular(options.sourcePath).size > 512 * 1024 * 1024) refuse('source-size', 'official raw exceeds its size limit');
-        windows?.noReparsePaths([options.sourcePath]); const bytes = read(options.sourcePath), p = sourceProfile(bytes, config.binding, config.profiles, false);
+        windows?.noReparsePaths([options.sourcePath]); const bytes = read(options.sourcePath), p = sourceProfile(bytes, config.binding, config.profiles, false, options);
         if (p) return { sourcePath: options.sourcePath, profileID: p.id, sourceProfile: p, migration: { source: 'official-import' } };
         if (config.binding.platform === 'win32') return admittedSource(options, bytes, readOfficialManifest(config.binding));
         return macOfficialSource(options, bytes);
@@ -672,7 +686,7 @@ function findOfficialSource(options) {
     windows?.noReparsePaths([shared]);
     if (fs.existsSync(shared)) {
         if (regular(shared).size > 512 * 1024 * 1024) refuse('source-size', 'official raw exceeds its size limit');
-        const bytes = read(shared), p = sourceProfile(bytes, config.binding, config.profiles, false);
+        const bytes = read(shared), p = sourceProfile(bytes, config.binding, config.profiles, false, options);
         if (p) return { sourcePath: shared, profileID: p.id, sourceProfile: p, migration: { source: 'official-import' } };
     }
     const legacyPatch = MANAGED_IDE_RELEASES.find(release => sameIDERelease(release, config.binding)).legacyTitlePatchVersion;
@@ -700,20 +714,24 @@ function findOfficialSource(options) {
     const originalPath = path.join(legacyRoot, 'original.bin');
     if (sha(read(originalPath), 'sha512') !== p.officialSha512 || sha(read(originalPath)) !== p.officialSha256) refuse('legacy-content', 'legacy official original content changed');
     profileFor(config.binding, p.id, config.profiles); verifySignature(originalPath, true, p);
-    const current = sourceProfile(read(originalPath), config.binding, config.profiles);
+    const current = sourceProfile(read(originalPath), config.binding, config.profiles, true, options);
     return { sourcePath: originalPath, profileID: current.id, sourceProfile: current, migration: { source: 'legacy-backup', legacyManifestSha256: sha(manifestBytes) } };
 }
-function sourceProfile(source, binding, profiles = MANAGED_PROFILES, required = true) {
+function sourceProfile(source, binding, profiles = MANAGED_PROFILES, required = true, options = {}) {
     const digest512 = sha(source, 'sha512'), digest256 = sha(source);
     const matches = profiles.filter(profile => samePlatform(profile, binding) && sameIDERelease(profile, binding)
         && profile.officialSha512 === digest512 && profile.officialSha256 === digest256);
     const p = matches[0];
     if (!p && required) refuse('official-identity', 'imported agy is not a supported official original');
     if (!p) return p;
-    const frontend = frontendFor(p.sourceSha256), current = matches.find(profile => profile.rulesModule === frontend.rulesModule
-        && profile.rulesSha256 === frontend.rulesSha256 && profile.cacheSha256 === frontend.cacheSha256);
+    const exactKnown = FRONTEND_PROFILES.some(item => item.sourceSha256 === p.sourceSha256);
+    const sourceJS = !exactKnown && options?.enableDomFallback === true ? extractMainJS(source, p.sourceSha256) : null;
+    const frontend = frontendFor(p.sourceSha256, sourceJS, options);
+    const current = matches.find(profile => profile.rulesModule === frontend.rulesModule
+        && profile.rulesSha256 === frontend.rulesSha256 && profile.cacheSha256 === frontend.cacheSha256
+        && (profile.frontendMode || 'translated') === (frontend.frontendMode || 'translated'));
     if (current) return current;
-    const revision = { ...p, ...frontend, frontendMode: frontend.rulesModule ? 'translated' : 'original' };
+    const revision = { ...p, ...frontend };
     revision.id = admittedID(revision);
     return Object.freeze(revision);
 }
@@ -723,8 +741,9 @@ function officialManifestURL(binding) {
         + `${binding.platform === 'win32' ? 'windows' : binding.platform}_${binding.arch === 'x64' ? 'amd64' : binding.arch}.json`;
 }
 function fetchOfficial(url, destination, limit) {
-    const script = `const fs=require('node:fs');(async()=>{const r=await fetch(process.argv[1],{signal:AbortSignal.timeout(30000),redirect:'error'});if(r.status!==200)throw Error('HTTP '+r.status);const limit=Number(process.argv[3]);let n=0;const chunks=[];for await(const b of r.body){n+=b.length;if(n>limit)throw Error('response limit');chunks.push(b)}const bytes=Buffer.concat(chunks);if(process.argv[2]==='-')process.stdout.write(bytes);else{const fd=fs.openSync(process.argv[2],'wx',0o600);try{fs.writeFileSync(fd,bytes);fs.fsyncSync(fd)}finally{fs.closeSync(fd)}}})().catch(e=>{console.error(e.message);process.exitCode=1});`;
-    return cp.execFileSync(process.execPath, ['-e', script, url, destination, String(limit)], { timeout: 35000, maxBuffer: destination === '-' ? limit : 65536, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } });
+    const timeoutMs = destination === '-' ? 30000 : 180000;
+    const script = `const fs=require('node:fs');(async()=>{const r=await fetch(process.argv[1],{signal:AbortSignal.timeout(Number(process.argv[4])),redirect:'error'});if(r.status!==200)throw Error('HTTP '+r.status);const limit=Number(process.argv[3]);let n=0;const chunks=[];for await(const b of r.body){n+=b.length;if(n>limit)throw Error('response limit');chunks.push(b)}const bytes=Buffer.concat(chunks);if(process.argv[2]==='-')process.stdout.write(bytes);else{const fd=fs.openSync(process.argv[2],'wx',0o600);try{fs.writeFileSync(fd,bytes);fs.fsyncSync(fd)}finally{fs.closeSync(fd)}}})().catch(e=>{console.error(e.message);process.exitCode=1});`;
+    return cp.execFileSync(process.execPath, ['-e', script, url, destination, String(limit), String(timeoutMs)], { timeout: timeoutMs + 10000, maxBuffer: destination === '-' ? limit : 65536, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } });
 }
 function readOfficialManifest(binding) {
     try { return JSON.parse(fetchOfficial(officialManifestURL(binding), '-', 256 * 1024).toString('utf8')); }
@@ -787,16 +806,16 @@ function macOfficialSource(options, localSource) {
         if (localSource && !raw.equals(localSource)) refuse('official-product-identity', 'local executable is not the raw product selected by the official archive');
         durable(sourcePath, raw, 0o700); verifySignature(sourcePath, true);
         if (localSource && !read(options.sourcePath).equals(localSource)) refuse('source-changed', 'official source changed during admission');
-        const known = sourceProfile(raw, config.binding, config.profiles, false);
+        const known = sourceProfile(raw, config.binding, config.profiles, false, options);
         let imported;
         if (known) imported = { sourcePath, profileID: known.id, sourceProfile: known, migration: { source: 'official-download' } };
         else {
             const sourceJS = extractMainJS(raw); new vm.Script(sourceJS.toString('utf8'));
-            const frontend = frontendFor(sha(sourceJS)), sha512 = sha(raw, 'sha512');
+            const frontend = frontendFor(sha(sourceJS), sourceJS, options), sha512 = sha(raw, 'sha512');
             const sourceProfile = Object.freeze({ id: 'darwin-arm64-pending-' + sha(raw), platform: 'darwin', arch: 'arm64',
                 ideVersion: config.binding.ideVersion, commit: config.binding.commit, version: manifest.version, executableName: 'agy',
                 officialSha512: sha512, officialSha256: sha(raw), maxRawBytes: raw.length, transport,
-                runtimeSha512: Object.freeze([sha512]), ...frontend, frontendMode: frontend.rulesModule ? 'translated' : 'original' });
+                runtimeSha512: Object.freeze([sha512]), ...frontend });
             const admissionToken = Object.freeze({}); admissions.set(admissionToken, { binding: JSON.stringify(config.binding), sourceProfile });
             imported = { sourcePath, profileID: sourceProfile.id, sourceProfile, admissionToken,
                 migration: { source: 'official-product-manifest', manifestSha256: sha(json(manifest)), assetURL: binary.url } };
@@ -815,10 +834,10 @@ function admittedSource(options, source, manifest) {
     if (signature.status !== 'Valid' || signature.kind !== 'Authenticode' || signature.publisher !== 'Google LLC' || !/(?:^|,\s*)O=Google LLC(?:,|$)/.test(signature.subject || '') || !/^[A-F0-9]{40}$/.test(signature.signer || '')) refuse('signature-invalid', 'new official backend requires a valid native Google LLC signature');
     if (!read(options.sourcePath).equals(source)) refuse('source-changed', 'official source changed during admission');
     const sourceJS = extractMainJS(source); new vm.Script(sourceJS.toString('utf8'));
-    const frontend = frontendFor(sha(sourceJS)), sourceProfile = Object.freeze({ id: 'win32-x64-pending-' + sha256,
+    const frontend = frontendFor(sha(sourceJS), sourceJS, options), sourceProfile = Object.freeze({ id: 'win32-x64-pending-' + sha256,
         platform: 'win32', arch: 'x64', ideVersion: config.binding.ideVersion, commit: config.binding.commit, version: manifest.version, executableName: 'agy.exe',
         officialSha512: sha512, officialSha256: sha256, maxRawBytes: source.length, signerThumbprint: signature.signer,
-        runtimeSha512: Object.freeze([sha512]), ...frontend, frontendMode: frontend.rulesModule ? 'translated' : 'original' });
+        runtimeSha512: Object.freeze([sha512]), ...frontend });
     const admissionToken = Object.freeze({}); admissions.set(admissionToken, { binding: JSON.stringify(config.binding), sourceProfile });
     return { sourcePath: options.sourcePath, profileID: sourceProfile.id, sourceProfile, admissionToken, migration: { source: 'official-product-manifest', manifestSha256: sha(json(manifest)), assetURL: binary.url } };
 }
@@ -886,7 +905,7 @@ function downloadSupportedOriginal(options) {
         const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-download-'))), sourcePath = path.join(directory, 'agy.exe');
         try {
             windows.protect(directory, true); fetchOfficial(asset.url, sourcePath, 512 * 1024 * 1024);
-            const bytes = read(sourcePath), known = sourceProfile(bytes, config.binding, config.profiles, false);
+            const bytes = read(sourcePath), known = sourceProfile(bytes, config.binding, config.profiles, false, options);
             if (['sha512', 'sha256'].some(key => asset[key] !== undefined && asset[key] !== sha(bytes, key))) refuse('download-identity', 'downloaded raw product differs from the official manifest');
             let imported;
             if (known) { verifySignature(sourcePath, true, known); imported = { sourcePath, profileID: known.id, sourceProfile: known, migration: { source: 'official-download' } }; }

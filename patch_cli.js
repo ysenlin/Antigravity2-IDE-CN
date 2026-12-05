@@ -24,6 +24,7 @@ const {
 const { resignMacApp, verifyMacApp } = require('./scripts/resign_macos_app');
 const managed = require('./managed_agy');
 const { compileHubSource } = require('./hub_loader');
+const { currentDomFallbackSha256 } = require('./dom_fallback');
 const { loadRuleSet } = require('./rules_loader');
 
 function ensureLocaleConfigured(installDir, candidateDirs = [
@@ -572,7 +573,8 @@ function runManagedInstallation(command, options, inspection) {
         if (command !== 'recover-managed') configOptions.trustedConfig = readInstalledManagedConfig(configOptions, inspection);
         config = managed.runtimeConfig(configOptions);
         stopped = () => isManagedProcessRunning(options, config.root);
-        common = { ...configOptions, isProcessRunning: stopped, verifyRecoveredFileSet: verifyApp };
+        const enableDomFallback = options.enableDomFallback !== false;
+        common = { ...configOptions, enableDomFallback, isProcessRunning: stopped, verifyRecoveredFileSet: verifyApp };
         // Recovery does not require a valid active pointer or the shared agy slot.
         if (command === 'recover-managed') {
             return managed.recoverTransaction({ ...common, allowedTargets: managedRecoveryTargets(options) });
@@ -582,8 +584,12 @@ function runManagedInstallation(command, options, inspection) {
         if (stopped() !== false) throw new Error('IDE and related managed agy processes must be stopped');
         const activeFrontend = status.active && managed.FRONTEND_PROFILES.find(profile =>
             profile.sourceSha256 === status.active.manifest.sourceSha256);
-        const refreshFrontend = command === 'install' && activeFrontend
+        const refreshToExact = command === 'install' && activeFrontend
             && activeFrontend.cacheSha256 !== status.active.manifest.cacheSha256;
+        const refreshFallback = command === 'install' && enableDomFallback && status.active && !activeFrontend
+            && (status.active.manifest.frontendMode === 'original'
+                || (status.active.manifest.frontendMode === 'fallback_dom' && status.active.manifest.rulesSha256 !== currentDomFallbackSha256()));
+        const refreshFrontend = Boolean(refreshToExact || refreshFallback);
         if (command === 'rollback-managed') selected = managed.verifyGeneration({ ...common, generationID: options.generationID });
         else if (command === 'install' && status.active && !refreshFrontend) selected = status.active;
         else if (command !== 'revert') {
@@ -593,7 +599,7 @@ function runManagedInstallation(command, options, inspection) {
             else imported = managed.findOfficialSource({ ...common, sourcePath });
             const profile = imported.sourceProfile || config.profiles.find(p => p.id === imported.profileID);
             if (!profile) throw Error('managed source did not select a supported profile');
-            const rules = profile.frontendMode === 'original' ? []
+            const rules = (profile.frontendMode === 'original' || profile.frontendMode === 'fallback_dom') ? []
                 : loadRuleSet(options.packageDir || __dirname).rules[profile.rulesModule || 'agy_hub_web_macos150'];
             if (!rules) throw Error('managed profile rule module is unavailable');
             selected = managed.prepareGeneration({ ...common, ...imported, rules, compileHubSource,
