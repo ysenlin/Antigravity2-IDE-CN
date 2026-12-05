@@ -1,0 +1,74 @@
+[
+  [
+    "cker\")},\"aria-label\":\"Search Conversations\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),",
+    "cker\")},\"aria-label\":\"搜索会话\",dataTooltipId:k,dataTestId:\"sidebar-search-button\"}),"
+  ],
+  [
+    "g(f)}},\"Show \",d,\" more...\"):null)}",
+    "g(f)}},\"再显示 \",d,\" 项…\"):null)}"
+  ],
+  [
+    "var kHc=({emptyMessage:a=\"No results found\",isLoading:b})",
+    "var kHc=({emptyMessage:a=\"未找到结果。\",isLoading:b})"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search for commands...\",\nprefix:YZ.Commands",
+    "inputBoxProps:{placeholder:\"搜索命令…\",\nprefix:YZ.Commands"
+  ],
+  [
+    "inputBoxProps:{placeholder:f?\"Search for files in the project...\":\"Search files...\",prefix:YZ.Files",
+    "inputBoxProps:{placeholder:f?\"在项目中搜索文件…\":\n\"搜索文件…\",prefix:YZ.Files"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search projects...\",prefix:YZ.Projects",
+    "inputBoxProps:{placeholder:\"搜索项目…\",prefix:YZ.Projects"
+  ],
+  [
+    "inputBoxProps:{placeholder:c?\"Search conversations, commands, and code...\":\"Select category to search...\",\nisLoading",
+    "inputBoxProps:{placeholder:c?\"搜索会话、命令和代码…\":\"选择搜索类别…\",\nisLoading"
+  ],
+  [
+    "inputBoxProps:{placeholder:\"Search file contents...\",prefix:YZ[\"Code Search\"]",
+    "inputBoxProps:{placeholder:\"搜索文件内容…\",prefix:YZ[\"Code Search\"]"
+  ],
+  [
+    "id:\"code_search_recent_files\",barrier:{type:\"label\",label:\"Recent files\"}",
+    "id:\"code_search_recent_files\",barrier:{type:\"label\",label:\"最近文件\"}"
+  ],
+  [
+    "emptyMessage:l?void 0:\"Type to search file contents\",\nselectOrClose",
+    "emptyMessage:l?void 0:\"输入关键词以搜索文件内容。\",\nselectOrClose"
+  ],
+  [
+    "\"aria-label\":d.length>0?`Sort and filter conversations (${d.length} active)`:\"Sort and filter conversations\",\"data-testid\":\"conversations-palette-filter-trigger\"",
+    "\"aria-label\":d.length>0?`排序与筛选会话（已启用 ${d.length} 项）`:\"排序与筛选会话\",\"data-testid\":\"conversations-palette-filter-trigger\""
+  ],
+  [
+    "F.createElement(LP,null,\"Sort Conversations\"),\nF.createElement(HP,{value:b,onValueChange:l=>{c(l);k(!1)}}",
+    "F.createElement(LP,null,\"会话排序\"),\nF.createElement(HP,{value:b,onValueChange:l=>{c(l);k(!1)}}"
+  ],
+  [
+    "\"data-testid\":\"palette-sort-last_updated\"},\"Last Updated\"",
+    "\"data-testid\":\"palette-sort-last_updated\"},\"最近更新\""
+  ],
+  [
+    "\"data-testid\":\"palette-sort-last_user_prompt\"},\"Last Prompt\"",
+    "\"data-testid\":\"palette-sort-last_user_prompt\"},\"最近提示\""
+  ],
+  [
+    "F.createElement(LP,null,\"Filter\"),F.createElement(GP,{checked:d.includes(\"unread\")",
+    "F.createElement(LP,null,\"筛选\"),F.createElement(GP,{checked:d.includes(\"unread\")"
+  ],
+  [
+    "\"data-testid\":\"palette-filter-unread\"},\"Only Unread\"",
+    "\"data-testid\":\"palette-filter-unread\"},\"仅未读\""
+  ],
+  [
+    "\"data-testid\":\"palette-filter-archived\"},\"Only Archived\"",
+    "\"data-testid\":\"palette-filter-archived\"},\"仅已归档\""
+  ],
+  [
+    "\"data-testid\":\"palette-filter-scheduled\"},\"Only Automations\"",
+    "\"data-testid\":\"palette-filter-scheduled\"},\"仅自动化任务\""
+  ]
+]

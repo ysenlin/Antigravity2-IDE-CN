@@ -209,6 +209,39 @@ test('macOS executable identity is exact even for paths containing spaces and sh
     }
 });
 
+test('macOS ps owner probe forces C locale so non-English LANG cannot break lstart parsing', async t => {
+    const execPath = '/Applications/Antigravity IDE.app/Contents/MacOS/Electron';
+    const binaryPath = '/private/managed path/agy';
+    const psCalls = [];
+    const requireFn = name => name === 'node:child_process' ? { execFile(executable, args, options, callback) {
+        if (executable === '/usr/sbin/lsof') return callback(null, 'p101\n');
+        psCalls.push({ executable, args, options });
+        const env = options?.env || {};
+        const isCLocale = env.LC_ALL === 'C' && env.LANG === 'C';
+        const pid = Number(args[2]);
+        const parent = pid === 101 ? 77 : 1;
+        const command = pid === 101 ? binaryPath : execPath;
+        const lstart = isCLocale ? 'Wed Dec  2 15:07:43 2026' : '三 12月/ 2 15:07:43 2026';
+        callback(null, `${parent} ${lstart} ${command}\n`);
+    } } : require(name);
+    const factory = vm.runInNewContext('(' + createHubLoader.toString() + ')', {
+        process: { ...process, platform: 'darwin', pid: 77, execPath, env: { ...process.env, LANG: 'zh_CN.UTF-8' } },
+        Buffer, URL, setTimeout, clearTimeout, console,
+    });
+    const loader = factory({
+        report: false,
+        managedRuntime: { acquire: async () => ({ path: binaryPath, candidate: original }), revalidate: async file => file },
+    }, requireFn);
+    t.after(() => loader.dispose());
+    const result = await redirect(loader);
+    assert.ok(result.redirectURL, 'redirect should succeed when parent process has LANG=zh_CN.UTF-8');
+    assert.ok(psCalls.length >= 2);
+    for (const call of psCalls) {
+        assert.equal(call.options?.env?.LC_ALL, 'C');
+        assert.equal(call.options?.env?.LANG, 'C');
+    }
+});
+
 test('macOS ancestry accepts the current IDE helper name and rejects sibling app prefixes and arbitrary helpers', async t => {
     const execPath = '/Applications/Antigravity IDE.app/Contents/MacOS/Electron';
     const binaryPath = '/private/managed path/agy';

@@ -105,9 +105,12 @@ function createManagedRuntime(config, requireFn, windowsSecurityFactory) {
             manifest.cacheSha256 !== profile.cacheSha256 || manifest.rulesSha256 !== profile.rulesSha256 ||
             !hex(profile.officialSha512, 128) || !hex(profile.officialSha256, 64) || !hex(profile.sourceSha256, 64) ||
             (manifest.frontendMode === undefined ? 'translated' : manifest.frontendMode) !== frontendMode ||
-            !['translated', 'original'].includes(frontendMode) ||
+            !['translated', 'original', 'fallback_dom'].includes(frontendMode) ||
             (frontendMode === 'original' ? profile.rulesModule !== null || profile.rulesSha256 !== null ||
-                profile.cacheSha256 !== profile.sourceSha256 : !hex(profile.rulesSha256, 64)) ||
+                profile.cacheSha256 !== profile.sourceSha256
+                : frontendMode === 'fallback_dom' ? profile.rulesModule !== 'dom_fallback' || !hex(profile.rulesSha256, 64) ||
+                    profile.cacheSha256 === profile.sourceSha256
+                : !hex(profile.rulesSha256, 64)) ||
             !Array.isArray(profile.runtimeSha512) || !profile.runtimeSha512.includes(manifest.runtimeSha512) ||
             !hex(manifest.runtimeSha512, 128) || !hex(manifest.cacheSha256, 64) ||
             profile.executableName !== undefined && profile.executableName !== (windows ? 'agy.exe' : 'agy') ||

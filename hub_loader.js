@@ -280,7 +280,10 @@ function createHubLoader(config, requireFn, testAdapters) {
                         if (stepsLeft <= 0 || seen.has(currentPid)) return reject(Error('owner'));
                         seen.add(currentPid);
 
-                        cp.execFile('/bin/ps', ['-ww', '-p', String(currentPid), '-o', 'ppid=,lstart=,comm='], { timeout: 2000 }, (psErr, psStdout) => {
+                        cp.execFile('/bin/ps', ['-ww', '-p', String(currentPid), '-o', 'ppid=,lstart=,comm='], {
+                            timeout: 2000,
+                            env: { ...(process.env || {}), LC_ALL: 'C', LANG: 'C' },
+                        }, (psErr, psStdout) => {
                             if (psErr || !psStdout) return reject(Error('owner'));
                             const match = psStdout.trim().match(/^(\d+)\s+([A-Za-z]{3}\s+[A-Za-z]{3}\s+\d+\s+\d+:\d+:\d+\s+\d{4})\s+(.+)$/);
                             if (!match) return reject(Error('owner'));

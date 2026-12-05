@@ -1,10 +1,15 @@
 # 当前架构事实
 
-> 更新日期：2026-11-26。本文记录当前仓库与已观察的运行架构。
+> 更新日期：2026-12-05。本文记录当前仓库与已观察的运行架构。
 
 ## 交付形态
 
 - 当前源码目标为 Antigravity IDE `2.9.0`，内部 commit `021820754b38bd33967f549fa46e3962c493e320`，补丁标记 `2.9.0.1`。两端安装内 agy 扩展为 1.13.0。官方移除了 iframe 加载中途的自动重载，补丁沿用官方等待和重试逻辑。试验与验证记录见 [T47](../tasks/2026-11-25/task_20261125_T47_upgrade-290.md)。
+- **单向同步与未知前端 DOM 兜底双轨（T58）**：
+  - 通过 `scripts/sync_upstream_core.js`（`npm run sync:upstream` / `npm run sync:upstream:check`）从 `antigravity2-cn` 单向同步 24 个词典分片、15 个 DOM 渲染器模块、7 个核心库及纯数据 `title-prompts.json` 至 `vendor/upstream-core/`，并由 `sync-manifest.json` 锁定上游 commit（当前 `84512ab67fd6a077eb0b69a9d19b282cf509994e`）与逐文件 SHA-256；IDE 独有补充与待上游吸收的少量词条收敛在极薄的 `translations/ide_overlay.json` 中，由 `dom_fallback.js` 合并编译为自包含浏览器 IIFE 并经 `new vm.Script()` 校验。
+  - `managed_agy.js`、`managed_runtime.js` 与 `patch_cli.js` 在安全准入边界不变的前提下支持双轨：已知 `sourceSha256`（1.5.18 / 1.5.22 等）走精确 Native `translated` 主轨；未知官方新版内核在 CLI 开启 `enableDomFallback` 时自动生成 `frontendMode: 'fallback_dom'`（`rulesModule: 'dom_fallback'`），锁定确定性 `rulesSha256` 与 `cacheSha256` 嵌入运行配置，旧代保持离线可校验与回退；`title_prompt_patch.js` 同步升级支持上游全部 7 处 Go 等长提示词模板（兼容历史 4 处二进制）。
+  - 官方 `agy 1.5.24`（macOS arm64，SHA-256 `9673ec51c6d08a459c9669e85575938246822e52ba2ea67bd8c63c50f258a368`）已完成干净 `2.9.0` 临时副本全链路（`--update-managed`、`--check`、幂等、严格验签、`--revert`）及本机 macOS 实机 GUI 验收（9 处提示词生效，5 处实机漏译已补进 `ide_overlay.json` 并抄送上游）；Windows 端 `1.5.24` 实机未执行。
+- 1.5.22 的 macOS arm64（Google Developer ID 严格验签通过）与 Windows x64 官方前端原文逐字节相同（13,551,804 bytes，SHA-256 `1de3598e166228ceb8bd93c38342e646e82c93aab444ffe3030a384ac191ca3d`），绑定 `agy_hub_web_1522`（30 分片 / 1,274 条规则，rules `80da9945...`，cache `ae622f35...`），保留 1.5.18 及全部历史受管身份。同时修复 `hub_loader.js` 在 macOS 中文 locale（`LANG=zh_CN.UTF-8`）下调用 `/bin/ps -o ppid=,lstart=,comm=` 输出中文日期导致 `owner_before_rejected` 回退原生英文的缺陷，强制子进程使用 `LC_ALL=C`、`LANG=C`（已于 2026-12-03 本机实装日志验证 `owner_before_ok → served_200`）。见 [T57](../tasks/2026-12-02/task_20261202_T57_agy1522-and-macos-locale.md)。
 - 官方清单在适配期间切换至 agy 1.5.17。1.5.16 和 1.5.17 各自的 Windows x64 与 macOS arm64 前端原文逐字节相同，分别选择 `agy_hub_web_1516` 和 `agy_hub_web_1517`。1.5.17 的设置和模型菜单按真实渲染位置执行精确替换，设置搜索保留中英文匹配。新旧缓存分别使用独立的规则摘要和缓存摘要，历史受管代继续按安装时的元组验证。见 [T49](../tasks/2026-11-25/task_20261125_T49_hub1517-visible-localization.md)。
 - 1.5.18 的 macOS arm64 和 Windows x64 官方前端原文逐字节相同，绑定 `agy_hub_web_1518` 与独立缓存身份。升级场景保留 11 项基线，市场专项加入必需检查。[T54](../tasks/2026-11-26/task_20261126_T54_upgrade-agy1518.md)
 - 2.8.0 的隔离安装和恢复见 [T41](../tasks/2026-11-22/task_20261122_T41_upgrade-280.md)，日常安装、登录后的覆盖及 1.5.15 验收分别见 [T42](../tasks/2026-11-22/task_20261122_T42_mac280-live.md)、[T43](../tasks/2026-11-22/task_20261122_T43_logged-in-ui.md) 和 [T46](../tasks/2026-11-23/task_20261123_T46_plugins-agy1515.md)。
@@ -20,7 +25,7 @@ patch_core.js 内置 NLS/活动语言包映射 ─┘
 Windows/macOS 包装入口 ────────┘
 ```
 
-- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 的 `agy_hub_web_151`、1.5.2 的 `agy_hub_web_152`、1.5.9 的 `agy_hub_web_159`、1.5.14 的 `agy_hub_web_1514`、1.5.15 的 `agy_hub_web_1515`、1.5.16 的 `agy_hub_web_1516`、1.5.17 的 `agy_hub_web_1517` 和 1.5.18 的 `agy_hub_web_1518` HTTP 前端模块；1.5.9、1.5.14、1.5.15、1.5.16、1.5.17、1.5.18 各自的官方 Windows/macOS 原文已核对逐字节相同。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
+- `rules/index.json` 声明五个安装内 bundle 模块，以及 1.4.12 的 `agy_hub_web`、Windows/macOS 1.5.0 共用的 `agy_hub_web_macos150`、1.5.1 的 `agy_hub_web_151`、1.5.2 的 `agy_hub_web_152`、1.5.9 的 `agy_hub_web_159`、1.5.14 的 `agy_hub_web_1514`、1.5.15 的 `agy_hub_web_1515`、1.5.16 的 `agy_hub_web_1516`、1.5.17 的 `agy_hub_web_1517`、1.5.18 的 `agy_hub_web_1518` 和 1.5.22 的 `agy_hub_web_1522` HTTP 前端模块；1.5.9、1.5.14、1.5.15、1.5.16、1.5.17、1.5.18、1.5.22 各自的官方 Windows/macOS 原文已核对逐字节相同。`patch_core.js` 保持最长精确字面量单次替换；受管 HTTP 前端按原文哈希选择规则。
 - `rules_loader.js` 是 Node 运行时和默认审计的共同加载入口，返回已声明模块规则及分片定位。索引不含译文；旧聚合表不再作为生产输入或回退来源。自定义五模块原生包保持兼容，项目索引明确启用 HTTP 模块。
 - 安装和恢复入口从自身所在的源码目录加载 CLI、loader、规则索引、声明分片和扩展翻译；不依赖调用者的工作目录。
 - 内置扩展 manifest 翻译由 `translations/extensions/*.i18n.json` 提供。

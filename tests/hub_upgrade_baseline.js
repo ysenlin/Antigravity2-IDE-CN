@@ -9,11 +9,11 @@ module.exports = {
             assert.match(candidate, /登录遇到问题/);
         },
         'environment-credentials'({ candidate, credentialBindings }) {
-            const { addButton, addArgument, isVariable, removeButton, removing } = credentialBindings;
-            const addControl = /"add-env-var-button":"add-network-secret-button",\s*onClick:\(\)=>\{([\w$]+)\(([\w$]+)\)\}\},([\w$]+)\?"\+ 添加变量":"\+ 添加密钥"/;
+            const { addButton, addArgument, isVariable, removeButton, removing, deleteNotice } = credentialBindings;
+            const addControl = /"add-env-var-button":"add-network-secret-button",\s*onClick:\(\)=>\s*\{([\w$]+)\(([\w$]+)\)\}\},([\w$]+)\?"\+ 添加变量":"\+ 添加密钥"/;
             assert.deepEqual(addControl.exec(candidate)?.slice(1), [addButton, addArgument, isVariable]);
             assert.ok(candidate.includes(`onSubmit:()=>{${removeButton}()},title:${removing}?.kind==="raw_secret"?"删除环境变量":"删除网络密钥"`));
-            assert.ok(candidate.includes(`null,${removing}?.label),"吗？密钥删除后无法恢复。"`));
+            assert.ok(candidate.includes(deleteNotice ?? `null,${removing}?.label),"吗？密钥删除后无法恢复。"`));
         },
     },
     'settings-controls': {
@@ -42,12 +42,19 @@ module.exports = {
             });
             assert.equal(setting.props.label, '浏览器 JavaScript 执行策略');
             const dropdownProps = setting.component(setting.props).props.rightElement.props;
-            const select = view.dropdown(dropdownProps);
-            assert.equal(select.props.value, 'Disabled');
-            assert.equal(select.children[0].children[0].children[0].children[0], '已禁用');
-            assert.deepEqual(Array.from(select.children[1].children[0], item => [item.props.value, item.children[0]]),
-                [['Disabled', '已禁用'], ['Request Review', '请求审查'], ['已禁用', '已禁用']]);
-            select.props.onValueChange('Request Review');
+            if (typeof dropdownProps.displayResolver === 'function') {
+                const select = view.dropdown(dropdownProps);
+                assert.equal(select.props.value, 'Disabled');
+                assert.equal(select.children[0].children[0].children[0].children[0], '已禁用');
+                assert.deepEqual(Array.from(select.children[1].children[0], item => [item.props.value, item.children[0]]),
+                    [['Disabled', '已禁用'], ['Request Review', '请求审查'], ['已禁用', '已禁用']]);
+                select.props.onValueChange('Request Review');
+            } else {
+                assert.equal(dropdownProps.value, '0');
+                assert.deepEqual(dropdownProps.options.map(item => [item.value, item.label]),
+                    [['0', '已禁用'], ['1', '请求审查'], ['2', '已禁用']]);
+                dropdownProps.onValueChange('1');
+            }
             assert.deepEqual(saved, [['browserJsExecutionPolicy', 1]]);
             assert.deepEqual(JSON.parse(JSON.stringify(events)),
                 [['SETTING_CHANGED', { extra: { setting: 'Browser JavaScript execution policy', value: 'Request Review' } }]]);
@@ -122,7 +129,8 @@ module.exports = {
             ], onPick: model => picked.push(model) });
             const [row, family] = menu.children[1];
             assert.equal(row.props['data-model-label'], official.label);
-            assert.equal(row.children[0].children[0], 'Gemini 4 Neon（高）');
+            const rowLabel = row.children.find(child => child?.component === 'span') ?? row.children[0];
+            assert.equal(rowLabel.children[0], 'Gemini 4 Neon（高）');
             row.props.onClick({});
             const radioGroup = family.children[1].children[0];
             const effortOption = radioGroup.children[0][0];
@@ -169,9 +177,9 @@ module.exports = {
             assert.ok(candidate.includes('"aria-label":"自定义栏目","data-testid":"overview-panel-customize-trigger"'));
             assert.ok(candidate.includes('type:"sideQuestionView",id:"side-question",title:"分支提问"'));
         },
-        'pin-and-feedback'({ candidate, pinIcon }) {
-            const label = 'label:`${D?"取消固定":"固定"}${L?"此会话":""}`,';
-            assert.ok(candidate.includes(label + `icon:${pinIcon}(D?"keep_off":"keep"),testId:"conversation-pin-menu-item"`));
+        'pin-and-feedback'({ candidate, pinIcon, pinVar = 'D', pinSessionVar = 'L' }) {
+            const label = 'label:`${' + pinVar + '?"取消固定":"固定"}${' + pinSessionVar + '?"此会话":""}`,';
+            assert.ok(candidate.includes(label + `icon:${pinIcon}(${pinVar}?"keep_off":"keep"),testId:"conversation-pin-menu-item"`));
             assert.ok(candidate.includes('{id:f,place:"top-start"},r?"已复制":"复制"'));
             assert.ok(candidate.includes('{id:d,place:"top-start"},"差评"'));
         },

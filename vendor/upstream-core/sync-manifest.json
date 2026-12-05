@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "upstreamRepo": "antigravity2-cn",
+  "upstreamCommit": "84512ab67fd6a077eb0b69a9d19b282cf509994e",
+  "fileCount": 47,
+  "files": {
+    "lib/constants.js": {
+      "bytes": 664,
+      "sha256": "709dff520d0fea7299e583e9f84b1a5d7fd02f7ffaadaafbe789ecc119cea4a3"
+    },
+    "lib/dictionary.js": {
+      "bytes": 3421,
+      "sha256": "0cb3fdec365129e3b9ad3bb9fa871996a48f1ed9cd00f0d2af12a19c59c8b1c0"
+    },
+    "lib/composite-errors.js": {
+      "bytes": 6705,
+      "sha256": "44a7fa0f6a73f006284d3cf35d4cf61e1e580b1e8cb3adb737759a54045fad4d"
+    },
+    "lib/runtime-audit.js": {
+      "bytes": 1832,
+      "sha256": "bcc8ee826a8afc8c68a8dc39e8bec3dcbf1cbe51b8ecafb21c52ca243363cb91"
+    },
+    "lib/runtime-labels.js": {
+      "bytes": 6854,
+      "sha256": "7413a40c37733065d949ce80d1a504d315c53ff547b169a018a371e73ec1643a"
+    },
+    "lib/static-ui-labels.js": {
+      "bytes": 221,
+      "sha256": "bdf44ccc24fbc89fcc6fe18011b3c80d0b0f06facad3005a810d396e9854d261"
+    },
+    "lib/renderer.js": {
+      "bytes": 3201,
+      "sha256": "7b7743b3c4fdf758d90c36b74920f1bd0b2c2044cea24950198191e35fe3ac9b"
+    },
+    "dicts/common.01-agent-task-status.json": {
+      "bytes": 9269,
+      "sha256": "04c5f216db39cd9d4239101ace7bb8960a3cfcca94d8e002eedcaaeb89649058"
+    },
+    "dicts/common.02-agent-progress.json": {
+      "bytes": 11725,
+      "sha256": "7aa8a6b335cc185ca1d07984faea033f26fa12031cdc3e600fd2b22527753a92"
+    },
+    "dicts/common.03-conversation-actions.json": {
+      "bytes": 29817,
+      "sha256": "50f9ae51d4ba647df79ca501d6436009b11af579463f9d3e114b8f1a92c27ede"
+    },
+    "dicts/common.04-editor-tools.json": {
+      "bytes": 15505,
+      "sha256": "e72118dbdac6230b24971027c9010e7ade23c0edfcce07c9606c0023d0b31841"
+    },
+    "dicts/common.05-execution-checkpoints.json": {
+      "bytes": 2354,
+      "sha256": "28cca17c25fb9bb047c8fa5f58b64550f1292f5ccfdc80d8a3a345a2e5f0cb1c"
+    },
+    "dicts/common.06-diagnostics-errors.json": {
+      "bytes": 17110,
+      "sha256": "f6e609b42c08e801f2248f18784d891dceee7d0c2dcaae6dd1a8c827ad0f8504"
+    },
+    "dicts/common.07-account-auth.json": {
+      "bytes": 13367,
+      "sha256": "f8b5c39d06fd9a0eeab0b7aa45f2b9db0bf0ebc2424ed22b2ae5d9d6c1fe5355"
+    },
+    "dicts/common.08-projects-scheduling.json": {
+      "bytes": 14461,
+      "sha256": "b84c21c3e508471e117f30c373a8b42059307f8a873346a8bc34184738a57ca3"
+    },
+    "dicts/common.09-browser-conversations.json": {
+      "bytes": 16764,
+      "sha256": "ae4de994f0136f5b9b49e2ffd0686aac22af0bca36836399c140a41c6f7f8ddd"
+    },
+    "dicts/common.10-access-notifications.json": {
+      "bytes": 13682,
+      "sha256": "4bef88bc56fd9453da867722a5873a95c16c6ff371232530bfd53ec74c4be2d5"
+    },
+    "dicts/common.11-application-lifecycle.json": {
+      "bytes": 12709,
+      "sha256": "8ed73da87b6ca52bf04743de22a00f2c267ceac00562a437418eeb037f68aa16"
+    },
+    "dicts/common.12-transitional-notices.json": {
+      "bytes": 3273,
+      "sha256": "017ff8b08906f311fcb988b8e459888f609d62afea043ca6802b42009da00140"
+    },
+    "dicts/menu_nav.json": {
+      "bytes": 2083,
+      "sha256": "3eceee22b525f88393fab07128d89f88aa791f15e94fcf3824c4dbcd4c92d3dd"
+    },
+    "dicts/page_agents.json": {
+      "bytes": 8063,
+      "sha256": "dd3aa38941b9a363eafc5b35167171e05119c547f1daa1e196ad45cc9e659f58"
+    },
+    "dicts/page_mcp_knowledge.json": {
+      "bytes": 3846,
+      "sha256": "0826ebcb94d0feb284d39b8cf4908d1991fde3676f86b689dc743ddf64b1f178"
+    },
+    "dicts/page_settings.01-agent-model-editor.json": {
+      "bytes": 18384,
+      "sha256": "9a63f106c10da93d788e1070de8b9101932b1079b0ebc9244a5c97405708d732"
+    },
+    "dicts/page_settings.02-quota-customizations.json": {
+      "bytes": 17810,
+      "sha256": "6d3e8c73e687871fa151423e05a778276cbab2be52a5a6b2bf8f0347fd77dc9a"
+    },
+    "dicts/page_settings.03-security-automation.json": {
+      "bytes": 22430,
+      "sha256": "6fa6dceef99c542f4c6c0a729b96e6a30ed41a59f6de414699deab4879f0ca4a"
+    },
+    "dicts/page_settings.04-advanced-browser.json": {
+      "bytes": 11077,
+      "sha256": "78000621656f8955687f232dc87b9ecd6245c4eaaaf9cd5517a10ea6f1f8b1e4"
+    },
+    "dicts/page_settings.05-queued-permissions-appearance.json": {
+      "bytes": 11203,
+      "sha256": "abda8c897a553983f72f7410d66e2a889477f6752641191cce3824b4d672c967"
+    },
+    "dicts/page_settings.06-application-browser-access.json": {
+      "bytes": 16750,
+      "sha256": "9da52c258a08bc636354ee953927d8de27440b98a6268c15b884d22bbaffed94"
+    },
+    "dicts/page_settings.07-shortcuts-models.json": {
+      "bytes": 18931,
+      "sha256": "934036bfc86c396e6b7b26b6ca525c232c1dd730c6820a389096d23e2ec4c2b9"
+    },
+    "dicts/page_settings.08-plugins-remote-control.json": {
+      "bytes": 69385,
+      "sha256": "b1d1ccff544ed34cc87e1ceeb0519dd31ff60cce1e2feb2a80d1f2a302093d05"
+    },
+    "dicts/page_workspaces.json": {
+      "bytes": 7335,
+      "sha256": "7d7fcc50ba12c586b5dcc51d99b687c53dba76628ef657f0b0f8e044fecb6079"
+    },
+    "lib/renderer/attributes.js": {
+      "bytes": 16737,
+      "sha256": "4b65220f1a9da9b0beed3ad6e3dcdfe17db0fbe19a64f79931ba004e7a19b317"
+    },
+    "lib/renderer/bootstrap.js": {
+      "bytes": 6885,
+      "sha256": "c206c81d3a90f2851ff44e91af7abfda7cb10fcb7366e5cdf57c97c5e434a58e"
+    },
+    "lib/renderer/dynamic-activity-errors.js": {
+      "bytes": 50492,
+      "sha256": "c80eaeb6682fa130c7f0f8ec6088e52ec8642ffdcb01b747966b7454ad628fbb"
+    },
+    "lib/renderer/dynamic-announcements.js": {
+      "bytes": 9026,
+      "sha256": "47c06391fb884d97dc990fb3ad230ed36b4d06aba47a3f3b3945ba407ce916b6"
+    },
+    "lib/renderer/dynamic-counts-time.js": {
+      "bytes": 32054,
+      "sha256": "a16c7aa494ab9f8b481e12aed198440ebc39147ddd426e579c2a57564f23107a"
+    },
+    "lib/renderer/dynamic-quota-settings.js": {
+      "bytes": 15611,
+      "sha256": "0b9ba108d2a87b94004e2a65dfe7821caf1e91f66475b7a78491809440eb47a9"
+    },
+    "lib/renderer/guards.js": {
+      "bytes": 8635,
+      "sha256": "a624d3b6248fc8bdb41bc6d58274dc8d33b4a6f58df6994de849cd59a7d92ca7"
+    },
+    "lib/renderer/labels.js": {
+      "bytes": 25435,
+      "sha256": "aaeabaf306ea755c86acdfd002adc6160c20b39a90641fe53511df45e857025c"
+    },
+    "lib/renderer/observer.js": {
+      "bytes": 1913,
+      "sha256": "c7f9bba44823b1f06ff40e0c1a5bbd7d16c9ee585519c191958404e3b9c28105"
+    },
+    "lib/renderer/settings.js": {
+      "bytes": 11838,
+      "sha256": "1eb236978fc5d022ae502239d885cfa94f7c520b3d8a3e3a0445448370aa3b45"
+    },
+    "lib/renderer/task-activity.js": {
+      "bytes": 8601,
+      "sha256": "48985cfbfd6142259174bc7d9e009fce7403dc3107c3bfcd3126e8b5d68bd0ec"
+    },
+    "lib/renderer/task-status.js": {
+      "bytes": 8766,
+      "sha256": "f480e16a00d7ade407be2c7709551f47460c9f4ff2f0c1a84eac3244dea87789"
+    },
+    "lib/renderer/text-context.js": {
+      "bytes": 5065,
+      "sha256": "2e764d9daebcc690dfb4f0328753aa09c7dda41c64efd388201492ce4de89e86"
+    },
+    "lib/renderer/time.js": {
+      "bytes": 5896,
+      "sha256": "023a5e810876234d160da582da43f0373e13f30601e122eee478663953b44f35"
+    },
+    "lib/renderer/translate-node.js": {
+      "bytes": 13019,
+      "sha256": "f6b1ea8ce0f87dd8454f088648d8efbf094a2da3463bc10e0ee8ec465d1abf73"
+    },
+    "title-prompts.json": {
+      "bytes": 3658,
+      "sha256": "1f74df79af08d8d9e5abbe02cd35200bfe83f2356c3914d365749109bd2001ec"
+    }
+  }
+}
