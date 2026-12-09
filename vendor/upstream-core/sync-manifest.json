@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "upstreamRepo": "antigravity2-cn",
-  "upstreamCommit": "1ea02224c2ea96e84658570f856804240a22e223",
+  "upstreamCommit": "233613c46a2e2c26f804d11d5b0e699eaffb46af",
   "fileCount": 47,
   "files": {
     "lib/constants.js": {
@@ -181,8 +181,8 @@
       "sha256": "2e764d9daebcc690dfb4f0328753aa09c7dda41c64efd388201492ce4de89e86"
     },
     "lib/renderer/time.js": {
-      "bytes": 5896,
-      "sha256": "023a5e810876234d160da582da43f0373e13f30601e122eee478663953b44f35"
+      "bytes": 6077,
+      "sha256": "8a72f62fc58e3c6836c84ba29448a353861fdbec6174ef6d3ce8fb9b7d38d8d4"
     },
     "lib/renderer/translate-node.js": {
       "bytes": 13019,

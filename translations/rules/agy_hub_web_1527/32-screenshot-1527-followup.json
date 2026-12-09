@@ -594,5 +594,77 @@
   [
     "openConvoPickerV2:{get label(){return\"Search Conversations\"}",
     "openConvoPickerV2:{get label(){return\"搜索会话\"}"
+  ],
+  [
+    "d>=0?\"Thinking for \"+String(Math.max(1,d))+\"s\":\"Thinking\"",
+    "d>=0?\"正在思考 \"+String(Math.max(1,d))+\" 秒\":\"思考中\""
+  ],
+  [
+    "var p=b?\"Thought for \"+\nString(Math.max(1,Number(b.seconds)))+\"s\":\"Thought Process\";",
+    "var p=b?\"已思考 \"+\nString(Math.max(1,Number(b.seconds)))+\" 秒\":\"思考过程\";"
+  ],
+  [
+    "r?\"Thought for \"+String(Math.max(1,Number(r.seconds)))+\"s\":\"Thought Process\":\"Thinking...\";",
+    "r?\"已思考 \"+String(Math.max(1,Number(r.seconds)))+\" 秒\":\"思考过程\":\"思考中...\";"
+  ],
+  [
+    "?\"Thought for \"+String(Math.max(1,Number(S.seconds)))+\"s\":\"Thought Process\";",
+    "?\"已思考 \"+String(Math.max(1,Number(S.seconds)))+\" 秒\":\"思考过程\";"
+  ],
+  [
+    "l&&F.createElement(\"span\",{className:\"opacity-70 animate-pulse\"},\"Thinking...\")",
+    "l&&F.createElement(\"span\",{className:\"opacity-70 animate-pulse\"},\"思考中...\")"
+  ],
+  [
+    "question-followup-thinking\",className:\"opacity-70 animate-pulse\"},\"Thinking...\")",
+    "question-followup-thinking\",className:\"opacity-70 animate-pulse\"},\"思考中...\")"
+  ],
+  [
+    "CortexStepStatus.GENERATING))?\"Thinking...\":\"Thought Process\",",
+    "CortexStepStatus.GENERATING))?\"思考中...\":\"思考过程\","
+  ],
+  [
+    "ca?ba=ca+\" \\u00b7 \"+\nString(ha)+\"s\":(ba=\"Working \\u00b7 \"+String(ha)+\"s\",fa=\"phase:working\")):da>=1E4?(ba=\"Thinking (\"+String(ha)+\"s)\\u2026\",fa=\"phase:thinking-ellipsis\"):da>=4E3&&(ba=\"Thinking\\u2026\",fa=\"phase:thinking-ellipsis\")",
+    "ca?ba=ca+\" \\u00b7 \"+\nString(ha)+\" 秒\":(ba=\"正在工作 \\u00b7 \"+String(ha)+\" 秒\",fa=\"phase:working\")):da>=1E4?(ba=\"正在思考（\"+String(ha)+\" 秒）\\u2026\",fa=\"phase:thinking-ellipsis\"):da>=4E3&&(ba=\"思考中\\u2026\",fa=\"phase:thinking-ellipsis\")"
+  ],
+  [
+    "function Nrd(a){return a?\"Using browser \\u00b7 \"+a:\"Using browser\"}\nfunction Ord(a){return a!==void 0?{statusLineText:\"Using browser \\u00b7 Thinking (\"+String(a)+\"s)\\u2026\",thinkingLabel:\"Thinking (\"+String(a)+\"s)\\u2026\"}:{statusLineText:\"Using browser \\u00b7 Thinking\\u2026\",thinkingLabel:\"Thinking\\u2026\"}}",
+    "function Nrd(a){return a?\"正在使用浏览器 \\u00b7 \"+a:\"正在使用浏览器\"}\nfunction Ord(a){return a!==void 0?{statusLineText:\"正在使用浏览器 \\u00b7 正在思考（\"+String(a)+\" 秒）\\u2026\",thinkingLabel:\"正在思考（\"+String(a)+\" 秒）\\u2026\"}:{statusLineText:\"正在使用浏览器 \\u00b7 思考中\\u2026\",thinkingLabel:\"思考中\\u2026\"}}"
+  ],
+  [
+    "if(a.thinking===!0)return a.slowThinking!==!0?\"\":\"Thinking\\u2026\";",
+    "if(a.thinking===!0)return a.slowThinking!==!0?\"\":\"思考中\\u2026\";"
+  ],
+  [
+    "c=a?\"Unmute mic\":\"Mute mic\",d=c;b&&(d=a?\"Unmute mic (\"+b+\")\":\"Mute mic (\"+b+\")\")",
+    "c=a?\"取消静音麦克风\":\"静音麦克风\",d=c;b&&(d=a?\"取消静音麦克风 (\"+b+\")\":\"静音麦克风 (\"+b+\")\")"
+  ],
+  [
+    "label:A?\"Unmute (m)\":\"Mute (m)\",size:\"sm\"",
+    "label:A?\"取消静音 (m)\":\"静音 (m)\",size:\"sm\""
+  ],
+  [
+    "F.createElement(\"span\",null,\"hide snow\"),F.createElement(Gy,{name:\"close\"",
+    "F.createElement(\"span\",null,\"隐藏雪花\"),F.createElement(Gy,{name:\"close\""
+  ],
+  [
+    "h=h??\"Leave a comment\";k=k??\"Add Comment\";",
+    "h=h??\"输入评论\";k=k??\"添加评论\";"
+  ],
+  [
+    "placeholder:f?\"Edit comment\":\"Leave a comment\",submitLabel:f?\"Save Comment\":\"Submit\",",
+    "placeholder:f?\"编辑评论\":\"输入评论\",submitLabel:f?\"保存评论\":\"提交\","
+  ],
+  [
+    "q=\"Delete All \"+b.agents+\" Data?\",r=\"This permanently deletes all of your \"+b.agents+\" conversations, projects, scheduled tasks, connected plugins and settings, and stops any running \"+\nb.agentsLower+\". It can't be undone. Data in the desktop app and your Google account are not affected, and you can keep using \"+b.agents+\" afterwards.\";return F.createElement(fU,{title:b.agents+\" Data\"}",
+    "q=\"删除所有 \"+b.agents+\" 数据？\",r=\"这将永久删除您所有的 \"+b.agents+\" 会话、项目、定时任务、已连接的插件和设置，并停止所有正在运行的 \"+\nb.agentsLower+\"。此操作无法撤销。桌面应用中的数据和您的 Google 账户不受影响，之后您仍可继续使用 \"+b.agents+\"。\";return F.createElement(fU,{title:b.agents+\" 数据\"}"
+  ],
+  [
+    "label:\"Delete all \"+b.agents+\" data\",description:\"Permanently delete your \"+b.surfaceLower+\" conversations, projects, scheduled tasks, connected plugins and settings. Data in the desktop app and your Google account are not affected.\"",
+    "label:\"删除所有 \"+b.agents+\" 数据\",description:\"永久删除您的 \"+b.surfaceLower+\" 会话、项目、定时任务、已连接的插件和设置。桌面应用中的数据和您的 Google 账户不受影响。\""
+  ],
+  [
+    "section:a=>a.hostedAgentsLabel+\" Data\",label:a=>\"Delete all \"+a.hostedAgentsLabel+\" data\",description:a=>\"Permanently delete your \"+a.hostedAgentsSurfaceLower+\" conversations, projects, scheduled tasks, connected plugins and settings. Data in the desktop app and your Google account are not affected.\"",
+    "section:a=>a.hostedAgentsLabel+\" 数据\",label:a=>\"删除所有 \"+a.hostedAgentsLabel+\" 数据\",description:a=>\"永久删除您的 \"+a.hostedAgentsSurfaceLower+\" 会话、项目、定时任务、已连接的插件和设置。桌面应用中的数据和您的 Google 账户不受影响。\""
   ]
 ]
