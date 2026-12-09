@@ -360,16 +360,16 @@
     "abel\":\"关闭麦克风警告\",\"da"
   ],
   [
-    "o \"+a:\"Back to chat\";g=f",
-    "o \"+a:\"返回到聊天\";g=f"
+    "ca=h=d?\"Unmute mic\":\"Mute mic\";g&&(ca=d?\"Unmute mic (\"+g+\")\":\"Mute mic (\"+g+\")\");a=a?\"Back to \"+a:\"Back to chat\";g=f",
+    "ca=h=d?\"取消静音麦克风\":\"静音麦克风\";g&&(ca=d?\"取消静音麦克风 (\"+g+\")\":\"静音麦克风 (\"+g+\")\");a=a?\"返回到 \"+a:\"返回到聊天\";g=f"
   ],
   [
     "title:\"Conversation Unarchived\",tag",
     "title:\"会话已取消归档\",tag"
   ],
   [
-    "vity\":\"Mute Antigravity\";b=b",
-    "vity\":\"静音 Antigravity\";b=b"
+    "var c=a?\"Unmute Antigravity\":\"Mute Antigravity\";b=b?a?\"Unmute Antigravity (\"+b+\")\":\"Mute Antigravity (\"+b+\")\":c",
+    "var c=a?\"取消静音 Antigravity\":\"静音 Antigravity\";b=b?a?\"取消静音 Antigravity (\"+b+\")\":\"静音 Antigravity (\"+b+\")\":c"
   ],
   [
     "rate\":\"Describe your changes\",onK",

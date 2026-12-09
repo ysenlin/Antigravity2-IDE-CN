@@ -303,3 +303,51 @@ test('[hub-upgrade:plugin-marketplace] actual personalization marketplace locali
     fixture.view = view;
     await verifyHubChecks(t, 'plugin-marketplace', fixture, 'agy_hub_web_1527');
 });
+
+test('official agy 1.5.27 localizes dynamic thinking timers, browser thinking status and concatenated UI strings without regression', t => {
+    if (!samplePath) return t.skip('explicit clean agy 1.5.27 HTTP frontend required');
+    const candidate = compileSample();
+    const browserHelpers = vm.runInNewContext([
+        fragment(candidate, 'function Nrd(', 'function Prd('),
+        ';({ Nrd, Ord })',
+    ].join('\n'), {});
+    assert.equal(browserHelpers.Nrd(''), '正在使用浏览器');
+    assert.equal(browserHelpers.Nrd('点击按钮'), '正在使用浏览器 · 点击按钮');
+    assert.deepEqual({ ...browserHelpers.Ord(6) }, {
+        statusLineText: '正在使用浏览器 · 正在思考（6 秒）…',
+        thinkingLabel: '正在思考（6 秒）…',
+    });
+    assert.deepEqual({ ...browserHelpers.Ord(void 0) }, {
+        statusLineText: '正在使用浏览器 · 思考中…',
+        thinkingLabel: '思考中…',
+    });
+    for (const translated of [
+        'd>=0?"正在思考 "+String(Math.max(1,d))+" 秒":"思考中"',
+        'ba="正在工作 \\u00b7 "+String(ha)+" 秒"',
+        'ba="正在思考（"+String(ha)+" 秒）\\u2026"',
+        'ba="思考中\\u2026"',
+        'c=a?"取消静音麦克风":"静音麦克风"',
+        'var c=a?"取消静音 Antigravity":"静音 Antigravity"',
+        'F.createElement("span",null,"隐藏雪花")',
+        'h=h??"输入评论";k=k??"添加评论";',
+        'q="删除所有 "+b.agents+" 数据？"',
+    ]) {
+        assert.ok(candidate.includes(translated), `missing translated dynamic branch: ${translated}`);
+    }
+    for (const leaked of [
+        '"Thinking for "+String(Math.max(1,d))+"s"',
+        '"Working \\u00b7 "+String(ha)+"s"',
+        '"Thinking ("+String(ha)+"s)\\u2026"',
+        '"Using browser \\u00b7 Thinking ("',
+        '"Using browser \\u00b7 Thinking\\u2026"',
+        '"Thought for "+String(Math.max(1,Number(',
+        '"Unmute mic ("',
+        '"Mute mic ("',
+        '"Mute Antigravity ("',
+        '"hide snow"',
+        'h=h??"Leave a comment"',
+        '"Delete All "+b.agents+" Data?"',
+    ]) {
+        assert.ok(!candidate.includes(leaked), `untranslated dynamic regression leaked: ${leaked}`);
+    }
+});

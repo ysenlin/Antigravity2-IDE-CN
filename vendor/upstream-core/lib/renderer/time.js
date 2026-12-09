@@ -6,10 +6,11 @@
             minute: '分钟', min: '分钟', m: '分钟', second: '秒', sec: '秒', s: '秒',
             millisecond: '毫秒', ms: '毫秒', week: '周', w: '周' };
         const phrases = { 'a few seconds': '几秒', 'a few second': '几秒', 'a moment': '片刻',
+            'less than a second': '不到 1 秒', 'less than a minute': '不到 1 分钟', 'less than an hour': '不到 1 小时',
             'a second': '1 秒', 'a minute': '1 分钟', 'an hour': '1 小时', 'a day': '1 天' };
         let result = '';
         while (rest) {
-            const part = rest.match(/^(?:(a\s+few\s+seconds?|a\s+moment|a\s+second|a\s+minute|an\s+hour|a\s+day)|(<\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(milliseconds?|minutes?|seconds?|hours?|weeks?|days?|hrs?|mins?|secs?|ms|[dhmsw]))(?=$|[\s,\d])/i);
+            const part = rest.match(/^(?:(less\s+than\s+(?:a\s+second|a\s+minute|an\s+hour)|a\s+few\s+seconds?|a\s+moment|a\s+second|a\s+minute|an\s+hour|a\s+day)|(<\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(milliseconds?|minutes?|seconds?|hours?|weeks?|days?|hrs?|mins?|secs?|ms|[dhmsw]))(?=$|[\s,\d])/i);
             if (!part) return null;
             if (part[1]) result += phrases[part[1].toLowerCase().replace(/\s+/g, ' ')];
             else {

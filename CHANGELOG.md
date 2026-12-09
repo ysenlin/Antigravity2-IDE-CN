@@ -3,9 +3,9 @@
 ## 2.10.0 / 补丁 2.10.0.1（2026-12-09）
 
 - **外壳升级至 Antigravity IDE 2.10.0**：目标版本升级为 `2.10.0` / `e712547946e22d9e25f4b8d2c262da5f6862ac8b`，内置 `extensions/agy` 升级至 `1.14.0`。重绑定全部 6 处受管运行缝位并新增 `maybePromptStaleServerUpgrade` 受管模式守卫，补齐 `1.14.0` 状态栏快捷菜单、诊断日志下载、旧版遥测通知与 5 个内置扩展 manifest 新增文案。
-- **适配 agy 1.5.27 前端并交叉回填上游 2.39.0 词典与实机补齐**：Windows x64 与 macOS arm64 官方 `1.5.27` 前端原文逐字节一致（14,096,234 bytes，SHA-256 `7a638419...`），新增 `agy_hub_web_1527`（33 分片 / 1,626 条精确唯一规则，含 `1.5.27` 新增界面文案、自 `antigravity2-cn` `2.39.0` 交叉回填分片，以及 4 轮 macOS 实机 GUI 验收补齐的模型选择器徽章/提示、用量弹层、侧边栏菜单、插件市场分类、账户与反馈页规则），双端通过 11 必需场景 + 插件市场专项共 40/40 防回归门禁与本机 macOS `codesign` 严格校验；历史 `1.5.22` 及更早受管身份与回退能力保留。
-- **同步 `antigravity2-cn` `1ea02224` 与 Windows CRLF 稳定性修复**：通过 `npm run sync:upstream` 同步最新上游 47 项核心词典与 DOM 兜底引擎，并在 `.gitattributes` 锁定 `vendor/upstream-core/** text eol=lf`、在 `scripts/sync_upstream_core.js` 规范化换行，消除 Windows 工作树误报漂移。
-- **验证边界**：已完成双端 `2.10.0` 干净样本规则审计、40/40 防回归门禁、Node/Python 回归套件与 Windows 官方 Electron 孤立候选完整事务（安装/核验/幂等/逐字节回退）；真实本机 IDE 写入、实机 GUI 及 macOS 本机 `codesign` 尚未执行（见 [T59](docs/tasks/2026-12-09/task_20261209_T59_upgrade-2100.md)）。
+- **适配 agy 1.5.27 前端并交叉回填上游 2.39.0 词典与实机补齐**：Windows x64 与 macOS arm64 官方 `1.5.27` 前端原文逐字节一致（14,096,234 bytes，SHA-256 `7a638419...`），新增 `agy_hub_web_1527`（33 分片 / 1,644 条精确唯一规则，含 `1.5.27` 新增界面文案、自 `antigravity2-cn` `2.39.0` 交叉回填分片、4 轮 macOS 实机 GUI 补齐及动态思考/浏览器计时拼接防回退修复），双端通过 11 必需场景 + 插件市场专项共 40/40 防回归门禁与本机 macOS `codesign` 严格校验；历史 `1.5.22` 及更早受管身份与回退能力保留。
+- **同步 `antigravity2-cn` `233613c4` 与 Windows CRLF 稳定性修复**：通过 `npm run sync:upstream` 同步最新上游 47 项核心词典与 DOM 兜底引擎（含 `time.js` 对 `less than a minute/second/hour` 支持），并在 `.gitattributes` 锁定 `vendor/upstream-core/** text eol=lf`、在 `scripts/sync_upstream_core.js` 规范化换行，消除 Windows 工作树误报漂移。
+- **验证边界**：已完成双端 `2.10.0` 干净样本规则审计、40/40 防回归门禁、Node/Python 回归套件、Windows 官方 Electron 孤立候选完整事务（安装/核验/幂等/逐字节回退），以及 macOS 本机真实 `2.10.0` 安装、`codesign --verify --deep --strict` 严格校验与 4 轮实机 GUI 验收（见 [T59](docs/tasks/2026-12-09/task_20261209_T59_upgrade-2100.md)）。
 
 ## 2.9.0 源码追加（2026-12-05）
 
