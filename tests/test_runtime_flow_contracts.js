@@ -129,7 +129,7 @@ function createNotificationRuntime() {
 
 test('production notification candidate preserves localization and browser notification contracts', async (t) => {
     if (!SAMPLE_DIR) {
-        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.9.0 source sample');
+        t.skip('set ANTIGRAVITY_SAMPLE_DIR to run against a clean 2.10.0 source sample');
         return;
     }
 
@@ -139,8 +139,8 @@ test('production notification candidate preserves localization and browser notif
         assert.doesNotMatch(fs.readFileSync(path.join(sampleRoot, relative), 'utf8'), /zh-hans-patched/, `sample is contaminated: ${relative}`);
     }
     const product = JSON.parse(fs.readFileSync(path.join(sampleRoot, 'product.json'), 'utf8'));
-    assert.equal(product.ideVersion, '2.9.0', 'sample version');
-    assert.equal(product.commit, '021820754b38bd33967f549fa46e3962c493e320', 'sample commit');
+    assert.equal(product.ideVersion, '2.10.0', 'sample version');
+    assert.equal(product.commit, 'e712547946e22d9e25f4b8d2c262da5f6862ac8b', 'sample commit');
 
     const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-runtime-flow-contracts-'));
     t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
@@ -196,7 +196,7 @@ test('production notification candidate preserves localization and browser notif
         }
     });
 
-    await t.test('artifact policy resolves actual 2.9.0 option values without changing unknown semantics', () => {
+    await t.test('artifact policy resolves actual 2.10.0 option values without changing unknown semantics', () => {
         const { rules } = require('../rules_loader').loadRuleSet(PROJECT_ROOT);
         for (const [module, relative, optionsName, enumName] of [
             ['out_main', 'out/main.js', 'sYe', 'qh'],
@@ -279,11 +279,11 @@ test('production notification candidate preserves localization and browser notif
         const dynamicPath = 'C:\\workspace\\report.txt https://example.test/?q=%2F#payload';
         const extract = content => ({
             auto: content.match(/var g=b\(await c\(l\.window\.showInformationMessage\("(?:Inline diffs|内联差异)[\s\S]*?(?=\}\}\}finally)/)?.[0],
-            port: content.match(/Ua\(await Ia\(l\.window\.showInformationMessage\("(?:Changing the Antigravity|更改 Antigravity)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
-            proxy: content.match(/Ua\(await Ia\(l\.window\.showInformationMessage\("(?:Changing proxy or CA certificate|更改代理或 CA 证书)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
+            port: content.match(/sa\(await Na\(l\.window\.showInformationMessage\("(?:Changing the Antigravity|更改 Antigravity)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
+            proxy: content.match(/sa\(await Na\(l\.window\.showInformationMessage\("(?:Changing proxy or CA certificate|更改代理或 CA 证书)[\s\S]*?executeCommand\("workbench\.action\.reloadWindow"\)/)?.[0],
             disk: content.match(/Promise\.resolve\(l\.window\.showWarningMessage\(b\?`\$\{d\}[\s\S]*?\.catch\(g=>\{console\.warn\("\[Antigravity\] Error handling the file change notice:",g\)\}\)/)?.[0],
             portFallback: content.match(/this\.notifiedPortFallbackFor!==\s*a&&[\s\S]*?\)\)(?=\}async resolveStartupPort)/)?.[0],
-            diagnostics: content.match(/g\(await h\(l\.window\.showInformationMessage\("(?:A diagnostics report|过去 24 小时)[\s\S]*?g\(await h\(Yf\(a,b,c,\{force:!0\}\)\)\)/)?.[0],
+            diagnostics: content.match(/g\(await h\(l\.window\.showInformationMessage\("(?:A diagnostics report|过去 24 小时)[\s\S]*?g\(await h\(Mh\(a,b,c,\{force:!0\}\)\)\)/)?.[0],
             review: content.match(/try\{var g=l\.window\.showInformationMessage\(b,[\s\S]*?\}\)\(\)(?=\}\}async onChatSent)/)?.[0],
         });
         const original = extract(raw), translated = extract(patched);
@@ -297,13 +297,14 @@ test('production notification candidate preserves localization and browser notif
                     const context = {
                         a: kind === 'auto' ? { hasActiveDiffs: () => true } : uri,
                         b: kind === 'auto' ? identity : true, c: identity, d: kind === 'auto' ? uri : dynamicPath,
-                        Ua: identity, Ia: identity,
+                        sa: identity, Na: identity,
                         g: identity, h: identity,
-                        Yf: (a, b, c, options) => {
+                        Mh: (a, b, c, options) => {
                             assert.deepEqual(Object.keys(options), ['force']);
                             calls.push(['diagnostics', a, b, c, options.force]);
                         },
                         ja: document => calls.push(['autoSaveOff', document]),
+                        ka: document => calls.push(['autoSaveOff', document]),
                         f: { asyncContextStart: () => function resume(value) { return arguments.length === 0 || value === 1 ? resume : value; } },
                         l: {
                             ConfigurationTarget: { Global: 1 },

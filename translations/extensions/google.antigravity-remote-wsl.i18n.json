@@ -23,6 +23,8 @@
             "Set as Default Distro": "设为默认发行版",
             "Delete Distro": "删除发行版",
             "Antigravity Remote - WSL": "Antigravity 远程 - WSL",
+            "Open any folder in the Windows Subsystem for Linux (WSL).": "在适用于 Linux 的 Windows 子系统 (WSL) 中打开任意文件夹。",
+            "Refresh": "刷新",
             "WSL Targets (Antigravity)": "WSL 目标 (Antigravity)",
             "The URL from where the Antigravity server will be downloaded. The following variables can be substituted: ${os}, ${arch}, ${ideVersion}, ${vscodeVersion} ${commit}, ${quality}.": "Antigravity 服务器的下载 URL。可替换以下变量：${os}、${arch}、${ideVersion}、${vscodeVersion}、${commit}、${quality}。",
             "Experimental: Disable the server checksum verification. This is only recommended for development and testing.": "实验性：禁用服务器校验和验证。仅建议在开发和测试时使用。"

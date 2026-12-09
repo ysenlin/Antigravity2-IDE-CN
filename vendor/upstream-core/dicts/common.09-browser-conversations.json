@@ -122,6 +122,7 @@
     "No automations matching your search": "未找到匹配搜索的自动化",
     "No scheduled tasks configured.": "未配置计划任务。",
     "No automations configured.": "未配置自动化。",
+    "No automations yet": "暂无自动化",
     "No plugins configured.": "未配置插件。",
     "Search tasks...": "搜索任务...",
     "Search automations...": "搜索自动化…",

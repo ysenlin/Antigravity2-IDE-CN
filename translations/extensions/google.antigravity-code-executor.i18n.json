@@ -10,7 +10,8 @@
     "contents": {
         "bundle": {
             "Execute Code (Antigravity)": "执行代码 (Antigravity)",
-            "Antigravity Code Executor": "Antigravity 代码执行器"
+            "Antigravity Code Executor": "Antigravity 代码执行器",
+            "Execute generated code from cascade.": "执行来自会话智能体生成的代码。"
         }
     }
 }

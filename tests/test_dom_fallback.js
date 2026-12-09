@@ -134,7 +134,7 @@ test('managed_runtime accepts valid fallback_dom profile and rejects forged fall
     const genDir = path.join(root, 'generations');
     fs.mkdirSync(genDir, { recursive: true, mode: 0o700 });
 
-    const binding = { platform: 'darwin', arch: 'arm64', ideVersion: '2.9.0', commit: '021820754b38bd33967f549fa46e3962c493e320', installDir: '/Applications/Antigravity IDE.app/Contents/Resources/app' };
+    const binding = { platform: 'darwin', arch: 'arm64', ideVersion: '2.10.0', commit: 'e712547946e22d9e25f4b8d2c262da5f6862ac8b', installDir: '/Applications/Antigravity IDE.app/Contents/Resources/app' };
     const rawBin = Buffer.from('fake-agy-binary');
     const rawJS = Buffer.from('globalThis.__test = 1;\n');
     const compiled = compileDomFallbackSource(rawJS, sha256(rawJS));

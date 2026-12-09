@@ -118,13 +118,13 @@ function syncUpstreamCore({ from = DEFAULT_UPSTREAM, targetRoot = TARGET_ROOT, c
         const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
         const drifted = [];
         for (const rel of files) {
-            const upstreamBytes = fs.readFileSync(path.join(from, rel));
+            const upstreamBytes = Buffer.from(fs.readFileSync(path.join(from, rel), 'utf8').replace(/\r\n/g, '\n'), 'utf8');
             const targetPath = path.join(targetRoot, rel);
             if (!fs.existsSync(targetPath)) {
                 drifted.push(`missing:${rel}`);
                 continue;
             }
-            const localBytes = fs.readFileSync(targetPath);
+            const localBytes = Buffer.from(fs.readFileSync(targetPath, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
             if (!upstreamBytes.equals(localBytes)) drifted.push(`changed:${rel}`);
         }
         const expectedSet = new Set(files);
@@ -144,7 +144,7 @@ function syncUpstreamCore({ from = DEFAULT_UPSTREAM, targetRoot = TARGET_ROOT, c
         const expectedPrompts = extractUpstreamTitlePrompts(from);
         const localPromptsPath = path.join(targetRoot, 'title-prompts.json');
         if (!fs.existsSync(localPromptsPath)) drifted.push('missing:title-prompts.json');
-        else if (!expectedPrompts.equals(fs.readFileSync(localPromptsPath))) drifted.push('changed:title-prompts.json');
+        else if (!expectedPrompts.equals(Buffer.from(fs.readFileSync(localPromptsPath, 'utf8').replace(/\r\n/g, '\n'), 'utf8'))) drifted.push('changed:title-prompts.json');
         return { upstreamCommit, manifestCommit: manifest.upstreamCommit, drifted, filesCount: files.length + 1 };
     }
 
@@ -157,7 +157,7 @@ function syncUpstreamCore({ from = DEFAULT_UPSTREAM, targetRoot = TARGET_ROOT, c
     for (const rel of files) {
         const src = path.join(from, rel);
         const dst = path.join(targetRoot, rel);
-        const bytes = fs.readFileSync(src);
+        const bytes = Buffer.from(fs.readFileSync(src, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
         fs.mkdirSync(path.dirname(dst), { recursive: true });
         fs.writeFileSync(dst, bytes);
         manifestEntries[rel] = { bytes: bytes.length, sha256: sha256(bytes) };

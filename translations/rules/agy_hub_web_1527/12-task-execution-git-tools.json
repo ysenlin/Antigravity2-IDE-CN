@@ -1,0 +1,354 @@
+[
+  [
+    "n,p)=>({payload:n,error:(d&&d.serializeError||Rqa)(k||\"Rejected\"),meta:{...(p||{}),arg:m,\nrequestId:l,rejectedWithValue",
+    "n,p)=>({payload:n,error:(d&&d.serializeError||Rqa)(k||\"已拒绝\"),meta:{...(p||{}),arg:m,\nrequestId:l,rejectedWithValue"
+  ],
+  [
+    "\"Agent finished\"",
+    "\"智能体已完成\""
+  ],
+  [
+    "\"var(--success)\";default:return\"#f9ab00\"}}var MAb={pending:\"Pending\",in_review:\"In review\",approved:\"Approved\",merged:\"Merged\"",
+    "\"var(--success)\";default:return\"#f9ab00\"}}var MAb={pending:\"等待中\",in_review:\"In review\",approved:\"Approved\",merged:\"Merged\""
+  ],
+  [
+    "State)(()=>({label:p?\"\":\"Thinking\",key:p?\"\":\"phase:thinkin",
+    "State)(()=>({label:p?\"\":\"思考中\",key:p?\"\":\"phase:thinkin"
+  ],
+  [
+    "rn null;c=n?\"Copied\":\"Copy error messages\";return F.cr",
+    "rn null;c=n?\"已复制\":\"复制错误消息\";return F.cr"
+  ],
+  [
+    "useCallback)(async(h,k)=>{var l=e,m=e;try{if(!h.agent)return\"Agent data is not available\";try{let n=jd(L.AgentScriptItemSchema,h.agent);n.disabled",
+    "useCallback)(async(h,k)=>{var l=e,m=e;try{if(!h.agent)return\"智能体数据不可用\";try{let n=jd(L.AgentScriptItemSchema,h.agent);n.disabled"
+  ],
+  [
+    "y===q.current&&(console.error(\"Failed to fetch available MCP servers:\",z),g([]))",
+    "y===q.current&&(console.error(\"获取可用的 MCP 服务器失败：\",z),g([]))"
+  ],
+  [
+    "\"div\",{className:\"mb-2\"},F.createElement(fW,{title:\"MCP Install Error:\",message:I,onDismiss:()=>{H(null)}})),F.createElement(",
+    "\"div\",\n{className:\"mb-2\"},F.createElement(fW,{title:\"MCP 安装错误：\",message:I,onDismiss:()=>{H(null)}})),F.createElement("
+  ],
+  [
+    "createElement(BH,{size:\"md\",variant:\"secondary\",onClick:f},\"Skip\"),F.createElement(BH,{size:\"md\",variant:\"primary\",onClick",
+    "createElement(BH,{size:\"md\",variant:\"secondary\",onClick:f},\"跳过\"),F.createElement(BH,{size:\"md\",variant:\"primary\",onClick"
+  ],
+  [
+    ":\"preview\",\"data-testid\":\"code-block-preview-button\"},\"Preview\"),F.createElement(NM.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"Raw\")),r&&d&&F.createElement(F.Fragment,null,F.createElement",
+    ":\"preview\",\"data-testid\":\"code-block-preview-button\"},\"预览\"),F.createElement(NM.Item,{value:\"raw\",\"data-testid\":\"code-block-raw-button\"},\"源码\")),r&&d&&F.createElement(F.Fragment,null,F.createElement"
+  ],
+  [
+    "\"h-3.5 w-3.5\"})),F.createElement(zH,{id:l,place:\"top\"},\"Insert in Terminal\")),c&&F.createElement(F.Fragment,null,F.createElement(",
+    "\"h-3.5 w-3.5\"})),F.createElement(zH,{id:l,place:\"top\"},\"在终端中插入\")),c&&F.createElement(F.Fragment,null,F.createElement("
+  ],
+  [
+    "\"h-3.5 w-3.5\"})),F.createElement(zH,{id:m,place:\"top\"},\n\"At Mention Code Block\")),F.createElement(\"button\",{onClick:p,className:\"appearance-none bg-transparent border-0 p-0 cursor-pointer text-secondary-foreground hover:text-foreground transition-colors\"",
+    "\"h-3.5 w-3.5\"})),F.createElement(zH,{id:m,place:\"top\"},\n\"@ 提及代码块\")),F.createElement(\"button\",{onClick:p,className:\"appearance-none bg-transparent border-0 p-0 cursor-pointer text-secondary-foreground hover:text-foreground transition-colors\""
+  ],
+  [
+    "\"h-3.5 w-3.5\"})),F.createElement(zH,{id:n,place:\"top\"},h?\"Copied\":\"Copy code\")))};function CRb(a){try{var b=zg(a).path}catch{a=a.replace",
+    "\"h-3.5 w-3.5\"})),F.createElement(zH,{id:n,place:\"top\"},h?\"已复制\":\"复制代码\")))};function CRb(a){try{var b=zg(a).path}catch{a=a.replace"
+  ],
+  [
+    "\"mt-0.5 px-2 h-8 text-muted-foreground select-none flex items-center\"},\"Waiting for user input\",F.createElement(Eld,\nnull))))};",
+    "\"mt-0.5 px-2 h-8 text-muted-foreground select-none flex items-center\"},\"正在等待用户输入\",F.createElement(Eld,\nnull))))};"
+  ],
+  [
+    "\"Error while editing\",F.createElement(tK,{fileUri:a})):\"Error editing file\";case \"viewFile\":return(a=a.step.value.absolutePathUri",
+    "\"编辑时出错\",F.createElement(tK,{fileUri:a})):\"编辑文件时出错\";case \"viewFile\":return(a=a.step.value.absolutePathUri"
+  ],
+  [
+    "\"Error while viewing\",F.createElement(tK,{fileUri:a})):\"Error viewing file\";case \"editNotebook\":return(a=\na.step.value.args?.absolutePathUri",
+    "\"查看时出错\",F.createElement(tK,{fileUri:a})):\"查看文件时出错\";case \"editNotebook\":return(a=\na.step.value.args?.absolutePathUri"
+  ],
+  [
+    "\"grepSearch\":return\"Error while searching\";case \"find\":return\"Error while searching filesystem\";case \"runCommand\":return\"Error while running command\";case \"mquery\":return\"Error while semantic searching\";",
+    "\"grepSearch\":return\"搜索时出错\";case \"find\":return\"搜索文件系统时出错\";case \"runCommand\":return\"运行命令时出错\";case \"mquery\":return\"语义搜索时出错\";"
+  ],
+  [
+    "\"flex-row flex-wrap items-center gap-1\"},\nA,B.map(y)):A?A+(z||\"The agent has encountered an internal error.\"):z,[B,z,A,y]),E=x&&f===L.CortexStepType.ERROR_MESSAGE",
+    "\"flex-row flex-wrap items-center gap-1\"},\nA,B.map(y)):A?A+(z||\"智能体遇到内部错误。\"):z,[B,z,A,y]),E=x&&f===L.CortexStepType.ERROR_MESSAGE"
+  ],
+  [
+    "localeCompare(q.uri)}),[m,l]);g=g?\"Auto-proceeded with\":\n\"Proceeded with\";return F.createElement(\"div\",{className:\"agy-user-bubble-frame relative p-px rounded-xl bg-card-border\"",
+    "localeCompare(q.uri)}),[m,l]);g=g?\"Auto-proceeded with\":\n\"已继续执行\";return F.createElement(\"div\",{className:\"agy-user-bubble-frame relative p-px rounded-xl bg-card-border\""
+  ],
+  [
+    "\"Undo restores your entire workspace to its state at this point.\",w=t?\"The files below were changed by the agent and will be reverted, but other files may also be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\":\"The agent made no code changes, but other files may still be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.\"):g=t?\"Confirming this undo action will make the following changes:\"",
+    "\"Undo restores your entire workspace to its state at this point.\",w=t?\"以下文件已被智能体修改，将被还原；但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件也可能受到影响。\":\"智能体未修改代码，但如果您的工作区在此期间因其他原因（例如同步）发生变化，其他文件仍可能受到影响。\"):g=t?\"Confirming this undo action will make the following changes:\""
+  ],
+  [
+    "\"Bookmarking\":b?\"Canceled bookmark of\":\"Bookmarked\":d?\"Editing\":b?\"Canceled edit to\":\"Edited\";case \"createFile\":return c?d?\"Bookmarking\":b",
+    "\"Bookmarking\":b?\"Canceled bookmark of\":\"Bookmarked\":d?\"Editing\":b?\"已取消编辑\":\"Edited\";case \"createFile\":return c?d?\"Bookmarking\":b"
+  ],
+  [
+    "\"Editing\":b?\"Canceled edit to\":\"Edited\":d?\"Creating\":b?\"Canceled creation of\":\"Created\";case \"deleteFile\":return c?d?\"Removing bookmark\"",
+    "\"Editing\":b?\"Canceled edit to\":\"Edited\":d?\"Creating\":b?\"已取消创建\":\"Created\";case \"deleteFile\":return c?d?\"Removing bookmark\""
+  ],
+  [
+    "\"Canceled removal of bookmark\":\n\"Removed bookmark\":d?\"Deleting\":b?\"Canceled deletion of\":\"Deleted\";default:return\"\"}};var ZCd=()=>{var a=nN(),",
+    "\"Canceled removal of bookmark\":\n\"Removed bookmark\":d?\"Deleting\":b?\"已取消删除\":\"Deleted\";default:return\"\"}};var ZCd=()=>{var a=nN(),"
+  ],
+  [
+    "\"text-muted-foreground shrink-0\"},F.createElement(kI,{text:d||(VN(a)?\"Searching\":\"Searched\")})),F.createElement(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap text-muted-foreground\"",
+    "\"text-muted-foreground shrink-0\"},F.createElement(kI,{text:d||(VN(a)?\"正在搜索\":\"已搜索\")})),F.createElement(\"span\",{className:\"overflow-hidden text-ellipsis whitespace-nowrap text-muted-foreground\""
+  ],
+  [
+    "BH,{variant:\"ghost\",size:\"xs\",type:\"button\",onClick:d},\"Decline\"),F.createElement(BH,\n{variant:\"primary\",type:\"submit\",",
+    "BH,{variant:\"ghost\",size:\"xs\",type:\"button\",onClick:d},\"拒绝\"),F.createElement(BH,{variant:\"primary\",type:\"submit\","
+  ],
+  [
+    "\"text-secondary-foreground\"},\"Full output written to\"),F.createElement(tK,{fileUri:h}",
+    "\"text-secondary-foreground\"},\"完整输出已写入\"),F.createElement(tK,{fileUri:h}"
+  ],
+  [
+    "\"span\",{className:\"overflow-hidden text-ellipsis\"},a||\"Agent encountered an internal error.\"))})));return c.length===0?null:F.createElement(\"div\"",
+    "\"span\",{className:\"overflow-hidden text-ellipsis\"},a||\"智能体遇到内部错误。\"))})));\nreturn c.length===0?null:F.createElement(\"div\""
+  ],
+  [
+    "\"Cannot start best-of-N mode while the agent is running\";case \"SUBAGENTS_RUNNING\":return\"Cannot start best-of-N mode: some subagents are still running.\";case \"BACKGROUND_TASKS_RUNNING\":return\"Cannot start best-of-N mode: background tasks are still running.\"}}var afd=()=>{var a=wO(),b=xI(a);a=CO(a);b=zm(b,Jea,a",
+    "\"Cannot start best-of-N mode while the agent is running\";case \"SUBAGENTS_RUNNING\":return\"仍有部分子智能体在运行，无法启动 N 选优模式。\";case \"BACKGROUND_TASKS_RUNNING\":return\"仍有后台任务在运行，无法启动 N 选优模式。\"}}var afd=()=>{var a=wO(),b=xI(a);a=CO(a);b=zm(b,Jea,a"
+  ],
+  [
+    "createElement(\"span\",{className:\"flex items-center\",\"aria-label\":\"This command ran in the sandbox.\"},F.createElement(Gy,{name:\"shield\",size:16,className:",
+    "createElement(\"span\",{className:\"flex items-center\",\"aria-label\":\"此命令在沙箱中运行。\"},F.createElement(Gy,{name:\"shield\",size:16,className:"
+  ],
+  [
+    "\"inline-flex items-center gap-1\"},b,a):a;if(c)switch(c){case \"goal_stop\":return\"Goal Verification\";case \"idle_no_message\":return\"Idle Guard Warning\";case \"fork_notice\":return\"Fork Environment Notice\";default",
+    "\"inline-flex items-center gap-1\"},b,a):a;if(c)switch(c){case \"goal_stop\":return\"目标验证\";case \"idle_no_message\":return\"空闲保护警告\";case \"fork_notice\":return\"Fork Environment Notice\";default"
+  ],
+  [
+    "fileUri:h,isDirectory:!0},k);k=F.createElement(P2,{prefix:\"Analyzed\",content:k});m=n>0?F.createElement(\"div\",{className:\"w-full flex flex-col gap-1\"",
+    "fileUri:h,isDirectory:!0},k);k=F.createElement(P2,{prefix:\"已分析\",content:k});m=n>0?F.createElement(\"div\",{className:\"w-full flex flex-col gap-1\""
+  ],
+  [
+    "createElement(Gy,{name:\"add\",className:\"shrink-0 h-4 w-4\"}),\"Show \",n-p,\" more\"):null):null;return F.createElement(O2,\n{loading:r,title",
+    "createElement(Gy,{name:\"add\",className:\"shrink-0 h-4 w-4\"}),\"再显示 \",n-p,\" 项\"):null):null;return F.createElement(O2,{loading:r,title"
+  ],
+  [
+    "createElement(eDd,{status:b,error:c,query:k,prefixOverride:VN(b)?\"Semantic searching\":\"Semantic searched\",numResults:a.numItemsScored})}},codeAction:{isRendered",
+    "createElement(eDd,{status:b,error:c,query:k,prefixOverride:VN(b)?\"语义搜索中\":\"已完成语义搜索\",numResults:a.numItemsScored})}},codeAction:{isRendered"
+  ],
+  [
+    "\"Unknown file edit\"",
+    "\"未知文件编辑\""
+  ],
+  [
+    "ary)||\n(a=k?\"Analyzing Task Log\":\"Analyzed Task Log\"),a=F.createElement(P2,{content:a})):a=F.createElement(P2,{prefix:k?\"Analyzing\":\"Analyzed\",content:F.c",
+    "ary)||\n(a=k?\"正在分析任务日志\":\"已分析任务日志\"),a=F.createElement(P2,{content:a})):a=F.createElement(P2,{prefix:k?\"正在分析\":\"已分析\",content:F.c"
+  ],
+  [
+    "\"truncate font-mono text-compact mt-px ml-px text-muted-foreground\"},\nc.commandLine||\"terminal\");k=c.commandLine?k?`${k} \\u2014 ",
+    "\"truncate font-mono text-compact mt-px ml-px text-muted-foreground\"},\nc.commandLine||\"终端\");k=c.commandLine?k?`${k} \\u2014 "
+  ],
+  [
+    "===L.CortexStepStatus.RUNNING?a.waitDurationSeconds>0?`Waiting for command completion (up to ${a.waitDurationSeconds} seconds)`:\"Checking command status\":\"Checked command status\")),loading:VN(b),cta:null,supplementaryView:null})},sendCommandInput",
+    "===L.CortexStepStatus.RUNNING?a.waitDurationSeconds>0?`正在等待命令完成（最长 ${a.waitDurationSeconds} 秒）`:\"正在检查命令状态\":\"已检查命令状态\")),loading:VN(b),cta:null,supplementaryView:null})},sendCommandInput"
+  ],
+  [
+    ".createElement(\"span\",null,\"Error Details:\"),F.createElement(\"div\",{className",
+    ".createElement(\"span\",null,\"错误详情：\"),F.createElement(\"div\",{className"
+  ],
+  [
+    "createElement(\"span\",{className:\"text-secondary-foreground\"},\"Found references to\"),F.createElement(tK,{className:\"text-secondary-foreground\"",
+    "createElement(\"span\",{className:\"text-secondary-foreground\"},\"已找到以下位置的引用\"),F.createElement(tK,{className:\"text-secondary-foreground\""
+  ],
+  [
+    "absolutePathUri;var g=!!c;b=F.createElement(P2,{prefix:VN(a)?\"Editing\":g?\"Failed to edit\":\"Edited\",content:b?F.createElement(tK,\n{fileUri:b}):\"Unknown Notebook\"});var h=d&&g?F.createElement(\"p\",{className:\"text-vscode-errorForeground\"",
+    "absolutePathUri;var g=!!c;b=F.createElement(P2,{prefix:VN(a)?\n\"正在编辑\":g?\"编辑失败\":\"已编辑\",content:b?F.createElement(tK,{fileUri:b}):\"未知笔记本\"});var h=d&&g?F.createElement(\"p\",{className:\"text-vscode-errorForeground\""
+  ],
+  [
+    "createElement(P2,{prefix:a===L.CortexStepStatus.ERROR?\n\"Failed to read\":b?\"Reading\":\"Read\",content:g?F.createElement(tK,{fileUri:g}):\"Notebook\"});var h=c?F.createElement(\"p\",{className:\"text-vscode-errorForeground\"",
+    "createElement(P2,{prefix:a===L.CortexStepStatus.ERROR?\"读取失败\":b?\"正在读取\":\"已读取\",content:g?F.createElement(tK,{fileUri:g}):\"笔记本\"});var h=c?F.createElement(\"p\",{className:\"text-vscode-errorForeground\""
+  ],
+  [
+    "context_summary:\"Compacting\"",
+    "context_summary:\"正在压缩\""
+  ],
+  [
+    "(c?\"Compacting\":b??\"Working\")))",
+    "(c?\"正在压缩\":b??\"正在工作\")))"
+  ],
+  [
+    "m?\"Waiting for your approval\"",
+    "m?\"等待您批准\""
+  ],
+  [
+    ":f??\"Working\":b;",
+    ":f??\"正在工作\":b;"
+  ],
+  [
+    "null,grepSearch:a=>a.query?`Searched for \"${a.query}\"`:\"Searched files\",find:a=>a.pattern?`Searched for files: ${a.pattern}`:\"Searched for files\",codeSearch:a=>a.query?`Code search: \"${a.query}\"`:\"Code search\"",
+    "null,grepSearch:a=>a.query?`Searched for \"${a.query}\"`:\"已搜索文件\",find:a=>a.pattern?`Searched for files: ${a.pattern}`:\"已搜索文件\",codeSearch:a=>a.query?`Code search: \"${a.query}\"`:\"Code search\""
+  ],
+  [
+    "\"Browser task\",\nopenBrowserUrl:a=>a.url?`Opened browser: ${a.url}`:\"Opened browser\",readUrlContent:a=>a.url?`Read URL: ${a.url}`:\"Read URL\"",
+    "\"Browser task\",\nopenBrowserUrl:a=>a.url?`Opened browser: ${a.url}`:\"已打开浏览器\",readUrlContent:a=>a.url?`Read URL: ${a.url}`:\"Read URL\""
+  ],
+  [
+    "return F.createElement(\"span\",null,a.config?.description||\"Command execution\");a=a.config?.args?.[0];if(!a)return F.createElement(\"span\"",
+    "return F.createElement(\"span\",null,a.config?.description||\"命令执行\");a=a.config?.args?.[0];if(!a)return F.createElement(\"span\""
+  ],
+  [
+    "createElement(\"span\",{role:\"status\",className:\"sr-only\"},a?\"Artifact updated by agent\":\"\"),F.createElement(\"div\",{\"aria-hidden\":!a,\"data-testid\"",
+    "createElement(\"span\",{role:\"status\",className:\"sr-only\"},a?\"智能体已更新制品\":\"\"),F.createElement(\"div\",{\"aria-hidden\":!a,\"data-testid\""
+  ],
+  [
+    "variant:\"ghost\",size:\"icon-sm\",tabIndex:a?0:-1,\"aria-label\":\"Dismiss artifact update notice\",onClick:b},F.createElement(Gy,{name:\"close\",size:14})",
+    "variant:\"ghost\",size:\"icon-sm\",tabIndex:a?0:-1,\"aria-label\":\"关闭制品更新通知\",onClick:b},F.createElement(Gy,{name:\"close\",size:14})"
+  ],
+  [
+    ",[a,k]),K=(0,F.useCallback)(()=>a?Ng.basename(zg(a))||\"Artifact\":\"Artifact\",[a]),{exportSuccess:M,handleExport:N}=Lid({dialogService:h,getSourceUri:J,getDefaultPath:K,dialogTitle:\"Export Artifact\"});h=(0,F.useCallback)(async()=>{var ea=e,ca=e;try{if(",
+    ",[a,k]),K=(0,F.useCallback)(()=>a?Ng.basename(zg(a))||\"交付件\":\"交付件\",[a]),{exportSuccess:M,handleExport:N}=Lid({dialogService:h,getSourceUri:J,getDefaultPath:K,dialogTitle:\"导出交付件\"});h=(0,F.useCallback)(async()=>{var ea=e,ca=e;try{if("
+  ],
+  [
+    "className:\"flex items-center gap-1 whitespace-nowrap\"},\n\"Proceed\",d.length>0&&F.createElement(F.Fragment,null,\" \",\"\\u2022 \"",
+    "className:\"flex items-center gap-1 whitespace-nowrap\"},\n\"继续\",d.length>0&&F.createElement(F.Fragment,null,\" \",\"\\u2022 \""
+  ],
+  [
+    "getTime():0))},[f]);return c?F.createElement(w4,{title:\"Artifacts\",count:h?.length??0,collapsible:a,showCountBadge:b},k=>",
+    "getTime():0))},[f]);return c?F.createElement(w4,{title:\"交付件\",count:h?.length??0,collapsible:a,showCountBadge:b},k=>"
+  ],
+  [
+    "useId)(),t=(0,F.useId)(),w=n?\"Copied!\":\"Copy command\",u=f?\"Collapse command\":\"Show full command\",x=f||l;return F.createElement(\"div\",{className:\"flex shrink-0 items-start gap-1 border-b border-border py-2 pl-3 pr-2\"",
+    "useId)(),t=(0,F.useId)(),w=n?\"Copied!\":\"Copy command\",u=f?\"折叠命令\":\"展开完整命令\",x=f||l;return F.createElement(\"div\",{className:\"flex shrink-0 items-start gap-1 border-b border-border py-2 pl-3 pr-2\""
+  ],
+  [
+    "=oN(a.steps.at(-1)?.metadata);a=(f=f&&!b)?\"Waiting for your approval\":a.isSubagent?a.focus||\"Working\":Eod({steps:a.steps,isRunning:!0,artifactsDir:c,focus:a.focus});return F.createElement",
+    "=oN(a.steps.at(-1)?.metadata);a=(f=f&&!b)?\"等待您批准\":a.isSubagent?a.focus||\"正在工作\":Eod({steps:a.steps,isRunning:!0,artifactsDir:c,focus:a.focus});return F.createElement"
+  ],
+  [
+    ",\nB=y&&!A?mrd(y):\"\",C=n&&z===void 0&&!c&&(b||!!g),D=g||\"Working\";(0,F.useEffect)(()=>{t.current!==r&&(t.current=r,w.current",
+    ",\nB=y&&!A?mrd(y):\"\",C=n&&z===void 0&&!c&&(b||!!g),D=g||\"正在工作\";(0,F.useEffect)(()=>{t.current!==r&&(t.current=r,w.current"
+  ],
+  [
+    "E?iq(q===L.ExecutorTerminationReason.USER_CANCELED?\"User cancelled agent execution.\":\"Agent execution failed.\"):!I&&a.slice",
+    "E?iq(q===L.ExecutorTerminationReason.USER_CANCELED?\"用户已取消智能体执行。\":\"智能体执行失败。\"):!I&&a.slice"
+  ],
+  [
+    "proceedPlanArtifact\",label:\"Proceed with Plan\",keybindings:{binding:{mod:!0,ke",
+    "proceedPlanArtifact\",label:\"按方案继续\",keybindings:{binding:{mod:!0,ke"
+  ],
+  [
+    "originalArgs?.fetchVersion===b.fetchVersion)return{error:\"Diff contents are no longer available.\"}}return a.isError?{error:\"Failed to load diff contents.\"}:{}}\nfunction Hzd(a,b=a){var {getTrajectoryFileDiffs:",
+    "originalArgs?.fetchVersion===b.fetchVersion)return{error:\"差异内容已不可用。\"}}return a.isError?{error:\"加载差异内容失败。\"}:{}}\nfunction Hzd(a,b=a){var {getTrajectoryFileDiffs:"
+  ],
+  [
+    "createElement(\"span\",{className:\"font-medium text-foreground\"},\"Failed to load some diffs\"),F.createElement(\"div\",{className:\"flex flex-col gap-1\"",
+    "createElement(\"span\",{className:\"font-medium text-foreground\"},\"部分差异加载失败\"),F.createElement(\"div\",{className:\"flex flex-col gap-1\""
+  ],
+  [
+    "f.button},c?\"Resuming environment\\u2026\":\"Resume environment\"))};var xAd=",
+    "f.button},c?\"正在恢复环境…\":\"恢复环境\"))};var xAd="
+  ],
+  [
+    "\"relative w-full h-full\"},F.createElement(wAd,{description:\"Resume it to load this file.\",resuming:g,onResume:f})):F.createElement(\"div\",{className",
+    "\"relative w-full h-full\"},F.createElement(wAd,{description:\"恢复环境以加载此文件。\",resuming:g,onResume:f})):F.createElement(\"div\",{className"
+  ],
+  [
+    "\"font-medium text-foreground\"},\"Failed to fetch diffs\"),F.createElement(\"span\",{className",
+    "\"font-medium text-foreground\"},\"获取差异失败\"),F.createElement(\"span\",{className"
+  ],
+  [
+    "createElement(\"span\",{className:\"opacity-70 animate-pulse\"},\"Thinking...\"),g.error&&F.createElement(\"span\",{className:\"text-red-500\"",
+    "createElement(\"span\",{className:\"opacity-70 animate-pulse\"},\"正在思考...\"),g.error&&F.createElement(\"span\",{className:\"text-red-500\""
+  ],
+  [
+    "{size:\"md\",variant:\"secondary\",onClick:c,disabled:f},\"Proceed Anyway\"),F.createElement(BH,{size:\"md\",variant:\"primary\",onClick",
+    "{size:\"md\",variant:\"secondary\",onClick:c,disabled:f},\"仍然继续\"),F.createElement(BH,{size:\"md\",variant:\"primary\",onClick"
+  ],
+  [
+    "enseType;b=()=>\n({label:\"Copy debug info\",onClick:()=>{lH(`Trajec",
+    "enseType;b=()=>\n({label:\"复制调试信息\",onClick:()=>{lH(`Trajec"
+  ],
+  [
+    "createElement(F.Fragment,null,\"You can prompt the model to try again or start a new conversation if the error persists.\",h&&F.createElement(\"span\",null,\" \",\"See our\",\" \",F.createElement(\"a\",{href:h,target",
+    "createElement(F.Fragment,null,\"您可以让模型重试；如果错误持续出现，请新建会话。\",h&&F.createElement(\"span\",null,\" \",\"更多帮助请参阅\",\"\",F.createElement(\"a\",{href:h,target"
+  ],
+  [
+    "offset-2\"},\n\"troubleshooting guide\"),\" \",\"for more help.\")),{id:c,icon:d,title:\"Agent terminated due to error\",message:m,primaryAction:A(\"Retry\"),secondaryA",
+    "offset-2\"},\n\"故障排查指南\"),\"\",\"。\")),{id:c,icon:d,title:\"Agent terminated due to error\",message:m,primaryAction:A(\"重试\"),secondaryA"
+  ],
+  [
+    "\"Sends after agent finishes working\"",
+    "\"在智能体完成工作后发送\""
+  ],
+  [
+    "()=>{r(!q)},\"aria-label\":q?\"Collapse queued messages\":\"Expand queued messages\",\"aria-expanded\":q,\"data-testid\"",
+    "()=>{r(!q)},\"aria-label\":q?\"收起排队消息\":\"展开排队消息\",\"aria-expanded\":q,\"data-testid\""
+  ],
+  [
+    "F.createElement(kNd,{title:\"Error fetching MCP prompt\",errorMessage:Jb,onDismiss:()=>fb",
+    "F.createElement(kNd,{title:\"获取 MCP 提示词失败\",errorMessage:Jb,onDismiss:()=>fb"
+  ],
+  [
+    "iconName:\"bug_report\",tooltip:\"Trajectory Debug View\",onClick:q});r&&t.push({iconName:\"settings\",tooltip:\"Settings\",onClick:()=>{r()}});return t},[",
+    "iconName:\"bug_report\",tooltip:\"轨迹调试视图\",onClick:q});r&&t.push({iconName:\"settings\",tooltip:\"设置\",onClick:()=>{r()}});return t},["
+  ],
+  [
+    "\"Resume it to open a new terminal. Anything that was running in this one has stopped.\"",
+    "\"恢复环境以打开新终端。当前终端中正在运行的所有任务均已停止。\""
+  ],
+  [
+    "\"Connecting to terminal...\"",
+    "\"正在连接到终端...\""
+  ],
+  [
+    "essibilityLabel(){return\"Subagent Conversation\"},getTabTitle:a=>a.type=",
+    "essibilityLabel(){return\"子智能体会话\"},getTabTitle:a=>a.type="
+  ],
+  [
+    "\"flex h-full w-full items-center justify-center p-4\"},\"Loading trajectory...\");var r=k?eda(k):void 0;if(p||!k||!r)return F.createElement",
+    "\"flex h-full w-full items-center justify-center p-4\"},\"正在加载轨迹...\");var r=k?eda(k):void 0;if(p||!k||!r)return F.createElement"
+  ],
+  [
+    "ref:Ga},element(\"div\",{className:\"pdf-viewer-loading\"},\"Initializing...\")))}function MHe({config:a,viewerConfig:b,...c}){return",
+    "ref:Ga},element(\"div\",{className:\"pdf-viewer-loading\"},\"正在初始化...\")))}function MHe({config:a,viewerConfig:b,...c}){return"
+  ],
+  [
+    "stagedChanges,...(z?m.workingDirectoryChanges:[])],E=n(\"Generating commit message...\",\n\"generate-commit-message\");try{B=t(await r(q({files:D",
+    "stagedChanges,...(z?m.workingDirectoryChanges:[])],E=n(\"正在生成提交信息…\",\"generate-commit-message\");try{B=t(await r(q({files:D"
+  ],
+  [
+    "or({message:br(I),title:\"Failed to Generate Commit Message\"});return}E.reportFinish",
+    "or({message:br(I),title:\"生成提交信息失败\"});return}E.reportFinish"
+  ],
+  [
+    "C.reportFinished({title:\"Commit succeeded\",message:h})}catch(D){t(",
+    "C.reportFinished({title:\"提交成功\",message:h})}catch(D){t("
+  ],
+  [
+    "l,state:m,startProgress:n})=>{var p=e,q=e;try{let r=n(\"Amending...\");\ntry{if(!((m?.stagedChanges?.length??0)>0)&&(m.workingDirectoryChanges",
+    "l,\nstate:m,startProgress:n})=>{var p=e,q=e;try{let r=n(\"正在追加提交…\");try{if(!((m?.stagedChanges?.length??0)>0)&&(m.workingDirectoryChanges"
+  ],
+  [
+    "currentRef))}catch(t){q(),r.reportError({message:br(t),\ntitle:\"Failed to Amend\"})}}finally{p()}}},{key:\"git-push\",label:\"Push\",tooltip",
+    "currentRef))}catch(t){q(),\nr.reportError({message:br(t),title:\"追加提交失败\"})}}finally{p()}}},{key:\"git-push\",label:\"Push\",tooltip"
+  ],
+  [
+    "l,state:m,startProgress:n})=>{var p=e,q=e;try{let x=n(\"Pushing...\");try{if(!h.gitPush)throw Error(\"gitPush is not supported by this agent service\"",
+    "l,state:m,startProgress:n})=>{var p=e,q=e;try{let x=n(\"正在推送…\");try{if(!h.gitPush)throw Error(\"gitPush is not supported by this agent service\""
+  ],
+  [
+    "pushMode})})}catch(y){q(),x.reportError({message:br(y),title:\"Failed to Push\",telemetry:hVc(y)})}}finally{p()}}}]},getFileActions(a",
+    "pushMode})})}catch(y){q(),x.reportError({message:br(y),title:\"推送失败\",telemetry:hVc(y)})}}finally{p()}}}]},getFileActions(a"
+  ],
+  [
+    "\"staged\"?[{key:\"unstage\",label:\"-\",icon:\"remove\",tooltip:\"Unstage change\",run:async()=>{var h=e,k=e;try{d.gitUnstage&&\nk(await h",
+    "\"staged\"?[{key:\"unstage\",label:\"-\",icon:\"remove\",tooltip:\"取消暂存更改\",run:async()=>{var h=e,k=e;try{d.gitUnstage&&k(await h"
+  ],
+  [
+    "\"workingDirectory\"?[{key:\"stage\",label:\"+\",icon:\"add\",tooltip:\"Stage change\",run:async()=>{var h=e,k=e;try{d.gitStage&&k(await h(d",
+    "\"workingDirectory\"?[{key:\"stage\",label:\"+\",icon:\"add\",tooltip:\"暂存更改\",run:async()=>{var h=e,k=e;try{d.gitStage&&k(await h(d"
+  ],
+  [
+    "}},{key:\"discard\",label:\"Discard\",icon:\"undo\",tooltip:\"Discard unstaged changes\",run:async()=>{var h=e,k=e;try{d.gitDiscard&&k(await h",
+    "}},{key:\"discard\",\nlabel:\"Discard\",icon:\"undo\",tooltip:\"放弃未暂存更改\",run:async()=>{var h=e,k=e;try{d.gitDiscard&&k(await h"
+  ],
+  [
+    "aged\",label:\"Uncommitted\",subtitle:\"Staged index changes and working tree changes\",groups:[{ty",
+    "aged\",label:\"未提交\",subtitle:\"暂存区索引更改与工作区更改\",groups:[{ty"
+  ]
+]

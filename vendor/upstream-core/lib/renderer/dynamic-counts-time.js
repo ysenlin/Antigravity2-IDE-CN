@@ -477,6 +477,10 @@
                 const duration = localized ? time : translateTimeSpan(time);
                 return duration === null ? valNorm : "已工作 " + duration + dots + suffix;
             });
+        } else if (/^Upload all local \((\d+)\)$/.test(valNorm)) {
+            return valNorm.replace(/^Upload all local \((\d+)\)$/, '上传全部本地项 ($1)');
+        } else if (/^Updated (?:(?:\d{1,2}月\d{1,2}日|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}|\d{1,2}\/\d{1,2}),\s+)?\d{1,2}:\d{2}(?:\s*[AP]M)?$/i.test(valNorm)) {
+            return valNorm.replace(/^Updated /i, '更新于 ');
         } else if (/^(?:Last|Past)\s+(\d+(?:\.\d+)?)\s+(days?|hours?|hrs?|weeks?|months?|minutes?|mins?)$/i.test(valNorm)) {
             return valNorm.replace(/^(Last|Past)\s+(\d+(?:\.\d+)?)\s+(days?|hours?|hrs?|weeks?|months?|minutes?|mins?)$/i, (match, prefix, num, unit) => {
                 const pTr = prefix.toLowerCase() === 'last' ? '最近 ' : '过去 ';

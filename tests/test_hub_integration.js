@@ -12,8 +12,8 @@ const { loadRuleSet } = require('../rules_loader');
 const { HUB_IDENTITY } = require('../patch_core');
 
 function watcherHarness(content) {
-    const end = content.indexOf('ts.getErrorWatcherScript=ws;');
-    const start = content.lastIndexOf('function ws(', end);
+    const end = content.indexOf('ph.getErrorWatcherScript=th;');
+    const start = content.lastIndexOf('function th(', end);
     assert.ok(start >= 0 && end > start, 'actual watcher function required');
     const render = vm.runInNewContext('(' + content.slice(start, end) + ')');
     const script = render('http://127.0.0.1:12345/settings-standalone?targetScreen=General', 'antigravity-iframe')
@@ -168,12 +168,14 @@ test('the production extension starts and recovers from the managed generation w
         const Type = vm.runInNewContext(`(class { ${methods.join('\n')} })`, {
             zhManagedRuntime: managed, process,
             f: { asyncContextStart: () => () => value => value },
-            ne: () => calls.push('security'), pe: () => calls.push('proxy'),
-            na: { existsSync: () => true }, ve: () => undefined, ye: () => 100,
+            of: () => calls.push('security'), qf: () => calls.push('proxy'),
+            na: { existsSync: () => true }, wf: () => undefined, zf: () => 100,
             l: { workspace: { workspaceFolders: [], getConfiguration: () => ({ get: () => [] }) } },
-            re: () => '/fixture', qe: () => ({}), We: () => false, $e: () => 'fixture failure', Ye: () => false,
+            sf: () => '/fixture', rf: () => ({}), Bf: () => '/fixture', fg: () => false, gg: () => 'fixture failure', jg: () => 'fixture failure', hg: () => false,
+            tf: () => '/fixture', uf: () => ({}), vf: () => false, xf: () => 'fixture failure', yf: () => false,
+            Ag: () => false, Bg: () => false, Cg: () => '',
             qa: { CdeAuthService: { getInstance: () => ({ isCdeEnvironment: () => false }) } },
-            cc: () => assert.fail('managed diagnostics must not execute a path for its version'),
+            dc: () => assert.fail('managed diagnostics must not execute a path for its version'),
             setTimeout: () => { calls.push('native timer'); return {}; },
         });
         return Object.assign(new Type(), {
@@ -226,7 +228,7 @@ test('the production extension starts and recovers from the managed generation w
     assert.equal(native.lastDownloadReason, 'staged_promoted');
 
     const micStart = source.indexOf('async spawnLocalMicServe()');
-    const micVersionGate = source.indexOf('if(!c||!Kb(c,this.minBinaryVersion))', micStart);
+    const micVersionGate = source.indexOf('if(!c||!Jb(c,this.minBinaryVersion))', micStart);
     assert.ok(micStart !== -1 && micVersionGate > micStart, 'real microphone version gate');
     const micSelection = source.slice(micStart, micVersionGate) + 'return { path: d, version: c };}finally{b()}}';
     function microphone(managed, lookup) {
@@ -255,12 +257,12 @@ test('missing or duplicated recovery seam stops patching before any write', t =>
     const installDir = path.resolve(sample), target = path.join(installDir, 'extensions/agy/vscode/extension.js');
     const raw = fs.readFileSync(target, 'utf8');
     const seam = [
-        'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var ua= // secret-detector:ignore',
-        'this.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=T(await V(this.promoteStagedBinaryOnSkipAcquire(ua)))?"staged_promoted":v;let Dd;this.lastCliVersion=(Dd=this.backgroundInstalledCliVersion)!=null?Dd:H;',
+        'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&& // secret-detector:ignore',
+        'this.lastBinaryPath){var Ma=this.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=R(await V(this.promoteStagedBinaryOnSkipAcquire(Ma)))?"staged_promoted":v;let Tc;this.lastCliVersion=(Tc=this.backgroundInstalledCliVersion)!=null?Tc:H;',
     ].join(raw.includes('\r\n') ? '\r\n' : '\n');
     assert.equal(raw.split(seam).length - 1, 1);
     const isolated = path.join(require('node:os').tmpdir(), 'ag-managed-seam-' + crypto.randomBytes(8).toString('hex'));
-    for (const replacement of [seam.replace('var ua=', 'var ua ='), '/*' + seam + '*/' + seam]) {
+    for (const replacement of [seam.replace('var Ma=', 'var Ma ='), '/*' + seam + '*/' + seam]) {
         let enteredWrite = false;
         const drift = raw.replace(seam, replacement);
         const result = applyPatch({ installDir, backupRoot: path.join(isolated, 'backups'),

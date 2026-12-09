@@ -23,6 +23,7 @@
             "Add New": "新增",
             "Add Cloudtop URL": "添加 Cloudtop URL",
             "Antigravity Remote - SSH": "Antigravity 远程 - SSH",
+            "Connect to remote machines over SSH using Antigravity": "使用 Antigravity 通过 SSH 连接到远程计算机",
             "SSH (Antigravity)": "SSH (Antigravity)",
             "The absolute file path to a custom SSH config file.": "自定义 SSH 配置文件的绝对路径。",
             "The absolute file path to the SSH executable. If empty, will use the ssh on the PATH.": "SSH 可执行文件的绝对路径。如果为空，将使用 PATH 中的 ssh。",

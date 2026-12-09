@@ -1,0 +1,30 @@
+[
+  [
+    "u(!1),y(\"\"),C(null)):C(\"No KEY=VALUE entries found in .env text.\")",
+    "u(!1),y(\"\"),C(null)):C(\".env 文本中未找到 KEY=VALUE 条目。\")"
+  ],
+  [
+    "alue:\"__global__\",label:\"Global (all projects)\"},...k.map(X=>({value:X.",
+    "alue:\"__global__\",label:\"全局（所有项目）\"},...k.map(X=>({value:X."
+  ],
+  [
+    "bg-muted/30 px-2.5 text-sm text-muted-foreground\"},\"Global (all projects)\"",
+    "bg-muted/30 px-2.5 text-sm text-muted-foreground\"},\"全局（所有项目）\""
+  ],
+  [
+    "className:\"text-xs text-muted-foreground\"},\"Paste a single KEY=VALUE line or fill fields below\"",
+    "className:\"text-xs text-muted-foreground\"},\"粘贴一行 KEY=VALUE，或填写下方字段\""
+  ],
+  [
+    "id:\"cred-location-label\",className:\"text-xs font-semibold\"},\"Auth format\"",
+    "id:\"cred-location-label\",className:\"text-xs font-semibold\"},\"认证格式\""
+  ],
+  [
+    "kind:\"unread\",label:\"Unread message\"",
+    "kind:\"unread\",label:\"未读消息\""
+  ],
+  [
+    "\"aria-label\":\"Conversation input\",\"data-testid\":\"aux-pane-floating-composer\"",
+    "\"aria-label\":\"会话输入框\",\"data-testid\":\"aux-pane-floating-composer\""
+  ]
+]

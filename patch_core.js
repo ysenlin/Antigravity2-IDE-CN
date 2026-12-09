@@ -9,9 +9,9 @@ const { loadRuleSet } = require('./rules_loader');
 const { createHubLoader } = require('./hub_loader');
 const { createManagedRuntime } = require('./managed_runtime');
 
-const TARGET_IDE_VERSION = '2.9.0';
-const TARGET_COMMIT = '021820754b38bd33967f549fa46e3962c493e320';
-const PATCH_VERSION = '2.9.0.1';
+const TARGET_IDE_VERSION = '2.10.0';
+const TARGET_COMMIT = 'e712547946e22d9e25f4b8d2c262da5f6862ac8b';
+const PATCH_VERSION = '2.10.0.1';
 const PATCH_MARKER = `/* zh-hans-patched-v${PATCH_VERSION} */`;
 const ANY_PATCH_MARKER = /^\/\* zh-hans-patched[^*]*\*\//;
 const BUNDLE_PATHS = {
@@ -63,18 +63,20 @@ function injectHubLoader(content, rules, macosRules, managedConfig) {
 function injectManagedExtension(content, config) {
     if (!content.startsWith(PATCH_MARKER + '\n')) throw Error('managed extension marker mismatch');
     const replacements = [
-        ['async acquireInstalledBinaryPath(a,b,c,d){var g=f.asyncContextStart(),h=g();g=g(1);try{ne(process.platform,na.existsSync,c);pe();',
-            'async acquireInstalledBinaryPath(a,b,c,d){var g=f.asyncContextStart(),h=g();g=g(1);try{ne(process.platform,na.existsSync,c);pe();if(zhManagedRuntime){let managed=g(await h(zhManagedRuntime.acquire()));this.lastCacheHit=!0;this.lastCliVersion=managed.version;this.lastVersionCheckMs=0;this.lastVersionCheckSource="managed_local";this.lastVersionCheckTimeout=!1;this.lastDownloadReason=void 0;this.lastLockWaitMs=0;this.preflightAcquisition=void 0;this.forceVersionCheckOnNextAcquire=!1;this.lastBinaryPath=managed.path;return managed.path;}'],
-        ['if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var ua= // secret-detector:ignore\nthis.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=T(await V(this.promoteStagedBinaryOnSkipAcquire(ua)))?"staged_promoted":v;let Dd;this.lastCliVersion=(Dd=this.backgroundInstalledCliVersion)!=null?Dd:H;',
-            'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&&this.lastBinaryPath){var ua= // secret-detector:ignore\nzhManagedRuntime?T(await V(zhManagedRuntime.revalidate(this.lastBinaryPath))):this.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=!zhManagedRuntime&&T(await V(this.promoteStagedBinaryOnSkipAcquire(ua)))?"staged_promoted":v;let Dd;this.lastCliVersion=zhManagedRuntime?H:(Dd=this.backgroundInstalledCliVersion)!=null?Dd:H;'],
-        ['let c=this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;try{g=a(await b(cc(c)))}catch{a()}',
-            'let c=zhManagedRuntime?this.lastBinaryPath||"":this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;try{g=zhManagedRuntime?this.runningCliVersion||this.lastCliVersion:a(await b(cc(c)))}catch{a()}'],
+        ['async acquireInstalledBinaryPath(a,b,c,d){var g=f.asyncContextStart(),h=g();g=g(1);try{of(process.platform,na.existsSync,c);qf();',
+            'async acquireInstalledBinaryPath(a,b,c,d){var g=f.asyncContextStart(),h=g();g=g(1);try{of(process.platform,na.existsSync,c);qf();if(zhManagedRuntime){let managed=g(await h(zhManagedRuntime.acquire()));this.lastCacheHit=!0;this.lastCliVersion=managed.version;this.lastVersionCheckMs=0;this.lastVersionCheckSource="managed_local";this.lastVersionCheckTimeout=!1;this.lastDownloadReason=void 0;this.lastLockWaitMs=0;this.preflightAcquisition=void 0;this.forceVersionCheckOnNextAcquire=!1;this.lastBinaryPath=managed.path;return managed.path;}'],
+        ['if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&& // secret-detector:ignore\nthis.lastBinaryPath){var Ma=this.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=R(await V(this.promoteStagedBinaryOnSkipAcquire(Ma)))?"staged_promoted":v;let Tc;this.lastCliVersion=(Tc=this.backgroundInstalledCliVersion)!=null?Tc:H;',
+            'if(g.skipAcquire&&!this.forceVersionCheckOnNextAcquire&& // secret-detector:ignore\nthis.lastBinaryPath){var Ma=zhManagedRuntime?R(await V(zhManagedRuntime.revalidate(this.lastBinaryPath))):this.lastBinaryPath;this.lastCacheHit=!0;this.lastDownloadReason=!zhManagedRuntime&&R(await V(this.promoteStagedBinaryOnSkipAcquire(Ma)))?"staged_promoted":v;let Tc;this.lastCliVersion=zhManagedRuntime?H:(Tc=this.backgroundInstalledCliVersion)!=null?Tc:H;'],
+        ['let c=this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;try{g=a(await b(dc(c)))}catch{a()}',
+            'let c=zhManagedRuntime?this.lastBinaryPath||"":this.getInstalledTargetPath(),d=this.getOutputChannelLogs(),g;try{g=zhManagedRuntime?this.runningCliVersion||this.lastCliVersion:a(await b(dc(c)))}catch{a()}'],
         ['let d=a(await b(this.acquireBinaryPathFn()));if(this.disposed)throw Error("HostMicServer is disposed");var c=a(await b(this.getBinaryVersionFn()));',
             'let d=a(await b(this.acquireBinaryPathFn()));if(this.disposed)throw Error("HostMicServer is disposed");const managed=zhManagedRuntime?a(await b(zhManagedRuntime.acquire())):void 0;if(managed&&managed.path!==d)throw Error("managed microphone binary changed");var c=managed?managed.version:a(await b(this.getBinaryVersionFn()));'],
-        ['schedulePeriodicUpdateCheck(){this.cancelPeriodicUpdateTimer();if(this.serverProcess&&this.serverUrl&&!this.isStopping){',
-            'schedulePeriodicUpdateCheck(){this.cancelPeriodicUpdateTimer();if(!zhManagedRuntime&&this.serverProcess&&this.serverUrl&&!this.isStopping){'],
-        ['m==null||m.logEvent(fa.AntigravityEvent.SERVER_START_SUCCESS,Hi);return this.serverUrl}catch(Gb)',
-            'm==null||m.logEvent(fa.AntigravityEvent.SERVER_START_SUCCESS,Hi);if(zhManagedRuntime&&zhManagedRuntime.owns(this.lastBinaryPath))void Promise.resolve().then(()=>zhManagedRuntime.checkUpdates(void 0,{appendLine:line=>{try{this.getOrCreateOutputChannel().appendLine(line)}catch{}}})).catch(()=>{});return this.serverUrl}catch(Gb)'],
+        ['schedulePeriodicUpdateCheck(){this.cancelPeriodicUpdateTimer();if(this.serverProcess&& // secret-detector:ignore\nthis.serverUrl&&!this.isStopping){',
+            'schedulePeriodicUpdateCheck(){this.cancelPeriodicUpdateTimer();if(!zhManagedRuntime&&this.serverProcess&& // secret-detector:ignore\nthis.serverUrl&&!this.isStopping){'],
+        ['maybePromptStaleServerUpgrade(){if(!this.isStopping&& // secret-detector:ignore\nthis.serverProcess&&this.serverUrl&&!this.promptedUpgradeForRunningServer){',
+            'maybePromptStaleServerUpgrade(){if(!zhManagedRuntime&&!this.isStopping&& // secret-detector:ignore\nthis.serverProcess&&this.serverUrl&&!this.promptedUpgradeForRunningServer){'],
+        ['m==null||m.logEvent(fa.AntigravityEvent.SERVER_START_SUCCESS,Ic);return this.serverUrl}catch(Ob)',
+            'm==null||m.logEvent(fa.AntigravityEvent.SERVER_START_SUCCESS,Ic);if(zhManagedRuntime&&zhManagedRuntime.owns(this.lastBinaryPath))void Promise.resolve().then(()=>zhManagedRuntime.checkUpdates(void 0,{appendLine:line=>{try{this.getOrCreateOutputChannel().appendLine(line)}catch{}}})).catch(()=>{});return this.serverUrl}catch(Ob)'],
     ];
     for (const [from, to] of normalizeExactRules(content, replacements)) {
         if (content.split(from).length !== 2) throw Error('managed extension safety seam mismatch');

@@ -119,6 +119,8 @@
     "Every terminal command requires approval.": "每个终端命令都需要批准。",
     "Every command requires approval.": "每个命令都需要批准。",
     "Ask before sensitive operations.": "执行敏感操作前询问。",
+    "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；执行敏感操作前询问。",
+    "Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.": "为浏览器子智能体配置允许和拒绝的网址。它运行在内置浏览器中，无需单独安装浏览器。",
     "Allow the agent to run without restrictions.": "允许智能体无限制运行。",
     "Run all commands without restrictions.": "无限制地运行所有命令。",
     "Security agent decides if commands run.": "由安全智能体决定是否运行命令。",

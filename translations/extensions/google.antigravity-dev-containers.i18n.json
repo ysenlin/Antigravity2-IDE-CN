@@ -15,6 +15,7 @@
             "Reopen Folder Locally": "在本地重新打开文件夹",
             "Attach to Running Container": "附加到正在运行的容器",
             "Antigravity Remote - Dev Containers": "Antigravity 远程 - 开发容器",
+            "Use devcontainers within Antigravity": "在 Antigravity 中使用开发容器",
             "Dev Containers (Antigravity)": "开发容器 (Antigravity)",
             "Enable SSH agent forwarding when connecting to devcontainers.": "连接到开发容器时启用 SSH 代理转发。",
             "Disable the server checksum verification. This is only recommended for development and testing.": "禁用服务器校验和验证。仅建议在开发和测试时使用。"

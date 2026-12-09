@@ -1,0 +1,62 @@
+[
+  [
+    "t?Qvc(t,q):{name:\"Default\",effortLabel:void 0}",
+    "t?Qvc(t,q,true):{name:\"默认\",effortLabel:void 0}"
+  ],
+  [
+    "name:\"refresh\",size:14,className:b?\"animate-spin\":\"\"})},\"Refresh\")",
+    "name:\"refresh\",size:14,className:b?\"animate-spin\":\"\"})},\"刷新\")"
+  ],
+  [
+    "F.createElement(\"span\",{className:\"whitespace-nowrap\"},\"Thinking effort\"),F.createElement(\"span\",{\"data-testid\":\"model-selector-effort-info\"",
+    "F.createElement(\"span\",{className:\"whitespace-nowrap\"},\n\"思考强度\"),F.createElement(\"span\",{\"data-testid\":\"model-selector-effort-info\""
+  ],
+  [
+    "\"data-tooltip-id\":N,role:\"img\",\n\"aria-label\":\"Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.\"",
+    "\"data-tooltip-id\":N,role:\"img\",\"aria-label\":\"控制模型回答前用于推理的时间和配额。提高思考强度有助于准确解决复杂问题，但响应会更慢、消耗的配额也更多。\""
+  ],
+  [
+    "className:\"max-w-[240px] whitespace-normal\"},\"Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.\"",
+    "className:\"max-w-[240px] whitespace-normal\"},\"控制模型回答前用于推理的时间和配额。提高思考强度有助于准确解决复杂问题，但响应会更慢、消耗的配额也更多。\""
+  ],
+  [
+    "openNewConversation:{get label(){return\"New Conversation\"},icon:\"chat_add_on\"}",
+    "openNewConversation:{get label(){return\"新建会话\"},\nicon:\"chat_add_on\"}"
+  ],
+  [
+    "select-text truncate text-left block w-full\"},\"New Conversation\")",
+    "select-text truncate text-left block w-full\"},\"新建会话\")"
+  ],
+  [
+    "variant:g?\"outline\":\"secondary\",text:\"New Conversation\",badge:Y(M,\"new-conversation-shortcut\")",
+    "variant:g?\"outline\":\"secondary\",text:\"新建会话\",badge:Y(M,\n\"new-conversation-shortcut\")"
+  ],
+  [
+    "selected:!g&&k,tooltipText:g?void 0:\"New Conversation\",tooltipKeybinding:g?void 0:K?.keybindings",
+    "selected:!g&&k,tooltipText:g?void 0:\"新建会话\",tooltipKeybinding:g?void 0:K?.keybindings"
+  ],
+  [
+    "\"aria-label\":\"New Conversation\",\"data-testid\":\"app-icon-new-conversation-button\"",
+    "\"aria-label\":\"新建会话\",\"data-testid\":\"app-icon-new-conversation-button\""
+  ],
+  [
+    "jects\",ne=T?\"New Conversation in Workspace\":\"New Conversation in Project\",Oe=(0,F.use",
+    "jects\",ne=T?\"在工作区中新建会话\":\"在项目中新建会话\",Oe=(0,F.use"
+  ],
+  [
+    "F.createElement(\"span\",null,\"Ask a side question without interrupting the main conversation\")",
+    "F.createElement(\"span\",null,\"提出分支问题，主会话继续进行\")"
+  ],
+  [
+    "[\"sendMessageShortcut\",{isProviderSetting:!0,\nscreen:\"General\",get label(){return\"Send message\"},get description(){return\"Choose which key sends a message in the chat composer.\"},options:[\"enter\",\"modEnter\"],resolveSelectedOption:f=>f===\"modEnter\"?\"modEnter\":\"enter\",resolveOptionToString:f=>{switch(f){case \"modEnter\":return a?.isMac?\"Cmd+Enter\":\"Ctrl+Enter\";default:return\"Enter\"}},resolveOptionToDescription:f=>{switch(f){case \"modEnter\":return a?.isMac?\"Press Cmd+Enter to send, Enter for a new line.\":\"Press Ctrl+Enter to send, Enter for a new line.\";\ndefault:return\"Press Enter to send, Shift+Enter for a new line.\"}},settingType:\"toggle-group\"}]",
+    "[\"sendMessageShortcut\",{isProviderSetting:!0,screen:\"General\",\nget label(){return\"Send message\"},get description(){return\"选择在聊天输入框中按哪个键发送消息。\"},options:[\"enter\",\"modEnter\"],resolveSelectedOption:f=>f===\"modEnter\"?\"modEnter\":\"enter\",resolveOptionToString:f=>{switch(f){case \"modEnter\":return a?.isMac?\"Cmd+Enter\":\"Ctrl+Enter\";default:return\"Enter\"}},resolveOptionToDescription:f=>{switch(f){case \"modEnter\":return a?.isMac?\"按 Cmd+Enter 发送，按 Enter 换行。\":\"按 Ctrl+Enter 发送，按 Enter 换行。\";default:return\"按 Enter 发送，按 Shift+Enter 换行。\"}},\nsettingType:\"toggle-group\"}]"
+  ],
+  [
+    "\"text-sm max-w-[220px]\"},\"Google3 projects are being deprecated. Select a CitC workspace instead.\"):db===\"magicWorkspace\"",
+    "\"text-sm max-w-[220px]\"},\"Google3 项目即将停用，请选择 CitC 工作区。\"):db===\"magicWorkspace\""
+  ],
+  [
+    "kHd(Ba),F.createElement(\"div\",null,\"Change VCS in General settings, under Advanced\"))",
+    "kHd(Ba),F.createElement(\"div\",null,\"可在通用设置的高级选项中切换版本控制系统。\"))"
+  ]
+]

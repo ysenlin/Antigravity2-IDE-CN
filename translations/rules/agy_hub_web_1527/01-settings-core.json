@@ -1,0 +1,74 @@
+[
+  [
+    "var wl={project4k:{title:\"Project 4K\",description:\"Project 4K interface without developer tooling.\"},default:{title:\"Default\",description:\"The full developer experience.\"}}",
+    "var wl={project4k:{title:\"Project 4K\",description:\"不含开发者工具的 Project 4K 界面。\"},default:{title:\"默认\",description:\"完整的开发体验。\"}}"
+  ],
+  [
+    "switch(a){case G.CascadeCommandsAutoExecution.EAGER:return\"Always Proceed\";case G.CascadeCommandsAutoExecution.AUTO:return\"Auto\";case G.CascadeCommandsAutoExecution.OFF:return\"Require Review\";default:return\"Proceed in Sandbox\"}}function wDb(a,b={}){return a&&(a.sandboxMode!==void",
+    "switch(a){case G.CascadeCommandsAutoExecution.EAGER:return\"始终执行\";case G.CascadeCommandsAutoExecution.AUTO:return\"自动\";case G.CascadeCommandsAutoExecution.OFF:return\"需要审查\";default:return\"在沙箱中执行\"}}\nfunction wDb(a,b={}){return a&&(a.sandboxMode!==void"
+  ],
+  [
+    "\"queuedMessageDeliveryStrategy\",{isProviderSetting:!0,screen:\"General\",get label(){return\"Queued messages\"},get description(){return\"Configure when follow-up messages are sent.\"},options:[L.MessageDeliveryStrategy.WHEN_IDLE,L.MessageDeliveryStrategy",
+    "\"queuedMessageDeliveryStrategy\",{isProviderSetting:!0,screen:\"General\",get label(){return\"排队的消息\"},get description(){return\"配置后续消息的发送时机。\"},options:[L.MessageDeliveryStrategy.WHEN_IDLE,L.MessageDeliveryStrategy"
+  ],
+  [
+    "\"Queue until after the current turn.\"",
+    "\"排队等待当前轮次结束后发送。\""
+  ],
+  [
+    "\"Send messages with the keyboard's Enter key instead of starting a new line.\"",
+    "\"使用键盘的 Enter 键发送消息，而不是换行。\""
+  ],
+  [
+    "{isProviderSetting:!0,screen:\"General\",get label(){return\"Command setup script\"},get description(){return\"A shell setup script run before every command the agent executes.\"},settingType:\"command-setup-script\",get placeholder(){return\"example:\\nsource ~/.jetski_shell_setup\"}",
+    "{isProviderSetting:!0,screen:\"General\",get label(){return\"Command setup script\"},get description(){return\"在智能体执行每条命令之前运行的 Shell 初始化脚本。\"},settingType:\"command-setup-script\",get placeholder(){return\"example:\\nsource ~/.jetski_shell_setup\"}"
+  ],
+  [
+    ":!0,screen:\"General\",label:\"Enable terminal sandbox\",description:\"Run terminal commands with sandbox restrictions.\",\nsettingType:\"switch\"}],[\"cascadeAutoExecutionPolicy\"",
+    ":!0,screen:\"General\",label:\"Enable terminal sandbox\",description:\"在沙箱限制下运行终端命令。\",settingType:\"switch\"}],[\"cascadeAutoExecutionPolicy\""
+  ],
+  [
+    "!0,screen:\"General\",label:\"Terminal command auto execution\",description:\"Controls whether terminal commands require your approval before running.\\n\\nNote: A change to this setting will only apply to new messages sent to the agent. In-progress responses will use the previous setting value.\",options:[G.CascadeCommandsAutoExecution",
+    "!0,\nscreen:\"General\",label:\"Terminal command auto execution\",description:\"控制终端命令运行前是否需要您的批准。\\n\\n注意：此设置的更改仅适用于后续发送给智能体的新消息。正在进行的回复仍使用之前的设置值。\",options:[G.CascadeCommandsAutoExecution"
+  ],
+  [
+    "CascadeCommandsAutoExecution.AUTO:return\"Auto\";case G.CascadeCommandsAutoExecution.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}},resolveOptionToDescription:f=>{switch(f){case G.CascadeCommandsAutoExecution.EAGER:return\"The agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of the agent executing an unsafe terminal command.\";\ncase G.CascadeCommandsAutoExecution.AUTO:return\"Terminal commands automatically proceed inside the sandbox. A command that needs to leave the sandbox proceeds only if an agent judges it reversible, and otherwise requests review.\";case G.CascadeCommandsAutoExecution.OFF:return\"The agent always asks for confirmation before executing terminal commands (except those in the Allow list).\";default:return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"}},\nsettingType:\"dropdown\"}],[\"enableSoundsForSpecialEvents\"",
+    "CascadeCommandsAutoExecution.AUTO:return\"Auto\";case G.CascadeCommandsAutoExecution.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}},resolveOptionToDescription:f=>{switch(f){case G.CascadeCommandsAutoExecution.EAGER:return\"智能体执行终端命令前从不请求确认（拒绝列表中的命令除外）。这可最大限度地让智能体长时间自主运行，但执行不安全终端命令的风险也最高。\";\ncase G.CascadeCommandsAutoExecution.AUTO:return\"终端命令在沙箱内自动执行。需要离开沙箱的命令仅在智能体判断其可逆时执行，否则请求审查。\";case G.CascadeCommandsAutoExecution.OFF:return\"智能体执行终端命令前始终请求确认（允许列表中的命令除外）。\";default:return\"终端命令在沙箱内运行时自动执行，否则请求审查。\"}},\nsettingType:\"dropdown\"}],[\"enableSoundsForSpecialEvents\""
+  ],
+  [
+    ":!0,screen:\"General\",get label(){return\"Enable sounds for agent\"},get description(){return\"Play a sound when your action is needed or the agent finishes.\"},settingType:\"switch\"}],[\"enableNotificationsForSpecialEvents\"",
+    ":!0,screen:\"General\",get label(){return\"Enable sounds for agent\"},get description(){return\"需要您操作或智能体完成任务时播放声音。\"},settingType:\"switch\"}],[\"enableNotificationsForSpecialEvents\""
+  ],
+  [
+    ":!0,screen:\"General\",get label(){return\"Enable notifications for agent\"},get description(){return\"Show system notifications when your action is needed or the agent finishes.\"},settingType:\"switch\"}],\n[\"verboseConversationSteps\"",
+    ":!0,screen:\"General\",get label(){return\"Enable notifications for agent\"},get description(){return\"需要您操作或智能体完成任务时显示系统通知。\"},settingType:\"switch\"}],[\"verboseConversationSteps\""
+  ],
+  [
+    ",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Conversation steps\"},get description(){return\"Choose how much detail is shown during a conversation.\"},settingType:\"toggle-group\",options:[!1,!0],resolveOptionToString:f=>f?\"Verbose\":\"Default\"}],[\"customContextMenusEnabled\",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Custom context menus\"},get description(){return\"Replace the default browser right-click menu with quick actions.\"},settingType:\"switch\"}],\n[\"screenReaderMode\",{",
+    ",{isProviderSetting:!0,\nscreen:\"Appearance\",get label(){return\"Conversation steps\"},get description(){return\"选择会话过程中显示的详细程度。\"},settingType:\"toggle-group\",options:[!1,!0],resolveOptionToString:f=>f?\"Verbose\":\"Default\"}],[\"customContextMenusEnabled\",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Custom context menus\"},get description(){return\"使用快捷操作替代浏览器默认右键菜单。\"},settingType:\"switch\"}],[\"screenReaderMode\",{"
+  ],
+  [
+    "isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Screen reader mode\"},get description(){return\"Optimize the interface and terminal output for screen readers.\"},settingType:\"switch\"}],[\"conversationWidth\",{",
+    "isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Screen reader mode\"},get description(){return\"为屏幕阅读器优化界面和终端输出。\"},\nsettingType:\"switch\"}],[\"conversationWidth\",{"
+  ],
+  [
+    "isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Conversation width\"},get description(){return\"Configure the maximum width of the conversation panel.\"},settingType:\"toggle-group\",options:[2,1,3,4],resolveOptionToString:f=>{switch(f){case 2:return\"Narrow\";\ncase 3:return\"Wide\";case 4:return\"Fill\";default:return\"Default\"}}}],[\"terminalPlacement\",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Terminal placement\"},get description(){return\"Choose where terminal sessions appear.\"},settingType:\"toggle-group\",options:[\"auxPane\",\"bottomPanel\"",
+    "isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Conversation width\"},get description(){return\"配置会话面板的最大宽度。\"},settingType:\"toggle-group\",options:[2,1,3,4],resolveOptionToString:f=>{switch(f){case 2:return\"Narrow\";case 3:return\"Wide\";case 4:return\"Fill\";default:return\"Default\"}}}],[\"terminalPlacement\",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Terminal placement\"},get description(){return\"选择终端会话的显示位置。\"},settingType:\"toggle-group\",\noptions:[\"auxPane\",\"bottomPanel\""
+  ],
+  [
+    "resolveOptionToString:f=>{switch(f){case \"bottomPanel\":return\"Bottom Panel\";default:return\"Side Panel\"}}}],[\"artifactWidth\",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Markdown artifact width\"},\nget description(){return\"Configure the default width of markdown artifacts.\"},settingType:\"toggle-group\",options:[1,2,3],resolveOptionToString:f=>{switch(f){case 2:return\"Wide\";case 3:return\"Fill\";default:return\"Default\"}}}],[\"contextUsageIndicatorEnabled\",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Context and quota indicator\"},get description(){return\"Show how full the context window is next to the send button. Click it for a breakdown and to see your model quota.\"},settingType:\"switch\"}],\n[\"defaultLinkOpenTarget\",{isProviderSetting:!0,screen:\"Browser\",get label(){return\"Open links in\"},get description(){return\"Choose where links open by default when clicked.\"},settingType:\"toggle-group\",options:[\"external\",\"preview\"",
+    "resolveOptionToString:f=>{switch(f){case \"bottomPanel\":return\"Bottom Panel\";default:return\"Side Panel\"}}}],[\"artifactWidth\",{isProviderSetting:!0,screen:\"Appearance\",get label(){return\"Markdown artifact width\"},get description(){return\"配置 Markdown 产物的默认宽度。\"},settingType:\"toggle-group\",options:[1,2,3],resolveOptionToString:f=>{switch(f){case 2:return\"Wide\";case 3:return\"Fill\";default:return\"Default\"}}}],[\"contextUsageIndicatorEnabled\",{isProviderSetting:!0,screen:\"Appearance\",\nget label(){return\"Context and quota indicator\"},get description(){return\"在发送按钮旁显示上下文窗口的使用程度。点击可查看明细和模型配额。\"},settingType:\"switch\"}],[\"defaultLinkOpenTarget\",{isProviderSetting:!0,screen:\"Browser\",get label(){return\"Open links in\"},get description(){return\"选择点击链接时默认打开的位置。\"},settingType:\"toggle-group\",options:[\"external\",\"preview\""
+  ],
+  [
+    ":!0,\nscreen:\"Browser\",get label(){return\"Browser JavaScript execution policy\"},get description(){return\"Controls whether the agent can run custom JavaScript to automate complex browser actions.\"},options:[G.BrowserJsExecutionPolicy",
+    ":!0,screen:\"Browser\",get label(){return\"Browser JavaScript execution policy\"},get description(){return\"控制智能体是否可以运行自定义 JavaScript 来自动完成复杂的浏览器操作。\"},options:[G.BrowserJsExecutionPolicy"
+  ],
+  [
+    "ion(){return\"Prevent the computer from sleeping while the app is running.\"},settingType:\"switch\"}],[\"runInBackground\",{isProviderSetting:!0,screen:\"App\",get label(){return\"Keep in menu bar\"},get description(){return\"Keep the app accessible from the menu bar and running in the background when all windows are closed.\"},settingType:\"switch\"}],[\"autoCheckForUpdates\",{isProviderSetting:!0,screen:\"App\",\nget label(){return\"Automatic check for updates\"},get description(){return\"Automatically prompt you to restart the app when a new update is available. When disabled, you can check for updates manually from the app menu.\"},settingType:\"switch\"}],[\"remoteControlEnabled\",{isProviderSetting:!0,screen:\"Account\",label:\"Enable Remote Control\",description:\"Manage your conversations from the companion website.\",settingType:\"switch\"}],[\"remoteControlHostname\",{isProviderSetting:!0,screen:\"Account\",label:\"Nickname\",\ndescription:\"A nickname for identifying this application in the companion website. Changing this will restart the connection.\",settingType",
+    "ion(){return\"应用运行期间阻止计算机休眠。\"},settingType:\"switch\"}],[\"runInBackground\",{isProviderSetting:!0,screen:\"App\",get label(){return\"Keep in menu bar\"},get description(){return\"关闭所有窗口后，仍可通过菜单栏访问应用，并使其在后台运行。\"},settingType:\"switch\"}],[\"autoCheckForUpdates\",{isProviderSetting:!0,screen:\"App\",\nget label(){return\"Automatic check for updates\"},get description(){return\"有新更新时自动提示您重启应用。禁用后，您可通过应用菜单手动检查更新。\"},settingType:\"switch\"}],[\"remoteControlEnabled\",{isProviderSetting:!0,screen:\"Account\",label:\"Enable Remote Control\",description:\"通过配套网站管理您的会话。\",settingType:\"switch\"}],[\"remoteControlHostname\",{isProviderSetting:!0,screen:\"Account\",label:\"Nickname\",\ndescription:\"用于在配套网站中识别此应用的昵称。修改后将重新连接。\",settingType"
+  ],
+  [
+    "\"Configure the agent's visual theme and display preferences.\"",
+    "\"配置智能体的视觉主题和显示偏好。\""
+  ]
+]

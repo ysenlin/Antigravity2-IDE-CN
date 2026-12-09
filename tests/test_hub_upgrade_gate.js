@@ -6,7 +6,7 @@ const { REQUIRED_SCENARIOS, checkScenarios } = require('../scripts/check_hub_upg
 const { requiredHubChecks, verifyHubChecks } = require('./hub_upgrade_contract');
 const { surfaceChecks } = require('./hub_upgrade_surfaces');
 
-const currentModule = 'agy_hub_web_1522';
+const currentModule = 'agy_hub_web_1527';
 
 function scenarioEvent(scenario, type = 'test:pass', details = {}) {
     return { type, data: { name: `[hub-upgrade:${scenario}] renderer test`, ...details } };

@@ -1,0 +1,46 @@
+[
+  [
+    "className:\"font-medium truncate\"},\"Join the Google Chat space\"),F.createElement(\"span\",{className:\"text-sm text-secondary-foreground truncate\"},\"Ask questions, report issues, and discuss features\"))),F.createElement(Gy,{name:\"open_in_new\"",
+    "className:\"font-medium truncate\"},\"加入 Google Chat 空间\"),F.createElement(\"span\",{className:\"text-sm text-secondary-foreground truncate\"},\"提问、报告问题及讨论功能\"))),F.createElement(Gy,{name:\"open_in_new\""
+  ],
+  [
+    "\"block font-medium opacity-70\"},\"Feedback Type\"),F.createElement(\"div\",{className",
+    "\"block font-medium opacity-70\"},\n\"反馈类型\"),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"block font-medium opacity-70\"},\"Description\"),F.createElement(\"div\",{className",
+    "\"block font-medium opacity-70\"},\"描述\"),F.createElement(\"div\",{className"
+  ],
+  [
+    "\"block font-medium opacity-70\"},\"Steps to Reproduce\"),F.createElement(\"div\",{className",
+    "\"block font-medium opacity-70\"},\"复现步骤\"),F.createElement(\"div\",{className"
+  ],
+  [
+    "value:n,\nonChange:Q,placeholder:\"Please list the steps to reproduce the issue\",\"aria-invalid\":I!==void 0,\"aria-describedby\"",
+    "value:n,onChange:Q,placeholder:\"请列出复现此问题的步骤\",\n\"aria-invalid\":I!==void 0,\"aria-describedby\""
+  ],
+  [
+    "&&F.createElement(zH,{id:g,place:\"bottom\",noArrow:!0},\"Screenshot must be under 10 MB\")):F.createElement(\"button\",{type:\"button\",onClick",
+    "&&F.createElement(zH,{id:g,\nplace:\"bottom\",noArrow:!0},\"屏幕截图大小必须小于 10 MB\")):F.createElement(\"button\",{type:\"button\",onClick"
+  ],
+  [
+    "\"attach_file\",className:\"w-4 h-4\"}),F.createElement(\"span\",null,\"Attach a screenshot (optional)\"))),F.createElement(\"div\",{className:\"space-y-2\"},F.createElement(oI,{label:\"Attach Antigravity server logs\",\nchecked:y,onChange:W=>{z(W);W&&w(!0)}}),a.email&&F.createElement",
+    "\"attach_file\",className:\"w-4 h-4\"}),F.createElement(\"span\",null,\"附加屏幕截图（可选）\"))),F.createElement(\"div\",{className:\"space-y-2\"},F.createElement(oI,{label:\"附加 Antigravity 服务端日志\",checked:y,onChange:W=>{z(W);W&&w(!0)}}),a.email&&F.createElement"
+  ],
+  [
+    "if(ca.ok)B({type:\"success\",message:\"Thank you! Your feedback has been submitted successfully.\"}),\nm(\"\"),p(\"\"),D(void 0),E.current&&(E.current.value=\"\"",
+    "if(ca.ok)B({type:\"success\",message:\"感谢您！您的反馈已成功提交。\"}),m(\"\"),p(\"\"),D(void 0),E.current&&(E.current.value=\"\""
+  ],
+  [
+    ".createElement(\"span\",null,\"Submitting...\")):\"Submit\"),!y&&F.createElement(\"p\",{className",
+    ".createElement(\"span\",\nnull,\"正在提交…\")):\"提交\"),!y&&F.createElement(\"p\",{className"
+  ],
+  [
+    "\"p\",{className:\"opacity-70\"},\"Visit\",\" \",F.createElement(\"a\",{href:\"https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658\"",
+    "\"p\",{className:\"opacity-70\"},\"如需因法律原因申请更改内容，请访问\",\" \",F.createElement(\"a\",{href:\"https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658\""
+  ],
+  [
+    "className:\"text-link hover:underline\"},\n\"Legal Help\"),\" \",\"to ask for content changes for legal reasons.\"),A.message&&A.type===\"success\"&&",
+    "className:\"text-link hover:underline\"},\"法律帮助\"),\" \",\"。\"),A.message&&A.type===\"success\"&&"
+  ]
+]

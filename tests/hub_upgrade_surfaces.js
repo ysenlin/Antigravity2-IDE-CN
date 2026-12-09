@@ -198,7 +198,7 @@ module.exports = {
                 const defaults = byTestId(page, 'plugin-permissions-included');
                 const declared = byTestId(defaults, 'plugin-permission-default-row');
                 assert.equal(declared.props.title, included.grant);
-                assert.ok(declared.children.includes('Provider permission'));
+                assert.ok(declared.children.some(child => typeof child === 'string' && child.includes('Provider permission')));
                 assert.equal(findNode(defaults, node => node.component === 'button'), undefined);
                 assert.equal(findNode(page, node => node.props?.role === 'alert').children[0], 'Upstream diagnostic');
             },
@@ -294,8 +294,8 @@ module.exports = {
                     fixture.controls = {};
                 }
                 assert.equal(view.policy(undefined, true).pluginControlsReason, '加载组织策略后才能使用插件。');
-                assert.equal(view.policy({ adminControlsApplicable: true, pluginControls: { pluginsDisabled: true } }, false)
-                    .pluginControlsReason, '您的组织已停用插件。');
+                assert.match(view.policy({ adminControlsApplicable: true, pluginControls: { pluginsDisabled: true } }, false)
+                    .pluginControlsReason, /^您的组织已停用插件。(?:内置插件仍保持启用。)?$/);
                 assert.equal(view.policy(undefined, false).pluginControlsReason, undefined);
             },
         },

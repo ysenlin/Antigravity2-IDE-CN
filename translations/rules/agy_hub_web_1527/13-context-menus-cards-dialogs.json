@@ -1,0 +1,162 @@
+[
+  [
+    "bel(){return\"Find in Conversation\"},icon:\"search\"},[\"conversationView.jumpToPreviousTurn\"]:{get label(){return\"Jump to Previous Prompt\"},icon:\"arrow_upward\"},[\"conversationView.jumpToNextTurn\"]:{get label(){return\"Jump to Next Prompt\"},\nicon:\"arr",
+    "bel(){return\"在会话中查找\"},icon:\"search\"},[\"conversationView.jumpToPreviousTurn\"]:{get label(){return\"跳至上一条提示\"},icon:\"arrow_upward\"},[\"conversationView.jumpToNextTurn\"]:{get label(){return\"跳至下一条提示\"},\nicon:\"arr"
+  ],
+  [
+    "label:\"Last 7 days\"",
+    "label:\"最近 7 天\""
+  ],
+  [
+    "createElement(F.Fragment,null,F.createElement(BH,{variant:\"ghost\",size:\"icon\",onClick:()=>{n(\"positive\")},\"aria-label\":\"Good response\",\"aria-pressed\":m===\"positive\",\"data-tooltip-id\":g,className",
+    "createElement(F.Fragment,null,F.createElement(BH,{variant:\"ghost\",size:\"icon\",onClick:()=>{n(\"positive\")},\"aria-label\":\"好评\",\"aria-pressed\":m===\"positive\",\"data-tooltip-id\":g,className"
+  ],
+  [
+    ",size:\"icon\",onClick:()=>{n(\"negative\")},\n\"aria-label\":\"Bad response\",\"aria-pressed\":m===\"negative\",\"data-tooltip-id\":d,className",
+    ",\nsize:\"icon\",onClick:()=>{n(\"negative\")},\"aria-label\":\"差评\",\"aria-pressed\":m===\"negative\",\"data-tooltip-id\":d,className"
+  ],
+  [
+    "\"Manage Permissions\"",
+    "\"管理权限\""
+  ],
+  [
+    "}),\"Run Now\"),d&&",
+    "}),\"立即运行\"),d&&"
+  ],
+  [
+    "}),\"Restart\"),h&&",
+    "}),\"重启\"),h&&"
+  ],
+  [
+    "}),\"View Logs\"),",
+    "}),\"查看日志\"),"
+  ],
+  [
+    "}),\"Delete\")))};var",
+    "}),\"删除\")))};var"
+  ],
+  [
+    "createElement(\"h2\",{className:t},\"One last thing before getting started\\u2026\"),F.createElement(\"p\",{className",
+    "createElement(\"h2\",{className:t},\"开始之前的最后一步…\"),F.createElement(\"p\",{className"
+  ],
+  [
+    "\"A few things to know.\":\"A few things to know, and a couple settings to review.\")),F.createElement(\"ul\",",
+    "\"A few things to know.\":\"了解几项提示，并检查一些设置。\")),F.createElement(\"ul\","
+  ],
+  [
+    "}:{groups:[{key:\"agentEdits\",\ntitle:\"Files Changed\",diffInfoMap:k.data??m,error:k.error,loading:k.loading}]}},[d,g,h,k,l,f])}",
+    "}:{groups:[{key:\"agentEdits\",\ntitle:\"已修改文件\",diffInfoMap:k.data??m,error:k.error,loading:k.loading}]}},[d,g,h,k,l,f])}"
+  ],
+  [
+    "\"p-3 text-muted-foreground\"},\"Empty log\");var S=K.getVirtualItems();return",
+    "\"p-3 text-muted-foreground\"},\"日志为空\");var S=K.getVirtualItems();return"
+  ],
+  [
+    "/^running\\b/i,\"Running\"",
+    "/^running\\b/i,\"正在运行\""
+  ],
+  [
+    "):`Running ${oea",
+    "):`正在运行 ${oea"
+  ],
+  [
+    "\"Running command\"",
+    "\"正在运行命令\""
+  ],
+  [
+    "\"h-3.5 w-3.5 opacity-70\"}),F.createElement(\"span\",null,\"Review\"))),f&&t>0&&F.createElement(\"div\",{className:\"relative w-full\"",
+    "\"h-3.5 w-3.5 opacity-70\"}),F.createElement(\"span\",null,\"审查\"))),f&&t>0&&F.createElement(\"div\",{className:\"relative w-full\""
+  ],
+  [
+    "\"M280-260q-91.67,0-155.83-64.14T60-479.91t64.17-155.86T280-700H680q91.67,0 155.83,64.14T900-480.09T835.83-324.23T680-260H280Zm0-60H680q66,0 113-47t47-113T793-593T680-640H280q-66,0-113,47T120-480t47,113t113,47Zm77.88-82.07Q390-434.14 390-479.95t-32.07-77.93T280.05-590t-77.93,32.07T170-480.05t32.07,77.93T279.95-370t77.93-32.07ZM480-480Z\"})),d?\"Enable\":\"Disable\")),k&&l&&F.createElement(nL,{onClick",
+    "\"M280-260q-91.67,0-155.83-64.14T60-479.91t64.17-155.86T280-700H680q91.67,0 155.83,64.14T900-480.09T835.83-324.23T680-260H280Zm0-60H680q66,0 113-47t47-113T793-593T680-640H280q-66,0-113,47T120-480t47,113t113,47Zm77.88-82.07Q390-434.14 390-479.95t-32.07-77.93T280.05-590t-77.93,32.07T170-480.05t32.07,77.93T279.95-370t77.93-32.07ZM480-480Z\"})),d?\"启用\":\"禁用\")),k&&l&&F.createElement(nL,{onClick"
+  ],
+  [
+    "\"This conversation is also open in another app. Sending messages from both may cause conflicts.\"",
+    "\"此会话已在另一个应用中打开。同时在两处发送消息可能会导致冲突。\""
+  ],
+  [
+    "\"Dismiss conversation open elsewhere warning\"",
+    "\"关闭此会话已在别处打开的警告\""
+  ],
+  [
+    ".createElement(sL,null,r===0&&F.createElement(tL,null,\"Add Context\"),q.map(t=>t.submenu?\nF.createElement(F.Fragment,{key:t",
+    ".createElement(sL,null,r===0&&F.createElement(tL,null,\"添加上下文\"),q.map(t=>t.submenu?F.createElement(F.Fragment,{key:t"
+  ],
+  [
+    "trailingComponent))))))),F.createElement(zH,{id:g,place:\"top\"},\"Add Context\"))};function oNd({link:a,className:b}){var [c,d]=F.useState",
+    "trailingComponent))))))),F.createElement(zH,{id:g,place:\"top\"},\"添加上下文\"))};function oNd({link:a,className:b}){var [c,d]=F.useState"
+  ],
+  [
+    "width?Number(db.width):14,className:db.className}),label:\"Folder\",onClick:()=>void p()});Wa.push({icon:db=>F.createElement",
+    "width?Number(db.width):14,className:db.className}),label:\"文件夹\",onClick:()=>void p()});Wa.push({icon:db=>\nF.createElement"
+  ],
+  [
+    "width?Number(db.width):14,className:db.className}),label:\"Mentions\",onClick:Ba});Wa.push({icon:db=>F.createElement(n4a,{width",
+    "width?Number(db.width):14,className:db.className}),label:\"提及\",onClick:Ba});Wa.push({icon:db=>F.createElement(n4a,{width"
+  ],
+  [
+    "width,height:db.height,className:db.className}),label:\"Actions\",onClick:Ia});xa&&ea.browserSubagent&&Aa&&Wa.push({icon:eA,label:\"Browser\",onClick:Fa});t&&Wa.push({icon:db=>F.createElement(Gy,",
+    "width,height:db.height,className:db.className}),label:\"操作指令\",onClick:Ia});xa&&ea.browserSubagent&&Aa&&Wa.push({icon:eA,label:\"浏览器\",onClick:Fa});t&&Wa.push({icon:db=>F.createElement(Gy,"
+  ],
+  [
+    "Number(gb.width):14,className:gb.className}),label:\"Drive\",trailingComponent:db.trailingComponent,\nonClick:db.onClick})}W&&Wa.push",
+    "Number(gb.width):14,className:gb.className}),\nlabel:\"云端硬盘\",trailingComponent:db.trailingComponent,onClick:db.onClick})}W&&Wa.push"
+  ],
+  [
+    "Fragment,null,F.createElement(EH,{isOpen:!0,\nonClose:b,title:\"Add MCP Server\",className:\"max-w-2xl\",innerContentClassName:\"flex flex-col !overflow-hidden\"",
+    "Fragment,null,F.createElement(EH,{isOpen:!0,onClose:b,title:\"添加 MCP 服务器\",className:\"max-w-2xl\",\ninnerContentClassName:\"flex flex-col !overflow-hidden\""
+  ],
+  [
+    "\"agy-pill px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-500 shrink-0 select-none\"},\n\"Setup required\"),J&&!E&&!z&&F.createElement",
+    "\"agy-pill px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-500 shrink-0 select-none\"},\"需要设置\"),J&&!E&&!z&&F.createElement"
+  ],
+  [
+    "\"agy-pill px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-500 shrink-0 select-none\"},\"Sign in required\"),M&&K&&F.createElement(E3,{variant",
+    "\"agy-pill px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-500 shrink-0 select-none\"},\n\"需要登录\"),M&&K&&F.createElement(E3,{variant"
+  ],
+  [
+    "dataTooltipId:c,dataTestId:\"sidebar-toggle\",\"aria-label\":\"Toggle Sidebar\",\"aria-expanded\":f}),F.createElement(zH,{id:c,delayShow:300,place:\"bottom\"},\"Toggle Sidebar\",g&&F.createElement(\"span\",{className:\"ml-1 text-muted-foreground\"",
+    "dataTooltipId:c,dataTestId:\"sidebar-toggle\",\"aria-label\":\"切换侧边栏\",\"aria-expanded\":f}),F.createElement(zH,{id:c,delayShow:300,place:\"bottom\"},\"切换侧边栏\",g&&F.createElement(\"span\",{className:\"ml-1 text-muted-foreground\""
+  ],
+  [
+    "\"flex flex-col gap-px\"},a.length===0?F.createElement(v4,null,\"No background tasks\"):k.map(p=>{var q=b===`${rs.backgroundTaskView}${p.taskId",
+    "\"flex flex-col gap-px\"},a.length===0?F.createElement(v4,null,\"没有后台任务\"):k.map(p=>{var q=b===`${rs.backgroundTaskView}${p.taskId"
+  ],
+  [
+    ":h,cascadeId:a,visibleCount:b,activeTabId:c,emptyText:\"No documents\",onOpened:l,surface:f,source:f===\"new_tab\"?\"new_tab_documents\"",
+    ":h,cascadeId:a,visibleCount:b,activeTabId:c,emptyText:\"无文档\",onOpened:l,surface:f,source:f===\"new_tab\"?\"new_tab_documents\""
+  ],
+  [
+    "dataTooltipId:J,dataTestId:\"close-pane-button\",\"aria-label\":\"Remove From Split\"}),F.createElement(zH,{id:J,delayShow:300,place:\"bottom\"},\"Remove from Split\"));",
+    "dataTooltipId:J,dataTestId:\"close-pane-button\",\"aria-label\":\"从分屏中移除\"}),\nF.createElement(zH,{id:J,delayShow:300,place:\"bottom\"},\"从分屏中移除\"));"
+  ],
+  [
+    " project\":T?\"Add Workspace\":\"Create New Project\",Mb=(0,F.use",
+    " project\":T?\"添加工作区\":\"新建项目\",Mb=(0,F.use"
+  ],
+  [
+    "F.createElement(RW,{iconName:\"close\",\nonClick:p,\"aria-label\":\"Close Sidebar\"})",
+    "F.createElement(RW,{iconName:\"close\",onClick:p,\"aria-label\":\"关闭侧边栏\"})"
+  ],
+  [
+    ".createElement(\"span\",null,\"No active terminals\"),F.createElement(BH,{variant:\"secondary\"",
+    ".createElement(\"span\",null,\"无活动终端\"),\nF.createElement(BH,{variant:\"secondary\""
+  ],
+  [
+    "\"bottom-terminal-panel-empty-new\",onClick:()=>{A()}},\"New Terminal\")))};function J5(a){if(!a)return",
+    "\"bottom-terminal-panel-empty-new\",onClick:()=>{A()}},\"新建终端\")))};function J5(a){if(!a)return"
+  ],
+  [
+    "\"toggle-maximize-pane\",\"aria-label\":da?\"Restore Pane\":\"Maximize Pane\"}),F.createElement(zH,{id:`${ma}-${da}`,delayShow:300,place:\"bottom-end\"},da?\"Restore Pane\":\"Maximize Pane\",B&&F.createElement(\"span\",{className",
+    "\"toggle-maximize-pane\",\"aria-label\":da?\n\"还原窗格\":\"最大化窗格\"}),F.createElement(zH,{id:`${ma}-${da}`,delayShow:300,place:\"bottom-end\"},da?\"还原窗格\":\"最大化窗格\",B&&F.createElement(\"span\",{className"
+  ],
+  [
+    "\"toggle-aux-sidebar\",\n\"aria-label\":\"Toggle Side Panel\",\"aria-expanded\":ca}),F.createElement(zH,{id:ta,delayShow:300,place:\"bottom-end\"},\"Toggle Side Panel\",F.createElement(\"span\",{className",
+    "\"toggle-aux-sidebar\",\"aria-label\":\"切换侧面板\",\"aria-expanded\":ca}),F.createElement(zH,{id:ta,delayShow:300,place:\"bottom-end\"},\"切换侧面板\",F.createElement(\"span\",\n{className"
+  ],
+  [
+    "\"mx-3 select-none shrink-0 font-medium\"},\"Conversation History\"),F.createElement(\"div\",{className",
+    "\"mx-3 select-none shrink-0 font-medium\"},\"会话历史\"),F.createElement(\"div\",{className"
+  ]
+]
