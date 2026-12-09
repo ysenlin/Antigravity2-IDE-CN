@@ -212,8 +212,8 @@
     "createElement(\"option\",{value:\"all\"},\"所有工作区\"),da.map(Mb=>{var xb=sA(Mb)||\"Workspace\""
   ],
   [
-    "ders\",Lb=ab?\"No resources added yet.\":\"No folders added yet.\",\nPb=E.lower",
-    "ders\",Lb=ab?\"尚未添加资源。\":\"尚未添加文件夹。\",\nPb=E.lower"
+    "vb=ab?\"Resources\":\"Folders\",Lb=ab?\"No resources added yet.\":\"No folders added yet.\",\nPb=E.lowercase===\"workspace\"?\"Delete workspace\":\"Delete project\",cc=E.lowercase===\"workspace\"?\"Delete Workspace\":\"Delete Project\"",
+    "vb=ab?\"资源\":\"文件夹\",Lb=ab?\"尚未添加资源。\":\"尚未添加文件夹。\",\nPb=E.lowercase===\"workspace\"?\"删除工作区\":\"删除项目\",cc=E.lowercase===\"workspace\"?\"删除工作区\":\"删除项目\""
   ],
   [
     "\" automation and can only be deleted by deleting that automation.\"):F.createElement(\"span\",null,\"Permanently delete\",\" \",F.createElement(\"strong\",null,O||`this ${E.lowercase",

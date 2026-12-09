@@ -61,7 +61,7 @@
   ],
   [
     "\"14 days\";default:return\"3 days\"}}function I2d(a){switch",
-    "\"14 days\";default:return\"3 天\"}}function I2d(a){switch"
+    "\"14 天\";default:return\"3 天\"}}function I2d(a){switch"
   ],
   [
     "o-resolve-info\",tooltip:\"Move idle Inbox conversations to Resolved automatically after the selected time.\"}),F.createElement(C5,nu",

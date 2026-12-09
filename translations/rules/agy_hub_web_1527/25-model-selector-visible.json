@@ -13,7 +13,7 @@
   ],
   [
     "className:\"shrink-0 opacity-70 text-sm\"},bV(ea,f,\nE)),J&&F.createElement(KLd,{modelWarning:J}),F.createElement(K4,{option:a})",
-    "className:\"shrink-0 opacity-70 text-sm\"},_agZhEffortLabel(bV(ea,f,\nE),E)),J&&F.createElement(KLd,{modelWarning:J}),F.createElement(K4,{option:a})"
+    "className:\"shrink-0 opacity-70 text-sm\"},_agZhEffortLabel(bV(ea,f,\nE),E)),J&&F.createElement(KLd,{modelWarning:J}),F.createElement(K4,{option:_agZhModelBadge(a)})"
   ],
   [
     "{\"data-testid\":\"model-selector-effort-option\",\"data-effort\":ca,className:\"truncate\"},bV(ca,f,ba)))}):F.createElement(pL",
@@ -25,7 +25,7 @@
   ],
   [
     "F.createElement(\"span\",{className:\"truncate text-sm text-left\"},U),J&&F.createElement(KLd,{modelWarning:J}),F.createElement(K4,{option:a}))",
-    "F.createElement(\"span\",{className:\"truncate text-sm text-left\"},_agZhModelLabel(a,f)),J&&F.createElement(KLd,{modelWarning:J}),F.createElement(K4,{option:a}))"
+    "F.createElement(\"span\",{className:\"truncate text-sm text-left\"},_agZhModelLabel(a,f)),J&&F.createElement(KLd,{modelWarning:J}),F.createElement(K4,{option:_agZhModelBadge(a)}))"
   ],
   [
     "F.createElement(K4,{option:S?a:{tagTitle:\"New\",tagDescription:\"Offloads routine steps to a faster executor. Same quality, fewer tokens used.\"}})),\nF.createElement(mL",

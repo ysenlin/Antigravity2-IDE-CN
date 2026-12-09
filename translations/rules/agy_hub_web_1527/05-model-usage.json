@@ -1,7 +1,7 @@
 [
   [
-    "d===\"daily\"?\"Daily limit\":\"Weekly limit\":a.displayNa",
-    "d===\"daily\"?\"每日额度\":\"每周额度\":a.displayNa"
+    "b.kind===\"timed\"?`${b.amount}${b.unit} limit`:b.kind===\"daily\"?\"Daily limit\":\"Weekly limit\":a.displayNa",
+    "b.kind===\"timed\"?`${b.amount}${b.unit===\"h\"?\" 小时\":b.unit===\"m\"?\" 分钟\":b.unit===\"d\"?\" 天\":b.unit}额度`:b.kind===\"daily\"?\"每日额度\":\"每周额度\":a.displayNa"
   ],
   [
     "createElement(\"span\",{className:\"truncate min-w-0\",title:kHd(Ba)},\"New Workspace\"),F.createElement(K4,\n{option:J4,iconOnly:!0}))),ub&&F.createElement",

@@ -471,11 +471,12 @@ test('Windows atomic publication flushes a writable file handle without opening 
 });
 
 test('inspectInstallation rejects any version or commit outside the 2.10.0 target', (t) => {
-    const previousCommit = '8dc5315afe097a21a6cb38dda76edc0835dfabfa';
+    const previousCommit = '021820754b38bd33967f549fa46e3962c493e320';
     for (const [ideVersion, commit] of [
-        ['2.8.0', previousCommit],
-        ['2.8.0', TARGET_COMMIT],
+        ['2.9.0', previousCommit],
+        ['2.9.0', TARGET_COMMIT],
         [TARGET_IDE_VERSION, previousCommit],
+        ['2.8.0', '8dc5315afe097a21a6cb38dda76edc0835dfabfa'],
     ]) {
         const fixture = createFixture(t, { ideVersion, commit });
         const result = inspectInstallation(fixture.options);

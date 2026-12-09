@@ -312,8 +312,8 @@
     "title:\"我希望立即获得单个回答以提升当前的效率。\"}].m"
   ],
   [
-    "ions\":\"Ask anything, @ to mention\"}fun",
-    "ions\":\"询问任何问题，输入 @ 提及\"}fun"
+    "c?\"Ask anything, @ to mention, / for actions\":\"Ask anything, @ to mention\"}fun",
+    "c?\"提问任何问题，使用 @ 提及，/ 执行操作\":\"询问任何问题，输入 @ 提及\"}fun"
   ],
   [
     "t-2\"},\"This may take a few minutes\"),F.",
@@ -812,8 +812,8 @@
     "More\":\"项目选项\",sur"
   ],
   [
-    "name\":\"Edit project name\",fb=",
-    "name\":\"编辑项目名称\",fb="
+    "name\":\"Edit project name\",fb=l?\"Conversations\":F.createElement(\"div\",{className:\"flex items-center gap-2 h-7\"}",
+    "name\":\"编辑项目名称\",fb=l?\"会话\":F.createElement(\"div\",{className:\"flex items-center gap-2 h-7\"}"
   ],
   [
     "b-1\"},\"There was an unexpected issue setting up your account.\"),F.",
@@ -848,16 +848,8 @@
     "after:\"以使用语音模式。\",ope"
   ],
   [
-    "ext?\":\"Good to see you. What's next?\";def",
-    "ext?\":\"很高兴见到你。接下来做什么？\";def"
-  ],
-  [
-    "day?\":\"Hey there, what should we build today?\"}}\nf",
-    "day?\":\"你好，今天我们来构建什么？\"}}\nf"
-  ],
-  [
-    " up?\":\"Welcome back. Where should we pick up?\";cas",
-    " up?\":\"欢迎回来。我们要从哪里继续？\";cas"
+    "case 1:return a?\"Welcome back, \"+a+\". Where should we pick up?\":\"Welcome back. Where should we pick up?\";case 2:return a?\"Good to see you, \"+a+\". What's next?\":\"Good to see you. What's next?\";default:return a?\"Hey \"+a+\", what should we build today?\":\"Hey there, what should we build today?\"",
+    "case 1:return a?\"欢迎回来，\"+a+\"。我们要从哪里继续？\":\"欢迎回来。我们要从哪里继续？\";case 2:return a?\"很高兴见到你，\"+a+\"。接下来做什么？\":\"很高兴见到你。接下来做什么？\";default:return a?\"你好 \"+a+\"，今天我们来构建什么？\":\"你好，今天我们来构建什么？\""
   ],
   [
     "ssage:\"No sign-in required. This app is ready to use.\"})};",
@@ -1768,8 +1760,8 @@
     "older:\"例如：npm test\",bor"
   ],
   [
-    "b-4\"},\"This will permanently delete \",F.c",
-    "b-4\"},\"这将永久删除 \",F.c"
+    "b-4\"},\"This will permanently delete \",F.createElement(\"strong\",null,n),\" \",\"within it.\")",
+    "b-4\"},\"这将永久删除 \",F.createElement(\"strong\",null,n),\" 中的所有内容。\")"
   ],
   [
     "title:\"Browser Actuation Permissions\",onB",

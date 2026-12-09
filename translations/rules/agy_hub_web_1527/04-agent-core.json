@@ -16,8 +16,8 @@
     ")):\"正在录音\";var"
   ],
   [
-    "f(q===\"recording\")return\"Stop Recording and Send\";\nif(!J)return\"Send Mess",
-    "f(q===\"recording\")return\"停止录音并发送\";\nif(!J)return\"Send Mess"
+    "f(q===\"recording\")return\"Stop Recording and Send\";\nif(!J)return\"Send Message \"+N;",
+    "f(q===\"recording\")return\"停止录音并发送\";\nif(!J)return\"发送消息 \"+N;"
   ],
   [
     "createElement(\"div\",null,R?\"Send Message\":\"Queue Message\",\" \",N),F.createElement(\"div\",{className",

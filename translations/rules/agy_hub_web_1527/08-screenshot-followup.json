@@ -104,8 +104,8 @@
     "createElement(f5,{label:\"终端\",testId:\"aux-pane-termin"
   ],
   [
-    "s\";case \"uploads\":return\"Uploads\"}}\nvar dUd=[{id:\"subagen",
-    "s\";case \"uploads\":return\"上传文件\"}}\nvar dUd=[{id:\"subagen"
+    "case \"modifiedFiles\":return\"Modified Files\";case \"uploads\":return\"Uploads\"}}\nvar dUd=[{id:\"subagen",
+    "case \"modifiedFiles\":return\"已修改的文件\";case \"uploads\":return\"上传文件\"}}\nvar dUd=[{id:\"subagen"
   ],
   [
     "isibleCount:b,emptyText:\"No uploads\",onOpened:k,surface:d,so",
