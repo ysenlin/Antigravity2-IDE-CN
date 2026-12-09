@@ -1,0 +1,194 @@
+[
+  [
+    "var nxc=[{value:\"vscode\",getLabel:()=>\"VS Code Default\",recommended:!0,description:a=>a?\"Honors standard VS Code shortcuts without collisions (e.g. \\u2318L Focus Input, \\u2318\\u21e7L New Conversation, \\u2318\\u21e7A Picker, \\u2318\\u21e7, Settings).\":\"Honors standard VS Code shortcuts without collisions (e.g. Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings).\"},{value:\"agy\",getLabel:()=>\"Antigravity (AGY) Style\",description:a=>a?\"Uses standalone Antigravity chords (e.g. \\u2318I Focus Input, \\u2318\\u21e7O New Conversation, \\u2318K Picker in chat, \\u2318, Settings, \\u2318[/] History). Replaces Go to Symbol (\\u2318\\u21e7O) and Trigger Suggest (\\u2318I), and rebinds VS Code Settings to \\u2318\\u2325,.\":\n\"Uses standalone Antigravity chords (e.g. Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.\"}];",
+    "var nxc=[{value:\"vscode\",getLabel:()=>\"VS Code 默认\",recommended:!0,description:a=>a?\"沿用 VS Code 标准快捷键且不产生冲突（例如 \\u2318L 聚焦输入框、\\u2318\\u21e7L 新建会话、\\u2318\\u21e7A 快速选择器、\\u2318\\u21e7, 设置）。\":\"沿用 VS Code 标准快捷键且不产生冲突（例如 Ctrl+L 聚焦输入框、Ctrl+Shift+L 新建会话、Ctrl+Shift+A 快速选择器、Ctrl+Shift+, 设置）。\"},{value:\"agy\",getLabel:()=>\"Antigravity（AGY）风格\",description:a=>a?\"使用 Antigravity 独立版组合键（例如 \\u2318I 聚焦输入框、\\u2318\\u21e7O 新建会话、\\u2318K 聊天内选择器、\\u2318, 设置、\\u2318[/] 历史记录）。会替换转到符号（\\u2318\\u21e7O）与触发建议（\\u2318I），并将 VS Code 设置重新绑定到 \\u2318\\u2325,。\":\n\"使用 Antigravity 独立版组合键（例如 Ctrl+I 聚焦输入框、Ctrl+Shift+O 新建会话、Ctrl+K 聊天内选择器、Ctrl+, 设置、Ctrl+[/] 历史记录）。会替换转到符号（Ctrl+Shift+O）与触发建议（Ctrl+I），并将 VS Code 设置重新绑定到 Ctrl+Alt+,。\"}];"
+  ],
+  [
+    "return F.createElement(cU,{title:\"Shortcuts\",description:\"Manage your keybinding scheme and customize shortcuts in VS Code.\"},F.createElement(\"div\",{className:\"flex-1 min-h-0 overflow-y-auto space-y-6\"},F.createElement(fU,{title:\"Keybinding Scheme\",subtitle:\"Choose between non-colliding VS Code defaults or standalone Antigravity chords.\"},F.createElement(fxc,{\"aria-label\":\"Keybinding Scheme\"",
+    "return F.createElement(cU,{title:\"快捷键\",description:\"管理快捷键方案并在 VS Code 中自定义快捷键。\"},F.createElement(\"div\",{className:\"flex-1 min-h-0 overflow-y-auto space-y-6\"},F.createElement(fU,{title:\"快捷键方案\",subtitle:\"在无冲突的 VS Code 默认快捷键或独立 Antigravity 组合键之间选择。\"},F.createElement(fxc,{\"aria-label\":\"快捷键方案\""
+  ],
+  [
+    "\"Recommended\")),F.createElement(\"span\",{id:r,className:\"text-xs text-muted-foreground leading-relaxed\"},p.description(a))",
+    "\"推荐\")),F.createElement(\"span\",{id:r,className:\"text-xs text-muted-foreground leading-relaxed\"},p.description(a))"
+  ],
+  [
+    "Settings:{prefix:[\"settings:\"],hasSections:!1,title:\"Settings\"}};function axc(a)",
+    "Settings:{prefix:[\"settings:\"],hasSections:!1,title:\"Settings\"}};const _agZhFastPickText=Symbol(),_agZhFastPickCategory=Symbol();function _agZhFastPickTitle(a){switch(a){case oV.Commands:case\"Commands\":return\"命令\";case oV.Files:case\"Files\":return\"文件\";case oV.Conversations:case\"Conversations\":return\"会话\";case oV.Projects:case\"Projects\":return\"项目\";case oV[\"Code Search\"]:case\"Code Search\":return\"代码搜索\";case oV.Settings:case\"Settings\":return\"设置\";case\"Recent Conversations\":return\"最近会话\";default:return typeof a===\"string\"?a:a.title}}function _agZhFastPickSearchItem(query,item){if(!item[_agZhFastPickCategory]||l_.filter(query,item))return item;const alias={...item,label:item[_agZhFastPickText]};return l_.filter(query,alias)?alias:item}const _agZhFastPickCategoryScorer={filter:(query,item)=>l_.filter(query,_agZhFastPickSearchItem(query,item)),score:(query,item)=>l_.score(query,_agZhFastPickSearchItem(query,item))};function axc(a)"
+  ],
+  [
+    "F.createElement(pI,{text:a.label,matches:a.labelMatch})),a.iconRight",
+    "F.createElement(pI,{text:a[_agZhFastPickText]??a.label,matches:a[_agZhFastPickText]===void 0?a.labelMatch:void 0})),a.iconRight"
+  ],
+  [
+    "d.push({title:\"Recent Files\",items:t})}return d}",
+    "d.push({title:\"Recent Files\",[_agZhFastPickText]:\"最近文件\",items:t})}return d}"
+  ],
+  [
+    "id:n.title||\"files_group\",barrier:n.title?{type:\"label\",label:n.title}:void 0",
+    "id:n.title||\"files_group\",barrier:n.title?{type:\"label\",label:n[_agZhFastPickText]??n.title}:void 0"
+  ],
+  [
+    "type:\"basic\",item:{id:k,label:\"See all\",muted:!0}",
+    "type:\"basic\",item:{id:k,label:\"See all\",[_agZhFastPickText]:\"查看全部\",muted:!0}"
+  ],
+  [
+    "id:f,barrier:{type:\"label\",label:g},preScored:!0,items:[...h.slice(0,5)",
+    "id:f,barrier:{type:\"label\",label:_agZhFastPickTitle(g)},preScored:!0,items:[...h.slice(0,5)"
+  ],
+  [
+    "return a.map(([g,h,k,l])=>({id:g,label:l??g,rows:h,score:Q6c(g,h[0],b,c,k)})).sort((g,h)=>h.score-g.score||f(g.id)-f(h.id)).map(({id:g,label:h,rows:k})=>({id:g,barrier:{type:\"label\",label:h}",
+    "return a.map(([g,h,k,l])=>({id:g,label:l===!0?_agZhFastPickTitle(g):l?_agZhFastPickTitle(l):g,rows:h,score:Q6c(g,h[0],b,c,k)})).sort((g,h)=>h.score-g.score||f(g.id)-f(h.id)).map(({id:g,label:h,rows:k})=>({id:g,barrier:{type:\"label\",label:h}"
+  ],
+  [
+    "let n=Rr(d)||\"Untitled Conversation\";l.push({type:\"basic\",item:{id:m,label:n,searchText:K4c",
+    "let n=Rr(d);l.push({type:\"basic\",item:{id:m,label:n||\"Untitled Conversation\",...(!n&&{[_agZhFastPickText]:\"未命名会话\"}),searchText:K4c"
+  ],
+  [
+    "label:a.title||\"Untitled Conversation\",labelMatch:a.title?t6c(a.titleMatchRanges):void 0",
+    "label:a.title||\"Untitled Conversation\",...(!a.title&&{[_agZhFastPickText]:\"未命名会话\"}),labelMatch:a.title?t6c(a.titleMatchRanges):void 0"
+  ],
+  [
+    "F.createElement(\"span\",{className:\"whitespace-nowrap\"},pV(c.title)),F.createElement(Gy,{name:\"keyboard_arrow_down\",",
+    "F.createElement(\"span\",{className:\"whitespace-nowrap\"},_agZhFastPickTitle(c)),F.createElement(Gy,{name:\"keyboard_arrow_down\","
+  ],
+  [
+    "t.title,\"data-testid\":`fastpick-prefix-option-${t.title}`},pV(t.title))))),F.createElement(Ppc",
+    "t.title,\"data-testid\":`fastpick-prefix-option-${t.title}`},_agZhFastPickTitle(t))))),F.createElement(Ppc"
+  ],
+  [
+    "item:{id:\"Conversations\",label:pV(\"Conversations\"),detail:J",
+    "item:{id:\"Conversations\",label:pV(\"Conversations\"),[_agZhFastPickText]:_agZhFastPickTitle(oV.Conversations),[_agZhFastPickCategory]:!0,detail:J"
+  ],
+  [
+    "item:{id:\"Files\",label:pV(\"Files\"),detail:H",
+    "item:{id:\"Files\",label:pV(\"Files\"),[_agZhFastPickText]:_agZhFastPickTitle(oV.Files),[_agZhFastPickCategory]:!0,detail:H"
+  ],
+  [
+    "item:{id:\"Code Search\",label:pV(\"Code Search\"),detail:M",
+    "item:{id:\"Code Search\",label:pV(\"Code Search\"),[_agZhFastPickText]:_agZhFastPickTitle(oV[\"Code Search\"]),[_agZhFastPickCategory]:!0,detail:M"
+  ],
+  [
+    "item:{id:\"Projects\",label:pV(\"Projects\"),\ndetail:K",
+    "item:{id:\"Projects\",label:pV(\"Projects\"),[_agZhFastPickText]:_agZhFastPickTitle(oV.Projects),[_agZhFastPickCategory]:!0,\ndetail:K"
+  ],
+  [
+    "item:{id:\"Commands\",label:pV(\"Commands\"),detail:I",
+    "item:{id:\"Commands\",label:pV(\"Commands\"),[_agZhFastPickText]:_agZhFastPickTitle(oV.Commands),[_agZhFastPickCategory]:!0,detail:I"
+  ],
+  [
+    "item:{id:\"Settings\",label:pV(\"Settings\"),detail:N",
+    "item:{id:\"Settings\",label:pV(\"Settings\"),[_agZhFastPickText]:_agZhFastPickTitle(oV.Settings),[_agZhFastPickCategory]:!0,detail:N"
+  ],
+  [
+    "initialInput:a,onInputChange:l,scorer:l_})};var b7c=",
+    "initialInput:a,onInputChange:l,scorer:_agZhFastPickCategoryScorer})};var b7c="
+  ],
+  [
+    "f=a.resourceName||(a.anyResource?\"Any resource\":\"\"),g=\"Revoke: \"+(a.description||f||a.grant)",
+    "f=a.resourceName||(a.anyResource?\"任意资源\":\"\"),g=\"撤销：\"+(a.description||f||a.grant)"
+  ],
+  [
+    "},f||\"Name unavailable\");\na:switch(a.scope){case 2:var m=\"Allowed in \"+(a.projectName||a.projectId);break a;default:m=\"Always allowed\"}",
+    "},f||\"名称不可用\");\na:switch(a.scope){case 2:var m=`在 ${a.projectName||a.projectId} 中允许`;break a;default:m=\"始终允许\"}"
+  ],
+  [
+    "n=\"Revoke all: \"+a;return F.createElement(\"div\",{\"data-testid\":\"plugin-permission-group\"",
+    "n=\"全部撤销：\"+a;return F.createElement(\"div\",{\"data-testid\":\"plugin-permission-group\""
+  ],
+  [
+    "onClick:()=>{h(!0)}},\"Revoke all\"))",
+    "onClick:()=>{h(!0)}},\"全部撤销\"))"
+  ],
+  [
+    "F.createElement(iAc,null,\"Allowed by you\"),f.length===0?F.createElement(\"div\",{className:\"px-1 text-sm text-muted-foreground\"},\n\"Nothing is always allowed. You'll be asked before this plugin makes changes.\")",
+    "F.createElement(iAc,null,\"您已授予\"),f.length===0?F.createElement(\"div\",{className:\"px-1 text-sm text-muted-foreground\"},\n\"目前没有任何始终允许的权限。此插件进行更改前会先向您询问。\")"
+  ],
+  [
+    "F.createElement(iAc,null,\"Included with plugin\"),\nF.createElement(\"div\",{className:\"px-1 text-xs text-muted-foreground\"},\"These come with the plugin and can't be revoked.\")",
+    "F.createElement(iAc,null,\"插件内置权限\"),\nF.createElement(\"div\",{className:\"px-1 text-xs text-muted-foreground\"},\"这些权限随插件附带，无法撤销。\")"
+  ],
+  [
+    "function L3({name:a,description:b,logo:c,to:d=\"/customizations/plugins/$pluginId\"",
+    "const _agZhHubCatalogDescriptions=new Map([[\"antigravity-plugins-official/plugin/data-agent-kit-plugin\",[\"antigravity-plugins-official\",\"data-agent-kit-plugin\",\"Data Agent Kit\",\"This plugin provides a specialized suite of skills for data engineers and database practitioners working on Google Cloud. It acts as an expert assistant, allowing you to use natural language prompts in your preferred coding agent to architect complex data pipelines, transform data with dbt, write Spark and BigQuery SQL notebooks, and orchestrate end-to-end workflows across GCP's data ecosystem.\",\"此插件为在 Google Cloud 上工作的数据工程师和数据库从业者提供一套专业技能。它可充当专家助手，让您在惯用的编程智能体中使用自然语言提示来设计复杂的数据流水线、使用 dbt 转换数据、编写 Spark 和 BigQuery SQL 笔记本，并在 GCP 数据生态中编排端到端工作流。\"]],[\"antigravity-plugins-official/plugin/gcalendar\",[\"antigravity-plugins-official\",\"gcalendar\",\"Google Calendar\",\"Check availability, schedule events, and RSVP.\",\"查询空闲时间、安排日程并回复活动邀请。\"]],[\"antigravity-plugins-official/plugin/gdocs\",[\"antigravity-plugins-official\",\"gdocs\",\"Google Docs\",\"Read, draft, and edit docs.\",\"阅读、起草和编辑文档。\"]],[\"antigravity-plugins-official/plugin/gdrive\",[\"antigravity-plugins-official\",\"gdrive\",\"Google Drive\",\"Search, upload, download, and share files.\",\"搜索、上传、下载和共享文件。\"]],[\"antigravity-plugins-official/plugin/gsheets\",[\"antigravity-plugins-official\",\"gsheets\",\"Google Sheets\",\"Read, write, and format spreadsheets.\",\"读取、写入电子表格并设置格式。\"]],[\"antigravity-plugins-official/plugin/gslides\",[\"antigravity-plugins-official\",\"gslides\",\"Google Slides\",\"Read, edit, and export presentations.\",\"阅读、编辑和导出演示文稿。\"]],[\"antigravity-plugins-official/plugin/android-cli-plugin\",[\"antigravity-plugins-official\",\"android-cli-plugin\",\"Android CLI\",\"Core tools and knowledge required to develop for Android.\",\"开发 Android 应用所需的核心工具和知识。\"]],[\"antigravity-plugins-official/plugin/chrome-devtools-plugin\",[\"antigravity-plugins-official\",\"chrome-devtools-plugin\",\"Chrome DevTools\",\"Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer\",\"使用 Chrome DevTools 和 Puppeteer，在 Chrome 中进行可靠的自动化、深入调试和性能分析。\"]],[\"antigravity-plugins-official/plugin/firebase\",[\"antigravity-plugins-official\",\"firebase\",\"Firebase\",\"Prototype, build & run modern apps that users love with Firebase's backend, AI, and operational infrastructure.\",\"利用 Firebase 的后端、AI 和运维基础设施，制作原型、构建并运行用户喜爱的现代应用。\"]],[\"antigravity-plugins-official/plugin/google-antigravity-sdk\",[\"antigravity-plugins-official\",\"google-antigravity-sdk\",\"Google Antigravity SDK\",\"Using the Google Antigravity Python SDK to build AI agents\",\"使用 Google Antigravity Python SDK 构建 AI 智能体。\"]],[\"antigravity-plugins-official/plugin/google-developer-knowledge\",[\"antigravity-plugins-official\",\"google-developer-knowledge\",\"Google Developer Knowledge\",\"Search and retrieve official documentation across Google Cloud, Gemini, Android, Firebase, Flutter, and Web. Requires Google Cloud credentials (ADC) or an API key.\",\"搜索和获取 Google Cloud、Gemini、Android、Firebase、Flutter 和 Web 领域的官方文档。需要 Google Cloud 凭据（ADC）或 API 密钥。\"]],[\"antigravity-plugins-official/plugin/google_maps_platform\",[\"antigravity-plugins-official\",\"google_maps_platform\",\"Google Maps Platform\",\"Integration skill and tools for Google Maps Platform APIs\",\"Google Maps Platform API 的集成技能和工具。\"]],[\"antigravity-plugins-official/plugin/science\",[\"antigravity-plugins-official\",\"science\",\"Science\",\"Curated collection of agent skills for science tasks.\",\"为科学任务精选的智能体技能合集。\"]],[\"antigravity-plugins-official/plugin/gemini-api\",[\"antigravity-plugins-official\",\"gemini-api\",\"Gemini API\",\"Build applications with the Gemini Interactions API and Live API, including text, image, video, and speech generation, managed agents, and real-time multimodal streaming.\",\"使用 Gemini Interactions API 和 Live API 构建应用，涵盖文本、图像、视频和语音生成、托管智能体以及实时多模态流式传输。\"]],[\"antigravity-plugins-official/plugin/google-cloud-developer\",[\"antigravity-plugins-official\",\"google-cloud-developer\",\"Google Cloud Developer\",\"Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, and safety-critical validation for gcloud CLI commands. Includes the Google Developer Knowledge MCP server for grounded, up-to-date Google Cloud documentation.\",\"面向编程智能体的 Google Cloud 指南：首个项目入门、身份验证与凭据选择，以及 gcloud CLI 命令的安全关键校验。包含 Google Developer Knowledge MCP 服务器，可提供有据可查且及时更新的 Google Cloud 文档。\"]],[\"antigravity-plugins-official/plugin/modern-web-guidance-plugin\",[\"antigravity-plugins-official\",\"modern-web-guidance-plugin\",\"Modern Web Guidance\",\"Keep your coding agent up to date with the latest web best practices.\",\"让您的编程智能体及时掌握最新的 Web 最佳实践。\"]],[\"antigravity-plugins-official/plugin/flutter\",[\"antigravity-plugins-official\",\"flutter\",\"Dart and Flutter\",\"Official plugin for Dart and Flutter that installs Flutter/Dart Skills, Rules, Custom Agents, and Dart MCP server for building natively compiled, visually stunning applications for mobile, web, desktop, and embedded devices from a single codebase\",\"Dart 和 Flutter 官方插件，可安装 Flutter/Dart 技能、规则、自定义智能体和 Dart MCP 服务器，让您使用同一套代码，为移动设备、Web、桌面和嵌入式设备构建原生编译、视觉出众的应用。\"]],[\"antigravity-plugins-partners/plugin/stripe\",[\"antigravity-plugins-partners\",\"stripe\",\"Stripe\",\"Accept payments and grow your business. Stripe's official MCP server enables AI agents to manage customers, products, prices, payment links, invoices, subscriptions, and refunds, as well as search Stripe documentation.\",\"接受付款，拓展业务。Stripe 官方 MCP 服务器可让 AI 智能体管理客户、产品、价格、付款链接、发票、订阅和退款，并搜索 Stripe 文档。\"]],[\"antigravity-plugins-partners/plugin/figma\",[\"antigravity-plugins-partners\",\"figma\",\"Figma\",\"Turn Figma designs into production code, map components with Code Connect, and create or edit Figma files in Antigravity.\",\"在 Antigravity 中将 Figma 设计转为生产代码、通过 Code Connect 映射组件，并创建或编辑 Figma 文件。\"]],[\"antigravity-plugins-partners/plugin/context7\",[\"antigravity-plugins-partners\",\"context7\",\"Context7\",\"Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your LLM context.\",\"查询最新文档。将特定版本的文档和代码示例直接从源码仓库提取到您的 LLM 上下文中。\"]],[\"antigravity-plugins-partners/plugin/linear\",[\"antigravity-plugins-partners\",\"linear\",\"Linear\",\"The product development system for teams and agents. Manage issues, projects, and documents across your Linear workspace from Antigravity.\",\"面向团队和智能体的产品开发系统。在 Antigravity 中管理 Linear 工作区内的事项、项目和文档。\"]],[\"antigravity-plugins-partners/plugin/notion\",[\"antigravity-plugins-partners\",\"notion\",\"Notion\",\"Connect Antigravity to your Notion workspace with the Notion MCP server, plus skills for research, documentation, meeting prep, specs, trackers, and project updates.\",\"通过 Notion MCP 服务器将 Antigravity 连接到您的 Notion 工作区，并提供研究、文档编写、会议准备、规格说明、跟踪表和项目更新技能。\"]],[\"antigravity-plugins-partners/plugin/supabase\",[\"antigravity-plugins-partners\",\"supabase\",\"Supabase\",\"Official Supabase plugin for Antigravity with Supabase skills and MCP access for project management, database work, auth, storage, and Postgres best practices.\",\"Supabase 官方 Antigravity 插件，提供 Supabase 技能和 MCP 访问能力，涵盖项目管理、数据库操作、身份验证、存储和 Postgres 最佳实践。\"]],[\"antigravity-plugins-partners/plugin/vercel-plugin\",[\"antigravity-plugins-partners\",\"vercel-plugin\",\"Vercel\",\"Build and deploy web apps and AI agents on Vercel with skills for Next.js, AI SDK, and cloud services, plus the official Vercel MCP server.\",\"借助 Next.js、AI SDK 和云服务技能，以及官方 Vercel MCP 服务器，在 Vercel 上构建和部署 Web 应用与 AI 智能体。\"]],[\"antigravity-plugins-official/plugin/looker\",[\"antigravity-plugins-official\",\"looker\",\"Looker\",\"Connect to your managed Looker MCP server to explore data, run saved Looks, build dashboards, and validate LookML.\",\"连接到您托管的 Looker MCP 服务器，探索数据、运行已保存的 Look、构建信息中心并验证 LookML。\"]],[\"antigravity-plugins-partners/plugin/n8n-skills\",[\"antigravity-plugins-partners\",\"n8n-skills\",\"n8n\",\"Build, test, and manage n8n workflows and Agents through your instance MCP server. Use official skills for node setup, credentials, and debugging.\",\"通过您的 n8n 实例的 MCP 服务器构建、测试和管理工作流及智能体。使用官方技能配置节点和凭据，并排查问题。\"]],[\"antigravity-plugins-partners/plugin/descrybe-legal-engine\",[\"antigravity-plugins-partners\",\"descrybe-legal-engine\",\"Descrybe Legal Engine\",\"Research U.S. case law, statutes, regulations, and court rules. Find authorities, check quotations against opinions, and see how later courts cite a case.\",\"研究美国判例法、成文法、法规及法院规则。查找法律依据，核对引文与裁判意见原文，并查看后续法院如何引用该案。\"]],[\"antigravity-plugins-partners/plugin/midpage\",[\"antigravity-plugins-partners\",\"midpage\",\"Midpage Legal Research\",\"Research US case law, statutes, and regulations, plus live dockets from federal and state courts. A Midpage account is required.\",\"研究美国判例法、成文法和法规，并查询联邦及州法院的实时案卷。需要 Midpage 账号。\"]]]);function _agZhHubCatalogDescription(a,b=a?.description){const c=a?.installedFrom??a,d=_agZhHubCatalogDescriptions.get(c?.id);return d&&c.marketplace===d[0]&&a?.kind?.case!==\"skill\"&&(a.displayName===d[2]||!a.displayName&&(a.name===d[1]||a.name===d[2]))&&b===d[3]?d[4]:b}function L3({name:a,description:b,logo:c,to:d=\"/customizations/plugins/$pluginId\""
+  ],
+  [
+    ";function XSd(){return\"Explore other marketplace customizations\"}",
+    ";const _agZhHubMarketShelves=new Map([\n  [\"Google Workspace\",[\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.\",\"Google Workspace\",\"连接 Google Workspace 中的文档、表格、幻灯片、云端硬盘和日历等服务。\"]],\n  [\"Build with Google\",[\"Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.\",\"使用 Google 平台开发\",\"使用 Android、Chrome、Gemini 和 Google Cloud 等 Google 开发者平台构建应用。\"]],\n  [\"Design, Creative & Media\",[\"Design, creative, and media tools.\",\"设计、创意与媒体\",\"设计、创意和媒体工具。\"]],\n  [\"Science\",[\"Agent skills, databases, and interactive viewers for scientific research.\",\"科学研究\",\"面向科学研究的智能体技能、数据库和交互式查看器。\"]],\n  [\"Productivity & Project Management\",[\"Plan work, track issues, sign documents, and manage your notes and files.\",\"效率与项目管理\",\"规划工作、跟踪问题、签署文档，并管理笔记和文件。\"]],\n  [\"Cloud Hosting & Deployment\",[\"Deploy and host your apps, sites, and their backends.\",\"云托管与部署\",\"部署并托管应用、网站及其后端服务。\"]],\n  [\"Developer Tools\",[\"APIs, services, and tools to build, test, secure, and run your apps.\",\"开发者工具\",\"用于构建、测试、保护和运行应用的 API、服务和工具。\"]],\n  [\"Business\",[\"Payments, CRM, accounting, data, identity, customer support, marketing, and workflow automation.\",\"业务\",\"支付、CRM、会计、数据、身份管理、客户支持、营销和工作流自动化。\"]]\n]);\nfunction _agZhHubMarketShelf(shelf){\n  const {id,displayName,description}=shelf;\n  if(id===\"more\"&&displayName===\"More Plugins\"&&description===\"Explore other marketplace customizations\")\n    return [\"更多插件\",\"探索插件市场中的其他自定义项\"];\n  if(id===\"google-workspace\"&&displayName===\"Google Workspace\"&&(description===\"Connect to Google Workspace, including Docs, Sheets, Drive, Calendar, and Gmail.\"||description===\"Connect to Google Workspace, including Docs, Sheets, Slides, Drive, Calendar, and Gmail.\"))\n    return [displayName,\"连接 Google Workspace 中的文档、表格、幻灯片、云端硬盘、日历和 Gmail。\"];\n  const known=_agZhHubMarketShelves.get(displayName);\n  return known&&description===known[0]?[known[1],known[2]]:[displayName,description];\n}\nfunction _agZhHubMarketCategory(category){\n  if(category.id===\"more\"&&category.label===\"More Plugins\")return \"更多插件\";\n  const known=_agZhHubMarketShelves.get(category.label);\n  return known?known[1]:category.label;\n}\nfunction XSd(){return\"Explore other marketplace customizations\"}"
+  ],
+  [
+    "Ac=\"See more in \"+Xa.displayName,\nMb=\"See less in \"+Xa.displayName;return F.createElement(\"section\",{key:Xa.id,\"aria-label\":Xa.displayName,className:\"flex flex-col gap-3\"},F.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},F.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},Xa.displayName),Xa.description&&F.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},Xa.description))",
+    "[sectionTitle,sectionDescription]=_agZhHubMarketShelf(Xa),Ac=`在 ${sectionTitle} 中查看更多`,\nMb=`在 ${sectionTitle} 中收起`;return F.createElement(\"section\",{key:Xa.id,\"aria-label\":sectionTitle,className:\"flex flex-col gap-3\"},F.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},F.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},sectionTitle),sectionDescription&&F.createElement(\"p\",{className:\"text-sm text-muted-foreground\"},sectionDescription))"
+  ],
+  [
+    "onCheckedChange:h=>{d(g.id,h);b(h?g:null)}},g.label)))))};var eTd=",
+    "onCheckedChange:h=>{d(g.id,h);b(h?g:null)}},_agZhHubMarketCategory(g))))))};var eTd="
+  ],
+  [
+    "chips:x&&r?[{id:\"category\",label:r.label,removeLabel:\"Clear category\",onRemove:()=>{u(null)},testId:\"marketplace-category-chip\"}]",
+    "chips:x&&r?[{id:\"category\",label:_agZhHubMarketCategory(r),removeLabel:\"清除类别\",onRemove:()=>{u(null)},testId:\"marketplace-category-chip\"}]"
+  ],
+  [
+    "\"data-testid\":\"marketplace-filter-menu\"},F.createElement(sL,null,F.createElement(tL,null,\"Category\")",
+    "\"data-testid\":\"marketplace-filter-menu\"},F.createElement(sL,null,F.createElement(tL,null,\"类别\")"
+  ],
+  [
+    "ref:f,variant:\"muted\",size:\"custom\",\"aria-label\":\"Filter plugins\",\"data-testid\":\"marketplace-filter-button\"",
+    "ref:f,variant:\"muted\",size:\"custom\",\"aria-label\":\"筛选插件\",\"data-testid\":\"marketplace-filter-button\""
+  ],
+  [
+    "M=\"Plugins in \"+c;return F.createElement(\"section\"",
+    "M=`${c}中的插件`;return F.createElement(\"section\""
+  ],
+  [
+    "A=y&&z?d?\"Most relevant first\":\"Most popular first\":null",
+    "A=y&&z?d?\"优先显示热门匹配项\":\"优先显示热门插件\":null"
+  ],
+  [
+    "F.createElement(HSd,{label:\"See more results\",isLoading:q,paused:!!h||Kb,testId:\"marketplace-auto-load\"",
+    "F.createElement(HSd,{label:\"查看更多结果\",isLoading:q,paused:!!h||Kb,testId:\"marketplace-auto-load\""
+  ],
+  [
+    "F.createElement(b5,{label:\"See more results\",isLoading:q,onClick:()=>{Xb()}})",
+    "F.createElement(b5,{label:\"查看更多结果\",isLoading:q,onClick:()=>{Xb()}})"
+  ],
+  [
+    "cardId:Xa.id||void 0,title:Xa.eyebrow||\"Featured\",items:Xa.items",
+    "cardId:Xa.id||void 0,title:Xa.eyebrow||\"精选\",items:Xa.items"
+  ],
+  [
+    "return F.createElement(L3,{key:cc,name:Vc,description:Xa.description,logo:Xa.logo,userCount:",
+    "return F.createElement(L3,{key:cc,name:Vc,description:_agZhHubCatalogDescription(Xa),logo:Xa.logo,userCount:"
+  ],
+  [
+    "return F.createElement(L3,{key:ya.id,name:ka,description:ma.description,logo:ma.logo,userCount:",
+    "return F.createElement(L3,{key:ya.id,name:ka,description:_agZhHubCatalogDescription(ma),logo:ma.logo,userCount:"
+  ],
+  [
+    "return F.createElement(L3,{key:QV(y),name:y.displayName||y.name,description:y.description,logo:y.logo,params:{pluginId:PV(y)}",
+    "return F.createElement(L3,{key:QV(y),name:y.displayName||y.name,description:_agZhHubCatalogDescription(y),logo:y.logo,params:{pluginId:PV(y)}"
+  ],
+  [
+    "BH,{ref:t,variant:\"ghost\",\nsize:r,\"aria-label\":`More actions for ${a}`",
+    "BH,{ref:t,variant:\"ghost\",\nsize:r,\"aria-label\":`${a} 的更多操作`"
+  ],
+  [
+    "p=p??\"Remove\";var u=f!==void 0&&d!==void 0",
+    "p=p??\"移除\";var u=f!==void 0&&d!==void 0"
+  ],
+  [
+    "BH,{variant:\"ghost\",size:\"icon\",\"aria-label\":`More actions for ${d}`",
+    "BH,{variant:\"ghost\",size:\"icon\",\"aria-label\":`${d} 的更多操作`"
+  ],
+  [
+    "S=\"More actions for \"+E,",
+    "S=`${E} 的更多操作`,"
+  ],
+  [
+    "onClick:c,\"aria-label\":a?\"Adding... \"+b:f?\"Added \"+b:\"Add \"+b},a?\"Adding...\":f?\"Added\":\"Add\"):F.createElement(BH,{variant:\"ghost\",size:\"icon\",className:g&&!a?void 0:\"disabled:opacity-100\",tooltip:a?\"Adding...\":\"Add\"",
+    "onClick:c,\"aria-label\":a?\"正在添加… \"+b:f?\"已添加 \"+b:\"添加 \"+b},a?\"正在添加…\":f?\"已添加\":\"添加\"):F.createElement(BH,{variant:\"ghost\",size:\"icon\",className:g&&!a?void 0:\"disabled:opacity-100\",tooltip:a?\"正在添加…\":\"添加\""
+  ],
+  [
+    "function EDb(a,b){if(b)return{pluginsDisabled:!0,marketplaceDisabled:!0,pluginControlsReason:\"Plugins are unavailable until your organization's policy loads.\"};b=a?.adminControlsApplicable===!0?a.pluginControls:void 0;b=(a=b?.pluginsDisabled===!0)||b?.marketplaceDisabled===!0;return{pluginsDisabled:a,marketplaceDisabled:b,pluginControlsReason:a?\"Plugins are disabled by your organization. Built-in plugins remain active.\":b?\"The plugin marketplace is disabled by your organization.\":void 0}}",
+    "function EDb(a,b){if(b)return{pluginsDisabled:!0,marketplaceDisabled:!0,pluginControlsReason:\"加载组织策略后才能使用插件。\"};b=a?.adminControlsApplicable===!0?a.pluginControls:void 0;b=(a=b?.pluginsDisabled===!0)||b?.marketplaceDisabled===!0;return{pluginsDisabled:a,marketplaceDisabled:b,pluginControlsReason:a?\"您的组织已停用插件。内置插件仍保持启用。\":b?\"您的组织已停用插件市场。\":void 0}}"
+  ]
+]

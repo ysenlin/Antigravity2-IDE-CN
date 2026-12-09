@@ -4,8 +4,8 @@
     "b.title=`${m} 设置`"
   ],
   [
-    "var g=b(await c(l.window.showInformationMessage(\"Inline diffs work best with Auto Save off. Turn off Auto Save, or switch to side-by-side diffs.\",\"Turn Off Auto Save\",\"Use Side-by-Side\",\r\n\"Don't Show Again\")));g===\"Turn Off Auto Save\"?b(await c(ja(d))):g===\"Use Side-by-Side\"",
-    "var g=b(await c(l.window.showInformationMessage(\"内联差异在关闭自动保存时效果最佳。关闭自动保存，或切换为并排差异。\",\"关闭自动保存\",\"使用并排差异\",\r\n\"不再显示\")));g===\"关闭自动保存\"?b(await c(ja(d))):g===\"使用并排差异\""
+    "var g=b(await c(l.window.showInformationMessage(\"Inline diffs work best with Auto Save off. Turn off Auto Save, or switch to side-by-side diffs.\",\"Turn Off Auto Save\",\"Use Side-by-Side\",\r\n\"Don't Show Again\")));g===\"Turn Off Auto Save\"?b(await c(ka(d))):g===\"Use Side-by-Side\"",
+    "var g=b(await c(l.window.showInformationMessage(\"内联差异在关闭自动保存时效果最佳。关闭自动保存，或切换为并排差异。\",\"关闭自动保存\",\"使用并排差异\",\r\n\"不再显示\")));g===\"关闭自动保存\"?b(await c(ka(d))):g===\"使用并排差异\""
   ],
   [
     "a.hasActiveDiffs()&&l.window.showInformationMessage(\"Side-by-side diffs will be used once the open inline reviews are done.\")):g===\"Don't Show Again\"",
@@ -16,44 +16,48 @@
     "this.notifiedPortFallbackFor!==a&&(this.notifiedPortFallbackFor=a,Promise.resolve(l.window.showInformationMessage(`Antigravity: 端口 ${a} (antigravity.serverPort) 已被其他窗口或进程占用。当前窗口改用端口 ${b}。`,\r\n\"打开设置\")).then(g=>{if(g===\"打开设置\")return l.commands.executeCommand(\"workbench.action.openSettings\","
   ],
   [
-    "Ua(await Ia(l.window.showInformationMessage(\"Changing the Antigravity server port requires reloading the window to take effect.\",\"Reload Window\")))===\"Reload Window\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")",
-    "Ua(await Ia(l.window.showInformationMessage(\"更改 Antigravity 服务器端口需要重新加载窗口才能生效。\",\"重新加载窗口\")))===\"重新加载窗口\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")"
+    "sa(await Na(l.window.showInformationMessage(\"Changing the Antigravity server port requires reloading the window to take effect.\",\"Reload Window\")))===\"Reload Window\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")",
+    "sa(await Na(l.window.showInformationMessage(\"更改 Antigravity 服务器端口需要重新加载窗口才能生效。\",\"重新加载窗口\")))===\"重新加载窗口\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")"
   ],
   [
-    "Ua(await Ia(l.window.showInformationMessage(\"Changing proxy or CA certificate settings requires reloading the window for Antigravity to apply them.\",\"Reload Window\")))===\"Reload Window\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")",
-    "Ua(await Ia(l.window.showInformationMessage(\"更改代理或 CA 证书设置后，需要重新加载窗口才能在 Antigravity 中生效。\",\"重新加载窗口\")))===\"重新加载窗口\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")"
+    "sa(await Na(l.window.showInformationMessage(\"Changing proxy or CA certificate settings requires reloading the window for Antigravity to apply them.\",\"Reload Window\")))===\"Reload Window\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")",
+    "sa(await Na(l.window.showInformationMessage(\"更改代理或 CA 证书设置后，需要重新加载窗口才能在 Antigravity 中生效。\",\"重新加载窗口\")))===\"重新加载窗口\"&&l.commands.executeCommand(\"workbench.action.reloadWindow\")"
   ],
   [
-    "g(await h(l.window.showInformationMessage(\"A diagnostics report for this Antigravity version was already sent in the last 24 hours, so it was not sent again.\",\"Send anyway\")))===\"Send anyway\"&&g(await h(Yf(a,b,c,{force:!0})))",
-    "g(await h(l.window.showInformationMessage(\"过去 24 小时内已为此 Antigravity 版本发送过诊断报告，因此未重复发送。\",\"仍然发送\")))===\"仍然发送\"&&g(await h(Yf(a,b,c,{force:!0})))"
+    "g(await h(l.window.showInformationMessage(\"A diagnostics report for this Antigravity version was already sent in the last 24 hours, so it was not sent again.\",\"Send anyway\")))===\"Send anyway\"&&g(await h(Mh(a,b,c,{force:!0})))",
+    "g(await h(l.window.showInformationMessage(\"过去 24 小时内已为此 Antigravity 版本发送过诊断报告，因此未重复发送。\",\"仍然发送\")))===\"仍然发送\"&&g(await h(Mh(a,b,c,{force:!0})))"
   ],
   [
     "l.window.showInformationMessage(\"Thank you! Your feedback has been submitted successfully.\")",
     "l.window.showInformationMessage(\"感谢！您的反馈已成功提交。\")"
   ],
   [
-    "l.window.showErrorMessage(`Failed to submit feedback: ${p instanceof Error?p.message:String(p)}`)",
-    "l.window.showErrorMessage(`提交反馈失败: ${p instanceof Error?p.message:String(p)}`)"
+    "l.window.showErrorMessage(`Failed to submit feedback: ${n instanceof Error?n.message:String(n)}`)",
+    "l.window.showErrorMessage(`提交反馈失败: ${n instanceof Error?n.message:String(n)}`)"
   ],
   [
     "l.window.showInformationMessage(\"Antigravity conversation state reset.\")",
     "l.window.showInformationMessage(\"Antigravity 会话状态已重置。\")"
   ],
   [
-    "l.window.showInformationMessage(`Antigravity Inline Diff ${db?\"disabled\":\"enabled\"}.`)",
-    "l.window.showInformationMessage(`Antigravity 内联差异已${db?\"禁用\":\"启用\"}。`)"
+    "l.window.showInformationMessage(`Antigravity Inline Diff ${ib?\"disabled\":\"enabled\"}.`)",
+    "l.window.showInformationMessage(`Antigravity 内联差异已${ib?\"禁用\":\"启用\"}。`)"
   ],
   [
-    "l.window.showErrorMessage(`Failed to open ThirdPartyNotices.txt: ${db instanceof\r\nError?db.message:db}`)",
-    "l.window.showErrorMessage(`打开 ThirdPartyNotices.txt 失败: ${db instanceof\r\nError?db.message:db}`)"
+    "l.window.showErrorMessage(`Failed to open ThirdPartyNotices.txt: ${ib instanceof\r\nError?ib.message:ib}`)",
+    "l.window.showErrorMessage(`打开 ThirdPartyNotices.txt 失败: ${ib instanceof\r\nError?ib.message:ib}`)"
   ],
   [
     "l.window.showWarningMessage(`Unable to open ${a.fileUri}: ${m instanceof Error?m.message:String(m)}`)",
     "l.window.showWarningMessage(`无法打开 ${a.fileUri}: ${m instanceof Error?m.message:String(m)}`)"
   ],
   [
-    "l.window.setStatusBarMessage(\"Antigravity: Sign-in successful\",\r\n3E3)",
-    "l.window.setStatusBarMessage(\"Antigravity: 登录成功\",\r\n3E3)"
+    "l.window.setStatusBarMessage(\"Antigravity: Sign-in successful\",3E3)",
+    "l.window.setStatusBarMessage(\"Antigravity: 登录成功\",3E3)"
+  ],
+  [
+    "l.window.setStatusBarMessage(\"Antigravity: Signed out\",3E3)",
+    "l.window.setStatusBarMessage(\"Antigravity: 已退出登录\",3E3)"
   ],
   [
     "l.window.setStatusBarMessage(\"Use Reject to undo the agent's change\",4E3)",
@@ -108,8 +112,8 @@
     "setLoadingDetails('正在重新连接 Antigravity…');"
   ],
   [
-    "{label:\"$(add) New Conversation\",description:c?b.mac:b.win,command:\"antigravity.startNewConversation\"}",
-    "{label:\"$(add) 新建会话\",description:c?b.mac:b.win,command:\"antigravity.startNewConversation\"}"
+    "function Ds(a){var b,c=(b=a.isMac)!=null?b:process.platform===\"darwin\",d=Cs[a.keybindingScheme===\"agy\"?\"agy\":\"vscode\"];b=d.newConversation;d=d.addSelection;c=[{label:\"$(add) New Conversation\",description:c?b.mac:b.win,command:\"antigravity.startNewConversation\"},{label:\"$(comment) Add Selection to Chat\",description:c?d.mac:d.win,command:\"antigravity.insertSnippet\"},{label:\"$(layout-sidebar-left) Focus Panel\",command:\"antigravity.panel.focus\"}];a.hasActiveDiff&&c.push({label:\"Review\",kind:l.QuickPickItemKind.Separator},\n{label:\"$(check-all) Accept Changes in All Files\",command:\"antigravity.acceptAllChanges\"},{label:\"$(close-all) Reject Changes in All Files\",command:\"antigravity.rejectAllChanges\"});var g,h,m;b=(m=a.isEnterprise)!=null?m:!!(((g=a.authStatus)==null?0:g.signedIn)&&((h=a.authStatus)==null?0:h.isGcpTos));c.push({label:\"Settings\",kind:l.QuickPickItemKind.Separator},{label:\"$(gear) Open Settings\",command:\"antigravity.openSettings\"},{label:\"$(shield) Manage Data Sharing & Telemetry\",command:\"antigravity.openTelemetrySettings\"},\n{label:\"$(diff) Toggle Inline Diff\",command:\"antigravity.toggleInlineDiff\"},{label:\"Help\",kind:l.QuickPickItemKind.Separator},...(b?[]:[{label:\"$(feedback) Provide Feedback\",command:Bh.FEEDBACK_COMMAND}]),{label:\"$(cloud-download) Download Logs for Support\",command:\"antigravity.downloadLogs\"},{label:\"$(book) Open Changelog\",command:\"antigravity.openChangelog\"},{label:\"$(law) Show Third Party Notices\",command:\"antigravity.showThirdPartyNotices\"},{label:\"$(history) Reset Conversation State\",command:\"antigravity.resetConversationState\"});\na.authStatus!==void 0&&(c.push({label:\"Account\",kind:l.QuickPickItemKind.Separator}),a.authStatus.signedIn?c.push({label:\"$(account) Sign Out\",description:a.authStatus.email,command:\"antigravity.signOut\"}):c.push({label:\"$(sign-in) Sign In\",command:\"antigravity.signIn\"}));return c}",
+    "function Ds(a){var b,c=(b=a.isMac)!=null?b:process.platform===\"darwin\",d=Cs[a.keybindingScheme===\"agy\"?\"agy\":\"vscode\"];b=d.newConversation;d=d.addSelection;c=[{label:\"$(add) 新建会话\",description:c?b.mac:b.win,command:\"antigravity.startNewConversation\"},{label:\"$(comment) 将所选内容添加到会话\",description:c?d.mac:d.win,command:\"antigravity.insertSnippet\"},{label:\"$(layout-sidebar-left) 聚焦面板\",command:\"antigravity.panel.focus\"}];a.hasActiveDiff&&c.push({label:\"审查\",kind:l.QuickPickItemKind.Separator},\n{label:\"$(check-all) 接受所有文件中的更改\",command:\"antigravity.acceptAllChanges\"},{label:\"$(close-all) 拒绝所有文件中的更改\",command:\"antigravity.rejectAllChanges\"});var g,h,m;b=(m=a.isEnterprise)!=null?m:!!(((g=a.authStatus)==null?0:g.signedIn)&&((h=a.authStatus)==null?0:h.isGcpTos));c.push({label:\"设置\",kind:l.QuickPickItemKind.Separator},{label:\"$(gear) 打开设置\",command:\"antigravity.openSettings\"},{label:\"$(shield) 管理数据共享与遥测\",command:\"antigravity.openTelemetrySettings\"},\n{label:\"$(diff) 切换内联差异\",command:\"antigravity.toggleInlineDiff\"},{label:\"帮助\",kind:l.QuickPickItemKind.Separator},...(b?[]:[{label:\"$(feedback) 提供反馈\",command:Bh.FEEDBACK_COMMAND}]),{label:\"$(cloud-download) 下载支持日志\",command:\"antigravity.downloadLogs\"},{label:\"$(book) 打开更新日志\",command:\"antigravity.openChangelog\"},{label:\"$(law) 显示第三方声明\",command:\"antigravity.showThirdPartyNotices\"},{label:\"$(history) 重置会话状态\",command:\"antigravity.resetConversationState\"});\na.authStatus!==void 0&&(c.push({label:\"账户\",kind:l.QuickPickItemKind.Separator}),a.authStatus.signedIn?c.push({label:\"$(account) 退出登录\",description:a.authStatus.email,command:\"antigravity.signOut\"}):c.push({label:\"$(sign-in) 登录\",command:\"antigravity.signIn\"}));return c}"
   ],
   [
     "signedOut:{text:\"$(sign-in) Antigravity: Sign in\",tooltip:\"Not signed in to Antigravity. Click to sign in.\",command:\"antigravity.signIn\"}",
@@ -118,5 +122,37 @@
   [
     "a.tooltip=(b==null?0:b.signedIn)&&b.email?`Antigravity \\u2014 signed in as ${b.email}`:c.tooltip",
     "a.tooltip=(b==null?0:b.signedIn)&&b.email?`Antigravity：已登录 ${b.email}`:c.tooltip"
+  ],
+  [
+    "lg.DOWNLOAD_LOGS_CONFIRM_MESSAGE=\"Support logs may contain workspace file paths, command output, and environment details. Common secrets and personal data are redacted on a best-effort basis, but please review the zip archive before sharing it with Google Support.\";\nlg.DOWNLOAD_LOGS_CONTINUE_ACTION=\"Continue\";lg.DOWNLOAD_LOGS_REVEAL_ACTION=\"Reveal\"",
+    "lg.DOWNLOAD_LOGS_CONFIRM_MESSAGE=\"支持日志可能包含工作区文件路径、命令输出和环境信息。常见密钥和个人数据会尽力脱敏，但在与 Google 支持团队分享之前请先检查该 ZIP 压缩包。\";\nlg.DOWNLOAD_LOGS_CONTINUE_ACTION=\"继续\";lg.DOWNLOAD_LOGS_REVEAL_ACTION=\"在文件管理器中显示\""
+  ],
+  [
+    "l.window.showErrorMessage(`Antigravity: Failed to save support logs to ${n.fsPath}: ${I}`)",
+    "l.window.showErrorMessage(`Antigravity: 保存支持日志到 ${n.fsPath} 失败: ${I}`)"
+  ],
+  [
+    "l.window.showInformationMessage(`Antigravity support logs saved to ${n.fsPath} on remote host (${l.env.remoteName}). To download the zip to your local machine, right-click it in the Explorer view and select \"Download...\".`)",
+    "l.window.showInformationMessage(`Antigravity 支持日志已保存到远程主机 (${l.env.remoteName}) 的 ${n.fsPath}。如需下载到本地计算机，请在资源管理器视图中右键点击该压缩包并选择“下载...”。`)"
+  ],
+  [
+    "l.window.showInformationMessage(`Antigravity support logs saved to ${a.fsPath}.`,lg.DOWNLOAD_LOGS_REVEAL_ACTION)",
+    "l.window.showInformationMessage(`Antigravity 支持日志已保存到 ${a.fsPath}。`,lg.DOWNLOAD_LOGS_REVEAL_ACTION)"
+  ],
+  [
+    "var lh={LEGACY_TELEMETRY_NOTICE_MESSAGE:'Antigravity telemetry is now controlled from Antigravity Settings \\u2192 Account. The \"antigravity.enableTelemetry\" setting no longer applies.',LEGACY_TELEMETRY_OPT_OUT_NOTICE_MESSAGE:'Antigravity telemetry is now controlled from Antigravity Settings \\u2192 Account. Your \"antigravity.enableTelemetry\": false setting still keeps extension usage metrics off until you remove it from settings.json.',LEGACY_TELEMETRY_NOTICE_ACTION_LABEL:\"Open Account settings\"}",
+    "var lh={LEGACY_TELEMETRY_NOTICE_MESSAGE:'Antigravity 遥测现已在“Antigravity 设置 \\u2192 账户”中控制，“antigravity.enableTelemetry”设置不再生效。',LEGACY_TELEMETRY_OPT_OUT_NOTICE_MESSAGE:'Antigravity 遥测现已在“Antigravity 设置 \\u2192 账户”中控制。在您从 settings.json 中移除之前，“antigravity.enableTelemetry”: false 仍会保持关闭扩展使用指标。',LEGACY_TELEMETRY_NOTICE_ACTION_LABEL:\"打开账户设置\"}"
+  ],
+  [
+    "showOpenChatToast(a,b,c){l.window.showInformationMessage(a,\"Open Chat\",\"Dismiss\").then(d=>{d===\"Open Chat\"&&l.commands.executeCommand(\"antigravity.openConversation\",b||void 0,c||void 0)})}",
+    "showOpenChatToast(a,b,c){l.window.showInformationMessage(a,\"打开会话\",\"忽略\").then(d=>{d===\"打开会话\"&&l.commands.executeCommand(\"antigravity.openConversation\",b||void 0,c||void 0)})}"
+  ],
+  [
+    "let d=$t(a.title,a.message),g=a.primaryActionLabel||\"Open Chat\",h=b(await c(l.window.showInformationMessage(d,g,\"Dismiss\")))===g;",
+    "let d=$t(a.title,a.message),g=a.primaryActionLabel||\"打开会话\",h=b(await c(l.window.showInformationMessage(d,g,\"忽略\")))===g;"
+  ],
+  [
+    "c=`Antigravity Backend v${a} is ready. Restart the agent server to apply the update.`;var m;(m=this.outputChannel)==null||m.appendLine(`[INSTALL] ${c}`);h==null||h.logEvent(fa.AntigravityEvent.SERVER_UPGRADE_PROMPT,{userAction:\"shown\",cli_version:a,duration_ms:d});Promise.resolve(l.window.showInformationMessage(c,\"Restart Agent Server\",\"Later\")).then(n=>{if(n===\"Restart Agent Server\"){",
+    "c=`Antigravity 后端 v${a} 已就绪。重启智能体服务器即可应用更新。`;var m;(m=this.outputChannel)==null||m.appendLine(`[INSTALL] ${c}`);h==null||h.logEvent(fa.AntigravityEvent.SERVER_UPGRADE_PROMPT,{userAction:\"shown\",cli_version:a,duration_ms:d});Promise.resolve(l.window.showInformationMessage(c,\"重启智能体服务器\",\"稍后\")).then(n=>{if(n===\"重启智能体服务器\"){"
   ]
 ]

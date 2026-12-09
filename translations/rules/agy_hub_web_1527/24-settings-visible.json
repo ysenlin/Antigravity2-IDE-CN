@@ -1,0 +1,126 @@
+[
+  [
+    "function UU(a,{renameProjectsToWorkspaces:b=!1}={}){switch(a){case \"General\":return\"General\";case \"Projects\":return b?\"Workspaces\":\"Projects\";case \"Agents\":return\"Agents\";case \"Environments\":return\"Environments\";case \"AgentAccess\":return\"Agent Access\";case \"App\":return\"Application\";case \"Appearance\":return\"Appearance\";case \"Shortcuts\":return\"Shortcuts\";case \"Notifications\":return\"Notifications\";case \"Models\":return\"Models\";case \"Credentials\":return\"Environment\";case \"Customizations\":return\"Customizations\";\ncase \"Browser\":return\"Browser\";case \"Developer\":return\"Developer\";case \"Running\":return\"Running\";case \"Jetski Chat\":return\"Jetski Chat\";case \"Provide Feedback\":return\"Give Feedback\";case \"Account\":return\"Account\";",
+    "const _agZhScreenLabels=new Map([[\"General\",\"常规\"],[\"Projects\",\"项目\"],[\"Workspaces\",\"工作区\"],[\"Agents\",\"智能体\"],[\"Environments\",\"环境\"],[\"AgentAccess\",\"智能体访问\"],[\"App\",\"应用\"],[\"Appearance\",\"外观\"],[\"Shortcuts\",\"快捷键\"],[\"Notifications\",\"通知\"],[\"Models\",\"模型\"],[\"Credentials\",\"环境\"],[\"Customizations\",\"自定义\"],[\"Browser\",\"浏览器\"],[\"Developer\",\"开发者\"],[\"Running\",\"运行中\"],[\"Account\",\"账号\"],[\"Provide Feedback\",\"提交反馈\"]]);\nconst _agZhSections=new Map([[\"General\",\"常规\"],[\"Input Box\",\"输入框\"],[\"Chat\",\"聊天\"],[\"Chat Layout\",\"聊天布局\"],[\"Terminal\",\"终端\"],[\"Accessibility\",\"无障碍\"],[\"Workspaces\",\"工作区\"],[\"Best of N\",\"多候选对比\"],[\"Labs\",\"实验功能\"],[\"Built-in Browser\",\"内置浏览器\"],[\"Side Panel Preview\",\"侧边栏预览\"],[\"Browser Subagent\",\"浏览器子智能体\"],[\"Sound\",\"声音\"],[\"Default Customizations\",\"默认自定义配置\"],[\"Customize Global Skills\",\"全局技能\"],[\"Custom Agents\",\"自定义智能体\"],[\"MCP Servers\",\"MCP 服务器\"]]);function _agZhSection(value){return _agZhSections.get(value)??value}\nconst _agZhSettingLabels=new Map([[\"Queued messages\",\"排队消息\"],[\"Enter to send\",\"按 Enter 发送\"],[\"Command setup script\",\"命令初始化脚本\"],[\"Enable terminal sandbox\",\"启用终端沙箱\"],[\"Terminal command auto execution\",\"自动执行终端命令\"],[\"Enable sounds for agent\",\"启用智能体提示音\"],[\"Enable notifications for agent\",\"启用智能体通知\"],[\"Conversation steps\",\"会话步骤\"],[\"Custom context menus\",\"自定义右键菜单\"],[\"Screen reader mode\",\"屏幕阅读器模式\"],[\"Conversation width\",\"会话宽度\"],[\"Terminal placement\",\"终端位置\"],[\"Markdown artifact width\",\"Markdown 产物宽度\"],[\"Context and quota indicator\",\"上下文与配额指示器\"],[\"Open links in\",\"链接打开方式\"],[\"Enable browser agent\",\"启用浏览器智能体\"],[\"Browser JavaScript execution policy\",\"浏览器 JavaScript 执行策略\"],[\"Prevent sleep\",\"阻止休眠\"],[\"Keep in menu bar\",\"保留在菜单栏\"],[\"Automatic check for updates\",\"自动检查更新\"],[\"Enable Remote Control\",\"启用远程控制\"],[\"Nickname\",\"昵称\"],[\"Send message\",\"发送消息\"],[\"Enable AI credit overages\",\"使用 AI 点数补充额度\"],[\"Contrast\",\"对比度\"],[\"Theme\",\"主题\"],[\"Permissions\",\"权限\"],[\"Voice\",\"语音\"]]);function _agZhSettingLabel(value){return _agZhSettingLabels.get(value)??value}\nconst _agZhSettingOptions=new Map([[\"Send Immediately\",\"立即发送\"],[\"Queue\",\"排队\"],[\"Auto\",\"自动\"],[\"Request Review\",\"请求审查\"],[\"Proceed in Sandbox\",\"在沙箱中执行\"],[\"Verbose\",\"详细\"],[\"Default\",\"默认\"],[\"Narrow\",\"窄\"],[\"Wide\",\"宽\"],[\"Fill\",\"填满\"],[\"Bottom Panel\",\"底部面板\"],[\"Side Panel\",\"侧边面板\"],[\"Disabled\",\"已禁用\"],[\"Always Proceed\",\"始终执行\"],[\"Built-in Browser\",\"内置浏览器\"],[\"New Tab\",\"新标签页\"],[\"External Browser\",\"外部浏览器\"],[\"New Workspace\",\"新建工作区\"],[\"No Project\",\"无项目\"],[\"Last Workspace\",\"上次使用的工作区\"],[\"Strong\",\"强\"]]);function _agZhSettingOption(value){return _agZhSettingOptions.get(value)??value}\nfunction _agZhRawScreenLabel(a,{renameProjectsToWorkspaces:b=!1}={}){switch(a){case \"General\":return\"General\";case \"Projects\":return b?\"Workspaces\":\"Projects\";case \"Agents\":return\"Agents\";case \"Environments\":return\"Environments\";case \"AgentAccess\":return\"Agent Access\";case \"App\":return\"Application\";case \"Appearance\":return\"Appearance\";case \"Shortcuts\":return\"Shortcuts\";case \"Notifications\":return\"Notifications\";case \"Models\":return\"Models\";case \"Credentials\":return\"Environment\";case \"Customizations\":return\"Customizations\";case \"Browser\":return\"Browser\";case \"Developer\":return\"Developer\";case \"Running\":return\"Running\";case \"Jetski Chat\":return\"Jetski Chat\";case \"Provide Feedback\":return\"Give Feedback\";case \"Account\":return\"Account\";default:return a}}\nfunction UU(a,{renameProjectsToWorkspaces:b=!1}={}){if(b&&a===\"Projects\")return _agZhScreenLabels.get(\"Workspaces\");if(_agZhScreenLabels.has(a))return _agZhScreenLabels.get(a);switch(a){case \"General\":return\"General\";case \"Projects\":return b?\"Workspaces\":\"Projects\";case \"Agents\":return\"Agents\";case \"Environments\":return\"Environments\";case \"AgentAccess\":return\"Agent Access\";case \"App\":return\"Application\";case \"Appearance\":return\"Appearance\";case \"Shortcuts\":return\"Shortcuts\";case \"Notifications\":return\"Notifications\";case \"Models\":return\"Models\";case \"Credentials\":return\"Environment\";case \"Customizations\":return\"Customizations\";\ncase \"Browser\":return\"Browser\";case \"Developer\":return\"Developer\";case \"Running\":return\"Running\";case \"Jetski Chat\":return\"Jetski Chat\";case \"Provide Feedback\":return\"Give Feedback\";case \"Account\":return\"Account\";"
+  ],
+  [
+    "scrollable:r=!1,ariaLabelledBy:t,ariaDescribedBy:w})=>{m=m?\"min-w-[140px]\"",
+    "scrollable:r=!1,ariaLabelledBy:t,ariaDescribedBy:w,formatOption:_agZhFormatOption})=>{m=m?\"min-w-[140px]\""
+  ],
+  [
+    "F.createElement(\"span\",\n{className:\"truncate\",id:y},d),F.createElement(Gy",
+    "F.createElement(\"span\",\n{className:\"truncate\",id:y},_agZhFormatOption?_agZhFormatOption(d):d),F.createElement(Gy"
+  ],
+  [
+    "M=E;I&&H&&(M=E+\" (disabled by admin)\");E=!!H&&!(u&&q);return F.createElement(iT,{key:D,value:D",
+    "display=_agZhFormatOption?_agZhFormatOption(E):E,M=I&&H?(_agZhFormatOption?`${display}（已被管理员禁用）`:E+\" (disabled by admin)\"):display;E=!!H&&!(u&&q);return F.createElement(iT,{key:D,value:D"
+  ],
+  [
+    "nativeOnMobile:r=!1,alignItems:t=\"center\"})=>{var w=vK(),u=vK()",
+    "nativeOnMobile:r=!1,alignItems:t=\"center\",formatOption:_agZhFormatOption})=>{var w=vK(),u=vK()"
+  ],
+  [
+    "nativeOnMobile:r,ariaLabelledBy:x,\nariaDescribedBy:u});return F.createElement(eU",
+    "nativeOnMobile:r,ariaLabelledBy:x,\nariaDescribedBy:u,formatOption:_agZhFormatOption});return F.createElement(eU"
+  ],
+  [
+    "F.createElement(zU,{label:b,description:c,value:u,options:d,displayResolver:f,onSelect:y,isOptionDisabled:z=>x(z).isDisabled",
+    "F.createElement(zU,{label:_agZhSettingLabel(b),formatOption:_agZhSettingOption,description:c,value:u,options:d,displayResolver:f,onSelect:y,isOptionDisabled:z=>x(z).isDisabled"
+  ],
+  [
+    "m=n(a,m);return F.createElement(eU,{label:b,labelId:p,description:c,descriptionId:q,rightElement:F.createElem",
+    "m=n(a,m);return F.createElement(eU,{label:_agZhSettingLabel(b),labelId:p,description:c,descriptionId:q,rightElement:F.createElem"
+  ],
+  [
+    "F.createElement(nrc,{label:b,description:c,learnMoreUrl:k,placeholder:d,value:h,onSave:l,rows:f})",
+    "F.createElement(nrc,{label:_agZhSettingLabel(b),description:c,learnMoreUrl:k,placeholder:d,value:h,onSave:l,rows:f})"
+  ],
+  [
+    "return F.createElement(hrc,\n{label:b",
+    "return F.createElement(hrc,\n{label:_agZhSettingLabel(b)"
+  ],
+  [
+    "return F.createElement(qrc,{label:b,description:c,value:w,options:d,onSelect:x,resolveOptionToLabel:g,resolveOptionToIconName:h",
+    "return F.createElement(qrc,{label:_agZhSettingLabel(b),description:c,value:w,options:d,onSelect:x,resolveOptionToLabel:g?z=>_agZhSettingOption(g(z)):g,resolveOptionToIconName:h"
+  ],
+  [
+    "key:f,title:d.title,id:d.id,collapsible:d.collapsible,defaultCollapsed:d.defaultCollapsed",
+    "key:f,title:_agZhSection(d.title),id:d.id,collapsible:d.collapsible,defaultCollapsed:d.defaultCollapsed"
+  ],
+  [
+    "let f=[d.screenLabel??UU(d.screen),d.section,d.description,...(d.keywords??[])].join(\" \").toLowerCase()",
+    "let f=[d.screenLabel,UU(d.screen),d.screen,_agZhRawScreenLabel(d.screen),d.section,_agZhSection(d.section),_agZhSettingLabel(d.label),d.description,...(d.keywords??[])].join(\" \").toLowerCase()"
+  ],
+  [
+    "function mEc(a){var b=a.screenLabel??UU(a.screen);return a.section?`${b} \\u203a ${a.section}`:b}",
+    "function mEc(a){var b=a.screenLabel??UU(a.screen);return a.section?`${b} \\u203a ${_agZhSection(a.section)}`:b}"
+  ],
+  [
+    "a&&f.map((t,w)=>{var u=mEc(t);return F.createElement(\"li\"",
+    "a&&f.map((t,w)=>{var u=mEc(t),zhLabel=_agZhSettingLabel(t.label);return F.createElement(\"li\""
+  ],
+  [
+    "className:\"text-sm text-foreground truncate\",title:t.label},t.label),u!==t.label&&F.createElement(\"span\"",
+    "className:\"text-sm text-foreground truncate\",title:zhLabel},zhLabel),u!==zhLabel&&F.createElement(\"span\""
+  ],
+  [
+    "var JU=({children:a,label:b,expanded:c,onExpandedChange:d})=>{b=b??\"Advanced Settings\";",
+    "var JU=({children:a,label:b,expanded:c,onExpandedChange:d})=>{b=b??\"高级设置\";"
+  ],
+  [
+    "d&&F.createElement(JU,\n{label:\"Advanced Settings\",expanded:f,onExpandedChange:g}",
+    "d&&F.createElement(JU,\n{label:\"高级设置\",expanded:f,onExpandedChange:g}"
+  ],
+  [
+    "nativeOnMobile:!0,label:S?\"This computer\":\"Permission preset\",description:Xc",
+    "nativeOnMobile:!0,label:S?\"This computer\":\"权限预设\",description:Xc"
+  ],
+  [
+    "nativeOnMobile:!0,label:\"Permission preset\",description:Xc,disabled:ua,tooltip:xa",
+    "nativeOnMobile:!0,label:\"权限预设\",description:Xc,disabled:ua,tooltip:xa"
+  ],
+  [
+    "return F.createElement(cU,{title:\"Appearance\",description:",
+    "return F.createElement(cU,{title:\"外观\",description:"
+  ],
+  [
+    "return F.createElement(F.Fragment,null,F.createElement(fU,{title:\"Appearance\",id:\"theme\"}",
+    "return F.createElement(F.Fragment,null,F.createElement(fU,{title:\"外观\",id:\"theme\"}"
+  ],
+  [
+    "F.createElement(qrc,{label:\"Theme\",value:g,options:f,resolveOptionToDescription:jze",
+    "F.createElement(qrc,{label:\"主题\",value:g,options:f,resolveOptionToDescription:jze"
+  ],
+  [
+    "jze=a=>{switch(a){case 2:return\"Light\";case 3:return\"Dark\";default:return\"System\"}}",
+    "jze=a=>{switch(a){case 2:return\"浅色\";case 3:return\"深色\";default:return\"跟随系统\"}}"
+  ],
+  [
+    "F.createElement(zU,{label:\"Font\",value:BZc(p),options:AZc,displayResolver:BZc",
+    "F.createElement(zU,{label:\"字体\",value:BZc(p),options:AZc,displayResolver:BZc"
+  ],
+  [
+    "F.createElement(zOb,{\"aria-label\":a??\"Message input\",\"data-testid\":b",
+    "F.createElement(zOb,{\"aria-label\":a??\"消息输入框\",\"data-testid\":b"
+  ],
+  [
+    "\"aria-label\":Yb?\"Unpin conversation\":\"Pin conversation\",\"data-testid\":\"conversation-pin-button\"",
+    "\"aria-label\":Yb?\"取消固定会话\":\"固定会话\",\"data-testid\":\"conversation-pin-button\""
+  ],
+  [
+    "a.setAttribute(\"aria-label\",\"Typeahead menu\");a.setAttribute(\"role\",\"listbox\")",
+    "a.setAttribute(\"aria-label\",\"输入建议菜单\");a.setAttribute(\"role\",\"listbox\")"
+  ],
+  [
+    "function Mwc({group:a,headerRight:b}){var c=(0,F.useId)(),d=a.buckets&&a.buckets.length>0;",
+    "const _agZhQuotaGroups=new Map([[\"Gemini Models\",\"Gemini 模型\"],[\"Claude and GPT models\",\"Claude 和 GPT 模型\"]]);\nconst _agZhQuotaLimits=new Map([[\"Weekly Limit Remaining\",[\"每周剩余额度\",\"weekly limit\",\"每周额度\"]],[\"Five Hour Limit Remaining\",[\"五小时剩余额度\",\"5-hour limit\",\"五小时额度\"]]]);\nfunction _agZhQuotaRefresh(text,limit){if(typeof text!==\"string\"||!limit)return text;const prefix=`You have used some of your ${limit[1]}, it will fully refresh in `,duration=text.startsWith(prefix)&&text.endsWith(\".\")?text.slice(prefix.length,-1):\"\";if(!/^(?:\\d+ days?(?:, \\d+ hours?)?(?:, \\d+ minutes?)?|\\d+ hours?(?:, \\d+ minutes?)?|\\d+ minutes?)$/.test(duration))return text;const visible=duration.replace(/(\\d+) (day|hour|minute)s?/g,(_,count,unit)=>count+({day:\" 天\",hour:\" 小时\",minute:\" 分钟\"})[unit]);return `已使用部分${limit[2]}，将在 ${visible.replaceAll(\", \",\" \")}后完全恢复。`}\nfunction Mwc({group:a,headerRight:b}){var c=(0,F.useId)(),d=a.buckets&&a.buckets.length>0;const zhGroup=_agZhQuotaGroups.get(a.displayName);"
+  ],
+  [
+    "F.createElement(\"span\",null,a.displayName),a.description&&d&&F.createElement(F.Fragment",
+    "F.createElement(\"span\",null,zhGroup??a.displayName),a.description&&d&&F.createElement(F.Fragment"
+  ],
+  [
+    "var h=axa(f);return F.createElement(Lwc,{key:f.bucketId||g,label:f.displayName,remainingFraction:h.remainingFraction,refreshText:h.refreshText,disabled:h.disabled})",
+    "var h=axa(f);const zhLimit=zhGroup?_agZhQuotaLimits.get(f.displayName):void 0;return F.createElement(Lwc,{key:f.bucketId||g,label:zhLimit?.[0]??f.displayName,remainingFraction:h.remainingFraction,refreshText:_agZhQuotaRefresh(h.refreshText,zhLimit),disabled:h.disabled})"
+  ]
+]

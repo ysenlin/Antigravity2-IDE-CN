@@ -1,0 +1,26 @@
+[
+  [
+    "a=(c?d:f)+\" Sends immediately\";d=(c?f:d)+\" Queues after the turn\";f+=\" On empty prompt, sends next in queue\";var g=c?a:d;c=c?d:a;return F.createElement(\"span\",{className:\"flex items-center gap-1 text-sm text-muted-foreground\"},F.createElement(\"span\",null,\"Keyboard shortcuts\")",
+    "a=(c?d:f)+\" 立即发送\";d=(c?f:d)+\" 本轮结束后排队发送\";f+=\" 输入为空时发送下一条排队消息\";var g=c?a:d;c=c?d:a;return F.createElement(\"span\",{className:\"flex items-center gap-1 text-sm text-muted-foreground\"},F.createElement(\"span\",null,\"键盘快捷键\")"
+  ],
+  [
+    "id:\"pin-workspace\",label:R?U?\"Unpin Workspace\":\"Unpin Project\":U?\"Pin Entire Workspace\":\"Pin Entire Project\",icon:D4(R?\"keep_off\":\n\"keep\"),testId:\"conversation-pin-workspace-menu-item\"",
+    "id:\"pin-workspace\",label:R?U?\"取消固定工作区\":\"取消固定项目\":U?\"固定整个工作区\":\"固定整个项目\",icon:D4(R?\"keep_off\":\n\"keep\"),testId:\"conversation-pin-workspace-menu-item\""
+  ],
+  [
+    "h=h?'No apps found for \"'+h+'\".':a===\"browse\"?\"No apps available.\":\"No apps connected yet. Connect one from Marketplace.\";return F.createElement(F.Fragment,null,F.createElement(hTd,null),F.createElement(X3,{title:a===\"browse\"?\"Apps\":\"Connected\"",
+    "h=h?'未找到与“'+h+'”匹配的应用。':a===\"browse\"?\"暂无可用应用。\":\"尚未连接任何应用。请从插件市场连接。\";return F.createElement(F.Fragment,null,F.createElement(hTd,null),F.createElement(X3,{title:a===\"browse\"?\"应用\":\"已连接\""
+  ],
+  [
+    "a!==void 0&&(h=String(a)+\"% left\");",
+    "a!==void 0&&(h=`剩余 ${String(a)}%`);"
+  ],
+  [
+    "text-secondary-foreground select-none\"},\"Covered by Banked Resets\")",
+    "text-secondary-foreground select-none\"},\"由储备重置额度覆盖\")"
+  ],
+  [
+    "\"aria-label\":\"More Plugins\",className:\"flex flex-col gap-3\"},F.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},F.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},\"More Plugins\")",
+    "\"aria-label\":\"更多插件\",className:\"flex flex-col gap-3\"},F.createElement(\"div\",{className:\"flex flex-col gap-1 px-3\"},F.createElement(\"h2\",{className:\"text-lg font-medium text-foreground\"},\"更多插件\")"
+  ]
+]

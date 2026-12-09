@@ -1,0 +1,90 @@
+[
+  [
+    "function JFc(a){return a.active?\"Working\":a.durationMs!==void 0&&a.durationMs>0?\"Worked for \"+WB(a.durationMs):\"Worked\"}",
+    "function JFc(a){return a.active?\"正在工作\":a.durationMs!==void 0&&a.durationMs>0?`已工作 ${WB(a.durationMs)}`:\"已工作\"}"
+  ],
+  [
+    "function CGc(a,b){var c=0,d=0,f=new Set;for(let k of a)if(!$W(k)&&!k.error&&(ZW(k)===\"edit\"||xGc(k))){a=rg(k);var g=KYb(a);g[0]?a=BGc(g[0]):a.step.case===\"listDirectory\"&&a.step.value.directoryPathUri?a=BGc(a.step.value.directoryPathUri):k.step.case===\"generic\"?(a=k.step.value.args,a=BGc(a?.Path??a?.AbsolutePath??a?.DirectoryPath)):a=void 0;if(g=a){if(f.has(g))continue;f.add(g)}a=k;var h=b;let l=rg(a);l.step.case===\"codeAction\"&&l.step.value.isArtifactFile||a.step.case===\"generic\"&&a.step.value.args?.ArtifactMetadata||\ng&&h&&MJ(g,h).kind===1?d++:c++}return c>0?c+d===1?\"file\":\"files\":d>0?d===1?\"artifact\":\"artifacts\":\"\"}",
+    "function CGc(a,b){var c=0,d=0,f=new Set;for(let k of a)if(!$W(k)&&!k.error&&(ZW(k)===\"edit\"||xGc(k))){a=rg(k);var g=KYb(a);g[0]?a=BGc(g[0]):a.step.case===\"listDirectory\"&&a.step.value.directoryPathUri?a=BGc(a.step.value.directoryPathUri):k.step.case===\"generic\"?(a=k.step.value.args,a=BGc(a?.Path??a?.AbsolutePath??a?.DirectoryPath)):a=void 0;if(g=a){if(f.has(g))continue;f.add(g)}a=k;var h=b;let l=rg(a);l.step.case===\"codeAction\"&&l.step.value.isArtifactFile||a.step.case===\"generic\"&&a.step.value.args?.ArtifactMetadata||\ng&&h&&MJ(g,h).kind===1?d++:c++}return c>0?\"文件\":d>0?\"产物\":\"\"}"
+  ],
+  [
+    "function Eod({steps:a,isRunning:b,artifactsDir:c,focus:d}){if(b&&d)return d;d=a.filter(g=>!$W(g)&&!g.error);if(b)return b=[...d].reverse().find(WN),a=a[a.length-1],b||!a||a.error||pg(a)!==\"plannerResponse\"?(d=b??d[d.length-1])?Dod(d,c):\"Working\":\"Thinking\";b=d.filter(g=>ZW(g)===\"other\");a=d.filter(g=>ZW(g)===\"terminal\");var f=d.filter(g=>ZW(g)===\"edit\");d=[];b.length>0&&(b=CGc(b,c),d.push(b?`Explored ${b}`:\"Explored\"));a.length>0&&d.push(`${d.length===0?\"Ran\":\"ran\"} ${a.length===1?\"command\":\"commands\"}`);\nf.length>0&&(c=CGc(f,c),d.push(`${d.length===0?\"Edited\":\"edited\"} ${c}`));return d.length>0?d.join(\", \"):\"Done\"}",
+    "function Eod({steps:a,isRunning:b,artifactsDir:c,focus:d}){if(b&&d)return d;d=a.filter(g=>!$W(g)&&!g.error);if(b)return b=[...d].reverse().find(WN),a=a[a.length-1],b||!a||a.error||pg(a)!==\"plannerResponse\"?(d=b??d[d.length-1])?Dod(d,c):\"正在工作\":\"思考中\";b=d.filter(g=>ZW(g)===\"other\");a=d.filter(g=>ZW(g)===\"terminal\");var f=d.filter(g=>ZW(g)===\"edit\");d=[];b.length>0&&(b=CGc(b,c),d.push(b?`已探索${b}`:\"已探索\"));a.length>0&&d.push(\"已运行命令\");\nf.length>0&&(c=CGc(f,c),d.push(c?`已编辑${c}`:\"已编辑\"));return d.length>0?d.join(\"，\"):\"已完成\"}"
+  ],
+  [
+    "runCommand:function(a){var b=rg(a);if(b.step.case!==\"runCommand\")return null;a=b.step.value.commandLine;return(b=b.metadata?.toolSummary)&&a?`Ran command: ${b} (\\`${a}\\`)`:a?`Ran command: \\`${a}\\``:\"Ran command\"}",
+    "runCommand:function(a){var b=rg(a);if(b.step.case!==\"runCommand\")return null;a=b.step.value.commandLine;return(b=b.metadata?.toolSummary)&&a?`运行命令：${b}（\\`${a}\\`）`:a?`运行命令：\\`${a}\\``:\"运行命令\"}"
+  ],
+  [
+    "mcpTool:function(a){var b=rg(a);if(b.step.case!==\"mcpTool\")return null;var c=b.step.value,d=c.serverName;c=c.toolCall?.name;return(a=\nR2({toolAction:b.metadata?.toolAction,toolSummary:b.metadata?.toolSummary,isRunning:VN(a.status)}))?d?`${a} (${d})`:a:d&&c?`Used MCP tool: ${d}/${c}`:d?`Used MCP tool: ${d}`:\"Used MCP tool\"}",
+    "mcpTool:function(a){var b=rg(a);if(b.step.case!==\"mcpTool\")return null;var c=b.step.value,d=c.serverName;c=c.toolCall?.name;return(a=\nR2({toolAction:b.metadata?.toolAction,toolSummary:b.metadata?.toolSummary,isRunning:VN(a.status)}))?d?`${a} (${d})`:a:d&&c?`使用 MCP 工具：${d}/${c}`:d?`使用 MCP 工具：${d}`:\"使用 MCP 工具\"}"
+  ],
+  [
+    "var yEd=(a,b)=>{if(b)return\"Rejected\";if(a===L.CortexStepStatus.CANCELED)return\"Canceled\";if(a===L.CortexStepStatus.INTERRUPTED)return\"Interrupted\";if(a===L.CortexStepStatus.ERROR)return\"Errored\"};",
+    "var yEd=(a,b)=>{if(b)return\"已拒绝\";if(a===L.CortexStepStatus.CANCELED)return\"已取消\";if(a===L.CortexStepStatus.INTERRUPTED)return\"已中断\";if(a===L.CortexStepStatus.ERROR)return\"出错\"};"
+  ],
+  [
+    "function DOd({taskTitles:a,subagents:b},{hideSubagents:c=!1}={}){var d=c||b===\"uncounted\"?0:b;c=a.length;if(b!==0&&d===0&&c===0)return\"background work\";b=[];d>0&&b.push(d===1?\"1 subagent\":`${d} subagents`);c>0&&b.push(c===1?\"1 background task\":`${c} background tasks`);if(b.length!==0){if(c===0)return b.join(\" and \");a=a.slice(0,2).join(\", \");c=c>2?`, +${c-2} more`:\"\";return`${b.join(\" and \")}: ${a}${c}`}}",
+    "function DOd({taskTitles:a,subagents:b},{hideSubagents:c=!1}={}){var d=c||b===\"uncounted\"?0:b;c=a.length;if(b!==0&&d===0&&c===0)return\"后台工作\";b=[];d>0&&b.push(`${d} 个子智能体`);c>0&&b.push(`${c} 项后台任务`);if(b.length!==0){if(c===0)return b.join(\" 和 \");a=a.slice(0,2).join(\", \");c=c>2?`，另有 ${c-2} 项`:\"\";return`${b.join(\" 和 \")}：${a}${c}`}}"
+  ],
+  [
+    "||(l&&J===\"Running\"?\"Ran\":J);l=f?.interact",
+    "||(l&&J===\"Running\"?\"已运行\":J);l=f?.interact"
+  ],
+  [
+    "WB=a=>{a=Math.max(1,Math.floor(a/1E3));if(a<60)return`${a}s`;var b=Math.floor(a/60);if(b<60)return`${b}m`;a=Math.floor(b/60);var c=Math.floor(a/24);b%=60;return c>0?`${c}d ${a%24}h ${b}m`:b>0?`${a}h ${b}m`:`${a}h`}",
+    "WB=a=>{a=Math.max(1,Math.floor(a/1E3));if(a<60)return`${a} 秒`;var b=Math.floor(a/60);if(b<60)return`${b} 分钟`;a=Math.floor(b/60);var c=Math.floor(a/24);b%=60;return c>0?`${c} 天 ${a%24} 小时 ${b} 分钟`:b>0?`${a} 小时 ${b} 分钟`:`${a} 小时`}"
+  ],
+  [
+    "a===void 0&&(a=\"Worked for \"+WB(OGc(b)));return{headerText:a,isActive:!c,triggerVisible:c",
+    "a===void 0&&(a=`已工作 ${WB(OGc(b))}`);return{headerText:a,isActive:!c,triggerVisible:c"
+  ],
+  [
+    "w=`${w} ${w===1?\"update\":\"updates\"}`;r=r>0?`Worked for ${WB(r)} \\u00b7 ${w}`:w;",
+    "w=`${w} 条更新`;r=r>0?`已工作 ${WB(r)} \\u00b7 ${w}`:w;"
+  ],
+  [
+    "if(b===\"escalate_admin\")return{text:\"Waiting for approval to grant administrator access\",action:b",
+    "if(b===\"escalate_admin\")return{text:\"等待批准授予管理员权限\",action:b"
+  ],
+  [
+    "if(b)return{text:`Waiting for approval to ${r5c(b).toLowerCase()}${g?.target?`: ${g.target}`:\"\"}`,action:b,toolName:a",
+    "if(b)return{text:`等待批准${_agZhPermNames[b]??\"访问\"}${g?.target?`：${g.target}`:\"\"}`,action:b,toolName:a"
+  ],
+  [
+    "return{text:b&&b!==\na?b:\"Waiting for your approval\",toolName:a,...(m?{permission:m}:{})}",
+    "return{text:b&&b!==\na?b:\"等待您批准\",toolName:a,...(m?{permission:m}:{})}"
+  ],
+  [
+    "function Lsd(a,b){b=b??\"\";switch(a){case \"read_file\":return\"Requesting permission to read \"+b;case \"write_file\":return\"Requesting permission to write \"+b;case \"command\":return\"Requesting permission to run \"+b;case \"unsandboxed\":return\"Requesting permission to run (unsandboxed) \"+b;case \"mcp\":return\"Requesting permission to use \"+b;case \"read_url\":return\"Requesting permission to read \"+b;case \"download_url\":return\"Requesting permission to download from \"+b;case \"escalate_admin\":return\"Requesting permission to grant administrator access for \"+\nb;default:return\"Requesting permission to access \"+b}}",
+    "const _agZhPermNames={read_file:\"读取文件\",write_file:\"写入文件\",command:\"运行命令\",unsandboxed:\"在沙箱外运行命令\",mcp:\"使用 MCP 工具\",read_url:\"读取网址\",download_url:\"从此网站下载\",escalate_admin:\"授予管理员权限\"};\nfunction Lsd(a,b){b=b??\"\";return `正在请求${_agZhPermNames[a]??\"访问\"}权限：${b}`}"
+  ],
+  [
+    "\"custom\"&&(q===\"escalate_admin\"?iq(\"Requesting a one-time administrator (UAC) elevation\"):iq(Lsd(q,r)))",
+    "\"custom\"&&(q===\"escalate_admin\"?iq(\"正在请求一次性管理员（UAC）权限\"):iq(`正在请求${_agZhPermNames[q]??\"访问\"}权限：${r}`))"
+  ],
+  [
+    "var xCd=({sourceTrajectoryStepInfo:a,error:b,clearError:c,sendInteraction:d})=>{var f=(0,F.useContext)(eJ)?.isHostReadOnly,g=a.trajectoryId,h=a.stepIndex,k=a.cascadeId;a=(0,F.useCallback)(m=>{m&&(m.stopPropagation(),m.preventDefault());d(k,g,h,{case:\"browserAction\",value:zc(L.CascadeBrowserActionInteractionSchema,{confirm:!0})},\"Failed to approve browser interaction\")},[d,k,g,h,\"Failed to approve browser interaction\"]);var l=(0,F.useCallback)(m=>{m&&(m.stopPropagation(),m.preventDefault());d(k,g,\nh,{case:\"browserAction\",value:zc(L.CascadeBrowserActionInteractionSchema,{confirm:!1})},\"Failed to reject browser interaction\")},[d,k,g,h,\"Failed to reject browser interaction\"]);b=F.createElement(\"div\",{className:\"flex w-full flex-col gap-y-2\"},b?F.createElement(\"div\",{className:\"px-2\"},F.createElement(pud,{message:b,onTryAgain:()=>c?.(),className:\"p-2\"})):F.createElement(\"div\",{className:\"flex w-full flex-row items-center justify-between\"},F.createElement(F.Fragment,null,F.createElement(\"span\",\n{className:\"flex flex-row items-center justify-center gap-x-1\"},F.createElement(\"span\",null,\"Confirmation required to execute this step\"))),F.createElement(\"div\",{className:\"flex flex-row gap-x-1\"},F.createElement(BH,{variant:\"secondary\",size:\"xs\",onClick:l,className:\"font-normal\"},\"Deny\"),F.createElement(BH,{variant:\"primary\",size:\"xs\",onClick:a,className:\"font-normal\",\"aria-label\":\"Confirm Browser Interaction\"},\"Confirm\"))));",
+    "var xCd=({sourceTrajectoryStepInfo:a,error:b,clearError:c,sendInteraction:d})=>{var f=(0,F.useContext)(eJ)?.isHostReadOnly,g=a.trajectoryId,h=a.stepIndex,k=a.cascadeId;a=(0,F.useCallback)(m=>{m&&(m.stopPropagation(),m.preventDefault());d(k,g,h,{case:\"browserAction\",value:zc(L.CascadeBrowserActionInteractionSchema,{confirm:!0})},\"批准浏览器操作失败\")},[d,k,g,h,\"批准浏览器操作失败\"]);var l=(0,F.useCallback)(m=>{m&&(m.stopPropagation(),m.preventDefault());d(k,g,\nh,{case:\"browserAction\",value:zc(L.CascadeBrowserActionInteractionSchema,{confirm:!1})},\"拒绝浏览器操作失败\")},[d,k,g,h,\"拒绝浏览器操作失败\"]);b=F.createElement(\"div\",{className:\"flex w-full flex-col gap-y-2\"},b?F.createElement(\"div\",{className:\"px-2\"},F.createElement(pud,{message:b,onTryAgain:()=>c?.(),className:\"p-2\"})):F.createElement(\"div\",{className:\"flex w-full flex-row items-center justify-between\"},F.createElement(F.Fragment,null,F.createElement(\"span\",\n{className:\"flex flex-row items-center justify-center gap-x-1\"},F.createElement(\"span\",null,\"确认是否执行此步骤\"))),F.createElement(\"div\",{className:\"flex flex-row gap-x-1\"},F.createElement(BH,{variant:\"secondary\",size:\"xs\",onClick:l,className:\"font-normal\"},\"拒绝\"),F.createElement(BH,{variant:\"primary\",size:\"xs\",onClick:a,className:\"font-normal\",\"aria-label\":\"确认浏览器操作\"},\"确认\"))));"
+  ],
+  [
+    "label:\"Deny\",isDisabled:!q||V||x||!!aa,isDimmed:!!aa,testId:\"inline-permission-deny\"",
+    "label:\"拒绝\",isDisabled:!q||V||x||!!aa,isDimmed:!!aa,testId:\"inline-permission-deny\""
+  ],
+  [
+    "CortexStepStatus.INVALID)return\"Invalid tool call\";switch(a.step.case){case \"code",
+    "CortexStepStatus.INVALID)return\"无效的工具调用\";switch(a.step.case){case \"code"
+  ],
+  [
+    "ol\",{\"aria-label\":\"Browser steps\",className:\"flex flex-col gap-0",
+    "ol\",{\"aria-label\":\"浏览器步骤\",className:\"flex flex-col gap-0"
+  ],
+  [
+    "e:\"text-secondary-foreground\"},\"Tool arguments\"),F.createElement(",
+    "e:\"text-secondary-foreground\"},\"工具参数\"),F.createElement("
+  ],
+  [
+    "e:\"text-secondary-foreground\"},\"Tool Output\");",
+    "e:\"text-secondary-foreground\"},\"工具输出\");"
+  ]
+]

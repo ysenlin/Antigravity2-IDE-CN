@@ -56,8 +56,8 @@ test('IDE JSONC editor changes only the top-level locale and refuses invalid or 
     assert.match(added, /"locale"\s*:\s*"zh-cn"/);
 });
 
-const TARGET_IDE_VERSION = '2.9.0';
-const TARGET_COMMIT = '021820754b38bd33967f549fa46e3962c493e320';
+const TARGET_IDE_VERSION = '2.10.0';
+const TARGET_COMMIT = 'e712547946e22d9e25f4b8d2c262da5f6862ac8b';
 const SETTINGS_MODULE = 'vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution';
 const RULE_MODULES = ['out_main', 'jetski_main', 'workbench', 'antigravity_extension', 'agy_vscode_extension'];
 
@@ -470,12 +470,13 @@ test('Windows atomic publication flushes a writable file handle without opening 
     assert.deepEqual(opens, ['r+']);
 });
 
-test('inspectInstallation rejects any version or commit outside the 2.9.0 target', (t) => {
-    const previousCommit = '8dc5315afe097a21a6cb38dda76edc0835dfabfa';
+test('inspectInstallation rejects any version or commit outside the 2.10.0 target', (t) => {
+    const previousCommit = '021820754b38bd33967f549fa46e3962c493e320';
     for (const [ideVersion, commit] of [
-        ['2.8.0', previousCommit],
-        ['2.8.0', TARGET_COMMIT],
+        ['2.9.0', previousCommit],
+        ['2.9.0', TARGET_COMMIT],
         [TARGET_IDE_VERSION, previousCommit],
+        ['2.8.0', '8dc5315afe097a21a6cb38dda76edc0835dfabfa'],
     ]) {
         const fixture = createFixture(t, { ideVersion, commit });
         const result = inspectInstallation(fixture.options);
@@ -923,7 +924,7 @@ test('applyPatch creates a version-bound external backup manifest', (t) => {
     const manifest = JSON.parse(fs.readFileSync(result.manifestPath, 'utf8'));
     assert.equal(manifest.ideVersion, TARGET_IDE_VERSION);
     assert.equal(manifest.commit, TARGET_COMMIT);
-    assert.equal(manifest.patchVersion, '2.9.0.1');
+    assert.equal(manifest.patchVersion, '2.10.0.1');
     assert.equal(manifest.files['out/main.js'].originalSha256, digest(fixture.original['out/main.js']));
 });
 
@@ -1019,7 +1020,7 @@ test('applyPatch rejects foreign or partial markers and a patched state without 
 
 test('applyPatch validates an existing manifest before reusing backups or returning idempotently', (t) => {
     for (const mutate of [
-        manifest => { manifest.patchVersion = '2.9.0.0'; },
+        manifest => { manifest.patchVersion = '2.10.0.0'; },
         manifest => { manifest.schemaVersion = 99; },
         manifest => { manifest.files['out/main.js'].target = path.join(os.tmpdir(), 'outside.js'); },
         manifest => { manifest.files['out/main.js'].patchedSha256 = 'wrong'; },
@@ -1700,7 +1701,7 @@ test('native bundle paths match loader paths and the hub source has an explicit 
     const { BUNDLE_PATHS } = require('../patch_core');
     const { MODULE_PATHS } = require('../rules_loader');
     const { agy_hub_web, agy_hub_web_macos150, agy_hub_web_151, agy_hub_web_152, agy_hub_web_159,
-        agy_hub_web_1514, agy_hub_web_1515, agy_hub_web_1516, agy_hub_web_1517, agy_hub_web_1518, agy_hub_web_1522, ...nativePaths } = MODULE_PATHS;
+        agy_hub_web_1514, agy_hub_web_1515, agy_hub_web_1516, agy_hub_web_1517, agy_hub_web_1518, agy_hub_web_1522, agy_hub_web_1527, ...nativePaths } = MODULE_PATHS;
     assert.deepEqual(BUNDLE_PATHS, nativePaths);
     assert.equal(agy_hub_web, 'agy_hub_web/main.js');
     assert.equal(agy_hub_web_macos150, 'agy_hub_web_macos150/main.js');
@@ -1713,6 +1714,7 @@ test('native bundle paths match loader paths and the hub source has an explicit 
     assert.equal(agy_hub_web_1517, 'agy_hub_web_1517/main.js');
     assert.equal(agy_hub_web_1518, 'agy_hub_web_1518/main.js');
     assert.equal(agy_hub_web_1522, 'agy_hub_web_1522/main.js');
+    assert.equal(agy_hub_web_1527, 'agy_hub_web_1527/main.js');
 });
 
 test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign Antigravity product directory', (t) => {

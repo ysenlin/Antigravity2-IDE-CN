@@ -22,6 +22,7 @@ HUB_SAMPLE_ENV = {
     "agy_hub_web_1517": "ANTIGRAVITY_HUB_1517_SAMPLE",
     "agy_hub_web_1518": "ANTIGRAVITY_HUB_1518_SAMPLE",
     "agy_hub_web_1522": "ANTIGRAVITY_HUB_1522_SAMPLE",
+    "agy_hub_web_1527": "ANTIGRAVITY_HUB_1527_SAMPLE",
 }
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RULES_ROOT = PROJECT_ROOT / "translations" / "rules"
@@ -43,7 +44,7 @@ EXTENSION_TRANSLATIONS = Path("translations/extensions/google.google-antigravity
 ANTIGRAVITY_MANIFEST = (
     INSTALL_APP / "extensions/agy/package.json" if INSTALL_APP else None
 )
-PATCH_MARKER = "/* zh-hans-patched-v2.9.0.1 */"
+PATCH_MARKER = "/* zh-hans-patched-v2.10.0.1 */"
 
 
 def load_rule_index():
@@ -135,10 +136,10 @@ class PatchRegressionTests(unittest.TestCase):
         required = [*RULE_SAMPLES.values(), INSTALL_APP / "product.json", INSTALL_APP / "out/nls.messages.json"]
         missing = [str(path) for path in required if not path.is_file()]
         if missing:
-            raise AssertionError(f"缺少显式 Antigravity IDE 2.9.0 样本文件: {missing}")
+            raise AssertionError(f"缺少显式 Antigravity IDE 2.10.0 样本文件: {missing}")
         product = json.loads((INSTALL_APP / "product.json").read_text(encoding="utf-8"))
-        if product.get("ideVersion") != "2.9.0" or product.get("commit") != "021820754b38bd33967f549fa46e3962c493e320":
-            raise AssertionError("显式样本版本/commit 不匹配 2.9.0")
+        if product.get("ideVersion") != "2.10.0" or product.get("commit") != "e712547946e22d9e25f4b8d2c262da5f6862ac8b":
+            raise AssertionError("显式样本版本/commit 不匹配 2.10.0")
         for path in required:
             if "zh-hans-patched" in path.read_text(encoding="utf-8"):
                 raise AssertionError(f"显式样本包含汉化 marker: {path}")

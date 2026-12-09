@@ -1,0 +1,306 @@
+[
+  [
+    ":!0,screen:\"Browser\",label:\"Enable browser agent\",description:\"Let the agent open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.\",settingType:\"switch\"}],[\"browserJsExecutionPolicy\"",
+    ":!0,screen:\"Browser\",label:\"Enable browser agent\",description:\"允许智能体打开网址、读取网页并与网页内容交互。这可让智能体获取重要信息和验证手段，但集成浏览器也会增加外部恶意方利用漏洞的风险。\",\nsettingType:\"switch\"}],[\"browserJsExecutionPolicy\""
+  ],
+  [
+    "}},\"Delete all\")",
+    "}},\"全部删除\")"
+  ],
+  [
+    "ariaDescribedBy:n,title:\"Clear Browsing Data?\"",
+    "ariaDescribedBy:n,title:\"清除浏览数据？\""
+  ],
+  [
+    "\"Choose what to clear from the built-in browser. It can't be undone.\"),F.createElement(\"div\",{className:\"flex flex-col gap-3 mb-3\"}",
+    "\"选择要从内置浏览器清除的数据。此操作无法撤销。\"),F.createElement(\"div\",{className:\"flex flex-col gap-3 mb-3\"}"
+  ],
+  [
+    "\"data-testid\":\"browser-clear-data-agent-warning\",className:\"text-warning leading-relaxed mb-3\"},\"An agent is using the built-in browser. Clearing its data signs the agent out of sites and may interrupt its task.\"",
+    "\"data-testid\":\"browser-clear-data-agent-warning\",className:\"text-warning leading-relaxed mb-3\"},\"有智能体正在使用内置浏览器。清除浏览数据会让智能体退出网站登录，并可能中断其任务。\""
+  ],
+  [
+    "\"data-testid\":\"browser-clear-data-error\",className:\"text-error mb-3\"},\"Couldn't clear browsing data. Try again.\"",
+    "\"data-testid\":\"browser-clear-data-error\",className:\"text-error mb-3\"},\"无法清除浏览数据，请重试。\""
+  ],
+  [
+    "teElement(rE,{size:16}),\"Loading cookies\\u2026\"):x.status===\"error\"?ka=",
+    "teElement(rE,{size:16}),\"正在加载 Cookie…\"):x.status===\"error\"?ka="
+  ],
+  [
+    "\"browser-site-data-error\",className:\"text-error\"},\"Couldn't load cookies.\"),F.createElement(BH,{variant:\"secondary\"",
+    "\"browser-site-data-error\",className:\"text-error\"},\"无法加载 Cookie。\"),F.createElement(BH,{variant:\"secondary\""
+  ],
+  [
+    "reground outline-none\"},\"No sites have cookies in the built-in browser.\"):(ka=null,I&&(ka=\"Could",
+    "reground outline-none\"},\"目前没有网站在内置浏览器中保存 Cookie。\"):(ka=null,I&&(ka=\"Could"
+  ],
+  [
+    "title:\"Cookies by Site\",ariaDescribedBy:m,scrollToBottomOnOpen:!1",
+    "title:\"按网站查看 Cookie\",ariaDescribedBy:m,scrollToBottomOnOpen:!1"
+  ],
+  [
+    "\"Search sites...\"",
+    "\"搜索网站…\""
+  ],
+  [
+    ",F.createElement(fU,{title:\"Customize Shortcuts\",subtitle:\"All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.\"},F.createElement(dU,null,F.createElement",
+    ",F.createElement(fU,{title:\"自定义快捷键\",subtitle:\"当前生效的 Antigravity 快捷键和用户自定义规则均由 VS Code 管理。\"},F.createElement(dU,null,F.createElement"
+  ],
+  [
+    "\"text-xs text-muted-foreground leading-relaxed\"},\"Inspect live bindings or record custom key chords filtered to\",\" \",F.createElement(\"code\",{className",
+    "\"text-xs text-muted-foreground leading-relaxed\"},\"查看当前快捷键或录制自定义组合键，范围为\",\" \",F.createElement(\"code\",{className"
+  ],
+  [
+    "on\",\ngetDescription:()=>\"Enter always submits. This adds a second shortcut.\"},{commandId:\"conversati",
+    "on\",\ngetDescription:()=>\"Enter 始终用于提交。此处可添加第二个快捷键。\"},{commandId:\"conversati"
+  ],
+  [
+    "overrides:{getLabel:()=>\"Terminal: Select All\"}},\n{commandId:\"zoomIn\",",
+    "overrides:{getLabel:()=>\"终端：全选\"}},\n{commandId:\"zoomIn\","
+  ],
+  [
+    "d\":f?b:void 0,\"aria-label\":\"Interface Layout\",disabled:p,value:n,onValueChang",
+    "d\":f?b:void 0,\"aria-label\":\"界面布局\",disabled:p,value:n,onValueChang"
+  ],
+  [
+    "createElement(fU,{title:\"Interface Layout\",id:\"general-interface-l",
+    "createElement(fU,{title:\"界面布局\",id:\"general-interface-l"
+  ],
+  [
+    "\"Services this plugin connects to on your behalf.\"",
+    "\"此插件代表您连接的服务。\""
+  ],
+  [
+    "\"px-2 text-sm text-muted-foreground\"},\"Couldn't load your SSH hosts. You can still type one.\"),ua&&F.createElement(\"p\",\n{className",
+    "\"px-2 text-sm text-muted-foreground\"},\"无法加载 SSH 主机列表，您仍可手动输入。\"),ua&&F.createElement(\"p\",{className"
+  ],
+  [
+    "\"failed\"?F.createElement(aHd,null,\"Couldn't load your SSH hosts\"):F.createElement(nL,{disabled:!",
+    "\"failed\"?F.createElement(aHd,null,\"无法加载 SSH 主机列表\"):F.createElement(nL,{disabled:!"
+  ],
+  [
+    ":12,className:\"shrink-0\"}),\"Loading hosts\\u2026\"),p===\"failed\"&&F.createElement(",
+    ":12,\nclassName:\"shrink-0\"}),\"正在加载主机…\"),p===\"failed\"&&F.createElement("
+  ],
+  [
+    "\"truncate flex-1 min-w-0 text-muted-foreground\"},\n\"Loading Hosts\\u2026\"));return F.createElement(F.Fragment",
+    "\"truncate flex-1 min-w-0 text-muted-foreground\"},\"正在加载主机…\"));\nreturn F.createElement(F.Fragment"
+  ],
+  [
+    "function bHd(a,b){return a?\"No matching hosts\":b>0?b===1?\"1 hidden host\":`${b} hidden hosts`:\"No hosts in ~/.ssh/config yet\"}\nfunction aHd({children:a}){return",
+    "function bHd(a,b){return a?\"没有匹配的主机\":b>0?b===1?\"1 hidden host\":`${b} hidden hosts`:\"~/.ssh/config 中暂无主机\"}\nfunction aHd({children:a}){return"
+  ],
+  [
+    "e:m,title:l===\"newProject\"?\"Open SSH Host\":\"Connect to SSH Host\",className:\"max-w-md\",innerConte",
+    "e:m,title:l===\"newProject\"?\"打开 SSH 主机\":\"连接到 SSH 主机\",className:\"max-w-md\",innerConte"
+  ],
+  [
+    "\"sshRemote.connectToHost\"]:{get label(){return\"Connect to SSH Host\\u2026\"},icon:\"terminal\"},[\"sshRemote.stopServer\"",
+    "\"sshRemote.connectToHost\"]:{get label(){return\"连接到 SSH 主机…\"},icon:\"terminal\"},[\"sshRemote.stopServer\""
+  ],
+  [
+    "className:\"truncate flex-1 min-w-0\",title:b},\"Connect to SSH Host\\u2026\"",
+    "className:\"truncate flex-1 min-w-0\",title:b},\"连接到 SSH 主机…\""
+  ],
+  [
+    "\"user@host:port\",\"aria-label\":\"SSH host\",\n\"aria-describedby\":m?`${Y} ${B}",
+    "\"user@host:port\",\"aria-label\":\"SSH 主机\",\"aria-describedby\":m?`${Y} ${B}"
+  ],
+  [
+    "({kind:\"forget\",tooltip:\"Remove from Recent\",label:\"Remove \"+wa.host",
+    "({kind:\"forget\",tooltip:\"从最近使用中移除\",label:\"Remove \"+wa.host"
+  ],
+  [
+    ",tooltip:wa?\"Hide from this list\":\"Show in the list again\",label:wa?ia",
+    ",tooltip:wa?\"从此列表隐藏\":\"重新在列表中显示\",label:wa?ia"
+  ],
+  [
+    ",role:\"group\",\"aria-label\":\"Hidden hosts\",hidden:!O,className:\"flex flex-",
+    ",role:\"group\",\"aria-label\":\"已隐藏的主机\",hidden:!O,className:\"flex flex-"
+  ],
+  [
+    "&&h.current?.focus(),f())}},\"Use Default\"),a&&F.createElement(zH,{id:g,content",
+    "&&h.current?.focus(),f())}},\"使用默认配置\"),a&&F.createElement(zH,{id:g,content"
+  ],
+  [
+    "=null||R.length===0),Aa=\"No hosts in \"+(Z??\"~/.ssh/config\")+\" ",
+    "=null||R.length===0),Aa=\"没有主机，配置文件：\"+(Z??\"~/.ssh/config\")+\" "
+  ],
+  [
+    "placeholder:\"Search Hosts\\u2026\",\"data-testid\":\"project-selector-ssh-host-search\"",
+    "placeholder:\"搜索主机…\",\"data-testid\":\"project-selector-ssh-host-search\""
+  ],
+  [
+    "\"SSH Host\\u2026\",tooltipText:\"Create a project on a machine you reach over SSH. It opens in that host's own window.\",disabled:!1,icon:jHd,onClick:a.",
+    "\"SSH Host\\u2026\",tooltipText:\"在可通过 SSH 访问的主机上创建项目。项目将在该主机的独立窗口中打开。\",disabled:!1,icon:jHd,onClick:a."
+  ],
+  [
+    "PROJECT_SETTINGS_SAVE_FAILED,H);h({title:\"Failed to unarchive local project\",message:ar(br(H)).trim()||\"Unknown error\"",
+    "PROJECT_SETTINGS_SAVE_FAILED,H);h({title:\"取消归档本地项目失败\",message:ar(br(H)).trim()||\"Unknown error\""
+  ],
+  [
+    "Unknown error\";h({title:\"Failed to clone project locally\",message:`${V}${K.length",
+    "Unknown error\";h({title:\"在本地克隆项目失败\",message:`${V}${K.length"
+  ],
+  [
+    "Name:\"w-full\",\"aria-label\":\"Project location\",\"data-testid\":\"project-location",
+    "Name:\"w-full\",\"aria-label\":\"项目位置\",\"data-testid\":\"project-location"
+  ],
+  [
+    "createElement(Vrd,{statusText:l?\"Waiting for subagent\":k,leadingIcon:w,shimmerActive:!",
+    "createElement(Vrd,{statusText:l?\"正在等待子智能体\":k,leadingIcon:w,shimmerActive:!"
+  ],
+  [
+    "t-xl font-medium mb-2\"},\"Access restricted\"),F.createElement(ZI.Pro",
+    "t-xl font-medium mb-2\"},\"访问受限\"),F.createElement(ZI.Pro"
+  ],
+  [
+    "tion-unavailable\",title:\"This side question isn't available in this conversation.\"}):p===void 0&&(m=Ur(m,r",
+    "tion-unavailable\",title:\"此会话中无法查看这条分支提问。\"}):p===void 0&&(m=Ur(m,r"
+  ],
+  [
+    "\"artifact-export-error-toast\",title:\"Failed to export artifact\",message:br(ba)})}}finally{ea()}",
+    "\"artifact-export-error-toast\",title:\"导出交付件失败\",message:br(ba)})}}finally{ea()}"
+  ],
+  [
+    "ding\":return\"Not started\";case \"in_progress\":return\"In progress\";case \"done\"",
+    "ding\":return\"未开始\";case \"in_progress\":return\"进行中\";case \"done\""
+  ],
+  [
+    "\"px-1 pt-2 pb-0.5 text-xs text-muted-foreground\"},\"Couldn't search files\"),c&&F.createElement(\"div\",{role",
+    "\"px-1 pt-2 pb-0.5 text-xs text-muted-foreground\"},\"无法搜索文件\"),c&&F.createElement(\"div\",{role"
+  ],
+  [
+    "\"review-plugin-source-caution\"},\"Review contents\"):F.createElement(BH,{asChild:!0",
+    "\"review-plugin-source-caution\"},\"查看内容\"):\nF.createElement(BH,{asChild:!0"
+  ],
+  [
+    "\"confirm-plugin-source-caution\"},\"Add anyway\"))))};function M3({flow:a}){var",
+    "\"confirm-plugin-source-caution\"},\n\"仍然添加\"))))};function M3({flow:a}){var"
+  ],
+  [
+    "message:`${Dj}.`,action:{label:\"View MCP servers\",onClick:()=>{A(\"mcp\")}}}),ka.suggestedPrompts",
+    "message:`${Dj}.`,action:{label:\"查看 MCP 服务器\",onClick:()=>{A(\"mcp\")}}}),ka.suggestedPrompts"
+  ],
+  [
+    "F.createElement(OQd,{label:\"No longer available\",tooltip:\"Removed from the marketplace. Stays installed until you uninstall it.\",testId:\"bundle-unavailable-note\"",
+    "F.createElement(OQd,{label:\"已下架\",tooltip:\"已从市场下架，已安装的插件可保留至您卸载为止。\",testId:\"bundle-unavailable-note\""
+  ],
+  [
+    "F.createElement(OQd,{label:\"Installed separately\",tooltip:\"Disabling or removing this bundle doesn't affect it.\",testId:\"bundle-installed-separately\"",
+    "F.createElement(OQd,{label:\"单独安装\",tooltip:\"停用或移除此插件集不会影响单独安装的插件。\",testId:\"bundle-installed-separately\""
+  ],
+  [
+    "ja===\"install\"?\"Adding...\":\"Add bundle\"))),F.createElement(\"p\",\n{className",
+    "ja===\"install\"?\"Adding...\":\"添加插件集\"))),F.createElement(\"p\",\n{className"
+  ],
+  [
+    ",q===\"install\"?\"Adding...\":\"Add bundle\"))))};function aRd({bundle:a,cautionedMembers",
+    ",q===\"install\"?\"Adding...\":\"添加插件集\"))))};function aRd({bundle:a,cautionedMembers"
+  ],
+  [
+    "\"text-muted-foreground px-3 py-4\"},\n\"No bundles available.\"))),F.createElement(M3,{flow:k})",
+    "\"text-muted-foreground px-3 py-4\"},\"暂无插件集。\"))),F.createElement(M3,{flow:k})"
+  ],
+  [
+    "\"status\",className:\"sr-only\"},\"Loading bundles...\"),F.createElement(\"div\",{\"data-testid\"",
+    "\"status\",className:\"sr-only\"},\"正在加载插件集…\"),F.createElement(\"div\",{\"data-testid\""
+  ],
+  [
+    "\"Choose icon and color\"",
+    "\"选择图标和颜色\""
+  ],
+  [
+    "\"Couldn't create the coordinator. Try again.\"",
+    "\"无法创建协调智能体。请重试。\""
+  ],
+  [
+    "\"New Coordinator\"",
+    "\"新建协调智能体\""
+  ],
+  [
+    "\"aria-label\":\"Coordinator name\"",
+    "\"aria-label\":\"协调智能体名称\""
+  ],
+  [
+    "placeholder:H?\"What should this agent accomplish?\":\"What should this coordinator accomplish?\",\"aria-label\":H?\"Agent goal\":\"Coordinator goal\"",
+    "placeholder:H?\"希望智能体完成什么？\":\"希望协调智能体完成什么？\",\"aria-label\":H?\"智能体目标\":\"协调智能体目标\""
+  ],
+  [
+    "\"Create Coordinator\"",
+    "\"创建协调智能体\""
+  ],
+  [
+    "title:\"Coordinator settings\"",
+    "title:\"协调智能体设置\""
+  ],
+  [
+    "{status:\"pending\",label:\"Starting the conversation\\u2026\"}),[]);(0,F.useEffect)((",
+    "{status:\"pending\",label:\"正在开始会话…\"}),[]);(0,F.useEffect)(("
+  ],
+  [
+    "nName:\"smartphone\",tooltip:\"Open on phone\",onClick:()=>{w({kind:\"remoteCon",
+    "nName:\"smartphone\",tooltip:\"在手机上打开\",onClick:()=>{w({kind:\"remoteCon"
+  ],
+  [
+    "\"remoteConversation\",onClose:k,title:\"Open on another device\",description:\"Pick up this remote conversation on your phone or in any browser. Scan the QR code or open the link below.\",qrAriaLabel:\"Conversation link\",link:m})):null};function VXd(){",
+    "\"remoteConversation\",onClose:k,title:\"在其他设备上打开\",description:\"扫描二维码或打开下方链接，即可在手机或浏览器中继续此远程会话。\",qrAriaLabel:\"会话链接\",link:m})):null};function VXd(){"
+  ],
+  [
+    "\"aria-pressed\":p,\"aria-label\":\"Toggle Virtual Machine\"}),F.createElement(zH,{id:f,delayShow:300,place:\"bottom\"},\"Toggle Virtual Machine\")):null};function $Xd({cascadeId",
+    "\"aria-pressed\":p,\"aria-label\":\"切换虚拟机面板\"}),F.createElement(zH,{id:f,delayShow:300,place:\"bottom\"},\"切换虚拟机面板\")):null};function $Xd({cascadeId"
+  ],
+  [
+    "nt=null,B(null),k?.({title:\"Account connection was not completed.\",tag:\"remote-automation-authoriz",
+    "nt=null,B(null),k?.({title:\"尚未完成账户连接。\",tag:\"remote-automation-authoriz"
+  ],
+  [
+    "nts\\u2026\",\"aria-label\":\"Filter agents\",\"data-testid\":\"agents-v",
+    "nts\\u2026\",\"aria-label\":\"筛选智能体\",\"data-testid\":\"agents-v"
+  ],
+  [
+    ".createElement(\"span\",null,\"Code Preview\"),F.createElement(Gy,{name:\"chevron_right\"",
+    ".createElement(\"span\",null,\"代码预览\"),\nF.createElement(Gy,{name:\"chevron_right\""
+  ],
+  [
+    ":\"Font size\",description:r?\"Appears larger on mobile\":void 0,value:UZc(q),options:Xj,",
+    ":\"Font size\",description:r?\"在移动设备上显示更大\":void 0,value:UZc(q),options:Xj,"
+  ],
+  [
+    "\"shrink-0 text-muted-foreground\"}),ariaLabel:\"GitHub: not signed in\",action:F.createElement(cBb,{onConnect",
+    "\"shrink-0 text-muted-foreground\"}),ariaLabel:\"GitHub：未登录\",action:F.createElement(cBb,{onConnect"
+  ],
+  [
+    "ndow?[{id:\"switch\",\nheading:\"Switch To\",items:[{id:\"this-computer\",labe",
+    "ndow?[{id:\"switch\",heading:\"切换到\",\nitems:[{id:\"this-computer\",labe"
+  ],
+  [
+    "reason===\"no_audio_detected\"?\"Microphone silent\":\"Microphone problem\",message:Cb.message||\"Check that the microphone is unmuted and the right input device is selected.\"",
+    "reason===\"no_audio_detected\"?\"麦克风无声\":\"麦克风异常\",message:Cb.message||\"Check that the microphone is unmuted and the right input device is selected.\""
+  ],
+  [
+    "\"icon-sm\",onClick:hg,\"aria-label\":\"Stop transcription\"},\nF.createElement(Gy,{name:\"close\"",
+    "\"icon-sm\",onClick:hg,\"aria-label\":\"停止转写\"},\nF.createElement(Gy,{name:\"close\""
+  ],
+  [
+    ":\"interruptAgent\",label:\"Interrupt Agent\"}),[]);EL(pc?ae:void 0,D",
+    ":\"interruptAgent\",label:\"中断智能体\"}),[]);EL(pc?ae:void 0,D"
+  ],
+  [
+    "label:\"App version\",rightElement:F.createElement(\"span\",{\"data-testid\":\"app-version\"",
+    "label:\"应用版本\",rightElement:F.createElement(\"span\",{\"data-testid\":\"app-version\""
+  ],
+  [
+    "F.createElement(\"span\",{className:\"text-sm opacity-50\"},\"No models available\"),F.createElement(ILd",
+    "F.createElement(\"span\",{className:\"text-sm opacity-50\"},\"没有可用模型\"),F.createElement(ILd"
+  ],
+  [
+    "F.createElement(\"span\",{className:\"text-sm font-medium text-foreground\"},\n\"VS Code keyboard shortcuts\")",
+    "F.createElement(\"span\",{className:\"text-sm font-medium text-foreground\"},\n\"VS Code 快捷键\")"
+  ],
+  [
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"Notifications\"",
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"通知\""
+  ]
+]

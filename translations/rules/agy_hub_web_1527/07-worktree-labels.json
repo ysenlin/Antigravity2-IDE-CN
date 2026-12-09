@@ -1,0 +1,10 @@
+[
+  [
+    ",N=(0,F.useMemo)(()=>{switch(c.type){case \"sot\":return\"Local\";case \"copy\":return\"New Worktree\";case \"environment\":let O=k.find(R=>R.type===\"environment\"",
+    ",N=(0,F.useMemo)(()=>{switch(c.type){case \"sot\":return\"本机\";case \"copy\":return\"新建工作树\";case \"environment\":let O=k.find(R=>R.type===\"environment\""
+  ],
+  [
+    "F.createElement(mLd,{title:\"New Worktree\",icon:F.createElement(Gy,{name:\"call_split\"",
+    "F.createElement(mLd,{title:\"新建工作树\",icon:F.createElement(Gy,{name:\"call_split\""
+  ]
+]

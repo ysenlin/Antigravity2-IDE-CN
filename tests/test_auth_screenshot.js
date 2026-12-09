@@ -32,7 +32,7 @@ test('the native settings tab title keeps the dynamic brand and route query', t 
     assert.equal(candidates.ok, true, candidates.reason);
     const nativeOutput = candidates.files['extensions/agy/vscode/extension.js'].toString();
     assert.equal(nativeOutput.includes('b.title=`${m} Settings`'), false);
-    assert.ok(nativeOutput.includes('b.title=`${m} 设置`;let p=new URLSearchParams(a.uri.query)'));
+    assert.ok(nativeOutput.includes('b.title=`${m} 设置`;let n=new URLSearchParams(a.uri.query)'));
     new vm.Script(nativeOutput, { filename: 'agy-vscode-extension.js' });
 });
 

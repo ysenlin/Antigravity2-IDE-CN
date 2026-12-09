@@ -1,0 +1,74 @@
+[
+  [
+    ",{size:\"md\",variant:\"secondary\",disabled:g,onClick:n},\"Cancel\"),F.createElement(BH,{size:\"md\",variant:\"destructive\",",
+    ",{size:\"md\",variant:\"secondary\",disabled:g,onClick:n},\"取消\"),F.createElement(BH,{size:\"md\",variant:\"destructive\","
+  ],
+  [
+    "}},\"Delete All Data\",",
+    "}},\"删除所有数据\","
+  ],
+  [
+    "\"Invite a Friend\"",
+    "\"邀请好友\""
+  ],
+  [
+    "\"font-medium\"},k===\"projectPicker\"?\"Project required\":\"License required\"),description:k===\"projectPicker\"?\n\"A Google Cloud project is required to use Antigravity.\":\"A license or project selection is required to use Antigravity.\",rightElement:F.createElement(BH",
+    "\"font-medium\"},k===\"projectPicker\"?\"需要项目\":\"需要许可证\"),description:k===\"projectPicker\"?\"使用 Antigravity 需要 Google Cloud 项目。\":\"使用 Antigravity 需要选择许可证或项目。\",rightElement:F.createElement(BH"
+  ],
+  [
+    "\"primary\",\nsize:\"sm\",onClick:()=>{D();b.showLoginFlow()}},\"Sign In\")})))),I&&E&&F.createElement(Crc,{deleteAllUserData:I}",
+    "\"primary\",size:\"sm\",onClick:()=>{D();b.showLoginFlow()}},\"登录\")})))),I&&E&&F.createElement(Crc,{deleteAllUserData:I}"
+  ],
+  [
+    "\"text-sm text-muted-foreground mt-auto pt-4\"},\"By using this app, you agree to its\",\" \",F.createElement(\"a\",{href:q",
+    "\"text-sm text-muted-foreground mt-auto pt-4\"},\"使用此应用即表示您同意其\",\" \",F.createElement(\"a\",{href:q"
+  ],
+  [
+    ",{className:\"font-medium\"},\"Version\"),F.createElement(dU,null,F.createElement",
+    ",{className:\"font-medium\"},\"版本\"),F.createElement(dU,null,F.createElement"
+  ],
+  [
+    "createElement(cU,{title:\"Application\",description:\"Manage \"+c",
+    "createElement(cU,{title:\"应用\",description:\"Manage \"+c"
+  ],
+  [
+    "-foreground py-2 px-3\"},\"No quota information available.\")))]:a.map((k,l)=>F.crea",
+    "-foreground py-2 px-3\"},\"暂无配额信息。\")))]:a.map((k,l)=>F.crea"
+  ],
+  [
+    "\"Get More AI Credits\"",
+    "\"获取更多 AI 额度\""
+  ],
+  [
+    "\"text-secondary-foreground py-2 px-3\"},\"For Antigravity Business consumption options, see\",\" \",F.createElement(\"a\",{href:\"https://antigravity.google/docs/enterprise\"",
+    "\"text-secondary-foreground py-2 px-3\"},\"有关 Antigravity Business 的用量选项，请参阅\",\" \",F.createElement(\"a\",{href:\"https://antigravity.google/docs/enterprise\""
+  ],
+  [
+    ":\"noopener noreferrer\"},\"documentation\"),\".\"))):F.createElement",
+    ":\"noopener noreferrer\"},\"文档\"),\".\"))):F.createElement"
+  ],
+  [
+    "\"Set the volume of agent sounds.\"",
+    "\"设置智能体声音的音量。\""
+  ],
+  [
+    "\"aria-label\":\"Chime volume\"",
+    "\"aria-label\":\"提示音音量\""
+  ],
+  [
+    "{isProviderSetting:!1,\nscreen:\"Notifications\",get label(){return\"Volume\"}}",
+    "{isProviderSetting:!1,screen:\"Notifications\",get label(){return\"音量\"}}"
+  ],
+  [
+    "title:\"Notifications\"",
+    "title:\"通知\""
+  ],
+  [
+    "\"Manage your notification preferences.\"",
+    "\"管理您的通知偏好。\""
+  ],
+  [
+    "t(cU,{title:\"Account\",description:\"Manage your plan, credentials, and general preferences.\"},p&&F.createElement(fU,{title:\"General\"},F.createElement(dU,null,F.createElement(\"div\",{id:\"account-telemetry\",className:\"w-full\"},F.createElement(moc,{label:\"Enable telemetry\",description",
+    "t(cU,{title:\"账户\",description:\"管理您的套餐、凭据和常规偏好。\"},p&&F.createElement(fU,{title:\"通用\"},F.createElement(dU,null,F.createElement(\"div\",{id:\"account-telemetry\",className:\"w-full\"},F.createElement(moc,{label:\"启用遥测\",description"
+  ]
+]

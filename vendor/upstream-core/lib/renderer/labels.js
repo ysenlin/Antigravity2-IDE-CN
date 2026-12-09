@@ -288,7 +288,7 @@
         const thinking = !effortOnly && str.match(/^((?:Claude )?(?:Opus|Sonnet|Haiku) \d+(?:\.\d+)*) \(Thinking\)$/);
         if (thinking) return thinking[1] + ' (思考)';
         // Prefer a whole standalone effort before trying a model-name prefix.
-        const match = str.match(/^(?:(.*?\S)(\s+))??(?:\((Low|Medium|Extra High|High|Extra|Max)\)|(Low|Medium|Extra High|High|Extra|Max))$/i);
+        const match = str.match(/^(?:(.*?\S)(\s+))??(?:\((Low|Medium|Extra High|XHigh|High|Extra|Max)\)|(Low|Medium|Extra High|XHigh|High|Extra|Max))$/i);
         if (!match) return str;
         const [, name = '', gap = '', parentheses, plain] = match;
         if ((effortOnly && name) || /[:：]$/.test(name)) return str;

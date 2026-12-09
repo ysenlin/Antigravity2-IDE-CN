@@ -134,7 +134,13 @@ test('managed_runtime accepts valid fallback_dom profile and rejects forged fall
     const genDir = path.join(root, 'generations');
     fs.mkdirSync(genDir, { recursive: true, mode: 0o700 });
 
-    const binding = { platform: 'darwin', arch: 'arm64', ideVersion: '2.9.0', commit: '021820754b38bd33967f549fa46e3962c493e320', installDir: '/Applications/Antigravity IDE.app/Contents/Resources/app' };
+    const installDir = path.join(dir, 'Antigravity IDE.app', 'Contents', 'Resources', 'app');
+    const execPath = path.join(dir, 'Antigravity IDE.app', 'Contents', 'MacOS', 'Electron');
+    fs.mkdirSync(installDir, { recursive: true, mode: 0o700 });
+    fs.mkdirSync(path.dirname(execPath), { recursive: true, mode: 0o700 });
+    fs.writeFileSync(execPath, 'synthetic IDE host', { mode: 0o755 });
+    const binding = { platform: 'darwin', arch: 'arm64', ideVersion: '2.10.0', commit: 'e712547946e22d9e25f4b8d2c262da5f6862ac8b', installDir };
+    fs.writeFileSync(path.join(installDir, 'product.json'), JSON.stringify({ ideVersion: binding.ideVersion, commit: binding.commit }), { mode: 0o600 });
     const rawBin = Buffer.from('fake-agy-binary');
     const rawJS = Buffer.from('globalThis.__test = 1;\n');
     const compiled = compileDomFallbackSource(rawJS, sha256(rawJS));
@@ -181,7 +187,6 @@ test('managed_runtime accepts valid fallback_dom profile and rejects forged fall
     fs.writeFileSync(path.join(targetGenDir, 'manifest.json'), JSON.stringify(manifest), { mode: 0o600 });
     fs.writeFileSync(path.join(root, 'active.json'), JSON.stringify({ schemaVersion: 1, generationID: manifest.generationID }), { mode: 0o600 });
 
-    const execPath = '/Applications/Antigravity IDE.app/Contents/MacOS/Electron';
     const makeRuntime = prof => vm.runInNewContext('(' + createManagedRuntime.toString() + ')', {
         process: { ...process, platform: 'darwin', arch: 'arm64', execPath },
         Buffer, URL, setTimeout, clearTimeout, console,

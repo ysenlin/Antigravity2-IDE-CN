@@ -1,0 +1,74 @@
+[
+  [
+    "\"data-testid\":\"plugin-permissions-row\",label:\"Plugin permissions\",badge:Vc>0?Vc:void 0,description:\"Changes plugins can make without asking.\",rightElement:F.createElement(BH,{variant:\"secondary\",size:\"sm\",onClick:()=>{ub(\"plugins\")}},\"Open\")",
+    "\"data-testid\":\"plugin-permissions-row\",label:\"插件权限\",badge:Vc>0?Vc:void 0,description:\"插件无需询问即可执行的更改。\",rightElement:F.createElement(BH,{variant:\"secondary\",size:\"sm\",onClick:()=>{ub(\"plugins\")}},\"打开\")"
+  ],
+  [
+    "Bb===\"plugins\"&&bb)return F.createElement(cU,{title:\"Plugin permissions\",onBack",
+    "Bb===\"plugins\"&&bb)return F.createElement(cU,{title:\"插件权限\",onBack"
+  ],
+  [
+    "oc=X?\"Select Workspace\":\"Select Project\",uc=(()=>{switch(db){case \"magicWorkspace\":return\"New Workspace\";case \"pseudoProject\":return z??oc;case \"standalone\":return\"No Project\";",
+    "oc=X?\"选择工作区\":\"选择项目\",uc=(()=>{switch(db){case \"magicWorkspace\":return\"新建工作区\";\ncase \"pseudoProject\":return z??oc;case \"standalone\":return\"无项目\";"
+  ],
+  [
+    "title:\"GitHub Repositories\",icon:\"cloud\",triggerTestId:\"project-selector-github-repos-trigger\",search:{testId:\"project-selector-github-repos-search\",placeholder:\"Search Repositories\\u2026\"}",
+    "title:\"GitHub 仓库\",icon:\"cloud\",triggerTestId:\"project-selector-github-repos-trigger\",search:{testId:\"project-selector-github-repos-search\",placeholder:\"搜索仓库…\"}"
+  ],
+  [
+    "f.trim()?\"No matching repositories\":\"No repositories found\"):y.map(A=>",
+    "f.trim()?\"没有匹配的仓库\":\"未找到仓库\"):y.map(A=>"
+  ],
+  [
+    "title:\"Clone from This Computer\",triggerIcon:\"monitor\",triggerTestId:\"project-selector-clone-from-local-trigger\"",
+    "title:\"从本机克隆\",triggerIcon:\"monitor\",triggerTestId:\"project-selector-clone-from-local-trigger\""
+  ],
+  [
+    "itemTestId:\"project-selector-clone-remote-item\",itemIcon:\"cloud\",actionLabel:\"Clone locally\"",
+    "itemTestId:\"project-selector-clone-remote-item\",itemIcon:\"cloud\",actionLabel:\"克隆到本机\""
+  ],
+  [
+    "onClick:()=>{h(!1)}},\"Cancel\"),F.createElement(BH,{size:\"md\",variant:\"destructive\",\"data-autofocus\":\"true\",\"data-testid\":\"confirm-revoke-all\",onClick:m},\"Revoke all\"",
+    "onClick:()=>{h(!1)}},\"取消\"),F.createElement(BH,{size:\"md\",variant:\"destructive\",\"data-autofocus\":\"true\",\"data-testid\":\"confirm-revoke-all\",onClick:m},\"全部撤销\""
+  ],
+  [
+    "ONVERSATION,\"Yes, allow in this conversation\"],[L.PermissionScope.PROJECT,\"Yes, always allow in this project\"],[L.PermissionScope.GLOBAL,\"Yes, always allow\"]])Ba=Va,Fa=",
+    "ONVERSATION,\"是，在此会话中允许\"],[L.PermissionScope.PROJECT,\"是，在此项目中始终允许\"],[L.PermissionScope.GLOBAL,\"是，始终允许\"]])Ba=Va,Fa="
+  ],
+  [
+    "VERSATION:f=\"Allowed in this conversation\";\nbreak a;case L.PermissionScope.PROJECT:f=\"Always allowed in this project\";break a;case L.PermissionScope.GLOBAL:f=\"Always allowed\";break a}f=v",
+    "VERSATION:f=\"在此会话中允许\";\nbreak a;case L.PermissionScope.PROJECT:f=\"在此项目中始终允许\";break a;case L.PermissionScope.GLOBAL:f=\"始终允许\";break a}f=v"
+  ],
+  [
+    "(g.displayName||g.name)+\" can now \"+c;return F.createElemen",
+    "(g.displayName||g.name)+\" 现在可以 \"+c;return F.createElemen"
+  ],
+  [
+    "k(g.name,void 0,{pluginTab:\"permissions\"})}},\"Manage permissions\"",
+    "k(g.name,void 0,{pluginTab:\"permissions\"})}},\"管理权限\""
+  ],
+  [
+    "description:n?\"Cloning locally\\u2026\":m.name===m.repoLabel?",
+    "description:n?\"正在克隆到本机…\":m.name===m.repoLabel?"
+  ],
+  [
+    ",busyLabel:qa?\"Cloning locally\\u2026\":void 0",
+    ",busyLabel:qa?\"正在克隆到本机…\":void 0"
+  ],
+  [
+    "g-section-info\",tooltip:\"Keep running conversations in a separate Working section instead of in the Inbox.\"}))),\nF.createElement(uL",
+    "g-section-info\",tooltip:\"将运行中的会话放在独立的「工作中」分区。\"}))),\nF.createElement(uL"
+  ],
+  [
+    "\"14 days\";default:return\"3 days\"}}function I2d(a){switch",
+    "\"14 天\";default:return\"3 天\"}}function I2d(a){switch"
+  ],
+  [
+    "o-resolve-info\",tooltip:\"Move idle Inbox conversations to Resolved automatically after the selected time.\"}),F.createElement(C5,nu",
+    "o-resolve-info\",tooltip:\"收件箱中的闲置会话将在所选时间后自动移入「已解决」。\"}),F.createElement(C5,nu"
+  ],
+  [
+    "ase \"permissions\":return\"Permissions\";case \"uiExtensions\":ret",
+    "ase \"permissions\":return\"权限\";case \"uiExtensions\":ret"
+  ]
+]

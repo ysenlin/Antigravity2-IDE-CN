@@ -1,0 +1,22 @@
+[
+  [
+    "ault\")return\"Request Review\";switch(a){case \"default\":return\"Default\";case \"auto\":return\"Auto\";case \"turbo\":return\"Turbo\";default:return a}}\nfunction gDb(a,b){if(a===\"request_review\"||b.consolidateRequestReview&&a===\"default\"&&(!b.sandboxSupported||b.requireReviewForced))return\"Every command requires approval.\";if(b.consolidateRequestReview&&a===\"default\")return\"Run commands in sandbox; ask before sensitive operations.\";switch(a){case \"default\":return\"Ask before sensitive operations.\";case \"auto\":return\"Automatically decide if commands run.\";case \"turbo\":return\"Run all commands without restrictions.\";default:return\"\"}",
+    "ault\")return\"请求审查\";switch(a){case \"default\":return\"默认\";case \"auto\":return\"自动\";case \"turbo\":return\"极速\";default:return a}}\nfunction gDb(a,b){if(a===\"request_review\"||b.consolidateRequestReview&&a===\"default\"&&(!b.sandboxSupported||b.requireReviewForced))return\"每条命令都需要批准。\";if(b.consolidateRequestReview&&a===\"default\")return\"在沙箱中运行命令；敏感操作前询问。\";switch(a){case \"default\":return\"敏感操作前询问。\";case \"auto\":return\"自动决定是否运行命令。\";case \"turbo\":return\"无限制运行所有命令。\";default:return\"\"}"
+  ],
+  [
+    "type:\"button\",variant:\"ghost\",size:\"icon\",\"aria-label\":\"Back\",onClick:b},F.createElement(Gy,{name:\"chevron_left\",size",
+    "type:\"button\",variant:\"ghost\",size:\"icon\",\"aria-label\":\"返回\",onClick:b},F.createElement(Gy,{name:\"chevron_left\",size"
+  ],
+  [
+    "if(Bb===\"mcp\"&&\nAb)return F.createElement(cU,{title:\"MCP Tools\",onBack:()=>{ub(Yk)}},F.createElement(dU,null,Fe));if(",
+    "if(Bb===\"mcp\"&&Ab)return F.createElement(cU,{title:\"MCP 工具\",onBack:()=>{ub(Yk)}},F.createElement(dU,null,Fe));if("
+  ],
+  [
+    "\"text-sm text-muted-foreground mt-2 px-1\"},\"Your agent\\u2019s ability to execute commands is also controlled by enterprise security policies.\",B&&F.createElement(F.Fragment,null",
+    "\"text-sm text-muted-foreground mt-2 px-1\"},\n\"智能体执行命令的能力同样受企业安全策略的控制。\",B&&F.createElement(F.Fragment,null"
+  ],
+  [
+    "{type:\"button\",variant:\"ghost\",size:\"md\",\"aria-label\":\"Back\",onClick:a},F.createElement(Gy,{name:\"chevron_left\",size:20}),\"Back\"))}\nvar JBc=",
+    "{type:\"button\",variant:\"ghost\",size:\"md\",\"aria-label\":\"返回\",onClick:a},F.createElement(Gy,{name:\"chevron_left\",size:20}),\"返回\"))}\nvar JBc="
+  ]
+]

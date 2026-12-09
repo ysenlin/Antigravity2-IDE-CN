@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "upstreamRepo": "antigravity2-cn",
-  "upstreamCommit": "1fbb7e09d250a6751f1b308d03623d77f3e25f87",
+  "upstreamCommit": "1ea02224c2ea96e84658570f856804240a22e223",
   "fileCount": 47,
   "files": {
     "lib/constants.js": {
@@ -65,8 +65,8 @@
       "sha256": "b84c21c3e508471e117f30c373a8b42059307f8a873346a8bc34184738a57ca3"
     },
     "dicts/common.09-browser-conversations.json": {
-      "bytes": 16764,
-      "sha256": "ae4de994f0136f5b9b49e2ffd0686aac22af0bca36836399c140a41c6f7f8ddd"
+      "bytes": 16809,
+      "sha256": "254b8eff8682319de4d2f6c766a0073ae8d0a20bcf2c178326fc71ac35295d53"
     },
     "dicts/common.10-access-notifications.json": {
       "bytes": 13682,
@@ -101,8 +101,8 @@
       "sha256": "6d3e8c73e687871fa151423e05a778276cbab2be52a5a6b2bf8f0347fd77dc9a"
     },
     "dicts/page_settings.03-security-automation.json": {
-      "bytes": 22430,
-      "sha256": "6fa6dceef99c542f4c6c0a729b96e6a30ed41a59f6de414699deab4879f0ca4a"
+      "bytes": 22822,
+      "sha256": "b7fcd33079644c81178a246e4e3d8dca295d6f01df944b20f0f67dee905af7e8"
     },
     "dicts/page_settings.04-advanced-browser.json": {
       "bytes": 11077,
@@ -117,12 +117,12 @@
       "sha256": "9da52c258a08bc636354ee953927d8de27440b98a6268c15b884d22bbaffed94"
     },
     "dicts/page_settings.07-shortcuts-models.json": {
-      "bytes": 18931,
-      "sha256": "934036bfc86c396e6b7b26b6ca525c232c1dd730c6820a389096d23e2ec4c2b9"
+      "bytes": 18954,
+      "sha256": "4409f1a2ebd172d2ff625d011349cd462069d0a59e7055e1de68cbfc8013acfd"
     },
     "dicts/page_settings.08-plugins-remote-control.json": {
-      "bytes": 69385,
-      "sha256": "b1d1ccff544ed34cc87e1ceeb0519dd31ff60cce1e2feb2a80d1f2a302093d05"
+      "bytes": 69469,
+      "sha256": "ba5f0fc161d84502ba4dba6ad21c4d17896fcdec79936b447cd89c4cb170f089"
     },
     "dicts/page_workspaces.json": {
       "bytes": 7335,
@@ -145,20 +145,20 @@
       "sha256": "47c06391fb884d97dc990fb3ad230ed36b4d06aba47a3f3b3945ba407ce916b6"
     },
     "lib/renderer/dynamic-counts-time.js": {
-      "bytes": 32081,
-      "sha256": "7b62a37dba79c443a4d0b70f85602a7a004f1fb04a340c9dc8eeba065f61a2e9"
+      "bytes": 32501,
+      "sha256": "7630029735a7b40151a2deca0d641d456f7edbc44d643aa845b981c709d78eee"
     },
     "lib/renderer/dynamic-quota-settings.js": {
-      "bytes": 15955,
-      "sha256": "44ac7552c62aa0905ea46ddb013a061ea8d50c292fbd4d9b27ae1516e09206c3"
+      "bytes": 16241,
+      "sha256": "46578b8f0db3e2bc01ca0cea13387f900fd91d20ed3048c203143af23d274407"
     },
     "lib/renderer/guards.js": {
       "bytes": 8635,
       "sha256": "a624d3b6248fc8bdb41bc6d58274dc8d33b4a6f58df6994de849cd59a7d92ca7"
     },
     "lib/renderer/labels.js": {
-      "bytes": 25435,
-      "sha256": "aaeabaf306ea755c86acdfd002adc6160c20b39a90641fe53511df45e857025c"
+      "bytes": 25447,
+      "sha256": "08fdb1192489b4ca6b95fc2a40bc42773a88b204c429515478edf7837f641d42"
     },
     "lib/renderer/observer.js": {
       "bytes": 1913,

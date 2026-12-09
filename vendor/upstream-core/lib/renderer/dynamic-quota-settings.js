@@ -52,6 +52,9 @@
             const match = originalVal.match(/^(\s*)Your [Pp]lan:\s*([A-Za-z0-9][A-Za-z0-9 .+/_-]{0,60}(?:\s*\([A-Za-z0-9 _-]{1,20}\))?)(\s*)$/);
             if (!match || /[.!?]\s/.test(match[2])) return originalVal;
             return match[1] + '您的计划：' + match[2] + match[3];
+        } else if (/^Send feedback as\s+\S+@\S+\.\S+$/i.test(valNorm)) {
+            const match = originalVal.match(/^(\s*)Send feedback as\s+([^\s@]+@[^\s@]+\.[^\s@]+)(\s*)$/i);
+            return match ? match[1] + '以 ' + match[2] + ' 身份发送反馈' + match[3] : originalVal;
         } else if (/^(.+?)\s+is currently available to\s+(.+?)\s+plan subscribers\.?$/i.test(valNorm)) {
             return originalVal.replace(/^(.+?)\s+is currently available to\s+(.+?)\s+plan subscribers\.?$/i, (match, model, plan) => {
                 return model + " 目前仅向 " + plan + " 计划订阅者开放。";

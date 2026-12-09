@@ -1,0 +1,2190 @@
+[
+  [
+    "b-3\"},\"Are you sure you want to delete this conversation? This action cannot be undone.\"),F.",
+    "b-3\"},\"确定要删除此会话吗？此操作无法撤销。\"),F."
+  ],
+  [
+    "ror\"},\"This Google Cloud project is not supported. Input a different project, or sign in with another account.\",\" \"",
+    "ror\"},\"不支持此 Google Cloud 项目。请输入其他项目或使用其他账号登录。\",\" \""
+  ],
+  [
+    "nly\"},\"Loading media...\"),F.",
+    "nly\"},\"正在加载媒体...\"),F."
+  ],
+  [
+    "und\"},\"Loading licenses...\"):F.",
+    "und\"},\"正在加载许可证...\"):F."
+  ],
+  [
+    "lic\"},\"Loading worktrees...\"):\nK",
+    "lic\"},\"正在加载工作树...\"):\nK"
+  ],
+  [
+    "one\"},\"Loading logs...\"):\nF",
+    "one\"},\"正在加载日志...\"):\nF"
+  ],
+  [
+    "yName:\"Loading instances...\",ico",
+    "yName:\"正在加载实例...\",ico"
+  ],
+  [
+    "label:\"Administrator access (UAC)\",det",
+    "label:\"管理员权限（UAC）\",det"
+  ],
+  [
+    "tail??\"Ready for your review.\"};if",
+    "tail??\"已准备就绪，等待您的审核。\"};if"
+  ],
+  [
+    "eason:\"Needs permission to continue.\"}}},",
+    "eason:\"需要获得权限才能继续。\"}}},"
+  ],
+  [
+    "uing\":\"Skipped command\";if(",
+    "uing\":\"已跳过命令\";if("
+  ],
+  [
+    "t up\":\"Nothing in this view\"),F.",
+    "t up\":\"此视图暂无内容\"),F."
+  ],
+  [
+    "ere.\":\"Everything here is handled. Switch back to All to see the rest of your stream.\")),F",
+    "ere.\":\"此处的事项均已处理。切回「全部」以查看其余动态。\")),F"
+  ],
+  [
+    "ading:\"Waiting on you\",cal",
+    "ading:\"等待您处理\",cal"
+  ],
+  [
+    "ading:\"Ready to review\",cal",
+    "ading:\"等待审核\",cal"
+  ],
+  [
+    "anel\":\"Expand panel\",too",
+    "anel\":\"展开面板\",too"
+  ],
+  [
+    "view\":\"Expand full view\",\"da",
+    "view\":\"展开完整视图\",\"da"
+  ],
+  [
+    "abel\":\"Close details\",onC",
+    "abel\":\"关闭详情\",onC"
+  ],
+  [
+    "Label:\"Google Sheet\"}:h|",
+    "Label:\"Google 表格\"}:h|"
+  ],
+  [
+    "iew.\":\"Deliverable ready to review.\"),pa",
+    "iew.\":\"交付物已准备就绪，等待审核。\"),pa"
+  ],
+  [
+    "now.\":\"Scheduled run finished.\",wor",
+    "now.\":\"计划运行已完成。\",wor"
+  ],
+  [
+    "Label:\"Cloud trigger\",aut",
+    "Label:\"云端触发器\",aut"
+  ],
+  [
+    "dline:\"Subagent is blocked and needs your decision.\"}:b=",
+    "dline:\"子智能体无法继续，需要您作出决定。\"}:b="
+  ],
+  [
+    "dline:\"Subagent stopped with an error before finishing.\"}:nu",
+    "dline:\"子智能体尚未完成就因错误停止。\"}:nu"
+  ],
+  [
+    "abel\":\"Resize details panel\",\"ar",
+    "abel\":\"调整详情面板大小\",\"ar"
+  ],
+  [
+    "em\"}},\"Something went wrong!\"),F.",
+    "em\"}},\"出错了！\"),F."
+  ],
+  [
+    "end\"},\"Open Antigravity IDE\"));i",
+    "end\"},\"打开 Antigravity IDE\"));i"
+  ],
+  [
+    "||(c??\"Open browser screenshot\"),on",
+    "||(c??\"打开浏览器截图\"),on"
+  ],
+  [
+    "abel\":\"Response actions\",cla",
+    "abel\":\"响应操作\",cla"
+  ],
+  [
+    ",null,\"Learn more about\",\" \"",
+    ",null,\"详细了解\",\" \""
+  ],
+  [
+    "return\"Copy Conversation ID\"},ic",
+    "return\"复制会话 ID\"},ic"
+  ],
+  [
+    "Name\":\"Copy Project Name\",onC",
+    "Name\":\"复制项目名称\",onC"
+  ],
+  [
+    "label:\"Conversation Name\",onC",
+    "label:\"会话名称\",onC"
+  ],
+  [
+    "label:\"Conversation ID\",onC",
+    "label:\"会话 ID\",onC"
+  ],
+  [
+    "Name\":\"Workspace Name\",onC",
+    "Name\":\"工作区名称\",onC"
+  ],
+  [
+    "return\"Split Conversation Vertically\"},ic",
+    "return\"垂直拆分会话\"},ic"
+  ],
+  [
+    "return\"Split Conversation Horizontally\"},ic",
+    "return\"水平拆分会话\"},ic"
+  ],
+  [
+    ";k=k??\"No conversations found\";if(",
+    ";k=k??\"未找到会话\";if("
+  ],
+  [
+    "title:\"Select Model to Send Message\",mes",
+    "title:\"选择模型以发送消息\",mes"
+  ],
+  [
+    "er:t??\"Other (write your answer)\",row",
+    "er:t??\"其他（请填写答案）\",row"
+  ],
+  [
+    "abel\":\"Cancel questionnaire\",\"da",
+    "abel\":\"取消问卷\",\"da"
+  ],
+  [
+    "return\"Quote Selection\"},ic",
+    "return\"引用所选项\"},ic"
+  ],
+  [
+    "return\"Terminal: Add to Chat\"},\ni",
+    "return\"终端：添加到对话\"},\ni"
+  ],
+  [
+    "return\"Toggle Environment Selector\"},ic",
+    "return\"切换环境选择器\"},ic"
+  ],
+  [
+    "return\"Equalize Split Panes\"},ic",
+    "return\"均分分屏窗格\"},ic"
+  ],
+  [
+    "abel\":\"Reason for opting out\"})),",
+    "abel\":\"退出原因\"})),"
+  ],
+  [
+    "older:\"(Optional) Tell us more or type your reason...\",\"ar",
+    "older:\"（可选）告诉我们更多信息或输入原因…\",\"ar"
+  ],
+  [
+    "label:\"Don't show this for 2 days\",cla",
+    "label:\"2 天内不再显示\",cla"
+  ],
+  [
+    "return\"New Terminal Tab\"},ic",
+    "return\"新建终端标签页\"},ic"
+  ],
+  [
+    "el:h??\"Group Actions\",...",
+    "el:h??\"分组操作\",..."
+  ],
+  [
+    "older:\"Search Projects\"},ap",
+    "older:\"搜索项目\"},ap"
+  ],
+  [
+    "older:\"Select or enter a workspace URI\",\"ar",
+    "older:\"选择或输入工作区 URI\",\"ar"
+  ],
+  [
+    "ck:b},\"Send Feedback\"),c?",
+    "ck:b},\"发送反馈\"),c?"
+  ],
+  [
+    "title:\"True changes vs the parent workspace\",gro",
+    "title:\"相对于父工作区的真实更改\",gro"
+  ],
+  [
+    "ssage:\"Log in to use the agent\"}};v",
+    "ssage:\"登录以使用智能体\"}};v"
+  ],
+  [
+    "title:\"Manage Hooks\",onB",
+    "title:\"管理 Hook\",onB"
+  ],
+  [
+    "gent\":\"Agent Script\"},F.",
+    "gent\":\"智能体脚本\"},F."
+  ],
+  [
+    "label:\"Prompt too simple\",tit",
+    "label:\"提示词过于简单\",tit"
+  ],
+  [
+    "label:\"Move to Group\",ico",
+    "label:\"移动到分组\",ico"
+  ],
+  [
+    "Label:\"Create Group\",tak",
+    "Label:\"创建分组\",tak"
+  ],
+  [
+    "Label:\"Delete Group\",onD",
+    "Label:\"删除分组\",onD"
+  ],
+  [
+    "und\"},\"A group with this name already exists.\"),F.",
+    "und\"},\"已存在同名的分组。\"),F."
+  ],
+  [
+    "oid 0:\"Select an option\",\"ar",
+    "oid 0:\"请选择一个选项\",\"ar"
+  ],
+  [
+    ")+\")\":\"Model unavailable, retrying\"}}\nf",
+    ")+\")\":\"模型暂不可用，正在重试\"}}\nf"
+  ],
+  [
+    "ssage:\"You've reached the maximum number of turns for this battle. End battle mode to continue.\"}};v",
+    "ssage:\"此对战已达到最大轮次。请结束对战模式以继续。\"}};v"
+  ],
+  [
+    "label:\"Close Other Tabs\",dis",
+    "label:\"关闭其他标签页\",dis"
+  ],
+  [
+    "label:\"Close Tabs to the Right\",dis",
+    "label:\"关闭右侧标签页\",dis"
+  ],
+  [
+    "abel\":\"Conversation turns\",\"da",
+    "abel\":\"会话轮次\",\"da"
+  ],
+  [
+    "sage\":\"No message text\"));a",
+    "sage\":\"无消息正文\"));a"
+  ],
+  [
+    "ck:q},\"Snooze for 24 Hours\")))}",
+    "ck:q},\"暂停提醒 24 小时\")))}"
+  ],
+  [
+    "title:\"Close split view and go to forked conversation\",\"ar",
+    "title:\"关闭分屏视图并转到派生会话\",\"ar"
+  ],
+  [
+    "Title:\"Creating worktree for the forked conversation...\";\nbr",
+    "Title:\"正在为派生会话创建工作树...\";\nbr"
+  ],
+  [
+    "title:\"Couldn't mark conversations as read\"})}}",
+    "title:\"无法将所有会话标记为已读\"})}}"
+  ],
+  [
+    "title:\"Conversation copied as Markdown to clipboard\"})))",
+    "title:\"会话已作为 Markdown 复制到剪贴板\"})))"
+  ],
+  [
+    "label:\"Not suitable for Best-of-N\",tit",
+    "label:\"不适合 Best-of-N 对比生成\",tit"
+  ],
+  [
+    "le:\"This request is not well-suited for parallel Best-of-N generation.\"},\n{",
+    "le:\"此请求不太适合进行并行的 Best-of-N 多路生成。\"},\n{"
+  ],
+  [
+    "\"This prompt is straightforward and does not need alternative comparisons.\"},{",
+    "\"此提示词很明确，不需要其他候选对比。\"},{"
+  ],
+  [
+    "title:\"I prefer an immediate single response to prioritize productivity right now.\"}].m",
+    "title:\"我希望立即获得单个回答以提升当前的效率。\"}].m"
+  ],
+  [
+    "c?\"Ask anything, @ to mention, / for actions\":\"Ask anything, @ to mention\"}fun",
+    "c?\"提问任何问题，使用 @ 提及，/ 执行操作\":\"询问任何问题，输入 @ 提及\"}fun"
+  ],
+  [
+    "t-2\"},\"This may take a few minutes\"),F.",
+    "t-2\"},\"这可能需要几分钟时间\"),F."
+  ],
+  [
+    "-70\"},\"We recommend attaching logs. Attaching logs will help the Antigravity team act on and prioritize your feedback.\"),F.",
+    "-70\"},\"我们建议附加日志。附加日志有助于 Antigravity 团队处理并优先跟进您的反馈。\"),F."
+  ],
+  [
+    "-60\"},\"Click to view more\"))),",
+    "-60\"},\"点击查看更多\"))),"
+  ],
+  [
+    "title:\"Click to view or edit comment\",cla",
+    "title:\"点击查看或编辑评论\",cla"
+  ],
+  [
+    "g,alt:\"Generated image preview\",onO",
+    "g,alt:\"生成的图像预览\",onO"
+  ],
+  [
+    "f,alt:\"Light preview\",dra",
+    "f,alt:\"浅色预览\",dra"
+  ],
+  [
+    "und\"},\"Agent Hooks Configuration\"),!g",
+    "und\"},\"智能体钩子 (Hooks) 配置\"),!g"
+  ],
+  [
+    "ck:a},\"Chat anyways\"),F.",
+    "ck:a},\"仍然继续聊天\"),F."
+  ],
+  [
+    ",null,\"Listening. Ask anything.\")}\nf",
+    ",null,\"正在聆听，请随时提问。\")}\nf"
+  ],
+  [
+    "abel\":\"Voice volume\",\nty",
+    "abel\":\"语音音量\",\nty"
+  ],
+  [
+    "abel\":\"Dismiss microphone warning\",\"da",
+    "abel\":\"关闭麦克风警告\",\"da"
+  ],
+  [
+    "o \"+a:\"Back to chat\";g=f",
+    "o \"+a:\"返回到聊天\";g=f"
+  ],
+  [
+    "title:\"Conversation Unarchived\",tag",
+    "title:\"会话已取消归档\",tag"
+  ],
+  [
+    "vity\":\"Mute Antigravity\";b=b",
+    "vity\":\"静音 Antigravity\";b=b"
+  ],
+  [
+    "rate\":\"Describe your changes\",onK",
+    "rate\":\"描述你的更改\",onK"
+  ],
+  [
+    "ssage:\"View archived in the sidebar (![tune](icon://tune) Customize Sidebar).\",pla",
+    "ssage:\"可在侧边栏查看已归档会话（![tune](icon://tune) 自定义侧边栏）。\",pla"
+  ],
+  [
+    "lback:\"View archived in the sidebar (Customize Sidebar).\"}:{m",
+    "lback:\"可在侧边栏查看已归档会话（自定义侧边栏）。\"}:{m"
+  ],
+  [
+    "ssage:\"Instead of queueing, try asking the agent to do something after the current task.\",onD",
+    "ssage:\"你可以让智能体在当前任务完成后再做下一件事。\",onD"
+  ],
+  [
+    "mal\"},\"Messages now send immediately. Configure in\",\" \"",
+    "mal\"},\"消息现在会立即发送。可在此处配置\",\" \""
+  ],
+  [
+    "oid 0:\"Edits the conversation title\",onC",
+    "oid 0:\"编辑会话标题\",onC"
+  ],
+  [
+    "Label:\"All caught up\"}),.",
+    "Label:\"已全部处理\"}),."
+  ],
+  [
+    "id 0:\n\"Locked while grouped by Status\",\"da",
+    "id 0:\n\"按状态分组时已锁定\",\"da"
+  ],
+  [
+    "box\":\n\"Resolve conversation\",\"da",
+    "box\":\n\"标记会话为已处理\",\"da"
+  ],
+  [
+    "r+'\"':\"Conversation resolved\",mes",
+    "r+'\"':\"会话已处理\",mes"
+  ],
+  [
+    "sage:\"Moved to Resolved.\",tag",
+    "sage:\"已移至“已处理”。\",tag"
+  ],
+  [
+    "oltip:\"Automatically pin conversations when you send a message. Unpin as needed to keep your Pinned list focused.\"})))",
+    "oltip:\"发送消息时自动置顶会话。可按需取消置顶以保持置顶列表精简。\"})))"
+  ],
+  [
+    "ject\":\"Move Conversation\"},F.",
+    "ject\":\"移动会话\"},F."
+  ],
+  [
+    "abel\":\"Application Menu\",\"da",
+    "abel\":\"应用菜单\",\"da"
+  ],
+  [
+    "abel\":\"Mention suggestions\",\"da",
+    "abel\":\"提及建议\",\"da"
+  ],
+  [
+    "qb?qb:\"Sending is currently disabled\"}els",
+    "qb?qb:\"当前已禁用发送\"}els"
+  ],
+  [
+    "qb?qb:\"Remove attachments before sending\"}els",
+    "qb?qb:\"请先移除附件再发送\"}els"
+  ],
+  [
+    "return\"Fork in Current Folder\"},ge",
+    "return\"在当前文件夹中分叉\"},ge"
+  ],
+  [
+    "return\"Fork in New Git Worktree\"},ge",
+    "return\"在新 Git 工作树中分叉\"},ge"
+  ],
+  [
+    "abel??\"Fork in Current Workspace\"}];i",
+    "abel??\"在当前工作区中分叉\"}];i"
+  ],
+  [
+    "abel??\"Fork in Shared Workspace\"});g",
+    "abel??\"在共享工作区中分叉\"});g"
+  ],
+  [
+    "label:\"Fork in New Workspace\"});r",
+    "label:\"在新工作区中分叉\"});r"
+  ],
+  [
+    "title:\"Fork warning\",mes",
+    "title:\"分叉警告\",mes"
+  ],
+  [
+    "e...\":\"New Project...\",ico",
+    "e...\":\"新建项目...\",ico"
+  ],
+  [
+    "pace\":\"Move to Project\",ico",
+    "pace\":\"移动到项目\",ico"
+  ],
+  [
+    "ssage:\"Enable telemetry in Settings before changing per-conversation telemetry.\"});e",
+    "ssage:\"请先在设置中启用遥测，然后再更改单个会话的遥测设置。\"});e"
+  ],
+  [
+    "abel\":\"Conversation Telemetry\",\"da",
+    "abel\":\"会话遥测\",\"da"
+  ],
+  [
+    "hes.\":\"Sends after agent finishes working.\"} Ac",
+    "hes.\":\"将在智能体完成工作后发送。\"} Ac"
+  ],
+  [
+    "abel\":\"Marketplace notice\",\"da",
+    "abel\":\"市场声明\",\"da"
+  ],
+  [
+    "older:\"Write a comment...\",val",
+    "older:\"写评论...\",val"
+  ],
+  [
+    "older:\"Target text in PDF...\",val",
+    "older:\"PDF 中的目标文本...\",val"
+  ],
+  [
+    "Mode\":\"Switch to Dark Mode\",cla",
+    "Mode\":\"切换到深色模式\",cla"
+  ],
+  [
+    "abel\":\"Scroll position\",\"ar",
+    "abel\":\"滚动位置\",\"ar"
+  ],
+  [
+    "label:\"Zoom out (-)\",siz",
+    "label:\"缩小 (-)\",siz"
+  ],
+  [
+    "title:\"Reset zoom (0)\",\"ar",
+    "title:\"重置缩放 (0)\",\"ar"
+  ],
+  [
+    "l,alt:\"Mermaid diagram\",cla",
+    "l,alt:\"Mermaid 图表\",cla"
+  ],
+  [
+    "oad\"):\"Upload to Agent\")):n",
+    "oad\"):\"上传至智能体\")):n"
+  ],
+  [
+    "abel\":\"Insert in terminal\",\n\"d",
+    "abel\":\"插入到终端\",\n\"d"
+  ],
+  [
+    "mend\":\"No commit to amend\";ret",
+    "mend\":\"无可修改的提交\";ret"
+  ],
+  [
+    "oid 0:\"Not on a branch\";var",
+    "oid 0:\"不在分支上\";var"
+  ],
+  [
+    "mmit\":\"Stage and amend all changes into the current commit\"}fun",
+    "mmit\":\"暂存所有更改并合并到当前提交\"}fun"
+  ],
+  [
+    "title:\"Amend succeeded\",mes",
+    "title:\"修改提交成功\",mes"
+  ],
+  [
+    "title:\"Failed to Commit\"})}}",
+    "title:\"提交失败\"})}}"
+  ],
+  [
+    "label:\"Include unstaged changes\"})))",
+    "label:\"包含未暂存的更改\"})))"
+  ],
+  [
+    "return\"Comment on Selection\"},ic",
+    "return\"对选中文本添加评论\"},ic"
+  ],
+  [
+    "older:\"Type absolute path or navigate folders...\",isL",
+    "older:\"输入绝对路径或浏览文件夹…\",isL"
+  ],
+  [
+    "return\"Open in Built-in Browser\"},te",
+    "return\"在内置浏览器中打开\"},te"
+  ],
+  [
+    "label:\"Upload Files\",\non",
+    "label:\"上传文件\",\non"
+  ],
+  [
+    "und\"},\"Artifact Comments\"),F.",
+    "und\"},\"交付件评论\"),F."
+  ],
+  [
+    "und\"},\"File Comments\"),F.",
+    "und\"},\"文件评论\"),F."
+  ],
+  [
+    "und\"},\"File Diff Comments\"),F.",
+    "und\"},\"文件差异评论\"),F."
+  ],
+  [
+    "error:\"Directory not shown\"}:{}",
+    "error:\"目录未显示\"}:{}"
+  ],
+  [
+    "ead)`:\"Scroll to Bottom\");g=",
+    "ead)`:\"滚动到底部\");g="
+  ],
+  [
+    "abel\":\"Toggle file diff\",\"ar",
+    "abel\":\"切换文件差异\",\"ar"
+  ],
+  [
+    "end\"},\"Merge Conflict\")):j",
+    "end\"},\"合并冲突\")):j"
+  ],
+  [
+    "older:\"Search in document...\"},be",
+    "older:\"在文档中搜索...\"},be"
+  ],
+  [
+    "older:\"Search Recent Workspaces\",sho",
+    "older:\"搜索最近的工作区\",sho"
+  ],
+  [
+    "e \"+b:\"All changes since the branch point\",gro",
+    "e \"+b:\"自分支创建点以来的全部更改\",gro"
+  ],
+  [
+    "label:\"Manifest Changes\",sub",
+    "label:\"清单更改\",sub"
+  ],
+  [
+    "ame}`:\"Invoked subagent\",git",
+    "ame}`:\"已调用子智能体\",git"
+  ],
+  [
+    "ry}\"`:\"Searched web\",inv",
+    "ry}\"`:\"已搜索网页\",inv"
+  ],
+  [
+    "ry}\"`:\"Internal search\",lis",
+    "ry}\"`:\"内部搜索\",lis"
+  ],
+  [
+    "label:\"Copy File Name\",cli",
+    "label:\"复制文件名\",cli"
+  ],
+  [
+    "label:\"Copy File Path\",cli",
+    "label:\"复制文件路径\",cli"
+  ],
+  [
+    "{text:\"File explorer\"})}f",
+    "{text:\"文件资源管理器\"})}f"
+  ],
+  [
+    "title:\"Drag to resize, double-click to reset\",cla",
+    "title:\"拖动以调整大小，双击以重置\",cla"
+  ],
+  [
+    "title:\"View site information\",\"da",
+    "title:\"查看网站信息\",\"da"
+  ],
+  [
+    "oard\":\"Table options\";ret",
+    "oard\":\"表格选项\";ret"
+  ],
+  [
+    "idth\":\"Minimize Width\";var",
+    "idth\":\"恢复默认宽度\";var"
+  ],
+  [
+    "open\":\"Ctrl+click to open\",IJb",
+    "open\":\"按住 Ctrl 并点击打开\",IJb"
+  ],
+  [
+    "tion\":\"Switch to RTL text direction\",r.p",
+    "tion\":\"切换为从右到左文本方向\",r.p"
+  ],
+  [
+    "ntent:\"Folder doesn't exist\"})),",
+    "ntent:\"文件夹不存在\"})),"
+  ],
+  [
+    "ck:f},\"Reload Window\"))))",
+    "ck:f},\"重新加载窗口\"))))"
+  ],
+  [
+    "g \"+a:\"Error during tool execution\"}}\nv",
+    "g \"+a:\"工具执行时出错\"}}\nv"
+  ],
+  [
+    "title:\"Conversation unavailable\",mes",
+    "title:\"会话不可用\",mes"
+  ],
+  [
+    "title:\"Could not create project\",mes",
+    "title:\"无法创建项目\",mes"
+  ],
+  [
+    "ill.\":\"Error occurred during import.\")),F",
+    "ill.\":\"导入时出错。\")),F"
+  ],
+  [
+    "-2\"},\n\"Error loading Browser recording\"),F.",
+    "-2\"},\n\"加载浏览器录制内容时出错\"),F."
+  ],
+  [
+    "title:\"Error Loading Models\",mes",
+    "title:\"加载模型时出错\",mes"
+  ],
+  [
+    "error:\"Failed to delete plugin. Please try again.\"}}fi",
+    "error:\"删除插件失败，请重试。\"}}fi"
+  ],
+  [
+    ",null,\"Setup script failed.\")));",
+    ",null,\"设置脚本执行失败。\")));"
+  ],
+  [
+    "g\"?yn:\"Validation failed. Please verify requirements and try again.\"):(k",
+    "g\"?yn:\"验证失败。请检查要求后重试。\"):(k"
+  ],
+  [
+    "b-2\"},\"View could not be opened\"),F.",
+    "b-2\"},\"无法打开视图\"),F."
+  ],
+  [
+    "t-4\"},\"File not found\"))),",
+    "t-4\"},\"未找到文件\"))),"
+  ],
+  [
+    "mmary:\"No answer provided\",noA",
+    "mmary:\"未提供回答\",noA"
+  ],
+  [
+    "uired:\"Command is required\",tim",
+    "uired:\"命令为必填项\",tim"
+  ],
+  [
+    "title:\"Delete Skill\",cla",
+    "title:\"删除技能\",cla"
+  ],
+  [
+    "b-2\"},\"This project uses Firebase. Do you want to download the Firebase skill?\"),F.",
+    "b-2\"},\"此项目使用 Firebase。是否要下载 Firebase 技能？\"),F."
+  ],
+  [
+    "label:\"Web (desktop, remote control)\"},{v",
+    "label:\"Web（桌面，远程控制）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote control)\"},{v",
+    "label:\"Web（移动，远程控制）\"},{v"
+  ],
+  [
+    "age.\":\"Lost connection to the language server. Agent features may not work.\"}])}",
+    "age.\":\"与语言服务器断开连接。智能体功能可能无法正常工作。\"}])}"
+  ],
+  [
+    "{text:\"AI Credits Used to Generate Response\",too",
+    "{text:\"用于生成回复的 AI 积分\",too"
+  ],
+  [
+    "label:\"Web (desktop)\"},{v",
+    "label:\"Web（桌面）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile)\"},{v",
+    "label:\"Web（移动）\"},{v"
+  ],
+  [
+    "ssage:\"Too many requests, please try again in a bit!\",quo",
+    "ssage:\"请求过于频繁，请稍后再试！\",quo"
+  ],
+  [
+    "title:\"Verification required\",mes",
+    "title:\"需要身份验证\",mes"
+  ],
+  [
+    "label:\"Complete verification\",onC",
+    "label:\"完成验证\",onC"
+  ],
+  [
+    "und\"},\"Failed to parse settings. Fix and restart.\"),q.",
+    "und\"},\"设置解析失败。请修复后重新启动。\"),q."
+  ],
+  [
+    "und\"},\"No environments found\"):\nA",
+    "und\"},\"未找到环境\"):\nA"
+  ],
+  [
+    "ssage:\"Failed to render math\")}},",
+    "ssage:\"数学公式渲染失败\")}},"
+  ],
+  [
+    "ssage:\"No models are available for your current project or account. Please check your project settings and IAM permissions.\"}:vo",
+    "ssage:\"当前项目或账户没有可用模型。请检查项目设置和 IAM 权限。\"}:vo"
+  ],
+  [
+    "label:\"Web (desktop, remote control, PWA)\"},{v",
+    "label:\"Web（桌面，远程控制，PWA）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote control, PWA)\"},{v",
+    "label:\"Web（移动，远程控制，PWA）\"},{v"
+  ],
+  [
+    "title:\"Voice dictation unavailable\",mes",
+    "title:\"语音听写不可用\",mes"
+  ],
+  [
+    "px\"}},\"An error was thrown.\"):b,",
+    "px\"}},\"抛出了一个错误。\"):b,"
+  ],
+  [
+    "nges\":\"Stage and commit all changes\",pre",
+    "nges\":\"暂存并提交所有更改\",pre"
+  ],
+  [
+    "and?\":\"Allow running this command?\";cas",
+    "and?\":\"是否允许运行此命令？\";cas"
+  ],
+  [
+    "ath?\":\"Allow read access to this path?\";cas",
+    "ath?\":\"是否允许读取此路径？\";cas"
+  ],
+  [
+    "ath?\":\"Allow write access to this path?\";cas",
+    "ath?\":\"是否允许写入此路径？\";cas"
+  ],
+  [
+    "More\":\"Project options\",sur",
+    "More\":\"项目选项\",sur"
+  ],
+  [
+    "name\":\"Edit project name\",fb=l?\"Conversations\":F.createElement(\"div\",{className:\"flex items-center gap-2 h-7\"}",
+    "name\":\"编辑项目名称\",fb=l?\"会话\":F.createElement(\"div\",{className:\"flex items-center gap-2 h-7\"}"
+  ],
+  [
+    "b-1\"},\"There was an unexpected issue setting up your account.\"),F.",
+    "b-1\"},\"设置您的账号时遇到了意外问题。\"),F."
+  ],
+  [
+    "y-2\"},\"No token data available.\"))};",
+    "y-2\"},\"没有 Token 使用数据。\"))};"
+  ],
+  [
+    "title:\"Select your license\",onB",
+    "title:\"选择您的许可证\",onB"
+  ],
+  [
+    "ject\":\"Manage License\")}))",
+    "ject\":\"管理许可证\")}))"
+  ],
+  [
+    "title:\"Authentication expired\",mes",
+    "title:\"身份验证已过期\",mes"
+  ],
+  [
+    "sage:\"Your session has expired. Please log back in to continue.\",pri",
+    "sage:\"您的会话已过期。请重新登录以继续。\",pri"
+  ],
+  [
+    "efore:\"Your sign-in needs an update. \",lab",
+    "efore:\"您的登录状态需要更新。请\",lab"
+  ],
+  [
+    "after:\" to use Voice.\",ope",
+    "after:\"以使用语音模式。\",ope"
+  ],
+  [
+    "case 1:return a?\"Welcome back, \"+a+\". Where should we pick up?\":\"Welcome back. Where should we pick up?\";case 2:return a?\"Good to see you, \"+a+\". What's next?\":\"Good to see you. What's next?\";default:return a?\"Hey \"+a+\", what should we build today?\":\"Hey there, what should we build today?\"",
+    "case 1:return a?\"欢迎回来，\"+a+\"。我们要从哪里继续？\":\"欢迎回来。我们要从哪里继续？\";case 2:return a?\"很高兴见到你，\"+a+\"。接下来做什么？\":\"很高兴见到你。接下来做什么？\";default:return a?\"你好 \"+a+\"，今天我们来构建什么？\":\"你好，今天我们来构建什么？\""
+  ],
+  [
+    "ssage:\"No sign-in required. This app is ready to use.\"})};",
+    "ssage:\"无需登录。应用已就绪，可以开始使用。\"})};"
+  ],
+  [
+    ",null,\"Other sign-in options\"),F.",
+    ",null,\"其他登录方式\"),F."
+  ],
+  [
+    "xed\"},\"Use this if your admin gave you a WIF config. Paste it below to sign in.\"),F.",
+    "xed\"},\"如果管理员提供了 WIF 配置，请将其粘贴到下方以登录。\"),F."
+  ],
+  [
+    "older:\"E.g. locations/global/workforcePools...\",dis",
+    "older:\"例如 locations/global/workforcePools...\",dis"
+  ],
+  [
+    "ied!\":\"Copy sign-in link\")};f",
+    "ied!\":\"复制登录链接\")};f"
+  ],
+  [
+    "older:\"Paste authorization code\",\n\"a",
+    "older:\"粘贴授权码\",\n\"a"
+  ],
+  [
+    ",null,\"Please describe the issue in detail. The more actionable your feedback, the quicker our team can address your request. Some helpful information includes:\",F.c",
+    ",null,\"请详细描述您遇到的问题。您的反馈越具体，我们的团队就能越快处理您的请求。一些有帮助的信息包括：\",F.c"
+  ],
+  [
+    ",null,\"Steps to reproduce the issue\"),F.",
+    ",null,\"重现问题的步骤\"),F."
+  ],
+  [
+    ",null,\"Any error messages\"),\nF",
+    ",null,\"任何错误信息\"),\nF"
+  ],
+  [
+    ",null,\"Any relevant information\")));",
+    ",null,\"任何相关信息\")));"
+  ],
+  [
+    "w:!0},\"Attaching logs requires an email address\"))),",
+    "w:!0},\"附加日志需要填写电子邮箱地址\"))),"
+  ],
+  [
+    "abel\":\"At mention code block\",\"da",
+    "abel\":\"使用 @ 提及代码块\",\"da"
+  ],
+  [
+    "return\"Toggle Project Selector\"},ic",
+    "return\"切换项目选择器\"},ic"
+  ],
+  [
+    "rning:\"Project already exists\"}[K]",
+    "rning:\"项目已存在\"}[K]"
+  ],
+  [
+    "ck:c},\"Use Existing\")))}",
+    "ck:c},\"使用现有\")))}"
+  ],
+  [
+    "older:\"Search conversations...\",val",
+    "older:\"搜索会话...\",val"
+  ],
+  [
+    "label:\"Archive Workspace\"}},{",
+    "label:\"归档工作区\"}},{"
+  ],
+  [
+    "g\":k??\"Record voice memo\",onC",
+    "g\":k??\"录制语音备忘\",onC"
+  ],
+  [
+    "return\"Download Diagnostics\"},ic",
+    "return\"下载诊断包\"},ic"
+  ],
+  [
+    "tName:\"Set Project Name\",dup",
+    "tName:\"设置项目名称\",dup"
+  ],
+  [
+    "hare\":\"Run in a new git worktree\",ico",
+    "hare\":\"在新的 git 工作树中运行\",ico"
+  ],
+  [
+    "ption:\"Run in your current workspace\",\nic",
+    "ption:\"在当前工作区中运行\",\nic"
+  ],
+  [
+    "title:\"Import AI Studio Project\"},F.",
+    "title:\"导入 AI Studio 项目\"},F."
+  ],
+  [
+    ",null,\"No project selected\")};f",
+    ",null,\"未选择项目\")};f"
+  ],
+  [
+    "ound\":\"No projects found\")),p",
+    "ound\":\"未找到项目\")),p"
+  ],
+  [
+    "aces\":\"No matching projects\"}\nva",
+    "aces\":\"没有匹配的项目\"}\nva"
+  ],
+  [
+    "ning\":\"Credentials expiring soon. Refresh credentials to keep this automation running\";cas",
+    "ning\":\"凭据即将过期。请刷新凭据以保持此自动化运行\";cas"
+  ],
+  [
+    "ed.\":\n\"Credentials for one or more automations expire in less than a week.\",act",
+    "ed.\":\n\"一个或多个自动化的凭据将在一周内过期。\",act"
+  ],
+  [
+    "nts.\":\"Runs even when your computer is off. Schedules only.\",V=S",
+    "nts.\":\"即使计算机关机也能运行。仅支持定时计划。\",V=S"
+  ],
+  [
+    "older:\"Enter project name...\",cla",
+    "older:\"输入项目名称...\",cla"
+  ],
+  [
+    "ption:\"Configure workspace-specific permissions, resources, and customizations.\"},F.",
+    "ption:\"配置工作区特定的权限、资源和自定义项。\"},F."
+  ],
+  [
+    "nd\"},\n\"Configured servers\"),F.",
+    "nd\"},\n\"已配置的服务器\"),F."
+  ],
+  [
+    "\":\n\"\":\"Paused. Resume it to schedule the next run.\"),z&",
+    "\":\n\"\":\"已暂停。恢复后将安排下一次运行。\"),z&"
+  ],
+  [
+    ",null,\"Not scheduled\");va",
+    ",null,\"未安排计划\");va"
+  ],
+  [
+    "und\"},\"No events recorded\"),F.",
+    "und\"},\"暂无事件记录\"),F."
+  ],
+  [
+    "und\"},\"Recent Events\"),\nF",
+    "und\"},\"最近的事件\"),\nF"
+  ],
+  [
+    "one\"},\"Repeat every\"),y=",
+    "one\"},\"重复间隔\"),y="
+  ],
+  [
+    "Label:\"Day of the week\"})),",
+    "Label:\"星期\"})),"
+  ],
+  [
+    "Label:\"Day of the month\"})),",
+    "Label:\"每月日期\"})),"
+  ],
+  [
+    "label:\"Every weekday\"},{v",
+    "label:\"每个工作日\"},{v"
+  ],
+  [
+    "Label:\"Number of hours\"}),F",
+    "Label:\"小时数\"}),F"
+  ],
+  [
+    "older:\"Prompt to run when triggered...\",req",
+    "older:\"触发时执行的提示词...\",req"
+  ],
+  [
+    "older:\"What should the agent do on each run?\",tes",
+    "older:\"智能体每次运行时需要执行什么任务？\",tes"
+  ],
+  [
+    "able\":\"Save & Continue\";ret",
+    "able\":\"保存并继续\";ret"
+  ],
+  [
+    "title:\"Failed to create automation.\",mes",
+    "title:\"创建自动化失败。\",mes"
+  ],
+  [
+    "label:\"Operating system\",lab",
+    "label:\"操作系统\",lab"
+  ],
+  [
+    "label:\"Host environment\",lab",
+    "label:\"主机环境\",lab"
+  ],
+  [
+    "used\":\"Environment paused\";ret",
+    "used\":\"环境已暂停\";ret"
+  ],
+  [
+    "ption:\"Resume it to see its git changes.\",res",
+    "ption:\"恢复环境后即可查看其 Git 更改。\",res"
+  ],
+  [
+    "title:\"No model specified for Battle Mode, falling back to use current selected model\",\nta",
+    "title:\"未为对战模式指定模型，正在回退到当前选定的模型\",\nta"
+  ],
+  [
+    ",null,\"The conversation was compacted to fit within the context window.\");re",
+    ",null,\"会话已进行压缩以适应上下文窗口。\");re"
+  ],
+  [
+    "{text:\"The conversation was compacted while generating this response.\",too",
+    "{text:\"在生成此响应时，会话已被压缩。\",too"
+  ],
+  [
+    "und\"},\"No internet. Agent features may not work.\"));v",
+    "und\"},\"无网络连接。智能体功能可能无法正常工作。\"));v"
+  ],
+  [
+    ",null,\"Please describe your auth or billing issue. More details will help our support team resolve your issue quicker. Some helpful information includes:\",F.c",
+    ",null,\"请描述您的身份验证或计费问题。更多细节将帮助我们的支持团队更快解决您的问题。一些有用的信息包括：\",F.c"
+  ],
+  [
+    ",null,\"What quota or feature is being incorrectly limited\"),F.",
+    ",null,\"什么配额或功能被错误限制\"),F."
+  ],
+  [
+    ",null,\"What functionality you expect your account tier to have available that is missing\"),\nF",
+    ",null,\"您期望您的账户层级可用但目前缺失了什么功能\"),\nF"
+  ],
+  [
+    ",null,\"Any error messages seen when trying to log in\")));",
+    ",null,\"登录时遇到的任何错误信息\")));"
+  ],
+  [
+    ",null,\"Please describe the feature you'd like to see. The more detailed the requirements, the easier it will be for our team to incorporate your ideas. Some helpful information includes:\",F.c",
+    ",null,\"请描述您希望看到的功能。需求越详细，我们的团队就越容易采纳您的想法。一些有用的信息包括：\",F.c"
+  ],
+  [
+    ",null,\"What is missing in your workflow\"),F.",
+    ",null,\"您的工作流中缺少了什么\"),F."
+  ],
+  [
+    ",null,\"What you would like to see to address this gap in your workflow\"),\nF",
+    ",null,\"您希望通过什么来解决您工作流中的这一差距\"),\nF"
+  ],
+  [
+    ",null,\"How this feature would help you and other users\")));",
+    ",null,\"此功能将如何帮助您和其他用户\")));"
+  ],
+  [
+    "al).\":\"What was off? Select any that apply (optional).\"),F.",
+    "al).\":\"哪些方面不理想？请选择所有适用项（可选）。\"),F."
+  ],
+  [
+    "nal)\":\"Tell us anything else here (optional)\",cla",
+    "nal)\":\"其他反馈（可选）\",cla"
+  ],
+  [
+    "els.\":\"Thanks for your feedback!\"));\n",
+    "els.\":\"感谢您的反馈！\"));\n"
+  ],
+  [
+    "oltip:\"Copy Content\",onC",
+    "oltip:\"复制内容\",onC"
+  ],
+  [
+    "return\"Collapse All Folders\"},\ni",
+    "return\"折叠所有文件夹\"},\ni"
+  ],
+  [
+    "return\"Expand All Folders\"},ic",
+    "return\"展开所有文件夹\"},ic"
+  ],
+  [
+    "ntent:\"Restore Conversation\",pla",
+    "ntent:\"恢复会话\",pla"
+  ],
+  [
+    "title:\"Confirm Undo\"},F.",
+    "title:\"确认撤销\"},F."
+  ],
+  [
+    ":\"This undo action will not make any code changes.\";\nr=",
+    ":\"此撤销操作不会对代码进行任何更改。\";\nr="
+  ],
+  [
+    "return\"Move to New Group\"},\ni",
+    "return\"移动到新分组\"},\ni"
+  ],
+  [
+    "return\"Rename This Conversation\"},ic",
+    "return\"重命名此会话\"},ic"
+  ],
+  [
+    "label:\"Open Trajectory Debug View\",ico",
+    "label:\"打开轨迹调试视图\",ico"
+  ],
+  [
+    "label:\"Copy Trajectory ID\",ico",
+    "label:\"复制轨迹 ID\",ico"
+  ],
+  [
+    "er:f??\"Enter automation name...\",\"da",
+    "er:f??\"输入自动化名称...\",\"da"
+  ],
+  [
+    "und\"},\"No automations yet\"),F.",
+    "und\"},\"暂无自动化\"),F."
+  ],
+  [
+    "und\"},\"No projects created\")),F",
+    "und\"},\"未创建项目\")),F"
+  ],
+  [
+    "label:\"Revert file changes\"})),",
+    "label:\"还原文件更改\"})),"
+  ],
+  [
+    "now.\":\"Keeps working in this workspace. Nothing is copied.\"}ret",
+    "now.\":\"继续在此工作区中工作。不复制任何内容。\"}ret"
+  ],
+  [
+    "ep.\":\n\"A full copy of this workspace, uncommitted changes included.\";bre",
+    "ep.\":\n\"此工作区的完整副本，包含未提交的更改。\";bre"
+  ],
+  [
+    "return\"Mark This Conversation as Read\"},ic",
+    "return\"将此会话标记为已读\"},ic"
+  ],
+  [
+    "return\"Mark This Conversation as Unread\"},ic",
+    "return\"将此会话标记为未读\"},ic"
+  ],
+  [
+    "title:\"Capture Console Logs\",Ico",
+    "title:\"采集控制台日志\",Ico"
+  ],
+  [
+    "title:\"Capture Screenshot\",Ico",
+    "title:\"截取屏幕截图\",Ico"
+  ],
+  [
+    "w-0\"},\"This page is blocked in the built-in browser by your organization's Context-Aware Access policy.\",\" \"",
+    "w-0\"},\"您的组织的 Context-Aware Access 策略阻止在内置浏览器中打开此页面。\",\" \""
+  ],
+  [
+    "ption:\"Enlarged media\";h=h",
+    "ption:\"放大的媒体\";h=h"
+  ],
+  [
+    "oltip:\"Download File\",onC",
+    "oltip:\"下载文件\",onC"
+  ],
+  [
+    "eft\"},\"Agent can retrieve console logs from the browser and return it for further processing.\",\" \"",
+    "eft\"},\"智能体可以获取浏览器控制台日志并返回，以供进一步处理。\",\" \""
+  ],
+  [
+    "title:\"Cancel download\",\"da",
+    "title:\"取消下载\",\"da"
+  ],
+  [
+    "abel\":\"Close downloads\",\"da",
+    "abel\":\"关闭下载列表\",\"da"
+  ],
+  [
+    "title:\"Show in folder\",\"da",
+    "title:\"在文件夹中显示\",\"da"
+  ],
+  [
+    "title:\"Remove from list\",\"da",
+    "title:\"从列表中移除\",\"da"
+  ],
+  [
+    "label:\"Copy Image Address\",tes",
+    "label:\"复制图片地址\",tes"
+  ],
+  [
+    "label:\"Copy Link Address\",tes",
+    "label:\"复制链接地址\",tes"
+  ],
+  [
+    "label:\"Open Image in New Tab\",tes",
+    "label:\"在新标签页中打开图片\",tes"
+  ],
+  [
+    "label:\"Open Link in New Tab\",tes",
+    "label:\"在新标签页中打开链接\",tes"
+  ],
+  [
+    "label:\"Open Link in External Browser\",tes",
+    "label:\"在外部浏览器中打开链接\",tes"
+  ],
+  [
+    "abel\":\"Resume 1 comment draft\",tit",
+    "abel\":\"继续编辑 1 条评论草稿\",tit"
+  ],
+  [
+    "le:\"Resume comment draft\",\"da",
+    "le:\"继续编辑评论草稿\",\"da"
+  ],
+  [
+    "ser\":\n\"Opened URL in Browser\"}),s",
+    "ser\":\n\"已在浏览器中打开 URL\"}),s"
+  ],
+  [
+    "ser\":\n\"Simulated Key Press in Browser\"};re",
+    "ser\":\n\"已在浏览器中模拟按键\"};re"
+  ],
+  [
+    "wser\":\"Moved Mouse in Browser\"}),s",
+    "wser\":\"已在浏览器中移动鼠标\"}),s"
+  ],
+  [
+    "wser\":\"Typed into Browser\"}),s",
+    "wser\":\"已在浏览器中输入\"}),s"
+  ],
+  [
+    "wser\":\"Selected Option in Browser\"}),s",
+    "wser\":\"已在浏览器中选择选项\"}),s"
+  ],
+  [
+    "wser\":\"Scrolled in Browser\"}),s",
+    "wser\":\"已在浏览器中滚动\"}),s"
+  ],
+  [
+    "wser\":\"Scrolled up in Browser\"}),s",
+    "wser\":\"已在浏览器中向上滚动\"}),s"
+  ],
+  [
+    "wser\":\"Scrolled down in Browser\"}),\n",
+    "wser\":\"已在浏览器中向下滚动\"}),\n"
+  ],
+  [
+    "ndow\":\"Resized Browser window\"}),s",
+    "ndow\":\"已调整浏览器窗口大小\"}),s"
+  ],
+  [
+    "shot\":\"Took Screenshot\"}),s",
+    "shot\":\"已截图\"}),s"
+  ],
+  [
+    "wser\":\"Clicked in Browser\"}),s",
+    "wser\":\"已在浏览器中点击\"}),s"
+  ],
+  [
+    "wser\":\"Dragged in Browser\"}),s",
+    "wser\":\"已在浏览器中拖动\"}),s"
+  ],
+  [
+    "ntent:\"Mouse button released\"}),s",
+    "ntent:\"已松开鼠标按键\"}),s"
+  ],
+  [
+    "ntent:\"Mouse button pressed\"}),s",
+    "ntent:\"已按下鼠标按键\"}),s"
+  ],
+  [
+    "page\":\"Refreshed Browser page\"}),s",
+    "page\":\"已刷新浏览器页面\"}),s"
+  ],
+  [
+    "title:\"Add inline comment\"},F.",
+    "title:\"添加行内评论\"},F."
+  ],
+  [
+    "ssage:\"Binary file not shown\"}}}\n",
+    "ssage:\"未显示二进制文件\"}}}\n"
+  ],
+  [
+    "y-8\"},\"Not available\")),E",
+    "y-8\"},\"不可用\")),E"
+  ],
+  [
+    "sage:\"The conversation could not be loaded because its data was not found.\"}),m",
+    "sage:\"无法加载该会话，因为未找到其数据。\"}),m"
+  ],
+  [
+    "older:\"(tell the agent what to do instead)\",dis",
+    "older:\"（告知智能体下一步操作）\",dis"
+  ],
+  [
+    "alone:\"Outside of Project\"}):b",
+    "alone:\"项目外部\"}):b"
+  ],
+  [
+    "title:\"Plugin Operation Error:\",mes",
+    "title:\"插件操作错误：\",mes"
+  ],
+  [
+    "ssage:\"View archived in the sidebar (![filter](icon://filter_list) menu).\",pla",
+    "ssage:\"在侧边栏（![filter](icon://filter_list) 菜单）中查看归档会话。\",pla"
+  ],
+  [
+    "lback:\"View archived in the sidebar (Display options menu).\"}}\nv",
+    "lback:\"在侧边栏（显示选项菜单）中查看归档会话。\"}}\nv"
+  ],
+  [
+    "return\"Notification Preferences\"},ge",
+    "return\"通知偏好设置\"},ge"
+  ],
+  [
+    "ask.\":\"Choose whether to be notified when the agent needs your attention or completes a task.\"},ac",
+    "ask.\":\"选择当智能体需要您的注意或完成任务时是否接收通知。\"},ac"
+  ],
+  [
+    "return\"Open Preferences\"},\ns",
+    "return\"打开偏好设置\"},\ns"
+  ],
+  [
+    "ssage:\"This conversation is not on disk. Delete it to remove it from your sidebar.\",tag",
+    "ssage:\"此会话未保存在磁盘中。请将其删除，以便从侧边栏中移除。\",tag"
+  ],
+  [
+    "title:\"Failed to delete conversation\",tag",
+    "title:\"删除会话失败\",tag"
+  ],
+  [
+    "ired\":\"Automation credentials expiring soon\",cla",
+    "ired\":\"自动化凭据即将过期\",cla"
+  ],
+  [
+    "title:\"Build with one agent or a team\",des",
+    "title:\"使用单个智能体或团队构建\",des"
+  ],
+  [
+    "ption:\"By default, agents work in folders you choose and ask before sensitive changes. Adjust this anytime in Settings.\"}].m",
+    "ption:\"默认情况下，智能体在您选择的文件夹中工作，并在执行敏感更改前征求许可。您随时可以在设置中调整。\"}].m"
+  ],
+  [
+    "ption:\"Comment on the plan before your agent starts, and get a walkthrough when it finishes.\"},\n{",
+    "ption:\"在智能体开始前评论计划，完成后查看执行说明。\"},\n{"
+  ],
+  [
+    "ption:\"Describe what you want. Your agent plans and builds it, and brings in other agents when needed.\"},{i",
+    "ption:\"描述您的需求。智能体会制定计划并实施，必要时让其他智能体参与。\"},{i"
+  ],
+  [
+    "title:\"Getting started with Google Antigravity\",cla",
+    "title:\"Google Antigravity 入门\",cla"
+  ],
+  [
+    "title:\"Review plans and walkthroughs\",des",
+    "title:\"审阅计划与执行说明\",des"
+  ],
+  [
+    "title:\"Set the rules, define the boundaries.\",des",
+    "title:\"设置规则，明确边界。\",des"
+  ],
+  [
+    "abel\":\"Close Logs Modal\"},F.",
+    "abel\":\"关闭日志弹窗\"},F."
+  ],
+  [
+    "b-1\"},\"Business Account Sign In\"),\n!",
+    "b-1\"},\"企业账户登录\"),\n!"
+  ],
+  [
+    "etail:\"Requires manual confirmation.\");\ni",
+    "etail:\"需要手动确认。\");\ni"
+  ],
+  [
+    "\nnull,\"No longer active\")):F",
+    "\nnull,\"已不再有效\")):F"
+  ],
+  [
+    "und\"},\"Creating projects for your conversations\"),F.",
+    "und\"},\"正在为会话创建项目\"),F."
+  ],
+  [
+    "iffs\":\"Expand Diffs\",B.p",
+    "iffs\":\"展开差异\",B.p"
+  ],
+  [
+    "und\"},\"Scan the code to open this device in Remote Control, or\",\" \"",
+    "und\"},\"扫描二维码以在远程控制中打开此设备，或\",\" \""
+  ],
+  [
+    ",null,\"Signed in as\",\" \"",
+    ",null,\"已登录为\",\" \""
+  ],
+  [
+    "und\"},\"Select workspace\")),F",
+    "und\"},\"选择工作区\")),F"
+  ],
+  [
+    "return\"Open Workspace Selector\"},ic",
+    "return\"打开工作区选择器\"},ic"
+  ],
+  [
+    "title:\"Delete Conversation\"},F.",
+    "title:\"删除会话\"},F."
+  ],
+  [
+    "label:\"Command Palette\",sho",
+    "label:\"命令面板\",sho"
+  ],
+  [
+    "label:\"Open Folder (Interactive)\",id:",
+    "label:\"打开文件夹（交互式）\",id:"
+  ],
+  [
+    "label:\"Terminal window\"},{i",
+    "label:\"终端窗口\"},{i"
+  ],
+  [
+    "label:\"Command prompt\"},{i",
+    "label:\"命令提示符\"},{i"
+  ],
+  [
+    ",text:\"Active Skills\"}),C",
+    ",text:\"已启用的技能\"}),C"
+  ],
+  [
+    "return\"Use full Git clones for Best of N\"},ge",
+    "return\"Best of N 使用完整 Git 克隆\"},ge"
+  ],
+  [
+    "nly\"},\"Conversation Log\"),f&",
+    "nly\"},\"会话日志\"),f&"
+  ],
+  [
+    "or(p??\"Failed to list custom agents\"):nu",
+    "or(p??\"列出自定义智能体失败\"):nu"
+  ],
+  [
+    "ssage:\"No matching identities\"},b.",
+    "ssage:\"没有匹配的身份\"},b."
+  ],
+  [
+    "eason:\"Sidecar disabled\"}:{s",
+    "eason:\"Sidecar 已禁用\"}:{s"
+  ],
+  [
+    "500\"},\"No resources available\"):F.",
+    "500\"},\"无可用的资源\"):F."
+  ],
+  [
+    "k-0\"},\"Knowledge Generation\")),s",
+    "k-0\"},\"知识生成\")),s"
+  ],
+  [
+    "|(a?u:\"Configure MCP Server\");d=",
+    "|(a?u:\"配置 MCP 服务器\");d="
+  ],
+  [
+    "oltip:\"Ask the agent to diagnose and fix this server\",\"ar",
+    "oltip:\"让智能体诊断并修复此服务器\",\"ar"
+  ],
+  [
+    "title:\"MCP server error\",cla",
+    "title:\"MCP 服务器错误\",cla"
+  ],
+  [
+    "ions\":\"Agent Settings\"},F.",
+    "ions\":\"智能体设置\"},F."
+  ],
+  [
+    "ssage:\"Browser tools are not available in the Antigravity Android desktop app.\",set",
+    "ssage:\"Antigravity Android 桌面应用中暂不支持浏览器工具。\",set"
+  ],
+  [
+    "ssage:\"Browser tools are disabled in the Antigravity Android desktop app.\"}}},",
+    "ssage:\"Antigravity Android 桌面应用中已禁用浏览器工具。\"}}},"
+  ],
+  [
+    ",null,\"Actual behavior\"),F.",
+    ",null,\"实际行为\"),F."
+  ],
+  [
+    ",null,\"Expected behavior\"),F.",
+    ",null,\"预期行为\"),F."
+  ],
+  [
+    "label:\"Use full VCS clones for Best of N\",des",
+    "label:\"为 Best of N 使用完整的 VCS 克隆\",des"
+  ],
+  [
+    "ium\"},\"Console Telemetry\"),F.",
+    "ium\"},\"控制台遥测\"),F."
+  ],
+  [
+    "ption:\"Logs each telemetry event to the browser's DevTools console as it fires, with the click or key that caused it. Stays on across reloads until you turn it off.\",rig",
+    "ption:\"每个遥测事件触发时都会记录到浏览器的 DevTools 控制台，并显示触发它的点击或按键。重新加载后仍会保持启用，直到您将其关闭。\",rig"
+  ],
+  [
+    "label:\"Print telemetry to the console\",lab",
+    "label:\"将遥测数据输出到控制台\",lab"
+  ],
+  [
+    "ption:\"VCS used when creating a new workspace, including workspaces generated based off your initial prompt.\",\nop",
+    "ption:\"创建新工作区时使用的版本控制系统 (VCS)，包括根据您的初始提示词生成的工作区。\",\nop"
+  ],
+  [
+    "ption:\"Sync newly created JJ worktrees to head when starting a conversation.\",set",
+    "ption:\"开启会话时，将新建的 JJ 工作树同步至最新提交 (HEAD)。\",set"
+  ],
+  [
+    "oice\":\"Choose Jetski's Voice\"),f&",
+    "oice\":\"选择 Jetski 语音音色\"),f&"
+  ],
+  [
+    "b-3\"},\"Couldn't delete your data. Try again.\"),F.",
+    "b-3\"},\"无法删除您的数据。请重试。\"),F."
+  ],
+  [
+    "title:\"Optimized for you\"},u)",
+    "title:\"为你定制\"},u)"
+  ],
+  [
+    "title:\"Built to help, not hurt\"},\"A",
+    "title:\"安全保障\"},\"A"
+  ],
+  [
+    "title:\"You are in control\"},x)",
+    "title:\"由你掌控\"},x)"
+  ],
+  [
+    "le:z},\"Allow Google to collect and use your Interactions data, subject to the\",\" \"",
+    "le:z},\"允许 Google 收集并使用你的互动数据。此操作受\",\" \""
+  ],
+  [
+    "return\"Hide name and email\"},ge",
+    "return\"隐藏姓名和邮箱\"},ge"
+  ],
+  [
+    "return\"Hide your name, email, and profile photo from the greeting, settings, and feedback screens.\"},\ns",
+    "return\"在欢迎界面、设置和反馈界面中隐藏您的姓名、电子邮箱和头像。\"},\ns"
+  ],
+  [
+    "ded.\":\"Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires Google Chrome.\",key",
+    "ded.\":\"配置浏览器子智能体（通过 /browser 调用）允许和拒绝访问的 URL。需要 Google Chrome。\",key"
+  ],
+  [
+    "label:\"Purchase Credits\",onC",
+    "label:\"购买额度\",onC"
+  ],
+  [
+    "title:\"Insufficient AI Credits\",mes",
+    "title:\"AI 额度不足\",mes"
+  ],
+  [
+    "ched\":\"Baseline model quota reached\",mes",
+    "ched\":\"基准模型配额已用完\",mes"
+  ],
+  [
+    ",null,\"Models & Usage\"),F.",
+    ",null,\"模型与用量\"),F."
+  ],
+  [
+    "ption:\"Manage your model quota and credits.\"},p=",
+    "ption:\"管理您的模型配额和额度。\"},p="
+  ],
+  [
+    "label:\"Enable Overages\",onC",
+    "label:\"启用超量使用\",onC"
+  ],
+  [
+    "ge:b},\"Enable Recommended Skills\")}\n;",
+    "ge:b},\"启用推荐技能\")}\n;"
+  ],
+  [
+    "Title:\"Delete server\",onT",
+    "Title:\"删除服务器\",onT"
+  ],
+  [
+    "ck:c},\"Open System Preferences\"))))",
+    "ck:c},\"打开系统偏好设置\"))))"
+  ],
+  [
+    "label:\"Execute URLs\",des",
+    "label:\"执行 URL\",des"
+  ],
+  [
+    "up).\":\"A shell setup script run before every command the agent executes in this project. Overrides the global script.\",\nvc",
+    "up).\":\"智能体在此项目中执行每个命令前运行的 Shell 初始化脚本。覆盖全局脚本。\",\nvc"
+  ],
+  [
+    "Label:\"Issue numbers\",act",
+    "Label:\"Issue 编号\",act"
+  ],
+  [
+    "Label:\"Issue actions\",ava",
+    "Label:\"Issue 操作\",ava"
+  ],
+  [
+    "Label:\"Pull request numbers\",act",
+    "Label:\"拉取请求编号\",act"
+  ],
+  [
+    "Label:\"Pull request actions\",ava",
+    "Label:\"拉取请求操作\",ava"
+  ],
+  [
+    "Label:\"Branch names\",act",
+    "Label:\"分支名称\",act"
+  ],
+  [
+    "Label:\"Branch actions\",\nav",
+    "Label:\"分支操作\",\nav"
+  ],
+  [
+    "ngs.\":\"This project overrides your global permission settings.\";var",
+    "ngs.\":\"此项目覆盖了您的全局权限设置。\";var"
+  ],
+  [
+    "ption:\"When enabled, the agent will include default customizations, including default skills.\"})))",
+    "ption:\"启用后，智能体将包含默认自定义项，包括默认技能。\"})))"
+  ],
+  [
+    "ption:\"Hook will only trigger if the tool name matches run_command or view_file.\"},{v",
+    "ption:\"只有当工具名称匹配 run_command 或 view_file 时，Hook 才会触发。\"},{v"
+  ],
+  [
+    "ption:\"Hook will only trigger if the tool name matches run_command.\"},{v",
+    "ption:\"只有当工具名称匹配 run_command 时，Hook 才会触发。\"},{v"
+  ],
+  [
+    "ption:\"Hook will only trigger if the tool name starts with browser_.\"}],I",
+    "ption:\"只有当工具名称以 browser_ 开头时，Hook 才会触发。\"}],I"
+  ],
+  [
+    "label:\"Default Cog repository\",des",
+    "label:\"默认 Cog 仓库\",des"
+  ],
+  [
+    "label:\"Default Cog branch / ref\",des",
+    "label:\"默认 Cog 分支或引用\",des"
+  ],
+  [
+    "label:\"CitC workspace type\",des",
+    "label:\"CitC 工作区类型\",des"
+  ],
+  [
+    "und\"},\"Toggle this on to allow creating new issues.\")),F",
+    "und\"},\"开启此项以允许创建新 Issue。\")),F"
+  ],
+  [
+    "abel\":\"Open Browser Setup\"},\"S",
+    "abel\":\"打开浏览器设置\"},\"S"
+  ],
+  [
+    ",null,\"Open Google Chrome on the machine running Antigravity.\",a.i",
+    ",null,\"在运行 Antigravity 的设备上打开 Google Chrome。\",a.i"
+  ],
+  [
+    "\"Telemetry is disabled in Settings\",me",
+    "\"设置中已停用遥测\",me"
+  ],
+  [
+    ",null,\"Use Advanced SSO Config\"),F.",
+    ",null,\"使用高级 SSO 配置\"),F."
+  ],
+  [
+    "ons.\":\"Inherits your Global Permissions when working in this project.\",zb=",
+    "ons.\":\"在此项目中工作时继承您的全局权限。\",zb="
+  ],
+  [
+    "title:\"Permission Settings\",sub",
+    "title:\"权限设置\",sub"
+  ],
+  [
+    "title:\"Build With Google Plugins\",onB",
+    "title:\"基于 Google 插件构建\",onB"
+  ],
+  [
+    "return\"Toggle Between Light/Dark Themes\"},\ni",
+    "return\"在浅色/深色主题间切换\"},\ni"
+  ],
+  [
+    "label:\"Instructions and tools\",tok",
+    "label:\"指令与工具\",tok"
+  ],
+  [
+    "abel\":\"Sites with cookies\",\"da",
+    "abel\":\"包含 Cookie 的网站\",\"da"
+  ],
+  [
+    "ites\":\"Search sites\"}),j",
+    "ites\":\"搜索网站\"}),j"
+  ],
+  [
+    "label:\"Web (desktop, remote agents)\"},{v",
+    "label:\"Web（桌面，远程智能体）\"},{v"
+  ],
+  [
+    "label:\"Web (desktop, remote agents, PWA)\"},{v",
+    "label:\"Web（桌面，远程智能体，PWA）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote agents)\"},{v",
+    "label:\"Web（移动，远程智能体）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote agents, PWA)\"},{v",
+    "label:\"Web（移动，远程智能体，PWA）\"},{v"
+  ],
+  [
+    "return\"System default app\"},st",
+    "return\"系统默认应用\"},st"
+  ],
+  [
+    "ption:\"Allow/deny agent read access to specific files or directories.\",\ngr",
+    "ption:\"允许/拒绝智能体对特定文件或目录的读取访问。\",\ngr"
+  ],
+  [
+    "ption:\"Allow/deny agent write access to specific files or directories.\",gra",
+    "ption:\"允许/拒绝智能体对特定文件或目录的写入访问。\",gra"
+  ],
+  [
+    "older:\"e.g., npm test\",bor",
+    "older:\"例如：npm test\",bor"
+  ],
+  [
+    "b-4\"},\"This will permanently delete \",F.createElement(\"strong\",null,n),\" \",\"within it.\")",
+    "b-4\"},\"这将永久删除 \",F.createElement(\"strong\",null,n),\" 中的所有内容。\")"
+  ],
+  [
+    "title:\"Browser Actuation Permissions\",onB",
+    "title:\"浏览器操作执行权限\",onB"
+  ],
+  [
+    "ries\":\"Worktrees are not available for this project\"}));",
+    "ries\":\"工作树不适用于此项目\"}));"
+  ],
+  [
+    "s...\":\"Search past worktrees...\",val",
+    "s...\":\"搜索历史工作树…\",val"
+  ],
+  [
+    "label:\"Access grants\",des",
+    "label:\"访问授权\",des"
+  ],
+  [
+    "ption:\"Commands and files these agents can use.\",val",
+    "ption:\"这些智能体可使用的命令和文件。\",val"
+  ],
+  [
+    "ption:\"Folders these agents can access.\",row",
+    "ption:\"这些智能体可访问的文件夹。\",row"
+  ],
+  [
+    "ption:\"Allow/deny agent browser actuation access to specific URLs.\",gra",
+    "ption:\"允许/拒绝智能体访问特定 URL 执行浏览器操作。\",gra"
+  ],
+  [
+    "ption:\"Keyboard shortcuts for quick navigation and control.\"},F.",
+    "ption:\"用于快速导航和控制的键盘快捷键。\"},F."
+  ],
+  [
+    "return\"Previous Side Panel Tab\"}},[",
+    "return\"上一个侧面板标签页\"}},["
+  ],
+  [
+    "return\"Next Side Panel Tab\"}},[",
+    "return\"下一个侧面板标签页\"}},["
+  ],
+  [
+    "return\"Toggle Maximize Side Panel\"},ic",
+    "return\"切换最大化侧面板\"},ic"
+  ],
+  [
+    "return\"Open Conversation Picker\"},ic",
+    "return\"打开会话选择器\"},ic"
+  ],
+  [
+    "return\"Select Previous Conversation\"}},[",
+    "return\"选择上一个会话\"}},["
+  ],
+  [
+    "return\"Select Next Conversation\"}},\n",
+    "return\"选择下一个会话\"}},\n"
+  ],
+  [
+    "return\"Toggle Model Selector\"},ic",
+    "return\"切换模型选择器\"},ic"
+  ],
+  [
+    "return\"Start Voice Recording\"},ic",
+    "return\"开始录音\"},ic"
+  ],
+  [
+    "return\"Stop Voice Recording\"},ic",
+    "return\"停止录音\"},ic"
+  ],
+  [
+    "return\"Toggle Voice Recording\"},ic",
+    "return\"切换录音\"},ic"
+  ],
+  [
+    "return\"Find in Pane\"},ic",
+    "return\"在面板中查找\"},ic"
+  ],
+  [
+    "return\"Toggle Terminal\"},ic",
+    "return\"切换终端\"},ic"
+  ],
+  [
+    "sage:\"Select a model using the model selector in the input box\",pri",
+    "sage:\"请使用输入框中的模型选择器来选择模型\",pri"
+  ],
+  [
+    "intro:\"To use browser tools, you need to enable remote debugging:\"),F.",
+    "intro:\"要使用浏览器工具，您需要启用远程调试：\"),F."
+  ],
+  [
+    "abel\":\"Billing model\"},[{",
+    "abel\":\"计费模型\"},[{"
+  ],
+  [
+    "one\"},\"Select Billing Model\"),F.",
+    "one\"},\"选择计费模型\"),F."
+  ],
+  [
+    "??\"\"):\"Select a model in the model selector\"))}f",
+    "??\"\"):\"在模型选择器中选择模型\"))}f"
+  ],
+  [
+    "title:\"New models have been enabled for you!\",onD",
+    "title:\"已为您启用新模型！\",onD"
+  ],
+  [
+    "{c=c??\"Search shortcuts...\";d=d",
+    "{c=c??\"搜索快捷键...\";d=d"
+  ],
+  [
+    "??\"Search shortcuts\";ret",
+    "??\"搜索快捷键\";ret"
+  ],
+  [
+    "return\"Reopen Closed Tab\"},\ni",
+    "return\"重新打开关闭的标签页\"},\ni"
+  ],
+  [
+    "return\"Move Conversation Up\"}},[",
+    "return\"将会话上移\"}},["
+  ],
+  [
+    "\"Move Conversation Down\"}},",
+    "\"将会话下移\"}},"
+  ],
+  [
+    "abel\":\"Reset all shortcuts to defaults\",cla",
+    "abel\":\"重置所有快捷键为默认值\",cla"
+  ],
+  [
+    ",null,\"No keyboard shortcuts found matching your filter.\")):F",
+    ",null,\"没有找到匹配筛选条件的快捷键。\")):F"
+  ],
+  [
+    "return\"Mute Voice Mic\"},\ni",
+    "return\"静音语音麦克风\"},\ni"
+  ],
+  [
+    "return\"Mute Voice Speaker\"},ic",
+    "return\"静音语音扬声器\"},ic"
+  ],
+  [
+    "return\"Cancel Generation\"}},s",
+    "return\"取消生成\"}},s"
+  ],
+  [
+    "return\"Submit Prompt (Alternate to Enter)\"},ic",
+    "return\"提交提示（Enter 键的备用快捷键）\"},ic"
+  ],
+  [
+    "ption:\"Run Jetski Live on the ELMO composite voice actor.\"}];\n",
+    "ption:\"使用 ELMO 合成语音运行 Jetski Live。\"}];\n"
+  ],
+  [
+    "abel\":\"Dictation language options\",onM",
+    "abel\":\"听写语言选项\",onM"
+  ],
+  [
+    "abel\":\"Available dictation languages\",\ncl",
+    "abel\":\"可用听写语言\",\ncl"
+  ],
+  [
+    "abel\":\"Selected dictation languages\",\ncl",
+    "abel\":\"已选听写语言\",\ncl"
+  ],
+  [
+    "\"},h??\"Not available on your plan\"),a.",
+    "\"},h??\"您的订阅方案不支持\"),a."
+  ],
+  [
+    "Title:\"Delete plugin\",\non",
+    "Title:\"删除插件\",\non"
+  ],
+  [
+    "ption:\"Hook will trigger if any tool is executed.\"},{v",
+    "ption:\"执行任意工具时都会触发此钩子。\"},{v"
+  ],
+  [
+    "abel\":\"Plugin details\",cla",
+    "abel\":\"插件详情\",cla"
+  ],
+  [
+    "abel\":\"Show Remote Control QR code\",\non",
+    "abel\":\"显示远程控制二维码\",\non"
+  ],
+  [
+    ",null,\"Whether it never connects or is intermittent/flaky\"),\nF",
+    ",null,\"是完全无法连接还是偶尔断连/不稳定\"),\nF"
+  ],
+  [
+    ",null,\"Did restarting the desktop app help?\")));",
+    ",null,\"重启桌面应用是否解决了问题？\")));"
+  ],
+  [
+    "ption:\"Include default customizations, such as default skills.\",set",
+    "ption:\"包含默认个性化配置，例如默认技能。\",set"
+  ],
+  [
+    "title:\"Settings Unavailable\"},F.",
+    "title:\"设置不可用\"},F."
+  ],
+  [
+    ":c?\nd:\"Find skills, agents, and more in the Marketplace.\"},g!",
+    ":c?\nd:\"在市场中查找技能、智能体及更多扩展。\"},g!"
+  ],
+  [
+    "label:\"App update required\",cla",
+    "label:\"需要更新应用\",cla"
+  ],
+  [
+    "label:\"Go to Accounts\",onC",
+    "label:\"前往账户设置\",onC"
+  ],
+  [
+    "und\"},\"Needs reconnect\")),F",
+    "und\"},\"需要重新连接\")),F"
+  ],
+  [
+    "label:\"Plugin update required\",cla",
+    "label:\"需要更新插件\",cla"
+  ],
+  [
+    "ssage:\"Sign in required.\",act",
+    "ssage:\"需要登录。\",act"
+  ],
+  [
+    "und\"},\"Paste the code shown after you sign in.\",\" \"",
+    "und\"},\"登录后，请粘贴页面上显示的代码。\",\" \""
+  ],
+  [
+    "title:\"Explore the plugin marketplace\"},F.",
+    "title:\"探索插件市场\"},F."
+  ],
+  [
+    "nel.\":\"Encountered an error while running the plugin.\"),d&",
+    "nel.\":\"运行插件时遇到错误。\"),d&"
+  ],
+  [
+    "title:\"Review bundle before adding\",cla",
+    "title:\"添加前查看插件包\",cla"
+  ],
+  [
+    "abel\":\"Plugin metadata\",\"da",
+    "abel\":\"插件元数据\",\"da"
+  ],
+  [
+    "b-4\"},\"Replacing removes the currently installed plugin and installs the new one in its place.\"),F.",
+    "b-4\"},\"替换操作将移除当前已安装的插件，并在其位置安装新插件。\"),F."
+  ],
+  [
+    "-sm\"},\"These MCP allowlist rules are enforced by your organization's administrator.\"),F.",
+    "-sm\"},\"这些 MCP 允许列表规则由您组织的管理员强制执行。\"),F."
+  ],
+  [
+    "ption:\"No plugin loads from this folder.\",sou",
+    "ption:\"此文件夹未加载任何插件。\",sou"
+  ],
+  [
+    "m-0\"},\"Apps connected to your account\"),F.",
+    "m-0\"},\"已连接到您账户的应用\"),F."
+  ],
+  [
+    "dow.\":\"Enter [user@]host[:port], or pick a host from your SSH config.\"),F.",
+    "dow.\":\"输入 [user@]host[:port]，或从 SSH 配置中选择主机。\"),F."
+  ],
+  [
+    "ssage:\"The Hub sent an unexpected response.\"}}fi",
+    "ssage:\"Hub 返回了意外响应。\"}}fi"
+  ],
+  [
+    "t \"+n:\"Reconnect account\",u=n",
+    "t \"+n:\"重新连接账户\",u=n"
+  ],
+  [
+    "t \"+n:\"Disconnect account\";ret",
+    "t \"+n:\"断开账户连接\";ret"
+  ],
+  [
+    "ted.\":\"This plugin is currently stopped. Events and stdout streams will appear here once started.\"),!t",
+    "ted.\":\"此插件已停止。启动后，事件和标准输出会显示在这里。\"),!t"
+  ],
+  [
+    "tion\":\"Start Plugin\"))))",
+    "tion\":\"启动插件\"))))"
+  ],
+  [
+    "older:\"Enter value (hidden after saving; multiline supported)\",dis",
+    "older:\"输入值（保存后隐藏，支持多行）\",dis"
+  ],
+  [
+    "alue\":\"Secret value\",\"se",
+    "alue\":\"密钥值\",\"se"
+  ],
+  [
+    ": \"+b:\"Couldn't load plugin configuration.\",act",
+    ": \"+b:\"无法加载插件配置。\",act"
+  ],
+  [
+    "ved.\":\"Add your API key or configuration to use this plugin.\",act",
+    "ved.\":\"请添加 API 密钥或配置后使用此插件。\",act"
+  ],
+  [
+    "oid 0:\"Required by your organization\"})},",
+    "oid 0:\"您的组织要求启用\"})},"
+  ],
+  [
+    "error:\"Plugin installation is not available.\"};NS",
+    "error:\"无法安装插件。\"};NS"
+  ],
+  [
+    "error:\"Bundle installation is not available.\"};EZ",
+    "error:\"无法安装插件包。\"};EZ"
+  ],
+  [
+    "error:\"Bundle membership updates are not available.\"};EZ",
+    "error:\"无法更新插件包中的插件。\"};EZ"
+  ],
+  [
+    "error:\"Plugin removal is not available.\"};le",
+    "error:\"无法移除插件。\"};le"
+  ],
+  [
+    "ption:\"API key for Arize AX\",lin",
+    "ption:\"Arize AX API 密钥\",lin"
+  ],
+  [
+    "title:\"Environment URL\",des",
+    "title:\"环境 URL\",des"
+  ],
+  [
+    "ption:\"Your Dynatrace environment URL\",lin",
+    "ption:\"您的 Dynatrace 环境 URL\",lin"
+  ],
+  [
+    "title:\"Platform Token\",des",
+    "title:\"平台令牌\",des"
+  ],
+  [
+    "ption:\"Dynatrace API token\",\nli",
+    "ption:\"Dynatrace API 令牌\",\nli"
+  ],
+  [
+    "ption:\"API key for Meshy 3D generation\",lin",
+    "ption:\"用于 Meshy 3D 生成的 API 密钥\",lin"
+  ],
+  [
+    "ption:\"Clone current workspace into a new independent workspace\",ico",
+    "ption:\"克隆当前工作区为一个新的独立工作区\",ico"
+  ],
+  [
+    "space:\"Create CitC Workspace\",qui",
+    "space:\"创建 CitC 工作区\",qui"
+  ],
+  [
+    "space:\"Create Cog Workspace\",qui",
+    "space:\"创建 Cog 工作区\",qui"
+  ],
+  [
+    "ction:\"Select CitC Workspace\",cre",
+    "ction:\"选择 CitC 工作区\",cre"
+  ],
+  [
+    "ction:\"Select Cog Workspace\",\ncr",
+    "ction:\"选择 Cog 工作区\",\ncr"
+  ],
+  [
+    "label:\"Open in Cider\"},me",
+    "label:\"在 Cider 中打开\"},me"
+  ],
+  [
+    "ption:\"Ask about your code or any topic, get clear answers.\"},{i",
+    "ption:\"询问代码或任何主题，获得清晰的解答。\"},{i"
+  ],
+  [
+    "ption:\"Automatically reproduce bugs, trace causes, test fixes.\"},{i",
+    "ption:\"自动复现问题、追查原因并测试修复。\"},{i"
+  ],
+  [
+    "title:\"Build new features\",des",
+    "title:\"开发新功能\",des"
+  ],
+  [
+    "title:\"Debug and fix\",des",
+    "title:\"调试与修复\",des"
+  ],
+  [
+    "ption:\"Draft documents, emails, and notes that sound like you.\"}].m",
+    "ption:\"按您的表达风格起草文档、邮件和笔记。\"}].m"
+  ],
+  [
+    "label:\"Fork conversation in this folder\",too",
+    "label:\"在此文件夹中分叉会话\",too"
+  ],
+  [
+    "title:\"Google3 Configuration\"},F.",
+    "title:\"Google3 配置\"},F."
+  ],
+  [
+    "ption:\"Hand off a feature and come back to working code.\"},{i",
+    "ption:\"交付功能需求，稍后获取可运行的代码。\"},{i"
+  ],
+  [
+    "title:\"Research anything\",des",
+    "title:\"研究任何主题\",des"
+  ],
+  [
+    "title:\"Write and edit docs\",des",
+    "title:\"编写和编辑文档\",des"
+  ],
+  [
+    "title:\"Connected Google Drive and GitHub resources\",des",
+    "title:\"已连接的 Google Drive 和 GitHub 资源\",des"
+  ],
+  [
+    "ption:\"Files, folders, and repositories you connect are accessible to your agent in this project, including during background or scheduled runs.\"},\n{",
+    "ption:\"您连接的文件、文件夹和仓库可供此项目中的智能体访问，包括在后台或按计划运行时。\"},\n{"
+  ],
+  [
+    "ption:\"Uploaded project files and in-chat attachments are stored on Google servers and mounted into your cloud sandbox so your agent can read and work with them.\"},{i",
+    "ption:\"上传的项目文件和会话附件存储在 Google 服务器上，并挂载到云端沙箱中，供智能体读取和处理。\"},{i"
+  ],
+  [
+    "ption:\"Remove individual uploaded files or connected resources in Project Settings, or delete a project or conversation to remove its stored files.\"}].m",
+    "ption:\"在项目设置中移除单个上传文件或已连接资源，也可删除项目或会话以移除其存储的文件。\"}].m"
+  ]
+]

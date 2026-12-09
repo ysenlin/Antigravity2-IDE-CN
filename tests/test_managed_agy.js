@@ -23,7 +23,7 @@ function fixture(t) {
         isProcessRunning: () => false };
 }
 const previousIDE = { ideVersion: '2.7.0', commit: '71bedb45923debaf49871bdcb7c7d3a47918e247' };
-const upgradedIDE = { ideVersion: '2.9.0', commit: '021820754b38bd33967f549fa46e3962c493e320' };
+const upgradedIDE = { ideVersion: '2.10.0', commit: 'e712547946e22d9e25f4b8d2c262da5f6862ac8b' };
 function zip(source, options = {}) {
     const name = Buffer.from('main.js'), data = options.method === 0 ? source : zlib.deflateRawSync(source);
     const local = Buffer.alloc(30); local.writeUInt32LE(0x04034b50); local.writeUInt16LE(options.flags || 0, 6); local.writeUInt16LE(options.method ?? 8, 8);
