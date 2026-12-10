@@ -2878,5 +2878,21 @@
   [
     "l.classList.add(Zhe.Actionable),l.textContent=\"Try Antigravity 2.0\",this._register(Fe(l,St.CLICK,()=>{this.commandService.executeCommand(\"vscode.open\",ie.parse(\"https://antigravity.google/download\")),this.storageService.store(\"antigravity2.nudge.clicked\",!0,-1,0),l.remove()}))",
     "l.classList.add(Zhe.Actionable),l.textContent=\"试用 Antigravity 2.0\",this._register(Fe(l,St.CLICK,()=>{this.commandService.executeCommand(\"vscode.open\",ie.parse(\"https://antigravity.google/download\")),this.storageService.store(\"antigravity2.nudge.clicked\",!0,-1,0),l.remove()}))"
+  ],
+  [
+    "if(kt)return{standalone:\"Outside of Project\"};if(dt.parts)",
+    "if(kt)return{standalone:\"项目外\"};if(dt.parts)"
+  ],
+  [
+    "const o=this._buttonData?.isGenerating?\"Cancel generation\":\"Generate commit message (Beta)\";",
+    "const o=this._buttonData?.isGenerating?\"取消生成\":\"生成提交信息（Beta）\";"
+  ],
+  [
+    "e&&i?this._text.textContent=this._getGeneratingText():this._text.textContent=\"Generate\"",
+    "e&&i?this._text.textContent=this._getGeneratingText():this._text.textContent=\"生成\""
+  ],
+  [
+    "_getGeneratingText(){const t=[\"Hang on\",\"Generating\",\"Thinking\",\"Cooking\"];return t[Math.floor(Math.random()*t.length)]}",
+    "_getGeneratingText(){const t=[\"请稍候\",\"正在生成\",\"正在思考\",\"正在处理\"];return t[Math.floor(Math.random()*t.length)]}"
   ]
 ]

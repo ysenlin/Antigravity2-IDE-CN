@@ -124,10 +124,6 @@
     "return\"复制会话 ID\"},ic"
   ],
   [
-    "Name\":\"Copy Project Name\",onC",
-    "Name\":\"复制项目名称\",onC"
-  ],
-  [
     "label:\"Conversation Name\",onC",
     "label:\"会话名称\",onC"
   ],
@@ -826,10 +822,6 @@
   [
     "title:\"Select your license\",onB",
     "title:\"选择您的许可证\",onB"
-  ],
-  [
-    "ject\":\"Manage License\")}))",
-    "ject\":\"管理许可证\")}))"
   ],
   [
     "title:\"Authentication expired\",mes",

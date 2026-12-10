@@ -801,14 +801,17 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
         || !manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files)) {
         return { ok: false, reason: 'backup manifest does not match the current patch' };
     }
+    const isCoreKey = key => key !== '@active-language-pack';
     const expected = new Map(entries.map(entry => [entry.key, entry]));
     const manifestKeys = Object.keys(manifest.files).sort();
     const expectedKeys = [...expected.keys()].sort();
-    const isExactMatch = manifestKeys.length === expectedKeys.length
-        && manifestKeys.every((key, index) => key === expectedKeys[index]);
+    const manifestCoreKeys = manifestKeys.filter(isCoreKey);
+    const expectedCoreKeys = expectedKeys.filter(isCoreKey);
+    const isExactMatch = manifestCoreKeys.length === expectedCoreKeys.length
+        && manifestCoreKeys.every((key, index) => key === expectedCoreKeys[index]);
     const isExpandingUpgrade = !isExactMatch
-        && manifestKeys.every(key => expected.has(key))
-        && expectedKeys.filter(key => !manifest.files[key]).every(key => {
+        && manifestCoreKeys.every(key => expected.has(key))
+        && expectedCoreKeys.filter(key => !manifest.files[key]).every(key => {
             const target = path.join(getInstallDir(options), key);
             return fsApi.existsSync(target) && !ANY_PATCH_MARKER.test(fsApi.readFileSync(target, 'utf8'));
         });
@@ -824,6 +827,19 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
         const entry = expected.get(key);
         const record = manifest.files[key];
         const expectedBackup = safeBackupName(key);
+        if (!entry) {
+            if (key !== '@active-language-pack' || !record || record.backup !== expectedBackup) {
+                return { ok: false, reason: `invalid backup manifest entry for ${key}` };
+            }
+            const backup = path.resolve(root, record.backup);
+            if (!backup.startsWith(`${root}${path.sep}`) || !fsApi.existsSync(backup)) {
+                return { ok: false, reason: `invalid or missing backup for ${key}` };
+            }
+            if (record.originalSha256 !== sha256(fsApi.readFileSync(backup))) {
+                return { ok: false, reason: `backup manifest hashes do not match for ${key}` };
+            }
+            continue;
+        }
         if (!record || !matchesRestoreTarget(options, key, record.target, path.resolve(entry.target))
             || record.backup !== expectedBackup) {
             return { ok: false, reason: `invalid backup manifest entry for ${key}` };
@@ -841,7 +857,7 @@ function validateExistingManifest(options, fsApi, entries, manifest) {
         if (allCandidateSame && record.patchedSha256 !== patchedSha256) {
             return { ok: false, reason: `backup manifest hashes do not match for ${key}` };
         }
-        if (currentSha256 !== originalSha256 && currentSha256 !== record.patchedSha256) {
+        if (key !== '@active-language-pack' && currentSha256 !== originalSha256 && currentSha256 !== record.patchedSha256) {
             return { ok: false, reason: `target file hash does not match backup or manifest: ${key}` };
         }
     }
@@ -922,15 +938,25 @@ function applyPatch(options = {}) {
             if (fsApi.existsSync(backupPath)) {
                 const existingBackup = fsApi.readFileSync(backupPath);
                 const existingBackupSha = sha256(existingBackup);
-                if (existingManifest && existingManifest.files && existingManifest.files[entry.key]) {
-                    if (existingBackupSha !== existingManifest.files[entry.key].originalSha256) {
+                const currentTargetSha = sha256(currentTargetContent);
+                const recorded = existingManifest?.files?.[entry.key];
+                const externalReplaced = entry.key === '@active-language-pack' && recorded
+                    && currentTargetSha !== recorded.originalSha256 && currentTargetSha !== recorded.patchedSha256;
+                if (recorded) {
+                    if (existingBackupSha !== recorded.originalSha256) {
                         throw new Error(`stale backup does not match current original: ${entry.key}`);
                     }
-                } else if (!candidates.inspection.patched && existingBackupSha !== sha256(currentTargetContent)) {
+                } else if (!candidates.inspection.patched && existingBackupSha !== currentTargetSha) {
                     throw new Error(`stale backup does not match current original: ${entry.key}`);
                 }
-                originalContent = existingBackup;
-                backups.set(backupPath, existingBackup);
+                if (externalReplaced) {
+                    originalContent = currentTargetContent;
+                    backups.set(backupPath, originalContent);
+                    pendingBackups.add(backupPath);
+                } else {
+                    originalContent = existingBackup;
+                    backups.set(backupPath, existingBackup);
+                }
             } else {
                 if (candidates.inspection.patched && currentTargetContent && ANY_PATCH_MARKER.test(currentTargetContent.toString('utf8'))) {
                     throw new Error(`cannot backup already-patched file: ${entry.key}`);
@@ -955,8 +981,7 @@ function applyPatch(options = {}) {
         if (backups.size > 0) {
             reportProgress(options, 'backup', '正在创建原始版本绑定备份...');
             for (const [backupPath, content] of backups) {
-                if (fsApi.existsSync(backupPath)) {
-                    if (pendingBackups.has(backupPath)) options.beforeAtomicReplace?.(backupPath, content);
+                if (fsApi.existsSync(backupPath) && !pendingBackups.has(backupPath)) {
                     continue;
                 }
                 fsApi.mkdirSync(path.dirname(backupPath), { recursive: true });
@@ -1050,15 +1075,18 @@ function prepareRestore(options = {}) {
     }
 
     reportProgress(options, 'verify', '正在校验备份清单与文件完整性...');
+    const isCoreKey = key => key !== '@active-language-pack';
     const restoreEntries = [];
     const allowedTargets = allowedRestoreTargets(options, fsApi, inspection.installDir);
-    const manifestKeys = Object.keys(manifest.files || {}).sort();
-    const allowedKeys = [...allowedTargets.keys()].sort();
-    if (manifestKeys.length !== allowedKeys.length || manifestKeys.some((key, index) => key !== allowedKeys[index])) {
+    const manifestCoreKeys = Object.keys(manifest.files || {}).filter(isCoreKey).sort();
+    const allowedCoreKeys = [...allowedTargets.keys()].filter(isCoreKey).sort();
+    if (manifestCoreKeys.length !== allowedCoreKeys.length || manifestCoreKeys.some((key, index) => key !== allowedCoreKeys[index])) {
         return { ok: false, reason: 'backup manifest file set does not match the current installation' };
     }
     for (const [key, record] of Object.entries(manifest.files || {})) {
-        const target = allowedTargets.get(key);
+        const isExternal = key === '@active-language-pack';
+        const target = allowedTargets.get(key)
+            || (isExternal && typeof record?.target === 'string' ? path.resolve(record.target) : null);
         if (!target || !matchesRestoreTarget(options, key, record?.target, target)) {
             return { ok: false, reason: `invalid restore target for ${key}` };
         }
@@ -1069,11 +1097,18 @@ function prepareRestore(options = {}) {
         if (!backup.startsWith(`${path.resolve(versionBackupDir(options))}${path.sep}`) || !fsApi.existsSync(backup)) {
             return { ok: false, reason: `invalid or missing backup for ${key}` };
         }
+        const original = fsApi.readFileSync(backup);
+        if (sha256(original) !== record.originalSha256) return { ok: false, reason: `backup hash does not match manifest for ${key}` };
+        if (isExternal) {
+            if (!fsApi.existsSync(target) || sha256(fsApi.readFileSync(target)) !== record.patchedSha256) {
+                continue;
+            }
+            restoreEntries.push({ key, target, content: original });
+            continue;
+        }
         if (!fsApi.existsSync(target) || sha256(fsApi.readFileSync(target)) !== record.patchedSha256) {
             return { ok: false, reason: `current hash does not match manifest for ${key}` };
         }
-        const original = fsApi.readFileSync(backup);
-        if (sha256(original) !== record.originalSha256) return { ok: false, reason: `backup hash does not match manifest for ${key}` };
         restoreEntries.push({ key, target, content: original });
     }
     return { ok: true, changed: true, manifestPath: manifestFile, restoreEntries };

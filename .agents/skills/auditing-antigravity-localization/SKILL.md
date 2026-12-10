@@ -26,7 +26,14 @@ description: Handle Antigravity screenshot localization fixes or version coverag
 6. 在临时副本核对 source 出现区间、匹配器实际消费和显示分支；对完整候选运行与其模块格式相符的语法检查，验证 JSON、占位符、URL、重复安装及动态边界。HTTP 前端须从生产加载器的响应体取证。
 7. 仅在用户要求跨项目对齐，或具体缺口需要同源证据时查对照项目；普通补词和版本审计不自动转成共享核心、分支/worktree 或架构合并任务。
 
-版本升级须从上一版验收记录和回归用例继承已支持的显示场景。从 macOS 和 Windows 各自提取官方干净原文并记录摘要。用两端各自的样本运行 `npm run hub:upgrade:check -- <规则模块> <干净 main.js>`。原文摘要相同的两端共用规则模块。
+版本升级须从上一版验收记录和回归用例继承已支持的显示场景。从 macOS 和 Windows 各自提取官方干净原文并记录摘要。在升级适配**开始与收尾**分别运行一次跨版本防漏门禁脚本（不放入日常常驻全量测试）：
+
+```powershell
+node .agents/skills/auditing-antigravity-localization/scripts/check_upgrade_regression.js --phase start --old-module <旧规则模块> --new-module <新规则模块> --old <旧版干净源码.js> --new <新版干净源码.js>
+node .agents/skills/auditing-antigravity-localization/scripts/check_upgrade_regression.js --phase end --old-module <旧规则模块> --new-module <新规则模块> --old <旧版干净源码.js> --new <新版干净源码.js>
+```
+
+再用两端各自的样本运行 `npm run hub:upgrade:check -- <规则模块> <干净 main.js>`。原文摘要相同的两端共用规则模块。
 
 从 agy 1.5.17 起，版本测试文件负责提取当前候选中的实际渲染分支，由 `tests/hub_upgrade_contract.js` 运行共用断言。具体检查的稳定标识收录在独立的 `tests/hub_upgrade_required_checks.json`。场景或检查缺失、跳过、失败或重复登记均阻塞候选。适配新版时更新变动的渲染入口和精确源码锚点。具备稳定复现条件的新验收行为同时加入共用断言与必需清单。上游入口确实缺席时，记录对应版本的干净原文证据，经独立复核后为该明确版本声明例外。分别记录规则命中、11 个基线场景、市场专项及具名检查结果。
 
