@@ -117,7 +117,7 @@
   ],
   [
     "c.userTier.upgradeButtonText||\"Upgrade\"",
-    "c.userTier.upgradeButtonText||\"升级\""
+    "(c.userTier.upgradeButtonText===\"Upgrade to AI Ultra\"?\"升级到 AI Ultra\":c.userTier.upgradeButtonText&&c.userTier.upgradeButtonText!==\"Upgrade\"?c.userTier.upgradeButtonText:\"升级\")"
   ],
   [
     "title:\"Refresh quota and credits data\",\"aria-label\":\"Refresh quota and credits data\"",
@@ -666,5 +666,69 @@
   [
     "section:a=>a.hostedAgentsLabel+\" Data\",label:a=>\"Delete all \"+a.hostedAgentsLabel+\" data\",description:a=>\"Permanently delete your \"+a.hostedAgentsSurfaceLower+\" conversations, projects, scheduled tasks, connected plugins and settings. Data in the desktop app and your Google account are not affected.\"",
     "section:a=>a.hostedAgentsLabel+\" 数据\",label:a=>\"删除所有 \"+a.hostedAgentsLabel+\" 数据\",description:a=>\"永久删除您的 \"+a.hostedAgentsSurfaceLower+\" 会话、项目、定时任务、已连接的插件和设置。桌面应用中的数据和您的 Google 账户不受影响。\""
+  ],
+  [
+    "c={pinLabel:h?g?D?\"Unpin Workspace\":\"Unpin Project\":D?\"Pin Workspace\":\"Pin Project\":void 0,onPinClick:h?Y:void 0,isPinned:g,copyLabel:D?\n\"Copy Workspace Name\":\"Copy Project Name\",onCopyClick:R,",
+    "c={pinLabel:h?g?D?\"取消固定工作区\":\"取消固定项目\":D?\"固定工作区\":\"固定项目\":void 0,onPinClick:h?Y:void 0,isPinned:g,copyLabel:D?\n\"复制工作区名称\":\"复制项目名称\",onCopyClick:R,"
+  ],
+  [
+    "settingsLabel:fa?D?\"Workspace Settings\":\"Project Settings\":void 0,onSettingsClick:fa?ba:void 0,ciderLabel:ca?aa?.label:void 0,ciderIcon:V,onCiderClick:ca,archiveLabel:qa?c?.label??`Archive ${C.capitalized}`:void 0,onArchiveClick:qa?P:void 0,deleteLabel:x?D?\"Delete Workspace\":\"Delete Project\":void 0",
+    "settingsLabel:fa?D?\"工作区设置\":\"项目设置\":void 0,onSettingsClick:fa?ba:void 0,ciderLabel:ca?aa?.label:void 0,ciderIcon:V,onCiderClick:ca,archiveLabel:qa?c?.label??`归档${C.capitalized}`:void 0,onArchiveClick:qa?P:void 0,deleteLabel:x?D?\"删除工作区\":\"删除项目\":void 0"
+  ],
+  [
+    "F.createElement(nL,{onClick:w},\"Switch IDE Workspace\"),F.createElement(nL,{onClick:t},\"Dismiss\"),q&&",
+    "F.createElement(nL,{onClick:w},\"切换 IDE 工作区\"),F.createElement(nL,{onClick:t},\"忽略\"),q&&"
+  ],
+  [
+    "F.createElement(\"div\",{className:\"text-sm\"},F.createElement(\"span\",null,\"Select Project\"),Ya&&",
+    "F.createElement(\"div\",{className:\"text-sm\"},F.createElement(\"span\",null,\"选择项目\"),Ya&&"
+  ],
+  [
+    "onClick:()=>{R(N)}},k===\"projectPicker\"?\"Select Project\":\"Manage License\")}))",
+    "onClick:()=>{R(N)}},k===\"projectPicker\"?\"选择项目\":\"管理许可证\")}))"
+  ],
+  [
+    "planSubtitle:\"Higher limits on AI Pro\",buttonText:\"Upgrade\",accessText:\"Upgrade for access\"};case \"g1-pro-tier\":return/\\btrial\\b/i.test(b)?{planName:b,planSubtitle:\"Start paid Pro for Argon & Neon\",buttonText:c||\"Upgrade\",accessText:\"Upgrade for access\"}:\n{planName:b,planSubtitle:\"Higher limits on AI Ultra\",buttonText:c||\"Upgrade to AI Ultra\",accessText:\"Upgrade for access\"};case \"g1-ultra-lite-tier\":return{planName:b,planSubtitle:\"Upgrade for highest rate limits\",buttonText:c||\"Upgrade\",accessText:\"Upgrade for access\"};default:return{planName:b,buttonText:c||\"Upgrade\",accessText:\"Upgrade for access\"}",
+    "planSubtitle:\"AI Pro 提供更高额度\",buttonText:\"升级\",accessText:\"升级以获取访问权限\"};case \"g1-pro-tier\":return/\\btrial\\b/i.test(b)?{planName:b,planSubtitle:\"开通付费 Pro 以使用 Argon 与 Neon\",buttonText:c===\"Upgrade to AI Ultra\"?\"升级到 AI Ultra\":c&&c!==\"Upgrade\"?c:\"升级\",accessText:\"升级以获取访问权限\"}:\n{planName:b,planSubtitle:\"AI Ultra 提供更高额度\",buttonText:c&&c!==\"Upgrade to AI Ultra\"?c:\"升级到 AI Ultra\",accessText:\"升级以获取访问权限\"};case \"g1-ultra-lite-tier\":return{planName:b,planSubtitle:\"升级以获得最高速率限制\",buttonText:c&&c!==\"Upgrade\"?c:\"升级\",accessText:\"升级以获取访问权限\"};default:return{planName:b,buttonText:c&&c!==\"Upgrade\"?c:\"升级\",accessText:\"升级以获取访问权限\"}"
+  ],
+  [
+    "g.userTier?.upgradeButtonText||\"Upgrade\"))",
+    "g.userTier?.upgradeButtonText===\"Upgrade to AI Ultra\"?\"升级到 AI Ultra\":g.userTier?.upgradeButtonText&&g.userTier.upgradeButtonText!==\"Upgrade\"?g.userTier.upgradeButtonText:\"升级\"))"
+  ],
+  [
+    "description:P,rightElement:da})),V&&F.createElement(\"div\",{id:\"account-referral\"",
+    "description:P===\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\"?\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\":P,rightElement:da})),V&&F.createElement(\"div\",{id:\"account-referral\""
+  ],
+  [
+    "className:\"mt-4 border-t border-border/60 pt-5 px-3\"},F.createElement(uwd,{text:Ea})",
+    "className:\"mt-4 border-t border-border/60 pt-5 px-3\"},F.createElement(uwd,{text:Ea===\"Google does not control the availability or functionality of third party developer tools. Your data from third party developer tools connected to your Antigravity instance may be shared with Google. Google will protect any such data in accordance with the Google Privacy Policy, found here: https://policies.google.com/privacy\"?\"Google 不控制第三方开发者工具的可用性或功能。连接至您的 Antigravity 实例的第三方开发者工具中的数据可能会与 Google 共享。Google 将根据 Google 隐私政策保护任何此类数据，详见：https://policies.google.com/privacy\":Ea})"
+  ],
+  [
+    "F.createElement(Gy,{name:\"add\",size:16}),F.createElement(\"span\",null,\"Create\"))};var lRd=",
+    "F.createElement(Gy,{name:\"add\",size:16}),F.createElement(\"span\",null,\"创建\"))};var lRd="
+  ],
+  [
+    "F.createElement(Gy,{name:\"restart_alt\",size:16}),\"Restart\"),w&&F.createElement(nL,{onClick:()=>{w()},disabled:!d},F.createElement(Gy,{name:f?\"cancel\":\"check_circle\",size:16}),\nF.createElement(\"span\",{title:K},f?\"Disable\":\"Enable\")),u&&F.createElement(nL,{onClick:()=>{u()},className:\"text-red-500 hover:text-red-600 hover:bg-red-500/10\"},F.createElement(Gy,{name:\"delete\",size:16,className:\"text-red-500\"}),\"Delete\"",
+    "F.createElement(Gy,{name:\"restart_alt\",size:16}),\"重启\"),w&&F.createElement(nL,{onClick:()=>{w()},disabled:!d},F.createElement(Gy,{name:f?\"cancel\":\"check_circle\",size:16}),\nF.createElement(\"span\",{title:K},f?\"停用\":\"启用\")),u&&F.createElement(nL,{onClick:()=>{u()},className:\"text-red-500 hover:text-red-600 hover:bg-red-500/10\"},F.createElement(Gy,{name:\"delete\",size:16,className:\"text-red-500\"}),\"删除\""
+  ],
+  [
+    "getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"Side Question\":\"New Side Question\"",
+    "getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"分支提问\":\"新建分支提问\""
+  ],
+  [
+    "F.createElement(Gy,{name:\"attach_file\",size:db.width?Number(db.width):14,className:db.className}),label:\"Files\",onClick:()=>{ya()}})",
+    "F.createElement(Gy,{name:\"attach_file\",size:db.width?Number(db.width):14,className:db.className}),label:\"文件\",onClick:()=>{ya()}})"
+  ],
+  [
+    "\"models-plan\",className:\"w-full\"},F.createElement(eU,{label:F.createElement(\"div\",{className:\"font-medium\"},P),description:t,",
+    "\"models-plan\",className:\"w-full\"},F.createElement(eU,{label:F.createElement(\"div\",{className:\"font-medium\"},P),description:t===\"You can upgrade to a Google AI Ultra plan to receive higher rate limits.\"?\"您可以升级到 Google AI Ultra 方案以获得更高的速率限制。\":t,"
+  ],
+  [
+    "function r0(a,b,c){var d={};a&&(d.project=a);b&&(d.worktree=b);c&&(d.machine=c);return d.project||d.worktree||d.machine?d:void 0}",
+    "function r0(a,b,c){var d={};a&&(d.project=a===\"Outside of Project\"?\"项目外\":a);b&&(d.worktree=b===\"Outside of Project\"?\"项目外\":b);c&&(d.machine=c);return d.project||d.worktree||d.machine?d:void 0}"
+  ],
+  [
+    "oc=tb?[tb.project,tb.worktree,tb.standalone,tb.plain,tb.machine].filter(Boolean).join(\" / \"):\"\"",
+    "oc=tb?[tb.project,tb.worktree,tb.standalone,tb.plain,tb.machine].filter(Boolean).map(v=>v===\"Outside of Project\"?\"项目外\":v).join(\" / \"):\"\""
   ]
 ]

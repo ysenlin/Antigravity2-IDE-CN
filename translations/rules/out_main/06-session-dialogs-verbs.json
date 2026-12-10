@@ -2990,5 +2990,9 @@
   [
     "o.startsWith(H1)?\"Drop to add to group\":\"No conversations yet\"",
     "o.startsWith(H1)?\"拖放以添加到分组\":\"暂无会话\""
+  ],
+  [
+    "if(at)return{standalone:\"Outside of Project\"};if(ft.parts)",
+    "if(at)return{standalone:\"项目外\"};if(ft.parts)"
   ]
 ]

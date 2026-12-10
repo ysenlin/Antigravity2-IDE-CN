@@ -1758,3 +1758,27 @@ test('agy_hub_web rules have zero substring collisions', () => {
     assert.deepEqual(overlaps, [], `agy_hub_web 规则中不得存在子串包含重叠，避免 hub_loader 计数校验失败回退英文: ${JSON.stringify(overlaps)}`);
 
 });
+
+test('external @active-language-pack replacement or removal never blocks reinstall or revert', t => {
+    const f = createFixture(t);
+    const first = applyPatch(f.options);
+    assert.equal(first.ok, true, first.reason);
+
+    // 1. 外部语言包扩展被重装/更新（哈希改变），重装补丁必须成功并刷新外部备份
+    const updatedExternal = JSON.stringify({ contents: { existing: { key: '外部新原版' } } });
+    fs.writeFileSync(f.activeTranslation, updatedExternal);
+    const reinstall = applyPatch(f.options);
+    assert.equal(reinstall.ok, true, reinstall.reason);
+    const patchedExternal = JSON.parse(fs.readFileSync(f.activeTranslation, 'utf8'));
+    assert.deepEqual(patchedExternal.contents.existing, { key: '外部新原版' });
+
+    // 2. 外部语言包扩展被卸载（文件删除），重装与 --revert 都不阻塞 IDE 主补丁
+    fs.rmSync(f.activeTranslation, { force: true });
+    const reinstallWithoutExternal = applyPatch(f.options);
+    assert.equal(reinstallWithoutExternal.ok, true, reinstallWithoutExternal.reason);
+    const reverted = revertPatch(f.options);
+    assert.equal(reverted.ok, true, reverted.reason);
+    for (const [relative, bytes] of Object.entries(f.original)) {
+        assert.equal(fs.readFileSync(path.join(f.installDir, relative), 'utf8'), bytes, relative);
+    }
+});

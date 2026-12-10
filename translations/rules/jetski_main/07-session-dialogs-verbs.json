@@ -2934,5 +2934,9 @@
   [
     "s.startsWith(yg)?\"Drop to add to group\":\"No conversations yet\"",
     "s.startsWith(yg)?\"拖放以添加到分组\":\"暂无会话\""
+  ],
+  [
+    "if(st)return{standalone:\"Outside of Project\"};if(dt.parts)",
+    "if(st)return{standalone:\"项目外\"};if(dt.parts)"
   ]
 ]
