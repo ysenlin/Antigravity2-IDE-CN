@@ -1,0 +1,2918 @@
+[
+  [
+    "case \"workingDirectory\":case \"battleManifest\":return\"Changes\";case \"agentEdits\":return\"Agent Edits\";case \"staged\":return\"Staged Changes\";case \"branch\":return\"Branch Changes\";",
+    "case \"workingDirectory\":case \"battleManifest\":return\"更改\";case \"agentEdits\":return\"智能体编辑\";case \"staged\":return\"已暂存的更改\";case \"branch\":return\"分支更改\";"
+  ],
+  [
+    "\"Plugin configuration is missing an allowed host.\"",
+    "__agFrontendText(\"Plugin configuration is missing an allowed host.\")"
+  ],
+  [
+    "\"Side Question Selection\"",
+    "(__agFrontendText(\"Side Question Selection\"))"
+  ],
+  [
+    "\"Refresh gcert Credentials\"",
+    "\"刷新 gcert 凭据\""
+  ],
+  [
+    "\"Copy Conversation Markdown\"",
+    "\"复制会话 Markdown\""
+  ],
+  [
+    "\"Archive This Conversation\"",
+    "\"归档此会话\""
+  ],
+  [
+    "\"Stop SSH Server\\u2026\"",
+    "(__agFrontendText(\"Stop SSH Server\\u2026\"))"
+  ],
+  [
+    "\"Switch to This Computer\"",
+    "(__agFrontendText(\"Switch to This Computer\"))"
+  ],
+  [
+    "refreshText:a.description||\"\"",
+    "refreshText:__agFrontendText.quota(a.description)||\"\""
+  ],
+  [
+    "subtext:c,disabled:a.disabled??!1}}",
+    "subtext:__agFrontendText(c),disabled:a.disabled??!1}}"
+  ],
+  [
+    "\"Downloading Update\"",
+    "\"正在下载更新\""
+  ],
+  [
+    "\"Install Update\"",
+    "\"安装更新\""
+  ],
+  [
+    "\"Installing Update\"",
+    "\"正在安装更新\""
+  ],
+  [
+    "\"Restart to Update\"",
+    "\"重启以更新\""
+  ],
+  [
+    "\"Reveal in Finder\"",
+    "\"在访达中显示\""
+  ],
+  [
+    "\"Show in File Manager\"",
+    "\"在文件管理器中显示\""
+  ],
+  [
+    "\"Videos must be at least 1 second long\"",
+    "\"视频时长必须至少为 1 秒\""
+  ],
+  [
+    "\"Gemini API key status is unavailable.\"",
+    "\"Gemini API 密钥状态不可用。\""
+  ],
+  [
+    "\"Failed to save API key. Please try again.\"",
+    "\"保存 API 密钥失败，请重试。\""
+  ],
+  [
+    "\"Failed to reset API key. Please try again.\"",
+    "\"重置 API 密钥失败，请重试。\""
+  ],
+  [
+    "\"Failed to delete API key. Please try again.\"",
+    "\"删除 API 密钥失败，请重试。\""
+  ],
+  [
+    "\"GitHub rejected `GH_TOKEN`. Update or unset it, then restart the app.\"",
+    "(__agFrontendText(\"GitHub rejected `GH_TOKEN`. Update or unset it, then restart the app.\"))"
+  ],
+  [
+    "\"Other conversation\"",
+    "\"其他会话\""
+  ],
+  [
+    "\"No conversation\"",
+    "\"无会话\""
+  ],
+  [
+    "\"Sensitive action confirmation\"",
+    "\"敏感操作确认\""
+  ],
+  [
+    "\"Grant one-time administrator access\"",
+    "__agFrontendText(\"Grant one-time administrator access\")"
+  ],
+  [
+    "`Permission: ${c}`",
+    "`权限：${c}`"
+  ],
+  [
+    "\"Grant permission\"",
+    "__agFrontendText(\"Grant permission\")"
+  ],
+  [
+    "\"Confirm sensitive action\"",
+    "\"确认敏感操作\""
+  ],
+  [
+    "\"Requesting your permission to open site:\"",
+    "\"请求你的权限以打开站点：\""
+  ],
+  [
+    "\"Requesting your permission to download from:\"",
+    "\"请求你的权限以从以下站点下载：\""
+  ],
+  [
+    "\"The agent has questions for you:\"",
+    "\"智能体有问题需要您回答：\""
+  ],
+  [
+    "\"The agent has a question for you:\"",
+    "\"智能体有一个问题需要您回答：\""
+  ],
+  [
+    "\"Click to respond to the questions.\"",
+    "\"点击回复这些问题。\""
+  ],
+  [
+    "\"Click to respond to the question.\"",
+    "\"点击回复此问题。\""
+  ],
+  [
+    "\"Workspace Trust is not available\"",
+    "\"工作区信任不可用\""
+  ],
+  [
+    "\"Download video\"",
+    "\"下载视频\""
+  ],
+  [
+    "\"You can open its conversations when it reconnects.\"",
+    "\"重新连接后即可打开其会话。\""
+  ],
+  [
+    "\"This conversation isn't available here right now.\"",
+    "\"此会话当前在此处不可用。\""
+  ],
+  [
+    "\"Conversation details unavailable\"",
+    "\"会话详情不可用\""
+  ],
+  [
+    "\"Change details unavailable\"",
+    "\"更改详情不可用\""
+  ],
+  [
+    "\"Open \"+a+\" skill\"",
+    "`打开 ${a} 技能`"
+  ],
+  [
+    "`${a.comments.length} ${a.comments.length===\n1?\"comment\":\"comments\"}`",
+    "`${a.comments.length} ${\"条评论\"}`"
+  ],
+  [
+    "\"Folders cannot be attached\"",
+    "__agFrontendText(\"Folders cannot be attached\")"
+  ],
+  [
+    "\"Attachments are currently disabled\"",
+    "(__agFrontendText(\"Attachments are currently disabled\"))"
+  ],
+  [
+    "`Maximum ${a.maxAttachments} attachments reached`",
+    "__agFrontendText(`Maximum ${a.maxAttachments} attachments reached`)"
+  ],
+  [
+    "var B=\"Uploading \"+q.name;var C=\"Uploading \"+q.name+\"\\u2026\"",
+    "var B=`正在上传 ${q.name}`;var C=`正在上传 ${q.name}…`"
+  ],
+  [
+    "A+\". Click to retry.\"",
+    "`${__agFrontendText(A)}。点击重试。`"
+  ],
+  [
+    "\"Permission was denied. Allow microphone access in your browser or system settings and try again.\"",
+    "\"权限被拒绝。请在浏览器或系统设置中允许麦克风访问后重试。\""
+  ],
+  [
+    "\"No microphone was found. Connect or enable an audio input device and try again.\"",
+    "\"未找到麦克风。请连接或启用音频输入设备后重试。\""
+  ],
+  [
+    "\"Could not access your microphone. Make sure no other app is using it and try again.\"",
+    "\"无法访问你的麦克风。请确认没有其他应用正在占用它，然后重试。\""
+  ],
+  [
+    "\"Your sign-in session expired. Sign in again to use voice dictation.\"",
+    "\"登录会话已过期。请重新登录以使用语音听写。\""
+  ],
+  [
+    "\"Voice dictation is temporarily busy or another session is active. Close other dictation sessions or try again in a moment.\"",
+    "\"语音听写暂时繁忙或已有其他会话正在进行。请关闭其他听写会话或稍后重试。\""
+  ],
+  [
+    "\"Voice dictation is unavailable right now. Check your permissions or try again later.\"",
+    "\"语音听写当前不可用。请检查权限或稍后再试。\""
+  ],
+  [
+    "\"Voice dictation timed out. Please try again.\"",
+    "\"语音听写超时，请重试。\""
+  ],
+  [
+    "\"Voice dictation lost connection. Check your network and try again.\"",
+    "\"语音听写连接中断。请检查网络后重试。\""
+  ],
+  [
+    "\"Voice dictation failed. Please try again.\"",
+    "\"语音听写失败，请重试。\""
+  ],
+  [
+    "\"Finalizing transcription\\u2026\"",
+    "\"正在完成转写…\""
+  ],
+  [
+    "\"Finalizing\\u2026\"",
+    "\"正在完成…\""
+  ],
+  [
+    "\"Agents\":\"People\"",
+    "\"智能体\":\"人员\""
+  ],
+  [
+    "\"Waiting for attachments to finish uploading\\u2026\"",
+    "__agFrontendText(\"Waiting for attachments to finish uploading\\u2026\")"
+  ],
+  [
+    "\"Remove or retry failed attachments before sending\"",
+    "__agFrontendText(\"Remove or retry failed attachments before sending\")"
+  ],
+  [
+    "\"Type a message to send\"",
+    "__agFrontendText(\"Type a message to send\")"
+  ],
+  [
+    "\"Dismiss voice dictation error\"",
+    "\"关闭语音听写错误提示\""
+  ],
+  [
+    "\"Unable to load preview media.\"",
+    "__agFrontendText(\"Unable to load preview media.\")"
+  ],
+  [
+    "\"Failed to attach file\"",
+    "\"无法附加文件\""
+  ],
+  [
+    "\"Failed to process image\"",
+    "\"处理图片失败\""
+  ],
+  [
+    "a?\"Your quota for \"+a+\" will reset on \"+b+\". Switch to another available model to continue.\":\"Your quota for this model will reset on \"+b+\". Switch to another available model to continue.\"):\na?\"Your quota for \"+a+\" has been reached. Switch to another available model to continue.\":\"Your quota for this model has been reached. Switch to another available model to continue.\"",
+    "a?`您对 ${a} 的配额将于 ${b} 重置。请切换到其他可用模型以继续。`:`您对此模型的配额将于 ${b} 重置。请切换到其他可用模型以继续。`):\na?`您对 ${a} 的配额已用完。请切换到其他可用模型以继续。`:\"您对此模型的配额已用完。请切换到其他可用模型以继续。\""
+  ],
+  [
+    "\"To continue using this model now, enable AI Credit overages.\"",
+    "\"如需立即继续使用此模型，请启用 AI 额度超额使用。\""
+  ],
+  [
+    "\"Side Panel Preview\"",
+    "\"侧边栏预览\""
+  ],
+  [
+    "get title(){return\"Built-in Browser\"}",
+    "get title(){return \"内置浏览器\"}"
+  ],
+  [
+    "\"Send after the current tool call.\"",
+    "\"在当前工具调用结束后发送。\""
+  ],
+  [
+    "\"Block all browser JavaScript execution.\"",
+    "\"禁用所有浏览器 JavaScript 执行。\""
+  ],
+  [
+    "\"Allow full browser script execution without prompting.\"",
+    "\"始终允许执行浏览器脚本，无需提示。\""
+  ],
+  [
+    "\"Prompt for approval before running browser scripts.\"",
+    "\"在运行浏览器脚本前请求批准。\""
+  ],
+  [
+    "\"Default workspace VCS\"",
+    "\"默认工作区版本控制系统\""
+  ],
+  [
+    "\"Sync JJ worktrees to head\"",
+    "\"同步 JJ 工作树至最新提交 (HEAD)\""
+  ],
+  [
+    "` See ${a.bestOfNDocsShortlink}.`",
+    "` 参见 ${a.bestOfNDocsShortlink}.`"
+  ],
+  [
+    "\"+\",a.collapsedCount,\" more\",\" \",a.collapsedCount===1?\"line\":\"lines\"",
+    "\"+\",a.collapsedCount,\" 行\""
+  ],
+  [
+    "l>0&&(m=\"Show more (\"+String(l)+\")\");",
+    "l>0&&(m=\"显示更多 (\"+String(l)+\")\");"
+  ],
+  [
+    "\"Expired \\u00b7 Action not taken\"",
+    "\"已过期 · 未采取操作\""
+  ],
+  [
+    "className:\"text-xs font-medium text-primary shrink-0\"},\"Recommended\")",
+    "className:\"text-xs font-medium text-primary shrink-0\"},\"推荐\")"
+  ],
+  [
+    "placeholder:\"Type your own answer\",\"aria-label\":\"Type your own answer\"",
+    "placeholder:\"输入您自己的回答\",\"aria-label\":\"输入您自己的回答\""
+  ],
+  [
+    "\"data-testid\":\"inline-card-freeform-submit\",onClick:l=>{l.stopPropagation();k&&!c&&d(k)}},\"Submit\")",
+    "\"data-testid\":\"inline-card-freeform-submit\",onClick:l=>{l.stopPropagation();k&&!c&&d(k)}},\"提交\")"
+  ],
+  [
+    "var h=\"The \"+f.surfaceLower+\" workspace is not running\",k=\"The preview did not respond on port \"+g+\".\",l=\"Nothing is running on port \"+g",
+    "var h=\"该\"+f.surfaceLower+\"工作区未在运行\",k=\"预览在端口 \"+g+\" 上未响应。\",l=\"端口 \"+g+\" 上未运行任何服务\""
+  ],
+  [
+    "placeholder:\"Enter a URL (e.g. http://localhost:8080)\"",
+    "placeholder:\"输入网址（例如 http://localhost:8080）\""
+  ],
+  [
+    "\"aria-label\":\"Address bar\"",
+    "\"aria-label\":\"地址栏\""
+  ],
+  [
+    "\"Could not check Chrome profiles.\"",
+    "\"无法检查 Chrome 配置文件。\""
+  ],
+  [
+    "\"Could not import cookies for \"+b+\".\"",
+    "`无法为 ${b} 导入 Cookie。`"
+  ],
+  [
+    "\"Checking Chrome profiles...\"",
+    "\"正在检查 Chrome 配置文件...\""
+  ],
+  [
+    "\"Copied Chrome remote debugging link\"",
+    "\"已复制 Chrome 远程调试链接\""
+  ],
+  [
+    "\"Copy Chrome remote debugging link\"",
+    "\"复制 Chrome 远程调试链接\""
+  ],
+  [
+    "\"Blocked: file type not allowed\"",
+    "(__agFrontendText(\"Blocked: file type not allowed\"))"
+  ],
+  [
+    "\"Downloads, in progress\"",
+    "\"下载，正在进行\""
+  ],
+  [
+    "\"No recent downloads\"",
+    "\"暂无最近的下载\""
+  ],
+  [
+    "\"Failed to capture screenshot\"",
+    "\"无法捕获截图\""
+  ],
+  [
+    "\"Open the page in system browser\"",
+    "\"在系统浏览器中打开此页面\""
+  ],
+  [
+    "\"Too many queued sandbox preview requests\"",
+    "\"排队的沙箱预览请求过多\""
+  ],
+  [
+    "\"Server-Sent Events are not supported in sandbox preview\"",
+    "\"沙箱预览不支持服务器发送事件 (SSE)\""
+  ],
+  [
+    "\"Loading preview\\u2026\"",
+    "__agFrontendText(\"Loading preview\\u2026\")"
+  ],
+  [
+    "m=\"Telemetry is turned off for your account. This means \"+m.product.nameShort+\" does not collect any of your prompts, content, or model responses, but will still collect general usage patterns (e.g., feature adoption, active user counts).\"",
+    "m=\"您的账户已关闭遥测。这意味着 \"+m.product.nameShort+\" 不会收集您的任何提示词、内容或模型响应，但仍会收集常规使用情况（例如功能采用率、活跃用户数）。\""
+  ],
+  [
+    "\"Telemetry is turned off for your account.\"",
+    "(__agFrontendText(\"Telemetry is turned off for your account.\"))"
+  ],
+  [
+    "\"This setting is turned off for your account.\"",
+    "(__agFrontendText(\"This setting is turned off for your account.\"))"
+  ],
+  [
+    "\"Allow, ask, or block websites the agent can visit in the browser or read directly (same list as General \\u2192 Permissions). Browser subagent runs in the built-in browser, so no separate browser install is needed.\"",
+    "\"允许、询问或阻止智能体在浏览器中访问或直接读取的网站（与“常规 → 权限”共用同一列表）。浏览器子智能体运行在内置浏览器中，无需单独安装浏览器。\""
+  ],
+  [
+    "a.isCloudEnabled?\"This computer\":\"Permission preset\"",
+    "a.isCloudEnabled?\"此计算机\":\"权限预设\""
+  ],
+  [
+    "description:a=>\"Controls permissions for \"+a.hostedAgentsSurface.toLowerCase()+\" conversations.\"",
+    "description:a=>\"控制\"+a.hostedAgentsSurface.toLowerCase()+\"会话的权限。\""
+  ],
+  [
+    "\"Verify that these licenses were provided by your administrator and that you trust the project ID before proceeding. Account activity and data may be logged by your organization.\"",
+    "\"在继续之前，请确认这些许可证是由您的管理员提供的，并且您信任该项目 ID。您的组织可能会记录账户活动和数据。\""
+  ],
+  [
+    "C.displayName),C.disabled&&C.disabledReason&&F.createElement(\"span\",{className:\"text-sm text-muted-foreground truncate\"},C.disabledReason)),C.badge",
+    "C.displayName),C.disabled&&C.disabledReason&&F.createElement(\"span\",{className:\"text-sm text-muted-foreground truncate\"},__agFrontendText(C.disabledReason))),C.badge"
+  ],
+  [
+    "label:a.upgradeButtonText||\"Upgrade\"",
+    "label:(u=>u===\"Upgrade to AI Ultra\"?\"升级到 AI Ultra\":u===\"Upgrade to AI Pro\"?\"升级到 AI Pro\":__agFrontendText(u))(a.upgradeButtonText||\"Upgrade\")"
+  ],
+  [
+    "label:\"Google One referral\",description:\"Share your referral link with friends\"",
+    "label:\"Google One 推荐\",description:\"与好友分享你的推荐链接\""
+  ],
+  [
+    "\"Loading Remote Control QR code\\u2026\"",
+    "__agFrontendText(\"Loading Remote Control QR code\\u2026\")"
+  ],
+  [
+    "\"Reopen Locally\"",
+    "\"在本地重新打开\""
+  ],
+  [
+    "\"Take a moment to read the request, then choose again.\"",
+    "\"请稍作停留阅读请求，然后再重新选择。\""
+  ],
+  [
+    "\"Click the button in this window to choose.\"",
+    "\"请点击此窗口中的按钮进行选择。\""
+  ],
+  [
+    "\"Always isn't available for this app. Allow it for this task or conversation instead.\"",
+    "\"此应用不支持“始终允许”。请改为仅针对当前任务或会话允许。\""
+  ],
+  [
+    "\"Couldn't save this choice. Choose an option below instead.\"",
+    "\"无法保存此选择。请改选下方的其他选项。\""
+  ],
+  [
+    "\"Click in this window, then choose again.\"",
+    "\"请在此窗口内点击，然后再重新选择。\""
+  ],
+  [
+    "\"Always isn't available for this app.\"",
+    "\"此应用不支持“始终允许”。\""
+  ],
+  [
+    "\"Too many apps are set. Remove one first.\"",
+    "\"已设置的应用过多，请先移除一个。\""
+  ],
+  [
+    "\"Couldn't save this change. Try again.\"",
+    "\"无法保存此更改，请重试。\""
+  ],
+  [
+    "\"Revoke all Always\"",
+    "\"撤销全部“始终允许”\""
+  ],
+  [
+    "\"App permissions are unavailable right now.\"",
+    "\"应用权限当前不可用。\""
+  ],
+  [
+    "\"Permission for \"+a.name",
+    "`${a.name} 的权限`"
+  ],
+  [
+    "\"Organization Allowed Domains (Read-Only)\"",
+    "\"组织允许的域名（只读）\""
+  ],
+  [
+    "\"These allowed domain rules are set by your organization's administrator and cannot be removed.\"",
+    "\"这些允许的域名规则由你的组织管理员设置，无法移除。\""
+  ],
+  [
+    "\"Wildcard (*) sites are not supported. Enter a specific site like example.com.\"",
+    "\"不支持通配符 (*) 站点。请输入具体站点，例如 example.com。\""
+  ],
+  [
+    "\"Back to Browser\"",
+    "\"返回浏览器设置\""
+  ],
+  [
+    "\"Settings \\u2192 Browser \\u2192 Browser Subagent\"",
+    "\"设置 → 浏览器 → 浏览器子智能体\""
+  ],
+  [
+    "\"Back to General\"",
+    "\"返回常规设置\""
+  ],
+  [
+    "\"Settings \\u2192 General \\u2192 Permissions\"",
+    "\"设置 → 常规 → 权限\""
+  ],
+  [
+    "\"One list for all websites the agent can visit or read. Accessible from both General \\u2192 Permissions and Browser.\"",
+    "\"统一管理智能体可访问或读取的所有网站。可从“常规 → 权限”和“浏览器”两处进入。\""
+  ],
+  [
+    "'Websites allowed, asked, or blocked for the agent. Clicking \"Always allow\" on a prompt adds the site here.'",
+    "\"为智能体设置允许、询问或阻止访问的网站。在提示中点击“始终允许”会将站点添加到此处。\""
+  ],
+  [
+    "\"Browser File Downloads\"",
+    "\"浏览器文件下载\""
+  ],
+  [
+    "\"Allow or block sites from saving files to your computer through the built-in browser.\"",
+    "\"允许或阻止网站通过内置浏览器向你的计算机保存文件。\""
+  ],
+  [
+    "`Couldn't import cookies for ${c.length===1?c[0]:`${c.length} sites`}. Try again.`",
+    "`无法为 ${c.length===1?c[0]:`${c.length} 个站点`} 导入 Cookie。请重试。`"
+  ],
+  [
+    "\"No cookies found for the selected sites in Chrome.\"",
+    "\"在 Chrome 中未找到所选站点的 Cookie。\""
+  ],
+  [
+    "\"Couldn't load Chrome profiles.\"",
+    "\"无法加载 Chrome 配置文件。\""
+  ],
+  [
+    "\"Couldn't load Chrome sites.\"",
+    "\"无法加载 Chrome 站点。\""
+  ],
+  [
+    "\"Loading Chrome profiles\\u2026\"",
+    "\"正在加载 Chrome 配置文件…\""
+  ],
+  [
+    "\"Loading Chrome sites\\u2026\"",
+    "\"正在加载 Chrome 站点…\""
+  ],
+  [
+    "\"No sites have cookies in this Chrome profile.\"",
+    "\"此 Chrome 配置文件中没有任何站点的 Cookie。\""
+  ],
+  [
+    "\"Sites in Chrome\"",
+    "\"Chrome 中的站点\""
+  ],
+  [
+    "\"Signed in here \\u00b7 Available in Chrome\"",
+    "\"已在此登录 · Chrome 中可用\""
+  ],
+  [
+    "\"Signed in in Chrome\"",
+    "\"已在 Chrome 中登录\""
+  ],
+  [
+    "\"Choose sites to sign into using your Chrome sessions. Nothing is selected until you choose it.\"",
+    "\"选择要使用 Chrome 会话登录的站点。在你选择之前不会选中任何内容。\""
+  ],
+  [
+    "\"Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data \\u2192 Clear.\"",
+    "__agFrontendText(\"Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data \\u2192 Clear.\")"
+  ],
+  [
+    "\"Back to Cookies by Site\"",
+    "\"返回按站点查看 Cookie\""
+  ],
+  [
+    "\"Import from Chrome\"",
+    "\"从 Chrome 导入\""
+  ],
+  [
+    "\"Import selected\"",
+    "\"导入所选项\""
+  ],
+  [
+    "tabs:[{id:\"local\",label:\"This Computer\"},{id:\"cloud\",label:\"Remote\"}]",
+    "tabs:[{id:\"local\",label:\"此计算机\"},{id:\"cloud\",label:\"远程\"}]"
+  ],
+  [
+    "\"The browser subagent has been disabled by your administrator. Contact your administrator to enable browser use.\"",
+    "\"管理员已禁用浏览器子智能体。请联系管理员启用浏览器使用权限。\""
+  ],
+  [
+    "\"Value is required.\"",
+    "__agFrontendText(\"Value is required.\")"
+  ],
+  [
+    "\"Key can only use letters, numbers, and underscores, and cannot start with a number or $.\"",
+    "__agFrontendText(\"Key can only use letters, numbers, and underscores, and cannot start with a number or $.\")"
+  ],
+  [
+    "\"Key is required.\"",
+    "__agFrontendText(\"Key is required.\")"
+  ],
+  [
+    "\"Environment variable name can only use letters, numbers, and underscores, and cannot start with a number or $.\"",
+    "__agFrontendText(\"Environment variable name can only use letters, numbers, and underscores, and cannot start with a number or $.\")"
+  ],
+  [
+    "\"Placeholder env var is required.\"",
+    "\"必须填写占位环境变量。\""
+  ],
+  [
+    "\"Secret value is required.\"",
+    "__agFrontendText(\"Secret value is required.\")"
+  ],
+  [
+    "\"At least one allowed host is required.\"",
+    "__agFrontendText(\"At least one allowed host is required.\")"
+  ],
+  [
+    "\"Name is required.\"",
+    "__agFrontendText(\"Name is required.\")"
+  ],
+  [
+    "\"Never exposed inside your environment. The proxy injects this secret only on requests to allowed hosts.\"",
+    "\"绝不会暴露在你的环境中。代理仅在向允许的主机发起请求时注入此密钥。\""
+  ],
+  [
+    "\"Paste secret key (hidden after saving)\"",
+    "__agFrontendText(\"Paste secret key (hidden after saving)\")"
+  ],
+  [
+    "\"At least one host is required (comma-separated). Leaving this empty does not allow all hosts.\"",
+    "\"至少需要填写一个主机（以逗号分隔）。留空并不代表允许所有主机。\""
+  ],
+  [
+    "\"Placeholder env var\"",
+    "\"占位环境变量\""
+  ],
+  [
+    "\"Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.\"",
+    "\"你的环境只会看到此名称对应的占位值。代理仅在向允许的主机发起请求时替换为真实密钥。\""
+  ],
+  [
+    "\"Failed to save configuration\"",
+    "\"保存配置失败\""
+  ],
+  [
+    "\"Enter the required configuration values to install this MCP server.\"",
+    "\"输入安装此 MCP 服务器所需的配置值。\""
+  ],
+  [
+    "var c=\"Configure global network secrets and environment variables for your \"+b.surfaceLower+\" environments.\";b=\"Configure global network secrets for your \"+b.surfaceLower+\" environments.\";",
+    "var c=`为您的${b.surfaceLower}环境配置全局网络密钥和环境变量。`;b=`为您的${b.surfaceLower}环境配置全局网络密钥。`;"
+  ],
+  [
+    "`Reset ${c} override${c===1?\"\":\"s\"}`",
+    "`重置 ${c} 项覆盖设置${\"\"}`"
+  ],
+  [
+    "label:b?\"Send feedback with your account\":V",
+    "label:b?\"使用您的账号发送反馈\":V"
+  ],
+  [
+    "\"your Google AI Studio key\"",
+    "\"你的 Google AI Studio 密钥\""
+  ],
+  [
+    "\"API key saved.\"",
+    "\"API 密钥已保存。\""
+  ],
+  [
+    "\"API key reset.\"",
+    "\"API 密钥已重置。\""
+  ],
+  [
+    "\"API key deleted.\"",
+    "\"API 密钥已删除。\""
+  ],
+  [
+    "p?\"Resetting...\":\"Reset\"",
+    "p?\"正在重置...\":\"重置\""
+  ],
+  [
+    "\"Saved Gemini API key\"",
+    "\"已保存 Gemini API 密钥\""
+  ],
+  [
+    "\"Gemini API key\"",
+    "\"Gemini API 密钥\""
+  ],
+  [
+    "\"1 banked reset\"",
+    "\"1 次储备重置\""
+  ],
+  [
+    "`${a} banked resets`",
+    "`${a} 次储备重置`"
+  ],
+  [
+    "\"Gemini quota reset\"",
+    "\"Gemini 配额重置\""
+  ],
+  [
+    "\"Use 1 banked reset?\"",
+    "\"使用 1 次储备重置？\""
+  ],
+  [
+    "\"Reset Gemini usage\"",
+    "\"重置 Gemini 用量\""
+  ],
+  [
+    "\"You still have at least 20% quota remaining. Unused quota won't carry over.\"",
+    "\"你目前仍剩余至少 20% 的配额。未使用的配额不会结转。\""
+  ],
+  [
+    "\"Could not reset quota right now. Please try again in a moment.\"",
+    "\"当前无法重置配额，请稍后重试。\""
+  ],
+  [
+    "\"Your Gemini usage does not need a reset right now (all covered limits are already at 100%).\"",
+    "\"你的 Gemini 用量当前无需重置（所有涵盖的限额均已为 100%）。\""
+  ],
+  [
+    "\"Only your Google One family plan manager can redeem banked resets.\"",
+    "\"只有 Google One 家庭方案管理员可以兑换储备重置。\""
+  ],
+  [
+    "\"Banked resets cannot be used right now.\"",
+    "\"当前无法使用储备重置。\""
+  ],
+  [
+    "\"Refill your Gemini limits to 100%. The soonest-expiring reset is used first.\"",
+    "\"将你的 Gemini 配额重置回 100%。优先消耗最早过期的重置次数。\""
+  ],
+  [
+    "` \\u00b7 Expires ${x.dateText} (${x.daysLeft}d left)`",
+    "` · ${x.dateText} 过期（剩余 ${x.daysLeft} 天）`"
+  ],
+  [
+    "{className:\"shrink-0 opacity-70\"},x)))",
+    "{className:\"shrink-0 opacity-70\"},__agFrontendText.modelLabel(x,true))))"
+  ],
+  [
+    "className:d?\"text-secondary-foreground\":\"\"},a)",
+    "className:d?\"text-secondary-foreground\":\"\"},__agFrontendText.quotaLabel(a))"
+  ],
+  [
+    "\"This shortcut is reserved by browser tabs and may not trigger in Web mode. It works in the Desktop Hub or installed PWA.\"",
+    "\"此快捷键已被浏览器标签页保留，在网页模式下可能无法触发。在桌面客户端或已安装的 PWA 中可正常使用。\""
+  ],
+  [
+    "\"Recording shortcut for \"+b+\". Press keys to bind, Enter to save, Escape to cancel.\"",
+    "`正在为 ${b} 录制快捷键。按键进行绑定，按 Enter 保存，按 Escape 取消。`"
+  ],
+  [
+    "\"Add shortcut for \"+b",
+    "`为以下操作添加快捷键： ${b}`"
+  ],
+  [
+    "\"Reset \"+b+\" to default\"",
+    "`重置 ${b} 为默认值`"
+  ],
+  [
+    "\"Managed by application menu\"",
+    "__agFrontendText(\"Managed by application menu\")"
+  ],
+  [
+    "\"reserved for sidebar switching\"",
+    "(__agFrontendText(\"reserved for sidebar switching\"))"
+  ],
+  [
+    "commandId:U.commandId,label:U.label",
+    "commandId:U.commandId,label:__agFrontendText(U.label)"
+  ],
+  [
+    "key:U.id,id:U.id,label:U.label",
+    "key:U.id,id:U.id,label:__agFrontendText(U.label)"
+  ],
+  [
+    "`${d.label}: ${d.tokens.toLocaleString()} tokens`",
+    "`${[\"Rules\",\"Skills\",\"Subagents\",\"Mcp Tools\",\"MCP Tools\"].includes(d.label)?__agFrontendText(d.label):d.label}: ${d.tokens.toLocaleString()} tokens`"
+  ],
+  [
+    "F.createElement(\"span\",{className:\"text-secondary-foreground\"},t.label)",
+    "F.createElement(\"span\",{className:\"text-secondary-foreground\"},__agFrontendText(t.label))"
+  ],
+  [
+    "\"Failed to load plugins\"",
+    "\"加载插件失败\""
+  ],
+  [
+    "\"Loading workspace customizations...\"",
+    "\"正在加载工作区自定义项...\""
+  ],
+  [
+    "\"Click items to multi-select \\u00b7 Drag or \\u2039/\\u203a pills to reorder\"",
+    "\"点击条目可多选 · 拖动或使用 ‹/› 标签调整顺序\""
+  ],
+  [
+    "\"Clear and friendly\"",
+    "\"清晰友好\""
+  ],
+  [
+    "\"Warm and engaging\"",
+    "\"温暖生动\""
+  ],
+  [
+    "\"Warm and approachable\"",
+    "\"温和亲切\""
+  ],
+  [
+    "\"Deep and velvety\"",
+    "\"深沉醇厚\""
+  ],
+  [
+    "\"Light and precise\"",
+    "\"轻快准确\""
+  ],
+  [
+    "\"Powered by Gemini Live \\u00b7 \"",
+    "\"由 Gemini Live 提供支持 \\u00b7 \""
+  ],
+  [
+    "\"You can change this in\"",
+    "\"您可以稍后在\""
+  ],
+  [
+    "label:\"Save audio recordings\",description:\"Only stored on your machine.\"",
+    "label:\"保存音频录音\",description:\"仅保存在你的本机上。\""
+  ],
+  [
+    "\"Delete all recordings?\"",
+    "\"删除所有录音？\""
+  ],
+  [
+    "d=[{value:2,slug:\"non-technical\",label:d.project4k.title,description:d.project4k.description,icon:\"work\"},{value:1,slug:\"developer\",label:d.default.title,description:d.default.description,icon:\"handyman\"}];",
+    "d=[{value:2,slug:\"non-technical\",label:__agFrontendText(d.project4k.title),description:__agFrontendText(d.project4k.description),icon:\"work\"},{value:1,slug:\"developer\",label:__agFrontendText(d.default.title),description:__agFrontendText(d.default.description),icon:\"handyman\"}];"
+  ],
+  [
+    "\"Requires manual review for all terminal commands and file accesses outside of the working folders.\"",
+    "\"需要对工作区文件夹外的所有终端命令和文件访问进行人工审查。\""
+  ],
+  [
+    "\"Useful for typical development with an emphasis on security. It prioritizes safety over speed by requiring manual approval for all terminal commands and files outside the project directory.\"",
+    "\"适用于以安全为重点的典型开发。它通过要求对项目目录外的所有终端命令和文件进行人工批准，将安全性置于速度之上。\""
+  ],
+  [
+    "\"All terminal commands require review. The agent can read or write to any file in the machine.\"",
+    "\"所有终端命令均需审查。智能体可以读写机器上的任意文件。\""
+  ],
+  [
+    "\"Useful for tasks that require file access across your full machine. The agent has full read and write access to all local files, but all proposed terminal commands require manual review and approval before running.\"",
+    "\"适用于需要访问整机文件的任务。智能体对所有本地文件拥有完全的读写权限，但所有拟执行的终端命令在运行前均需人工审查和批准。\""
+  ],
+  [
+    "\"Disables all safety barriers for maximal iteration velocity.\"",
+    "\"禁用所有安全屏障以获得最大迭代速度。\""
+  ],
+  [
+    "\"A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.\"",
+    "\"一种禁用所有安全屏障的高风险模式。智能体在拥有完全系统访问权限下运行，自动执行所有终端命令，读写所有本地文件且无需审查提示。\""
+  ],
+  [
+    "a.length,\" projects\"",
+    "a.length,\" 个项目\""
+  ],
+  [
+    "\"Build with \"+a+\" Plugins\"",
+    "`使用 ${a} 插件构建`"
+  ],
+  [
+    "\"No Plugins Available\"",
+    "\"暂无可用插件\""
+  ],
+  [
+    "\"Failed to open MCP config file\"",
+    "\"无法打开 MCP 配置文件\""
+  ],
+  [
+    "y(\"Error starting sign-in: this host can't start it\")",
+    "y(\"启动登录出错：当前主机无法发起登录\")"
+  ],
+  [
+    "\"Could not read MCP config file\"",
+    "\"无法读取 MCP 配置文件\""
+  ],
+  [
+    "\"Could not determine MCP config file path. Please check your home directory settings.\"",
+    "\"无法确定 MCP 配置文件路径。请检查主目录设置。\""
+  ],
+  [
+    "\"Open MCP Config\"",
+    "\"打开 MCP 配置\""
+  ],
+  [
+    "\"Pre Invocation\"",
+    "\"模型调用前\""
+  ],
+  [
+    "\"Post Invocation\"",
+    "\"模型调用后\""
+  ],
+  [
+    "case \"Stop\":return\"Stop\"",
+    "case \"Stop\":return\"停止\""
+  ],
+  [
+    "\"Configuration saved successfully!\"",
+    "\"配置保存成功！\""
+  ],
+  [
+    "\"Hook with this name already exists\"",
+    "\"已存在同名 Hook\""
+  ],
+  [
+    "\"Are you sure you want to delete this handler?\"",
+    "\"确定要删除此处理器吗？\""
+  ],
+  [
+    "\"Are you sure you want to delete this hook card?\"",
+    "\"确定要删除此 Hook 卡片吗？\""
+  ],
+  [
+    "\"Credentials stay on this machine and are only sent to the domains listed.\"",
+    "(__agFrontendText(\"Credentials stay on this machine and are only sent to the domains listed.\"))"
+  ],
+  [
+    "\"Other credentials stay on this machine.\"",
+    "(__agFrontendText(\"Other credentials stay on this machine.\"))"
+  ],
+  [
+    "\"Credentials are only sent to the domains listed.\"",
+    "(__agFrontendText(\"Credentials are only sent to the domains listed.\"))"
+  ],
+  [
+    "\" If you add multiple accounts, MCP servers use the one marked Default.\"",
+    "\"如果添加了多个账号，MCP 服务将使用标记为默认的账号。\""
+  ],
+  [
+    "\"Waiting for you to finish signing in\\u2026\"",
+    "\"正在等待你完成登录…\""
+  ],
+  [
+    "placeholder:\"Paste code\"",
+    "placeholder:\"粘贴授权码\""
+  ],
+  [
+    "\"Authorization code for \"+a",
+    "`授权码： ${a}`"
+  ],
+  [
+    "\"Loading resources...\"",
+    "\"正在加载资源...\""
+  ],
+  [
+    "placeholder:\"Filter resources...\"",
+    "placeholder:\"筛选资源...\""
+  ],
+  [
+    "\"Workspace Trust is off\"",
+    "\"工作区信任已关闭\""
+  ],
+  [
+    "\"Couldn't trust this folder.\"",
+    "\"无法信任此文件夹。\""
+  ],
+  [
+    "\"Couldn't untrust this folder.\"",
+    "\"无法取消信任此文件夹。\""
+  ],
+  [
+    "\"Stored and mounted in your cloud environment\"",
+    "\"存储并挂载在你的云端环境中\""
+  ],
+  [
+    "\"Manage and delete your data anytime\"",
+    "\"随时管理和删除你的数据\""
+  ],
+  [
+    "return c.join(\" and \")",
+    "return __agFrontendText(c.join(\" and \"))"
+  ],
+  [
+    "\"Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.\"",
+    "\"添加你的 Google AI Studio 密钥，即可在此计算机的对话中按 API 定价使用 Gemini 模型。\""
+  ],
+  [
+    "\"No settings match \"+p",
+    "`没有与 “${p}” 匹配的设置`"
+  ],
+  [
+    "\"Settings search results\"",
+    "\"设置搜索结果\""
+  ],
+  [
+    "\"Table of contents\"",
+    "\"目录\""
+  ],
+  [
+    "\"Nothing said yet\"",
+    "\"暂无语音内容\""
+  ],
+  [
+    "\"Take a moment to review, then try again.\"",
+    "\"请稍作停留仔细审查，然后再重试。\""
+  ],
+  [
+    "\"Click again in the app.\"",
+    "\"请在应用中再次点击。\""
+  ],
+  [
+    "\"Already answered \\u2014 nothing was performed.\"",
+    "\"已作答 — 未执行任何操作。\""
+  ],
+  [
+    "\"Terminal input\"",
+    "\"终端输入\""
+  ],
+  [
+    "\"Needs relaunch\"",
+    "(__agFrontendText(\"Needs relaunch\"))"
+  ],
+  [
+    "\"Skill folder name cannot be empty.\"",
+    "\"技能文件夹名称不能为空。\""
+  ],
+  [
+    "\"Failed to add plugin. Please try again.\"",
+    "\"添加插件失败，请重试。\""
+  ],
+  [
+    "\"Failed to add bundle.\"",
+    "\"添加插件包失败。\""
+  ],
+  [
+    "\"Failed to add bundle. Please try again.\"",
+    "\"添加插件包失败，请重试。\""
+  ],
+  [
+    "\"Failed to update the bundle.\"",
+    "\"更新插件包失败。\""
+  ],
+  [
+    "\"Failed to update the bundle. Please try again.\"",
+    "\"更新捆绑包失败，请重试。\""
+  ],
+  [
+    "\"Failed to delete plugin.\"",
+    "\"删除插件失败。\""
+  ],
+  [
+    "\"Skill deletion is not available.\"",
+    "\"技能删除功能不可用。\""
+  ],
+  [
+    "\"Failed to delete skill. Please try again.\"",
+    "\"删除技能失败，请重试。\""
+  ],
+  [
+    "\"Skill upload is not available.\"",
+    "\"技能上传功能不可用。\""
+  ],
+  [
+    "\"Remote skill deletion is not available.\"",
+    "\"远程技能删除功能不可用。\""
+  ],
+  [
+    "\"Failed to delete remote skill.\"",
+    "\"删除远程技能失败。\""
+  ],
+  [
+    "\"Local skill upload is not available.\"",
+    "\"本地技能上传功能不可用。\""
+  ],
+  [
+    "var b=\"Connecting to \"+a.host+\"\\u2026\"",
+    "var b=`正在连接 ${a.host}…`"
+  ],
+  [
+    "\"A host can't contain spaces.\"",
+    "(__agFrontendText(\"A host can't contain spaces.\"))"
+  ],
+  [
+    "`${ja.length} hidden hosts`",
+    "`${ja.length} 台隐藏的主机`"
+  ],
+  [
+    "\"Choose File\\u2026\"",
+    "\"选择文件…\""
+  ],
+  [
+    "\"You're signing in on \"+a+\". Your sign-in stays on that machine.\"",
+    "`你正在 ${a} 上登录。登录状态会保留在该计算机上。`"
+  ],
+  [
+    "var h=\"Connected to \"+f",
+    "var h=`已连接到 ${f}`"
+  ],
+  [
+    "\"This window's agents, files, and terminals are on \"+f+\".\"",
+    "`此窗口的智能体、文件和终端都位于 ${f}。`"
+  ],
+  [
+    "`${a.additions} lines added, ${a.deletions} lines removed`",
+    "`${a.additions} 行新增， ${a.deletions} 行删除`"
+  ],
+  [
+    "\"This project is in Restricted Mode because it contains an untrusted folder. Customizations from this project (MCP servers, hooks, agents, plugins, environment variables) are blocked until all of its folders are trusted.\"",
+    "\"由于包含未受信任的文件夹，此项目处于受限模式。在所有文件夹获得信任前，来自此项目的自定义项（MCP 服务器、钩子、智能体、插件、环境变量）将被阻止。\""
+  ],
+  [
+    "\"Trust folders in \"+b+\"?\"",
+    "`信任 ${b} 中的文件夹？`"
+  ],
+  [
+    "\"Trusting a folder also allows customizations in its parent folders, up to the root of its repository.\"",
+    "\"信任文件夹也会同时允许其父文件夹（直至仓库根目录）中的自定义项。\""
+  ],
+  [
+    "\"Untrusted folders\"",
+    "\"未受信任的文件夹\""
+  ],
+  [
+    "\"Stay restricted\"",
+    "\"保持受限模式\""
+  ],
+  [
+    "\"Couldn't trust these folders. Try again.\"",
+    "\"无法信任这些文件夹，请重试。\""
+  ],
+  [
+    "\"Gemini quota restored to 100%!\"",
+    "\"Gemini 配额已恢复至 100%！\""
+  ],
+  [
+    "\"Your banked reset was applied. You can continue your conversation immediately.\"",
+    "\"已应用你的储备重置。你可以立即继续对话。\""
+  ],
+  [
+    "\"Gemini quota restored to 100%! Your banked reset was applied.\"",
+    "\"Gemini 配额已恢复至 100%！已应用你的储备重置。\""
+  ],
+  [
+    "\"Your AI credits balance is too low to continue.\"",
+    "\"您的 AI 额度余额过低，无法继续。\""
+  ],
+  [
+    "\"No Models Available\"",
+    "\"无可用模型\""
+  ],
+  [
+    "case \"system\":return\"System UI\";",
+    "case \"system\":return\"系统默认\";"
+  ],
+  [
+    "\"No archived conversations\"",
+    "\"暂无已归档会话\""
+  ],
+  [
+    "answer:{cardKey:r.cardKey,decision:\"in_chat\",summary:\"Answered in chat\"",
+    "answer:{cardKey:r.cardKey,decision:\"in_chat\",summary:\"已在聊天中回答\""
+  ],
+  [
+    "\"Run (unsandboxed)\"",
+    "\"运行（非沙箱）\""
+  ],
+  [
+    "\"Waiting for you to confirm a sensitive action\"",
+    "\"等待你确认敏感操作\""
+  ],
+  [
+    "\"Waiting for you to approve computer app access\"",
+    "\"等待你批准桌面应用访问权限\""
+  ],
+  [
+    "active:{label:\"Active\",dotClass:\"bg-success\"},provisioning:{label:\"Provisioning\",dotClass:\"bg-muted-foreground/60\"},updating:{label:\"Updating\",dotClass:\"bg-primary\"},stopped:{label:\"Stopped\",dotClass:\"bg-muted-foreground/50\"},failed:{label:\"Failed\",dotClass:\"bg-error\"}",
+    "active:{label:\"活跃\",dotClass:\"bg-success\"},provisioning:{label:\"正在配置\",dotClass:\"bg-muted-foreground/60\"},updating:{label:\"正在更新\",dotClass:\"bg-primary\"},stopped:{label:\"已停止\",dotClass:\"bg-muted-foreground/50\"},failed:{label:\"失败\",dotClass:\"bg-error\"}"
+  ],
+  [
+    "\" does not collect any of your prompts, content, or model responses but does collect general usage patterns such as feature adoption and active user counts (\\u201cproduct analytics\\u201d). Telemetry data will be handled in accordance with the Google Privacy Policy.\"",
+    "\"不会收集你的提示词、内容或模型回复，但会收集功能使用情况、活跃用户数等一般使用数据（产品分析）。遥测数据将按照 Google 隐私政策处理。\""
+  ],
+  [
+    "\"Customize your experience across the agent, plugins, and product from the settings and marketplace. We won\\u2019t show you ads or let advertisers influence what \"",
+    "\"你可以在设置和市场中自定义智能体、插件和使用体验。我们不会展示广告，也不会让广告商影响 \""
+  ],
+  [
+    "\"\\u2019s agents are powerful and will help you get a lot done better and faster than before, but still make sure to verify the actions taken by the agent.\"",
+    "\" 的智能体可以帮助你更快、更好地完成工作。请务必核查智能体执行的操作。\""
+  ],
+  [
+    "\"Telemetry is turned off for your account. \"",
+    "\"你的账号已关闭遥测。\""
+  ],
+  [
+    "\" does not collect any of your prompts, content, or model responses but will still collect general usage patterns (e.g., feature adoption, active user counts).\"",
+    "\"不会收集你的提示词、内容或模型回复，但仍会收集功能使用情况、活跃用户数等一般使用数据。\""
+  ],
+  [
+    "\"Sign up for newsletters, tips and tricks, and other notifications about \"",
+    "\"订阅 \""
+  ],
+  [
+    "\"Terms of Service & Data Use\"",
+    "\"服务条款与数据使用\""
+  ],
+  [
+    "\"AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration, prompt injection and supply chain risks. Ensure that you monitor and verify all actions taken by the agent.\"",
+    "\"AI 编程智能体可能带来自动执行代码、数据外泄、提示注入和供应链等安全风险。请监督并核查智能体执行的所有操作。\""
+  ],
+  [
+    "\"Privacy Notice\"",
+    "\"隐私声明\""
+  ],
+  [
+    "\"(excluding product analytics data)\"",
+    "\"（不包括产品分析数据）\""
+  ],
+  [
+    "\". You can control this from your settings at any point.\"",
+    "\"约束。你可以随时在设置中更改此选项。\""
+  ],
+  [
+    "\"Stay up to date.\"",
+    "\"获取最新消息\""
+  ],
+  [
+    "\"None (clear inherited style)\"",
+    "\"无（清除继承的样式）\""
+  ],
+  [
+    "\"Could not load the plugin panel.\"",
+    "\"无法加载插件面板。\""
+  ],
+  [
+    "\"Failed to send side question\"",
+    "\"无法发送附加提问\""
+  ],
+  [
+    "\"Failed to start side question\"",
+    "\"无法启动附加提问\""
+  ],
+  [
+    "\"A folder in this project could not be loaded because its location is invalid.\"",
+    "\"此项目中的一个文件夹因位置无效而无法加载。\""
+  ],
+  [
+    "\"Creating workspace\\u2026\"",
+    "\"正在创建工作区…\""
+  ],
+  [
+    "\"Creating project\\u2026\"",
+    "\"正在创建项目…\""
+  ],
+  [
+    "`${k.length} comments`",
+    "`${k.length} 条评论`"
+  ],
+  [
+    "iconName:\"link\",tooltip:\"Copy Link\",onClick:Y",
+    "iconName:\"link\",tooltip:\"复制链接\",onClick:Y"
+  ],
+  [
+    "\"Edit comment: \"+a.comment",
+    "`编辑评论： ${a.comment}`"
+  ],
+  [
+    "\"Drag to select a region to comment\"",
+    "\"拖拽以选择要评论的区域\""
+  ],
+  [
+    "\"Artifact image \"+a.displayName",
+    "`交付件图片 ${a.displayName}`"
+  ],
+  [
+    "\"Failed to submit comment. Please try again.\"",
+    "\"提交评论失败，请重试。\""
+  ],
+  [
+    "F.createElement(\"h2\",{className:\"font-medium\"},\"Submit comment\",d.length<=1?\"\":\"s\")",
+    "F.createElement(\"h2\",{className:\"font-medium\"},\"提交评论\")"
+  ],
+  [
+    "\"Add a message...\"",
+    "\"添加消息...\""
+  ],
+  [
+    "\"Add an optional message, \\u23ce to submit comments\"",
+    "\"可选填消息，按 ⏎ 提交评论\""
+  ],
+  [
+    "\"Export artifact\"",
+    "\"导出交付件\""
+  ],
+  [
+    "`Error while ${c.toLowerCase()}`",
+    "`执行出错： ${c.toLowerCase()}`"
+  ],
+  [
+    "\"Error while analyzing directory\"",
+    "\"分析目录时出错\""
+  ],
+  [
+    "\"Error while searching the web\"",
+    "\"搜索网页时出错\""
+  ],
+  [
+    "\"Error while running MCP tool\"",
+    "\"运行 MCP 工具时出错\""
+  ],
+  [
+    "`Plan, ${b} of ${c} steps done`",
+    "`计划，已完成 ${b}/${c} 步`"
+  ],
+  [
+    "`${d}/${f} steps`",
+    "`${d}/${f} 步`"
+  ],
+  [
+    "d=`${c?\"Starting\":\"Started\"} ${b.length} subagents`",
+    "d=`${c?\"正在启动\":\"已启动\"} ${b.length} 个子智能体`"
+  ],
+  [
+    "return a>0?`${a}h ${c}m ${b}s`:c>0?`${c}m ${b}s`:`${b}s`",
+    "return a>0?`${a} 小时 ${c} 分钟 ${b} 秒`:c>0?`${c} 分钟 ${b} 秒`:`${b} 秒`"
+  ],
+  [
+    "\"Made things up\"",
+    "\"编造内容\""
+  ],
+  [
+    "\"Good voice call\"",
+    "\"通话体验好\""
+  ],
+  [
+    "\"Bad voice call\"",
+    "\"通话体验差\""
+  ],
+  [
+    "\"Additional voice call feedback\"",
+    "\"补充通话反馈\""
+  ],
+  [
+    "return b>0?`${b}m ${String(a%60).padStart(2,\"0\")}s`:`${a}s`",
+    "return b>0?`${b} 分钟 ${String(a%60).padStart(2,\"0\")} 秒`:`${a} 秒`"
+  ],
+  [
+    "\"Undo to this point\"",
+    "\"撤销到此处\""
+  ],
+  [
+    "\"Cannot revert to a message that was cleared to save space\"",
+    "\"无法撤销已清理以节省空间的消息\""
+  ],
+  [
+    "\"Cannot revert a message sent while the agent was running\"",
+    "\"无法撤销智能体运行时发送的消息\""
+  ],
+  [
+    "\"Cannot revert messages before or at the point where Best of N mode was triggered\"",
+    "\"无法撤销触发 Best of N 模式之前或当时的消息\""
+  ],
+  [
+    "\"Cannot revert messages with artifact comments\"",
+    "\"无法撤销带有制品评论的消息\""
+  ],
+  [
+    "\"Cannot revert messages with file diff comments\"",
+    "\"无法撤销带有文件差异评论的消息\""
+  ],
+  [
+    "\"Cannot revert messages with file comments\"",
+    "\"无法撤销带有文件评论的消息\""
+  ],
+  [
+    "\"Cannot revert this message\"",
+    "\"无法撤销此消息\""
+  ],
+  [
+    "\"View Diff for \"+f",
+    "`查看差异： ${f}`"
+  ],
+  [
+    "\"Expand message\"",
+    "\"展开消息\""
+  ],
+  [
+    "\"Shares this repository, with a working copy of its own. Uncommitted changes stay behind.\"",
+    "\"共享此仓库，并拥有独立的工作副本。未提交的更改会保留。\""
+  ],
+  [
+    "\"Creating workspace for the forked conversation...\"",
+    "\"正在为派生会话创建工作区...\""
+  ],
+  [
+    "\"Creating the forked conversation...\"",
+    "\"正在创建派生会话...\""
+  ],
+  [
+    "autoDismissMs:0,primaryAction:{label:\"Open\"}",
+    "autoDismissMs:0,primaryAction:{label:\"打开\"}"
+  ],
+  [
+    "k({title:\"Failed to fork conversation\",message:\"The server returned no conversation to fork into.\"",
+    "k({title:\"分叉会话失败\",message:\"服务器未返回可供分叉的目标会话。\""
+  ],
+  [
+    "\"Cancel Questionnaire and Stop the Agent\"",
+    "\"取消问卷并停止智能体\""
+  ],
+  [
+    "\"Unarchive the main conversation to insert\"",
+    "__agFrontendText(\"Unarchive the main conversation to insert\")"
+  ],
+  [
+    "`Cost summary: ${n}`",
+    "`费用摘要： ${n}`"
+  ],
+  [
+    "`${t} ${t===1?\"file\":\"files\"} changed`",
+    "`${t} 个文件已变更`"
+  ],
+  [
+    "\"Yes, allow for this task\"",
+    "\"是，为当前任务允许\""
+  ],
+  [
+    "\"Yes, allow for this conversation\"",
+    "\"是，在此会话中允许\""
+  ],
+  [
+    "\"Yes, and always allow\"",
+    "\"是，且始终允许\""
+  ],
+  [
+    "\"Saving your choice\"",
+    "\"正在保存你的选择\""
+  ],
+  [
+    "\"Waiting for app identity verification\"",
+    "\"等待应用身份验证\""
+  ],
+  [
+    "\"Could not verify app identity\"",
+    "\"无法验证应用身份\""
+  ],
+  [
+    "\"Already saved in \"+a",
+    "`已在 ${a} 中保存`"
+  ],
+  [
+    "\"Choice already saved\"",
+    "\"选择已保存\""
+  ],
+  [
+    "\"App identity check is taking longer than expected\"",
+    "\"应用身份验证耗时超出预期\""
+  ],
+  [
+    "\"Never allow \"+b",
+    "`永不允许 ${b}`"
+  ],
+  [
+    "\"Available in a moment\"",
+    "\"稍后可用\""
+  ],
+  [
+    "label:\"Permission\"",
+    "label:\"权限\""
+  ],
+  [
+    "\"Add env secret\"",
+    "__agFrontendText(\"Add env secret\")"
+  ],
+  [
+    "`No ${a} found for`",
+    "`没有 ${a} 的匹配项`"
+  ],
+  [
+    "\"Available in new conversations\"",
+    "\"将在新会话中生效\""
+  ],
+  [
+    "\"Sign-in is currently unavailable.\"",
+    "\"当前无法登录。\""
+  ],
+  [
+    "\"Retry loading sign-in for \"+a",
+    "`重试加载 ${a} 的登录`"
+  ],
+  [
+    "\"Fewer than 1,000 users\"",
+    "\"少于 1,000 位用户\""
+  ],
+  [
+    "\"Unsandboxed commands\"",
+    "\"沙箱外命令\""
+  ],
+  [
+    "\"Browser actions\"",
+    "\"浏览器操作\""
+  ],
+  [
+    "\"Admin escalation\"",
+    "\"管理员提权\""
+  ],
+  [
+    "`${d.label}, ${d.values.length} ${d.values.length===1?\"grant\":\"grants\"}`",
+    "`${d.label}, ${d.values.length} ${\"项授权\"}`"
+  ],
+  [
+    "\"Failed to resolve permissions. Please try again.\"",
+    "\"解析权限失败，请重试。\""
+  ],
+  [
+    "\"Failed to update permissions. Please try again.\"",
+    "\"更新权限失败，请重试。\""
+  ],
+  [
+    "\"Failed to save configuration.\"",
+    "__agFrontendText(\"Failed to save configuration.\")"
+  ],
+  [
+    "\"Disabled. Open the plugin page to finish setup.\"",
+    "\"已禁用。打开插件页面以完成设置。\""
+  ],
+  [
+    "\"Sign in to finish setting up this plugin.\"",
+    "\"登录以完成此插件的配置。\""
+  ],
+  [
+    "\"Sign in needed\"",
+    "\"需要登录\""
+  ],
+  [
+    "\"Plugin configuration is missing a server URL variable.\"",
+    "\"插件配置缺少服务器 URL 变量。\""
+  ],
+  [
+    "\"If your server requires an OAuth redirect URI, register:\"",
+    "\"如果服务器需要 OAuth 重定向 URI，请注册：\""
+  ],
+  [
+    "\"Copy OAuth redirect URI\"",
+    "\"复制 OAuth 重定向 URI\""
+  ],
+  [
+    "\"Your sign-in page was opened in a new browser tab. If your browser blocked the popup, open it directly below.\"",
+    "\"登录页面已在新浏览器标签页中打开。如果浏览器拦截了弹窗，请直接点击下方打开。\""
+  ],
+  [
+    "\"Open sign-in page\"",
+    "\"打开登录页面\""
+  ],
+  [
+    "\"Continue to Sign In\"",
+    "\"继续登录\""
+  ],
+  [
+    "\"Failed to start sign-in\"",
+    "\"启动登录失败\""
+  ],
+  [
+    "\"Account this MCP server uses: \"+k.label",
+    "`此 MCP 服务器使用的账户： ${k.label}`"
+  ],
+  [
+    "\"Connected account\"",
+    "(__agFrontendText(\"Connected account\"))"
+  ],
+  [
+    "\"UI Plugin (SidePanel)\"",
+    "(__agFrontendText(\"UI Plugin (SidePanel)\"))"
+  ],
+  [
+    "\"This plugin requires authentication before the agent can use its tools.\"",
+    "\"此插件需要完成身份验证后智能体才能使用其工具。\""
+  ],
+  [
+    "case \"overview\":return\"Overview\"",
+    "case \"overview\":return\"概览\""
+  ],
+  [
+    "action:{label:\"Authenticate\"",
+    "action:{label:\"身份验证\""
+  ],
+  [
+    "\"Ask a quick question without interrupting the main conversation.\"",
+    "\"在不中断主会话的情况下快速提问。\""
+  ],
+  [
+    "\"Send feedback or report a problem.\"",
+    "\"发送反馈或报告问题。\""
+  ],
+  [
+    "key:\"agentEdits\",\ntitle:\"Agent Edits\"",
+    "key:\"agentEdits\",\ntitle:\"智能体编辑\""
+  ],
+  [
+    "\"File exceeds 512 KB table preview limit.\"",
+    "(__agFrontendText(\"File exceeds 512 KB table preview limit.\"))"
+  ],
+  [
+    "\"Table exceeds 100 columns.\"",
+    "(__agFrontendText(\"Table exceeds 100 columns.\"))"
+  ],
+  [
+    "{code:\"A\",title:\"Added (Staged)\"},added:{code:\"A\",title:\"Added\"},untracked:{code:\"U\",title:\"Untracked\"},deleted:{code:\"D\",title:\"Deleted\"},modified:{code:\"M\",title:\"Modified\"}",
+    "{code:\"A\",title:\"已添加（已暂存）\"},added:{code:\"A\",title:\"已添加\"},untracked:{code:\"U\",title:\"未跟踪\"},deleted:{code:\"D\",title:\"已删除\"},modified:{code:\"M\",title:\"已修改\"}"
+  ],
+  [
+    "b=b??(A.length>1?\"Workspaces\":\"Workspace\")",
+    "b=b??(A.length>1?\"工作区列表\":\"工作区\");b=b===\"Workspace\"?\"工作区\":b===\"Workspaces\"?\"工作区列表\":b"
+  ],
+  [
+    "\"No changes to review\"",
+    "\"没有可审查的更改\""
+  ],
+  [
+    "`Show ${a.toLocaleString()} more`",
+    "`再显示 ${a.toLocaleString()} 项`"
+  ],
+  [
+    "`Show ${m} more (${a.toLocaleString()} remaining)`",
+    "`再显示 ${m} 项（剩余 ${a.toLocaleString()} 项）`"
+  ],
+  [
+    "\"Waiting to confirm a sensitive action\"",
+    "\"等待确认敏感操作\""
+  ],
+  [
+    "\"Waiting for computer app access approval\"",
+    "\"等待桌面应用访问权限批准\""
+  ],
+  [
+    "title:\"Message from \"+b.resolvedRole",
+    "title:__agFrontendText(\"Message from \"+b.resolvedRole)"
+  ],
+  [
+    "case \"Rejected\":return\"Rejected \"+d;case \"Canceled\":return\"Canceled \"+d;case \"Interrupted\":return\"Interrupted \"+d;case \"Messaged\":return\"Messaged \"+d;case \"Messaging\":return\"Messaging \"+d;",
+    "case \"Rejected\":return`已拒绝 ${d}`;case \"Canceled\":return`已取消 ${d}`;case \"Interrupted\":return`已中断 ${d}`;case \"Messaged\":return`已向 ${d} 发送消息`;case \"Messaging\":return`正在向 ${d} 发送消息`;"
+  ],
+  [
+    "\"Generated media\"",
+    "\"生成的媒体\""
+  ],
+  [
+    "\"Open URL in system browser: \"+b",
+    "`在系统浏览器中打开 URL： ${b}`"
+  ],
+  [
+    "prefix:\"Run\",tooltipText:k",
+    "prefix:\"运行\",tooltipText:k"
+  ],
+  [
+    "\"Some non-image binary content was truncated.\"",
+    "\"部分非图片二进制内容已被截断。\""
+  ],
+  [
+    "\"Model Summarization Failed\"",
+    "\"模型总结失败\""
+  ],
+  [
+    "a.length,\" question\",a.length===1?\"\":\"s\"",
+    "a.length,\" 个问题\""
+  ],
+  [
+    "\"aria-label\":\"Minimize\",title:\"Minimize\",\"data-testid\":\"window-control-minimize\"",
+    "\"aria-label\":\"最小化\",title:\"最小化\",\"data-testid\":\"window-control-minimize\""
+  ],
+  [
+    "\"aria-label\":\"Close\",title:\"Close\",\"data-testid\":\"window-control-close\"",
+    "\"aria-label\":\"关闭\",title:\"关闭\",\"data-testid\":\"window-control-close\""
+  ],
+  [
+    "\"Edit Conversation Title\"",
+    "\"编辑会话标题\""
+  ],
+  [
+    "\"Move to Group: \"+a.name",
+    "`移至分组： ${a.name}`"
+  ],
+  [
+    "label:u?\"Remove from Workspace\":\"Remove from Project\"",
+    "label:u?\"从工作区移除\":\"从项目移除\""
+  ],
+  [
+    "[n&&\"Scheduled\",p&&m.surface]",
+    "[n&&\"计划任务\",p&&m.surface]"
+  ],
+  [
+    "r=\"Forked from \"+(q??\"\")",
+    "r=`分叉自 ${q??\"\"}`"
+  ],
+  [
+    "`${C} task${C===1?\"\":\"s\"} running`",
+    "`${C} 个任务正在运行`"
+  ],
+  [
+    "\" \\u00b7 Offline\"",
+    "\" · 离线\""
+  ],
+  [
+    "primaryAction:{label:\"Undo\"},actionCallback:()=>{l(q,\"toast\")}",
+    "primaryAction:{label:\"撤销\"},actionCallback:()=>{l(q,\"toast\")}"
+  ],
+  [
+    "m={running:{label:\"Working\",dotClass:\"bg-success\"},stalled:{label:\"Stalled\",dotClass:\"bg-warning\"},failed:{label:\"Failed\",dotClass:\"bg-error\"},idle:{label:\"Idle\",dotClass:\"bg-muted-foreground/50\"}}",
+    "m={running:{label:\"正在运行\",dotClass:\"bg-success\"},stalled:{label:\"已停滞\",dotClass:\"bg-warning\"},failed:{label:\"失败\",dotClass:\"bg-error\"},idle:{label:\"空闲\",dotClass:\"bg-muted-foreground/50\"}}"
+  ],
+  [
+    "{id:\"recent\",label:\"Recent\",icon:\"history\"",
+    "{id:\"recent\",label:\"最近项\",icon:\"history\""
+  ],
+  [
+    "{id:\"ssh-config\",label:\"SSH Config\",icon:\"terminal\"",
+    "{id:\"ssh-config\",label:\"SSH 配置\",icon:\"terminal\""
+  ],
+  [
+    "u=d.name??\"This Computer\"",
+    "u=d.name??\"此计算机\""
+  ],
+  [
+    "tooltipText:\"Create a new project from one or more folders.\"",
+    "tooltipText:\"从一个或多个文件夹创建新项目。\""
+  ],
+  [
+    "tooltipText:\"Create a project on this computer or remotely.\"",
+    "tooltipText:\"在此计算机或远程创建项目。\""
+  ],
+  [
+    "\"Loading Repositories\\u2026\"",
+    "\"正在加载仓库\\u2026\""
+  ],
+  [
+    "title:\"Clone from \"+r.surface",
+    "title:\"从\"+r.surface+\"克隆\""
+  ],
+  [
+    "`Remove context from ${f.label}`",
+    "`移除上下文： ${f.label}`"
+  ],
+  [
+    "\"Context window about \"+k+\"% full, compacted since the last response\"",
+    "`上下文窗口已使用约 ${k}%（自上次回复后已压缩）`"
+  ],
+  [
+    "\"Context window \"+k+\"% full\"",
+    "`上下文窗口已使用 ${k}%`"
+  ],
+  [
+    "\"Side question answered.\"",
+    "\"附加提问已回答。\""
+  ],
+  [
+    "\"Resize side question panel\"",
+    "\"调整附加提问面板大小\""
+  ],
+  [
+    "\"Side Question:\"",
+    "\"侧边提问：\""
+  ],
+  [
+    "\"Previous side question\"",
+    "\"上一个附加提问\""
+  ],
+  [
+    "\"Next side question\"",
+    "\"下一个附加提问\""
+  ],
+  [
+    "\"Minimize side question\"",
+    "\"最小化附加提问\""
+  ],
+  [
+    "`Compare responses from ${a} models side-by-side to find the best result.`",
+    "`并排比较 ${a} 个模型的回复，找到最佳结果。`"
+  ],
+  [
+    "\"Browse Connectors\"",
+    "\"浏览连接器\""
+  ],
+  [
+    "\"This project is in Restricted Mode\"",
+    "\"此项目处于受限模式\""
+  ],
+  [
+    "\"Couldn't trust this project. Try again.\"",
+    "\"无法信任此项目，请重试。\""
+  ],
+  [
+    "\"A customization failed to load\"",
+    "\"个性化配置加载失败\""
+  ],
+  [
+    "`+${a} more (Show all)`",
+    "`+${a} 项更多（显示全部）`"
+  ],
+  [
+    "\"Permissions cannot be changed while the agent is running\"",
+    "\"智能体正在运行时无法更改权限\""
+  ],
+  [
+    "\"Agent permissions preset selector, current: \"+C",
+    "`智能体权限预设选择器，当前： ${C}`"
+  ],
+  [
+    "tagTitle:\"From settings\"",
+    "tagTitle:\"来自设置\""
+  ],
+  [
+    "\"Use Global Settings\"",
+    "\"使用全局设置\""
+  ],
+  [
+    "\"Browser Configuration Required\"",
+    "\"需要配置浏览器\""
+  ],
+  [
+    "\"Browser tools are not available in this session.\"",
+    "\"当前会话中浏览器工具不可用。\""
+  ],
+  [
+    "\"DevTools port is still closed. Please make sure Chrome is running with remote debugging enabled.\"",
+    "\"DevTools 端口仍处于关闭状态。请确保 Chrome 正在运行且已启用远程调试。\""
+  ],
+  [
+    "\"Branch switching is not supported for Remote Control projects\"",
+    "\"远程控制项目不支持切换分支\""
+  ],
+  [
+    "`Branch ${K} no longer exists`",
+    "`分支 ${K} 已不存在`"
+  ],
+  [
+    "placeholder:\"Search branches\"",
+    "placeholder:\"搜索分支\""
+  ],
+  [
+    "\"Loading branches\\u2026\"",
+    "\"正在加载分支…\""
+  ],
+  [
+    "\"Couldn't load branches\"",
+    "\"无法加载分支\""
+  ],
+  [
+    "\"No branches found\"",
+    "\"未找到分支\""
+  ],
+  [
+    "\"Worktree Branches\"",
+    "\"工作树分支\""
+  ],
+  [
+    "\"Work in \"+a.worktreeUri",
+    "`在以下位置工作： ${a.worktreeUri}`"
+  ],
+  [
+    "\"Orchestrator\"),F.createElement(\"span\",{\"data-testid\":\"model-selector-orchestrator-model\"",
+    "__agFrontendText(\"Orchestrator\")),F.createElement(\"span\",{\"data-testid\":\"model-selector-orchestrator-model\""
+  ],
+  [
+    "\"Applies to /btw and messages sent after this turn\"",
+    "\"适用于 /btw 及本轮结束后发送的消息\""
+  ],
+  [
+    "\"Applies to messages sent after this turn\"",
+    "\"适用于本轮结束后发送的消息\""
+  ],
+  [
+    "\"Using your Gemini API key\"",
+    "\"正在使用你的 Gemini API 密钥\""
+  ],
+  [
+    "\"Manage API Key\"",
+    "\"管理 API 密钥\""
+  ],
+  [
+    "\"PDF attachment\"",
+    "\"PDF 附件\""
+  ],
+  [
+    "\"Text attachment\"",
+    "\"文本附件\""
+  ],
+  [
+    "\"CSV spreadsheet attachment\"",
+    "\"CSV 表格附件\""
+  ],
+  [
+    "\"JSON attachment\"",
+    "\"JSON 附件\""
+  ],
+  [
+    "\"Markdown attachment\"",
+    "\"Markdown 附件\""
+  ],
+  [
+    "\"Document attachment\"",
+    "\"文档附件\""
+  ],
+  [
+    "\"Zip attachment\"",
+    "\"ZIP 附件\""
+  ],
+  [
+    "\"File attachment\"",
+    "\"文件附件\""
+  ],
+  [
+    "\"Creating environment...\"",
+    "\"正在创建环境...\""
+  ],
+  [
+    "\"System default (\"+a+\")\"",
+    "`系统默认(${a})`"
+  ],
+  [
+    "\"aria-label\":`Voice Speed, ${a}x`",
+    "\"aria-label\":`语音速度，${a}x`"
+  ],
+  [
+    "g=`Voice speed, ${a}x`",
+    "g=`语音速度，${a}x`"
+  ],
+  [
+    "`+${d} attachments`",
+    "`+${d} 个附件`"
+  ],
+  [
+    "\"Agent finished. Queued messages send after background work finishes.\"",
+    "\"智能体已完成。排队消息将在后台任务结束后发送。\""
+  ],
+  [
+    "\"Queued message deleted\"",
+    "\"排队消息已删除\""
+  ],
+  [
+    "B?A===1?\"1 comment\":`${A} comments`:\"Empty message\"",
+    "B?`${A} 条评论`:\"空消息\""
+  ],
+  [
+    "\"Workspaces are not available for this project\"",
+    "\"该项目无可用工作区\""
+  ],
+  [
+    "\"Voice dictation error\"",
+    "\"语音听写错误\""
+  ],
+  [
+    "\"Transcribing audio\\u2026\"",
+    "__agFrontendText(\"Transcribing audio\\u2026\")"
+  ],
+  [
+    "\"New chats will be grouped by workspace.\"",
+    "\"新聊天将按工作区进行分组。\""
+  ],
+  [
+    "\"Select CitC workspace\"",
+    "\"选择 CitC 工作区\""
+  ],
+  [
+    "\"The models of this machine are still loading.\"",
+    "\"此计算机的模型仍在加载中。\""
+  ],
+  [
+    "\"Use /feedback on its own to open the feedback form\"",
+    "\"单独输入 /feedback 即可打开反馈表单\""
+  ],
+  [
+    "\"Feedback is not available here\"",
+    "\"此处不支持反馈功能\""
+  ],
+  [
+    "[{label:\"Minimize\",onClick:()=>c.minimize()},{label:\"Maximize\",onClick:()=>c.maximize()},{label:\"Close\",onClick:()=>c.close()}]",
+    "[{label:\"最小化\",onClick:()=>c.minimize()},{label:\"最大化\",onClick:()=>c.maximize()},{label:\"关闭\",onClick:()=>c.close()}]"
+  ],
+  [
+    "\"Use Business Account\"",
+    "\"使用企业账号\""
+  ],
+  [
+    "\"Sign In with SSO\"",
+    "(__agFrontendText(\"Sign In with SSO\"))"
+  ],
+  [
+    "\"Use Google Cloud project instead\"",
+    "\"改用 Google Cloud 项目\""
+  ],
+  [
+    "\"Further action is required to use \"+a",
+    "`完成账号验证后即可使用 ${a}`"
+  ],
+  [
+    "\"Please verify your account, then sign in again to continue. Learn more by visiting our\",\" \",",
+    "\"请验证账号，然后重新登录以继续。详情请参阅\","
+  ],
+  [
+    "\"Sign in with a different account\"",
+    "\"使用其他账号登录\""
+  ],
+  [
+    "\"Build with Google\"",
+    "\"使用 Google 平台开发\""
+  ],
+  [
+    "line-clamp-2\"},r.label)",
+    "line-clamp-2\"},__agFrontendText(r.label))"
+  ],
+  [
+    "fade-in_500ms_var(--ease-expo-out)]\"},q))))",
+    "fade-in_500ms_var(--ease-expo-out)]\"},__agFrontendText(q)))))"
+  ],
+  [
+    "\"Select \"+a+\" Theme\"",
+    "`选择 ${a} 主题`"
+  ],
+  [
+    "\"Adding plugins from \"+z",
+    "`正在添加来自 ${z} 的插件`"
+  ],
+  [
+    "A,\" \",A===1?\"plugin\":\"plugins\"",
+    "A,\" 个插件\""
+  ],
+  [
+    "\"Curated sets of plugins for common workflows and roles.\"",
+    "(__agFrontendText(\"Curated sets of plugins for common workflows and roles.\"))"
+  ],
+  [
+    "\"This removes it from your remote personal skills.\"",
+    "\"这会将其从你的远程个人技能中移除。\""
+  ],
+  [
+    "\"This removes it from your config directory.\"",
+    "\"这会将其从你的配置目录中移除。\""
+  ],
+  [
+    "\"Re-upload the folder if you want it back.\"",
+    "\"如需恢复，请重新上传该文件夹。\""
+  ],
+  [
+    "\"Copy the folder elsewhere first if you might want it back.\"",
+    "\"如果以后可能还需要，请先将该文件夹复制到其他位置。\""
+  ],
+  [
+    "\"Upload to Remote\"",
+    "\"上传到远程\""
+  ],
+  [
+    "\"Failed to load your customizations. Please try again.\"",
+    "\"加载您的自定义设置失败，请重试。\""
+  ],
+  [
+    "\"Failed to open folder picker.\"",
+    "\"无法打开文件夹选择器。\""
+  ],
+  [
+    "\"Failed to read skill folder.\"",
+    "\"无法读取技能文件夹。\""
+  ],
+  [
+    "\"Failed to check existing skills.\"",
+    "\"无法检查现有技能。\""
+  ],
+  [
+    "\"Upload \"+a.name+\" to Remote\"",
+    "`将 ${a.name} 上传到远程`"
+  ],
+  [
+    "\"Failed to upload skills.\"",
+    "\"上传技能失败。\""
+  ],
+  [
+    "\"No MCP servers available.\"",
+    "\"暂无可用的 MCP 服务器。\""
+  ],
+  [
+    "title:\"Add MCP server\",className:\"max-w-[520px]",
+    "title:\"添加 MCP 服务器\",className:\"max-w-[520px]"
+  ],
+  [
+    "return a.readableTitle+\", Blocked\";if(a.isDisabled)return a.readableTitle+\", Disabled\"",
+    "return a.readableTitle+\"，已阻止\";if(a.isDisabled)return a.readableTitle+\"，已禁用\""
+  ],
+  [
+    "\"Blocked: \"+a.disabledReason",
+    "`已阻止： ${a.disabledReason}`"
+  ],
+  [
+    "\"aria-label\":c,\"data-testid\":\"featured-carousel\"",
+    "\"aria-label\":c===\"Featured\"?__agFrontendText(c):c,\"data-testid\":\"featured-carousel\""
+  ],
+  [
+    "{\"data-testid\":\"featured-carousel-eyebrow\",className:\"text-sm font-medium text-muted-foreground truncate\"},c)",
+    "{\"data-testid\":\"featured-carousel-eyebrow\",className:\"text-sm font-medium text-muted-foreground truncate\"},c===\"Featured\"?__agFrontendText(c):c)"
+  ],
+  [
+    "\"Added customizations are available in new conversations\"",
+    "\"已添加的自定义项将在新会话中生效\""
+  ],
+  [
+    "\"Sign in to an app once and your agent can use it on any device. Newly connected apps are available in new conversations. Open an app to see the account it uses or to disconnect it.\"",
+    "\"只需登录一次应用，智能体即可在任何设备上使用它。新连接的应用将在新会话中可用。打开应用可查看其使用的账号或断开连接。\""
+  ],
+  [
+    "\"Screenshot for \"+c",
+    "`${c} 的截图`"
+  ],
+  [
+    "\"View \"+m+\" full screen\"",
+    "`全屏查看 ${m}`"
+  ],
+  [
+    "\"Reply, or approve with changes\\u2026\"",
+    "(__agFrontendText(\"Reply, or approve with changes\\u2026\"))"
+  ],
+  [
+    "\"Steer while it works\\u2026\"",
+    "(__agFrontendText(\"Steer while it works\\u2026\"))"
+  ],
+  [
+    "\"Ask for a follow-up\\u2026\"",
+    "(__agFrontendText(\"Ask for a follow-up\\u2026\"))"
+  ],
+  [
+    "\"Pick this back up\\u2026\"",
+    "(__agFrontendText(\"Pick this back up\\u2026\"))"
+  ],
+  [
+    "\"Approve & proceed\"",
+    "__agFrontendText(\"Approve & proceed\")"
+  ],
+  [
+    "\"Subagent cleared\"",
+    "__agFrontendText(\"Subagent cleared\")"
+  ],
+  [
+    "`${Y} subagent${Y===1?\"\":\"s\"}`",
+    "`${Y} 个子智能体`"
+  ],
+  [
+    "`${S.done} of ${S.total} steps done`",
+    "`已完成 ${S.done}/${S.total} 个步骤`"
+  ],
+  [
+    "` \\u00b7 +${b.length-1} more`",
+    "` · 另有 ${b.length-1} 项`"
+  ],
+  [
+    "\"Review details\"",
+    "__agFrontendText(\"Review details\")"
+  ],
+  [
+    "`${n} agent${n===1?\" is\":\"s are\"} working quietly in the background. Anything that needs your input will show up here.`",
+    "__agFrontendText(`${n} agent${n===1?\" is\":\"s are\"} working quietly in the background. Anything that needs your input will show up here.`)"
+  ],
+  [
+    "\"Restore \",l,\" cleared\"",
+    "\"恢复 \",l,\" 项已清除记录\""
+  ],
+  [
+    "k=a.title||a.key||\"Accumulated State\"",
+    "k=__agFrontendText(a.title||a.key)||\"Accumulated State\""
+  ],
+  [
+    "label:x,badge:m.length",
+    "label:__agFrontendText(x),badge:m.length"
+  ],
+  [
+    "\"Open parent conversation\"",
+    "__agFrontendText(\"Open parent conversation\")"
+  ],
+  [
+    "\"Ready for your review and sign-off.\"",
+    "__agFrontendText(\"Ready for your review and sign-off.\")"
+  ],
+  [
+    "\"Document created and ready to review.\"",
+    "__agFrontendText(\"Document created and ready to review.\")"
+  ],
+  [
+    "\"Run failed: \"+z.error",
+    "`运行失败：${__agFrontendText(z.error)}`"
+  ],
+  [
+    "\"Scheduled run is waiting for your input.\"",
+    "__agFrontendText(\"Scheduled run is waiting for your input.\")"
+  ],
+  [
+    "\"Automation error: \"+x.lastError",
+    "`自动化错误：${__agFrontendText(x.lastError)}`"
+  ],
+  [
+    "\"Cloud automation\"",
+    "__agFrontendText(\"Cloud automation\")"
+  ],
+  [
+    "\"Cloud automation credentials expired \\u2014 re-authorize to resume scheduled runs.\"",
+    "__agFrontendText(\"Cloud automation credentials expired \\u2014 re-authorize to resume scheduled runs.\")"
+  ],
+  [
+    "\"Cloud automation credentials expire soon \\u2014 renew to keep runs going.\"",
+    "__agFrontendText(\"Cloud automation credentials expire soon \\u2014 renew to keep runs going.\")"
+  ],
+  [
+    "\"Parent conversation\"",
+    "__agFrontendText(\"Parent conversation\")"
+  ],
+  [
+    "\"Untitled conversation\"",
+    "__agFrontendText(\"Untitled conversation\")"
+  ],
+  [
+    "\"Reset (\",d,\" cleared)\"",
+    "\"重置（已清除 \",d,\" 项）\""
+  ],
+  [
+    "\"Navigation stack\"",
+    "\"导航栈\""
+  ],
+  [
+    "\"Parent Conversation\"",
+    "\"父级会话\""
+  ],
+  [
+    "}},q.title))))))",
+    "}},__agFrontendText(q.title)))))))"
+  ],
+  [
+    "\"Could not load plugin panels\"",
+    "\"无法加载插件面板\""
+  ],
+  [
+    "\"No plugins available\"",
+    "(__agFrontendText(\"No plugins available\"))"
+  ],
+  [
+    "`You have ${d.length} conversations in progress. Updating will interrupt them, and they will automatically resume once the update completes.`",
+    "`当前有 ${d.length} 个进行中的会话。更新将中断它们，更新完成后会自动恢复。`"
+  ],
+  [
+    "\"Remote Control isn't active on this instance. Enable it in\",\" \",F.createElement(\"button\",{type:\"button\",onClick:a,\nclassName:\"text-link\"},\"Settings\"),\", then reopen this dialog.\"",
+    "\"此实例未启用远程控制。请在\",F.createElement(\"button\",{type:\"button\",onClick:a,\nclassName:\"text-link\"},\"设置\"),\"中启用远程控制，然后重新打开此对话框。\""
+  ],
+  [
+    "qrAriaLabel:\"Remote Control link\"",
+    "qrAriaLabel:\"远程控制链接\""
+  ],
+  [
+    "\"Switch environment (\"+a+\")\"",
+    "`切换环境(${a})`"
+  ],
+  [
+    "\"Error: Artifacts from \"+d.surfaceLower+\" conversations are not available here.\"",
+    "\"错误：此处无法查看\"+d.surfaceLower+\"会话中的产物。\""
+  ],
+  [
+    "\"Best of N mode is not available\"",
+    "\"Best of N 模式不可用\""
+  ],
+  [
+    "\"Searching older messages\\u2026\"",
+    "(__agFrontendText(\"Searching older messages\\u2026\"))"
+  ],
+  [
+    "\"Loading older messages\\u2026\"",
+    "(__agFrontendText(\"Loading older messages\\u2026\"))"
+  ],
+  [
+    "\"Couldn't load older messages \\u2014 retry\"",
+    "(__agFrontendText(\"Couldn't load older messages \\u2014 retry\"))"
+  ],
+  [
+    "`No messages in last ${h} steps \\u2014 load older`",
+    "__agFrontendText(`No messages in last ${h} steps \\u2014 load older`)"
+  ],
+  [
+    "\"Load older messages\"",
+    "\"加载更早的消息\""
+  ],
+  [
+    "\"Couldn't load older messages \\u00b7 Retry\"",
+    "(__agFrontendText(\"Couldn't load older messages \\u00b7 Retry\"))"
+  ],
+  [
+    "\"Loaded older messages\"",
+    "(__agFrontendText(\"Loaded older messages\"))"
+  ],
+  [
+    "`No visible messages in last ${a.items} steps. Activate Load older messages to continue.`",
+    "__agFrontendText(`No visible messages in last ${a.items} steps. Activate Load older messages to continue.`)"
+  ],
+  [
+    "\"Couldn't load older messages. Try again.\"",
+    "(__agFrontendText(\"Couldn't load older messages. Try again.\"))"
+  ],
+  [
+    "\"Loading messages\\u2026\"",
+    "\"正在加载消息…\""
+  ],
+  [
+    "\"Loading newer messages\\u2026\"",
+    "\"正在加载较新消息…\""
+  ],
+  [
+    "\"Deleted conversation\"",
+    "\"已删除的会话\""
+  ],
+  [
+    "\"Open side-by-side view\"",
+    "\"打开并排视图\""
+  ],
+  [
+    "return a===b?\"Turn \"+String(a):\"Turns \"+String(a)+\"\\u2013\"+String(b)",
+    "return a===b?`第 ${a} 轮`:`第 ${a}–${b} 轮`"
+  ],
+  [
+    "d||\"Turn \"+String(a.turnIndex+1)",
+    "d||`第 ${a.turnIndex+1} 轮`"
+  ],
+  [
+    "\"aria-label\":\"Go to turn \"+String(a)+\" of \"+String(c)",
+    "\"aria-label\":`跳转到第 ${a}/${c} 轮`"
+  ],
+  [
+    "\"aria-label\":\"Turn \"+String(a+1)+\" of \"+String(b)",
+    "\"aria-label\":`第 ${a+1}/${b} 轮`"
+  ],
+  [
+    "\"Scroll turns up\"",
+    "\"向上滚动轮次\""
+  ],
+  [
+    "\"Scroll turns down\"",
+    "\"向下滚动轮次\""
+  ],
+  [
+    "message:\"There was an error with your authentication. To log in, click \",action:{label:\"here\",onClick:b}",
+    "message:\"身份验证出错。要登录，请点击 \",action:{label:\"此处\",onClick:b}"
+  ],
+  [
+    "message:\"To use the agent, please login \",action:{label:\"here\",onClick:b}",
+    "message:\"要使用智能体，请点击登录 \",action:{label:\"此处\",onClick:b}"
+  ],
+  [
+    "\"This subagent was killed and can no longer be messaged.\"",
+    "\"此子智能体已终止，无法再向其发送消息。\""
+  ],
+  [
+    "\"This chat is archived.\"",
+    "\"此会话已归档。\""
+  ],
+  [
+    "\"Original conversation was deleted\"",
+    "\"原始会话已被删除\""
+  ],
+  [
+    "\"The conversation this was forked from is no longer available.\"",
+    "\"此分叉所基于的原始会话已不可用。\""
+  ],
+  [
+    "\"Close split view\"",
+    "\"关闭分屏视图\""
+  ],
+  [
+    "\"Find plugins - bundles of skills, agents, MCP servers, UI extensions and more, and install them in one click.\"",
+    "\"探索插件——汇聚技能、智能体、MCP 服务器、界面扩展等能力，一键安装即可使用。\""
+  ],
+  [
+    "\"Loading conversations...\"",
+    "\"正在加载会话...\""
+  ],
+  [
+    "\"Select Resource(s)\"",
+    "\"选择资源\""
+  ],
+  [
+    "\"Select Folder(s)\"",
+    "\"选择文件夹\""
+  ],
+  [
+    "className:\"flex-1\"},\"This Computer\")",
+    "className:\"flex-1\"},\"此计算机\")"
+  ],
+  [
+    "\"data-testid\":\"filter-option-plugins\"},\"Plugins\"",
+    "\"data-testid\":\"filter-option-plugins\"},\"插件\""
+  ],
+  [
+    "last_updated\":return\"Last Updated\"",
+    "last_updated\":return\"最近更新\""
+  ],
+  [
+    "\"Pinned Actions\"",
+    "\"已固定的操作\""
+  ],
+  [
+    "\"New Personal Agent\"",
+    "__agFrontendText(\"New Personal Agent\")"
+  ],
+  [
+    "\"New Team Agent\"",
+    "__agFrontendText(\"New Team Agent\")"
+  ],
+  [
+    "\"Search by name or identity\\u2026\"",
+    "__agFrontendText(\"Search by name or identity\\u2026\")"
+  ],
+  [
+    "\"Show all (\",A,\" hidden)\"",
+    "\"显示全部（已隐藏 \",A,\" 项）\""
+  ],
+  [
+    "\"Choose which agents to show in your sidebar.\"",
+    "\"选择要在侧边栏中显示的智能体。\""
+  ],
+  [
+    "\"Close new agents popover\"",
+    "\"关闭新建智能体弹窗\""
+  ],
+  [
+    "\"Added 1 team agent to sidebar\"",
+    "\"已将 1 个团队智能体添加到侧边栏\""
+  ],
+  [
+    "\"Hidden 1 team agent from sidebar\"",
+    "\"已从侧边栏隐藏 1 个团队智能体\""
+  ],
+  [
+    "{id:\"status-in-progress\",label:\"Running\"}",
+    "{id:\"status-in-progress\",label:\"运行中\"}"
+  ],
+  [
+    "c?{id:\"status-unread\",label:\"Unread\"}:{id:\"status-idle\",label:\"Idle\"}",
+    "c?{id:\"status-unread\",label:\"未读\"}:{id:\"status-idle\",label:\"空闲\"}"
+  ],
+  [
+    "label:\"Working\",dataTitle:\"Working\"",
+    "label:\"进行中\",dataTitle:\"Working\""
+  ],
+  [
+    "label:\"Resolved\",dataTitle:\"Resolved\"",
+    "label:\"已处理\",dataTitle:\"Resolved\""
+  ],
+  [
+    "\"Its workspaces appear when it reconnects.\"",
+    "\"重新连接后将显示其工作区。\""
+  ],
+  [
+    "\"Its projects appear when it reconnects.\"",
+    "\"重新连接后将显示其项目。\""
+  ],
+  [
+    "\"Its conversations appear when it reconnects.\"",
+    "\"重新连接后将显示其会话。\""
+  ],
+  [
+    "\"No pinned conversations\"",
+    "\"暂无置顶会话\""
+  ],
+  [
+    "\"Moved conversation up\"",
+    "\"已上移会话\""
+  ],
+  [
+    "\"Moved conversation down\"",
+    "\"已下移会话\""
+  ],
+  [
+    "C?\"Managed by the \"+C+\" automation\":\"Managed by an automation\":C?\"Managed by the \"+C+\" plugin\":\"Managed by a plugin\"",
+    "C?`由 ${C} 自动化任务管理`:\"由自动化任务管理\":C?`由 ${C} 插件管理`:\"由插件管理\""
+  ],
+  [
+    "\"Workspace deleted\"",
+    "\"工作区已删除\""
+  ],
+  [
+    "\"Project deleted\"",
+    "\"项目已删除\""
+  ],
+  [
+    "\"Failed to delete workspace\"",
+    "\"删除工作区失败\""
+  ],
+  [
+    "\"Failed to delete project\"",
+    "\"删除项目失败\""
+  ],
+  [
+    "\"New personal agent\"",
+    "\"新建个人智能体\""
+  ],
+  [
+    "\"Personal Agents Options\"",
+    "\"个人智能体选项\""
+  ],
+  [
+    "\"New team agent\"",
+    "\"新建团队智能体\""
+  ],
+  [
+    "\"Team Agents Options\"",
+    "\"团队智能体选项\""
+  ],
+  [
+    "\"Open Workspaces\"",
+    "\"打开工作区\""
+  ],
+  [
+    "\"Could not load plugin panels.\"",
+    "\"无法加载插件面板。\""
+  ],
+  [
+    "\"Plugin panel is unavailable.\"",
+    "\"插件面板不可用。\""
+  ],
+  [
+    "\"Plugin panel is stopped.\"",
+    "\"插件面板已停止。\""
+  ],
+  [
+    "\"UI view does not exist.\"",
+    "\"UI 视图不存在。\""
+  ],
+  [
+    "\"No workspaces open.\"",
+    "\"未打开任何工作区。\""
+  ],
+  [
+    "tooltip:\"Open with\",dataTestId:\"open-with-submenu\"",
+    "tooltip:\"打开方式\",dataTestId:\"open-with-submenu\""
+  ],
+  [
+    "tooltip:\"Kill Terminal\",testId:`aux-terminal-kill-${A}`",
+    "tooltip:\"终止终端\",testId:`aux-terminal-kill-${A}`"
+  ],
+  [
+    "\"Side Question Conversation Log\"",
+    "__agFrontendText(\"Side Question Conversation Log\")"
+  ],
+  [
+    "\"Workspace File Explorer\"",
+    "\"工作区文件浏览器\""
+  ],
+  [
+    "switch(x){case \"fileView\":return\"File Viewer\";case \"virtualFileView\":return\"Virtual File Viewer\";case \"artifactView\":return\"Artifact Viewer\";case \"reviewChanges\":return\"Review Changes\";case \"browserSubagentView\":return\"Browser Subagent Viewer\";case \"backgroundTaskView\":return\"Background Task Output\";\ncase \"customView\":return\"Custom View\";case \"sidecarView\":return\"Sidecar View\";case \"mcpAppView\":return\"MCP App\";default:return\"Side Panel\"",
+    "switch(x){case \"fileView\":return\"文件查看器\";case \"virtualFileView\":return\"虚拟文件查看器\";case \"artifactView\":return\"交付件查看器\";case \"reviewChanges\":return\"审查更改\";case \"browserSubagentView\":return\"浏览器子智能体查看器\";case \"backgroundTaskView\":return\"后台任务输出\";\ncase \"customView\":return\"自定义视图\";case \"sidecarView\":return\"辅助面板视图\";case \"mcpAppView\":return\"MCP App\";default:return\"侧面板\""
+  ],
+  [
+    "m.accessibilityLabel+\" header\"",
+    "`${m.accessibilityLabel} 标题`"
+  ],
+  [
+    "\"Couldn\\u2019t send. Try again.\"",
+    "\"无法发送。请重试。\""
+  ],
+  [
+    "\"Drop to attach\"",
+    "\"拖放以附加\""
+  ],
+  [
+    "\"aria-label\":\"Send\"",
+    "\"aria-label\":\"发送\""
+  ],
+  [
+    "\"Subagent needs approval\"",
+    "__agFrontendText(\"Subagent needs approval\")"
+  ],
+  [
+    "\"Question waiting\"",
+    "__agFrontendText(\"Question waiting\")"
+  ],
+  [
+    "`${t} task${t===1?\"\":\"s\"} running`",
+    "`${t} 个任务正在运行`"
+  ],
+  [
+    "r=\"Version \"+(p??\"\")",
+    "r=\"版本 \"+(p??\"\")"
+  ],
+  [
+    "{value:\"custom\",label:\"Custom\\u2026\"}",
+    "{value:\"custom\",label:\"自定义…\"}"
+  ],
+  [
+    "testId:\"schedule-repeat\",ariaLabel:\"How often\"",
+    "testId:\"schedule-repeat\",ariaLabel:\"运行频率\""
+  ],
+  [
+    "\"Same conversation each run\"",
+    "\"每次运行沿用同一会话\""
+  ],
+  [
+    "\"New conversation each run\"",
+    "\"每次运行新建会话\""
+  ],
+  [
+    "(\"span\",{className:\"h-1.5 w-1.5 rounded-full bg-warning\",\"aria-hidden\":\"true\"}),\"Required\"):null}",
+    "(\"span\",{className:\"h-1.5 w-1.5 rounded-full bg-warning\",\"aria-hidden\":\"true\"}),\"必填\"):null}"
+  ],
+  [
+    "k=b.find(l=>l.value===a)?.label??a;return c?",
+    "k=b.find(l=>l.value===a)?.label;k=k==null?a:__agFrontendText.modelLabel(k);return c?"
+  ],
+  [
+    "label:\"Command\",value:\"This computer\"",
+    "label:\"命令\",value:\"此计算机\""
+  ],
+  [
+    "\"on this computer\"",
+    "\"在此计算机上\""
+  ],
+  [
+    "\"Change conversation\"",
+    "\"更改会话\""
+  ],
+  [
+    "\"in the same conversation\"",
+    "\"在同一会话中\""
+  ],
+  [
+    "\"Each run continues this automation\\u2019s latest unarchived conversation, or starts one if there is none.\"",
+    "\"每次运行都会延续此自动化任务最新的未归档会话；若不存在则会新建一个。\""
+  ],
+  [
+    "\"Execution Identity\"",
+    "\"执行身份\""
+  ],
+  [
+    "\"Connect an account so the agent can run automations while you're offline.\"",
+    "\"连接账号，以便智能体在你离线时也能运行自动化任务。\""
+  ],
+  [
+    "\"Your changes were not saved. Please try again.\"",
+    "\"您的更改未保存。请重试。\""
+  ],
+  [
+    "tooltip:\"Edit in chat\"",
+    "tooltip:\"在聊天中编辑\""
+  ],
+  [
+    "\"Enter a prompt for the agent to run...\"",
+    "\"输入供智能体运行的提示词...\""
+  ],
+  [
+    "className:\"m-0 flex items-center gap-2 font-normal text-muted-foreground\"},\"Trigger\"",
+    "className:\"m-0 flex items-center gap-2 font-normal text-muted-foreground\"},\"触发器\""
+  ],
+  [
+    "\"New automation\"",
+    "(__agFrontendText(\"New automation\"))"
+  ],
+  [
+    "\"Create automation\"",
+    "(__agFrontendText(\"Create automation\"))"
+  ],
+  [
+    "title:\"Failed to refresh credentials\",\ntag:\"cloud-trigger-renew-all-error\"",
+    "title:\"刷新凭据失败\",\ntag:\"cloud-trigger-renew-all-error\""
+  ],
+  [
+    "\"Run a prompt on a schedule, like a morning summary of yesterday's changes. Runs show up here.\"",
+    "\"按计划运行提示，例如每天早上总结昨日的改动。运行记录会显示在这里。\""
+  ],
+  [
+    "\"Creates a local automation that runs on this computer\"",
+    "\"创建在此计算机上运行的本地自动化\""
+  ],
+  [
+    "\"Create with Prompt\"",
+    "\"使用提示词创建\""
+  ],
+  [
+    "\"Set up remote automation in chat\"",
+    "\"在聊天中设置远程自动化\""
+  ],
+  [
+    "\"Set up or change a remote automation in chat\"",
+    "\"在聊天中设置或修改远程自动化\""
+  ],
+  [
+    "\"Describe what should run and when \\u2014 the agent will ask any follow-up questions and configure the schedule for you.\"",
+    "\"描述需要运行的内容及时间——智能体将询问后续问题并为您配置计划任务。\""
+  ],
+  [
+    "\"Set up in chat\"",
+    "\"在聊天中设置\""
+  ],
+  [
+    "\"Loading skills\\u2026\"",
+    "\"正在加载技能…\""
+  ],
+  [
+    "\"No skills available\"",
+    "\"暂无可用技能\""
+  ],
+  [
+    "`Stopped ${a} ${a===1?\"agent\":\"agents\"} \\u00b7 Always-allowed apps unchanged`",
+    "`已停止 ${a} 个智能体 \\u00b7 始终允许的应用不受影响`"
+  ],
+  [
+    "\"aria-label\":\"Stop\"",
+    "\"aria-label\":\"停止\""
+  ],
+  [
+    "`Live browser view unavailable: ${a}`",
+    "`实时浏览器视图不可用：${a}`"
+  ],
+  [
+    "\"The browser view is not available for this conversation\"",
+    "\"此会话的浏览器视图不可用\""
+  ],
+  [
+    "\"The environment is not running\"",
+    "\"环境未运行\""
+  ],
+  [
+    "\"The browser has not started yet\"",
+    "\"浏览器尚未启动\""
+  ],
+  [
+    "\"The page shows here once the agent opens one.\"",
+    "\"智能体打开页面后将在此处显示。\""
+  ],
+  [
+    "\"Someone else is controlling this tab.\"",
+    "\"其他人正在控制此标签页。\""
+  ],
+  [
+    "\"Control went back to the agent: no input for two minutes.\"",
+    "\"控制权已交还给智能体：两分钟内无操作。\""
+  ],
+  [
+    "\"Control went back to the agent: the time limit was reached.\"",
+    "\"控制权已交还给智能体：已达到时间上限。\""
+  ],
+  [
+    "\"The tab was closed.\"",
+    "\"标签页已关闭。\""
+  ],
+  [
+    "\"The browser was restarted. Pages that were open, text typed into them and sign-ins from before are gone.\"",
+    "\"浏览器已重启。此前打开的页面、输入的文本和登录状态均已清除。\""
+  ],
+  [
+    "\"Browser agents\"",
+    "\"浏览器智能体\""
+  ],
+  [
+    "\"The browser session restarted; earlier tabs were closed.\"",
+    "\"浏览器会话已重启；先前的标签页已关闭。\""
+  ],
+  [
+    "\"Controlled elsewhere\"",
+    "\"已在别处控制\""
+  ],
+  [
+    "\"Browsing\\u2026\"",
+    "\"正在浏览…\""
+  ],
+  [
+    "\"Starting browser\\u2026\"",
+    "\"正在启动浏览器…\""
+  ],
+  [
+    "\"Agent paused \\u2014 interact directly with the browser tab, then click Resume when done.\"",
+    "\"智能体已暂停 — 可直接操作浏览器标签页，完成后点击“继续”。\""
+  ],
+  [
+    "\"The MCP App view did not load in time\"",
+    "\"MCP 应用视图加载超时\""
+  ],
+  [
+    "\"The MCP App view failed to load\"",
+    "\"MCP 应用视图加载失败\""
+  ],
+  [
+    "\"The MCP App view crashed\"",
+    "\"MCP 应用视图已崩溃\""
+  ],
+  [
+    "\"Live browser request aborted\"",
+    "\"实时浏览器请求已中止\""
+  ],
+  [
+    "\"Live browser request timed out\"",
+    "\"实时浏览器请求超时\""
+  ],
+  [
+    "\"Live browser WebSocket connection error\"",
+    "\"实时浏览器 WebSocket 连接出错\""
+  ],
+  [
+    "\"Live browser WebSocket closed before opening\"",
+    "\"实时浏览器 WebSocket 在打开前已关闭\""
+  ],
+  [
+    "\"Live browser WebSocket connection timed out\"",
+    "\"实时浏览器 WebSocket 连接超时\""
+  ],
+  [
+    "\"Download this site as an app to get notified when the agent needs your attention or completes a task.\"",
+    "\"将此站点下载为应用程序，以便在智能体需要您的关注或完成任务时收到通知。\""
+  ],
+  [
+    "\"Get notified when the agent needs your attention or completes a task.\"",
+    "\"当智能体需要您的注意或完成任务时获得通知。\""
+  ],
+  [
+    "\"Remote branches\"",
+    "\"远程分支\""
+  ],
+  [
+    "\"Grant create, update, or delete access to specific branches.\"",
+    "\"为特定分支授予创建、更新或删除权限。\""
+  ],
+  [
+    "\"Grant the selected actions on the listed branch names \\u2014 a comma-separated list like main, dev, prod (glob patterns like fix-* allowed), or * for all.\"",
+    "\"对所列分支名称授予选定操作权限 — 使用逗号分隔，例如 main, dev, prod（支持 fix-* 等通配符），或使用 * 表示全部分支。\""
+  ],
+  [
+    "a+\" color picker\"",
+    "`选择${a}`"
+  ],
+  [
+    "a=>{switch(a){case 2:return\"Strong\";default:return\"Default\"}}",
+    "a=>{switch(a){case 2:return\"增强\";default:return\"默认\"}}"
+  ],
+  [
+    "\"Update required\"",
+    "\"需要更新\""
+  ],
+  [
+    "heading:\"Remote Control Instances\"",
+    "heading:\"远程控制实例\""
+  ],
+  [
+    "ariaLabel:`Comment on page ${h.pageNumber}`",
+    "ariaLabel:`在第 ${h.pageNumber} 页评论`"
+  ],
+  [
+    "\"Select text in the PDF and click + Add to start commenting.\"",
+    "\"在 PDF 中选择文本并点击“+ 添加”开始评论。\""
+  ],
+  [
+    "\"Comments unavailable at this screen size\"",
+    "\"当前屏幕尺寸下无法使用评论\""
+  ],
+  [
+    "\"Failed to start plugin panel.\"",
+    "\"启动插件面板失败。\""
+  ],
+  [
+    "{id:b,label:\"Connect GitHub\",title:\"\"",
+    "{id:b,label:\"连接 GitHub\",title:\"\""
+  ],
+  [
+    "\"Browser tools are not available in the Gemini app.\"",
+    "\"Gemini 应用中不支持浏览器工具。\""
+  ],
+  [
+    "\"Browser tools are disabled in the Gemini app.\"",
+    "\"Gemini 应用中已禁用浏览器工具。\""
+  ],
+  [
+    "\"Creates a git worktree of this repository, with a working copy of its own.\"",
+    "(__agFrontendText(\"Creates a git worktree of this repository, with a working copy of its own.\"))"
+  ],
+  [
+    "\"Creating git worktree for the forked conversation...\"",
+    "(__agFrontendText(\"Creating git worktree for the forked conversation...\"))"
+  ],
+  [
+    "\"Falcon MCP server URL\"",
+    "\"Falcon MCP 服务器 URL\""
+  ],
+  [
+    "\"Your CrowdStrike Falcon MCP server URL\"",
+    "\"你的 CrowdStrike Falcon MCP 服务器 URL\""
+  ],
+  [
+    "\"No remote configured\"",
+    "\"未配置远程仓库\""
+  ],
+  [
+    "\"No commits to push\"",
+    "\"没有可推送的提交\""
+  ],
+  [
+    "\"Resolve conflicts first\"",
+    "\"请先解决冲突\""
+  ],
+  [
+    "`Push ${c} commit${c===1?\"\":\"s\"} to ${b}`",
+    "`推送 ${c} 个提交到 ${b}`"
+  ],
+  [
+    "\"Publish \"+a.currentRef+\" to origin\"",
+    "`将 ${a.currentRef} 发布到 origin`"
+  ]
+]

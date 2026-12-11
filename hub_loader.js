@@ -43,6 +43,10 @@ function compileHubSource(bytes, rules, expectedSourceSha256, expectedCounts) {
         return rule.target;
     });
     for (const rule of replacements.values()) if (rule.consumed !== rule.expected) throw Error('rules count');
+    if (/\b__agFrontendText\b/.test(candidate)) {
+        const { buildFrontendTextPrelude } = require('./dom_fallback');
+        return Buffer.from(buildFrontendTextPrelude() + candidate, 'utf8');
+    }
     return Buffer.from(candidate);
 }
 

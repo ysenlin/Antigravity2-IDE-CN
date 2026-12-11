@@ -97,7 +97,7 @@
   ],
   [
     "t transition-colors\"},u?\"See less\":\"See all (\"+String(b)+\"",
-    "t transition-colors\"},u?\"收起\":\"See all (\"+String(b)+\""
+    "t transition-colors\"},u?\"收起\":\"显示全部 (\"+String(b)+\""
   ],
   [
     "createElement(f5,{label:\"Terminals\",testId:\"aux-pane-termin",
