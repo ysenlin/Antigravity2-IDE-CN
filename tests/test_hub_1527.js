@@ -351,3 +351,46 @@ test('official agy 1.5.27 localizes dynamic thinking timers, browser thinking st
         assert.ok(!candidate.includes(leaked), `untranslated dynamic regression leaked: ${leaked}`);
     }
 });
+
+test('official agy 1.5.27 defines __agFrontendText.quota/quotaLabel/announcement without window side effects', () => {
+    if (!samplePath) return;
+    const candidate = compileSample();
+    const prelude = candidate.slice(0, candidate.indexOf('(function(){'));
+    assert.ok(prelude.includes('const __agFrontendText'), 'compiled candidate must include __agFrontendText prelude');
+
+    const origNotification = function OrigNotification() {};
+    const fakeWindow = { Notification: origNotification };
+    const ctx = vm.createContext({ window: fakeWindow });
+    vm.runInContext(
+        `${prelude}
+        globalThis.__quota = __agFrontendText.quota("Your plan's baseline quota will refresh in 2 hours.");
+        globalThis.__quotaUnknown = __agFrontendText.quota("custom server message");
+        globalThis.__quotaLabel = __agFrontendText.quotaLabel("Weekly Limit Remaining");
+        globalThis.__quotaLabelDynamic = __agFrontendText.quotaLabel("Gemini Models Five Hour Limit Remaining");
+        globalThis.__announcement = __agFrontendText.announcement("unknown notice");
+        `,
+        ctx
+    );
+    assert.equal(fakeWindow.Notification, origNotification, 'prelude must not monkey-patch window.Notification');
+    assert.equal(fakeWindow.__setLocalizationAuditEnabled, undefined, 'prelude must not expose audit hook on window');
+    assert.equal(ctx.__quotaUnknown, 'custom server message');
+    assert.match(ctx.__quotaLabelDynamic, /5 小时限额剩余/);
+    assert.equal(ctx.__announcement, 'unknown notice');
+
+    // Verify compiled axa & Lwc invoke __agFrontendText.quota / quotaLabel safely in VM
+    const axa = fragment(candidate, 'function axa(', 'function bxa(');
+    const lwc = fragment(candidate, 'function Lwc(', 'function Mwc(');
+    const uiCtx = vm.createContext({
+        F: { createElement },
+        eU: 'div', lwc: 'ring',
+        Nf: () => undefined,
+    });
+    vm.runInContext(
+        `${prelude}\n${axa}\n${lwc};
+        globalThis.__axaRes = axa({ remaining: { case: 'remainingFraction', value: 0.5 }, description: "Your plan's baseline quota will refresh in 2 hours." });
+        globalThis.__lwcRes = Lwc({ label: 'Weekly Limit Remaining', remainingFraction: 0.8, refreshText: 'ok', disabled: false });`,
+        uiCtx
+    );
+    assert.match(uiCtx.__axaRes.refreshText, /2 小时\s*后刷新/);
+    assert.ok(uiCtx.__lwcRes, 'Lwc must render without throwing');
+});

@@ -29,7 +29,7 @@
   ],
   [
     "||(l&&J===\"Running\"?\"Ran\":J);l=f?.interact",
-    "||(l&&J===\"Running\"?\"已运行\":J);l=f?.interact"
+    "||(l&&J===\"Running\"?\"已运行\":J);if(!A&&!q&&!I){const __agTbl={\"run_command\":{\"RUNNING\":{\"Running\":\"正在运行\"},\"DONE\":{\"Ran\":\"已运行\"}},\"read_file\":{\"RUNNING\":{\"Reading\":\"正在读取\",\"Analyzing\":\"正在分析\"},\"DONE\":{\"Read\":\"已读取\",\"Analyzed\":\"已分析\"}},\"edit_file\":{\"RUNNING\":{\"Editing\":\"正在编辑\"},\"DONE\":{\"Edited\":\"已编辑\"}},\"write_file\":{\"RUNNING\":{\"Writing\":\"正在写入\"},\"DONE\":{\"Wrote\":\"已写入\"}}};const __agSt=c===L.CortexStepStatus.DONE?\"DONE\":c===L.CortexStepStatus.RUNNING?\"RUNNING\":\"\";const __agMap=__agTbl[p]?.[__agSt];if(__agMap?.[D])D=__agMap[D];if(__agMap?.[K])K=__agMap[K];}l=f?.interact"
   ],
   [
     "WB=a=>{a=Math.max(1,Math.floor(a/1E3));if(a<60)return`${a}s`;var b=Math.floor(a/60);if(b<60)return`${b}m`;a=Math.floor(b/60);var c=Math.floor(a/24);b%=60;return c>0?`${c}d ${a%24}h ${b}m`:b>0?`${a}h ${b}m`:`${a}h`}",
