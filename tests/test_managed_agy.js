@@ -43,7 +43,7 @@ function zip(source, options = {}) {
 
 // Unit admission fixtures are deliberately not authentic signed executables.
 // Only the OS/network adapters are replaced; the production admission state is private.
-function admissionFixture(t, sourceJS = Buffer.from('globalThis.originalFixture = "keep original";'), frontendProfiles, managedProfiles) {
+function admissionFixture(t, sourceJS = Buffer.from('globalThis.originalFixture = "keep original";'), frontendProfiles, managedProfiles, pinnedTargets) {
     const options = windowsFixture(t), sourcePath = path.join(options.directory, 'synthetic-product.exe');
     const bytes = zip(sourceJS, { crc: true }); fs.writeFileSync(sourcePath, bytes);
     const state = { sourcePath, bytes, signatureCalls: 0, requests: [], signature: { status: 'Valid', kind: 'Authenticode', signer: 'A'.repeat(40), publisher: 'Google LLC', subject: 'CN=Google LLC, O=Google LLC, C=US' } };
@@ -60,7 +60,8 @@ function admissionFixture(t, sourceJS = Buffer.from('globalThis.originalFixture 
     isolated.paths = module.paths;
     const normalRequire = Module.createRequire(filename);
     isolated.require = name => name === './managed_agy_profiles' ? { ...normalRequire(name),
-        ...(frontendProfiles ? { FRONTEND_PROFILES: frontendProfiles } : {}), ...(managedProfiles ? { MANAGED_PROFILES: managedProfiles } : {}) }
+        ...(frontendProfiles ? { FRONTEND_PROFILES: frontendProfiles } : {}), ...(managedProfiles ? { MANAGED_PROFILES: managedProfiles } : {}),
+        ...(pinnedTargets ? { PINNED_TARGET_AGY: pinnedTargets } : {}) }
         : name === 'node:child_process' ? fakeCP : name === './managed_windows' ? { createWindowsSecurity(requireFn) {
         const actual = require('../managed_windows').createWindowsSecurity(requireFn);
         return { ...actual, signature(target) { state.signatureCalls++; return state.signatureFor ? state.signatureFor(target) : { ...state.signature }; } };
@@ -84,7 +85,7 @@ function macArchive(raw, mutate) {
     return zlib.gzipSync(Buffer.concat([header, raw, Buffer.alloc((512 - raw.length % 512) % 512), Buffer.alloc(1024)]));
 }
 
-function macAdmissionFixture(t, sourceJS = Buffer.from('globalThis.macOriginal = "keep original";'), frontends) {
+function macAdmissionFixture(t, sourceJS = Buffer.from('globalThis.macOriginal = "keep original";'), frontends, pinnedTargets) {
     const options = fixture(t), sourcePath = path.join(options.directory, 'synthetic-product');
     const state = { bytes: zip(sourceJS, { crc: true }), signatureCalls: 0, requests: [], signatureStatus: 0 };
     state.archive = macArchive(state.bytes); fs.writeFileSync(sourcePath, state.bytes, { mode: 0o700 });
@@ -106,8 +107,8 @@ function macAdmissionFixture(t, sourceJS = Buffer.from('globalThis.macOriginal =
     } };
     const Module = require('node:module'), filename = path.resolve(__dirname, '../managed_agy.js'), isolated = new Module(filename, module);
     isolated.paths = module.paths; const normalRequire = Module.createRequire(filename);
-    isolated.require = name => name === 'node:child_process' ? fakeCP : name === './managed_agy_profiles' && frontends
-        ? { ...normalRequire(name), FRONTEND_PROFILES: frontends } : normalRequire(name);
+    isolated.require = name => name === 'node:child_process' ? fakeCP : name === './managed_agy_profiles' && (frontends || pinnedTargets)
+        ? { ...normalRequire(name), ...(frontends ? { FRONTEND_PROFILES: frontends } : {}), ...(pinnedTargets ? { PINNED_TARGET_AGY: pinnedTargets } : {}) } : normalRequire(name);
     isolated._compile(fs.readFileSync(filename, 'utf8'), filename);
     return { options: { ...options, sourcePath }, sourceJS, state, manager: isolated.exports };
 }
@@ -926,7 +927,7 @@ function bundledElectronCLIProbe() {
             assert.equal(selected.manifest.frontendMode, 'translated');
             const shared = path.join(options.homeDir, '.gemini', 'bin', 'agy'), sharedBytes = Buffer.from('unselected shared-slot update');
             fs.mkdirSync(path.dirname(shared), { recursive: true }); fs.writeFileSync(shared, sharedBytes);
-            const second = cli.runInstallation('install', { ...options, managedSource: undefined, transportSourcePath: undefined });
+            const second = cli.runInstallation('install', { ...options, managedSource: undefined, transportSourcePath: undefined, usePinnedTarget: false });
             assert.equal(second.ok, true, second.reason); assert.equal(second.changed, false);
             assert.deepEqual(fs.readFileSync(pointerPath), activeBefore, 'default install must not follow a different shared agy');
             assert.deepEqual(fs.readFileSync(shared), sharedBytes, 'default install leaves the shared agy untouched');
@@ -1128,7 +1129,7 @@ function officialArchiveCLIProbe() {
         assert.equal(selected.manifest.originalSha512, manager.sha(source, 'sha512'));
         assert.equal(selected.manifest.cacheSha256, frontend.cacheSha256);
         assert.equal(selected.manifest.migration.source, 'official-product-manifest');
-        const second = cli.runInstallation('install', { ...options, transportSourcePath: undefined });
+        const second = cli.runInstallation('install', { ...options, transportSourcePath: undefined, usePinnedTarget: false });
         assert.equal(second.ok, true, second.reason); assert.equal(second.changed, false);
         const unknown = path.join(directory, 'unknown.tar.gz'); fs.writeFileSync(unknown, 'unrecognized transport');
         const rejected = cli.runInstallation('update-managed', { ...options, transportSourcePath: unknown });
@@ -1302,6 +1303,272 @@ test('macOS CLI restores admitted tuples only from matching embedded code and cu
     } finally { fs.readFileSync = originalRead; }
     fs.writeFileSync(main, source); manifest.commit = 'foreign'; fs.writeFileSync(manifestPath, JSON.stringify(manifest));
     assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /binding/);
+    fs.writeFileSync(main, '// unpatched main without config\n'); fs.writeFileSync(extension, source);
+    assert.throws(() => cli.readInstalledManagedConfig(options, { ...inspection, patched: false }), /ambiguous/, 'extension-only embedded config must not be treated as unpatched');
+});
+
+test('unpatched IDE treats only orphaned profile-unsupported active pointer as inactive while keeping security gates', posixOnly, t => {
+    const cli = require('../patch_cli'), core = require('../patch_core');
+    const f = macAdmissionFixture(t);
+    const appDir = path.join(f.options.directory, 'Antigravity IDE.app');
+    const installDir = path.join(appDir, 'Contents', 'Resources', 'app');
+    for (const relative of Object.values(core.BUNDLE_PATHS)) {
+        const target = path.join(installDir, relative);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, 'const clean = true;\n', { mode: 0o600 });
+    }
+    fs.writeFileSync(path.join(installDir, 'out/nls.messages.json'), '[]\n', { mode: 0o600 });
+    fs.writeFileSync(path.join(installDir, 'product.json'), JSON.stringify({ ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT }), { mode: 0o600 });
+    const managedOptions = {
+        installDir,
+        homeDir: f.options.directory,
+        backupRoot: path.join(f.options.directory, 'backups'),
+        platform: 'darwin',
+        arch: 'arm64',
+        isProcessRunning: () => false,
+    };
+    const binding = { ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT, platform: 'darwin', arch: 'arm64' };
+    const admitOpts = { ...f.options, installDir, root: m.managedRoot({ ...managedOptions, binding }), binding };
+    const imported = f.manager.findOfficialSource(admitOpts);
+    const selected = f.manager.prepareGeneration({ ...admitOpts, ...imported, rules: [], title: false });
+    const activePath = path.join(admitOpts.root, 'active.json');
+    fs.writeFileSync(activePath, JSON.stringify({ schemaVersion: 1, generationID: selected.generationID }, null, 2) + '\n', { mode: 0o600 });
+
+    const inspection = core.inspectInstallation({ installDir });
+    assert.equal(inspection.ok, true);
+    assert.equal(inspection.patched, false);
+    assert.equal(inspection.partiallyPatched, false);
+
+    // Positive: unpatched IDE with orphaned dynamic active pointer does not deadlock check or revert.
+    const checked = cli.runManagedInstallation('check', managedOptions, inspection);
+    assert.equal(checked.ok, true, checked.reason);
+    assert.equal(checked.patched, false);
+    assert.equal(checked.managed.active, null);
+    assert.equal(checked.managed.orphanedActive, true);
+
+    const reverted = cli.runManagedInstallation('revert', managedOptions, inspection);
+    assert.equal(reverted.ok, true, reverted.reason);
+    assert.equal(reverted.changed, false);
+
+    // Negative 1: rollback-managed must still refuse an unadmitted/orphaned generation.
+    const rollback = cli.runManagedInstallation('rollback-managed', { ...managedOptions, generationID: selected.generationID }, inspection);
+    assert.equal(rollback.ok, false);
+    assert.equal(rollback.code, 'profile-unsupported');
+
+    // Negative 2: patched, partially patched, or trustedConfig-present IDE must never ignore profile-unsupported.
+    const common = { ...managedOptions, backupRoot: managedOptions.backupRoot, binding };
+    const config = m.runtimeConfig(common);
+    assert.throws(() => cli.inspectManagedState(common, config, { ...inspection, patched: true }), error => error.code === 'profile-unsupported');
+    assert.throws(() => cli.inspectManagedState(common, config, { ...inspection, partiallyPatched: true }), error => error.code === 'profile-unsupported');
+    assert.throws(() => cli.inspectManagedState({ ...common, trustedConfig: config }, config, inspection), error => error.code === 'profile-unsupported');
+
+    // Negative 3: every unfinished transaction marker must still require explicit recovery.
+    for (const marker of ['transaction.fence.json', 'transaction.journal.json', 'transaction.lock']) {
+        const markerPath = path.join(admitOpts.root, marker);
+        fs.writeFileSync(markerPath, JSON.stringify({ schemaVersion: 1, id: 'a'.repeat(32), pid: process.pid }) + '\n', { mode: 0o600 });
+        const blocked = cli.runManagedInstallation('check', managedOptions, inspection);
+        assert.equal(blocked.ok, false, `${marker} must block check`);
+        assert.equal(blocked.code, 'recovery-required');
+        fs.unlinkSync(markerPath);
+    }
+
+    // Positive 2: orphaned active.json survives transaction rollback (active.before) and is atomically replaced on commit.
+    const orphanedBytes = fs.readFileSync(activePath);
+    const nextFixture = macAdmissionFixture(t, Buffer.from('globalThis.frontendMessage = "Reinstalled 1530";'));
+    const nextAdmitOpts = { ...nextFixture.options, installDir, root: admitOpts.root, binding, isProcessRunning: () => false };
+    const nextImported = nextFixture.manager.findOfficialSource(nextAdmitOpts);
+    const nextSelected = nextFixture.manager.prepareGeneration({ ...nextAdmitOpts, ...nextImported, rules: [], title: false });
+    const nextTxOpts = { ...nextAdmitOpts, admittedProfiles: [nextSelected.profile] };
+    nextFixture.manager.beginTransaction({ ...nextTxOpts, files: [], generationID: nextSelected.generationID });
+    const recovered = nextFixture.manager.recoverTransaction(nextTxOpts);
+    assert.equal(recovered.ok, true);
+    assert.equal(recovered.state, 'restored');
+    assert.deepEqual(fs.readFileSync(activePath), orphanedBytes);
+    const commitTx = nextFixture.manager.beginTransaction({ ...nextTxOpts, files: [], generationID: nextSelected.generationID });
+    nextFixture.manager.activateTransaction(commitTx);
+    nextFixture.manager.finishTransaction(commitTx);
+    assert.equal(JSON.parse(fs.readFileSync(activePath, 'utf8')).generationID, nextSelected.generationID);
+
+    // Negative 4: malformed active.json must still be rejected.
+    fs.writeFileSync(activePath, JSON.stringify({ schemaVersion: 99, generationID: selected.generationID }) + '\n', { mode: 0o600 });
+    const blockedByInvalid = cli.runManagedInstallation('check', managedOptions, inspection);
+    assert.equal(blockedByInvalid.ok, false);
+    assert.equal(blockedByInvalid.code, 'active-invalid');
+});
+
+test('recovery skips untouched targets already at before state so read-only first-write failures still close cleanly', posixOnly, t => {
+    const options = fixture(t), protectedDir = path.join(options.installDir, 'locked');
+    const target = path.join(protectedDir, 'unchanged.bin');
+    fs.mkdirSync(protectedDir, { recursive: true });
+    fs.writeFileSync(target, 'original-bytes', { mode: 0o644 });
+    m.beginTransaction({ ...options, files: [{ target, after: Buffer.from('updated-bytes'), mode: 0o644 }] });
+    fs.chmodSync(protectedDir, 0o555);
+    try {
+        const recovered = m.recoverTransaction(options);
+        assert.equal(recovered.ok, true);
+        assert.equal(recovered.state, 'restored');
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), false);
+        assert.equal(fs.existsSync(path.join(options.root, 'transaction.lock')), false);
+        assert.equal(fs.readFileSync(target, 'utf8'), 'original-bytes');
+    } finally {
+        fs.chmodSync(protectedDir, 0o755);
+    }
+});
+
+test('source-pinned target catalog locks 2.10.0 to official 1.5.30 versioned URLs and digests on both platforms', () => {
+    const core = require('../patch_core');
+    for (const [platform, arch, suffix] of [
+        ['darwin', 'arm64', '/darwin-arm/cli_mac_arm64.tar.gz'],
+        ['win32', 'x64', '/windows-x64/cli_windows_x64.exe'],
+    ]) {
+        const pin = m.pinnedTargetFor({ ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT, platform, arch });
+        assert.ok(pin, `missing pinned target for ${platform}-${arch}`);
+        assert.equal(pin.version, '1.5.30');
+        assert.ok(pin.url.startsWith('https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-'));
+        assert.ok(pin.url.endsWith(suffix));
+        assert.match(pin.sha256, /^[a-f0-9]{64}$/);
+        assert.match(pin.sha512, /^[a-f0-9]{128}$/);
+        assert.match(pin.rawSha256, /^[a-f0-9]{64}$/);
+        assert.match(pin.rawSha512, /^[a-f0-9]{128}$/);
+        assert.equal(pin.sourceSha256, m.FRONTEND_PROFILES.find(p => p.rulesModule === 'agy_hub_web_1530').sourceSha256);
+    }
+    assert.equal(m.pinnedTargetFor({ ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', platform: 'darwin', arch: 'arm64' }), null);
+});
+
+test('admitPinnedTarget bypasses stale shared slot via verified pinned download, reuses verified local copy offline, and fails closed on tampering', posixOnly, t => {
+    const sourceJS = Buffer.from('globalThis.pinnedMessage = "Pinned official 1530 display value";');
+    const rules = [['"Pinned official 1530 display value"', '"固定版本 1530 显示文本"']];
+    const cache = Buffer.from('globalThis.pinnedMessage = "固定版本 1530 显示文本";');
+    const frontends = [frontendRevision(sourceJS, rules, cache)];
+    const pins = [];
+    const f = macAdmissionFixture(t, sourceJS, frontends, pins);
+    const pin = {
+        ideVersion: f.options.binding.ideVersion, commit: f.options.binding.commit,
+        platform: 'darwin', arch: 'arm64', version: '99.0.0',
+        url: f.state.manifest.url,
+        sha256: m.sha(f.state.archive), sha512: m.sha(f.state.archive, 'sha512'),
+        rawSha256: m.sha(f.state.bytes), rawSha512: m.sha(f.state.bytes, 'sha512'),
+        maxArchiveBytes: f.state.archive.length, maxRawBytes: f.state.bytes.length,
+        sourceSha256: m.sha(sourceJS),
+    };
+    pins.push(pin);
+
+    // Put a stale unrelated binary in the shared slot (~/.gemini/bin/agy)
+    const staleShared = path.join(f.options.directory, 'stale-shared-agy');
+    fs.writeFileSync(staleShared, 'stale-old-1.5.0-binary', { mode: 0o700 });
+    const opts = { ...f.options, sharedPath: staleShared };
+
+    // 1. Stale shared slot is bypassed: downloads exact pinned URL, verifies archive + raw + signature
+    const imported = f.manager.admitPinnedTarget(opts);
+    try {
+        assert.equal(imported.migration.source, 'pinned-official-download');
+        assert.deepEqual(f.state.requests.map(r => r.url), [pin.url], 'must download pinned versioned URL directly without consulting mutable manifest');
+        const prepared = f.manager.prepareGeneration({ ...opts, ...imported, rules, title: false, compileHubSource: require('../hub_loader').compileHubSource });
+        assert.equal(prepared.manifest.version, '99.0.0');
+        assert.equal(prepared.manifest.cacheSha256, m.sha(cache));
+        assert.equal(fs.readFileSync(staleShared, 'utf8'), 'stale-old-1.5.0-binary', 'shared slot must never be modified');
+
+        // 2. Subsequent admitPinnedTarget reuses verified generations/*/original.bin offline with 0 network requests
+        const beforeReqs = f.state.requests.length;
+        const reused = f.manager.admitPinnedTarget(opts);
+        assert.equal(reused.migration.source, 'pinned-local-reuse');
+        assert.equal(f.state.requests.length, beforeReqs, 'verified local original.bin must be reused offline');
+
+        // 3. Negative: invalid signature, symlink swap (linked-path), or byte swap (source-changed) on a digest-matching local copy must fail closed with 0 network requests
+        const beforeNegReqs = f.state.requests.length;
+        f.state.signatureStatus = 1;
+        assert.throws(() => f.manager.admitPinnedTarget(opts), error => error.code === 'signature-invalid');
+        f.state.signatureStatus = 0;
+        assert.equal(f.state.requests.length, beforeNegReqs);
+
+        const localCopy = path.join(f.options.directory, 'toctou-shared-agy');
+        const symlinkTarget = path.join(f.options.directory, 'symlink-decoy');
+        fs.writeFileSync(symlinkTarget, f.state.bytes, { mode: 0o700 });
+        fs.writeFileSync(localCopy, f.state.bytes, { mode: 0o700 });
+        f.state.onSignature = () => { fs.unlinkSync(localCopy); fs.symlinkSync(symlinkTarget, localCopy); };
+        assert.throws(() => f.manager.admitPinnedTarget({ ...opts, sharedPath: localCopy }), error => error.code === 'linked-path');
+        f.state.onSignature = null;
+        assert.equal(f.state.requests.length, beforeNegReqs);
+
+        fs.unlinkSync(localCopy);
+        fs.writeFileSync(localCopy, f.state.bytes, { mode: 0o700 });
+        f.state.onSignature = () => { fs.appendFileSync(localCopy, 'mutated'); };
+        assert.throws(() => f.manager.admitPinnedTarget({ ...opts, sharedPath: localCopy }), error => error.code === 'source-changed');
+        f.state.onSignature = null;
+        assert.equal(f.state.requests.length, beforeNegReqs);
+    } finally {
+        imported.cleanup?.();
+    }
+
+    // 4. Negative: tampered archive download fails closed on digest check
+    const cleanRoot = path.join(f.options.directory, 'clean-root');
+    const savedArchive = f.state.archive;
+    f.state.archive = macArchive(Buffer.concat([f.state.bytes, Buffer.from('x')]));
+    assert.throws(() => f.manager.admitPinnedTarget({ ...opts, root: cleanRoot }), error => error.code === 'transport-identity');
+    f.state.archive = savedArchive;
+
+    // 5. Negative: wrong pin URL host fails closed before network fetch
+    const beforeBadHostReqs = f.state.requests.length;
+    pins[0] = { ...pin, url: 'https://mirror.example/antigravity-cli/99.0.0/darwin-arm/cli_mac_arm64.tar.gz' };
+    assert.throws(() => f.manager.admitPinnedTarget({ ...opts, root: cleanRoot }), error => error.code === 'official-asset-url');
+    assert.equal(f.state.requests.length, beforeBadHostReqs);
+});
+
+test('resolvePinnedInstallPolicy converges only default install to pinned target while preserving explicit modes and legacy releases', () => {
+    const cli = require('../patch_cli'), core = require('../patch_core');
+    const binding = { ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT, platform: 'darwin', arch: 'arm64' };
+    const pin = m.pinnedTargetFor(binding);
+    const config = { binding };
+    const matchingActive = { manifest: { originalSha512: pin.rawSha512, sourceSha256: pin.sourceSha256 } };
+    const olderActive = { manifest: { originalSha512: '0'.repeat(128), sourceSha256: '1'.repeat(64) } };
+
+    assert.equal(cli.resolvePinnedInstallPolicy('install', {}, config, { active: null }).needsPinnedSwitch, true);
+    assert.equal(cli.resolvePinnedInstallPolicy('install', {}, config, { active: olderActive }).needsPinnedSwitch, true);
+    assert.equal(cli.resolvePinnedInstallPolicy('install', {}, config, { active: matchingActive }).needsPinnedSwitch, false);
+    assert.equal(cli.resolvePinnedInstallPolicy('install', {}, config, { active: matchingActive }).activeMatchesPinned, true);
+    assert.equal(cli.resolvePinnedInstallPolicy('install', { managedSource: '/tmp/custom' }, config, { active: olderActive }).needsPinnedSwitch, false);
+    assert.equal(cli.resolvePinnedInstallPolicy('install', { usePinnedTarget: false }, config, { active: olderActive }).needsPinnedSwitch, false);
+    for (const cmd of ['update-managed', 'rollback-managed', 'revert', 'check']) {
+        assert.equal(cli.resolvePinnedInstallPolicy(cmd, {}, config, { active: olderActive }).needsPinnedSwitch, false);
+    }
+    const legacyConfig = { binding: { ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', platform: 'darwin', arch: 'arm64' } };
+    assert.equal(cli.resolvePinnedInstallPolicy('install', {}, legacyConfig, { active: null }).needsPinnedSwitch, false);
+});
+
+test('Windows admitPinnedTarget downloads verified pinned exe, reuses verified local copy offline, and fails closed on signature or digest drift', windowsOnly, t => {
+    const sourceJS = Buffer.from('globalThis.winPinned = "Pinned Windows 1530 value";');
+    const rules = [['"Pinned Windows 1530 value"', '"固定 Windows 1530 文案"']];
+    const cache = Buffer.from('globalThis.winPinned = "固定 Windows 1530 文案";');
+    const frontends = [frontendRevision(sourceJS, rules, cache)];
+    const pins = [];
+    const f = admissionFixture(t, sourceJS, frontends, undefined, pins);
+    const pin = {
+        ideVersion: f.options.binding.ideVersion, commit: f.options.binding.commit,
+        platform: 'win32', arch: 'x64', version: '99.0.0',
+        url: f.state.manifest.url,
+        sha256: m.sha(f.state.bytes), sha512: m.sha(f.state.bytes, 'sha512'),
+        rawSha256: m.sha(f.state.bytes), rawSha512: m.sha(f.state.bytes, 'sha512'),
+        maxRawBytes: f.state.bytes.length, sourceSha256: m.sha(sourceJS),
+    };
+    pins.push(pin);
+    const staleShared = path.join(f.options.directory, 'stale-shared.exe');
+    fs.writeFileSync(staleShared, 'stale-old-exe');
+    const opts = { ...f.options, sharedPath: staleShared };
+    const imported = f.manager.admitPinnedTarget(opts);
+    try {
+        assert.equal(imported.migration.source, 'pinned-official-download');
+        assert.deepEqual(f.state.requests.map(r => r.url), [pin.url]);
+        f.manager.prepareGeneration({ ...opts, ...imported, rules, title: false, compileHubSource: require('../hub_loader').compileHubSource });
+        const beforeReuse = f.state.requests.length;
+        const reused = f.manager.admitPinnedTarget(opts);
+        assert.equal(reused.migration.source, 'pinned-local-reuse');
+        assert.equal(f.state.requests.length, beforeReuse);
+        f.state.signatureFor = () => { throw Object.assign(new Error('native verifier unavailable'), { code: 'windows-security-failed' }); };
+        assert.throws(() => f.manager.admitPinnedTarget(opts), error => error.code === 'windows-security-failed');
+        assert.equal(f.state.requests.length, beforeReuse);
+    } finally {
+        imported.cleanup?.();
+    }
 });
 
 test('dynamic admission fixture rejects mirror URLs, wrong storage products, wrong platform and contradictory digests', windowsOnly, t => {

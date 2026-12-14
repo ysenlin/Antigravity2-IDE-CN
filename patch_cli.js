@@ -281,6 +281,9 @@ const STAGE_PREFIXES = {
 function printResult(command, result) {
     if (!result.ok) {
         console.error(`\n[错误] 失败：${result.reason}`);
+        if (process.platform === 'darwin' && /Operation not permitted|EPERM/.test(result.reason || '')) {
+            console.error('[提示] macOS 阻止了当前终端修改 /Applications/ 下的应用。请在“系统设置 → 隐私与安全性 → App 管理”允许当前终端，或直接打开 macOS“终端.app”运行脚本。');
+        }
         return;
     }
     if (result.osMetadata?.transitions.length) {
@@ -304,7 +307,11 @@ function printResult(command, result) {
     if (command === 'check') {
         console.log(`\n[校验] 目标版本校验通过：Antigravity IDE ${result.ideVersion} (${result.commit.slice(0, 10)})`);
         console.log(result.patched ? '[状态] 当前已应用中文补丁。' : '[状态] 当前未应用中文补丁。');
-        if (result.managed) console.log(`[受管 agy] ${result.managed.active ? result.managed.active.manifest.version + ' / ' + result.managed.active.generationID : '尚未配置'}`);
+        if (result.managed) console.log(`[受管 agy] ${result.managed.active
+            ? result.managed.active.manifest.version + ' / ' + result.managed.active.generationID
+            : result.managed.orphanedActive
+                ? '尚未配置（检测到原版重装前遗留的旧受管指针，重新安装时将自动替换）'
+                : '尚未配置'}`);
         else console.log('[说明] 此检查仅核对 IDE 版本与标记。外部 agy 在安装或恢复时单独校验。');
     } else if (!result.changed) {
         console.log(command === 'revert' ? '\n[√] 无需恢复，当前未应用中文补丁。' : '\n[√] 中文补丁已是当前最新版本。');
@@ -326,12 +333,12 @@ function readInstalledManagedConfig(options, inspection) {
     const main = path.join(inspection.installDir, 'out/main.js');
     const mainBytes = fs.readFileSync(main), source = mainBytes.toString('utf8');
     const declarations = [...source.matchAll(/^const zhManagedConfig = (\{[^\r\n]*\});\r?$/gm)];
-    if (!declarations.length) return undefined;
-    if (declarations.length !== 1 || declarations[0][1].length > 1024 * 1024
-        || !inspection.patched || inspection.partiallyPatched) throw Error('installed managed configuration is ambiguous');
     const extension = path.join(inspection.installDir, 'extensions/agy/vscode/extension.js');
     const extensionBytes = fs.readFileSync(extension);
     const extensionConfig = [...extensionBytes.toString('utf8').matchAll(/^const zhManagedConfig = (\{[^\r\n]*\});\r?$/gm)];
+    if (!declarations.length && !extensionConfig.length) return undefined;
+    if (declarations.length !== 1 || declarations[0][1].length > 1024 * 1024
+        || !inspection.patched || inspection.partiallyPatched) throw Error('installed managed configuration is ambiguous');
     if (extensionConfig.length !== 1 || extensionConfig[0][1] !== declarations[0][1]) throw Error('installed managed configurations disagree');
     const manifestPath = path.join(backupRoot(options), `${TARGET_IDE_VERSION}-${TARGET_COMMIT}`, 'manifest.json');
     if ((options.platform || process.platform) === 'win32') nativeWindowsSecurity().validatePaths([main, extension, manifestPath].map(target => ({ path: target, directory: false, private: false })));
@@ -549,6 +556,31 @@ function isManagedProcessRunning(options, root) {
     return false;
 }
 
+function inspectManagedState(common, config, inspection) {
+    try {
+        return managed.inspectManaged(common);
+    } catch (error) {
+        // Reinstalling the same official IDE version strips embedded zhManagedConfig
+        // while leaving the external active.json behind; treat only that orphaned
+        // profile-unsupported pointer as inactive without trusting or reusing it.
+        if (error?.code === 'profile-unsupported' && !inspection.patched && !inspection.partiallyPatched && !common.trustedConfig) {
+            return { ...config, active: null, orphanedActive: true };
+        }
+        throw error;
+    }
+}
+
+function resolvePinnedInstallPolicy(command, options, config, status) {
+    const pinnedTarget = command === 'install' && !options.managedSource && options.usePinnedTarget !== false
+        ? managed.pinnedTargetFor(config.binding) : null;
+    const activeMatchesPinned = Boolean(
+        status.active && pinnedTarget
+        && status.active.manifest.originalSha512 === pinnedTarget.rawSha512
+        && status.active.manifest.sourceSha256 === pinnedTarget.sourceSha256
+    );
+    return { pinnedTarget, activeMatchesPinned, needsPinnedSwitch: Boolean(pinnedTarget && !activeMatchesPinned) };
+}
+
 function runManagedInstallation(command, options, inspection) {
     const windows = (options.platform || process.platform) === 'win32';
     const appPath = path.resolve(inspection.installDir, windows ? '../..' : '../../..');
@@ -579,23 +611,25 @@ function runManagedInstallation(command, options, inspection) {
         if (command === 'recover-managed') {
             return managed.recoverTransaction({ ...common, allowedTargets: managedRecoveryTargets(options) });
         }
-        const status = managed.inspectManaged(common);
+        const status = inspectManagedState(common, config, inspection);
         if (command === 'check') return { ...inspection, managed: status };
         if (stopped() !== false) throw new Error('IDE and related managed agy processes must be stopped');
+        const { needsPinnedSwitch } = resolvePinnedInstallPolicy(command, options, config, status);
         const activeFrontend = status.active && managed.FRONTEND_PROFILES.find(profile =>
             profile.sourceSha256 === status.active.manifest.sourceSha256);
-        const refreshToExact = command === 'install' && activeFrontend
+        const refreshToExact = command === 'install' && !needsPinnedSwitch && activeFrontend
             && activeFrontend.cacheSha256 !== status.active.manifest.cacheSha256;
-        const refreshFallback = command === 'install' && enableDomFallback && status.active && !activeFrontend
+        const refreshFallback = command === 'install' && !needsPinnedSwitch && enableDomFallback && status.active && !activeFrontend
             && (status.active.manifest.frontendMode === 'original'
                 || (status.active.manifest.frontendMode === 'fallback_dom' && status.active.manifest.rulesSha256 !== currentDomFallbackSha256()));
         const refreshFrontend = Boolean(refreshToExact || refreshFallback);
         if (command === 'rollback-managed') selected = managed.verifyGeneration({ ...common, generationID: options.generationID });
-        else if (command === 'install' && status.active && !refreshFrontend) selected = status.active;
+        else if (command === 'install' && status.active && !refreshFrontend && !needsPinnedSwitch) selected = status.active;
         else if (command !== 'revert') {
             let imported;
             const sourcePath = refreshFrontend ? path.join(path.dirname(status.active.path), 'original.bin') : options.managedSource;
             if (command === 'update-managed' && !sourcePath) { download = managed.downloadSupportedOriginal(common); imported = download; }
+            else if (needsPinnedSwitch) { download = managed.admitPinnedTarget(common); imported = download; }
             else imported = managed.findOfficialSource({ ...common, sourcePath });
             const profile = imported.sourceProfile || config.profiles.find(p => p.id === imported.profileID);
             if (!profile) throw Error('managed source did not select a supported profile');
@@ -802,7 +836,9 @@ module.exports = {
     compareCandidateAttributes,
     cloneSignedCandidate,
     cloneWindowsCandidate,
+    inspectManagedState,
     readInstalledManagedConfig,
+    resolvePinnedInstallPolicy,
     coreBackupPlan,
     publicationMode,
     stopTargetProcesses,
