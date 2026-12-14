@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const { compileHubSource } = require('../hub_loader');
 const { FRONTEND_PROFILES, sha } = require('../managed_agy');
 const { loadRuleSet } = require('../rules_loader');
-const { requiredHubChecks } = require('../tests/hub_upgrade_contract');
+const { I18N_NATIVE_SCENARIOS, isI18nNativeModule, requiredHubChecks } = require('../tests/hub_upgrade_contract');
 
 const REQUIRED_SCENARIOS = [
     'login-and-environment',
@@ -24,7 +24,14 @@ const REQUIRED_SCENARIOS = [
 ];
 const SUPPLEMENTAL_SCENARIOS = ['plugin-marketplace'];
 
+function expectedScenarios(moduleName) {
+    return isI18nNativeModule(moduleName)
+        ? { required: I18N_NATIVE_SCENARIOS, supplemental: [] }
+        : { required: REQUIRED_SCENARIOS, supplemental: SUPPLEMENTAL_SCENARIOS };
+}
+
 async function checkScenarios(events, moduleName) {
+    const { required: requiredScenarios, supplemental: supplementalScenarios } = expectedScenarios(moduleName);
     const required = new Set(requiredHubChecks(moduleName));
     const passed = new Set();
     const seen = new Set();
@@ -33,8 +40,8 @@ async function checkScenarios(events, moduleName) {
     const problems = [];
     for await (const { type, data } of events) {
         if (type !== 'test:pass' && type !== 'test:fail') continue;
-        const scenario = /^\[hub-upgrade:([a-z-]+)\]/.exec(data.name)?.[1];
-        const check = /^\[hub-check:([a-z-]+\/[a-z0-9-]+)\]$/.exec(data.name)?.[1];
+        const scenario = /^\[hub-upgrade:([a-z0-9-]+)\]/.exec(data.name)?.[1];
+        const check = /^\[hub-check:([a-z0-9-]+\/[a-z0-9-]+)\]$/.exec(data.name)?.[1];
         if (type === 'test:fail') {
             const cause = data.details?.error?.cause ?? data.details?.error;
             problems.push(`用例失败 ${data.name}${cause?.message ? ` · ${cause.message}` : ''}`);
@@ -55,7 +62,7 @@ async function checkScenarios(events, moduleName) {
         seen.add(scenario);
         if (!deferred && type === 'test:pass') passed.add(scenario);
     }
-    for (const scenario of [...REQUIRED_SCENARIOS, ...SUPPLEMENTAL_SCENARIOS]) {
+    for (const scenario of [...requiredScenarios, ...supplementalScenarios]) {
         if (!seen.has(scenario)) problems.push(`缺少回归场景 ${scenario}`);
     }
     for (const check of required) {
@@ -92,17 +99,18 @@ async function main(args) {
     const file = path.join(root, 'tests', `test_hub_${version}.js`);
     if (!fs.existsSync(file)) throw Error(`缺少候选版本的回归文件 ${file}`);
     process.env[`ANTIGRAVITY_HUB_${version}_SAMPLE`] = sample;
+    const { required: requiredScenarios, supplemental: supplementalScenarios } = expectedScenarios(moduleName);
     const { passed, problems, checksPassed, checksRequired } = await checkScenarios(run({ files: [file] }), moduleName);
-    const passedRequired = REQUIRED_SCENARIOS.filter(scenario => passed.has(scenario)).length;
-    const counts = `必需场景 ${passedRequired}/${REQUIRED_SCENARIOS.length}，回归检查 ${checksPassed}/${checksRequired}`;
+    const passedRequired = requiredScenarios.filter(scenario => passed.has(scenario)).length;
+    const counts = `必需场景 ${passedRequired}/${requiredScenarios.length}，回归检查 ${checksPassed}/${checksRequired}`;
     if (problems.length) {
         throw Error(`门禁失败（${counts}）\n${problems.join('\n')}`);
     }
     console.log(`[hub-upgrade] ${counts} 通过`);
-    for (const scenario of REQUIRED_SCENARIOS) {
+    for (const scenario of requiredScenarios) {
         if (passed.has(scenario)) console.log(`  ${scenario}`);
     }
-    for (const scenario of SUPPLEMENTAL_SCENARIOS) console.log(`  ${scenario}（专项）`);
+    for (const scenario of supplementalScenarios) console.log(`  ${scenario}（专项）`);
 }
 
 if (require.main === module) {

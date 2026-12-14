@@ -412,8 +412,9 @@ function createHubLoader(config, requireFn, testAdapters) {
         }
         let url;
         try { url = new URL(details.url); } catch { callback({ cancel: false }); return; }
+        const validSearch = !url.search || /^\?v=[0-9a-f]{8,64}$/.test(url.search);
         const canonical = url.protocol === 'http:' && url.hostname === '127.0.0.1' && url.port && url.pathname === '/main.js' &&
-            !url.search && !url.hash && !url.username && !url.password && details.url === url.origin + '/main.js';
+            validSearch && !url.hash && !url.username && !url.password && details.url === url.origin + '/main.js' + url.search;
         if (!canonical) { callback({ cancel: false }); return; }
         reportStage(report, 'target_seen', 0);
         if (details.method !== 'GET' || details.resourceType !== 'script') {

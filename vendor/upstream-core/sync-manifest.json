@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "upstreamRepo": "antigravity2-cn",
-  "upstreamCommit": "233613c46a2e2c26f804d11d5b0e699eaffb46af",
+  "upstreamCommit": "3eb43c94f1c508adf8c9e95b73cba183b43d5079",
   "fileCount": 47,
   "files": {
     "lib/constants.js": {
@@ -41,8 +41,8 @@
       "sha256": "7aa8a6b335cc185ca1d07984faea033f26fa12031cdc3e600fd2b22527753a92"
     },
     "dicts/common.03-conversation-actions.json": {
-      "bytes": 30185,
-      "sha256": "715bad2ec9f7daf55ce7079288899a9191a85b6223171f4b260407af72b5425f"
+      "bytes": 33547,
+      "sha256": "8c146466ed994c21891c5620fa78b173e8b795908d2cf3186ff36855b8edc720"
     },
     "dicts/common.04-editor-tools.json": {
       "bytes": 15505,
@@ -53,20 +53,20 @@
       "sha256": "28cca17c25fb9bb047c8fa5f58b64550f1292f5ccfdc80d8a3a345a2e5f0cb1c"
     },
     "dicts/common.06-diagnostics-errors.json": {
-      "bytes": 17110,
-      "sha256": "f6e609b42c08e801f2248f18784d891dceee7d0c2dcaae6dd1a8c827ad0f8504"
+      "bytes": 20356,
+      "sha256": "1c4a4698cc496eb6991c826209b1ff3a72482e02e4504978792c5c1034db3241"
     },
     "dicts/common.07-account-auth.json": {
-      "bytes": 13367,
-      "sha256": "f8b5c39d06fd9a0eeab0b7aa45f2b9db0bf0ebc2424ed22b2ae5d9d6c1fe5355"
+      "bytes": 13949,
+      "sha256": "856147d8bec82580322d09f1f738143d36e053f284685d40c5077c1001f484b3"
     },
     "dicts/common.08-projects-scheduling.json": {
       "bytes": 14461,
       "sha256": "b84c21c3e508471e117f30c373a8b42059307f8a873346a8bc34184738a57ca3"
     },
     "dicts/common.09-browser-conversations.json": {
-      "bytes": 16809,
-      "sha256": "254b8eff8682319de4d2f6c766a0073ae8d0a20bcf2c178326fc71ac35295d53"
+      "bytes": 19445,
+      "sha256": "c7afe864378b61b4d36aec4de2bf9bce8cee2511af1360c4c00b842edadc1fa8"
     },
     "dicts/common.10-access-notifications.json": {
       "bytes": 13682,
@@ -89,8 +89,8 @@
       "sha256": "dd3aa38941b9a363eafc5b35167171e05119c547f1daa1e196ad45cc9e659f58"
     },
     "dicts/page_mcp_knowledge.json": {
-      "bytes": 3846,
-      "sha256": "0826ebcb94d0feb284d39b8cf4908d1991fde3676f86b689dc743ddf64b1f178"
+      "bytes": 7832,
+      "sha256": "36ad76bbab7d1446836f4790345d3dbfa7c42fe6fb7c801706ff1c0c16bacc5c"
     },
     "dicts/page_settings.01-agent-model-editor.json": {
       "bytes": 19672,
@@ -117,16 +117,16 @@
       "sha256": "9da52c258a08bc636354ee953927d8de27440b98a6268c15b884d22bbaffed94"
     },
     "dicts/page_settings.07-shortcuts-models.json": {
-      "bytes": 18954,
-      "sha256": "4409f1a2ebd172d2ff625d011349cd462069d0a59e7055e1de68cbfc8013acfd"
+      "bytes": 20051,
+      "sha256": "235ed405677ee1b41b90dc9ff044a903984db6ce1b0f35da1f8b5d7490845868"
     },
     "dicts/page_settings.08-plugins-remote-control.json": {
-      "bytes": 69469,
-      "sha256": "ba5f0fc161d84502ba4dba6ad21c4d17896fcdec79936b447cd89c4cb170f089"
+      "bytes": 72819,
+      "sha256": "b224571bb003bf9d06c816de5b5c4e305a942228888ea142f78d587ea2a0225f"
     },
     "dicts/page_workspaces.json": {
-      "bytes": 7335,
-      "sha256": "7d7fcc50ba12c586b5dcc51d99b687c53dba76628ef657f0b0f8e044fecb6079"
+      "bytes": 9756,
+      "sha256": "0608e69e2156cd326434e62bf640ee9a6b48ab9cd3799551bded3fc702ad719c"
     },
     "lib/renderer/attributes.js": {
       "bytes": 16737,

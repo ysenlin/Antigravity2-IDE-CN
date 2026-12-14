@@ -33,7 +33,13 @@ node .agents/skills/auditing-antigravity-localization/scripts/check_upgrade_regr
 node .agents/skills/auditing-antigravity-localization/scripts/check_upgrade_regression.js --phase end --old-module <旧规则模块> --new-module <新规则模块> --old <旧版干净源码.js> --new <新版干净源码.js>
 ```
 
-再用两端各自的样本运行 `npm run hub:upgrade:check -- <规则模块> <干净 main.js>`。原文摘要相同的两端共用规则模块。
+若新版官方 `agy` 前端已启用内置 `chrome.i18n.getMessage(...)` 与内嵌 `i18n/zh-CN.json`（如 1.5.30+），优先采用**官方 i18n 双层适配**，而非大批量复制已官方汉化的文本：
+
+1. 在干净 `main.js` 核对 i18n 引导开关（如 `enable-i18n`）与 locale 解析入口，精确强制激活 `zh-CN`，复用官方回环 `/i18n/zh-CN.json` 服务。
+2. 提取内嵌 `i18n/en.json` 与 `i18n/zh-CN.json` 比对 `sameAsEn` 条目，仅对确属未译英文 UI 文案生成稀疏覆盖表（如 `_agZhI18nOverrides`），合并时保留原条目的 `placeholders` 并程序校验全部 `$VAR$` 与 ICU `{COUNT, plural, ...}` 花括号配平。
+3. 仍硬编码在 `main.js` 中的界面与动态分支继续使用精确字面量规则与 `__agFrontendText` 前导，并通过 `--phase end` 确认相较上一版残余英文 0 回归。
+
+再用两端各自的样本运行 `npm run hub:upgrade:check -- <规则模块> <干净 main.js>`（若前端已迁移至官方 i18n，则同步在对应版本测试中验证 i18n 引导、稀疏覆盖占位符与硬编码分支）。原文摘要相同的两端共用规则模块。
 
 从 agy 1.5.17 起，版本测试文件负责提取当前候选中的实际渲染分支，由 `tests/hub_upgrade_contract.js` 运行共用断言。具体检查的稳定标识收录在独立的 `tests/hub_upgrade_required_checks.json`。场景或检查缺失、跳过、失败或重复登记均阻塞候选。适配新版时更新变动的渲染入口和精确源码锚点。具备稳定复现条件的新验收行为同时加入共用断言与必需清单。上游入口确实缺席时，记录对应版本的干净原文证据，经独立复核后为该明确版本声明例外。分别记录规则命中、11 个基线场景、市场专项及具名检查结果。
 

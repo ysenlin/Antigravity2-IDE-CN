@@ -1701,7 +1701,7 @@ test('native bundle paths match loader paths and the hub source has an explicit 
     const { BUNDLE_PATHS } = require('../patch_core');
     const { MODULE_PATHS } = require('../rules_loader');
     const { agy_hub_web, agy_hub_web_macos150, agy_hub_web_151, agy_hub_web_152, agy_hub_web_159,
-        agy_hub_web_1514, agy_hub_web_1515, agy_hub_web_1516, agy_hub_web_1517, agy_hub_web_1518, agy_hub_web_1522, agy_hub_web_1527, ...nativePaths } = MODULE_PATHS;
+        agy_hub_web_1514, agy_hub_web_1515, agy_hub_web_1516, agy_hub_web_1517, agy_hub_web_1518, agy_hub_web_1522, agy_hub_web_1527, agy_hub_web_1530, ...nativePaths } = MODULE_PATHS;
     assert.deepEqual(BUNDLE_PATHS, nativePaths);
     assert.equal(agy_hub_web, 'agy_hub_web/main.js');
     assert.equal(agy_hub_web_macos150, 'agy_hub_web_macos150/main.js');
@@ -1715,6 +1715,7 @@ test('native bundle paths match loader paths and the hub source has an explicit 
     assert.equal(agy_hub_web_1518, 'agy_hub_web_1518/main.js');
     assert.equal(agy_hub_web_1522, 'agy_hub_web_1522/main.js');
     assert.equal(agy_hub_web_1527, 'agy_hub_web_1527/main.js');
+    assert.equal(agy_hub_web_1530, 'agy_hub_web_1530/main.js');
 });
 
 test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign Antigravity product directory', (t) => {
@@ -1756,7 +1757,16 @@ test('agy_hub_web rules have zero substring collisions', () => {
         }
     }
     assert.deepEqual(overlaps, [], `agy_hub_web 规则中不得存在子串包含重叠，避免 hub_loader 计数校验失败回退英文: ${JSON.stringify(overlaps)}`);
-
+    const rules1530 = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_1530;
+    const overlaps1530 = [];
+    for (let i = 0; i < rules1530.length; i += 1) {
+        for (let j = 0; j < rules1530.length; j += 1) {
+            if (i !== j && rules1530[i][0].includes(rules1530[j][0])) {
+                overlaps1530.push({ longerIndex: i, shorterIndex: j });
+            }
+        }
+    }
+    assert.deepEqual(overlaps1530, [], `agy_hub_web_1530 规则中不得存在子串包含重叠: ${JSON.stringify(overlaps1530)}`);
 });
 
 test('external @active-language-pack replacement or removal never blocks reinstall or revert', t => {
