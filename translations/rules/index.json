@@ -338,6 +338,7 @@
     "agy_hub_web_1530/00-i18n-bootstrap-and-overrides.json",
     "agy_hub_web_1530/01-retained-1527-exact.json",
     "agy_hub_web_1530/02-hardcoded-ui-1530.json",
-    "agy_hub_web_1530/03-dynamic-surfaces-and-marketplace-1530.json"
+    "agy_hub_web_1530/03-dynamic-surfaces-and-marketplace-1530.json",
+    "agy_hub_web_1530/04-tool-cards-and-step-summaries-1530.json"
   ]
 }

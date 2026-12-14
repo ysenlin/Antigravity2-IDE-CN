@@ -36,20 +36,8 @@
     "context_summary:\"正在压缩\""
   ],
   [
-    "null,grepSearch:a=>a.query?`Searched for \"${a.query}\"`:\"Searched files\",find:a=>a.pattern?`Searched for files: ${a.pattern}`:\"Searched for files\",codeSearch:a=>a.query?`Code search: \"${a.query}\"`:\"Code search\"",
-    "null,grepSearch:a=>a.query?`Searched for \"${a.query}\"`:\"已搜索文件\",find:a=>a.pattern?`Searched for files: ${a.pattern}`:\"已搜索文件\",codeSearch:a=>a.query?`Code search: \"${a.query}\"`:\"Code search\""
-  ],
-  [
-    "\"Browser task\",\nopenBrowserUrl:a=>a.url?`Opened browser: ${a.url}`:\"Opened browser\",readUrlContent:a=>a.url?`Read URL: ${a.url}`:\"Read URL\"",
-    "\"Browser task\",\nopenBrowserUrl:a=>a.url?`Opened browser: ${a.url}`:\"已打开浏览器\",readUrlContent:a=>a.url?`Read URL: ${a.url}`:\"Read URL\""
-  ],
-  [
     "label:\"Last 7 days\"",
     "label:\"最近 7 天\""
-  ],
-  [
-    "/^running\\b/i,\"Running\"",
-    "/^running\\b/i,\"正在运行\""
   ],
   [
     "\"Remote Permissions\"",
@@ -186,18 +174,6 @@
   [
     "label:\"Manifest Changes\",sub",
     "label:\"清单更改\",sub"
-  ],
-  [
-    "ame}`:\"Invoked subagent\",git",
-    "ame}`:\"已调用子智能体\",git"
-  ],
-  [
-    "ry}\"`:\"Searched web\",inv",
-    "ry}\"`:\"已搜索网页\",inv"
-  ],
-  [
-    "ry}\"`:\"Internal search\",lis",
-    "ry}\"`:\"内部搜索\",lis"
   ],
   [
     "error:\"Failed to delete plugin. Please try again.\"}}fi",
