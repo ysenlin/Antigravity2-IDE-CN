@@ -333,5 +333,10 @@
     "agy_hub_web_1527/32-screenshot-1527-followup.json",
     "agy_hub_web_1527/33-upstream-2390-alignment.json",
     "agy_hub_web_1527/34-tool-cards-and-steps-1527.json"
+  ],
+  "agy_hub_web_1530": [
+    "agy_hub_web_1530/00-i18n-bootstrap-and-overrides.json",
+    "agy_hub_web_1530/01-retained-1527-exact.json",
+    "agy_hub_web_1530/02-hardcoded-ui-1530.json"
   ]
 }

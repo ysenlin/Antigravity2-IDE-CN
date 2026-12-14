@@ -132,7 +132,6 @@
     "This shortcut is reserved by browser tabs and may not trigger in Web mode. It works in the Desktop Hub or installed PWA.": "此快捷键已被浏览器标签页保留，在网页模式下可能无法触发。在桌面客户端或已安装的 PWA 中可正常使用。",
     "Mute Voice Mic": "静音语音麦克风",
     "Mute Voice Speaker": "静音语音扬声器",
-    "Toggle Voice Recording": "切换录音",
     "Toggle Word Wrap": "切换自动换行",
     "Jump to Previous Prompt": "跳转到上一条提示",
     "Jump to Next Prompt": "跳转到下一条提示",
@@ -188,5 +187,18 @@
     "Our servers are experiencing high traffic right now, please try again in a minute.": "服务器当前访问量过大，请稍后重试。",
     "Your quota for this model has been reached.": "您已达到此模型的配额上限。",
     "Organization prepaid wallet is empty": "组织预付余额已用完",
-    "Your organization has run out of Antigravity funds. Prompt generation is paused until your administrator adds funds.": "您的组织已用完 Antigravity 余额。管理员充值前将暂停提示词生成。"
+    "Your organization has run out of Antigravity funds. Prompt generation is paused until your administrator adds funds.": "您的组织已用完 Antigravity 余额。管理员充值前将暂停提示词生成。",
+    "Choose model": "选择模型",
+    "About thinking effort": "关于思考强度",
+    "Out of quota": "配额已用完",
+    "Banked resets vault": "储备重置金库",
+    "You have a conversation in progress. Updating will interrupt it, and it will automatically resume once the update completes.": "您有一个正在进行的会话。更新将中断该会话，并在更新完成后自动恢复。",
+    "Floating chat input": "悬浮对话输入框",
+    "Usage past limits draws from prepaid AI credits.": "超出限额的用量将从预付 AI 积分中扣除。",
+    "Context window indicator": "上下文窗口指示器",
+    "Show a floating input bar at the bottom when the side panel is maximized.": "侧边面板最大化时，在底部显示悬浮输入栏。",
+    "Show how full the context window is next to the send button. Click it for a breakdown.": "在发送按钮旁显示上下文窗口占用情况，点击可查看明细。",
+    "Pay-as-you-go enabled.": "已启用按量付费。",
+    "Back to Customizations": "返回自定义设置",
+    "Select a model to send message": "请选择模型以发送消息"
 }

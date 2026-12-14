@@ -128,12 +128,19 @@ test('non-target and wrong frame requests preserve native callback', async t => 
     const { loader, state } = fixture(); t.after(() => loader.dispose());
     const variants = [{ method: 'POST' }, { resourceType: 'xhr' }, { url: 'http://localhost:12345/main.js' },
         { url: 'http://127.0.0.1:12345/main.js?x' }, { url: 'http://127.0.0.1:12345/main.js#x' },
+        { url: 'http://127.0.0.1:12345/main.js?v=nothex' }, { url: 'http://127.0.0.1:12345/main.js?v=4a38a056&x=1' },
+        { url: 'http://127.0.0.1:12345/main.js?v=1234567' }, { url: 'http://127.0.0.1:12345/main.js?v=' + 'a'.repeat(65) },
+        { url: 'http://127.0.0.1:12345/main.js?v=4A38A056' }, { url: 'http://127.0.0.1:12345/main.js?v=4a38a056#x' },
         { url: 'http://user:pass@127.0.0.1:12345/main.js' }, { url: 'http://127.0.0.1:12345/other.js' },
         { url: 'http://127.0.0.1:12345/main.js?' }, { url: 'http://127.0.0.1:12345/main.js#' },
         { url: 'http://127.0.0.1:12345/a/../main.js' },
         { frame: { url: 'http://127.0.0.1:54321/' } }, { frame: null }, { url: 'invalid' }];
     for (const variant of variants) assert.deepEqual(await redirect(loader, { ...details, ...variant }), { cancel: false });
     assert.equal(state.calls, 0);
+
+    const versioned = await redirect(loader, { ...details, url: 'http://127.0.0.1:12345/main.js?v=4a38a056' });
+    assert.match(versioned.redirectURL, /^http:\/\/127\.0\.0\.[12]:\d+\/[0-9a-f]{48}\/main\.js$/);
+    assert.equal(state.calls, 1);
 });
 
 test('same origin merges in flight only; each new request revalidates', async t => {

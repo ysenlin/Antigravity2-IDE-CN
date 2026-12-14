@@ -126,3 +126,19 @@ test('Organization policy is exempt only in the known older sample', async () =>
         assert.deepEqual(result.problems, ['缺少回归检查 plugin-marketplace/organization-policy']);
     }
 });
+
+test('Official i18n-native module gate enforces its own scenarios and checks without relaxing legacy modules', async () => {
+    const { I18N_NATIVE_SCENARIOS } = require('./hub_upgrade_contract');
+    const mod = 'agy_hub_web_1530';
+    const events = [
+        ...I18N_NATIVE_SCENARIOS.map(s => scenarioEvent(s)),
+        ...requiredHubChecks(mod).map(c => checkEvent(c)),
+    ];
+    const pass = await checkScenarios(events, mod);
+    assert.deepEqual(pass.problems, []);
+    assert.equal(pass.checksPassed, 8);
+    assert.equal(pass.checksRequired, 8);
+
+    const missing = await checkScenarios(events.filter(e => e.data.name !== checkEvent('tool-cards/zod-status-and-summaries').data.name), mod);
+    assert.deepEqual(missing.problems, ['缺少回归检查 tool-cards/zod-status-and-summaries']);
+});

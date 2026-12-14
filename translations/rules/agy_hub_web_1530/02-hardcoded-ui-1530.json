@@ -1,0 +1,342 @@
+[
+  [
+    "var K=(A?\"Rejected\":q?\"Canceled\":G?\"Interrupted\":void 0)||(l&&J===\"Running\"?\"Ran\":J);l=f?.interaction",
+    "var K=(A?\"Rejected\":q?\"Canceled\":G?\"Interrupted\":void 0)||(l&&J===\"Running\"?\"Ran\":J);if(!A&&!q&&!G){const __agTbl={run_command:{RUNNING:\"正在运行命令\",DONE:\"已运行命令\"},read_file:{RUNNING:\"正在读取文件\",DONE:\"已读取文件\"},edit_file:{RUNNING:\"正在编辑文件\",DONE:\"已编辑文件\"},write_file:{RUNNING:\"正在写入文件\",DONE:\"已写入文件\"}};const __agSt=c===N.CortexStepStatus.DONE?\"DONE\":c===N.CortexStepStatus.RUNNING?\"RUNNING\":\"\";if(__agSt&&__agTbl[p]?.[__agSt])D=__agTbl[p][__agSt];}l=f?.interaction"
+  ],
+  [
+    "[Ti.ENABLE_TERMINAL_SANDBOX,{isProviderSetting:!0,screen:\"General\",label:\"Enable terminal sandbox\",description:\"Run terminal commands with sandbox restrictions.\",settingType:\"switch\"}]",
+    "[Ti.ENABLE_TERMINAL_SANDBOX,{isProviderSetting:!0,screen:\"General\",label:\"启用终端沙箱\",description:\"在沙箱限制下运行终端命令。\",settingType:\"switch\"}]"
+  ],
+  [
+    "[Ti.CASCADE_AUTO_EXECUTION_POLICY,{isProviderSetting:!0,screen:\"General\",label:\"Terminal command auto execution\",description:\"Controls whether terminal commands require your approval before running.\\n\\nNote: A change to this setting will only apply to new messages sent to the agent. In-progress responses will use the previous setting value.\",options:[I.CascadeCommandsAutoExecution.EAGER,I.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX,I.CascadeCommandsAutoExecution.OFF],resolveOptionToString:f=>\n{switch(f){case I.CascadeCommandsAutoExecution.EAGER:return\"Always Proceed\";case I.CascadeCommandsAutoExecution.AUTO:return\"Auto\";case I.CascadeCommandsAutoExecution.OFF:return\"Request Review\";default:return\"Proceed in Sandbox\"}},resolveOptionToDescription:f=>{switch(f){case I.CascadeCommandsAutoExecution.EAGER:return\"The agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of the agent executing an unsafe terminal command.\";\ncase I.CascadeCommandsAutoExecution.AUTO:return\"Terminal commands automatically proceed inside the sandbox. A command that needs to leave the sandbox proceeds only if an agent judges it reversible, and otherwise requests review.\";case I.CascadeCommandsAutoExecution.OFF:return\"The agent always asks for confirmation before executing terminal commands (except those in the Allow list).\";default:return\"Terminal command automatically proceeds if the command runs inside the sandbox. Otherwise, it requests review.\"}}",
+    "[Ti.CASCADE_AUTO_EXECUTION_POLICY,{isProviderSetting:!0,screen:\"General\",label:\"终端命令自动执行\",description:\"控制终端命令运行前是否需要您的批准。\\n\\n注意：此设置的更改仅对发送给智能体的新消息生效，进行中的回复仍将使用先前的设置值。\",options:[I.CascadeCommandsAutoExecution.EAGER,I.CascadeCommandsAutoExecution.PROCEED_IN_SANDBOX,I.CascadeCommandsAutoExecution.OFF],resolveOptionToString:f=>\n{switch(f){case I.CascadeCommandsAutoExecution.EAGER:return\"始终继续\";case I.CascadeCommandsAutoExecution.AUTO:return\"自动\";case I.CascadeCommandsAutoExecution.OFF:return\"请求审查\";default:return\"在沙箱中继续\"}},resolveOptionToDescription:f=>{switch(f){case I.CascadeCommandsAutoExecution.EAGER:return\"智能体在执行终端命令前从不请求确认（拒绝列表中的命令除外）。这使智能体能够长时间自主运行，但也具有执行不安全终端命令的最高风险。\";\ncase I.CascadeCommandsAutoExecution.AUTO:return\"终端命令在沙箱内自动继续。需要离开沙箱的命令仅在智能体判断其可逆时才继续，否则将请求审查。\";case I.CascadeCommandsAutoExecution.OFF:return\"智能体在执行终端命令前始终请求确认（允许列表中的命令除外）。\";default:return\"若终端命令在沙箱内运行则自动继续，否则将请求审查。\"}}"
+  ],
+  [
+    "[Ti.REMOTE_CONTROL_ENABLED,{isProviderSetting:!0,screen:\"Account\",label:\"Enable Remote Control\",description:\"Manage your conversations from the companion website.\",settingType:\"switch\"}],[Ti.REMOTE_CONTROL_HOSTNAME,{isProviderSetting:!0,screen:\"Account\",label:\"Nickname\",description:\"A nickname for identifying this application in the companion website. Changing this will restart the connection.\",settingType:\"text\",\ntype:\"string\"}]",
+    "[Ti.REMOTE_CONTROL_ENABLED,{isProviderSetting:!0,screen:\"Account\",label:\"启用远程控制\",description:\"通过配套网站管理您的对话。\",settingType:\"switch\"}],[Ti.REMOTE_CONTROL_HOSTNAME,{isProviderSetting:!0,screen:\"Account\",label:\"昵称\",description:\"用于在配套网站中标识此应用的昵称。更改此项将重启连接。\",settingType:\"text\",\ntype:\"string\"}]"
+  ],
+  [
+    "var vk={project4k:{title:\"Project 4K\",description:\"Project 4K interface without developer tooling.\"},default:{title:\"Default\",description:\"The full developer experience.\"}};",
+    "var vk={project4k:{title:\"Project 4K\",description:\"不含开发者工具的 Project 4K 界面。\"},default:{title:\"默认\",description:\"完整的开发者体验。\"}};"
+  ],
+  [
+    "function MEc(a){switch(a){case \"none\":return\"None\";case \"low\":return\"Low\";case \"medium\":return\"Medium\";case \"high\":return\"High\";case \"xhigh\":return\"Extra\";case \"max\":return\"Max\"}}",
+    "function MEc(a){switch(a){case \"none\":return\"无\";case \"low\":return\"低\";case \"medium\":return\"中\";case \"high\":return\"高\";case \"xhigh\":return\"超高\";case \"max\":return\"最高\"}}"
+  ],
+  [
+    "function OKc(a){switch(a){case \"newWorkspace\":return\"New Workspace\";case \"noProject\":return\"No Project\";case \"lastWorkspace\":return\"Last Workspace\"}}function PKc(a){switch(a){case \"newWorkspace\":return\"Create a new workspace from your first message.\";case \"noProject\":return\"Start without a workspace, for general questions.\";case \"lastWorkspace\":return\"Reuse your last workspace.\"}}",
+    "function OKc(a){switch(a){case \"newWorkspace\":return\"新建工作区\";case \"noProject\":return\"无项目\";case \"lastWorkspace\":return\"上次的工作区\"}}function PKc(a){switch(a){case \"newWorkspace\":return\"根据您的第一条消息创建新工作区。\";case \"noProject\":return\"不使用工作区开始，适合常规问题。\";case \"lastWorkspace\":return\"复用您上次使用的工作区。\"}}"
+  ],
+  [
+    "function fAa(a){switch(a){case \"available for download\":return\"Update Available\";case \"downloading\":return\"Downloading Update\";case \"downloaded\":return\"Install Update\";case \"updating\":return\"Installing Update\";case \"ready\":return\"Restart to Update\";default:return null}}",
+    "function fAa(a){switch(a){case \"available for download\":return\"有可用更新\";case \"downloading\":return\"正在下载更新\";case \"downloaded\":return\"安装更新\";case \"updating\":return\"正在安装更新\";case \"ready\":return\"重启以更新\";default:return null}}"
+  ],
+  [
+    "c=h<=0?\"Resets in <1m\":`Resets in ${d>0?f>0?`${d}d ${f}h`:`${d}d`:f>0?g>0?`${f}h ${g}m`:`${f}h`:g>0?`${g}m`:\"<1m\"}`",
+    "c=h<=0?\"将在 1 分钟内重置\":`将在 ${d>0?f>0?`${d} 天 ${f} 小时`:`${d} 天`:f>0?g>0?`${f} 小时 ${g} 分钟`:`${f} 小时`:g>0?`${g} 分钟`:\"1 分钟内\"} 后重置`"
+  ],
+  [
+    "runCommand:function(a){var b=Sf(a);if(b.step.case!==\"runCommand\")return null;a=b.step.value.commandLine;return(b=b.metadata?.toolSummary)&&a?`Ran command: ${b} (\\`${a}\\`)`:a?`Ran command: \\`${a}\\``:\"Ran command\"},mcpTool:function(a){var b=Sf(a);if(b.step.case!==\"mcpTool\")return null;var c=b.step.value,d=c.serverName;c=c.toolCall?.name;return(a=\nB2({toolAction:b.metadata?.toolAction,toolSummary:b.metadata?.toolSummary,isRunning:QM(a.status)}))?d?`${a} (${d})`:a:d&&c?`Used MCP tool: ${d}/${c}`:d?`Used MCP tool: ${d}`:\"Used MCP tool\"},generateImage:function(a){a=Sf(a);if(a.step.case!==\"generateImage\")return null;a=a.step.value;return a.prompt?`Generated image: \"${a.prompt}\"`:\"Generated image\"}",
+    "runCommand:function(a){var b=Sf(a);if(b.step.case!==\"runCommand\")return null;a=b.step.value.commandLine;return(b=b.metadata?.toolSummary)&&a?`已运行命令：${b} (\\`${a}\\`)`:a?`已运行命令：\\`${a}\\``:\"已运行命令\"},mcpTool:function(a){var b=Sf(a);if(b.step.case!==\"mcpTool\")return null;var c=b.step.value,d=c.serverName;c=c.toolCall?.name;return(a=\nB2({toolAction:b.metadata?.toolAction,toolSummary:b.metadata?.toolSummary,isRunning:QM(a.status)}))?d?`${a} (${d})`:a:d&&c?`已使用 MCP 工具：${d}/${c}`:d?`已使用 MCP 工具：${d}`:\"已使用 MCP 工具\"},generateImage:function(a){a=Sf(a);if(a.step.case!==\"generateImage\")return null;a=a.step.value;return a.prompt?`已生成图片：“${a.prompt}”`:\"已生成图片\"}"
+  ],
+  [
+    "var ubb={lessThanXSeconds:{one:\"less than a second\",other:\"less than {{count}} seconds\"},xSeconds:{one:\"1 second\",other:\"{{count}} seconds\"},halfAMinute:\"half a minute\",lessThanXMinutes:{one:\"less than a minute\",other:\"less than {{count}} minutes\"},xMinutes:{one:\"1 minute\",other:\"{{count}} minutes\"},aboutXHours:{one:\"about 1 hour\",other:\"about {{count}} hours\"},xHours:{one:\"1 hour\",other:\"{{count}} hours\"},xDays:{one:\"1 day\",other:\"{{count}} days\"},aboutXWeeks:{one:\"about 1 week\",other:\"about {{count}} weeks\"},\nxWeeks:{one:\"1 week\",other:\"{{count}} weeks\"},aboutXMonths:{one:\"about 1 month\",other:\"about {{count}} months\"},xMonths:{one:\"1 month\",other:\"{{count}} months\"},aboutXYears:{one:\"about 1 year\",other:\"about {{count}} years\"},xYears:{one:\"1 year\",other:\"{{count}} years\"},overXYears:{one:\"over 1 year\",other:\"over {{count}} years\"},almostXYears:{one:\"almost 1 year\",other:\"almost {{count}} years\"}};",
+    "var ubb={lessThanXSeconds:{one:\"不到 1 秒\",other:\"不到 {{count}} 秒\"},xSeconds:{one:\"1 秒\",other:\"{{count}} 秒\"},halfAMinute:\"半分钟\",lessThanXMinutes:{one:\"不到 1 分钟\",other:\"不到 {{count}} 分钟\"},xMinutes:{one:\"1 分钟\",other:\"{{count}} 分钟\"},aboutXHours:{one:\"约 1 小时\",other:\"约 {{count}} 小时\"},xHours:{one:\"1 小时\",other:\"{{count}} 小时\"},xDays:{one:\"1 天\",other:\"{{count}} 天\"},aboutXWeeks:{one:\"约 1 周\",other:\"约 {{count}} 周\"},\nxWeeks:{one:\"1 周\",other:\"{{count}} 周\"},aboutXMonths:{one:\"约 1 个月\",other:\"约 {{count}} 个月\"},xMonths:{one:\"1 个月\",other:\"{{count}} 个月\"},aboutXYears:{one:\"约 1 年\",other:\"约 {{count}} 年\"},xYears:{one:\"1 年\",other:\"{{count}} 年\"},overXYears:{one:\"超过 1 年\",other:\"超过 {{count}} 年\"},almostXYears:{one:\"将近 1 年\",other:\"将近 {{count}} 年\"}};"
+  ],
+  [
+    "return c?.addSuffix?c.comparison&&c.comparison>0?\"in \"+b:b+\" ago\":b",
+    "return c?.addSuffix?c.comparison&&c.comparison>0?b+\"后\":b+\"前\":b"
+  ],
+  [
+    "fo(\"Copied to clipboard\")",
+    "fo(\"已复制到剪贴板\")"
+  ],
+  [
+    "oSd=a=>({label:\"Create Project\",tooltipText:\"Create a new project using normal folders and/or citc workspaces.\",",
+    "oSd=a=>({label:\"创建项目\",tooltipText:\"使用普通文件夹和/或 CitC 工作区创建新项目。\","
+  ],
+  [
+    "d.push({title:\"Recent Files\",items:t})",
+    "d.push({title:\"最近文件\",items:t})"
+  ],
+  [
+    "H.createElement(\"span\",null,\"Permanently delete\",\" \",\nH.createElement(\"strong\",null,P||`this ${E.lowercase}`),",
+    "H.createElement(\"span\",null,\"永久删除\",\" \",\nH.createElement(\"strong\",null,P||`此${E.lowercase===\"workspace\"?\"工作区\":\"项目\"}`),"
+  ],
+  [
+    "return b?[\"Workspaces\",sy(b)]:c&&c!==\"outside-of-project\"?[\"Projects\",g]:d===\"outside-of-project\"?[\"Not in Project\",\"Conversations\"]:[\"Settings\",f(a)]",
+    "return b?[\"工作区\",sy(b)]:c&&c!==\"outside-of-project\"?[\"项目\",g]:d===\"outside-of-project\"?[\"未归属项目\",\"对话\"]:[\"设置\",f(a)]"
+  ],
+  [
+    "return r.success===!1?r.message||\"Failed to delete plugin.\":\nnull}",
+    "return r.success===!1?r.message||\"删除插件失败。\":\nnull}"
+  ],
+  [
+    "if(q.success===!1){let r=q.message||\"Failed to delete plugin.\";g(Qg.PLUGIN_DELETE_FAILED,Error(r));",
+    "if(q.success===!1){let r=q.message||\"删除插件失败。\";g(Qg.PLUGIN_DELETE_FAILED,Error(r));"
+  ],
+  [
+    "a.push({iconName:\"history\",tooltip:\"Open Blame in Code Search\",ariaLabel:\"Open Blame in Code Search\",",
+    "a.push({iconName:\"history\",tooltip:\"在代码搜索中打开追溯\",ariaLabel:\"在代码搜索中打开追溯\","
+  ],
+  [
+    "({key:`bgtask__${ya.taskId}`,group:\"Background Tasks\",label:wa??ya.description",
+    "({key:`bgtask__${ya.taskId}`,group:\"后台任务\",label:wa??ya.description"
+  ],
+  [
+    "if(!l.agent)return\"Agent data is not available\";try{let q=Uc(N.AgentScriptItemSchema",
+    "if(!l.agent)return\"智能体数据不可用\";try{let q=Uc(N.AgentScriptItemSchema"
+  ],
+  [
+    "if(!l.agent)return\"Agent data is not available\";try{return n(await m(a(rc(Bh,{path",
+    "if(!l.agent)return\"智能体数据不可用\";try{return n(await m(a(rc(Bh,{path"
+  ],
+  [
+    "console.error(\"Failed to fetch available MCP servers:\",D)",
+    "console.error(\"获取可用 MCP 服务器失败：\",D)"
+  ],
+  [
+    "case \"SUBAGENTS_RUNNING\":return\"Cannot start best-of-N mode: some subagents are still running.\";case \"BACKGROUND_TASKS_RUNNING\":return\"Cannot start best-of-N mode: background tasks are still running.\"",
+    "case \"SUBAGENTS_RUNNING\":return\"无法启动 Best-of-N 模式：仍有子智能体正在运行。\";case \"BACKGROUND_TASKS_RUNNING\":return\"无法启动 Best-of-N 模式：仍有后台任务正在运行。\""
+  ],
+  [
+    "return{error:\"Diff contents are no longer available.\"}}return a.isError?{error:\"Failed to load diff contents.\"}:{}",
+    "return{error:\"差异内容已不再可用。\"}}return a.isError?{error:\"加载差异内容失败。\"}:{}"
+  ],
+  [
+    "modifiedContents}:{error:\"Diff contents are no longer available.\"}:p.isError?{error:\"Failed to load diff contents.\"}:{}",
+    "modifiedContents}:{error:\"差异内容已不再可用。\"}:p.isError?{error:\"加载差异内容失败。\"}:{}"
+  ],
+  [
+    "iconName:\"bug_report\",tooltip:\"Trajectory Debug View\",onClick:q",
+    "iconName:\"bug_report\",tooltip:\"轨迹调试视图\",onClick:q"
+  ],
+  [
+    "description:a=>a.voiceIsInternal?\"The voice Jetski speaks with.\":chrome.i18n.getMessage(\"6862497804",
+    "description:a=>a.voiceIsInternal?\"Jetski 说话使用的语音。\":chrome.i18n.getMessage(\"6862497804"
+  ],
+  [
+    "{label:g,description:b?\"The voice Jetski speaks with.\":h,",
+    "{label:g,description:b?\"Jetski 说话使用的语音。\":h,"
+  ],
+  [
+    "description:a=>a.voiceIsInternal?\"How loud Jetski's voice is.\":chrome.i18n.getMessage(\"4462573099",
+    "description:a=>a.voiceIsInternal?\"Jetski 语音的音量大小。\":chrome.i18n.getMessage(\"4462573099"
+  ],
+  [
+    "{label:f,description:c?\"How loud Jetski's voice is.\":n,",
+    "{label:f,description:c?\"Jetski 语音的音量大小。\":n,"
+  ],
+  [
+    "\"devTooling.resetOnboarding\",label:\"Developer: Reset Onboarding\"},T7c={id:\"devTooling.resetNux\",label:\"Developer: Reset NUX\"}",
+    "\"devTooling.resetOnboarding\",label:\"开发者：重置引导\"},T7c={id:\"devTooling.resetNux\",label:\"开发者：重置新用户体验\"}"
+  ],
+  [
+    ".isAdminDisabled&&!a.isReady)return\"Turned off by your admin\";if(!a.isReady){if(a.signInCount>0)return\"Needs sign-in\";",
+    ".isAdminDisabled&&!a.isReady)return\"已被您的管理员关闭\";if(!a.isReady){if(a.signInCount>0)return\"需要登录\";"
+  ],
+  [
+    "key:Cq(ya.forkCascadeId),group:\"Side Questions\",label:ya.title",
+    "key:Cq(ya.forkCascadeId),group:\"旁路提问\",label:ya.title"
+  ],
+  [
+    "var b=q$a===\"windows\"?\"Privacy Settings\":\"System Settings\";return{message:`Microphone blocked. Allow in ${b}.`,settingsLink:{before:\"Microphone blocked. Allow in \",label:b,after:\".\",open:a}}",
+    "var b=q$a===\"windows\"?\"隐私设置\":\"系统设置\";return{message:`麦克风已被阻止，请在${b}中允许访问。`,settingsLink:{before:\"麦克风已被阻止，请在\",label:b,after:\"中允许访问。\",open:a}}"
+  ],
+  [
+    "throw new DOMException(\"Microphone blocked\",\"NotAllowedError\")",
+    "throw new DOMException(\"麦克风已被阻止\",\"NotAllowedError\")"
+  ],
+  [
+    "return{accepted:!1,retryError:\"Authorization code sign-in is unavailable in this version.\"}",
+    "return{accepted:!1,retryError:\"此版本不支持授权码登录。\"}"
+  ],
+  [
+    "\"side-question-unavailable\",title:\"This side question isn't available in this conversation.\"",
+    "\"side-question-unavailable\",title:\"此对话中不支持该旁路提问。\""
+  ],
+  [
+    "\"aria-label\":F?\"Agent name\":\"Coordinator name\",className:ij(\"min-w-0 flex-1\"",
+    "\"aria-label\":F?\"智能体名称\":\"协调者名称\",className:ij(\"min-w-0 flex-1\""
+  ],
+  [
+    "maxLength:160,value:f,\"aria-label\":\"Coordinator name\",className:ij(\"min-w-0 flex-1\"",
+    "maxLength:160,value:f,\"aria-label\":\"协调者名称\",className:ij(\"min-w-0 flex-1\""
+  ],
+  [
+    "placeholder:F?\"What should this agent accomplish?\":\"What should this coordinator accomplish?\",\"aria-label\":F?\"Agent goal\":\"Coordinator goal\"",
+    "placeholder:F?\"此智能体应完成什么目标？\":\"此协调者应完成什么目标？\",\"aria-label\":F?\"智能体目标\":\"协调者目标\""
+  ],
+  [
+    "className:\"text-sm max-w-[220px]\"},\"Google3 projects are being deprecated. Select a CitC workspace instead.\")",
+    "className:\"text-sm max-w-[220px]\"},\"Google3 项目即将弃用，请改选 CitC 工作区。\")"
+  ],
+  [
+    "H.createElement(\"div\",null,\"Change VCS in General settings, under Advanced\")",
+    "H.createElement(\"div\",null,\"可在“常规”设置的“高级”选项中更改 VCS\")"
+  ],
+  [
+    "y-[max(0px,calc((1lh-1cap)/2))]\"},\n\"Default (Gemini Pro)\"",
+    "y-[max(0px,calc((1lh-1cap)/2))]\"},\n\"默认（Gemini Pro）\""
+  ],
+  [
+    "Da=E?\"Default (Gemini Pro)\":(Da=n.find(na=>na.value===G)??r)?b",
+    "Da=E?\"默认（Gemini Pro）\":(Da=n.find(na=>na.value===G)??r)?b"
+  ],
+  [
+    "Y=B?\"Default (Gemini Pro)\":T?bFc(T,l,g):Y",
+    "Y=B?\"默认（Gemini Pro）\":T?bFc(T,l,g):Y"
+  ],
+  [
+    "Xcb=a=>{a=Wz(a);return a===\"now\"?\"just now\":`${a} ago`}",
+    "Xcb=a=>{a=Wz(a);return a===\"now\"?\"刚刚\":`${a}前`}"
+  ],
+  [
+    "\"strong\",{style:{fontSize:\"1rem\"}},\"Something went wrong!\")",
+    "\"strong\",{style:{fontSize:\"1rem\"}},\"出错了！\")"
+  ],
+  [
+    "variant:\"secondary\",size:\"sm\",onClick:a},\"Chat anyways\")",
+    "variant:\"secondary\",size:\"sm\",onClick:a},\"仍然对话\")"
+  ],
+  [
+    "XQb=js?\"Cmd+click to open\":\"Ctrl+click to open\"",
+    "XQb=js?\"按住 Cmd 点击打开\":\"按住 Ctrl 点击打开\""
+  ],
+  [
+    "screen:\"General\",label:\"Use full VCS clones for Best of N\",",
+    "screen:\"General\",label:\"为 Best of N 使用完整 VCS 克隆\","
+  ],
+  [
+    "description:\"VCS used when creating a new workspace, including workspaces generated based off your initial prompt.\"",
+    "description:\"创建新工作区（包括根据初始提示词生成的工作区）时使用的 VCS。\""
+  ],
+  [
+    "h?.isGoogleInternal===!1?K:\"Choose Jetski's Voice\")",
+    "h?.isGoogleInternal===!1?K:\"选择 Jetski 语音\")"
+  ],
+  [
+    "label:\"ELMO Composite\",description:\"Run Jetski Live on the ELMO composite voice actor.\"",
+    "label:\"ELMO 复合语音\",description:\"在 ELMO 复合配音演员上运行 Jetski Live。\""
+  ],
+  [
+    "if(!n)return{ok:!1,error:\"Plugin installation is not available.\"}",
+    "if(!n)return{ok:!1,error:\"插件安装不可用。\"}"
+  ],
+  [
+    "if(!l)return{ok:!1,error:\"Bundle installation is not available.\"}",
+    "if(!l)return{ok:!1,error:\"套件安装不可用。\"}"
+  ],
+  [
+    "if(!m)return{ok:!1,error:\"Bundle membership updates are not available.\"}",
+    "if(!m)return{ok:!1,error:\"套件成员更新不可用。\"}"
+  ],
+  [
+    "H.createElement(uT,{title:\"Google3 Configuration\"}",
+    "H.createElement(uT,{title:\"Google3 配置\"}"
+  ],
+  [
+    "\"Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires \"",
+    "\"配置浏览器子智能体（通过 /browser 调用）允许与拒绝的 URL。需要 \""
+  ],
+  [
+    "{id:\"view-debug\",label:\"View Debug\",icon:c4(\"bug_report\")",
+    "{id:\"view-debug\",label:\"查看调试\",icon:c4(\"bug_report\")"
+  ],
+  [
+    "rows:Hb,noun:\"skills and rules\",emptyNote:",
+    "rows:Hb,noun:\"技能与规则\",emptyNote:"
+  ],
+  [
+    "title:Ma?\"Disabled by your organization\":ha.disabledReason||void 0",
+    "title:Ma?\"已被您的组织禁用\":ha.disabledReason||void 0"
+  ],
+  [
+    "title:u?\"Disabled by your organization\":\nE.disabledReason||void 0",
+    "title:u?\"已被您的组织禁用\":\nE.disabledReason||void 0"
+  ],
+  [
+    "Kd(\"Audio transcription session timed out during rollover\")",
+    "Kd(\"音频转录会话在轮换期间超时\")"
+  ],
+  [
+    "Ma(zc?\"Audio transcription stream backpressured\":\"Audio transcription connection timed out before session was ready\",Ha,Sb)",
+    "Ma(zc?\"音频转录流背压过载\":\"音频转录连接在会话就绪前超时\",Ha,Sb)"
+  ],
+  [
+    "Ma(\"Audio transcription stream backpressured\",hb,Ua):Ta(hb,{abort:!0}):Ma(\"Audio transcription timed out before session was ready\",hb,Ua)",
+    "Ma(\"音频转录流背压过载\",hb,Ua):Ta(hb,{abort:!0}):Ma(\"音频转录在会话就绪前超时\",hb,Ua)"
+  ],
+  [
+    "default:return b||\"Host microphone capture failed\"",
+    "default:return b||\"主机麦克风采集失败\""
+  ],
+  [
+    "eGeneration)throw new aQ(\"BROWSER_DISABLED\",\"Browser is disabled by administrator\");b=a.conversations.get(b)",
+    "eGeneration)throw new aQ(\"BROWSER_DISABLED\",\"管理员已禁用浏览器\");b=a.conversations.get(b)"
+  ],
+  [
+    "r?k.signal.reason:new aQ(\"BROWSER_DISABLED\",\"Browser is disabled by administrator\");var l=h?.agentOwned??!0",
+    "r?k.signal.reason:new aQ(\"BROWSER_DISABLED\",\"管理员已禁用浏览器\");var l=h?.agentOwned??!0"
+  ],
+  [
+    "ation!==p)G.abort(new aQ(\"BROWSER_DISABLED\",\"Browser is disabled by administrator\"));else{var Q=K(J)",
+    "ation!==p)G.abort(new aQ(\"BROWSER_DISABLED\",\"管理员已禁用浏览器\"));else{var Q=K(J)"
+  ],
+  [
+    "eration!==p)throw new aQ(\"BROWSER_DISABLED\",\"Browser is disabled by administrator\");var l=q?t.subagents.get(q)",
+    "eration!==p)throw new aQ(\"BROWSER_DISABLED\",\"管理员已禁用浏览器\");var l=q?t.subagents.get(q)"
+  ],
+  [
+    "\"abort\",U);var ba=new aQ(\"BROWSER_DISABLED\",\"Browser is disabled by administrator\");G.abort(ba);Y(ba)",
+    "\"abort\",U);var ba=new aQ(\"BROWSER_DISABLED\",\"管理员已禁用浏览器\");G.abort(ba);Y(ba)"
+  ],
+  [
+    "neration+=1;var a=new aQ(\"BROWSER_DISABLED\",\"Browser is disabled by administrator\");for(let c of this.conversations.values())",
+    "neration+=1;var a=new aQ(\"BROWSER_DISABLED\",\"管理员已禁用浏览器\");for(let c of this.conversations.values())"
+  ],
+  [
+    "errorCode:\"BROWSER_DISABLED\",errorMessage:\"Browser is disabled by administrator\"}),error:\"Browser is disabled by administrator\",errorCode:\"BROWSER_DISABLED\"",
+    "errorCode:\"BROWSER_DISABLED\",errorMessage:\"管理员已禁用浏览器\"}),error:\"管理员已禁用浏览器\",errorCode:\"BROWSER_DISABLED\""
+  ],
+  [
+    "nSd=a=>({label:\"ABFS Workspace (Beta)\"",
+    "nSd=a=>({label:\"ABFS 工作区（Beta）\""
+  ],
+  [
+    "a.getMediaAttachments().length>=c?(a.showUploadError?.(\"Maximum number of attachments reached\"),null)",
+    "a.getMediaAttachments().length>=c?(a.showUploadError?.(\"已达到附件数量上限\"),null)"
+  ],
+  [
+    "q.getMediaAttachments().length>=d)q.showUploadError?.(\"Maximum number of attachments reached\");",
+    "q.getMediaAttachments().length>=d)q.showUploadError?.(\"已达到附件数量上限\");"
+  ],
+  [
+    "var Gwc={engine:\"iframe\",newTabLabel:\"New Preview\",get paneTitle(){return Ewc()}",
+    "var Gwc={engine:\"iframe\",newTabLabel:\"新建预览\",get paneTitle(){return Ewc()}"
+  ],
+  [
+    "Hwc={engine:\"iframe\",newTabLabel:\"New Preview\",get paneTitle(){return Ewc()}",
+    "Hwc={engine:\"iframe\",newTabLabel:\"新建预览\",get paneTitle(){return Ewc()}"
+  ],
+  [
+    "Iwc={engine:\"webview\",newTabLabel:\"New Browser\",get paneTitle(){return Fwc()}",
+    "Iwc={engine:\"webview\",newTabLabel:\"新建浏览器\",get paneTitle(){return Fwc()}"
+  ],
+  [
+    "Jwc={engine:\"remote_stream\",newTabLabel:\"New Browser\",get paneTitle(){return Fwc()}",
+    "Jwc={engine:\"remote_stream\",newTabLabel:\"新建浏览器\",get paneTitle(){return Fwc()}"
+  ],
+  [
+    "a.buildBindings.liveBrowser.mendelCustomFlag},feature:{engine:\"extension\",newTabLabel:\"New Browser\",paneTitle:\"Browser\",openLinkMenuItem:{id:\"open-in-preview\",label:\"Open in Side Panel\"",
+    "a.buildBindings.liveBrowser.mendelCustomFlag},feature:{engine:\"extension\",newTabLabel:\"新建浏览器\",paneTitle:\"浏览器\",openLinkMenuItem:{id:\"open-in-preview\",label:\"在侧边面板中打开\""
+  ],
+  [
+    "a.buildBindings.liveBrowser.unifiedMendelCustomFlag},feature:{engine:\"extension\",newTabLabel:\"New Browser\",paneTitle:\"Browser\",openLinkMenuItem:{id:\"open-in-preview\",label:\"Open in Side Panel\"",
+    "a.buildBindings.liveBrowser.unifiedMendelCustomFlag},feature:{engine:\"extension\",newTabLabel:\"新建浏览器\",paneTitle:\"浏览器\",openLinkMenuItem:{id:\"open-in-preview\",label:\"在侧边面板中打开\""
+  ],
+  [
+    "title:k?a?\"Agents\":\"Browser\":\"Computer\"",
+    "title:k?a?\"智能体\":\"浏览器\":\"本机\""
+  ]
+]

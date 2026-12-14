@@ -61,7 +61,7 @@ function extractUiPhrases(rules) {
             const candidate = match[1];
             if (!/\s/.test(candidate)) continue;
             if (!/[A-Za-z]{2,}/.test(candidate)) continue;
-            if (/^(https?:\/\/|\/|\.\/|\.\.\/|text-|bg-|flex|grid|border-|rounded|px-|py-|mx-|my-|w-|h-|gap-|font-|cursor-|select-|hover:|focus:)/.test(candidate)) continue;
+            if (/^(https?:\/\/|\/|\.\/|\.\.\/|text-|bg-|flex|grid|border-|rounded|p-\d|m-\d|px-|py-|pt-|pb-|pl-|pr-|mx-|my-|mt-|mb-|ml-|mr-|w-|h-|gap-|space-|items-|justify-|font-|cursor-|select-|hover:|focus:)/.test(candidate)) continue;
             if (TECHNICAL_LITERALS.has(candidate)) continue;
             if (to.includes(`"${candidate}"`)) continue;
             phrases.add(candidate);
