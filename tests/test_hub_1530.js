@@ -34,6 +34,9 @@ test('agy 1.5.30 selects its exact frontend identity and retains the last accept
     assert.notEqual(profile.cacheSha256, sourceSha256);
     assert.ok(FRONTEND_PROFILES.some(entry => entry.rulesModule === 'agy_hub_web_1530' &&
         entry.sourceSha256 === sourceSha256 &&
+        entry.cacheSha256 === 'dbbaf6017444e32c72e7222f77ff753c26e82a9301da449eb297b71d70fc6b54'));
+    assert.ok(FRONTEND_PROFILES.some(entry => entry.rulesModule === 'agy_hub_web_1530' &&
+        entry.sourceSha256 === sourceSha256 &&
         entry.cacheSha256 === '72e93f80c6769c7019a80b2bcf9d27326352d02e9c02e0442883f6731782ebea'));
     assert.ok(FRONTEND_PROFILES.some(entry => entry.rulesModule === 'agy_hub_web_1530' &&
         entry.sourceSha256 === sourceSha256 &&
@@ -53,7 +56,7 @@ test('agy 1.5.30 rules have zero unapproved free-identifier, ternary, template o
         'Promise', 'Error', 'DOMException', 'JSON', 'Intl', 'URL', 'URLSearchParams', 'console',
         'window', 'globalThis', 'document', 'navigator', 'undefined', 'NaN', 'Infinity',
         '__agFrontendText', '_agZhI18nOverrides',
-        '_agZhEffortLabel', '_agZhModelBadge', '_agZhQuotaGroups', '_agZhQuotaDesc', '_agZhPlanText', '_agZhUpgradeBtn', '_agZhAccTitle',
+        '_agZhEffortLabel', '_agZhModelBadge', '_agZhQuotaGroups', '_agZhQuotaDesc', '_agZhPlanText', '_agZhUpgradeBtn', '_agZhAccTitle', '_agZhStepNoun', '_agZhPermNames',
         '_agZhSystemCommands', '_agZhSystemCommandSource', '_agZhSystemCommandSearch', '_agZhSystemCommandDescription',
         '_agZhHubCatalogDescriptions', '_agZhHubCatalogDescription', '_agZhHubMarketShelves', '_agZhHubMarketShelf', '_agZhHubMarketCategory',
     ]);
@@ -300,6 +303,67 @@ test('[hub-upgrade:tool-cards] official agy 1.5.30 localizes ZOd tool status tab
         assert.deepEqual({ ...evalZodStatus({ A: false, q: false, G: false, l: false, J: 'Edited', p: 'edit_file', c: 2 }) }, { D: '已编辑文件', K: 'Edited' });
         assert.deepEqual({ ...evalZodStatus({ A: false, q: false, G: false, l: false, J: 'Wrote', p: 'write_file', c: 2 }) }, { D: '已写入文件', K: 'Wrote' });
         assert.deepEqual({ ...evalZodStatus({ A: false, q: false, G: true, l: false, J: 'Running', p: 'run_command', c: 4 }) }, { D: '已中断', K: 'Interrupted' });
+    });
+
+    await t.test('[hub-check:tool-cards/step-summaries-duration-and-approvals]', () => {
+        // 1. Duration formatter Yz + step noun / perm helpers
+        const yzFrag = fragment(candidate, '_agZhStepNoun=n=>', ';var adb=()=>');
+        const yzEnv = vm.runInNewContext(`var ${yzFrag};({ Yz, _agZhStepNoun, _agZhPermNames })`);
+        assert.equal(yzEnv.Yz(45000), '45 秒');
+        assert.equal(yzEnv.Yz(300000), '5 分钟');
+        assert.equal(yzEnv.Yz(3900000), '1 小时 5 分钟');
+        assert.equal(yzEnv.Yz(90060000), '1 天 1 小时 1 分钟');
+        assert.equal(yzEnv._agZhStepNoun('file'), '文件');
+        assert.equal(yzEnv._agZhStepNoun('artifacts'), '产物');
+        assert.equal(yzEnv._agZhPermNames.read_file, '读取文件');
+
+        // 2. Collapsed step-group summary qzd ("Explored file, ran commands, edited file" / "Ran commands")
+        const qzdFrag = fragment(candidate, 'function qzd({steps:a', 'function rzd(a)');
+        const qzd = vm.runInNewContext(`${qzdFrag};qzd`, {
+            tW: () => false,
+            sW: step => step.kind,
+            DQc: steps => steps[0]?.noun || '',
+            _agZhStepNoun: yzEnv._agZhStepNoun,
+            chrome: { i18n: { getMessage: () => '已完成' } },
+        });
+        assert.equal(
+            qzd({ steps: [{ kind: 'other', noun: 'file' }, { kind: 'terminal' }, { kind: 'terminal' }, { kind: 'edit', noun: 'file' }], isRunning: false }),
+            '已探索文件、已运行命令、已编辑文件'
+        );
+        assert.equal(qzd({ steps: [{ kind: 'terminal' }, { kind: 'terminal' }], isRunning: false }), '已运行命令');
+        assert.equal(qzd({ steps: [{ kind: 'other', noun: 'artifact' }, { kind: 'edit', noun: 'artifact' }], isRunning: false }), '已探索产物、已编辑产物');
+
+        // 3. Complete TCd + codeAction + viewFile step summary renderers
+        const tcdFrag = fragment(candidate, 'var TCd={', 'function UCd(');
+        const TCd = vm.runInNewContext(`${tcdFrag};TCd`, { T2: uri => uri });
+        assert.equal(TCd.grepSearch({ query: 'foo' }), '已搜索 “foo”');
+        assert.equal(TCd.find({ pattern: '*.js' }), '已搜索文件：*.js');
+        assert.equal(TCd.codeSearch({ query: 'bar' }), '代码搜索：“bar”');
+        assert.equal(TCd.internalSearch({ query: 'baz' }), '内部搜索：“baz”');
+        assert.equal(TCd.listDirectory({ directoryPathUri: 'src' }), '已列出目录 src');
+        assert.equal(TCd.browserSubagent({ taskName: 'login' }), '浏览器任务：“login”');
+        assert.equal(TCd.openBrowserUrl({ url: 'https://example.com' }), '已打开浏览器：https://example.com');
+        assert.equal(TCd.readUrlContent({ url: 'https://example.com' }), '已读取网址：https://example.com');
+        assert.equal(TCd.searchWeb({ query: 'docs' }), '已搜索网页：“docs”');
+        assert.equal(TCd.invokeSubagent({ subagentName: 'reviewer' }), '已调用子智能体：reviewer');
+        assert.equal(TCd.gitCommit(), 'Git 提交');
+
+        const fileRenderers = vm.runInNewContext(
+            `({codeAction:function(a){if(a.step.case!=="codeAction")return null;a=a.step.value;var b=SM(a),c=T2(b);${fragment(candidate, 'switch(a.actionSpec?.spec.case){case "createFile"', ',runCommand:function')}})`,
+            { Sf: x => x, SM: a => a.path, T2: p => p, Sw: n => String(n) }
+        );
+        assert.equal(fileRenderers.codeAction({ step: { case: 'codeAction', value: { path: 'a.js', actionSpec: { spec: { case: 'createFile' } } } } }), '已创建 a.js');
+        assert.equal(fileRenderers.codeAction({ step: { case: 'codeAction', value: { path: 'a.js', actionSpec: { spec: { case: 'deleteFile' } } } } }), '已删除 a.js');
+        assert.equal(fileRenderers.codeAction({ step: { case: 'codeAction', value: { path: 'a.js', actionSpec: { spec: { case: 'edit' } } } } }), '已编辑 a.js');
+        assert.equal(fileRenderers.viewFile({ step: { case: 'viewFile', value: { absolutePathUri: 'b.js', startLine: 1, endLine: 20 } } }), '已查看 b.js:1-20');
+
+        // 4. Step progress counters, progress updates collapsible & waiting approval text
+        assert.ok(candidate.includes('a=[g>0?`${f}/${g} 步`:"",k>0?`${k} 项失败`:"",h>0?`${h} 项已跳过`:""]'));
+        assert.ok(candidate.includes('"aria-label":`已完成 ${P.done}/${P.total} 步`'));
+        assert.ok(candidate.includes('ca=ja?`${ca} 个浏览器步骤`:Nyd(ca)'));
+        assert.ok(candidate.includes('q=h>n?q(`仅显示最近 ${r.length} 个浏览器步骤`):null'));
+        assert.ok(candidate.includes('u=`${u} 条更新`;r=r>0?`已工作 ${Yz(r)} \\u00b7 ${u}`:u;'));
+        assert.ok(candidate.includes('if(b)return{text:`等待批准${_agZhPermNames[b]??"访问"}${g?.target?`：${g.target}`:""}`,action:b,toolName:a'));
     });
 });
 

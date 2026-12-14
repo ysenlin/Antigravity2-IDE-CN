@@ -63,6 +63,8 @@ const FRONTEND_PROFILES = Object.freeze([
     Object.freeze({ sourceSha256: '1de3598e166228ceb8bd93c38342e646e82c93aab444ffe3030a384ac191ca3d', rulesModule: 'agy_hub_web_1522',
         rulesSha256: '80da9945909ba09052a604cd7442e012a4fa7ae2f29cdf68aaacc3ceb3bd81b1', cacheSha256: 'ae622f3592fa657e2503c4748d362f6f3af948ab1cabe38afb249fb46fd9c9e4' }),
     Object.freeze({ sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5', rulesModule: 'agy_hub_web_1530',
+        rulesSha256: '4401290a2389a9dd30cc5c9943969c300a7adfa0435192f5a8951643e616d2b6', cacheSha256: '1498e488149a3cdaf37a17b24f04a7bdf56857712f9e1d034292698086be847a' }),
+    Object.freeze({ sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5', rulesModule: 'agy_hub_web_1530',
         rulesSha256: '1e22130035b1b7e6550d72437ee0b41972f90b924f007a2e2312118af948589c', cacheSha256: 'dbbaf6017444e32c72e7222f77ff753c26e82a9301da449eb297b71d70fc6b54' }),
     Object.freeze({ sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5', rulesModule: 'agy_hub_web_1530',
         rulesSha256: '44011a127d311551b505753c39d7ccf5d477ed83af1e339e39682db8d795721b', cacheSha256: '72e93f80c6769c7019a80b2bcf9d27326352d02e9c02e0442883f6731782ebea' }),

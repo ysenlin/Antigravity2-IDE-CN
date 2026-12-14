@@ -136,8 +136,8 @@ test('Official i18n-native module gate enforces its own scenarios and checks wit
     ];
     const pass = await checkScenarios(events, mod);
     assert.deepEqual(pass.problems, []);
-    assert.equal(pass.checksPassed, 9);
-    assert.equal(pass.checksRequired, 9);
+    assert.equal(pass.checksPassed, 10);
+    assert.equal(pass.checksRequired, 10);
 
     const missing = await checkScenarios(events.filter(e => e.data.name !== checkEvent('tool-cards/zod-status-and-summaries').data.name), mod);
     assert.deepEqual(missing.problems, ['缺少回归检查 tool-cards/zod-status-and-summaries']);
