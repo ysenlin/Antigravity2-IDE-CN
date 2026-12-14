@@ -32,6 +32,12 @@ test('agy 1.5.30 selects its exact frontend identity and retains the last accept
     assert.equal(profile?.rulesModule, 'agy_hub_web_1530');
     assert.equal(profile.rulesSha256, sha(JSON.stringify(rules)));
     assert.notEqual(profile.cacheSha256, sourceSha256);
+    assert.ok(FRONTEND_PROFILES.some(entry => entry.rulesModule === 'agy_hub_web_1530' &&
+        entry.sourceSha256 === sourceSha256 &&
+        entry.cacheSha256 === '72e93f80c6769c7019a80b2bcf9d27326352d02e9c02e0442883f6731782ebea'));
+    assert.ok(FRONTEND_PROFILES.some(entry => entry.rulesModule === 'agy_hub_web_1530' &&
+        entry.sourceSha256 === sourceSha256 &&
+        entry.cacheSha256 === '23ea1c219b77f5e134b1d99e211cfd22a74355d4288c5e937244202ad01915c7'));
     assert.ok(FRONTEND_PROFILES.some(entry => entry.rulesModule === 'agy_hub_web_1527' &&
         entry.sourceSha256 === '7a6384198265e84911c286218414bc226a31a344412497131123e0f21dbd4771' &&
         entry.cacheSha256 === '3add199f8073f0a7a49bdfac3a8e8d98407595ee0e8b773cda2f8c53270c85ed'));
@@ -43,14 +49,18 @@ test('agy 1.5.30 rules have zero unapproved free-identifier, ternary, template o
         'do', 'else', 'enum', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import',
         'in', 'instanceof', 'let', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true',
         'try', 'typeof', 'var', 'void', 'while', 'with', 'yield', 'of', 'get', 'set', 'async',
-        'Object', 'Array', 'String', 'Number', 'Boolean', 'Math', 'Date', 'RegExp', 'Map', 'Set',
+        'Object', 'Array', 'String', 'Number', 'Boolean', 'Math', 'Date', 'RegExp', 'Map', 'Set', 'WeakMap',
         'Promise', 'Error', 'DOMException', 'JSON', 'Intl', 'URL', 'URLSearchParams', 'console',
         'window', 'globalThis', 'document', 'navigator', 'undefined', 'NaN', 'Infinity',
         '__agFrontendText', '_agZhI18nOverrides',
+        '_agZhEffortLabel', '_agZhModelBadge', '_agZhQuotaGroups', '_agZhQuotaDesc', '_agZhPlanText', '_agZhUpgradeBtn', '_agZhAccTitle',
+        '_agZhSystemCommands', '_agZhSystemCommandSource', '_agZhSystemCommandSearch', '_agZhSystemCommandDescription',
+        '_agZhHubCatalogDescriptions', '_agZhHubCatalogDescription', '_agZhHubMarketShelves', '_agZhHubMarketShelf', '_agZhHubMarketCategory',
     ]);
-    // Explicitly verified outer-scope bindings for the ZOd status-table injection rule
+    // Explicitly verified outer-scope bindings for injected rules in main_1530.js
     const APPROVED_OUTER_BINDINGS = new Map([
         ['var K=(A?"Rejected":q?"Canceled":G?"Interrupted":void 0)||(l&&J==="Running"?"Ran":J);l=f?.interaction', new Set(['c', 'N', 'p', 'D'])],
+        ['g.queryMatches={label:h.labelMatch,description:h.descriptionMatch};return{item:g,score:Math.max(h.score,k.score>>2)}}', new Set(['vVb'])],
     ]);
     const violations = [];
     for (let i = 0; i < rules.length; i++) {
@@ -60,6 +70,7 @@ test('agy 1.5.30 rules have zero unapproved free-identifier, ternary, template o
             const esc = id.replace(/\$/g, '\\$');
             return new RegExp(`(?<![.\\w$])${esc}(?![\\w$])`).test(from)
                 || new RegExp(`(?:function|const|let|var)\\s+${esc}\\b`).test(to)
+                || new RegExp(`function\\s+[A-Za-z_$][\\w$]*\\s*\\([^)]*\\b${esc}\\b`).test(to)
                 || JS_BUILTINS.has(id)
                 || allowed.has(id);
         };
@@ -80,6 +91,20 @@ test('agy 1.5.30 rules have zero unapproved free-identifier, ternary, template o
         }
     }
     assert.deepEqual(violations, [], `unexpected identifier drift in agy_hub_web_1530: ${JSON.stringify(violations)}`);
+});
+
+test('agy 1.5.30 i18n overrides preserve paired $PLACEHOLDER$ tokens with zero stray $', () => {
+    const boot = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../translations/rules/agy_hub_web_1530/00-i18n-bootstrap-and-overrides.json'), 'utf8'));
+    const match = boot[1][1].match(/const _agZhI18nOverrides=(\{[\s\S]*?\});/);
+    assert.ok(match, 'missing _agZhI18nOverrides map');
+    const overrides = JSON.parse(match[1]);
+    const broken = [];
+    for (const [id, text] of Object.entries(overrides)) {
+        if (text.replace(/\$[A-Z0-9_]+\$/g, '').includes('$')) broken.push({ id, text });
+    }
+    assert.deepEqual(broken, [], `unpaired $ placeholder detected: ${JSON.stringify(broken)}`);
+    assert.equal(overrides['2659604704542683167'], '$START_LEAD$在终端中运行$END_LEAD$$AUTH_COMMAND$$START_TRAIL$$END_TRAIL$');
+    assert.equal(overrides['4444417941943065297'], '$START_LABEL$分叉自$END_LABEL$$START_PARENT$已删除对话$END_PARENT$');
 });
 
 test('[hub-upgrade:i18n-bootstrap] official agy 1.5.30 activates built-in zh-CN i18n, applies guarded overrides and falls back safely', async t => {
@@ -301,5 +326,54 @@ test('[hub-upgrade:dynamic-prelude] official agy 1.5.30 preserves __agFrontendTe
         assert.equal(ctx.__quotaUnknown, 'custom server message');
         assert.match(ctx.__quotaLabelDynamic, /5 小时限额剩余/);
         assert.match(ctx.__quota, /2 小时\s*后刷新/);
+    });
+
+    await t.test('[hub-check:dynamic-prelude/model-slash-quota-plan-marketplace]', () => {
+        // 1. Model effort, badge, quota groups, plan text
+        const helperBlock = fragment(candidate, 'function _agZhEffortLabel(label)', 'function sU(a,b,c)');
+        const helpers = vm.runInNewContext(`${helperBlock};({
+            effort: _agZhEffortLabel,
+            badge: _agZhModelBadge,
+            quotaGroups: _agZhQuotaGroups,
+            quotaDesc: _agZhQuotaDesc,
+            planText: _agZhPlanText,
+            upgradeBtn: _agZhUpgradeBtn,
+            accTitle: _agZhAccTitle,
+        })`);
+        assert.deepEqual(['Low', 'Medium', 'High', 'Max', 'Custom'].map(helpers.effort), ['低', '中', '高', '最高', 'Custom']);
+        assert.equal(helpers.badge({ tagTitle: 'New', tagDescription: 'For most deep reasoning and complex problems' }).tagTitle, '新功能');
+        assert.equal(helpers.badge({ tagTitle: 'New', tagDescription: 'For most deep reasoning and complex problems' }).tagDescription, '适合大多数深入推理和复杂问题。');
+        assert.equal(helpers.quotaGroups.get('Gemini Models'), 'Gemini 模型');
+        assert.equal(helpers.quotaGroups.get('Claude and GPT models'), 'Claude 和 GPT 模型');
+        assert.equal(helpers.quotaDesc('Models within this group: Gemini 4 Neon, Gemini 4 Carbon'), '此分组包含的模型：Gemini 4 Neon, Gemini 4 Carbon');
+        assert.equal(helpers.planText('You are subscribed to the best Google AI plan.'), '您已订阅最高级别的 Google AI 套餐。');
+        assert.equal(helpers.upgradeBtn('Upgrade to AI Ultra'), '升级到 AI Ultra');
+        assert.equal(helpers.accTitle({ key: 'skill_used', title: 'Skills Used' }), '已用技能');
+        assert.equal(helpers.accTitle({ key: 'other', title: 'Skills Used' }), 'Skills Used');
+
+        // 2. Built-in slash command descriptions (system-only, preserves user/plugin commands)
+        const slashBlock = fragment(candidate, 'const _agZhSystemCommands=new Map(', 'function DVb(a)');
+        const slashFn = vm.runInNewContext(`${slashBlock};_agZhSystemCommandDescription`, {
+            CVb: { getItemLabel: () => '' },
+            I: { SlashCommandType: { SYSTEM: 1, SKILL: 2 } },
+        });
+        assert.equal(slashFn({ title: 'goal', description: 'Run until the specified goal is completely finished.', info: { name: 'goal', type: 1 } }), '持续运行，直到完成指定目标。');
+        assert.equal(slashFn({ title: 'grill-me', description: 'Interview me to align on a plan.', info: { name: 'grill-me', type: 1 } }), '通过提问与我对齐计划。');
+        assert.equal(slashFn({ title: 'goal', description: 'Custom user command', info: { name: 'goal', type: 1, definitionPath: '/user/goal.md' } }), 'Custom user command');
+
+        // 3. Marketplace shelves, categories & catalog descriptions
+        const shelfBlock = fragment(candidate, 'const _agZhHubMarketShelves=new Map(', 'function Q4d()');
+        const market = vm.runInNewContext(`${shelfBlock};({ shelf: _agZhHubMarketShelf, cat: _agZhHubMarketCategory })`);
+        assert.deepEqual([...market.shelf({ id: 'build', displayName: 'Build with Google', description: "Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud." })], ['使用 Google 平台开发', '使用 Android、Chrome、Gemini 和 Google Cloud 等 Google 开发者平台构建应用。']);
+        assert.equal(market.cat({ id: 'dev', label: 'Developer Tools' }), '开发者工具');
+        assert.equal(market.cat({ id: 'more', label: 'More Plugins' }), '更多插件');
+
+        const catalogBlock = fragment(candidate, 'const _agZhHubCatalogDescriptions=new Map(', 'function j3({');
+        const catalogDesc = vm.runInNewContext(`${catalogBlock};_agZhHubCatalogDescription`);
+        assert.equal(
+            catalogDesc({ id: 'antigravity-plugins-partners/plugin/figma', marketplace: 'antigravity-plugins-partners', displayName: 'Figma', description: 'Turn Figma designs into production code, map components with Code Connect, and create or edit Figma files in Antigravity.' }),
+            '在 Antigravity 中将 Figma 设计转为生产代码、通过 Code Connect 映射组件，并创建或编辑 Figma 文件。'
+        );
+        assert.equal(catalogDesc({ id: 'custom/plugin/x', marketplace: 'custom', displayName: 'X', description: 'Third party plugin' }), 'Third party plugin');
     });
 });

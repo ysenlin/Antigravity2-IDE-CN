@@ -63,6 +63,10 @@ const FRONTEND_PROFILES = Object.freeze([
     Object.freeze({ sourceSha256: '1de3598e166228ceb8bd93c38342e646e82c93aab444ffe3030a384ac191ca3d', rulesModule: 'agy_hub_web_1522',
         rulesSha256: '80da9945909ba09052a604cd7442e012a4fa7ae2f29cdf68aaacc3ceb3bd81b1', cacheSha256: 'ae622f3592fa657e2503c4748d362f6f3af948ab1cabe38afb249fb46fd9c9e4' }),
     Object.freeze({ sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5', rulesModule: 'agy_hub_web_1530',
+        rulesSha256: '1e22130035b1b7e6550d72437ee0b41972f90b924f007a2e2312118af948589c', cacheSha256: 'dbbaf6017444e32c72e7222f77ff753c26e82a9301da449eb297b71d70fc6b54' }),
+    Object.freeze({ sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5', rulesModule: 'agy_hub_web_1530',
+        rulesSha256: '44011a127d311551b505753c39d7ccf5d477ed83af1e339e39682db8d795721b', cacheSha256: '72e93f80c6769c7019a80b2bcf9d27326352d02e9c02e0442883f6731782ebea' }),
+    Object.freeze({ sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5', rulesModule: 'agy_hub_web_1530',
         rulesSha256: '48d83cb4aed710f4a4f82617e6af36f3bde41e4ae3c9201186d64f1fc94eed52', cacheSha256: '23ea1c219b77f5e134b1d99e211cfd22a74355d4288c5e937244202ad01915c7' }),
     Object.freeze({ sourceSha256: '7a6384198265e84911c286218414bc226a31a344412497131123e0f21dbd4771', rulesModule: 'agy_hub_web_1527',
         rulesSha256: 'cf82e1021f711587c16456f074abf5a488da6bdc44ee91bd0d1535e3f5683477', cacheSha256: 'fc07ea82e77d20dbae6b4596532a398ea0bbecc8042defb8d4b2c87b4547f96e' }),
@@ -169,4 +173,32 @@ const MANAGED_PROFILES = Object.freeze([...LEGACY_PROFILES, ...LEGACY_PROFILES.f
     .map(frontend => Object.freeze({ ...profile, ...frontend,
         id: profile.id + '-frontend-' + require('node:crypto').createHash('sha256').update(JSON.stringify(frontend)).digest('hex') })))]);
 
-module.exports = { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES };
+// Release-confirmed official agy binaries pinned by versioned storage URL + digests.
+// Default install converges to this confirmed version and keeps the managed slot locked,
+// without depending on a stale ~/.gemini/bin/agy shared slot.
+const PINNED_TARGET_AGY = Object.freeze([
+    Object.freeze({
+        ideVersion: '2.10.0', commit: 'e712547946e22d9e25f4b8d2c262da5f6862ac8b',
+        platform: 'darwin', arch: 'arm64', version: '1.5.30',
+        url: 'https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/darwin-arm/cli_mac_arm64.tar.gz',
+        sha256: 'c211043dbfdc7883dd93be668cddb0677fb95ddfeaeb5a14a732016c8755bb5e',
+        sha512: 'e6fcb2c45c73fb3865dd7e15c41a42d93c2d20133dd99899f74e369f9e2580a40cd42b231c047948e2d41aef7400808a6a64b65002a321a5ae330f6c64c039c6',
+        rawSha256: '7cd27f5a70f4ac8987f71f63bd46cea9be4eb02eb7782495dce665c7b37adc11',
+        rawSha512: 'd02a51d991d1ae7a4ede4cdfb734caeb70dffe5946ba206c90d52d58e5d40a91ece544230ba7724aad3a9dcd5f56a7034f1b4d6bd3fb400f15e9d52ef467af67',
+        maxArchiveBytes: 97826582, maxRawBytes: 278092704,
+        sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5',
+    }),
+    Object.freeze({
+        ideVersion: '2.10.0', commit: 'e712547946e22d9e25f4b8d2c262da5f6862ac8b',
+        platform: 'win32', arch: 'x64', version: '1.5.30',
+        url: 'https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/windows-x64/cli_windows_x64.exe',
+        sha256: '5e7a6620d8b46f020381b7e0b39b40eb962714e6c41f603dbb3311085c8efd66',
+        sha512: '734b2590ffa9b23b9f8a0e8328d9a74ed0daa9f46e6552c3abdc945827365235e4323d7d4d782c8e748d4653cba4763bef5b29c881c62e7022b2cf5ccee4d31d',
+        rawSha256: '5e7a6620d8b46f020381b7e0b39b40eb962714e6c41f603dbb3311085c8efd66',
+        rawSha512: '734b2590ffa9b23b9f8a0e8328d9a74ed0daa9f46e6552c3abdc945827365235e4323d7d4d782c8e748d4653cba4763bef5b29c881c62e7022b2cf5ccee4d31d',
+        maxRawBytes: 300578048,
+        sourceSha256: '4a38a0567448af8f1f04aa731876f25df6edc32028561b39669ae9259898c1a5',
+    }),
+]);
+
+module.exports = { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES, PINNED_TARGET_AGY };

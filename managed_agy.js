@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const cp = require('node:child_process');
 const zlib = require('node:zlib');
 const vm = require('node:vm');
-const { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES } = require('./managed_agy_profiles');
+const { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES, PINNED_TARGET_AGY } = require('./managed_agy_profiles');
 const { createTitlePromptCandidate } = require('./title_prompt_patch');
 const { compileDomFallbackSource, currentDomFallbackSha256 } = require('./dom_fallback');
 const { createWindowsSecurity } = require('./managed_windows');
@@ -609,9 +609,10 @@ function recoverTransactionLocked(options) {
         // Validate all payloads before the first recovery write.
         for (const r of journal.records) if (r.beforeSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, `${r.index}.before`))) !== r.beforeSha256) refuse('journal-content', 'managed rollback payload changed');
         if (pointer.beforeSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, 'active.before'))) !== pointer.beforeSha256) refuse('journal-content', 'managed pointer rollback payload changed');
-        for (const r of [...journal.records].reverse()) writeState(r.target, r.beforeSha256, path.join(root, 'transactions', transaction.id, `${r.index}.before`), r.beforeMode,
+        assertStopped(options);
+        for (const r of [...journal.records].reverse()) if (!recordStateMatches(fileState(r.target), r, 'before')) writeState(r.target, r.beforeSha256, path.join(root, 'transactions', transaction.id, `${r.index}.before`), r.beforeMode,
             (target, content) => assertJournalImage(r, target, content, 'before', transaction), r.beforeAcl);
-        writeState(pointer.target, pointer.beforeSha256, path.join(root, 'transactions', transaction.id, 'active.before'), pointer.beforeMode,
+        if (!recordStateMatches(fileState(pointer.target), pointer, 'before')) writeState(pointer.target, pointer.beforeSha256, path.join(root, 'transactions', transaction.id, 'active.before'), pointer.beforeMode,
             (target, content) => assertJournalImage(pointer, target, content, 'before', options), pointer.beforeAcl);
         journal.metadata.forEach(record => writeMetadata(record, 'before', options));
         journal.state = 'restored'; atomic(paths.journal, json(journal));
@@ -621,9 +622,10 @@ function recoverTransactionLocked(options) {
         // signed after image rather than exposing a mixed generation.
         for (const r of journal.records) if (r.afterSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, `${r.index}.after`))) !== r.afterSha256) refuse('journal-content', 'managed completion payload changed');
         if (pointer.afterSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, 'active.after'))) !== pointer.afterSha256) refuse('journal-content', 'managed completion pointer changed');
-        for (const r of journal.records) writeState(r.target, r.afterSha256, path.join(root, 'transactions', transaction.id, `${r.index}.after`), r.mode,
+        assertStopped(options);
+        for (const r of journal.records) if (!recordStateMatches(fileState(r.target), r, 'after')) writeState(r.target, r.afterSha256, path.join(root, 'transactions', transaction.id, `${r.index}.after`), r.mode,
             (target, content) => assertJournalImage(r, target, content, 'after', transaction), r.afterAcl);
-        writeState(pointer.target, pointer.afterSha256, path.join(root, 'transactions', transaction.id, 'active.after'), pointer.mode,
+        if (!recordStateMatches(fileState(pointer.target), pointer, 'after')) writeState(pointer.target, pointer.afterSha256, path.join(root, 'transactions', transaction.id, 'active.after'), pointer.mode,
             (target, content) => assertJournalImage(pointer, target, content, 'after', options), pointer.afterAcl);
         journal.metadata.forEach(record => writeMetadata(record, 'after', options));
     }
@@ -944,6 +946,123 @@ function downloadSupportedOriginal(options) {
     } catch (error) { fs.rmSync(directory, { recursive: true }); throw error; }
 }
 
-module.exports = { MANAGED_PROFILES, FRONTEND_PROFILES, bindingFor, managedRoot, runtimeConfig, extractMainJS, prepareGeneration, verifyGeneration, inspectManaged,
+function pinnedTargetFor(binding) {
+    return (PINNED_TARGET_AGY || []).find(entry => sameIDERelease(entry, binding) && samePlatform(entry, binding)) || null;
+}
+function pinnedLocalCandidates(options, config) {
+    const candidates = [];
+    const shared = options.sharedPath || path.join(options.homeDir || os.homedir(), '.gemini', 'bin', config.binding.platform === 'win32' ? 'agy.exe' : 'agy');
+    if (shared && fs.existsSync(shared)) candidates.push(shared);
+    const generations = path.join(config.root, 'generations');
+    if (fs.existsSync(generations)) {
+        for (const id of fs.readdirSync(generations).sort()) {
+            if (!ID.test(id)) continue;
+            const original = path.join(generations, id, 'original.bin');
+            if (fs.existsSync(original)) candidates.push(original);
+        }
+    }
+    return candidates;
+}
+function admitPinnedTarget(options) {
+    const config = runtimeConfig(options);
+    const pin = pinnedTargetFor(config.binding);
+    if (!pin) refuse('pinned-target-missing', 'no source-pinned official agy target is defined for this IDE release');
+    const manifest = {
+        version: pin.version,
+        platform: pin.platform === 'win32' ? 'windows' : pin.platform,
+        arch: pin.arch === 'x64' ? 'amd64' : pin.arch,
+        url: pin.url,
+        sha256: pin.sha256,
+        sha512: pin.sha512,
+    };
+    const asset = config.binding.platform === 'win32' ? windowsProductAsset(manifest, config.binding) : macProductAsset(manifest, config.binding);
+    let matchedLocal = null;
+    for (const candidatePath of pinnedLocalCandidates(options, config)) {
+        try {
+            if (regular(candidatePath).size > pin.maxRawBytes) continue;
+            windows?.noReparsePaths([candidatePath]);
+            const raw = read(candidatePath);
+            if (sha(raw, 'sha512') !== pin.rawSha512 || sha(raw) !== pin.rawSha256) continue;
+            matchedLocal = { candidatePath, raw };
+            break;
+        } catch {
+            // Skip unreadable or non-matching local candidates before digest match.
+        }
+    }
+    if (matchedLocal) {
+        // Once digests match the exact pin, all signature, TOCTOU, ZIP and syntax checks fail closed without swallowing any error.
+        const { candidatePath, raw } = matchedLocal;
+        const known = sourceProfile(raw, config.binding, config.profiles, false, options);
+        if (config.binding.platform === 'win32') {
+            if (known) {
+                verifySignature(candidatePath, true, known);
+                if (!read(candidatePath).equals(raw)) refuse('source-changed', 'official source changed during signature verification');
+                return { sourcePath: candidatePath, profileID: known.id, sourceProfile: known, migration: { source: 'pinned-local-reuse', assetURL: asset.url } };
+            }
+            const admitted = admittedSource({ ...options, sourcePath: candidatePath }, raw, manifest);
+            if (admitted.sourceProfile.sourceSha256 !== pin.sourceSha256) refuse('source-identity', 'pinned local agy frontend differs from the pinned source identity');
+            return { ...admitted, migration: { source: 'pinned-local-reuse', assetURL: asset.url } };
+        }
+        verifySignature(candidatePath, true);
+        if (!read(candidatePath).equals(raw)) refuse('source-changed', 'official source changed during signature verification');
+        if (known) return { sourcePath: candidatePath, profileID: known.id, sourceProfile: known, migration: { source: 'pinned-local-reuse', assetURL: asset.url } };
+        const sourceJS = extractMainJS(raw, pin.sourceSha256); new vm.Script(sourceJS.toString('utf8'));
+        const frontend = frontendFor(sha(sourceJS), sourceJS, options);
+        const sourceProfileObj = Object.freeze({ id: 'darwin-arm64-pending-' + sha(raw), platform: 'darwin', arch: 'arm64',
+            ideVersion: config.binding.ideVersion, commit: config.binding.commit, version: pin.version, executableName: 'agy',
+            officialSha512: pin.rawSha512, officialSha256: pin.rawSha256, maxRawBytes: raw.length,
+            runtimeSha512: Object.freeze([pin.rawSha512]), ...frontend });
+        const admissionToken = Object.freeze({}); admissions.set(admissionToken, { binding: JSON.stringify(config.binding), sourceProfile: sourceProfileObj });
+        return { sourcePath: candidatePath, profileID: sourceProfileObj.id, sourceProfile: sourceProfileObj, admissionToken,
+            migration: { source: 'pinned-local-reuse', assetURL: asset.url } };
+    }
+    const directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ag-managed-download-')));
+    const executableName = config.binding.platform === 'win32' ? 'agy.exe' : 'agy';
+    const sourcePath = path.join(directory, executableName);
+    try {
+        windows?.protect(directory, true);
+        if (config.binding.platform === 'win32') {
+            fetchOfficial(asset.url, sourcePath, pin.maxRawBytes);
+            const raw = read(sourcePath);
+            if (sha(raw, 'sha512') !== pin.rawSha512 || sha(raw) !== pin.rawSha256) refuse('download-identity', 'downloaded pinned agy differs from the pinned raw digests');
+            const known = sourceProfile(raw, config.binding, config.profiles, false, options);
+            let imported;
+            if (known) {
+                verifySignature(sourcePath, true, known);
+                if (!read(sourcePath).equals(raw)) refuse('source-changed', 'official source changed during signature verification');
+                imported = { sourcePath, profileID: known.id, sourceProfile: known, migration: { source: 'pinned-official-download', assetURL: asset.url } };
+            } else {
+                imported = admittedSource({ ...options, sourcePath }, raw, manifest);
+                if (imported.sourceProfile.sourceSha256 !== pin.sourceSha256) refuse('source-identity', 'downloaded pinned agy frontend differs from the pinned source identity');
+                imported = { ...imported, migration: { source: 'pinned-official-download', assetURL: asset.url } };
+            }
+            return { ...imported, cleanup: () => fs.rmSync(directory, { recursive: true }) };
+        }
+        const archive = options.transportSourcePath || path.join(directory, 'official.tar.gz');
+        if (!options.transportSourcePath) fetchOfficial(asset.url, archive, pin.maxArchiveBytes || 128 * 1024 * 1024);
+        const { raw, transport } = extractMacProduct(archive, asset);
+        if (raw.length > pin.maxRawBytes || sha(raw, 'sha512') !== pin.rawSha512 || sha(raw) !== pin.rawSha256) refuse('download-identity', 'extracted pinned agy differs from the pinned raw digests');
+        durable(sourcePath, raw, 0o700); verifySignature(sourcePath, true);
+        if (!read(sourcePath).equals(raw)) refuse('source-changed', 'official source changed during signature verification');
+        const known = sourceProfile(raw, config.binding, config.profiles, false, options);
+        let imported;
+        if (known) imported = { sourcePath, profileID: known.id, sourceProfile: known, migration: { source: 'pinned-official-download', assetURL: asset.url } };
+        else {
+            const sourceJS = extractMainJS(raw, pin.sourceSha256); new vm.Script(sourceJS.toString('utf8'));
+            const frontend = frontendFor(sha(sourceJS), sourceJS, options);
+            const sourceProfileObj = Object.freeze({ id: 'darwin-arm64-pending-' + sha(raw), platform: 'darwin', arch: 'arm64',
+                ideVersion: config.binding.ideVersion, commit: config.binding.commit, version: pin.version, executableName: 'agy',
+                officialSha512: pin.rawSha512, officialSha256: pin.rawSha256, maxRawBytes: raw.length, transport,
+                runtimeSha512: Object.freeze([pin.rawSha512]), ...frontend });
+            const admissionToken = Object.freeze({}); admissions.set(admissionToken, { binding: JSON.stringify(config.binding), sourceProfile: sourceProfileObj });
+            imported = { sourcePath, profileID: sourceProfileObj.id, sourceProfile: sourceProfileObj, admissionToken,
+                migration: { source: 'pinned-official-download', assetURL: asset.url } };
+        }
+        return { ...imported, cleanup: () => fs.rmSync(directory, { recursive: true }) };
+    } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
+}
+
+module.exports = { MANAGED_PROFILES, FRONTEND_PROFILES, PINNED_TARGET_AGY, bindingFor, managedRoot, runtimeConfig, extractMainJS, prepareGeneration, verifyGeneration, inspectManaged,
     beginTransaction, publishTransactionFiles, publishTransactionMetadata, assertTransactionWrite, writeTransactionFile, activateTransaction, finishTransaction, recoverTransaction, findOfficialSource,
+    pinnedTargetFor, admitPinnedTarget,
     resolvePlatformBinary, matchesPinnedDigests, resolveSupportedAsset, validateTransportListing, extractSupportedTransport, downloadSupportedOriginal, officialManifestURL, sha };

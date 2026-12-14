@@ -102,6 +102,8 @@ test('installed Windows configuration is parsed from matching IDE code, never ad
     assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /ambiguous/);
     fs.writeFileSync(main, source); fs.writeFileSync(extension, source.replace('"schemaVersion":1', '"schemaVersion":2'));
     assert.throws(() => cli.readInstalledManagedConfig(options, inspection), /disagree/);
+    fs.writeFileSync(main, '// unpatched main without config\n'); fs.writeFileSync(extension, source);
+    assert.throws(() => cli.readInstalledManagedConfig(options, { ...inspection, patched: false }), /ambiguous/);
 });
 
 test('native recovery lock publishes closed status and releases after success or failure', {
@@ -255,7 +257,7 @@ test('explicit install refreshes only an admitted frontend revision and retains 
         assert.notEqual(current.generationID, manifest.generationID);
         assert.notEqual(current.manifest.cacheSha256, manifest.cacheSha256);
         assert.equal(current.manifest.cacheSha256, manager.FRONTEND_PROFILES.find(p => p.sourceSha256 === manifest.sourceSha256).cacheSha256);
-        assert.equal(cli.runInstallation('install', options).changed, false);
+        assert.equal(cli.runInstallation('install', { ...options, usePinnedTarget: false }).changed, false);
         const rollback = cli.runInstallation('rollback-managed', { ...options, generationID: manifest.generationID });
         assert.equal(rollback.ok, true, rollback.reason);
         assert.equal(inspect().generationID, manifest.generationID);
@@ -294,7 +296,7 @@ test('real Windows managed CLI keeps shared-slot upgrades separate from explicit
         const first = manager.inspectManaged({ ...inspectOptions, trustedConfig: trusted }).active;
         assert.equal(first.manifest.version, '1.4.12');
         const firstCache = fs.readFileSync(first.cachePath), firstBinary = fs.readFileSync(first.path);
-        const repeat = cli.runInstallation('install', options);
+        const repeat = cli.runInstallation('install', { ...options, usePinnedTarget: false });
         assert.equal(repeat.ok, true, repeat.reason); assert.equal(repeat.changed, false);
         assert.deepEqual(fs.readFileSync(sharedPath), shared);
 

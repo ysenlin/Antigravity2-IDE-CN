@@ -23,6 +23,7 @@ const I18N_NATIVE_CHECKS = [
     'hardcoded-ui/side-panel-and-errors',
     'tool-cards/zod-status-and-summaries',
     'dynamic-prelude/quota-and-no-side-effects',
+    'dynamic-prelude/model-slash-quota-plan-marketplace',
 ];
 
 function isI18nNativeModule(moduleName) {
