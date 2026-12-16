@@ -141,4 +141,11 @@ test('Official i18n-native module gate enforces its own scenarios and checks wit
 
     const missing = await checkScenarios(events.filter(e => e.data.name !== checkEvent('tool-cards/zod-status-and-summaries').data.name), mod);
     assert.deepEqual(missing.problems, ['缺少回归检查 tool-cards/zod-status-and-summaries']);
+    const newer = await checkScenarios(events, 'agy_hub_web_1531');
+    assert.deepEqual(newer.problems, [
+        '缺少回归场景 plugin-marketplace',
+        '缺少回归检查 i18n-bootstrap/official-catalogs',
+        '缺少回归检查 plugin-marketplace/cards-and-groups',
+        '缺少回归检查 plugin-marketplace/identity-and-remote',
+    ]);
 });

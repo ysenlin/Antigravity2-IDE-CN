@@ -47,53 +47,12 @@ test('agy 1.5.30 selects its exact frontend identity and retains the last accept
 });
 
 test('agy 1.5.30 rules have zero unapproved free-identifier, ternary, template or call drift', () => {
-    const JS_BUILTINS = new Set([
-        'await', 'break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete',
-        'do', 'else', 'enum', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import',
-        'in', 'instanceof', 'let', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true',
-        'try', 'typeof', 'var', 'void', 'while', 'with', 'yield', 'of', 'get', 'set', 'async',
-        'Object', 'Array', 'String', 'Number', 'Boolean', 'Math', 'Date', 'RegExp', 'Map', 'Set', 'WeakMap',
-        'Promise', 'Error', 'DOMException', 'JSON', 'Intl', 'URL', 'URLSearchParams', 'console',
-        'window', 'globalThis', 'document', 'navigator', 'undefined', 'NaN', 'Infinity',
-        '__agFrontendText', '_agZhI18nOverrides',
-        '_agZhEffortLabel', '_agZhModelBadge', '_agZhQuotaGroups', '_agZhQuotaDesc', '_agZhPlanText', '_agZhUpgradeBtn', '_agZhAccTitle', '_agZhStepNoun', '_agZhPermNames',
-        '_agZhSystemCommands', '_agZhSystemCommandSource', '_agZhSystemCommandSearch', '_agZhSystemCommandDescription',
-        '_agZhHubCatalogDescriptions', '_agZhHubCatalogDescription', '_agZhHubMarketShelves', '_agZhHubMarketShelf', '_agZhHubMarketCategory',
-    ]);
     // Explicitly verified outer-scope bindings for injected rules in main_1530.js
     const APPROVED_OUTER_BINDINGS = new Map([
         ['var K=(A?"Rejected":q?"Canceled":G?"Interrupted":void 0)||(l&&J==="Running"?"Ran":J);l=f?.interaction', new Set(['c', 'N', 'p', 'D'])],
         ['g.queryMatches={label:h.labelMatch,description:h.descriptionMatch};return{item:g,score:Math.max(h.score,k.score>>2)}}', new Set(['vVb'])],
     ]);
-    const violations = [];
-    for (let i = 0; i < rules.length; i++) {
-        const [from, to] = rules[i];
-        const allowed = APPROVED_OUTER_BINDINGS.get(from) || new Set();
-        const isDeclaredInRule = id => {
-            const esc = id.replace(/\$/g, '\\$');
-            return new RegExp(`(?<![.\\w$])${esc}(?![\\w$])`).test(from)
-                || new RegExp(`(?:function|const|let|var)\\s+${esc}\\b`).test(to)
-                || new RegExp(`function\\s+[A-Za-z_$][\\w$]*\\s*\\([^)]*\\b${esc}\\b`).test(to)
-                || JS_BUILTINS.has(id)
-                || allowed.has(id);
-        };
-        // 1. Check all `${...}` template expressions in `to`
-        for (const m of to.matchAll(/\$\{([^}]+)\}/g)) {
-            const stripped = m[1].replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
-            for (const im of stripped.matchAll(/(?<![.\w$])([A-Za-z_$][A-Za-z0-9_$]*)/g)) {
-                if (!isDeclaredInRule(im[1])) violations.push({ i, kind: 'template-drift', id: im[1], expr: m[1] });
-            }
-        }
-        // 2. Check all ternary `? ident :` and calls `ident(` outside strings
-        const noStrings = to.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
-        for (const m of noStrings.matchAll(/\?\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*:/g)) {
-            if (!isDeclaredInRule(m[1])) violations.push({ i, kind: 'ternary-drift', id: m[1] });
-        }
-        for (const m of noStrings.matchAll(/(?<![.\w$])([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
-            if (!isDeclaredInRule(m[1])) violations.push({ i, kind: 'call-drift', id: m[1] });
-        }
-    }
-    assert.deepEqual(violations, [], `unexpected identifier drift in agy_hub_web_1530: ${JSON.stringify(violations)}`);
+    require('./hub_rule_identifiers')(rules, APPROVED_OUTER_BINDINGS);
 });
 
 test('agy 1.5.30 i18n overrides preserve paired $PLACEHOLDER$ tokens with zero stray $', () => {

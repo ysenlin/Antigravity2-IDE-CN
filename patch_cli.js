@@ -729,7 +729,11 @@ function runManagedInstallation(command, options, inspection) {
             catch (recovery) { return { ok: false, partial: true, code: error.code, reason: error.message + '；恢复被拒绝：' + recovery.message }; }
         }
         return { ok: false, partial, code: error.code, reason: error.message };
-    } finally { clone?.cleanup(); download?.cleanup(); }
+    } finally {
+        clone?.cleanup();
+        // A verified local pin borrows the existing original and owns no temporary download.
+        download?.cleanup?.();
+    }
 }
 
 function runInstallation(command, options) {
