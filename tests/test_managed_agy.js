@@ -1415,7 +1415,7 @@ test('recovery skips untouched targets already at before state so read-only firs
     }
 });
 
-test('source-pinned target catalog locks 2.10.0 to official 1.5.30 versioned URLs and digests on both platforms', () => {
+test('source-pinned target catalog locks 2.10.0 to official 1.5.31 versioned URLs and digests on both platforms', () => {
     const core = require('../patch_core');
     for (const [platform, arch, suffix] of [
         ['darwin', 'arm64', '/darwin-arm/cli_mac_arm64.tar.gz'],
@@ -1423,14 +1423,21 @@ test('source-pinned target catalog locks 2.10.0 to official 1.5.30 versioned URL
     ]) {
         const pin = m.pinnedTargetFor({ ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT, platform, arch });
         assert.ok(pin, `missing pinned target for ${platform}-${arch}`);
-        assert.equal(pin.version, '1.5.30');
-        assert.ok(pin.url.startsWith('https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-'));
-        assert.ok(pin.url.endsWith(suffix));
+        assert.equal(pin.version, '1.5.31');
+        assert.equal(pin.url, 'https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584' + suffix);
         assert.match(pin.sha256, /^[a-f0-9]{64}$/);
         assert.match(pin.sha512, /^[a-f0-9]{128}$/);
         assert.match(pin.rawSha256, /^[a-f0-9]{64}$/);
         assert.match(pin.rawSha512, /^[a-f0-9]{128}$/);
-        assert.equal(pin.sourceSha256, m.FRONTEND_PROFILES.find(p => p.rulesModule === 'agy_hub_web_1530').sourceSha256);
+        assert.equal(pin.sourceSha256, m.FRONTEND_PROFILES.find(p => p.rulesModule === 'agy_hub_web_1531').sourceSha256);
+        if (platform === 'darwin') {
+            assert.ok(pin.maxArchiveBytes < pin.maxRawBytes);
+            assert.notEqual(pin.sha512, pin.rawSha512);
+            assert.notEqual(pin.sha256, pin.rawSha256);
+        } else {
+            assert.equal(pin.sha512, pin.rawSha512);
+            assert.equal(pin.sha256, pin.rawSha256);
+        }
     }
     assert.equal(m.pinnedTargetFor({ ideVersion: '2.6.0', commit: '9e3a5da5d6731effd57d47d88bbe5df14ac6ccdd', platform: 'darwin', arch: 'arm64' }), null);
 });
@@ -1512,6 +1519,28 @@ test('admitPinnedTarget bypasses stale shared slot via verified pinned download,
     pins[0] = { ...pin, url: 'https://mirror.example/antigravity-cli/99.0.0/darwin-arm/cli_mac_arm64.tar.gz' };
     assert.throws(() => f.manager.admitPinnedTarget({ ...opts, root: cleanRoot }), error => error.code === 'official-asset-url');
     assert.equal(f.state.requests.length, beforeBadHostReqs);
+});
+
+test('pinned local reuse preserves the CLI result and only cleans up downloaded inputs', posixOnly, t => {
+    const cli = require('../patch_cli');
+    const opts = { ...fixture(t), platform: 'darwin', arch: 'arm64' };
+    opts.backupRoot = path.join(opts.directory, 'backups');
+    for (const file of ['out/main.js', 'extensions/agy/vscode/extension.js']) {
+        const target = path.join(opts.installDir, file);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, '// clean fixture');
+    }
+    const inspection = { ...upgradedIDE, installDir: opts.installDir, patched: false };
+    const local = { sourceProfile: { frontendMode: 'original' } };
+    const cleanup = t.mock.fn();
+    const admit = t.mock.method(m, 'admitPinnedTarget', () => local);
+    t.mock.method(m, 'prepareGeneration', () => { throw Error('generation rejected'); });
+    const install = () => cli.runManagedInstallation('install', opts, inspection);
+    assert.equal(install().reason, 'generation rejected');
+    assert.equal(cleanup.mock.callCount(), 0);
+    admit.mock.mockImplementation(() => ({ ...local, cleanup }));
+    assert.equal(install().reason, 'generation rejected');
+    assert.equal(cleanup.mock.callCount(), 1);
 });
 
 test('resolvePinnedInstallPolicy converges only default install to pinned target while preserving explicit modes and legacy releases', () => {

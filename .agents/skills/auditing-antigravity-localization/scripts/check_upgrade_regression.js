@@ -164,9 +164,16 @@ function runEndPhase(opts, oldRules, newRules, oldSource, newSource) {
 
     const regressions = [];
     const residuals = [];
+    // 1.5.31 reports an English diagnostic and returns a separate localized message.
+    // Match the entire pair exactly once. Any additional visible occurrence still counts.
+    const diagnostic = 'g(fh.PLUGIN_DELETE_FAILED,Error(y.message||"Failed to delete plugin.")),y.message||chrome.i18n.getMessage("9052080235966678387")';
+    const separateDiagnostic = opts.newModule === 'agy_hub_web_1531'
+        && countOccurrences(newSource, diagnostic) === 1 && countOccurrences(newPatched, diagnostic) === 1
+        && require('node:crypto').createHash('sha256').update(newSource).digest('hex') === 'a389c23caf6e85c90bd2ecc427cd01c463abdfa788fc6a728538777e60a2619f';
     for (const phrase of phrases) {
         const quoted = `"${phrase}"`;
-        const newResidual = countOccurrences(newPatched, quoted);
+        const newResidual = countOccurrences(newPatched, quoted)
+            - (separateDiagnostic && phrase === 'Failed to delete plugin.' ? 1 : 0);
         if (oldPatched !== null) {
             const oldResidual = countOccurrences(oldPatched, quoted);
             if (newResidual > oldResidual) {
@@ -182,6 +189,7 @@ function runEndPhase(opts, oldRules, newRules, oldSource, newSource) {
 
     const result = {
         phase: 'end',
+        ...(separateDiagnostic ? { preservedDiagnostics: [diagnostic] } : {}),
         oldModule: opts.oldModule,
         newModule: opts.newModule,
         hasBaseline: oldPatched !== null,
