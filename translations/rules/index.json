@@ -349,5 +349,15 @@
     "agy_hub_web_1531/04-tool-cards-and-step-summaries.json",
     "agy_hub_web_1531/05-marketplace.json",
     "agy_hub_web_1531/06-verified-display.json"
+  ],
+  "agy_hub_web_1532": [
+    "agy_hub_web_1532/00-i18n-bootstrap-and-overrides.json",
+    "agy_hub_web_1532/01-retained-exact.json",
+    "agy_hub_web_1532/02-hardcoded-ui.json",
+    "agy_hub_web_1532/03-dynamic-surfaces.json",
+    "agy_hub_web_1532/04-tool-cards-and-step-summaries.json",
+    "agy_hub_web_1532/05-marketplace.json",
+    "agy_hub_web_1532/06-verified-display.json",
+    "agy_hub_web_1532/07-schedule-snooze-tasks-24h.json"
   ]
 }

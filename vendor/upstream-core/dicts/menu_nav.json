@@ -51,5 +51,7 @@
     "Open Command Palette": "打开命令面板",
     "Open Project Picker": "打开项目选择器",
     "Docs": "文档",
-    "Open Folder (Interactive)": "打开文件夹（交互式）"
+    "Open Folder (Interactive)": "打开文件夹（交互式）",
+    "Open Tabs": "已打开的标签页",
+    "Web": "网页"
 }

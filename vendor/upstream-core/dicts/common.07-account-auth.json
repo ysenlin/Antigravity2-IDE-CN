@@ -184,5 +184,9 @@
     "Error starting sign-in: this host can't start it": "启动登录时出错：此主机无法启动登录",
     "Signed in to Gemini Enterprise": "已登录 Gemini Enterprise",
     "Signed in with Google": "已使用 Google 登录",
-    "You can close this tab and return to your IDE.": "您可以关闭此标签页并返回您的 IDE。"
+    "You can close this tab and return to your IDE.": "您可以关闭此标签页并返回您的 IDE。",
+    "You have successfully authenticated.": "身份验证成功。",
+    "You can close this tab and return to Antigravity.": "现在可以关闭此标签页并返回 Antigravity。",
+    "Sign-in didn't finish": "登录未完成",
+    "Please verify your account to continue using Jetski.": "请验证您的账号以继续使用 Jetski。"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "upstreamRepo": "antigravity2-cn",
-  "upstreamCommit": "3eb43c94f1c508adf8c9e95b73cba183b43d5079",
+  "upstreamCommit": "7191cf71016bf20a71570709563e8e0dc9e5a960",
   "fileCount": 47,
   "files": {
     "lib/constants.js": {
@@ -41,12 +41,12 @@
       "sha256": "7aa8a6b335cc185ca1d07984faea033f26fa12031cdc3e600fd2b22527753a92"
     },
     "dicts/common.03-conversation-actions.json": {
-      "bytes": 33547,
-      "sha256": "8c146466ed994c21891c5620fa78b173e8b795908d2cf3186ff36855b8edc720"
+      "bytes": 33587,
+      "sha256": "bff8841609f176fc7d5d879d999b1f7bec255ffc70f3ac40999df7aab67cd97a"
     },
     "dicts/common.04-editor-tools.json": {
-      "bytes": 15505,
-      "sha256": "e72118dbdac6230b24971027c9010e7ade23c0edfcce07c9606c0023d0b31841"
+      "bytes": 15942,
+      "sha256": "650b1bf9ef3b6cf1342eaecf23ca8341a4133558d207c7a22443ecd489c32c17"
     },
     "dicts/common.05-execution-checkpoints.json": {
       "bytes": 2354,
@@ -57,8 +57,8 @@
       "sha256": "1c4a4698cc496eb6991c826209b1ff3a72482e02e4504978792c5c1034db3241"
     },
     "dicts/common.07-account-auth.json": {
-      "bytes": 13949,
-      "sha256": "856147d8bec82580322d09f1f738143d36e053f284685d40c5077c1001f484b3"
+      "bytes": 14291,
+      "sha256": "bc5a5ec1ed1e5d9ec7fe47958e1926a7303c66b003a19b29d2026a07da2432b0"
     },
     "dicts/common.08-projects-scheduling.json": {
       "bytes": 14461,
@@ -81,8 +81,8 @@
       "sha256": "017ff8b08906f311fcb988b8e459888f609d62afea043ca6802b42009da00140"
     },
     "dicts/menu_nav.json": {
-      "bytes": 2083,
-      "sha256": "3eceee22b525f88393fab07128d89f88aa791f15e94fcf3824c4dbcd4c92d3dd"
+      "bytes": 2146,
+      "sha256": "3b31b58f1e694438012c7e73569ca3a326e8cb065915df77492a73e06bfdc91f"
     },
     "dicts/page_agents.json": {
       "bytes": 8063,
@@ -97,8 +97,8 @@
       "sha256": "e5a4f6fa08b9c1ea02601825046ab61f31871824b928b7322804c1ec68b280ba"
     },
     "dicts/page_settings.02-quota-customizations.json": {
-      "bytes": 17810,
-      "sha256": "6d3e8c73e687871fa151423e05a778276cbab2be52a5a6b2bf8f0347fd77dc9a"
+      "bytes": 17941,
+      "sha256": "586689264df0276f50023ae825691d09686a8830a93393e9fccd9d10b54c552e"
     },
     "dicts/page_settings.03-security-automation.json": {
       "bytes": 22822,
@@ -121,8 +121,8 @@
       "sha256": "235ed405677ee1b41b90dc9ff044a903984db6ce1b0f35da1f8b5d7490845868"
     },
     "dicts/page_settings.08-plugins-remote-control.json": {
-      "bytes": 72819,
-      "sha256": "b224571bb003bf9d06c816de5b5c4e305a942228888ea142f78d587ea2a0225f"
+      "bytes": 72952,
+      "sha256": "6f98522c27a823c79a3cab84d4a7367af3ba8913f7fba104c3ba673524bc7a8f"
     },
     "dicts/page_workspaces.json": {
       "bytes": 9756,

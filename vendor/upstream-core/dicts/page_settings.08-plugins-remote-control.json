@@ -589,5 +589,7 @@
     "Added plugins are available on your next message and sync with Antigravity app.": "已添加的插件将在下一条消息中生效，并与 Antigravity 应用同步。",
     "Added plugins are available in new conversations": "已添加的插件可在新对话中使用",
     "Installed plugins sync with Antigravity app.": "已安装的插件会与 Antigravity 应用同步。",
-    "Added plugins are available on your next message": "已添加的插件将在下一条消息中生效"
+    "Added plugins are available on your next message": "已添加的插件将在下一条消息中生效",
+    "Failed to determine plugin ID": "无法确定插件 ID",
+    "jetboxWriteState is not available": "jetboxWriteState 不可用"
 }
