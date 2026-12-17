@@ -343,5 +343,8 @@
     "PDF viewer": "PDF 查看器",
     "Switch to RTL text direction": "切换为从右到左文本方向",
     "Switch to default text direction": "切换为默认文本方向",
-    "Applied": "已应用"
+    "Applied": "已应用",
+    "Open Mermaid diagram preview": "打开 Mermaid 图表预览",
+    "Dismiss text selection notice": "关闭文本选择提示",
+    "Text selection is paused for smoother viewing. Search, comments, and annotations still work. Use the toolbar text button when selection is needed.": "为使浏览更流畅，已暂停文本选择。搜索、评论和批注仍可使用。如需选择文本，请点击工具栏上的文本按钮。"
 }

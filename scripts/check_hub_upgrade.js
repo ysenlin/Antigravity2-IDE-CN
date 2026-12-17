@@ -26,7 +26,7 @@ const SUPPLEMENTAL_SCENARIOS = ['plugin-marketplace'];
 
 function expectedScenarios(moduleName) {
     return isI18nNativeModule(moduleName)
-        ? { required: I18N_NATIVE_SCENARIOS, supplemental: moduleName === 'agy_hub_web_1531' ? SUPPLEMENTAL_SCENARIOS : [] }
+        ? { required: I18N_NATIVE_SCENARIOS, supplemental: ['agy_hub_web_1531', 'agy_hub_web_1532'].includes(moduleName) ? SUPPLEMENTAL_SCENARIOS : [] }
         : { required: REQUIRED_SCENARIOS, supplemental: SUPPLEMENTAL_SCENARIOS };
 }
 
@@ -103,6 +103,8 @@ async function main(args) {
     const files = [file];
     if (moduleName === 'agy_hub_web_1531') {
         files.push(path.join(root, 'tests/test_hub_1531_locale.js'), path.join(root, 'tests/test_hub_1531_market.js'));
+    } else if (moduleName === 'agy_hub_web_1532') {
+        files.push(path.join(root, 'tests/test_hub_1532_locale.js'), path.join(root, 'tests/test_hub_1532_market.js'));
     }
     const { passed, problems, checksPassed, checksRequired } = await checkScenarios(run({ files }), moduleName);
     const passedRequired = requiredScenarios.filter(scenario => passed.has(scenario)).length;
