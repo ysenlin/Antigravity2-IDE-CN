@@ -1,0 +1,14 @@
+[
+  [
+    "function oBe(){var {enabled:a}=(0,I.useContext)(dR);return a?I.createElement(pBe,null):null}",
+    "function oBe(){return null}"
+  ],
+  [
+    "var Jkd=[{id:\"appearance-language\",screen:\"Appearance\",section:NY,label:()=>chrome.i18n.getMessage(\"5404815407260756566\"),description:()=>chrome.i18n.getMessage(\"8036672703533199610\"),keywords:[\"language\",\"locale\",\"i18n\",\"translation\"],isVisible:a=>a.hasThemeCustomizer&&a.showLanguage",
+    "var Jkd=[{id:\"appearance-language\",screen:\"Appearance\",section:NY,label:()=>chrome.i18n.getMessage(\"5404815407260756566\"),description:()=>chrome.i18n.getMessage(\"8036672703533199610\"),keywords:[\"language\",\"locale\",\"i18n\",\"translation\"],isVisible:()=>!1"
+  ],
+  [
+    "function Eae(){var {enabled:a,preference:b,locale:c,supportedLocales:d}=(0,I.useContext)(dR),f=(0,I.useContext)(bzd),g=zae({enabled:a,ready:f,preference:b,locale:c,supportedLocales:d,dismissed:!1}),[h,k]=jk(\"agy.i18n.autoLocaleBannerDismissed\",Aae,Bae,!1,{enabled:g});g=(0,I.useCallback)(()=>{k(!0)},[k]);return zae({enabled:a,ready:f,preference:b,locale:c,supportedLocales:d,dismissed:h})?I.createElement(Dae,{locale:c,onDismiss:g}):null}",
+    "function Eae(){return null}"
+  ]
+]

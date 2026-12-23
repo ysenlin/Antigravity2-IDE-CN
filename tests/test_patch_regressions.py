@@ -26,6 +26,7 @@ HUB_SAMPLE_ENV = {
     "agy_hub_web_1530": "ANTIGRAVITY_HUB_1530_SAMPLE",
     "agy_hub_web_1531": "ANTIGRAVITY_HUB_1531_SAMPLE",
     "agy_hub_web_1532": "ANTIGRAVITY_HUB_1532_SAMPLE",
+    "agy_hub_web_162": "ANTIGRAVITY_HUB_162_SAMPLE",
 }
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RULES_ROOT = PROJECT_ROOT / "translations" / "rules"

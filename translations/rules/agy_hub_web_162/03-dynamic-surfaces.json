@@ -1,0 +1,50 @@
+[
+  [
+    "function DV(a,b,c){if(b=vV.get(b))if(c=(c=xV(b,c))?b.groupsByKey.get(c.groupKey)?.labels.get(a):void 0)return TFc(c)??c;return tV(a)??a}",
+    "function _agZhEffortLabel(label){switch(label){case\"None\":return\"无\";case\"Minimal\":return\"极低\";case\"Low\":return\"低\";case\"Medium\":return\"中\";case\"High\":return\"高\";case\"Extra\":case\"Extra High\":return\"超高\";case\"Max\":return\"最高\";default:return label}}\nconst _agZhModelBadgeTitles=new Map([[\"New\",\"新功能\"],[\"Leaving Soon\",\"即将下线\"],[\"Notice\",\"提示\"],[\"Unavailable\",\"不可用\"],[\"From settings\",\"来自设置\"]]);\nconst _agZhModelBadgeDescs=new Map([[\"The precursor to Helium for speed and efficiency\",\"Helium 的前身，注重速度与效率\"],[\"For most deep reasoning and complex problems\",\"适合大多数深入推理和复杂问题。\"],[\"The original Gemini 4 model for advanced workflows\",\"初代 Gemini 4 模型，适用于高级工作流。\"],[\"For speed and efficiency in execution tasks\",\"适合注重速度和效率的执行任务。\"],[\"Gemini 4 Carbon is currently available to Ultra plan subscribers.\",\"Gemini 4 Carbon 目前向 Ultra 套餐订阅用户开放。\"],[\"For your hardest, long-horizon tasks\",\"适用于最困难的长周期任务。\"],[\"The original Gemini 4 model for advanced workflows. Leaving on Nov 30.\",\"初代 Gemini 4 模型，适用于高级工作流。将于 11 月 30 日下线。\"],[\"Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.\",\"使用 Gemini 4 Hydrogen 可获得更好的质量，同时消耗更少额度。将于 11 月 30 日下线。\"],[\"GPT-OSS will be removed from Antigravity on November 30, 2026.\",\"GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 移除。\"]]);\nfunction _agZhModelBadge(option){if(!option||typeof option!==\"object\")return option;const title=typeof option.tagTitle===\"string\"?option.tagTitle.trim():option.tagTitle,desc=typeof option.tagDescription===\"string\"?option.tagDescription.trim():option.tagDescription;const zhTitle=_agZhModelBadgeTitles.get(title)??option.tagTitle,zhDesc=_agZhModelBadgeDescs.get(desc)??option.tagDescription;return zhTitle===option.tagTitle&&zhDesc===option.tagDescription?option:{...option,tagTitle:zhTitle,tagDescription:zhDesc}}\nconst _agZhQuotaGroups=new Map([[\"Gemini Models\",\"Gemini 模型\"],[\"Claude and GPT models\",\"Claude 和 GPT 模型\"]]);\nfunction _agZhAccTitle(section){return section?.key===\"skill_used\"&&section?.title===\"Skills Used\"?\"已用技能\":section?.title}\nfunction DV(a,b,c){if(b=vV.get(b))if(c=(c=xV(b,c))?b.groupsByKey.get(c.groupKey)?.labels.get(a):void 0)return TFc(c)??_agZhEffortLabel(c);return tV(a)??a}"
+  ],
+  [
+    "var OX=({option:a,iconOnly:b=!1})=>{var c=pM(),d=a.tagTitle?.trim();a=a.tagDescription?.trim();",
+    "var OX=({option:a,iconOnly:b=!1})=>{var c=pM(),_agBadge=_agZhModelBadge(a),d=_agBadge?.tagTitle?.trim();a=_agBadge?.tagDescription?.trim();"
+  ],
+  [
+    "function h7c(a){var b=a[0]?.tagDescription?.trim();if(b)return a.every(c=>c.tagDescription?.trim()===b)?b:void 0}",
+    "function h7c(a){var b=a[0]?.tagDescription?.trim();if(b)return a.every(c=>c.tagDescription?.trim()===b)?(_agZhModelBadgeDescs.get(b)??b):void 0}"
+  ],
+  [
+    "function Z0b(a){return a.map(b=>{if(zc(b,N.McpPromptSpecSchema))",
+    "const _agZhSystemCommands=new Map([\n[\"goal\",[\"Run until the specified goal is completely finished.\",\"持续运行，直到完成指定目标。\"]],\n[\"compact\",[\"Compact the conversation now (summarize history to free up the context window).\",\"立即压缩会话并总结历史记录，以释放上下文空间。\"]],\n[\"schedule\",[\"Run an instruction on a recurring schedule or as a one-time timer.\",\"按周期运行指令，或设置一次性定时器。\"]],\n[\"browser\",[\"Invoke a browser agent for web tasks.\",\"调用浏览器智能体处理网页任务。\"]],\n[\"plan\",[\"Plan carefully before executing a task.\",\"执行任务前先制定计划。\"]],\n[\"grill-me\",[\"Interview me to align on a plan.\",\"通过提问与我对齐计划。\"]],\n[\"teamwork\",[\"Invoke a team of agents to autonomously tackle large projects.\",\"调用多个智能体协作完成大型项目。\"]],\n[\"learn\",[\"Reflect on recent successes or corrections to capture reusable skills or rules.\",\"回顾近期经验和修正，提炼可复用的技能或规则。\"]],\n[\"boost\",[\"Invoke the Boost multi-agent orchestrator for complex tasks.\",\"调用 Boost 多智能体编排器处理复杂任务。\"]]\n]);\nconst _agZhSystemCommandSource=new WeakMap(),_agZhSystemCommandSearch={...X0b,getItemDescription:option=>_agZhSystemCommandSource.get(option)};\nfunction _agZhSystemCommandDescription(command){const info=command.info;if(info?.type!==J.SlashCommandType.SYSTEM||info.definitionPath||info.plugin||info.name!==command.title)return command.description;const known=_agZhSystemCommands.get(info.name);return known?.[0]===command.description?known[1]:command.description}\nfunction Z0b(a){return a.map(b=>{if(zc(b,N.McpPromptSpecSchema))"
+  ],
+  [
+    "var c=b.info?.plugin?.displayName||b.info?.plugin?.name;let d=CNb(b.info);return new vO(Bc(J.ContextScopeItemSchema,{scopeItem:{case:\"slashCommand\",value:{info:b.info,argumentValues:{}}}}),[],b.description,b.title",
+    "var c=b.info?.plugin?.displayName||b.info?.plugin?.name;let d=CNb(b.info);const _agZhDesc=_agZhSystemCommandDescription(b),_agOpt=new vO(Bc(J.ContextScopeItemSchema,{scopeItem:{case:\"slashCommand\",value:{info:b.info,argumentValues:{}}}}),[],_agZhDesc,b.title"
+  ],
+  [
+    "c,c?{subtitle:c,description:b.description||b.info?.modelFacingText}:void 0)}if(zc(b,N.WorkflowSpecSchema))",
+    "c,c?{subtitle:c,description:b.description||b.info?.modelFacingText}:void 0);if(_agZhDesc!==b.description)_agZhSystemCommandSource.set(_agOpt,b.description);return _agOpt}if(zc(b,N.WorkflowSpecSchema))"
+  ],
+  [
+    "var h=R0b(g,f,d,X0b,c),k=R0b(g,f,d,Y0b,c);g.queryMatches={label:h.labelMatch,description:h.descriptionMatch};return{item:g,score:Math.max(h.score,k.score>>2)}}",
+    "var h=R0b(g,f,d,X0b,c),k=R0b(g,f,d,Y0b,c);g.queryMatches={label:h.labelMatch,description:h.descriptionMatch};const _agSrcScore=_agZhSystemCommandSource.has(g)?R0b(g,f,d,_agZhSystemCommandSearch,c).score:0;return{item:g,score:Math.max(h.score,k.score>>2,_agSrcScore)}}"
+  ],
+  [
+    "I.createElement(A5c,{key:u.displayName||v,bucket:x,title:u.displayName||dBa(x),detail:u.displayName?dBa(x):void 0})):I.createElement(rN,{key:u.displayName||v},u.displayName&&I.createElement(sN,{className:\"!pt-1 !pb-0 !text-foreground\"},u.displayName)",
+    "I.createElement(A5c,{key:u.displayName||v,bucket:x,title:(_agZhQuotaGroups.get(u.displayName)??u.displayName)||dBa(x),detail:u.displayName?dBa(x):\nvoid 0})):I.createElement(rN,{key:u.displayName||v},u.displayName&&I.createElement(sN,{className:\"!pt-1 !pb-0 !text-foreground\"},_agZhQuotaGroups.get(u.displayName)??u.displayName)"
+  ],
+  [
+    "kind:\"server\",id:q.key,title:q.title||q.key,defaultEnabled:q.locations?.includes(N.RenderLocation.ABOVE_INPUT)??!1,accumulatedSection:q",
+    "kind:\"server\",id:q.key,title:_agZhAccTitle(q)||q.key,defaultEnabled:q.locations?.includes(N.RenderLocation.ABOVE_INPUT)??!1,accumulatedSection:q"
+  ],
+  [
+    "var x=chrome.i18n.getMessage(\"746335345968381760\");x=a.title||a.key||x;",
+    "var x=chrome.i18n.getMessage(\"746335345968381760\");x=_agZhAccTitle(a)||a.key||x;"
+  ],
+  [
+    "var l=chrome.i18n.getMessage(\"2786516129804053940\");l=a.title||a.key||l;",
+    "var l=chrome.i18n.getMessage(\"2786516129804053940\");l=_agZhAccTitle(a)||a.key||l;"
+  ],
+  [
+    "className:\"shrink-0 rounded-full border border-border px-2.5 py-1 text-sm font-medium leading-none text-foreground\"},a.buttonText),I.createElement(mp,null,\" \",f))};function s5c(",
+    "className:\"shrink-0 rounded-full border border-border px-2.5 py-1 text-sm font-medium leading-none text-foreground\"},a.buttonText===\"Upgrade to AI Ultra\"?bld(a.buttonText):a.buttonText),I.createElement(mp,null,\" \",f))};function s5c("
+  ]
+]

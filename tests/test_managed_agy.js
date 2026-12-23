@@ -1415,7 +1415,7 @@ test('recovery skips untouched targets already at before state so read-only firs
     }
 });
 
-test('source-pinned target catalog locks 2.10.0 to official 1.5.32 versioned URLs and digests on both platforms', () => {
+test('source-pinned target catalog locks 2.10.0 to official 1.6.2 versioned URLs and digests on both platforms', () => {
     const core = require('../patch_core');
     for (const [platform, arch, suffix] of [
         ['darwin', 'arm64', '/darwin-arm/cli_mac_arm64.tar.gz'],
@@ -1423,13 +1423,13 @@ test('source-pinned target catalog locks 2.10.0 to official 1.5.32 versioned URL
     ]) {
         const pin = m.pinnedTargetFor({ ideVersion: core.TARGET_IDE_VERSION, commit: core.TARGET_COMMIT, platform, arch });
         assert.ok(pin, `missing pinned target for ${platform}-${arch}`);
-        assert.equal(pin.version, '1.5.32');
-        assert.equal(pin.url, 'https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544' + suffix);
+        assert.equal(pin.version, '1.6.2');
+        assert.equal(pin.url, 'https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208' + suffix);
         assert.match(pin.sha256, /^[a-f0-9]{64}$/);
         assert.match(pin.sha512, /^[a-f0-9]{128}$/);
         assert.match(pin.rawSha256, /^[a-f0-9]{64}$/);
         assert.match(pin.rawSha512, /^[a-f0-9]{128}$/);
-        assert.equal(pin.sourceSha256, m.FRONTEND_PROFILES.find(p => p.rulesModule === 'agy_hub_web_1532').sourceSha256);
+        assert.equal(pin.sourceSha256, m.FRONTEND_PROFILES.find(p => p.rulesModule === 'agy_hub_web_162').sourceSha256);
         if (platform === 'darwin') {
             assert.ok(pin.maxArchiveBytes < pin.maxRawBytes);
             assert.notEqual(pin.sha512, pin.rawSha512);

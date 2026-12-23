@@ -156,4 +156,10 @@ test('Official i18n-native module gate enforces its own scenarios and checks wit
         '缺少回归检查 plugin-marketplace/cards-and-groups',
         '缺少回归检查 plugin-marketplace/identity-and-remote',
     ]);
+    const version162 = await checkScenarios([
+        ...I18N_NATIVE_SCENARIOS.map(s => scenarioEvent(s)),
+        scenarioEvent('plugin-marketplace'),
+        ...requiredHubChecks('agy_hub_web_1532').map(c => checkEvent(c)),
+    ], 'agy_hub_web_162');
+    assert.deepEqual(version162.problems, ['缺少回归检查 hardcoded-ui/language-and-voice']);
 });

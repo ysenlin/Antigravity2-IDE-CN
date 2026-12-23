@@ -170,10 +170,20 @@ function runEndPhase(opts, oldRules, newRules, oldSource, newSource) {
     const separateDiagnostic = opts.newModule === 'agy_hub_web_1531'
         && countOccurrences(newSource, diagnostic) === 1 && countOccurrences(newPatched, diagnostic) === 1
         && require('node:crypto').createHash('sha256').update(newSource).digest('hex') === 'a389c23caf6e85c90bd2ecc427cd01c463abdfa788fc6a728538777e60a2619f';
+    // These 1.6.2 strings also participate in native app-name and duration input matching.
+    const identityLiterals = opts.newModule === 'agy_hub_web_162'
+        && require('node:crypto').createHash('sha256').update(newSource).digest('hex') === 'fe6c0217654cede5e4168a68996b3b9ab63e035f3b953946def43b418fffa82f'
+        ? new Map([
+            ['System Settings', ['["com.apple.systempreferences","System Settings"]', '["com.apple.systemsettings","System Settings"]']],
+            ['less than a minute', ['if(b==="less than a minute")return $Aa();']],
+        ])
+        : new Map();
     for (const phrase of phrases) {
         const quoted = `"${phrase}"`;
         const newResidual = countOccurrences(newPatched, quoted)
-            - (separateDiagnostic && phrase === 'Failed to delete plugin.' ? 1 : 0);
+            - (separateDiagnostic && phrase === 'Failed to delete plugin.' ? 1 : 0)
+            - (identityLiterals.get(phrase) ?? []).filter(literal =>
+                countOccurrences(newSource, literal) === 1 && countOccurrences(newPatched, literal) === 1).length;
         if (oldPatched !== null) {
             const oldResidual = countOccurrences(oldPatched, quoted);
             if (newResidual > oldResidual) {

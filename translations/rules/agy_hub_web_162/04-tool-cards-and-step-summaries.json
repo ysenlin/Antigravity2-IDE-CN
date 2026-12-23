@@ -1,0 +1,50 @@
+[
+  [
+    "MB=a=>{a=Math.max(1,Math.floor(a/1E3));if(a<60)return`${a}s`;var b=Math.floor(a/60);if(b<60)return`${b}m`;a=Math.floor(b/60);var c=Math.floor(a/24);b%=60;return c>0?`${c}d ${a%24}h ${b}m`:b>0?`${a}h ${b}m`:`${a}h`}",
+    "_agZhStepNoun=n=>n===\"file\"||n===\"files\"?\"文件\":n===\"artifact\"||n===\"artifacts\"?\"产物\":n,_agZhPermNames={read_file:\"读取文件\",write_file:\"写入文件\",command:\"运行命令\",unsandboxed:\"在沙箱外运行命令\",mcp:\"使用 MCP 工具\",read_url:\"读取网址\",download_url:\"从此网站下载\",escalate_admin:\"授予管理员权限\"},MB=a=>{a=Math.max(1,Math.floor(a/1E3));if(a<60)return`${a} 秒`;var b=Math.floor(a/60);if(b<60)return`${b} 分钟`;a=Math.floor(b/60);var c=Math.floor(a/24);b%=60;return c>0?`${c} 天 ${a%24} 小时 ${b} 分钟`:b>0?`${a} 小时 ${b} 分钟`:`${a} 小时`}"
+  ],
+  [
+    "return a?/^running\\b/i.test(a)?a.replace(/^running\\b/i,\"Running\"):`Running ${Yea(a)}`:chrome.i18n.getMessage(\"7653976957517352631\")",
+    "return a?/^running\\b/i.test(a)?a.replace(/^running\\b/i,\"正在运行\"):`正在运行 ${Yea(a)}`:chrome.i18n.getMessage(\"7653976957517352631\")"
+  ],
+  [
+    "return c?c:d===\"edit\"?`Editing ${QXc([a],b)}`:chrome.i18n.getMessage(\"1499488466043996713\")",
+    "return c?c:d===\"edit\"?`正在编辑${_agZhStepNoun(QXc([a],b))}`:chrome.i18n.getMessage(\"1499488466043996713\")"
+  ],
+  [
+    "var h=\n[];f.length>0&&(f=QXc(f,c),h.push(f?`Explored ${f}`:\"Explored\"));b.length>0&&h.push(`${h.length===0?\"Ran\":\"ran\"} ${b.length===1?\"command\":\"commands\"}`);g.length>0&&(c=QXc(g,c),h.push(`${h.length===0?\"Edited\":\"edited\"} ${c}`));a.length>0&&h.push(`${h.length===0?\"Checked\":\"checked\"} ${a.length===1?\"memory\":\"memories\"}`);d.length>0&&h.push(`${h.length===0?\"Updated\":\"updated\"} ${d.length===1?\"memory\":\"memories\"}`);return h.length>0?h.join(\", \"):chrome.i18n.getMessage(\"876395495410708664\")}",
+    "var h=\n[];f.length>0&&(f=QXc(f,c),h.push(f?`已探索${_agZhStepNoun(f)}`:\"已探索\"));b.length>0&&h.push(\"已运行命令\");g.length>0&&(c=QXc(g,c),h.push(`已编辑${_agZhStepNoun(c)}`));a.length>0&&h.push(\"已查看记忆\");d.length>0&&h.push(\"已更新记忆\");return h.length>0?h.join(\"、\"):chrome.i18n.getMessage(\"876395495410708664\")}"
+  ],
+  [
+    "a=[g>0?`${f}/${g} steps`:\"\",k>0?`${k} failed`:\"\",h>0?`${h} skipped`:\"\"].filter(Boolean).join(\" \\u00b7 \")",
+    "a=[g>0?`${f}/${g} 步`:\"\",k>0?`${k} 项失败`:\"\",h>0?`${h} 项已跳过`:\"\"].filter(Boolean).join(\" \\u00b7 \")"
+  ],
+  [
+    "\"aria-label\":`${O.done} of ${O.total} steps done`",
+    "\"aria-label\":`已完成 ${O.done}/${O.total} 步`"
+  ],
+  [
+    "sa=na?sa===1?\"1 browser step\":`${sa} browser steps`:oXc(sa)",
+    "sa=na?`${sa} 个浏览器步骤`:oXc(sa)"
+  ],
+  [
+    "q=h>n?q(`Showing latest ${r.length} browser steps`):null",
+    "q=h>n?q(`仅显示最近 ${r.length} 个浏览器步骤`):null"
+  ],
+  [
+    "u=`${u} ${u===1?\"update\":\"updates\"}`;r=r>0?`Worked for ${MB(r)} \\u00b7 ${u}`:u;",
+    "u=`${u} 条更新`;r=r>0?`已工作 ${MB(r)} \\u00b7 ${u}`:u;"
+  ],
+  [
+    "if(b)return{text:`Waiting for approval to ${b4c(b).toLowerCase()}${g?.target?`: ${g.target}`:\"\"}`,action:b,toolName:a",
+    "if(b)return{text:`等待批准${_agZhPermNames[b]??\"访问\"}${g?.target?`：${g.target}`:\"\"}`,action:b,toolName:a"
+  ],
+  [
+    "var p3c={plannerResponse:a=>a.response||null,notifyUser:a=>a.notificationContent||null,grepSearch:a=>a.query?`Searched for \"${a.query}\"`:\"Searched files\",find:a=>a.pattern?`Searched for files: ${a.pattern}`:\"Searched for files\",codeSearch:a=>a.query?`Code search: \"${a.query}\"`:\"Code search\",internalSearch:a=>a.query?`Internal search: \"${a.query}\"`:\"Internal search\",listDirectory:a=>`Listed directory ${o3c(a.directoryPathUri)}`,browserSubagent:a=>a.taskName?`Browser task: \"${a.taskName}\"`:\"Browser task\",\nopenBrowserUrl:a=>a.url?`Opened browser: ${a.url}`:\"Opened browser\",readUrlContent:a=>a.url?`Read URL: ${a.url}`:\"Read URL\",searchWeb:a=>a.query?`Searched web: \"${a.query}\"`:\"Searched web\",invokeSubagent:a=>a.subagentName?`Invoked subagent: ${a.subagentName}`:\"Invoked subagent\",gitCommit:()=>\"Git commit\"}",
+    "var p3c={plannerResponse:a=>a.response||null,notifyUser:a=>a.notificationContent||null,grepSearch:a=>a.query?`已搜索 “${a.query}”`:\"已搜索文件\",find:a=>a.pattern?`已搜索文件：${a.pattern}`:\"已搜索文件\",codeSearch:a=>a.query?`代码搜索：“${a.query}”`:\"代码搜索\",internalSearch:a=>a.query?`内部搜索：“${a.query}”`:\"内部搜索\",listDirectory:a=>`已列出目录 ${o3c(a.directoryPathUri)}`,browserSubagent:a=>a.taskName?`浏览器任务：“${a.taskName}”`:\"浏览器任务\",\nopenBrowserUrl:a=>a.url?`已打开浏览器：${a.url}`:\"已打开浏览器\",readUrlContent:a=>a.url?`已读取网址：${a.url}`:\"已读取网址\",searchWeb:a=>a.query?`已搜索网页：“${a.query}”`:\"已搜索网页\",invokeSubagent:a=>a.subagentName?`已调用子智能体：${a.subagentName}`:\"已调用子智能体\",gitCommit:()=>\"Git 提交\"}"
+  ],
+  [
+    "switch(a.actionSpec?.spec.case){case \"createFile\":return`Created ${c}`;case \"deleteFile\":return`Deleted ${c}`;default:return b?`Edited ${c}`:null}},viewFile:function(a){a=gg(a);if(a.step.case!==\"viewFile\")return null;a=a.step.value;\nvar b=o3c(a.absolutePathUri);return a.startLine!=null&&a.endLine!=null&&(a.startLine||a.endLine)?`Viewed ${b}:${hs(a.startLine)}-${hs(a.endLine)}`:`Viewed ${b}`}",
+    "switch(a.actionSpec?.spec.case){case \"createFile\":return`已创建 ${c}`;case \"deleteFile\":return`已删除 ${c}`;default:return b?`已编辑 ${c}`:null}},viewFile:function(a){a=gg(a);if(a.step.case!==\"viewFile\")return null;a=a.step.value;\nvar b=o3c(a.absolutePathUri);return a.startLine!=null&&a.endLine!=null&&(a.startLine||a.endLine)?`已查看 ${b}:${hs(a.startLine)}-${hs(a.endLine)}`:`已查看 ${b}`}"
+  ]
+]

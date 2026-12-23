@@ -7,7 +7,7 @@ const requiredChecks = require('./hub_upgrade_required_checks.json');
 
 const checks = { ...baselineChecks, ...surfaceChecks };
 
-const I18N_NATIVE_MODULES = new Set(['agy_hub_web_1530', 'agy_hub_web_1531', 'agy_hub_web_1532']);
+const I18N_NATIVE_MODULES = new Set(['agy_hub_web_1530', 'agy_hub_web_1531', 'agy_hub_web_1532', 'agy_hub_web_162']);
 const I18N_NATIVE_SCENARIOS = [
     'i18n-bootstrap',
     'hardcoded-ui',
@@ -37,6 +37,10 @@ function applies(moduleName, check) {
 }
 
 function requiredHubChecks(moduleName) {
+    if (moduleName === 'agy_hub_web_162') return [
+        ...requiredHubChecks('agy_hub_web_1532'),
+        'hardcoded-ui/language-and-voice',
+    ];
     if (moduleName === 'agy_hub_web_1532') return [
         ...I18N_NATIVE_CHECKS,
         'hardcoded-ui/schedule-snooze-tasks-24h',
