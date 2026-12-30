@@ -58,5 +58,37 @@
   [
     "switch(a.actionSpec?.spec.case){case \"createFile\":return`Created ${c}`;case \"deleteFile\":return`Deleted ${c}`;default:return b?`Edited ${c}`:null}},viewFile:function(a){a=hg(a);if(a.step.case!==\"viewFile\")return null;a=a.step.value;\nvar b=uAd(a.absolutePathUri);return a.startLine!=null&&a.endLine!=null&&(a.startLine||a.endLine)?`Viewed ${b}:${os(a.startLine)}-${os(a.endLine)}`:`Viewed ${b}`}",
     "switch(a.actionSpec?.spec.case){case \"createFile\":return`已创建 ${c}`;case \"deleteFile\":return`已删除 ${c}`;default:return b?`已编辑 ${c}`:null}},viewFile:function(a){a=hg(a);if(a.step.case!==\"viewFile\")return null;a=a.step.value;\nvar b=uAd(a.absolutePathUri);return a.startLine!=null&&a.endLine!=null&&(a.startLine||a.endLine)?`已查看 ${b}:${os(a.startLine)}-${os(a.endLine)}`:`已查看 ${b}`}"
+  ],
+  [
+    "runCommand:function(a){var b=hg(a);if(b.step.case!==\"runCommand\")return null;a=b.step.value.commandLine;return(b=b.metadata?.toolSummary)&&a?`Ran command: ${b} (\\`${a}\\`)`:a?`Ran command: \\`${a}\\``:\"Ran command\"}",
+    "runCommand:function(a){var b=hg(a);if(b.step.case!==\"runCommand\")return null;a=b.step.value.commandLine;return(b=b.metadata?.toolSummary)&&a?`已运行命令：${b} (\\`${a}\\`)`:a?`已运行命令：\\`${a}\\``:\"已运行命令\"}"
+  ],
+  [
+    "?d?`${a} (${d})`:a:d&&c?`Used MCP tool: ${d}/${c}`:d?`Used MCP tool: ${d}`:\"Used MCP tool\"}",
+    "?d?`${a} (${d})`:a:d&&c?`已调用 MCP 工具：${d}/${c}`:d?`已调用 MCP 工具：${d}`:\"已调用 MCP 工具\"}"
+  ],
+  [
+    "generateImage:function(a){a=hg(a);if(a.step.case!==\"generateImage\")return null;a=a.step.value;return a.prompt?`Generated image: \"${a.prompt}\"`:\"Generated image\"}",
+    "generateImage:function(a){a=hg(a);if(a.step.case!==\"generateImage\")return null;a=a.step.value;return a.prompt?`已生成图片：“${a.prompt}”`:\"已生成图片\"}"
+  ],
+  [
+    ":(a=a.metadata?.toolCall?.name)?`Used tool: ${a}`:\"Used tool\"}",
+    ":(a=a.metadata?.toolCall?.name)?`已调用工具：${a}`:\"已调用工具\"}"
+  ],
+  [
+    "pyc=function(a){return a===1?\"1 computer step\":`${a} computer steps`};",
+    "pyc=function(a){return`${a} 个电脑操作步骤`};"
+  ],
+  [
+    "t?(q=`No messages in last ${h} steps \\u2014 load older`,b=`No messages in last ${h} steps, load older, showing ${b} of ${c}`):",
+    "t?(q=`最近 ${h} 个步骤中无消息 — 加载更早内容`,b=`最近 ${h} 个步骤中无消息，加载更早内容，当前显示 ${b}/${c}`):"
+  ],
+  [
+    ":t&&(u=`No messages in last ${h} steps \\u00b7 Load more`);",
+    ":t&&(u=`最近 ${h} 个步骤中无消息 · 加载更多`);"
+  ],
+  [
+    "H:y?G:C?`${E} task${E===1?\"\":\"s\"} running`:A?M:null;",
+    "H:y?G:C?`${E} 个任务运行中`:A?M:null;"
   ]
 ]

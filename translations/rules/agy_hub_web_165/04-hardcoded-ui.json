@@ -922,5 +922,21 @@
   [
     "default:return(a=b?.trim())?`${a} couldn't save this change. Try again.`",
     "default:return(a=b?.trim())?`${a} 无法保存此更改。请重试。`"
+  ],
+  [
+    "var NB=a=>{a=Ieb(a);if(a.endsWith(\"second\")||a.endsWith(\"seconds\"))return\"now\";var b={hour:\"h\",day:\"d\",week:\"w\",month:\"mo\",year:\"y\",minute:\"m\"};for(let [c,d]of Object.entries(b)){b=c;let f=d;if(a.endsWith(` ${b}s`)||a.endsWith(` ${b}`))return a.replace(new RegExp(`\\\\s*${b}s?$`),f)}return a},bgb=a=>{a=NB(a);return a===\"now\"?\"just now\":`${a} ago`},",
+    "var NB=a=>{a=Ieb(a);if(a.endsWith(\"second\")||a.endsWith(\"seconds\"))return\"刚刚\";var b={hour:\"小时\",day:\"天\",week:\"周\",month:\"个月\",year:\"年\",minute:\"分钟\"};for(let [c,d]of Object.entries(b)){b=c;let f=d;if(a.endsWith(` ${b}s`)||a.endsWith(` ${b}`))return a.replace(new RegExp(`\\\\s*${b}s?$`),f)}return a},bgb=a=>{a=NB(a);return a===\"刚刚\"?\"刚刚\":`${a}前`},"
+  ],
+  [
+    "var c=JW(a),d=OS(a),f=V3c(a),g=hV(a),h=W3c(a),k=P7c(oL(a)),",
+    "var c=JW(a),d=OS(a),f=V3c(a),g=((a=>a===\"Outside of Project\"?\"不在项目中\":a)(hV(a))),h=W3c(a),k=P7c(oL(a)),"
+  ],
+  [
+    "{id:\"current_workspace\",\nlabel:\"Current workspace\",defaultOn:!1,filterConversation:eJe,filterProject:fJe}",
+    "{id:\"current_workspace\",\nlabel:\"当前工作区\",defaultOn:!1,filterConversation:eJe,filterProject:fJe}"
+  ],
+  [
+    "B(mj.TERMS_OF_SERVICE)&&I.createElement(\"div\",{className:\"text-sm text-muted-foreground mt-auto pt-4\"},\"By using this app, you agree to its\",\" \",I.createElement(\"a\",{href:r?\"https://cloud.google.com/terms\":\"https://antigravity.google/terms\",className:\"text-link hover:underline\",\ntarget:\"_blank\",rel:\"noreferrer\"},\"Terms of Service\"))",
+    "B(mj.TERMS_OF_SERVICE)&&I.createElement(\"div\",{className:\"text-sm text-muted-foreground mt-auto pt-4\"},\"使用此应用即表示您同意其\",\" \",I.createElement(\"a\",{href:r?\"https://cloud.google.com/terms\":\"https://antigravity.google/terms\",className:\"text-link hover:underline\",\ntarget:\"_blank\",rel:\"noreferrer\"},\"服务条款\"))"
   ]
 ]

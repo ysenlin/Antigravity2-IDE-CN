@@ -202,6 +202,20 @@ test('1.6.5 offline rule contract verifies runtime tool cards, 24h cron, snooze,
     );
     assert.equal(aboveInput(2, '', 1, 1, 0, 2, []), '正在等待 2 个定时器、2 个子智能体/任务正在运行');
     assert.equal(aboveInput(1, '15s timer', 0, 0, 1, 1, []), '正在等待 15 秒定时器、1 个子智能体等待处理');
+
+    const shard04 = require('../translations/rules/agy_hub_web_165/04-hardcoded-ui.json');
+    const nbRule = shard04.find(([s]) => s.startsWith('var NB=a=>'));
+    assert.ok(nbRule);
+    const timeCtx = vm.createContext({ Ieb: v => v });
+    vm.runInContext(nbRule[1].replace(/,$/, ';'), timeCtx);
+    assert.equal(timeCtx.NB('5 seconds'), '刚刚');
+    assert.equal(timeCtx.bgb('5 seconds'), '刚刚');
+    assert.equal(timeCtx.NB('1 hour'), '1小时');
+    assert.equal(timeCtx.bgb('1 hour'), '1小时前');
+    assert.equal(timeCtx.NB('6 days'), '6天');
+    assert.equal(timeCtx.bgb('6 days'), '6天前');
+    assert.equal(timeCtx.NB('2 months'), '2个月');
+    assert.equal(timeCtx.bgb('2 months'), '2个月前');
 });
 
 test('[hub-upgrade:i18n-bootstrap] agy 1.6.5 bypasses extensionView gate, keeps official zh-CN authoritative, and patches missing entries', async t => {
@@ -297,11 +311,14 @@ test('[hub-upgrade:i18n-bootstrap] agy 1.6.5 bypasses extensionView gate, keeps 
     await t.test('[hub-check:i18n-bootstrap/official-catalogs]', () => {
         const localeRule = require('../translations/rules/agy_hub_web_165/00-i18n-bootstrap-and-overrides.json')[1][1];
         const ov = JSON.parse(localeRule.match(/const _agZhI18nOverrides=(\{.*?\});/)[1]);
-        assert.ok(Object.keys(ov).length >= 300);
+        assert.ok(Object.keys(ov).length >= 360);
+        assert.equal(ov['6349591039363328137'], '分叉对话');
+        assert.equal(ov['613239725938501591'], '拉取请求');
         for (const [k, v] of Object.entries(ov)) {
             if (!en[k]) continue;
-            // Official zh-CN translations must never be overwritten.
-            assert.equal(zh[k].message, en[k].message, `must not overwrite already-translated official key ${k}`);
+            // Only untranslated entries and explicit Fork / Pull Request terminology keys may override official zh-CN.
+            const isApprovedTermOverride = /\bFork|\bPull Request/i.test(zh[k].message);
+            assert.ok(zh[k].message === en[k].message || isApprovedTermOverride, `must not overwrite already-translated official key ${k}`);
             assert.notEqual(v, en[k].message);
         }
     });
