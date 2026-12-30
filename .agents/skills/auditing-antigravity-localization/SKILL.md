@@ -41,7 +41,7 @@ node .agents/skills/auditing-antigravity-localization/scripts/check_upgrade_regr
 
 再用两端各自的样本运行 `npm run hub:upgrade:check -- <规则模块> <干净 main.js>`（若前端已迁移至官方 i18n，则同步在对应版本测试中验证 i18n 引导、稀疏覆盖占位符与硬编码分支）。原文摘要相同的两端共用规则模块。
 
-从 agy 1.5.17 起，版本测试文件负责提取当前候选中的实际渲染分支，由 `tests/hub_upgrade_contract.js` 运行共用断言。具体检查的稳定标识收录在独立的 `tests/hub_upgrade_required_checks.json`。场景或检查缺失、跳过、失败或重复登记均阻塞候选。适配新版时更新变动的渲染入口和精确源码锚点。具备稳定复现条件的新验收行为同时加入共用断言与必需清单。上游入口确实缺席时，记录对应版本的干净原文证据，经独立复核后为该明确版本声明例外。分别记录规则命中、11 个基线场景、市场专项及具名检查结果。
+原生 i18n 时代（`agy 1.5.30+` / 当前 `1.6.5`）的升级门禁由 `scripts/check_hub_upgrade.js` 与 `tests/hub_upgrade_contract.js` 共同执行，强制核对 4 个必需场景（`i18n-bootstrap`、`hardcoded-ui`、`tool-cards`、`dynamic-prelude`）、`plugin-marketplace` 专项及 14 项具名检查；场景或检查缺失、跳过、失败或重复登记均阻塞候选。适配新版时在对应单文件版本测试（如 `tests/test_hub_<版本号>.js`）中更新渲染入口和精确源码锚点，并分别记录规则命中、场景与具名检查结果。
 
 ## 输出契约
 

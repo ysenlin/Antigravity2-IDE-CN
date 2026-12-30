@@ -7,31 +7,11 @@ const vm = require('node:vm');
 const { compileHubSource } = require('../hub_loader');
 const { FRONTEND_PROFILES, sha } = require('../managed_agy');
 const { loadRuleSet } = require('../rules_loader');
-const { I18N_NATIVE_SCENARIOS, isI18nNativeModule, requiredHubChecks } = require('../tests/hub_upgrade_contract');
-
-const REQUIRED_SCENARIOS = [
-    'login-and-environment',
-    'settings-controls',
-    'model-selector',
-    'model-quota',
-    'composer-menus',
-    'conversation-time',
-    'conversation-controls',
-    'tool-cards',
-    'keyboard-profiles',
-    'quick-search',
-    'plugin-permissions',
-];
-const SUPPLEMENTAL_SCENARIOS = ['plugin-marketplace'];
-
-function expectedScenarios(moduleName) {
-    return isI18nNativeModule(moduleName)
-        ? { required: I18N_NATIVE_SCENARIOS, supplemental: ['agy_hub_web_1531', 'agy_hub_web_1532', 'agy_hub_web_165'].includes(moduleName) ? SUPPLEMENTAL_SCENARIOS : [] }
-        : { required: REQUIRED_SCENARIOS, supplemental: SUPPLEMENTAL_SCENARIOS };
-}
+const { I18N_NATIVE_SCENARIOS, SUPPLEMENTAL_SCENARIOS, requiredHubChecks } = require('../tests/hub_upgrade_contract');
 
 async function checkScenarios(events, moduleName) {
-    const { required: requiredScenarios, supplemental: supplementalScenarios } = expectedScenarios(moduleName);
+    const requiredScenarios = I18N_NATIVE_SCENARIOS;
+    const supplementalScenarios = SUPPLEMENTAL_SCENARIOS;
     const required = new Set(requiredHubChecks(moduleName));
     const passed = new Set();
     const seen = new Set();
@@ -99,19 +79,17 @@ async function main(args) {
     const file = path.join(root, 'tests', `test_hub_${version}.js`);
     if (!fs.existsSync(file)) throw Error(`缺少候选版本的回归文件 ${file}`);
     process.env[`ANTIGRAVITY_HUB_${version}_SAMPLE`] = sample;
-    const { required: requiredScenarios, supplemental: supplementalScenarios } = expectedScenarios(moduleName);
-    const files = [file];
-    const { passed, problems, checksPassed, checksRequired } = await checkScenarios(run({ files }), moduleName);
-    const passedRequired = requiredScenarios.filter(scenario => passed.has(scenario)).length;
-    const counts = `必需场景 ${passedRequired}/${requiredScenarios.length}，回归检查 ${checksPassed}/${checksRequired}`;
+    const { passed, problems, checksPassed, checksRequired } = await checkScenarios(run({ files: [file] }), moduleName);
+    const passedRequired = I18N_NATIVE_SCENARIOS.filter(scenario => passed.has(scenario)).length;
+    const counts = `必需场景 ${passedRequired}/${I18N_NATIVE_SCENARIOS.length}，回归检查 ${checksPassed}/${checksRequired}`;
     if (problems.length) {
         throw Error(`门禁失败（${counts}）\n${problems.join('\n')}`);
     }
     console.log(`[hub-upgrade] ${counts} 通过`);
-    for (const scenario of requiredScenarios) {
+    for (const scenario of I18N_NATIVE_SCENARIOS) {
         if (passed.has(scenario)) console.log(`  ${scenario}`);
     }
-    for (const scenario of supplementalScenarios) console.log(`  ${scenario}（专项）`);
+    for (const scenario of SUPPLEMENTAL_SCENARIOS) console.log(`  ${scenario}（专项）`);
 }
 
 if (require.main === module) {
@@ -121,4 +99,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { REQUIRED_SCENARIOS, checkScenarios };
+module.exports = { checkScenarios };
