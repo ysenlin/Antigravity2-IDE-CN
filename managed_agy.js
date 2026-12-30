@@ -414,6 +414,88 @@ function quarantineValue(target) {
     if (!/^(?:[a-f0-9]{2}){1,32768}$/.test(value)) refuse('metadata-query', 'invalid quarantine metadata');
     return value;
 }
+function quarantineValues(targets) {
+    const map = new Map();
+    if (!targets.length) return map;
+    const unique = [...new Set(targets)];
+    for (const target of unique) noLinks(target);
+    if (unique.length === 1 || unique.some(target => /[\r\n]/.test(target))) {
+        for (const target of unique) map.set(target, quarantineValue(target));
+        return map;
+    }
+    const CHUNK = 400;
+    for (let offset = 0; offset < unique.length; offset += CHUNK) {
+        const chunk = unique.slice(offset, offset + CHUNK);
+        if (chunk.length === 1) { map.set(chunk[0], quarantineValue(chunk[0])); continue; }
+        const result = cp.spawnSync('/usr/bin/xattr', ['-px', 'com.apple.quarantine', ...chunk], { encoding: 'utf8', timeout: 60000, maxBuffer: 32 * 1024 * 1024 });
+        if (result.error || (result.status !== 0 && result.status !== 1)) refuse('metadata-query', 'quarantine metadata state is unknown');
+        const chunkSet = new Set(chunk);
+        let current = null;
+        for (const line of result.stdout.split(/\r?\n/)) {
+            if (!line.trim()) continue;
+            const candidate = (line.endsWith(':') || line.endsWith(': ')) ? line.replace(/:\s*$/, '') : null;
+            if (candidate !== null && chunkSet.has(candidate)) {
+                if (map.has(candidate)) refuse('metadata-query', 'duplicate quarantine metadata');
+                current = candidate; map.set(current, ''); continue;
+            }
+            if (!current) refuse('metadata-query', 'invalid quarantine metadata');
+            const hex = line.replace(/\s/g, '').toLowerCase();
+            if (!/^(?:[a-f0-9]{2})+$/.test(hex)) refuse('metadata-query', 'invalid quarantine metadata');
+            map.set(current, map.get(current) + hex);
+        }
+        for (const target of chunk) {
+            if (map.has(target) && !/^(?:[a-f0-9]{2}){1,32768}$/.test(map.get(target))) refuse('metadata-query', 'invalid quarantine metadata');
+        }
+        const missingSuffix = ': No such xattr: com.apple.quarantine';
+        for (const line of result.stderr.split(/\r?\n/)) {
+            if (!line.trim()) continue;
+            if (!line.startsWith('xattr: ') || !line.endsWith(missingSuffix)) refuse('metadata-query', 'quarantine metadata state is unknown');
+            const missing = line.slice('xattr: '.length, -missingSuffix.length);
+            if (!chunkSet.has(missing) || map.has(missing)) refuse('metadata-query', 'quarantine metadata state is unknown');
+            map.set(missing, null);
+        }
+        for (const target of chunk) {
+            if (!map.has(target)) refuse('metadata-query', 'quarantine metadata state is unknown');
+        }
+    }
+    return map;
+}
+function assertMetadataStates(records) {
+    if (!records.length) return new Map();
+    const values = quarantineValues(records.map(record => record.target));
+    for (const record of records) {
+        const current = values.get(record.target);
+        if (current !== record.before && current !== record.after) refuse('recovery-conflict', 'external quarantine changes block managed recovery');
+    }
+    return values;
+}
+function writeMetadataBatch(records, phase, options) {
+    if (!records.length) return;
+    const values = assertMetadataStates(records);
+    const pending = records.filter(record => values.get(record.target) !== record[phase]);
+    if (!pending.length) return;
+    const groups = new Map();
+    for (const record of pending) {
+        const value = record[phase];
+        if (!groups.has(value)) groups.set(value, []);
+        groups.get(value).push(record.target);
+    }
+    const CHUNK = 400;
+    for (const [value, groupTargets] of groups) {
+        for (let offset = 0; offset < groupTargets.length; offset += CHUNK) {
+            const chunk = groupTargets.slice(offset, offset + CHUNK);
+            assertStopped(options);
+            const args = value === null ? ['-d', 'com.apple.quarantine', ...chunk] : ['-wx', 'com.apple.quarantine', value, ...chunk];
+            const result = cp.spawnSync('/usr/bin/xattr', args, { encoding: 'utf8', timeout: 60000 });
+            if (result.error || result.status !== 0) refuse('metadata-write', 'quarantine metadata publication failed');
+            const verified = quarantineValues(chunk);
+            for (const target of chunk) {
+                if (verified.get(target) !== value) refuse('metadata-write', 'quarantine metadata publication failed');
+                const fd = fs.openSync(target, 'r'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+            }
+        }
+    }
+}
 function assertMetadataState(record) {
     const current = quarantineValue(record.target);
     if (current !== record.before && current !== record.after) refuse('recovery-conflict', 'external quarantine changes block managed recovery');
@@ -461,8 +543,10 @@ function beginTransaction(options) {
         if (options.generationID) verifyGeneration({ ...options, generationID: options.generationID });
         if (next) durable(path.join(dir, 'active.after'), next);
         syncDir(dir);
-        const metadata = (options.metadata || []).map(record => {
-            if (!permittedTarget(record.target, options) || quarantineValue(record.target) !== record.before
+        const rawMetadata = options.metadata || [];
+        const beforeQuarantine = rawMetadata.length ? quarantineValues(rawMetadata.map(record => record.target)) : new Map();
+        const metadata = rawMetadata.map(record => {
+            if (!permittedTarget(record.target, options) || beforeQuarantine.get(record.target) !== record.before
                 || ![record.before, record.after].every(value => value === null || /^(?:[a-f0-9]{2}){1,32768}$/.test(value))) refuse('metadata-changed', 'candidate quarantine metadata changed');
             return { target: record.target, before: record.before, after: record.after };
         });
@@ -551,8 +635,8 @@ function publishTransactionFiles(transaction, targets) {
     }
 }
 function publishTransactionMetadata(transaction) {
-    assertStopped(transaction); assertTransactionControl(transaction); transaction.journal.metadata.forEach(assertMetadataState);
-    transaction.journal.metadata.forEach(record => writeMetadata(record, 'after', transaction));
+    assertStopped(transaction); assertTransactionControl(transaction);
+    writeMetadataBatch(transaction.journal.metadata, 'after', transaction);
 }
 function activateTransaction(transaction) {
     assertStopped(transaction); assertTransactionControl(transaction);
@@ -565,7 +649,8 @@ function activateTransaction(transaction) {
         const state = fileState(record.target);
         if (!recordStateMatches(state, record, 'after')) refuse('transaction-incomplete', 'app files are not the verified candidate');
     }
-    for (const record of transaction.journal.metadata) if (quarantineValue(record.target) !== record.after) refuse('transaction-incomplete', 'candidate quarantine metadata was not published');
+    const afterQuarantine = transaction.journal.metadata.length ? quarantineValues(transaction.journal.metadata.map(record => record.target)) : new Map();
+    for (const record of transaction.journal.metadata) if (afterQuarantine.get(record.target) !== record.after) refuse('transaction-incomplete', 'candidate quarantine metadata was not published');
     const target = path.join(transaction.root, 'active.json');
     if (fs.existsSync(target)) managedFile(target);
     const pointer = { target, beforeSha256: transaction.journal.activeBeforeSha256, afterSha256: transaction.journal.activeAfterSha256,
@@ -618,7 +703,7 @@ function recoverTransactionLocked(options) {
     const pointer = { target: path.join(root, 'active.json'), beforeSha256: journal.activeBeforeSha256, afterSha256: journal.activeAfterSha256,
         beforeMode: journal.activeBeforeMode, mode: journal.activeAfterMode, beforeAcl: journal.activeBeforeAcl, afterAcl: journal.activeAfterAcl };
     if (fs.existsSync(pointer.target)) managedFile(pointer.target);
-    journal.records.forEach(assertRecordState); assertRecordState(pointer); journal.metadata.forEach(assertMetadataState);
+    journal.records.forEach(assertRecordState); assertRecordState(pointer); assertMetadataStates(journal.metadata);
     if (journal.state !== 'committed') {
         // Validate all payloads before the first recovery write.
         for (const r of journal.records) if (r.beforeSha256 !== null && sha(managedRead(path.join(root, 'transactions', transaction.id, `${r.index}.before`))) !== r.beforeSha256) refuse('journal-content', 'managed rollback payload changed');
@@ -628,7 +713,7 @@ function recoverTransactionLocked(options) {
             (target, content) => assertJournalImage(r, target, content, 'before', transaction), r.beforeAcl);
         if (!recordStateMatches(fileState(pointer.target), pointer, 'before')) writeState(pointer.target, pointer.beforeSha256, path.join(root, 'transactions', transaction.id, 'active.before'), pointer.beforeMode,
             (target, content) => assertJournalImage(pointer, target, content, 'before', options), pointer.beforeAcl);
-        journal.metadata.forEach(record => writeMetadata(record, 'before', options));
+        writeMetadataBatch(journal.metadata, 'before', options);
         journal.state = 'restored'; atomic(paths.journal, json(journal));
     } else {
         // A commit may have reached the pointer before a core error rolled back a
@@ -641,7 +726,7 @@ function recoverTransactionLocked(options) {
             (target, content) => assertJournalImage(r, target, content, 'after', transaction), r.afterAcl);
         if (!recordStateMatches(fileState(pointer.target), pointer, 'after')) writeState(pointer.target, pointer.afterSha256, path.join(root, 'transactions', transaction.id, 'active.after'), pointer.mode,
             (target, content) => assertJournalImage(pointer, target, content, 'after', options), pointer.afterAcl);
-        journal.metadata.forEach(record => writeMetadata(record, 'after', options));
+        writeMetadataBatch(journal.metadata, 'after', options);
     }
     for (const record of [...journal.records, pointer]) {
         const expectedHash = journal.state === 'committed' ? record.afterSha256 : record.beforeSha256;

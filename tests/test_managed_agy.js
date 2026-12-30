@@ -601,6 +601,32 @@ test('macOS atomic replacement and recovery refuse a foreign quarantine value be
     assert.equal(fs.existsSync(path.join(options.root, 'transaction.fence.json')), true);
 });
 
+test('macOS batched quarantine publication and recovery handle multiple special-char paths and reject foreign drift', t => {
+    if (process.platform !== 'darwin') { t.skip('macOS xattr contract'); return; }
+    const options = fixture(t);
+    const key = 'com.apple.quarantine';
+    const before = Buffer.from('0083;50000000;BatchFixture;00000000-0000-4000-8000-000000000002').toString('hex');
+    const foreign = Buffer.from('0083;50000001;BatchFixture;00000000-0000-4000-8000-000000000002').toString('hex');
+    const targets = ['space file.js', 'colon:name.js', 'plain.js'].map(name => path.join(options.installDir, name));
+    for (const target of targets) {
+        fs.writeFileSync(target, 'content');
+        cp.execFileSync('/usr/bin/xattr', ['-wx', key, before, target]);
+    }
+    const metadata = targets.map(target => ({ target, before, after: null }));
+    const tx = m.beginTransaction({ ...options, files: [], metadata });
+    m.publishTransactionMetadata(tx);
+    const attributes = require('../patch_cli').applicationAttributes;
+    for (const target of targets) assert.equal(attributes(target)['']?.[key], undefined);
+    // Recover restores all quarantined targets in batch
+    m.recoverTransaction(options);
+    for (const target of targets) assert.equal(attributes(target)['']?.[key], before);
+    // Foreign drift on one file in batch blocks publication and recovery
+    const tx2 = m.beginTransaction({ ...options, files: [], metadata });
+    cp.execFileSync('/usr/bin/xattr', ['-wx', key, foreign, targets[1]]);
+    assert.throws(() => m.publishTransactionMetadata(tx2), { code: 'recovery-conflict' });
+    assert.throws(() => m.recoverTransaction(options), { code: 'recovery-conflict' });
+});
+
 test('macOS publication and recovery reject quarantine drift during temporary file copying', t => {
     if (process.platform !== 'darwin') { t.skip('macOS xattr contract'); return; }
     const key = 'com.apple.quarantine', value = '0083;50000000;PatchFixture;00000000-0000-4000-8000-000000000001';
