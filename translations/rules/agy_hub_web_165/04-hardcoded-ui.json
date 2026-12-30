@@ -8,10 +8,6 @@
     "{title:\"实验功能\",id"
   ],
   [
-    "?\"Voice recording is unavailable while the Chief of Staff mic is on\"",
-    "?\"Chief of Staff 麦克风开启时无法录制语音\""
-  ],
-  [
     ":\"custom agents\"",
     ":\"自定义智能体\""
   ],
@@ -86,14 +82,6 @@
   [
     "label:\"Prompt too simple\",tit",
     "label:\"提示词过于简单\",tit"
-  ],
-  [
-    "turnLimitMessage:\"You've reached the maximum number of turns for this battle. End battle mode to continue.\"",
-    "turnLimitMessage:\"此对战已达到最大轮次。请结束对战模式以继续。\""
-  ],
-  [
-    "label:\"Not suitable for Best-of-N\",tit",
-    "label:\"不适合 Best-of-N 对比生成\",tit"
   ],
   [
     "abel??\"Fork in Current Workspace\"}];i",
@@ -200,18 +188,6 @@
     "ption:\"开启会话时，将新建的 JJ 工作树同步至最新提交 (HEAD)。\",set"
   ],
   [
-    "label:\"Default Cog repository\",des",
-    "label:\"默认 Cog 仓库\",des"
-  ],
-  [
-    "label:\"Default Cog branch / ref\",des",
-    "label:\"默认 Cog 分支或引用\",des"
-  ],
-  [
-    "label:\"CitC workspace type\",des",
-    "label:\"CitC 工作区类型\",des"
-  ],
-  [
     "label:\"Web (desktop, remote agents)\"},{v",
     "label:\"Web（桌面，远程智能体）\"},{v"
   ],
@@ -256,10 +232,6 @@
     "ption:\"用于 Meshy 3D 生成的 API 密钥\",lin"
   ],
   [
-    "label:\"Open in Cider\"},me",
-    "label:\"在 Cider 中打开\"},me"
-  ],
-  [
     "label:\"Fork conversation in this folder\",too",
     "label:\"在此文件夹中分叉会话\",too"
   ],
@@ -270,10 +242,6 @@
   [
     "case \"workingDirectory\":case \"battleManifest\":return\"Changes\";case \"agentEdits\":return\"Agent Edits\";case \"staged\":return\"Staged Changes\";case \"branch\":return\"Branch Changes\";",
     "case \"workingDirectory\":case \"battleManifest\":return\"更改\";case \"agentEdits\":return\"智能体编辑\";case \"staged\":return\"已暂存的更改\";case \"branch\":return\"分支更改\";"
-  ],
-  [
-    "\"Refresh gcert Credentials\"",
-    "\"刷新 gcert 凭据\""
   ],
   [
     "label:\"Sensitive action confirmation\",detail:\"Open to review and confirm\"",
@@ -476,10 +444,6 @@
     "\"新聊天将按工作区进行分组。\""
   ],
   [
-    "\"Select CitC workspace\"",
-    "\"选择 CitC 工作区\""
-  ],
-  [
     "\"Failed to open folder picker.\"",
     "\"无法打开文件夹选择器。\""
   ],
@@ -596,10 +560,6 @@
     "if(q.success===!1){let r=q.message||\"删除插件失败。\";g(bh.PLUGIN_DELETE_FAILED,Error(r));"
   ],
   [
-    "case \"SUBAGENTS_RUNNING\":return\"Cannot start best-of-N mode: some subagents are still running.\";case \"BACKGROUND_TASKS_RUNNING\":return\"Cannot start best-of-N mode: background tasks are still running.\"",
-    "case \"SUBAGENTS_RUNNING\":return\"无法启动 Best-of-N 模式：仍有子智能体正在运行。\";case \"BACKGROUND_TASKS_RUNNING\":return\"无法启动 Best-of-N 模式：仍有后台任务正在运行。\""
-  ],
-  [
     "iconName:\"bug_report\",tooltip:\"Trajectory Debug View\",onClick:q",
     "iconName:\"bug_report\",tooltip:\"轨迹调试视图\",onClick:q"
   ],
@@ -626,10 +586,6 @@
   [
     "\"side-question-unavailable\",title:\"This side question isn't available in this conversation.\"",
     "\"side-question-unavailable\",title:\"此对话中不支持该旁路提问。\""
-  ],
-  [
-    "className:\"text-sm max-w-[220px]\"},\"Google3 projects are being deprecated. Select a CitC workspace instead.\")",
-    "className:\"text-sm max-w-[220px]\"},\"Google3 项目即将弃用，请改选 CitC 工作区。\")"
   ],
   [
     "\"strong\",{style:{fontSize:\"1rem\"}},\"Something went wrong!\")",
@@ -728,14 +684,6 @@
     "?.toolCall?.name??\"正在等待您的输入\",canInlineApprove:!1"
   ],
   [
-    "cription:\"Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).\",placeholder:\"e.g., chromium/chromium/src\",settingType:\"text\",type",
-    "cription:\"根据初始提示创建新的 Cog 工作区时所用的 Git-on-Borg 仓库（例如 chromium/chromium/src 或 android/platform/superproject）。\",placeholder:\"例如 chromium/chromium/src\",settingType:\"text\",type"
-  ],
-  [
-    "cription:\"Optional branch or ref used when creating a new Cog workspace (defaults to main if unset).\",placeholder:\"e.g., main or refs/heads/main\",settingType:\"text\",type",
-    "cription:\"创建新的 Cog 工作区时使用的可选分支或引用。未设置时使用 main。\",placeholder:\"例如 main 或 refs/heads/main\",settingType:\"text\",type"
-  ],
-  [
     "\"8843287220899326148\"):\"Certificate details\";return{level:\"dangerous\"",
     "\"8843287220899326148\"):\"证书详情\";return{level:\"dangerous\""
   ],
@@ -776,20 +724,12 @@
     "\"agent_edits\",label:\"智能体编辑\",subtitle:\"智能体在此会话中修改的文件\",groups:[{type:\"preset\""
   ],
   [
-    "\"battleManifest\",title:\"Changes\",diffInfoMap:l.data?",
-    "\"battleManifest\",title:\"更改\",diffInfoMap:l.data?"
-  ],
-  [
     "\"span\",null,a.length,\" subagents\"))),supplementaryView",
     "\"span\",null,a.length,\"子智能体\"))),supplementaryView"
   ],
   [
     "\"Antigravity Starter Quota\"?\n\"Starter Quota\":b,planSubtitle:g,buttonText",
     "\"Antigravity Starter Quota\"?\n\"入门配额\":b,planSubtitle:g,buttonText"
-  ],
-  [
-    "environment:4,label:\"CitC Clone\",description:f,icon:\"cloud\"",
-    "environment:4,label:\"CitC 克隆\",description:f,icon:\"cloud\""
   ],
   [
     "\"6883245651255316272\",[b]):c}else c=a?\"Unmute Jetski\":\"Mute Jetski\",b=b?`${c} (${b})`:c",

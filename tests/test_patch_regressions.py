@@ -11,8 +11,6 @@ SAMPLE_DIR_VALUE = os.environ.get("ANTIGRAVITY_SAMPLE_DIR") or os.environ.get(
 )
 INSTALL_APP = Path(SAMPLE_DIR_VALUE).resolve() if SAMPLE_DIR_VALUE else None
 HUB_SAMPLE_ENV = {
-    "agy_hub_web_1530": "ANTIGRAVITY_HUB_1530_SAMPLE",
-    "agy_hub_web_1531": "ANTIGRAVITY_HUB_1531_SAMPLE",
     "agy_hub_web_1532": "ANTIGRAVITY_HUB_1532_SAMPLE",
     "agy_hub_web_165": "ANTIGRAVITY_HUB_165_SAMPLE",
 }

@@ -7,7 +7,6 @@ const test = require('node:test');
 const vm = require('node:vm');
 const { compileHubSource } = require('../hub_loader');
 const { loadRuleSet } = require('../rules_loader');
-const previousRules = require('../translations/rules/agy_hub_web_1531/05-marketplace.json');
 const marketRules = require('../translations/rules/agy_hub_web_1532/05-marketplace.json');
 
 const sourceSha256 = 'b50c9bad503ebb4d855b2b230f03ede1eceb04f122289ddad513a986b3bd2dce';
@@ -44,9 +43,9 @@ function loadMarketHelpers(candidate) {
     return context;
 }
 
-test('1.5.32 preserves exact descriptions for the 1.5.31 verified plugin identities', () => {
-    const previous = previousRules.find(([, target]) => target.startsWith('const _agZhHubCatalogDescriptions='));
-    const table = fragment(previous[1], 'const _agZhHubCatalogDescriptions=new Map(', ');\nfunction')
+test('1.5.32 preserves exact descriptions for all verified plugin identities', () => {
+    const current = marketRules.find(([, target]) => target.startsWith('const _agZhHubCatalogDescriptions='));
+    const table = fragment(current[1], 'const _agZhHubCatalogDescriptions=new Map(', ');\nfunction')
         .slice('const _agZhHubCatalogDescriptions=new Map('.length);
     const context = loadMarketHelpers(marketRules[0][1]);
     const catalogDescription = vm.runInContext('_agZhHubCatalogDescription', context);
