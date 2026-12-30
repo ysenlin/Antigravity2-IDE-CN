@@ -48,7 +48,7 @@ function managedRuntimeExpression(config, requireExpression, configExpression = 
 }
 
 function injectHubLoader(content, rules, macosRules, managedConfig) {
-    if (!rules.length || !managedConfig) return content;
+    if (!managedConfig) return content;
     if (!content.startsWith(PATCH_MARKER + '\n')) throw new Error('hub bundle marker mismatch');
     if (content.split(HUB_REQUEST_SEAM).length !== 2) throw new Error('hub request safety seam mismatch');
     const bootstrap = 'import { createRequire as zhHubCreateRequire } from "node:module";\n'
@@ -629,12 +629,13 @@ function buildCandidates(options = {}) {
         }
 
         reportProgress(options, 'modify', '正在更新 out/nls.messages.json 多语言本地化资源...', { file: NLS_PATH });
-        if (options.managedRuntime || Object.keys(rules).some(name => name.startsWith('agy_hub_web'))) {
-            files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web || [],
-                rules.agy_hub_web_macos150, options.managedRuntime), 'utf8');
+        if (options.managedRuntime) {
+            files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), [], undefined, options.managedRuntime), 'utf8');
             reportProgress(options, 'verify',
-                options.managedRuntime ? '已配置受管 agy 预编译前端缓存；启动时校验受管运行文件与缓存身份。' :
-                    '仅生成原生汉化候选；未配置受管 agy，未注入 Hub 交付。');
+                '已配置受管 agy 预编译前端缓存；启动时校验受管运行文件与缓存身份。');
+        } else {
+            reportProgress(options, 'verify',
+                '仅生成原生汉化候选；未配置受管 agy，未注入 Hub 交付。');
         }
         if (options.managedRuntime) {
             const extensionPath = BUNDLE_PATHS.agy_vscode_extension;

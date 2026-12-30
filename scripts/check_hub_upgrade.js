@@ -101,11 +101,6 @@ async function main(args) {
     process.env[`ANTIGRAVITY_HUB_${version}_SAMPLE`] = sample;
     const { required: requiredScenarios, supplemental: supplementalScenarios } = expectedScenarios(moduleName);
     const files = [file];
-    if (moduleName === 'agy_hub_web_1531') {
-        files.push(path.join(root, 'tests/test_hub_1531_locale.js'), path.join(root, 'tests/test_hub_1531_market.js'));
-    } else if (moduleName === 'agy_hub_web_1532') {
-        files.push(path.join(root, 'tests/test_hub_1532_locale.js'), path.join(root, 'tests/test_hub_1532_market.js'));
-    }
     const { passed, problems, checksPassed, checksRequired } = await checkScenarios(run({ files }), moduleName);
     const passedRequired = requiredScenarios.filter(scenario => passed.has(scenario)).length;
     const counts = `必需场景 ${passedRequired}/${requiredScenarios.length}，回归检查 ${checksPassed}/${checksRequired}`;

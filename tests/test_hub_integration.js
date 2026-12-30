@@ -280,6 +280,17 @@ test('missing or duplicated recovery seam stops patching before any write', t =>
     }
 });
 
+test('injectHubLoader injects managed runtime into out/main.js without requiring legacy rules array', () => {
+    const seam = 'E.path.endsWith(".svg")&&!s.has(E.scheme)?g({cancel:!l(m)}):g({cancel:!1})}),$P.defaultSession.webRequest.onHeadersReceived';
+    const source = `${PATCH_MARKER}\nconst before=1;\n${seam}\nconst after=2;\n`;
+    const managedConfig = { schemaVersion: 1, root: '/tmp/managed', binding: { platform: process.platform }, profiles: [] };
+    assert.equal(injectHubLoader(source, [], undefined, undefined), source);
+    const injected = injectHubLoader(source, [], undefined, managedConfig);
+    assert.ok(injected.includes('const zhManagedConfig = '));
+    assert.ok(injected.includes('const zhHubRuntime = ('));
+    assert.ok(injected.includes('zhHubRuntime.redirect(m,g,'));
+});
+
 test('actual main safety handler preserves all original refusals before the hub seam', t => {
     const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
     if (!sample) return t.skip('explicit clean sample required for actual handler extraction');

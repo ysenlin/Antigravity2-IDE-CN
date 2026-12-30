@@ -25,13 +25,6 @@ test('1.5.31 diagnostic never exempts another source or a visible plugin error',
     const check = (source, rules = []) => runEndPhase(opts, [[old, 'return "未能删除插件。"']], rules, old, source);
     const pair = 'g(fh.PLUGIN_DELETE_FAILED,Error(y.message||"Failed to delete plugin.")),y.message||chrome.i18n.getMessage("9052080235966678387")';
     assert.equal(check(pair), 1, 'an identical diagnostic in an unrecognized frontend must still be reported');
-    const sample = process.env.ANTIGRAVITY_HUB_1531_SAMPLE;
-    if (sample) {
-        const source = fs.readFileSync(sample, 'utf8');
-        const uiRules = require('../translations/rules/agy_hub_web_1531/02-hardcoded-ui.json');
-        assert.equal(check(source), 1, 'the other deletion failure is returned to the UI');
-        assert.equal(check(source, uiRules), 0);
-    }
 });
 
 test('check_upgrade_regression detects vanished rules, increased occurrences, and end-phase regressions', () => {
@@ -57,7 +50,7 @@ test('check_upgrade_regression detects vanished rules, increased occurrences, an
         // Also verify direct CLI invocation with existing repository modules exits cleanly on start phase
         const cliStart = spawnSync(
             process.execPath,
-            [SCRIPT_PATH, '--phase', 'start', '--old-module', 'agy_hub_web_1522', '--new-module', 'agy_hub_web_1527', '--old', oldFile, '--new', newFile, '--json'],
+            [SCRIPT_PATH, '--phase', 'start', '--old-module', 'agy_hub_web_165', '--new-module', 'agy_hub_web_165', '--old', oldFile, '--new', newFile, '--json'],
             { encoding: 'utf8' }
         );
         assert.equal(cliStart.status, 0, cliStart.stderr);

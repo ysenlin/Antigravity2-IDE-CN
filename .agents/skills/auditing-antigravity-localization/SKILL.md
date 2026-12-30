@@ -37,7 +37,7 @@ node .agents/skills/auditing-antigravity-localization/scripts/check_upgrade_regr
 
 1. 在干净 `main.js` 核对 i18n 引导开关（如 `enable-i18n`）与 locale 解析入口，精确强制激活 `zh-CN`，复用官方回环 `/i18n/zh-CN.json` 服务。
 2. 提取内嵌 `i18n/en.json` 与 `i18n/zh-CN.json` 比对 `sameAsEn` 条目，仅对确属未译英文 UI 文案生成稀疏覆盖表（如 `_agZhI18nOverrides`），合并时保留原条目的 `placeholders` 并程序校验全部 `$VAR$` 与 ICU `{COUNT, plural, ...}` 花括号配平。
-3. 仍硬编码在 `main.js` 中的界面与动态分支继续使用精确字面量规则与 `__agFrontendText` 前导，并通过 `--phase end` 确认相较上一版残余英文 0 回归。
+3. 仍硬编码在 `main.js` 中的界面与动态分支继续使用精确字面量规则与轻量自包含辅助函数，并通过 `--phase end` 确认相较上一版残余英文 0 回归。
 
 再用两端各自的样本运行 `npm run hub:upgrade:check -- <规则模块> <干净 main.js>`（若前端已迁移至官方 i18n，则同步在对应版本测试中验证 i18n 引导、稀疏覆盖占位符与硬编码分支）。原文摘要相同的两端共用规则模块。
 

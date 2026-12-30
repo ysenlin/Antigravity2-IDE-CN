@@ -155,7 +155,9 @@ test('explicit 2.10.0 clean sample completes install, idempotency, syntax, and e
     assert.equal(installedMain.includes('const zhHubRuntime = ('), false,
         'offline native candidates do not embed an unmanaged Hub runtime');
     const compile = require('../hub_loader').compileHubSource;
-    const [source, target] = indexed.agy_hub_web[0];
+    const hubModule = Object.keys(indexed).find(name => name.startsWith('agy_hub_web'));
+    assert.ok(hubModule, 'expected an active agy_hub_web rule module');
+    const [source, target] = indexed[hubModule][0];
     const sourceHash = crypto.createHash('sha256').update(source).digest('hex');
     assert.equal(compile(Buffer.from(source), [[source, target]], sourceHash).toString(), target);
     assert.throws(() => compile(Buffer.from(source + ' drift'), [[source, target]], sourceHash), /source identity/);

@@ -71,7 +71,7 @@ function admissionFixture(t, sourceJS = Buffer.from('globalThis.originalFixture 
 }
 
 function frontendRevision(source, rules, cache) {
-    return { sourceSha256: m.sha(source), rulesModule: 'agy_hub_web', rulesSha256: m.sha(Buffer.from(JSON.stringify(rules))), cacheSha256: m.sha(cache) };
+    return { sourceSha256: m.sha(source), rulesModule: 'agy_hub_web_165', rulesSha256: m.sha(Buffer.from(JSON.stringify(rules))), cacheSha256: m.sha(cache) };
 }
 
 function macArchive(raw, mutate) {
@@ -1753,7 +1753,7 @@ test('a formerly unknown trusted frontend can gain a source-authorized translati
     frontends.unshift(frontendRevision(source, rules, cache));
     assert.equal(manager.verifyGeneration({ ...f.options, trustedConfig, generationID: old.generationID }).manifest.frontendMode, 'original');
     const nextImport = manager.findOfficialSource({ ...f.options, trustedConfig });
-    assert.equal(nextImport.sourceProfile.frontendMode, 'translated'); assert.equal(nextImport.sourceProfile.rulesModule, 'agy_hub_web');
+    assert.equal(nextImport.sourceProfile.frontendMode, 'translated'); assert.equal(nextImport.sourceProfile.rulesModule, 'agy_hub_web_165');
     assert.notEqual(nextImport.profileID, old.profile.id);
     const next = manager.prepareGeneration({ ...f.options, ...nextImport, trustedConfig, rules, title: false, compileHubSource: require('../hub_loader').compileHubSource });
     const combined = manager.runtimeConfig({ ...f.options, trustedConfig, admittedProfiles: [next.profile] });
@@ -1806,4 +1806,41 @@ test('dynamic admission fixture only degrades unsupported optional titles and pr
     };
     assert.throws(() => g.manager.prepareGeneration({ ...g.options, ...next, rules: [] }), error => error.code === 'windows-security-failed');
     assert.equal(fs.existsSync(path.join(g.options.root, 'active.json')), false);
+});
+
+test('archived frontend profiles degrade cleanly on fresh admission while remaining valid for offline rollback', t => {
+    const archived1532 = m.FRONTEND_PROFILES.find(p => p.rulesModule === 'agy_hub_web_1532');
+    assert.ok(archived1532);
+    assert.equal(m.activeFrontendFor(archived1532.sourceSha256), null);
+    const active165 = m.FRONTEND_PROFILES.find(p => p.rulesModule === 'agy_hub_web_165');
+    assert.equal(m.activeFrontendFor(active165.sourceSha256)?.rulesModule, 'agy_hub_web_165');
+
+    // Fresh admission of an archived profile degrades cleanly when its rules module is unavailable
+    const syntheticI18n = Buffer.from('let da=!h,ia=A.enableI18n;');
+    const syntheticHash = m.sha(syntheticI18n);
+    const f = macAdmissionFixture(t, syntheticI18n, [{
+        sourceSha256: syntheticHash, rulesModule: 'agy_hub_web_1532',
+        rulesSha256: archived1532.rulesSha256, cacheSha256: archived1532.cacheSha256,
+    }]);
+    assert.equal(f.manager.activeFrontendFor(syntheticHash), null);
+    const degraded = f.manager.frontendFor(syntheticHash, syntheticI18n, { enableDomFallback: true });
+    assert.equal(degraded.frontendMode, 'fallback_dom');
+    assert.equal(degraded.rulesModule, 'dom_fallback');
+    const original = f.manager.frontendFor(syntheticHash, syntheticI18n, { enableDomFallback: false });
+    assert.equal(original.frontendMode, 'original');
+    assert.equal(original.rulesModule, null);
+
+    // Existing installed 1.5.32 generation tuple in trustedConfig remains accepted offline
+    const opts = fixture(t);
+    opts.binding = { ...upgradedIDE, platform: 'darwin', arch: 'arm64' };
+    const base = m.runtimeConfig(opts);
+    const raw512 = 'a'.repeat(128);
+    const identity = {
+        platform: 'darwin', arch: 'arm64', ideVersion: upgradedIDE.ideVersion, commit: upgradedIDE.commit,
+        version: '1.5.32', executableName: 'agy', officialSha512: raw512, officialSha256: 'b'.repeat(64),
+        maxRawBytes: 1024, runtimeSha512: [raw512], frontendMode: 'translated', ...archived1532,
+    };
+    const historicalProfile = { ...identity, id: 'darwin-arm64-admitted-' + m.sha(Buffer.from(JSON.stringify(identity, null, 2) + '\n')) };
+    const config = m.runtimeConfig({ ...opts, trustedConfig: { ...base, profiles: [historicalProfile] } });
+    assert.ok(config.profiles.some(p => p.id === historicalProfile.id && p.rulesModule === 'agy_hub_web_1532'));
 });

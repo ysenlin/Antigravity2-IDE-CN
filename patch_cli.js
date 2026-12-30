@@ -615,8 +615,10 @@ function runManagedInstallation(command, options, inspection) {
         if (command === 'check') return { ...inspection, managed: status };
         if (stopped() !== false) throw new Error('IDE and related managed agy processes must be stopped');
         const { needsPinnedSwitch } = resolvePinnedInstallPolicy(command, options, config, status);
-        const activeFrontend = status.active && managed.FRONTEND_PROFILES.find(profile =>
-            profile.sourceSha256 === status.active.manifest.sourceSha256);
+        const activeRuleSet = command === 'revert' ? null : loadRuleSet(options.packageDir || __dirname).rules;
+        const admissionOptions = activeRuleSet ? { ...common, availableRuleModules: activeRuleSet } : common;
+        const activeFrontend = status.active && activeRuleSet
+            ? managed.activeFrontendFor(status.active.manifest.sourceSha256, admissionOptions) : null;
         const refreshToExact = command === 'install' && !needsPinnedSwitch && activeFrontend
             && activeFrontend.cacheSha256 !== status.active.manifest.cacheSha256;
         const refreshFallback = command === 'install' && !needsPinnedSwitch && enableDomFallback && status.active && !activeFrontend
@@ -628,15 +630,15 @@ function runManagedInstallation(command, options, inspection) {
         else if (command !== 'revert') {
             let imported;
             const sourcePath = refreshFrontend ? path.join(path.dirname(status.active.path), 'original.bin') : options.managedSource;
-            if (command === 'update-managed' && !sourcePath) { download = managed.downloadSupportedOriginal(common); imported = download; }
-            else if (needsPinnedSwitch) { download = managed.admitPinnedTarget(common); imported = download; }
-            else imported = managed.findOfficialSource({ ...common, sourcePath });
+            if (command === 'update-managed' && !sourcePath) { download = managed.downloadSupportedOriginal(admissionOptions); imported = download; }
+            else if (needsPinnedSwitch) { download = managed.admitPinnedTarget(admissionOptions); imported = download; }
+            else imported = managed.findOfficialSource({ ...admissionOptions, sourcePath });
             const profile = imported.sourceProfile || config.profiles.find(p => p.id === imported.profileID);
             if (!profile) throw Error('managed source did not select a supported profile');
             const rules = (profile.frontendMode === 'original' || profile.frontendMode === 'fallback_dom') ? []
-                : loadRuleSet(options.packageDir || __dirname).rules[profile.rulesModule || 'agy_hub_web_macos150'];
+                : activeRuleSet[profile.rulesModule];
             if (!rules) throw Error('managed profile rule module is unavailable');
-            selected = managed.prepareGeneration({ ...common, ...imported, rules, compileHubSource,
+            selected = managed.prepareGeneration({ ...admissionOptions, ...imported, rules, compileHubSource,
                 reuseRuntimeGenerationID: refreshFrontend ? status.active.generationID : undefined });
         } else selected = status.active;
 

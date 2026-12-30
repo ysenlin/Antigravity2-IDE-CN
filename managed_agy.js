@@ -8,6 +8,7 @@ const cp = require('node:child_process');
 const zlib = require('node:zlib');
 const vm = require('node:vm');
 const { MANAGED_IDE_RELEASES, MANAGED_PROFILES, FRONTEND_PROFILES, PINNED_TARGET_AGY } = require('./managed_agy_profiles');
+const { MODULE_PATHS } = require('./rules_loader');
 const { createTitlePromptCandidate } = require('./title_prompt_patch');
 const { compileDomFallbackSource, currentDomFallbackSha256 } = require('./dom_fallback');
 const { createWindowsSecurity } = require('./managed_windows');
@@ -149,8 +150,21 @@ function profileFor(binding, id, profiles = MANAGED_PROFILES) {
     if (!profile) refuse('profile-unsupported', 'generation profile is not supported');
     return profile;
 }
+function hasAvailableRuleModule(rulesModule, options) {
+    if (typeof rulesModule !== 'string' || !rulesModule) return false;
+    const available = options?.availableRuleModules;
+    if (available) {
+        if (available instanceof Set) return available.has(rulesModule);
+        if (Array.isArray(available)) return available.includes(rulesModule);
+        return Object.hasOwn(available, rulesModule);
+    }
+    return Object.hasOwn(MODULE_PATHS, rulesModule);
+}
+function activeFrontendFor(sourceSha256, options = {}) {
+    return FRONTEND_PROFILES.find(p => p.sourceSha256 === sourceSha256 && hasAvailableRuleModule(p.rulesModule, options)) || null;
+}
 function frontendFor(sourceSha256, sourceJS = null, options = {}) {
-    const exact = FRONTEND_PROFILES.find(p => p.sourceSha256 === sourceSha256);
+    const exact = activeFrontendFor(sourceSha256, options);
     if (exact) return { ...exact, frontendMode: 'translated' };
     if (options?.enableDomFallback === true && Buffer.isBuffer(sourceJS)) {
         const built = compileDomFallbackSource(sourceJS, sourceSha256);
@@ -726,7 +740,7 @@ function sourceProfile(source, binding, profiles = MANAGED_PROFILES, required = 
     const p = matches[0];
     if (!p && required) refuse('official-identity', 'imported agy is not a supported official original');
     if (!p) return p;
-    const exactKnown = FRONTEND_PROFILES.some(item => item.sourceSha256 === p.sourceSha256);
+    const exactKnown = Boolean(activeFrontendFor(p.sourceSha256, options));
     const sourceJS = !exactKnown && options?.enableDomFallback === true ? extractMainJS(source, p.sourceSha256) : null;
     const frontend = frontendFor(p.sourceSha256, sourceJS, options);
     const current = matches.find(profile => profile.rulesModule === frontend.rulesModule
@@ -1062,7 +1076,7 @@ function admitPinnedTarget(options) {
     } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
 }
 
-module.exports = { MANAGED_PROFILES, FRONTEND_PROFILES, PINNED_TARGET_AGY, bindingFor, managedRoot, runtimeConfig, extractMainJS, prepareGeneration, verifyGeneration, inspectManaged,
+module.exports = { MANAGED_PROFILES, FRONTEND_PROFILES, PINNED_TARGET_AGY, bindingFor, managedRoot, runtimeConfig, activeFrontendFor, frontendFor, extractMainJS, prepareGeneration, verifyGeneration, inspectManaged,
     beginTransaction, publishTransactionFiles, publishTransactionMetadata, assertTransactionWrite, writeTransactionFile, activateTransaction, finishTransaction, recoverTransaction, findOfficialSource,
     pinnedTargetFor, admitPinnedTarget,
     resolvePlatformBinary, matchesPinnedDigests, resolveSupportedAsset, validateTransportListing, extractSupportedTransport, downloadSupportedOriginal, officialManifestURL, sha };
