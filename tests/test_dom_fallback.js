@@ -8,12 +8,10 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const {
-    UPSTREAM_CORE_ROOT,
     FALLBACK_MARKER,
-    loadMergedDictionary,
-    buildDomFallbackBundle,
     compileDomFallbackSource,
     currentDomFallbackSha256,
+    unlockNativeI18n,
 } = require('../dom_fallback');
 const {
     CONVERSATION_TITLE_PROMPT_PLAIN,
@@ -21,55 +19,45 @@ const {
     TOOL_SUMMARY_DESCRIPTION,
     COMMAND_TOOL_SUMMARY_FIELD,
     COMMAND_TOOL_SUMMARY_DESCRIPTION,
+    UPDATE_FOCUS_DESCRIPTION,
+    LOCALIZED_UPDATE_FOCUS_DESCRIPTION,
+    UPDATE_STEPS_TITLE_DESCRIPTION,
+    LOCALIZED_UPDATE_STEPS_TITLE_DESCRIPTION,
+    BROWSER_INTENTION_DESCRIPTION,
+    LOCALIZED_BROWSER_INTENTION_DESCRIPTION,
     createTitlePromptCandidate,
     restoreTitlePromptOriginal,
     inspectTitlePromptBytes,
 } = require('../title_prompt_patch');
-const upstreamTitlePrompt = require('../vendor/upstream-core/title-prompts.json');
 
 function sha256(bytes) {
     return crypto.createHash('sha256').update(bytes).digest('hex');
 }
 
-test('upstream-core sync manifest matches every vendored file SHA-256', () => {
-    const manifestPath = path.join(UPSTREAM_CORE_ROOT, 'sync-manifest.json');
-    assert.ok(fs.existsSync(manifestPath), 'sync-manifest.json must exist');
-    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    assert.equal(manifest.schemaVersion, 1);
-    assert.equal(manifest.upstreamRepo, 'antigravity2-cn');
-    const entries = Object.entries(manifest.files);
-    assert.ok(entries.length >= 45);
-    for (const [rel, meta] of entries) {
-        const bytes = fs.readFileSync(path.join(UPSTREAM_CORE_ROOT, rel));
-        assert.equal(bytes.length, meta.bytes, `size mismatch for ${rel}`);
-        assert.equal(sha256(bytes), meta.sha256, `sha256 mismatch for ${rel}`);
-    }
-});
-
-test('dom_fallback merges upstream dictionary with IDE overlay and produces valid standalone browser IIFE', () => {
-    const merged = loadMergedDictionary();
-    assert.ok(Object.keys(merged).length > 4500, 'merged dictionary should include upstream 4500+ entries');
-    // Verify IDE overlay entries are applied
-    assert.equal(merged['VS Code Default'], 'VS Code 默认');
-    assert.equal(merged['Switch IDE Workspace'], '切换 IDE 工作区');
-    assert.equal(merged['Search conversations, commands, and code...'], '搜索会话、命令和代码…');
-    // Verify upstream-absorbed shared Hub entries are present directly from vendored dicts
-    assert.equal(merged['Pin Project'], '固定项目');
-    assert.equal(merged['Pin Entire Project'], '固定整个项目');
+test('native i18n fallback unlocks 1.6.x and 1.5.3x bootstrap signatures uniquely and leaves ambiguous code untouched', () => {
+    const sample16x = 'let da=!h,ia=da?oEe(X,oa,ea):void 0,sa=NEe({enabled:ia??!1,storageService:da?oa():void 0,appConfigLocale:window.__APP_CONFIG__?.locale||void 0,autoSwitchMode:"post_tos"});';
+    const res16x = unlockNativeI18n(sample16x);
+    assert.equal(res16x.unlockedBy, 'i18n-bootstrap-16x');
     assert.equal(
-        merged['Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires'],
-        '配置浏览器子智能体（通过 /browser 调用）允许和拒绝访问的 URL。需要'
+        res16x.text,
+        'let da=!h,ia=void 0,sa=NEe({enabled:!0,storageService:oa(),supportedLocales:["zh-CN"],appConfigLocale:"zh-CN",autoSwitchMode:"post_tos"});'
     );
-    assert.equal(merged['Hide name and email'], '隐藏姓名和邮箱');
 
-    const bundle = buildDomFallbackBundle();
-    assert.equal(bundle.engineSha256, currentDomFallbackSha256());
-    assert.ok(bundle.script.startsWith(FALLBACK_MARKER));
-    assert.ok(bundle.script.includes("Your [Pp]lan:"), 'DOM fallback bundle should include upstream Your plan dynamic rule');
-    new vm.Script(bundle.script);
+    const sample153x = 'let ba=c_e({enabled:KZe(W,X),storageService:X(),appConfigLocale:window.__APP_CONFIG__?.locale||void 0});';
+    const res153x = unlockNativeI18n(sample153x);
+    assert.equal(res153x.unlockedBy, 'i18n-bootstrap-153x');
+    assert.equal(
+        res153x.text,
+        'let ba=c_e({enabled:!0,storageService:X(),supportedLocales:["zh-CN"],appConfigLocale:"zh-CN"});'
+    );
+
+    // Duplicate/ambiguous bootstrap must NOT be rewritten.
+    const dup = unlockNativeI18n(sample16x + '\n' + sample16x);
+    assert.equal(dup.unlockedBy, null);
+    assert.equal(dup.text, sample16x + '\n' + sample16x);
 });
 
-test('compileDomFallbackSource validates source hash, appends fallback safely, and rejects mismatches', () => {
+test('compileDomFallbackSource validates source hash, emits deterministic lightweight fallback, and rejects mismatches', () => {
     const raw = Buffer.from('globalThis.__hubLoaded = true;\n', 'utf8');
     const sourceSha = sha256(raw);
     const result = compileDomFallbackSource(raw, sourceSha);
@@ -77,13 +65,14 @@ test('compileDomFallbackSource validates source hash, appends fallback safely, a
     assert.equal(result.rulesSha256, currentDomFallbackSha256());
     assert.notEqual(result.cacheSha256, sourceSha);
     assert.equal(sha256(result.compiled), result.cacheSha256);
-    assert.ok(result.compiled.toString('utf8').includes(FALLBACK_MARKER));
+    assert.ok(result.compiled.toString('utf8').startsWith(FALLBACK_MARKER));
+    assert.ok(result.compiled.length - raw.length < 512, 'fallback overhead must stay minimal');
     new vm.Script(result.compiled.toString('utf8'));
 
     assert.throws(() => compileDomFallbackSource(raw, '0'.repeat(64)), /source hash/);
 });
 
-test('title_prompt_patch supports all 7 upstream prompt templates including multiple UPDATE_FOCUS hits and restores byte-for-byte', () => {
+test('title_prompt_patch supports all 7 inline prompt templates including multiple UPDATE_FOCUS hits and restores byte-for-byte', () => {
     const synthetic = Buffer.from([
         'HEADER:',
         CONVERSATION_TITLE_PROMPT_PLAIN,
@@ -94,34 +83,29 @@ test('title_prompt_patch supports all 7 upstream prompt templates including mult
         '|CMD:',
         COMMAND_TOOL_SUMMARY_FIELD + COMMAND_TOOL_SUMMARY_DESCRIPTION,
         '|FOCUS1:',
-        upstreamTitlePrompt.UPDATE_FOCUS_DESCRIPTION,
+        UPDATE_FOCUS_DESCRIPTION,
         '|FOCUS2:',
-        upstreamTitlePrompt.UPDATE_FOCUS_DESCRIPTION,
+        UPDATE_FOCUS_DESCRIPTION,
         '|STEPS:',
-        upstreamTitlePrompt.UPDATE_STEPS_TITLE_DESCRIPTION,
+        UPDATE_STEPS_TITLE_DESCRIPTION,
         '|BROWSER:',
-        upstreamTitlePrompt.BROWSER_INTENTION_DESCRIPTION,
+        BROWSER_INTENTION_DESCRIPTION,
         ':TAIL',
     ].join('\0'), 'utf8');
 
     const before = inspectTitlePromptBytes(synthetic);
     assert.equal(before.ok, true);
     assert.equal(before.isPatched, false);
-    assert.equal(before.originalCount, 8); // 4 core + 2 UPDATE_FOCUS + 1 UPDATE_STEPS + 1 BROWSER_INTENTION
+    assert.equal(before.originalCount, 8);
 
     const patched = createTitlePromptCandidate(synthetic);
     assert.equal(patched.length, synthetic.length);
-    assert.equal(patched.includes(Buffer.from(upstreamTitlePrompt.UPDATE_FOCUS_DESCRIPTION)), false);
-    assert.equal(patched.includes(Buffer.from(upstreamTitlePrompt.LOCALIZED_UPDATE_FOCUS_DESCRIPTION)), true);
-    assert.equal(patched.includes(Buffer.from(upstreamTitlePrompt.LOCALIZED_UPDATE_STEPS_TITLE_DESCRIPTION)), true);
-    assert.equal(patched.includes(Buffer.from(upstreamTitlePrompt.LOCALIZED_BROWSER_INTENTION_DESCRIPTION)), true);
-
-    const mid = inspectTitlePromptBytes(patched);
-    assert.equal(mid.ok, true);
-    assert.equal(mid.isFullyPatched, true);
-
-    const restored = restoreTitlePromptOriginal(patched);
-    assert.deepEqual(restored, synthetic);
+    assert.equal(patched.includes(Buffer.from(UPDATE_FOCUS_DESCRIPTION)), false);
+    assert.equal(patched.includes(Buffer.from(LOCALIZED_UPDATE_FOCUS_DESCRIPTION)), true);
+    assert.equal(patched.includes(Buffer.from(LOCALIZED_UPDATE_STEPS_TITLE_DESCRIPTION)), true);
+    assert.equal(patched.includes(Buffer.from(LOCALIZED_BROWSER_INTENTION_DESCRIPTION)), true);
+    assert.equal(inspectTitlePromptBytes(patched).isFullyPatched, true);
+    assert.deepEqual(restoreTitlePromptOriginal(patched), synthetic);
 });
 
 test('managed_runtime accepts valid fallback_dom profile and rejects forged fallback_dom rulesModule or unchanged cache', async t => {
@@ -147,7 +131,7 @@ test('managed_runtime accepts valid fallback_dom profile and rejects forged fall
     const binSha512 = crypto.createHash('sha512').update(rawBin).digest('hex');
     const profile = {
         id: 'darwin-arm64-admitted-test',
-        version: '1.5.23',
+        version: '1.7.0',
         platform: 'darwin',
         arch: 'arm64',
         ideVersion: binding.ideVersion,
@@ -196,8 +180,6 @@ test('managed_runtime accepts valid fallback_dom profile and rejects forged fall
     assert.equal(validResult.frontendMode, 'fallback_dom');
     assert.equal(sha256(validResult.candidate), compiled.cacheSha256);
 
-    // Negative: forged rulesModule must fail closed
     await assert.rejects(() => makeRuntime({ ...profile, rulesModule: 'other' }).acquire());
-    // Negative: fallback_dom claiming cacheSha256 === sourceSha256 must fail closed
     await assert.rejects(() => makeRuntime({ ...profile, cacheSha256: profile.sourceSha256 }).acquire());
 });
