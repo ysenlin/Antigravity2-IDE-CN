@@ -696,6 +696,16 @@ function findOfficialSource(options) {
         if (regular(options.sourcePath).size > 512 * 1024 * 1024) refuse('source-size', 'official raw exceeds its size limit');
         windows?.noReparsePaths([options.sourcePath]); const bytes = read(options.sourcePath), p = sourceProfile(bytes, config.binding, config.profiles, false, options);
         if (p) return { sourcePath: options.sourcePath, profileID: p.id, sourceProfile: p, migration: { source: 'official-import' } };
+        const pin = pinnedTargetFor(config.binding);
+        if (pin) {
+            const digest512 = sha(bytes, 'sha512'), digest256 = sha(bytes);
+            if (digest512 === pin.rawSha512 && digest256 === pin.rawSha256) {
+                return admitPinnedTarget({ ...options, sharedPath: options.sourcePath });
+            }
+            if (config.binding.platform === 'darwin' && digest512 === pin.sha512 && digest256 === pin.sha256) {
+                return admitPinnedTarget({ ...options, transportSourcePath: options.sourcePath });
+            }
+        }
         if (config.binding.platform === 'win32') return admittedSource(options, bytes, readOfficialManifest(config.binding));
         return macOfficialSource(options, bytes);
     }
@@ -757,7 +767,7 @@ function officialManifestURL(binding) {
         + `${binding.platform === 'win32' ? 'windows' : binding.platform}_${binding.arch === 'x64' ? 'amd64' : binding.arch}.json`;
 }
 function fetchOfficial(url, destination, limit) {
-    const timeoutMs = destination === '-' ? 30000 : 180000;
+    const timeoutMs = destination === '-' ? 30000 : 480000;
     const script = `const fs=require('node:fs');(async()=>{const r=await fetch(process.argv[1],{signal:AbortSignal.timeout(Number(process.argv[4])),redirect:'error'});if(r.status!==200)throw Error('HTTP '+r.status);const limit=Number(process.argv[3]);let n=0;const chunks=[];for await(const b of r.body){n+=b.length;if(n>limit)throw Error('response limit');chunks.push(b)}const bytes=Buffer.concat(chunks);if(process.argv[2]==='-')process.stdout.write(bytes);else{const fd=fs.openSync(process.argv[2],'wx',0o600);try{fs.writeFileSync(fd,bytes);fs.fsyncSync(fd)}finally{fs.closeSync(fd)}}})().catch(e=>{console.error(e.message);process.exitCode=1});`;
     return cp.execFileSync(process.execPath, ['-e', script, url, destination, String(limit), String(timeoutMs)], { timeout: timeoutMs + 10000, maxBuffer: destination === '-' ? limit : 65536, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } });
 }

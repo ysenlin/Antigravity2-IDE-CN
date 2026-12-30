@@ -1519,6 +1519,23 @@ test('admitPinnedTarget bypasses stale shared slot via verified pinned download,
     pins[0] = { ...pin, url: 'https://mirror.example/antigravity-cli/99.0.0/darwin-arm/cli_mac_arm64.tar.gz' };
     assert.throws(() => f.manager.admitPinnedTarget({ ...opts, root: cleanRoot }), error => error.code === 'official-asset-url');
     assert.equal(f.state.requests.length, beforeBadHostReqs);
+    pins[0] = pin;
+
+    // 6. Explicit --managed-source matching pinned raw or pinned tar.gz archive admits offline with 0 network requests
+    const offlineRoot = path.join(f.options.directory, 'offline-source-root');
+    const archivePath = path.join(f.options.directory, 'pinned-official.tar.gz');
+    fs.writeFileSync(archivePath, f.state.archive, { mode: 0o600 });
+    const reqsBeforeOffline = f.state.requests.length;
+    const rawImported = f.manager.findOfficialSource({ ...opts, root: offlineRoot, sourcePath: f.options.sourcePath });
+    assert.equal(rawImported.migration.source, 'pinned-local-reuse');
+    assert.equal(f.state.requests.length, reqsBeforeOffline);
+    const archiveImported = f.manager.findOfficialSource({ ...opts, root: offlineRoot, sourcePath: archivePath });
+    try {
+        assert.equal(archiveImported.sourceProfile.officialSha512, pin.rawSha512);
+        assert.equal(f.state.requests.length, reqsBeforeOffline);
+    } finally {
+        archiveImported.cleanup?.();
+    }
 });
 
 test('pinned local reuse preserves the CLI result and only cleans up downloaded inputs', posixOnly, t => {

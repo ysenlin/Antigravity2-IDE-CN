@@ -632,7 +632,7 @@ function runManagedInstallation(command, options, inspection) {
             const sourcePath = refreshFrontend ? path.join(path.dirname(status.active.path), 'original.bin') : options.managedSource;
             if (command === 'update-managed' && !sourcePath) { download = managed.downloadSupportedOriginal(admissionOptions); imported = download; }
             else if (needsPinnedSwitch) { download = managed.admitPinnedTarget(admissionOptions); imported = download; }
-            else imported = managed.findOfficialSource({ ...admissionOptions, sourcePath });
+            else { imported = managed.findOfficialSource({ ...admissionOptions, sourcePath }); download = imported; }
             const profile = imported.sourceProfile || config.profiles.find(p => p.id === imported.profileID);
             if (!profile) throw Error('managed source did not select a supported profile');
             const rules = (profile.frontendMode === 'original' || profile.frontendMode === 'fallback_dom') ? []
