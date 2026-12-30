@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { MODULE_PATHS, loadRuleSet, validateRuleDocument } = require('../rules_loader');
+const { NATIVE_MODULE_PATHS, MODULE_PATHS, isHubModule, moduleSamplePath, loadRuleSet, validateRuleDocument } = require('../rules_loader');
 const { literalPattern, normalizeExactRules } = require('../patch_core');
 
 function countOccurrences(content, source) {
@@ -61,7 +61,12 @@ function auditRules(sampleDir, rules, locations = {}) {
     if (!rules || typeof rules !== 'object' || Array.isArray(rules)) {
         return { ok: false, errors, modules };
     }
-    for (const [moduleName, relative] of Object.entries(MODULE_PATHS)) {
+    const moduleNames = [
+        ...Object.keys(NATIVE_MODULE_PATHS),
+        ...Object.keys(rules).filter(isHubModule),
+    ];
+    for (const moduleName of moduleNames) {
+        const relative = moduleSamplePath(moduleName);
         const filepath = path.join(sampleDir, relative);
         const moduleRules = rules[moduleName];
         if (!Array.isArray(moduleRules)) continue;

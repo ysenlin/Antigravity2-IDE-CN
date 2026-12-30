@@ -354,36 +354,3 @@ test('non-script requests never query or fetch a backend', async () => {
         assert.equal(lookups, 0);
     } finally { await loader.dispose(); }
 });
-
-test('real HTTP frontend consumes the full batch as a classic script and retains the CSRF identifier', async t => {
-    const sample = process.env.ANTIGRAVITY_SAMPLE_DIR;
-    const explicitSample = process.env.ANTIGRAVITY_HUB_SAMPLE;
-    const sampleFile = explicitSample || (sample ? path.join(sample, 'agy_hub_web/main.js') : null);
-    if (!explicitSample && (!sampleFile || !fs.existsSync(sampleFile))) return t.skip('set ANTIGRAVITY_HUB_SAMPLE for the historical 1.4.12 frontend');
-    const source = fs.readFileSync(sampleFile);
-    const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
-    assert.ok(rules.length > 100, 'exercise the complete batch');
-    assert.equal(crypto.createHash('sha256').update(source).digest('hex'), HUB_IDENTITY.expectedSourceSha256);
-    const body = compileHubSource(source, rules, HUB_IDENTITY.expectedSourceSha256).toString();
-    for (const [, target] of rules) assert.ok(body.includes(target), 'effective translated output required');
-    t.diagnostic(JSON.stringify({
-        hubRules: rules.length, responseBytes: Buffer.byteLength(body),
-        responseSha256: crypto.createHash('sha256').update(body).digest('hex'),
-    }));
-    new vm.Script(body, { filename: 'agy-hub-main.js' });
-    assert.ok(body.includes('"搜索会话"'));
-    assert.ok(body.includes('label:"计划审查策略"'));
-    assert.ok(body.includes('"查看用量"'));
-    assert.ok(body.includes('"新建工作树"'));
-    assert.ok(body.includes('"x-codeium-csrf-token"'), 'original CSRF protocol identifier retained');
-    require('./hub_menu_contract')(body);
-    require('./hub_activity_contract')(body);
-    t.diagnostic(JSON.stringify(require('./hub_tool_card_contract')(body)));
-    require('./hub_slash_contract')(body);
-    t.diagnostic(JSON.stringify(require('./hub_catalog_contract')(body)));
-    const original = source.toString('utf8');
-    require('./hub_model_group_contract')(body, original);
-    require('./hub_overview_activity_contract')(body, original);
-    require('./hub_customization_actions_contract')(body, original);
-    require('./hub_feedback_navigation_contract')(body, original);
-});

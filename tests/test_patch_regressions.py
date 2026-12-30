@@ -11,18 +11,6 @@ SAMPLE_DIR_VALUE = os.environ.get("ANTIGRAVITY_SAMPLE_DIR") or os.environ.get(
 )
 INSTALL_APP = Path(SAMPLE_DIR_VALUE).resolve() if SAMPLE_DIR_VALUE else None
 HUB_SAMPLE_ENV = {
-    "agy_hub_web": "ANTIGRAVITY_HUB_SAMPLE",
-    "agy_hub_web_macos150": "ANTIGRAVITY_MACOS150_SAMPLE",
-    "agy_hub_web_151": "ANTIGRAVITY_MACOS151_SAMPLE",
-    "agy_hub_web_152": "ANTIGRAVITY_HUB_152_SAMPLE",
-    "agy_hub_web_159": "ANTIGRAVITY_HUB_159_SAMPLE",
-    "agy_hub_web_1514": "ANTIGRAVITY_HUB_1514_SAMPLE",
-    "agy_hub_web_1515": "ANTIGRAVITY_HUB_1515_SAMPLE",
-    "agy_hub_web_1516": "ANTIGRAVITY_HUB_1516_SAMPLE",
-    "agy_hub_web_1517": "ANTIGRAVITY_HUB_1517_SAMPLE",
-    "agy_hub_web_1518": "ANTIGRAVITY_HUB_1518_SAMPLE",
-    "agy_hub_web_1522": "ANTIGRAVITY_HUB_1522_SAMPLE",
-    "agy_hub_web_1527": "ANTIGRAVITY_HUB_1527_SAMPLE",
     "agy_hub_web_1530": "ANTIGRAVITY_HUB_1530_SAMPLE",
     "agy_hub_web_1531": "ANTIGRAVITY_HUB_1531_SAMPLE",
     "agy_hub_web_1532": "ANTIGRAVITY_HUB_1532_SAMPLE",

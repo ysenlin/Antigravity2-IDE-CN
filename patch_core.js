@@ -629,8 +629,8 @@ function buildCandidates(options = {}) {
         }
 
         reportProgress(options, 'modify', '正在更新 out/nls.messages.json 多语言本地化资源...', { file: NLS_PATH });
-        if (rules.agy_hub_web) {
-            files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web,
+        if (options.managedRuntime || Object.keys(rules).some(name => name.startsWith('agy_hub_web'))) {
+            files['out/main.js'] = Buffer.from(injectHubLoader(files['out/main.js'].toString('utf8'), rules.agy_hub_web || [],
                 rules.agy_hub_web_macos150, options.managedRuntime), 'utf8');
             reportProgress(options, 'verify',
                 options.managedRuntime ? '已配置受管 agy 预编译前端缓存；启动时校验受管运行文件与缓存身份。' :

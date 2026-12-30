@@ -3,34 +3,41 @@
 const defaultFs = require('node:fs');
 const path = require('node:path');
 
-const MODULE_PATHS = Object.freeze({
+const NATIVE_MODULE_PATHS = Object.freeze({
     out_main: 'out/main.js',
     jetski_main: 'out/jetskiAgent/main.js',
     workbench: 'out/vs/workbench/workbench.desktop.main.js',
     antigravity_extension: 'extensions/agy/dist/extension.js',
     agy_vscode_extension: 'extensions/agy/vscode/extension.js',
-    // Virtual sample path; the runtime source is served by the bound agy child.
-    agy_hub_web: 'agy_hub_web/main.js',
-    agy_hub_web_macos150: 'agy_hub_web_macos150/main.js',
-    agy_hub_web_151: 'agy_hub_web_151/main.js',
-    agy_hub_web_152: 'agy_hub_web_152/main.js',
-    agy_hub_web_159: 'agy_hub_web_159/main.js',
-    agy_hub_web_1514: 'agy_hub_web_1514/main.js',
-    agy_hub_web_1515: 'agy_hub_web_1515/main.js',
-    agy_hub_web_1516: 'agy_hub_web_1516/main.js',
-    agy_hub_web_1517: 'agy_hub_web_1517/main.js',
-    agy_hub_web_1518: 'agy_hub_web_1518/main.js',
-    agy_hub_web_1522: 'agy_hub_web_1522/main.js',
-    agy_hub_web_1527: 'agy_hub_web_1527/main.js',
-    agy_hub_web_1530: 'agy_hub_web_1530/main.js',
-    agy_hub_web_1531: 'agy_hub_web_1531/main.js',
-    agy_hub_web_1532: 'agy_hub_web_1532/main.js',
-    agy_hub_web_165: 'agy_hub_web_165/main.js',
 });
 
 const INDEX_PATH = 'translations/rules/index.json';
 const RULES_ROOT = 'translations/rules';
 const LEGACY_RULES_PATH = 'translations/patch_rules.json';
+const HUB_MODULE_RE = /^agy_hub_web(?:_[a-z0-9]+)?$/;
+
+function isHubModule(name) {
+    return typeof name === 'string' && HUB_MODULE_RE.test(name);
+}
+
+function moduleSamplePath(name) {
+    if (Object.hasOwn(NATIVE_MODULE_PATHS, name)) return NATIVE_MODULE_PATHS[name];
+    if (isHubModule(name)) return `${name}/main.js`;
+    return null;
+}
+
+function discoverModulePaths() {
+    const discovered = { ...NATIVE_MODULE_PATHS };
+    try {
+        const index = JSON.parse(defaultFs.readFileSync(path.join(__dirname, INDEX_PATH), 'utf8'));
+        for (const name of Object.keys(index || {})) {
+            if (isHubModule(name)) discovered[name] = `${name}/main.js`;
+        }
+    } catch {}
+    return Object.freeze(discovered);
+}
+
+const MODULE_PATHS = discoverModulePaths();
 
 function preview(source) {
     return JSON.stringify(source.length > 120 ? `${source.slice(0, 117)}...` : source);
@@ -41,11 +48,14 @@ function validateRuleDocument(rules) {
         return ['规则文件顶层必须是模块对象'];
     }
     const errors = [];
-    const expectedModules = new Set(Object.keys(MODULE_PATHS).filter(name =>
-        !name.startsWith('agy_hub_web') || Object.hasOwn(rules, name)));
-    const knownModules = new Set(Object.keys(MODULE_PATHS));
+    const expectedModules = new Set([
+        ...Object.keys(NATIVE_MODULE_PATHS),
+        ...Object.keys(rules).filter(isHubModule),
+    ]);
     for (const moduleName of Object.keys(rules)) {
-        if (!knownModules.has(moduleName)) errors.push(`未知规则模块: ${moduleName}`);
+        if (!Object.hasOwn(NATIVE_MODULE_PATHS, moduleName) && !isHubModule(moduleName)) {
+            errors.push(`未知规则模块: ${moduleName}`);
+        }
     }
     for (const moduleName of expectedModules) {
         if (!Object.hasOwn(rules, moduleName)) {
@@ -98,11 +108,14 @@ function validateIndex(index) {
         return ['规则索引顶层必须是模块对象'];
     }
     const errors = [];
-    const expectedModules = new Set(Object.keys(MODULE_PATHS).filter(name =>
-        !name.startsWith('agy_hub_web') || Object.hasOwn(index, name)));
-    const knownModules = new Set(Object.keys(MODULE_PATHS));
+    const expectedModules = new Set([
+        ...Object.keys(NATIVE_MODULE_PATHS),
+        ...Object.keys(index).filter(isHubModule),
+    ]);
     for (const moduleName of Object.keys(index)) {
-        if (!knownModules.has(moduleName)) errors.push(`未知规则索引模块: ${moduleName}`);
+        if (!Object.hasOwn(NATIVE_MODULE_PATHS, moduleName) && !isHubModule(moduleName)) {
+            errors.push(`未知规则索引模块: ${moduleName}`);
+        }
     }
     for (const moduleName of expectedModules) {
         if (!Object.hasOwn(index, moduleName)) {
@@ -267,4 +280,4 @@ function loadRuleSet(packageDir, fsApi = defaultFs) {
     return { rules, locations, files };
 }
 
-module.exports = { MODULE_PATHS, validateRuleDocument, loadRuleSet };
+module.exports = { NATIVE_MODULE_PATHS, MODULE_PATHS, isHubModule, moduleSamplePath, validateRuleDocument, loadRuleSet };

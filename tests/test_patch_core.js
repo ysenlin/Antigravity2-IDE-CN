@@ -1697,28 +1697,15 @@ test('applyPatch and revertPatch report progress and CLI outputs detailed stage 
     assert.ok(revertProgress.some(e => e.stage === 'clean'));
 });
 
-test('native bundle paths match loader paths and the hub source has an explicit HTTP sample path', () => {
+test('native bundle paths match loader paths and every declared hub module maps to its HTTP sample path', () => {
     const { BUNDLE_PATHS } = require('../patch_core');
-    const { MODULE_PATHS } = require('../rules_loader');
-    const { agy_hub_web, agy_hub_web_macos150, agy_hub_web_151, agy_hub_web_152, agy_hub_web_159,
-        agy_hub_web_1514, agy_hub_web_1515, agy_hub_web_1516, agy_hub_web_1517, agy_hub_web_1518, agy_hub_web_1522, agy_hub_web_1527, agy_hub_web_1530, agy_hub_web_1531, agy_hub_web_1532, agy_hub_web_165, ...nativePaths } = MODULE_PATHS;
-    assert.deepEqual(BUNDLE_PATHS, nativePaths);
-    assert.equal(agy_hub_web, 'agy_hub_web/main.js');
-    assert.equal(agy_hub_web_macos150, 'agy_hub_web_macos150/main.js');
-    assert.equal(agy_hub_web_151, 'agy_hub_web_151/main.js');
-    assert.equal(agy_hub_web_152, 'agy_hub_web_152/main.js');
-    assert.equal(agy_hub_web_159, 'agy_hub_web_159/main.js');
-    assert.equal(agy_hub_web_1514, 'agy_hub_web_1514/main.js');
-    assert.equal(agy_hub_web_1515, 'agy_hub_web_1515/main.js');
-    assert.equal(agy_hub_web_1516, 'agy_hub_web_1516/main.js');
-    assert.equal(agy_hub_web_1517, 'agy_hub_web_1517/main.js');
-    assert.equal(agy_hub_web_1518, 'agy_hub_web_1518/main.js');
-    assert.equal(agy_hub_web_1522, 'agy_hub_web_1522/main.js');
-    assert.equal(agy_hub_web_1527, 'agy_hub_web_1527/main.js');
-    assert.equal(agy_hub_web_1530, 'agy_hub_web_1530/main.js');
-    assert.equal(agy_hub_web_1531, 'agy_hub_web_1531/main.js');
-    assert.equal(agy_hub_web_1532, 'agy_hub_web_1532/main.js');
-    assert.equal(agy_hub_web_165, 'agy_hub_web_165/main.js');
+    const { NATIVE_MODULE_PATHS, MODULE_PATHS, isHubModule } = require('../rules_loader');
+    assert.deepEqual(BUNDLE_PATHS, NATIVE_MODULE_PATHS);
+    const hubModules = Object.keys(MODULE_PATHS).filter(isHubModule);
+    assert.ok(hubModules.includes('agy_hub_web_165'));
+    for (const mod of hubModules) {
+        assert.equal(MODULE_PATHS[mod], `${mod}/main.js`);
+    }
 });
 
 test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign Antigravity product directory', (t) => {
@@ -1742,34 +1729,25 @@ test('inspectInstallation rejects obsolete 2.5.5 extension layout and foreign An
     assert.equal(fs.existsSync(foreign.backupRoot), false);
 });
 
-test('agy_hub_web rules have zero substring collisions', () => {
-    const { loadRuleSet } = require('../rules_loader');
-    const rules = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web;
-    assert.ok(Array.isArray(rules) && rules.length > 0, 'agy_hub_web rules must be loaded');
-
-    // 1. 无任何长短包含重叠
-    const overlaps = [];
-    for (let i = 0; i < rules.length; i += 1) {
-        const longer = rules[i][0];
-        for (let j = 0; j < rules.length; j += 1) {
-            if (i === j) continue;
-            const shorter = rules[j][0];
-            if (longer.includes(shorter)) {
-                overlaps.push({ longerIndex: i, shorterIndex: j, longer, shorter });
+test('all declared agy_hub_web modules have zero substring collisions', () => {
+    const { loadRuleSet, isHubModule } = require('../rules_loader');
+    const ruleSet = loadRuleSet(path.resolve(__dirname, '..')).rules;
+    const hubModules = Object.keys(ruleSet).filter(isHubModule);
+    assert.ok(hubModules.length > 0, 'at least one agy_hub_web module must be loaded');
+    for (const mod of hubModules) {
+        const rules = ruleSet[mod];
+        assert.ok(Array.isArray(rules) && rules.length > 0, `${mod} rules must be non-empty`);
+        const overlaps = [];
+        for (let i = 0; i < rules.length; i += 1) {
+            const longer = rules[i][0];
+            for (let j = 0; j < rules.length; j += 1) {
+                if (i !== j && longer.includes(rules[j][0])) {
+                    overlaps.push({ longerIndex: i, shorterIndex: j });
+                }
             }
         }
+        assert.deepEqual(overlaps, [], `${mod} 规则中不得存在子串包含重叠: ${JSON.stringify(overlaps)}`);
     }
-    assert.deepEqual(overlaps, [], `agy_hub_web 规则中不得存在子串包含重叠，避免 hub_loader 计数校验失败回退英文: ${JSON.stringify(overlaps)}`);
-    const rules1530 = loadRuleSet(path.resolve(__dirname, '..')).rules.agy_hub_web_1530;
-    const overlaps1530 = [];
-    for (let i = 0; i < rules1530.length; i += 1) {
-        for (let j = 0; j < rules1530.length; j += 1) {
-            if (i !== j && rules1530[i][0].includes(rules1530[j][0])) {
-                overlaps1530.push({ longerIndex: i, shorterIndex: j });
-            }
-        }
-    }
-    assert.deepEqual(overlaps1530, [], `agy_hub_web_1530 规则中不得存在子串包含重叠: ${JSON.stringify(overlaps1530)}`);
 });
 
 test('external @active-language-pack replacement or removal never blocks reinstall or revert', t => {

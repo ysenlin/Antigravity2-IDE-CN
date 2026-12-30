@@ -76,11 +76,11 @@ test('source occurrence auditing follows runtime line endings and still rejects 
     rules.out_main = [[null, 'invalid']];
     assert.equal(auditRules(root, rules).ok, false, 'invalid pairs remain a reported validation error');
     rules.out_main = rules.workbench;
-    const httpSource = path.join(root, MODULE_PATHS.agy_hub_web);
+    const httpSource = path.join(root, MODULE_PATHS.agy_hub_web_165);
     fs.mkdirSync(path.dirname(httpSource), { recursive: true });
     fs.writeFileSync(httpSource, 'label="First\nsecond"');
-    rules.agy_hub_web = [['label="First\r\nsecond"', 'label="第一\r\n第二"']];
+    rules.agy_hub_web_165 = [['label="First\r\nsecond"', 'label="第一\r\n第二"']];
     const exactHttp = auditRules(root, rules);
-    assert.equal(exactHttp.modules.agy_hub_web.zeroMatchCount, 1, 'HTTP rules retain exact runtime line endings');
+    assert.equal(exactHttp.modules.agy_hub_web_165.zeroMatchCount, 1, 'HTTP rules retain exact runtime line endings');
     assert.equal(exactHttp.ok, false);
 });
