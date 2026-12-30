@@ -90,5 +90,13 @@
   [
     "H:y?G:C?`${E} task${E===1?\"\":\"s\"} running`:A?M:null;",
     "H:y?G:C?`${E} 个任务运行中`:A?M:null;"
+  ],
+  [
+    "function fJa(a){a=a.summary.waitingSteps[0]?.step;if(!a)return{label:\"Input required\",detail:\"Waiting for your input\",canInlineApprove:!1};switch(a.requestedInteraction?.interaction?.case){case \"permission\":a=a.requestedInteraction?.interaction?.value;if(jr(a))return{label:\"Sensitive action confirmation\",detail:\"Open to review and confirm\",canInlineApprove:!1};if(kr(a)||lr(a))return{label:\"Computer app access\",detail:\"Open to review and confirm\",canInlineApprove:!1};if(eJa(a)){a=chrome.i18n.getMessage(\"1773757717182081406\");\nvar b=chrome.i18n.getMessage(\"6791978007467315177\");return{label:a,detail:b,canInlineApprove:!1}}b=a?.resource;let c=b?.action??\"\";return c===\"escalate_admin\"?{label:\"Administrator access (UAC)\",detail:a?.reason||\"Grant one-time administrator access\",canInlineApprove:!0}:{label:`Permission: ${c}`,detail:(b?.target??\"\")||\"Grant permission\",canInlineApprove:!0};default:return{label:\"Input required\",detail:a.metadata?.toolCall?.name??\"Waiting for your input\",canInlineApprove:!1}}}",
+    "function fJa(a){a=a.summary.waitingSteps[0]?.step;if(!a)return{label:\"需要输入\",detail:\"正在等待您的输入\",canInlineApprove:!1};switch(a.requestedInteraction?.interaction?.case){case \"permission\":a=a.requestedInteraction?.interaction?.value;if(jr(a))return{label:\"敏感操作确认\",detail:\"打开以审查并确认\",canInlineApprove:!1};if(kr(a)||lr(a))return{label:\"电脑应用访问权限\",detail:\"打开以审查并确认\",canInlineApprove:!1};if(eJa(a)){a=chrome.i18n.getMessage(\"1773757717182081406\");\nvar b=chrome.i18n.getMessage(\"6791978007467315177\");return{label:a,detail:b,canInlineApprove:!1}}b=a?.resource;let c=b?.action??\"\";return c===\"escalate_admin\"?{label:\"管理员权限（UAC）\",detail:a?.reason||\"授予一次性管理员权限\",canInlineApprove:!0}:{label:`权限请求：${c}`,detail:(b?.target??\"\")||\"授予权限\",canInlineApprove:!0};default:return{label:\"需要输入\",detail:a.metadata?.toolCall?.name??\"正在等待您的输入\",canInlineApprove:!1}}}"
+  ],
+  [
+    "function t_d(a,b){return a===\"blocked\"?{id:\"status-blocked\",label:\"Needs Input\"}:a===\"in_progress\"?{id:\"status-in-progress\",label:\"Running\"}:b?{id:\"status-unread\",label:\"Unread\"}:{id:\"status-idle\",label:\"Idle\"}}",
+    "function t_d(a,b){return a===\"blocked\"?{id:\"status-blocked\",label:\"需要输入\"}:a===\"in_progress\"?{id:\"status-in-progress\",label:\"运行中\"}:b?{id:\"status-unread\",label:\"未读\"}:{id:\"status-idle\",label:\"空闲\"}}"
   ]
 ]

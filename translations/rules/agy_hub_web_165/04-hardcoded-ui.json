@@ -68,10 +68,6 @@
     "ref:f,variant:\"muted\",size:\"custom\",\"aria-label\":\"筛选插件\",\"data-testid\":\"marketplace-filter-button\""
   ],
   [
-    "label:\"Administrator access (UAC)\",det",
-    "label:\"管理员权限（UAC）\",det"
-  ],
-  [
     "older:\"Search Projects\"},ap",
     "older:\"搜索项目\"},ap"
   ],
@@ -160,14 +156,6 @@
     "px\"}},\"抛出了一个错误。\"):b,"
   ],
   [
-    "efore:\"Your sign-in needs an update. \",lab",
-    "efore:\"您的登录状态需要更新。请\",lab"
-  ],
-  [
-    "after:\" to use Voice.\",ope",
-    "after:\"以使用语音模式。\",ope"
-  ],
-  [
     "label:\"Archive Workspace\"}},{",
     "label:\"归档工作区\"}},{"
   ],
@@ -242,14 +230,6 @@
   [
     "case \"workingDirectory\":case \"battleManifest\":return\"Changes\";case \"agentEdits\":return\"Agent Edits\";case \"staged\":return\"Staged Changes\";case \"branch\":return\"Branch Changes\";",
     "case \"workingDirectory\":case \"battleManifest\":return\"更改\";case \"agentEdits\":return\"智能体编辑\";case \"staged\":return\"已暂存的更改\";case \"branch\":return\"分支更改\";"
-  ],
-  [
-    "label:\"Sensitive action confirmation\",detail:\"Open to review and confirm\"",
-    "label:\"敏感操作确认\",detail:\"打开以审查并确认\""
-  ],
-  [
-    "`Permission: ${c}`",
-    "`权限：${c}`"
   ],
   [
     "\"Conversation details unavailable\"",
@@ -480,10 +460,6 @@
     "\"关闭新建智能体弹窗\""
   ],
   [
-    "{id:\"status-in-progress\",label:\"Running\"}",
-    "{id:\"status-in-progress\",label:\"运行中\"}"
-  ],
-  [
     "`Stopped ${a} ${a===1?\"agent\":\"agents\"} \\u00b7 Always-allowed apps unchanged`",
     "`已停止 ${a} 个智能体 \\u00b7 始终允许的应用不受影响`"
   ],
@@ -524,10 +500,6 @@
     "\"在 PDF 中选择文本并点击“+ 添加”开始评论。\""
   ],
   [
-    "\"Comments unavailable at this screen size\"",
-    "\"当前屏幕尺寸下无法使用评论\""
-  ],
-  [
     "\"Failed to start plugin panel.\"",
     "\"启动插件面板失败。\""
   ],
@@ -542,10 +514,6 @@
   [
     "`Push ${c} commit${c===1?\"\":\"s\"} to ${b}`",
     "`推送 ${c} 个提交到 ${b}`"
-  ],
-  [
-    ":{id:\"status-idle\",label:\"Idle\"}}",
-    ":{id:\"status-idle\",label:\"空闲\"}}"
   ],
   [
     "return c?.addSuffix?c.comparison&&c.comparison>0?\"in \"+b:b+\" ago\":b",
@@ -672,18 +640,6 @@
     "\"CmdOrCtrl+]\"},codeSearch:{label:\"代码搜索\",\nicon:\"code\"},openScheduledTasks"
   ],
   [
-    ".step;if(!a)return{label:\"Input required\",detail:\"Waiting for your input\",canInlineApprove:!1",
-    ".step;if(!a)return{label:\"需要输入\",detail:\"正在等待您的输入\",canInlineApprove:!1"
-  ],
-  [
-    "default:return{label:\"Input required\",detail:a.metadata",
-    "default:return{label:\"需要输入\",detail:a.metadata"
-  ],
-  [
-    "?.toolCall?.name??\"Waiting for your input\",canInlineApprove:!1",
-    "?.toolCall?.name??\"正在等待您的输入\",canInlineApprove:!1"
-  ],
-  [
     "\"8843287220899326148\"):\"Certificate details\";return{level:\"dangerous\"",
     "\"8843287220899326148\"):\"证书详情\";return{level:\"dangerous\""
   ],
@@ -804,26 +760,6 @@
     "tabIndex:0,\"aria-label\":`转到第 ${k} 页`,onClick:()=>f(k),onKeyDown"
   ],
   [
-    "onClick:b,\"aria-label\":a?\"Hide Thumbnail Sidebar\":\"Show Thumbnail Sidebar\",className:`action-button",
-    "onClick:b,\"aria-label\":a?\"隐藏缩略图侧边栏\":\"显示缩略图侧边栏\",className:`action-button"
-  ],
-  [
-    "onClick:b,\"aria-label\":a?\"Exit Fullscreen\":\"Enter Fullscreen\",className:`action-button",
-    "onClick:b,\"aria-label\":a?\"退出全屏\":\"进入全屏\",className:`action-button"
-  ],
-  [
-    "finally{c()}},\"aria-label\":\"Download PDF\",className:\"acti",
-    "finally{c()}},\"aria-label\":\"下载 PDF\",className:\"acti"
-  ],
-  [
-    "on-button\",title:\"Download PDF\",\"data-testid\":\"toolbar-download-button\"",
-    "on-button\",title:\"下载 PDF\",\"data-testid\":\"toolbar-download-button\""
-  ],
-  [
-    "void 0:b,\"aria-label\":\"Comments\",\"aria-disabled\":c,className",
-    "void 0:b,\"aria-label\":\"评论\",\"aria-disabled\":c,className"
-  ],
-  [
     "onClick:b,\"aria-label\":a?\"Disable Text Selection\":\"Enable Text Selection\",className:`action-button",
     "onClick:b,\"aria-label\":a?\"禁用文本选择\":\"启用文本选择\",className:`action-button"
   ],
@@ -938,5 +874,65 @@
   [
     "B(mj.TERMS_OF_SERVICE)&&I.createElement(\"div\",{className:\"text-sm text-muted-foreground mt-auto pt-4\"},\"By using this app, you agree to its\",\" \",I.createElement(\"a\",{href:r?\"https://cloud.google.com/terms\":\"https://antigravity.google/terms\",className:\"text-link hover:underline\",\ntarget:\"_blank\",rel:\"noreferrer\"},\"Terms of Service\"))",
     "B(mj.TERMS_OF_SERVICE)&&I.createElement(\"div\",{className:\"text-sm text-muted-foreground mt-auto pt-4\"},\"使用此应用即表示您同意其\",\" \",I.createElement(\"a\",{href:r?\"https://cloud.google.com/terms\":\"https://antigravity.google/terms\",className:\"text-link hover:underline\",\ntarget:\"_blank\",rel:\"noreferrer\"},\"服务条款\"))"
+  ],
+  [
+    "{description:La,tooltip:\"Telemetry is disabled for enterprise and Google Cloud plans.\"}",
+    "{description:La,tooltip:\"企业版和 Google Cloud 套餐已停用遥测数据收集。\"}"
+  ],
+  [
+    "c&&a===5&&b===\"Your sign-in needs an update. Sign in again to use Voice.\"?{message:b,retryable:d,settingsLink:{before:\"Your sign-in needs an update. \",label:\"Sign in again\",after:\" to use Voice.\",open:c}}",
+    "c&&a===5&&b===\"Your sign-in needs an update. Sign in again to use Voice.\"?{message:\"您的登录状态需要更新，请重新登录以使用语音功能。\",retryable:d,settingsLink:{before:\"您的登录状态需要更新，请\",label:\"重新登录\",after:\"以使用语音功能。\",open:c}}"
+  ],
+  [
+    "function scb(a){var b=rcb===\"windows\"?\"Privacy Settings\":\"System Settings\";return{message:`Microphone blocked. Allow in ${b}.`,settingsLink:{before:\"Microphone blocked. Allow in \",label:b,after:\".\",open:a}}}",
+    "function scb(a){var b=rcb===\"windows\"?\"隐私设置\":\"系统设置\";return{message:`麦克风权限已被阻止，请在${b}中允许访问。`,settingsLink:{before:\"麦克风权限已被阻止，请在\",label:b,after:\"中允许访问。\",open:a}}}"
+  ],
+  [
+    "\"Free tier conversations may be used to improve Google products and AI models, and may be reviewed by people. Avoid sharing confidential information.\",\" \",I.createElement(oid,\n{href:\"https://antigravity.google/terms\",className:\"underline underline-offset-2 text-inherit hover:text-foreground\"},\"Learn more\")",
+    "\"免费版对话可能会用于改进 Google 产品和 AI 模型，并可能由人工审阅。请勿分享机密信息。\",\" \",I.createElement(oid,\n{href:\"https://antigravity.google/terms\",className:\"underline underline-offset-2 text-inherit hover:text-foreground\"},\"了解详情\")"
+  ],
+  [
+    "\"aria-label\":a?\"Hide Thumbnail Sidebar\":\"Show Thumbnail Sidebar\",className:`action-button ${a?\"active\":\"\"}`,title:\"Toggle Thumbnails\"",
+    "\"aria-label\":a?\"隐藏缩略图侧边栏\":\"显示缩略图侧边栏\",className:`action-button ${a?\"active\":\"\"}`,title:\"切换缩略图\""
+  ],
+  [
+    "\"aria-label\":a?\"Exit Fullscreen\":\"Enter Fullscreen\",className:`action-button ${a?\"active\":\"\"}`,title:a?\"Exit Fullscreen\":\"Enter Fullscreen\"",
+    "\"aria-label\":a?\"退出全屏\":\"进入全屏\",className:`action-button ${a?\"active\":\"\"}`,title:a?\"退出全屏\":\"进入全屏\""
+  ],
+  [
+    "\"aria-label\":\"Download PDF\",className:\"action-button\",title:\"Download PDF\",\"data-testid\":\"toolbar-download-button\"",
+    "\"aria-label\":\"下载 PDF\",className:\"action-button\",title:\"下载 PDF\",\"data-testid\":\"toolbar-download-button\""
+  ],
+  [
+    "\"aria-label\":\"Comments\",\"aria-disabled\":c,className:`action-button ${a?\"active\":\"\"} ${c?\"disabled\":\"\"}`,title:c?\"Comments unavailable at this screen size\":\"Comments\"",
+    "\"aria-label\":\"批注\",\"aria-disabled\":c,className:`action-button ${a?\"active\":\"\"} ${c?\"disabled\":\"\"}`,title:c?\"当前窗口尺寸下无法显示批注\":\"批注\""
+  ],
+  [
+    "\"aria-label\":\"Previous match\",title:\"Previous match\",disabled:h===0},element($Bf.default,null)),\nelement(\"button\",{type:\"button\",onClick:p,className:\"search-nav-btn\",\"aria-label\":\"Next match\",title:\"Next match\",disabled:h===0},element(YBf.default,null)),element(\"button\",{type:\"button\",onClick:r,className:\"clear-search\",\"aria-label\":\"Clear Search\",title:\"Clear Search\"},element(WBf.default,null)))):element(\"button\",{type:\"button\",onClick:t,\"aria-label\":\"Open Search\",title:\"Open Search\"}",
+    "\"aria-label\":\"上一个匹配项\",title:\"上一个匹配项\",disabled:h===0},element($Bf.default,null)),\nelement(\"button\",{type:\"button\",onClick:p,className:\"search-nav-btn\",\"aria-label\":\"下一个匹配项\",title:\"下一个匹配项\",disabled:h===0},element(YBf.default,null)),element(\"button\",{type:\"button\",onClick:r,className:\"clear-search\",\"aria-label\":\"清除搜索\",title:\"清除搜索\"},element(WBf.default,null)))):element(\"button\",{type:\"button\",onClick:t,\"aria-label\":\"打开搜索\",title:\"打开搜索\"}"
+  ],
+  [
+    "F=()=>I.createElement(I.Fragment,null,\"Terms and privacy:\",\" \",D(I.createElement(I.Fragment,null,\"Google \",a,\" Terms of Service\")),\" and\",\" \",E(\"Google Privacy Policy\"),\".\")",
+    "F=()=>I.createElement(I.Fragment,null,\"条款与隐私：\",\" \",D(I.createElement(I.Fragment,null,\"Google \",a,\" 服务条款\")),\" 与\",\" \",E(\"Google 隐私权政策\"),\"。\")"
+  ],
+  [
+    "I.createElement(\"h2\",{className:u},\"Terms of Service & Data Use\")),I.createElement(\"p\",{className:\"opacity-70 mb-4\"},\"AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration, prompt injection and supply chain risks. Ensure that you monitor and verify all actions taken by the agent.\"),I.createElement(\"p\",{className:\"opacity-70 mb-4\"},v),I.createElement(\"hr\",\n{className:\"border-t border-border my-4\"}),I.createElement(\"p\",{className:\"opacity-70 mb-2 font-medium\"},\"Terms and Privacy:\"),I.createElement(\"ul\",{className:\"opacity-70 list-disc pl-5 mb-4\"},I.createElement(\"li\",null,I.createElement(\"a\",{href:\"https://cloud.google.com/terms\",style:{color:\"var(--link)\"},target:\"_blank\",rel:\"noreferrer\"},\"Terms of Service\")),I.createElement(\"li\",null,I.createElement(\"a\",{href:\"https://cloud.google.com/terms/cloud-privacy-notice\",style:{color:\"var(--link)\"},target:\"_blank\",\nrel:\"noreferrer\"},\"Privacy Notice\",\" \"),\"(excluding product analytics data)\")",
+    "I.createElement(\"h2\",{className:u},\"服务条款与数据使用\")),I.createElement(\"p\",{className:\"opacity-70 mb-4\"},\"AI 编程智能体存在一定安全风险，包括自主执行代码、数据泄露、提示词注入与供应链风险。请务必监控并核验智能体执行的所有操作。\"),I.createElement(\"p\",{className:\"opacity-70 mb-4\"},v),I.createElement(\"hr\",\n{className:\"border-t border-border my-4\"}),I.createElement(\"p\",{className:\"opacity-70 mb-2 font-medium\"},\"条款与隐私：\"),I.createElement(\"ul\",{className:\"opacity-70 list-disc pl-5 mb-4\"},I.createElement(\"li\",null,I.createElement(\"a\",{href:\"https://cloud.google.com/terms\",style:{color:\"var(--link)\"},target:\"_blank\",rel:\"noreferrer\"},\"服务条款\")),I.createElement(\"li\",null,I.createElement(\"a\",{href:\"https://cloud.google.com/terms/cloud-privacy-notice\",style:{color:\"var(--link)\"},target:\"_blank\",\nrel:\"noreferrer\"},\"隐私声明\",\" \"),\"（不含产品分析数据）\")"
+  ],
+  [
+    "I.createElement(\"h2\",{className:u},\"Before you get started\"),I.createElement(\"p\",{className:p?\"text-compact text-muted-foreground mt-1\":\"text-compact text-muted-foreground mt-1 text-center\"},m||h?\"A few things to know.\":\n\"A few things to know and two settings to review.\")),I.createElement(\"ul\",{className:\"list-none p-0 m-0 flex flex-col gap-5\"},I.createElement(\"li\",null,I.createElement(C6c,{icon:\"tune\",title:\"Customize your setup\"},w)),I.createElement(\"li\",null,I.createElement(C6c,{icon:\"shield\",title:\"Know the security risks\"},\"Automated safeguards help protect your conversations from unsafe or insecure content, but agents still carry risks, including data exfiltration or unintended data exposure.\")),I.createElement(\"li\",\nnull,I.createElement(C6c,{icon:\"task_alt\",title:\"Verify agent actions\"},y)))",
+    "I.createElement(\"h2\",{className:u},\"开始前须知\"),I.createElement(\"p\",{className:p?\"text-compact text-muted-foreground mt-1\":\"text-compact text-muted-foreground mt-1 text-center\"},m||h?\"使用前请了解以下事项。\":\n\"使用前请了解以下事项并确认两项设置。\")),I.createElement(\"ul\",{className:\"list-none p-0 m-0 flex flex-col gap-5\"},I.createElement(\"li\",null,I.createElement(C6c,{icon:\"tune\",title:\"自定义您的配置\"},w)),I.createElement(\"li\",null,I.createElement(C6c,{icon:\"shield\",title:\"了解安全风险\"},\"自动防护措施有助于保护您的对话免受不安全内容影响，但智能体仍存在风险，包括数据泄露或意外的数据暴露。\")),I.createElement(\"li\",\nnull,I.createElement(C6c,{icon:\"task_alt\",title:\"核验智能体操作\"},y)))"
+  ],
+  [
+    "label:I.createElement(D6c,{title:A},\"Allow Google to collect and use your Interactions data, subject to the\",\" \",D(I.createElement(I.Fragment,null,\"Google \",a,\" Terms of Service\")),\" \",\"and \",E(\"Google Privacy Policy\"),\". You can change this in Settings at any time.\")}),I.createElement(VJ,{ref:r,checked:d,onChange:H=>{f(H)},disabled:g,alignTop:!0,label:I.createElement(D6c,{title:\"Stay up to date.\"},B)})",
+    "label:I.createElement(D6c,{title:A},\"允许 Google 收集并使用您的交互数据，但须遵守\",\" \",D(I.createElement(I.Fragment,null,\"Google \",a,\" 服务条款\")),\" \",\"与 \",E(\"Google 隐私权政策\"),\"。您随时可以在“设置”中更改此选项。\")}),I.createElement(VJ,{ref:r,checked:d,onChange:H=>{f(H)},disabled:g,alignTop:!0,label:I.createElement(D6c,{title:\"获取最新动态\"},B)})"
+  ],
+  [
+    "title:\"Files and resources in cloud workspaces\",className:\"w-[560px] max-w-[560px]\",scrollToBottomOnOpen:!1},I.createElement(\"div\",{\"data-testid\":\"cloud-resource-disclosure-modal\"},I.createElement(\"p\",{className:\"text-secondary-foreground mb-4\"},\n\"Here's how uploaded files, attachments, and connected resources work in your cloud environment\"),I.createElement(\"ol\",{className:\"flex flex-col gap-3 list-none p-0 m-0 mb-4\"},[{id:\"storage\",title:\"Stored and mounted in your cloud environment\",description:\"Uploaded project files and in-chat attachments are stored on Google servers and mounted into your cloud sandbox so your agent can read and work with them.\"},{id:\"resources\",title:\"Connected Google Drive and GitHub resources\",description:\"Files, folders, and repositories you connect are accessible to your agent in this project, including during background or scheduled runs.\"},\n{id:\"control\",title:\"Manage and delete your data anytime\",description:\"Remove individual uploaded files or connected resources in Project Settings, or delete a project or conversation to remove its stored files.\"}]",
+    "title:\"云工作区中的文件与资源\",className:\"w-[560px] max-w-[560px]\",scrollToBottomOnOpen:!1},I.createElement(\"div\",{\"data-testid\":\"cloud-resource-disclosure-modal\"},I.createElement(\"p\",{className:\"text-secondary-foreground mb-4\"},\n\"以下是上传的文件、附件与已关联资源在云环境中的工作方式：\"),I.createElement(\"ol\",{className:\"flex flex-col gap-3 list-none p-0 m-0 mb-4\"},[{id:\"storage\",title:\"在云环境中存储并挂载\",description:\"上传的项目文件和对话附件将存储在 Google 服务器上，并挂载到您的云沙箱中，以便智能体读取和处理。\"},{id:\"resources\",title:\"已关联的 Google 云端硬盘与 GitHub 资源\",description:\"您关联的文件、文件夹和代码库可供此项目中的智能体访问，包括在后台或定时运行期间。\"},\n{id:\"control\",title:\"随时管理并删除您的数据\",description:\"您可以在“项目设置”中移除单个已上传文件或已关联资源，也可以通过删除项目或对话来清除其存储的文件。\"}]"
+  ],
+  [
+    "\"Avoid uploading highly sensitive data and verify actions taken by your agent. Make sure you have the\",\" \",\nI.createElement(\"a\",{href:\"https://policies.google.com/terms#toc-relationship\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"necessary rights\"),\" \",\"to any content or files that you upload, including content of minors. Don't generate content that infringes on others' rights, including content that deceives, harasses, or harms. When using Antigravity, you must comply with Google's\",\" \",I.createElement(\"a\",{href:\"https://policies.google.com/terms/generative-ai/use-policy\",\nclassName:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"Prohibited Use Policy\"),\". Your use is subject to the\",\" \",I.createElement(\"a\",{href:\"https://antigravity.google/terms\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"Google Antigravity Terms of Service\"),\" \",\"and\",\" \",I.createElement(\"a\",{href:\"https://policies.google.com/privacy\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"Google Privacy Policy\"),\".\"),I.createElement(\"div\",\n{className:\"flex justify-end gap-3\"},I.createElement(tJ,{size:\"md\",variant:\"primary\",\"data-testid\":\"cloud-resource-disclosure-acknowledge\",\"data-autofocus\":\"true\",onClick:c},\"Got it\")",
+    "\"请避免上传高度敏感的数据，并核验智能体执行的操作。请确保您对上传的任何内容或文件（包括未成年人相关内容）拥有\",\" \",\nI.createElement(\"a\",{href:\"https://policies.google.com/terms#toc-relationship\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"必要权利\"),\" \",\"。请勿生成侵犯他人权利的内容（包括欺骗、骚扰或伤害性内容）。使用 Antigravity 时，您必须遵守 Google 的\",\" \",I.createElement(\"a\",{href:\"https://policies.google.com/terms/generative-ai/use-policy\",\nclassName:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"禁止使用政策\"),\"。您的使用须受\",\" \",I.createElement(\"a\",{href:\"https://antigravity.google/terms\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"Google Antigravity 服务条款\"),\" \",\"与\",\" \",I.createElement(\"a\",{href:\"https://policies.google.com/privacy\",className:\"text-link hover:underline\",target:\"_blank\",rel:\"noreferrer\"},\"Google 隐私权政策\"),\"约束。\"),I.createElement(\"div\",\n{className:\"flex justify-end gap-3\"},I.createElement(tJ,{size:\"md\",variant:\"primary\",\"data-testid\":\"cloud-resource-disclosure-acknowledge\",\"data-autofocus\":\"true\",onClick:c},\"知道了\")"
   ]
 ]

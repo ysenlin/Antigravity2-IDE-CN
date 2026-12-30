@@ -216,6 +216,20 @@ test('1.6.5 offline rule contract verifies runtime tool cards, 24h cron, snooze,
     assert.equal(timeCtx.bgb('6 days'), '6天前');
     assert.equal(timeCtx.NB('2 months'), '2个月');
     assert.equal(timeCtx.bgb('2 months'), '2个月前');
+
+    const shard03 = require('../translations/rules/agy_hub_web_165/03-dynamic-surfaces.json');
+    assert.ok(shard03[0][1].includes('["The precursor to Helium for speed and efficiency","Helium 的前代版本，兼顾速度与效率。"]'));
+    const kgfRule = shard03.find(([s]) => s.startsWith('function Kgf({text:a,className:b})'));
+    assert.ok(kgfRule && kgfRule[1].includes('Google 无法控制第三方开发者工具的可用性或功能'));
+
+    const tdRule = shard01.find(([s]) => s.startsWith('function t_d(a,b)'));
+    assert.ok(tdRule);
+    const tdCtx = vm.createContext({});
+    vm.runInContext(tdRule[1], tdCtx);
+    assert.deepEqual(Array.from(Object.entries(tdCtx.t_d('blocked', false))), [['id', 'status-blocked'], ['label', '需要输入']]);
+    assert.deepEqual(Array.from(Object.entries(tdCtx.t_d('in_progress', false))), [['id', 'status-in-progress'], ['label', '运行中']]);
+    assert.deepEqual(Array.from(Object.entries(tdCtx.t_d('idle', true))), [['id', 'status-unread'], ['label', '未读']]);
+    assert.deepEqual(Array.from(Object.entries(tdCtx.t_d('idle', false))), [['id', 'status-idle'], ['label', '空闲']]);
 });
 
 test('[hub-upgrade:i18n-bootstrap] agy 1.6.5 bypasses extensionView gate, keeps official zh-CN authoritative, and patches missing entries', async t => {
