@@ -13,16 +13,7 @@
 - **Go 提示词等长原位替换与 macOS 中文 locale 修复**：支持 `1.6.5` 新版中文会话标题提示词及子智能体/命令摘要等 11 处 Go 等长提示词原位替换（macOS arm64 / Windows x64 双端 11/11 逐字节往返通过，兼容历史版本），并修复 macOS `LANG=zh_CN.UTF-8` 下 `/bin/ps` 归属检查误拒问题。
 - **验证范围**：`1.6.5` 已完成 macOS arm64（Google Developer ID 严格验签通过）与 Windows x64 官方样本逐字节前端与语言表同源核验、282/282 规则单次消费、14/14 升级门禁及全量 Node/Python 回归测试；当前验证状态详见 [docs/architecture/CURRENT.md](docs/architecture/CURRENT.md)。
 
-> **升级注意：**先保存工作，再运行完整 `2.10.0` 源码目录中的安装入口。外壳适配只接受已声明的版本与 commit；默认安装和重装将受管 agy 切换到指定版本 `1.6.5`，保留已验证的旧代供离线回退。macOS 重新签名后可能请求 Safe Storage 钥匙串验证，请在本机系统弹窗完成。验证覆盖固定样本、受管安装与实际可达界面，不代表全部账号业务、第三方插件或所有通知状态均已覆盖。
-
-<details>
-<summary>历史版本验证记录（2.6.0 – 2.8.0）</summary>
-
-- **2.9.0 初始适配**：[T47 双平台适配](docs/tasks/2026-11-25/task_20261125_T47_upgrade-290.md)、[T54 1.5.18 升级](docs/tasks/2026-11-26/task_20261126_T54_upgrade-agy1518.md)、[T57 1.5.22 与 macOS locale 修复](docs/tasks/2026-12-02/task_20261202_T57_agy1522-and-macos-locale.md)。
-- **2.8.0 隔离验证与登录后实测**：[T41](docs/tasks/2026-11-22/task_20261122_T41_upgrade-280.md)、[T43](docs/tasks/2026-11-22/task_20261122_T43_logged-in-ui.md)、[T46](docs/tasks/2026-11-23/task_20261123_T46_plugins-agy1515.md)。
-- **2.6.0 / 2.7.0 历史受管架构与双端验证**：[T21 macOS 1.5.0](docs/tasks/2026-11-04/task_20261104_T21_macos-agy150-live.md)、[T22 macOS 受管运行时](docs/tasks/2026-11-05/task_20261105_T22_managed-agy.md)、[T23/T24 Windows 受管运行时](docs/tasks/2026-11-05/task_20261105_T23_windows-managed-agy.md)、[T30/T31 1.5.2 实装](docs/tasks/2026-11-06/task_20261106_T31_mac152-live.md)、[T35 2.7.0 升级](docs/tasks/2026-11-15/task_20261115_T35_upgrade-270.md)。
-
-</details>
+> **升级注意：**先保存工作，再运行完整 `2.10.0` 源码目录中的安装入口。外壳适配只接受已声明的版本与 commit；默认安装和重装将受管 agy 切换到指定版本 `1.6.5`，保留已验证的旧代供离线回退。macOS 重新签名后可能请求 Safe Storage 钥匙串验证，请在本机系统弹窗完成。验证覆盖固定样本、受管安装与实际可达界面，不代表全部账号业务、第三方插件或所有通知状态均已覆盖。历史版本演进记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 > 本项目重点汉化 Antigravity 专属设置、Agent、会话、错误提示和内置扩展文案。VS Code 基础界面仍建议启用微软官方 Chinese (Simplified) Language Pack。
 
