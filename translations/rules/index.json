@@ -359,5 +359,13 @@
     "agy_hub_web_1532/05-marketplace.json",
     "agy_hub_web_1532/06-verified-display.json",
     "agy_hub_web_1532/07-schedule-snooze-tasks-24h.json"
+  ],
+  "agy_hub_web_165": [
+    "agy_hub_web_165/00-i18n-bootstrap-and-overrides.json",
+    "agy_hub_web_165/01-runtime-tool-cards-and-steps.json",
+    "agy_hub_web_165/02-schedule-snooze-tasks-24h.json",
+    "agy_hub_web_165/03-dynamic-surfaces.json",
+    "agy_hub_web_165/04-hardcoded-ui.json",
+    "agy_hub_web_165/05-marketplace.json"
   ]
 }

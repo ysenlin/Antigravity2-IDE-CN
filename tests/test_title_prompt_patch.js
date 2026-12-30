@@ -89,3 +89,29 @@ test('agy 1.5.9 keeps abbreviations and restores the full attachment title templ
     assert.deepEqual(prompts.restoreTitlePromptOriginal(candidate), original);
     assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([original, Buffer.from(template)])).ok, false);
 });
+
+test('agy 1.6.5 patches the new conversation title prompt, sibling subagent role, and standalone command toolSummary with exact round-trip', () => {
+    const bytes = Buffer.alloc(6144);
+    bytes.write('MZ');
+    Buffer.from(prompts.CONVERSATION_TITLE_PROMPT_165).copy(bytes, 128);
+    Buffer.from('json:"Role" jsonschema:"required" jsonschema_description:"' + prompts.SUBAGENT_ROLE_DESCRIPTION).copy(bytes, 2500);
+    Buffer.from('json:"Role" jsonschema:"required" jsonschema_description:"' + prompts.SUBAGENT_SIBLING_ROLE_DESCRIPTION).copy(bytes, 3000);
+    Buffer.from(prompts.TOOL_SUMMARY_DESCRIPTION).copy(bytes, 3400);
+    Buffer.from(prompts.COMMAND_TOOL_SUMMARY_DESCRIPTION).copy(bytes, 3800);
+
+    const before = prompts.inspectTitlePromptBytes(bytes);
+    assert.equal(before.ok, true);
+    assert.equal(before.originalCount, 5);
+    assert.equal(before.localizedCount, 0);
+
+    const candidate = prompts.createTitlePromptCandidate(bytes);
+    assert.equal(candidate.length, bytes.length);
+    assert.ok(candidate.includes(Buffer.from(prompts.LOCALIZED_CONVERSATION_TITLE_PROMPT_165)));
+    assert.ok(candidate.includes(Buffer.from(prompts.LOCALIZED_SUBAGENT_SIBLING_ROLE_DESCRIPTION)));
+    assert.ok(candidate.includes(Buffer.from(prompts.LOCALIZED_COMMAND_TOOL_SUMMARY_DESCRIPTION)));
+    const after = prompts.inspectTitlePromptBytes(candidate);
+    assert.equal(after.ok, true);
+    assert.equal(after.isFullyPatched, true);
+    assert.deepEqual(prompts.restoreTitlePromptOriginal(candidate), bytes);
+    assert.equal(prompts.inspectTitlePromptBytes(Buffer.concat([bytes, Buffer.from(prompts.CONVERSATION_TITLE_PROMPT_165)])).ok, false);
+});

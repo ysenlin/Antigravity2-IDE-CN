@@ -1,0 +1,986 @@
+[
+  [
+    "title:\"Workspaces\"",
+    "title:\"工作区\""
+  ],
+  [
+    "{title:\"Labs\",id",
+    "{title:\"实验功能\",id"
+  ],
+  [
+    "?\"Voice recording is unavailable while the Chief of Staff mic is on\"",
+    "?\"Chief of Staff 麦克风开启时无法录制语音\""
+  ],
+  [
+    ":\"custom agents\"",
+    ":\"自定义智能体\""
+  ],
+  [
+    "\"Agent finished\"",
+    "\"智能体已完成\""
+  ],
+  [
+    "context_summary:\"Compacting\"",
+    "context_summary:\"正在压缩\""
+  ],
+  [
+    "label:\"Last 7 days\"",
+    "label:\"最近 7 天\""
+  ],
+  [
+    ";case \"error\":return b===1?\"1 MCP server failed to start\":`${b} MCP servers failed to sta",
+    ";case \"error\":return b===1?\"1 个 MCP 服务器启动失败\":`${b} MCP servers failed to sta"
+  ],
+  [
+    "title:\"New Side Question\"",
+    "title:\"新建分支提问\""
+  ],
+  [
+    ",\"New Side Question\"",
+    ",\"新建分支提问\""
+  ],
+  [
+    "\"Choose icon and color\"",
+    "\"选择图标和颜色\""
+  ],
+  [
+    "\"Couldn't create the coordinator. Try again.\"",
+    "\"无法创建协调智能体。请重试。\""
+  ],
+  [
+    "\"New Coordinator\"",
+    "\"新建协调智能体\""
+  ],
+  [
+    "\"Create Coordinator\"",
+    "\"创建协调智能体\""
+  ],
+  [
+    "title:\"Coordinator settings\"",
+    "title:\"协调智能体设置\""
+  ],
+  [
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"Notifications\"",
+    "role:\"region\",\"aria-live\":\"polite\",\"aria-atomic\":!1,\"aria-relevant\":\"additions text\",\"aria-label\":\"通知\""
+  ],
+  [
+    "a.setAttribute(\"aria-label\",\"Typeahead menu\");a.setAttribute(\"role\",\"listbox\")",
+    "a.setAttribute(\"aria-label\",\"输入建议菜单\");a.setAttribute(\"role\",\"listbox\")"
+  ],
+  [
+    "ref:f,variant:\"muted\",size:\"custom\",\"aria-label\":\"Filter plugins\",\"data-testid\":\"marketplace-filter-button\"",
+    "ref:f,variant:\"muted\",size:\"custom\",\"aria-label\":\"筛选插件\",\"data-testid\":\"marketplace-filter-button\""
+  ],
+  [
+    "label:\"Administrator access (UAC)\",det",
+    "label:\"管理员权限（UAC）\",det"
+  ],
+  [
+    "older:\"Search Projects\"},ap",
+    "older:\"搜索项目\"},ap"
+  ],
+  [
+    "title:\"True changes vs the parent workspace\",gro",
+    "title:\"相对于父工作区的真实更改\",gro"
+  ],
+  [
+    "label:\"Prompt too simple\",tit",
+    "label:\"提示词过于简单\",tit"
+  ],
+  [
+    "turnLimitMessage:\"You've reached the maximum number of turns for this battle. End battle mode to continue.\"",
+    "turnLimitMessage:\"此对战已达到最大轮次。请结束对战模式以继续。\""
+  ],
+  [
+    "label:\"Not suitable for Best-of-N\",tit",
+    "label:\"不适合 Best-of-N 对比生成\",tit"
+  ],
+  [
+    "abel??\"Fork in Current Workspace\"}];i",
+    "abel??\"在当前工作区中分叉\"}];i"
+  ],
+  [
+    "abel??\"Fork in Shared Workspace\"});g",
+    "abel??\"在共享工作区中分叉\"});g"
+  ],
+  [
+    "label:\"Fork in New Workspace\"});r",
+    "label:\"在新工作区中分叉\"});r"
+  ],
+  [
+    "hes.\":\"Sends after agent finishes working.\"} Ac",
+    "hes.\":\"将在智能体完成工作后发送。\"} Ac"
+  ],
+  [
+    "older:\"Write a comment...\",val",
+    "older:\"写评论...\",val"
+  ],
+  [
+    "older:\"Target text in PDF...\",val",
+    "older:\"PDF 中的目标文本...\",val"
+  ],
+  [
+    "Mode\":\"Switch to Dark Mode\",cla",
+    "Mode\":\"切换到深色模式\",cla"
+  ],
+  [
+    "abel\":\"Scroll position\",\"ar",
+    "abel\":\"滚动位置\",\"ar"
+  ],
+  [
+    "l,alt:\"Mermaid diagram\",cla",
+    "l,alt:\"Mermaid 图表\",cla"
+  ],
+  [
+    "older:\"Search in document...\"},be",
+    "older:\"在文档中搜索...\"},be"
+  ],
+  [
+    "older:\"Search Recent Workspaces\",sho",
+    "older:\"搜索最近的工作区\",sho"
+  ],
+  [
+    "label:\"Manifest Changes\",sub",
+    "label:\"清单更改\",sub"
+  ],
+  [
+    "label:\"Web (desktop, remote control)\"},{v",
+    "label:\"Web（桌面，远程控制）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote control)\"},{v",
+    "label:\"Web（移动，远程控制）\"},{v"
+  ],
+  [
+    "label:\"Web (desktop)\"},{v",
+    "label:\"Web（桌面）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile)\"},{v",
+    "label:\"Web（移动）\"},{v"
+  ],
+  [
+    "label:\"Web (desktop, remote control, PWA)\"},{v",
+    "label:\"Web（桌面，远程控制，PWA）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote control, PWA)\"},{v",
+    "label:\"Web（移动，远程控制，PWA）\"},{v"
+  ],
+  [
+    "px\"}},\"An error was thrown.\"):b,",
+    "px\"}},\"抛出了一个错误。\"):b,"
+  ],
+  [
+    "efore:\"Your sign-in needs an update. \",lab",
+    "efore:\"您的登录状态需要更新。请\",lab"
+  ],
+  [
+    "after:\" to use Voice.\",ope",
+    "after:\"以使用语音模式。\",ope"
+  ],
+  [
+    "label:\"Archive Workspace\"}},{",
+    "label:\"归档工作区\"}},{"
+  ],
+  [
+    "label:\"Open Trajectory Debug View\",ico",
+    "label:\"打开轨迹调试视图\",ico"
+  ],
+  [
+    "label:\"Copy Trajectory ID\",ico",
+    "label:\"复制轨迹 ID\",ico"
+  ],
+  [
+    "now.\":\"Keeps working in this workspace. Nothing is copied.\"}ret",
+    "now.\":\"继续在此工作区中工作。不复制任何内容。\"}ret"
+  ],
+  [
+    "ption:\"Sync newly created JJ worktrees to head when starting a conversation.\",set",
+    "ption:\"开启会话时，将新建的 JJ 工作树同步至最新提交 (HEAD)。\",set"
+  ],
+  [
+    "label:\"Default Cog repository\",des",
+    "label:\"默认 Cog 仓库\",des"
+  ],
+  [
+    "label:\"Default Cog branch / ref\",des",
+    "label:\"默认 Cog 分支或引用\",des"
+  ],
+  [
+    "label:\"CitC workspace type\",des",
+    "label:\"CitC 工作区类型\",des"
+  ],
+  [
+    "label:\"Web (desktop, remote agents)\"},{v",
+    "label:\"Web（桌面，远程智能体）\"},{v"
+  ],
+  [
+    "label:\"Web (desktop, remote agents, PWA)\"},{v",
+    "label:\"Web（桌面，远程智能体，PWA）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote agents)\"},{v",
+    "label:\"Web（移动，远程智能体）\"},{v"
+  ],
+  [
+    "label:\"Web (mobile, remote agents, PWA)\"},{v",
+    "label:\"Web（移动，远程智能体，PWA）\"},{v"
+  ],
+  [
+    "error:\"Plugin removal is not available.\"};le",
+    "error:\"无法移除插件。\"};le"
+  ],
+  [
+    "ption:\"API key for Arize AX\",lin",
+    "ption:\"Arize AX API 密钥\",lin"
+  ],
+  [
+    "title:\"Environment URL\",des",
+    "title:\"环境 URL\",des"
+  ],
+  [
+    "ption:\"Your Dynatrace environment URL\",lin",
+    "ption:\"您的 Dynatrace 环境 URL\",lin"
+  ],
+  [
+    "title:\"Platform Token\",des",
+    "title:\"平台令牌\",des"
+  ],
+  [
+    "ption:\"Dynatrace API token\",\nli",
+    "ption:\"Dynatrace API 令牌\",\nli"
+  ],
+  [
+    "ption:\"API key for Meshy 3D generation\",lin",
+    "ption:\"用于 Meshy 3D 生成的 API 密钥\",lin"
+  ],
+  [
+    "label:\"Open in Cider\"},me",
+    "label:\"在 Cider 中打开\"},me"
+  ],
+  [
+    "label:\"Fork conversation in this folder\",too",
+    "label:\"在此文件夹中分叉会话\",too"
+  ],
+  [
+    "getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"Side Question\":\"New Side Question\"",
+    "getTabTitle:a=>a.type!==\"sideQuestionView\"||a.sideQuestionView.cascadeId?\"分支提问\":\"新建分支提问\""
+  ],
+  [
+    "case \"workingDirectory\":case \"battleManifest\":return\"Changes\";case \"agentEdits\":return\"Agent Edits\";case \"staged\":return\"Staged Changes\";case \"branch\":return\"Branch Changes\";",
+    "case \"workingDirectory\":case \"battleManifest\":return\"更改\";case \"agentEdits\":return\"智能体编辑\";case \"staged\":return\"已暂存的更改\";case \"branch\":return\"分支更改\";"
+  ],
+  [
+    "\"Refresh gcert Credentials\"",
+    "\"刷新 gcert 凭据\""
+  ],
+  [
+    "label:\"Sensitive action confirmation\",detail:\"Open to review and confirm\"",
+    "label:\"敏感操作确认\",detail:\"打开以审查并确认\""
+  ],
+  [
+    "`Permission: ${c}`",
+    "`权限：${c}`"
+  ],
+  [
+    "\"Conversation details unavailable\"",
+    "\"会话详情不可用\""
+  ],
+  [
+    "\"Change details unavailable\"",
+    "\"更改详情不可用\""
+  ],
+  [
+    "`${a.comments.length} ${a.comments.length===\n1?\"comment\":\"comments\"}`",
+    "`${a.comments.length} ${\"条评论\"}`"
+  ],
+  [
+    "\"Default workspace VCS\"",
+    "\"默认工作区版本控制系统\""
+  ],
+  [
+    "\"Sync JJ worktrees to head\"",
+    "\"同步 JJ 工作树至最新提交 (HEAD)\""
+  ],
+  [
+    "` See ${a.bestOfNDocsShortlink}.`",
+    "` 参见 ${a.bestOfNDocsShortlink}.`"
+  ],
+  [
+    "\"Failed to capture screenshot\"",
+    "\"无法捕获截图\""
+  ],
+  [
+    "\"Too many queued sandbox preview requests\"",
+    "\"排队的沙箱预览请求过多\""
+  ],
+  [
+    "\"Server-Sent Events are not supported in sandbox preview\"",
+    "\"沙箱预览不支持服务器发送事件 (SSE)\""
+  ],
+  [
+    "\"Take a moment to read the request, then choose again.\"",
+    "\"请稍作停留阅读请求，然后再重新选择。\""
+  ],
+  [
+    "\"Click the button in this window to choose.\"",
+    "\"请点击此窗口中的按钮进行选择。\""
+  ],
+  [
+    "\"Always isn't available for this app. Allow it for this task or conversation instead.\"",
+    "\"此应用不支持“始终允许”。请改为仅针对当前任务或会话允许。\""
+  ],
+  [
+    "\"Couldn't save this choice. Choose an option below instead.\"",
+    "\"无法保存此选择。请改选下方的其他选项。\""
+  ],
+  [
+    "\"Click in this window, then choose again.\"",
+    "\"请在此窗口内点击，然后再重新选择。\""
+  ],
+  [
+    "\"Always isn't available for this app.\"",
+    "\"此应用不支持“始终允许”。\""
+  ],
+  [
+    "\"Too many apps are set. Remove one first.\"",
+    "\"已设置的应用过多，请先移除一个。\""
+  ],
+  [
+    "\"Couldn't save this change. Try again.\"",
+    "\"无法保存此更改，请重试。\""
+  ],
+  [
+    "`Reset ${c} override${c===1?\"\":\"s\"}`",
+    "`重置 ${c} 项覆盖设置${\"\"}`"
+  ],
+  [
+    "\"Failed to load plugins\"",
+    "\"加载插件失败\""
+  ],
+  [
+    "\"Workspace Trust is off\"",
+    "\"工作区信任已关闭\""
+  ],
+  [
+    "\"Terminal input\"",
+    "\"终端输入\""
+  ],
+  [
+    "\"Skill folder name cannot be empty.\"",
+    "\"技能文件夹名称不能为空。\""
+  ],
+  [
+    "\"Failed to add plugin. Please try again.\"",
+    "\"添加插件失败，请重试。\""
+  ],
+  [
+    "\"Failed to add bundle.\"",
+    "\"添加插件包失败。\""
+  ],
+  [
+    "\"Failed to add bundle. Please try again.\"",
+    "\"添加插件包失败，请重试。\""
+  ],
+  [
+    "\"Failed to update the bundle.\"",
+    "\"更新插件包失败。\""
+  ],
+  [
+    "\"Failed to update the bundle. Please try again.\"",
+    "\"更新捆绑包失败，请重试。\""
+  ],
+  [
+    "\"Skill deletion is not available.\"",
+    "\"技能删除功能不可用。\""
+  ],
+  [
+    "\"Failed to delete skill. Please try again.\"",
+    "\"删除技能失败，请重试。\""
+  ],
+  [
+    "\"Skill upload is not available.\"",
+    "\"技能上传功能不可用。\""
+  ],
+  [
+    "\"Remote skill deletion is not available.\"",
+    "\"远程技能删除功能不可用。\""
+  ],
+  [
+    "\"Failed to delete remote skill.\"",
+    "\"删除远程技能失败。\""
+  ],
+  [
+    "\"Local skill upload is not available.\"",
+    "\"本地技能上传功能不可用。\""
+  ],
+  [
+    "answer:{cardKey:r.cardKey,decision:\"in_chat\",summary:\"Answered in chat\"",
+    "answer:{cardKey:r.cardKey,decision:\"in_chat\",summary:\"已在聊天中回答\""
+  ],
+  [
+    "\"Waiting for you to confirm a sensitive action\"",
+    "\"等待你确认敏感操作\""
+  ],
+  [
+    "\"Waiting for you to approve computer app access\"",
+    "\"等待你批准桌面应用访问权限\""
+  ],
+  [
+    "\"None (clear inherited style)\"",
+    "\"无（清除继承的样式）\""
+  ],
+  [
+    "\"A folder in this project could not be loaded because its location is invalid.\"",
+    "\"此项目中的一个文件夹因位置无效而无法加载。\""
+  ],
+  [
+    "d=`${c?\"Starting\":\"Started\"} ${b.length} subagents`",
+    "d=`${c?\"正在启动\":\"已启动\"} ${b.length} 个子智能体`"
+  ],
+  [
+    "return a>0?`${a}h ${c}m ${b}s`:c>0?`${c}m ${b}s`:`${b}s`",
+    "return a>0?`${a} 小时 ${c} 分钟 ${b} 秒`:c>0?`${c} 分钟 ${b} 秒`:`${b} 秒`"
+  ],
+  [
+    "return b>0?`${b}m ${String(a%60).padStart(2,\"0\")}s`:`${a}s`",
+    "return b>0?`${b} 分钟 ${String(a%60).padStart(2,\"0\")} 秒`:`${a} 秒`"
+  ],
+  [
+    "\"Shares this repository, with a working copy of its own. Uncommitted changes stay behind.\"",
+    "\"共享此仓库，并拥有独立的工作副本。未提交的更改会保留。\""
+  ],
+  [
+    "`${d.label}, ${d.values.length} ${d.values.length===1?\"grant\":\"grants\"}`",
+    "`${d.label}, ${d.values.length} ${\"项授权\"}`"
+  ],
+  [
+    "`Compare responses from ${a} models side-by-side to find the best result.`",
+    "`并排比较 ${a} 个模型的回复，找到最佳结果。`"
+  ],
+  [
+    "\"A customization failed to load\"",
+    "\"个性化配置加载失败\""
+  ],
+  [
+    "\"Branch switching is not supported for Remote Control projects\"",
+    "\"远程控制项目不支持切换分支\""
+  ],
+  [
+    "`+${d} attachments`",
+    "`+${d} 个附件`"
+  ],
+  [
+    "\"New chats will be grouped by workspace.\"",
+    "\"新聊天将按工作区进行分组。\""
+  ],
+  [
+    "\"Select CitC workspace\"",
+    "\"选择 CitC 工作区\""
+  ],
+  [
+    "\"Failed to open folder picker.\"",
+    "\"无法打开文件夹选择器。\""
+  ],
+  [
+    "\"Failed to read skill folder.\"",
+    "\"无法读取技能文件夹。\""
+  ],
+  [
+    "\"Failed to check existing skills.\"",
+    "\"无法检查现有技能。\""
+  ],
+  [
+    "` \\u00b7 +${b.length-1} more`",
+    "` · 另有 ${b.length-1} 项`"
+  ],
+  [
+    "\"Restore \",l,\" cleared\"",
+    "\"恢复 \",l,\" 项已清除记录\""
+  ],
+  [
+    "\"Reset (\",d,\" cleared)\"",
+    "\"重置（已清除 \",d,\" 项）\""
+  ],
+  [
+    "message:\"There was an error with your authentication. To log in, click \",action:{label:\"here\",onClick:b}",
+    "message:\"身份验证出错。要登录，请点击 \",action:{label:\"此处\",onClick:b}"
+  ],
+  [
+    "message:\"To use the agent, please login \",action:{label:\"here\",onClick:b}",
+    "message:\"要使用智能体，请点击登录 \",action:{label:\"此处\",onClick:b}"
+  ],
+  [
+    "\"Close new agents popover\"",
+    "\"关闭新建智能体弹窗\""
+  ],
+  [
+    "{id:\"status-in-progress\",label:\"Running\"}",
+    "{id:\"status-in-progress\",label:\"运行中\"}"
+  ],
+  [
+    "`Stopped ${a} ${a===1?\"agent\":\"agents\"} \\u00b7 Always-allowed apps unchanged`",
+    "`已停止 ${a} 个智能体 \\u00b7 始终允许的应用不受影响`"
+  ],
+  [
+    "`Live browser view unavailable: ${a}`",
+    "`实时浏览器视图不可用：${a}`"
+  ],
+  [
+    "\"The MCP App view did not load in time\"",
+    "\"MCP 应用视图加载超时\""
+  ],
+  [
+    "\"The MCP App view failed to load\"",
+    "\"MCP 应用视图加载失败\""
+  ],
+  [
+    "\"The MCP App view crashed\"",
+    "\"MCP 应用视图已崩溃\""
+  ],
+  [
+    "\"Live browser WebSocket connection error\"",
+    "\"实时浏览器 WebSocket 连接出错\""
+  ],
+  [
+    "\"Live browser WebSocket closed before opening\"",
+    "\"实时浏览器 WebSocket 在打开前已关闭\""
+  ],
+  [
+    "\"Live browser WebSocket connection timed out\"",
+    "\"实时浏览器 WebSocket 连接超时\""
+  ],
+  [
+    "ariaLabel:`Comment on page ${h.pageNumber}`",
+    "ariaLabel:`在第 ${h.pageNumber} 页评论`"
+  ],
+  [
+    "\"Select text in the PDF and click + Add to start commenting.\"",
+    "\"在 PDF 中选择文本并点击“+ 添加”开始评论。\""
+  ],
+  [
+    "\"Comments unavailable at this screen size\"",
+    "\"当前屏幕尺寸下无法使用评论\""
+  ],
+  [
+    "\"Failed to start plugin panel.\"",
+    "\"启动插件面板失败。\""
+  ],
+  [
+    "\"Falcon MCP server URL\"",
+    "\"Falcon MCP 服务器 URL\""
+  ],
+  [
+    "\"Your CrowdStrike Falcon MCP server URL\"",
+    "\"你的 CrowdStrike Falcon MCP 服务器 URL\""
+  ],
+  [
+    "`Push ${c} commit${c===1?\"\":\"s\"} to ${b}`",
+    "`推送 ${c} 个提交到 ${b}`"
+  ],
+  [
+    ":{id:\"status-idle\",label:\"Idle\"}}",
+    ":{id:\"status-idle\",label:\"空闲\"}}"
+  ],
+  [
+    "return c?.addSuffix?c.comparison&&c.comparison>0?\"in \"+b:b+\" ago\":b",
+    "return c?.addSuffix?c.comparison&&c.comparison>0?b+\"后\":b+\"前\":b"
+  ],
+  [
+    "d.push({title:\"Recent Files\",items:t})",
+    "d.push({title:\"最近文件\",items:t})"
+  ],
+  [
+    "if(q.success===!1){let r=q.message||\"Failed to delete plugin.\";g(bh.PLUGIN_DELETE_FAILED,Error(r));",
+    "if(q.success===!1){let r=q.message||\"删除插件失败。\";g(bh.PLUGIN_DELETE_FAILED,Error(r));"
+  ],
+  [
+    "case \"SUBAGENTS_RUNNING\":return\"Cannot start best-of-N mode: some subagents are still running.\";case \"BACKGROUND_TASKS_RUNNING\":return\"Cannot start best-of-N mode: background tasks are still running.\"",
+    "case \"SUBAGENTS_RUNNING\":return\"无法启动 Best-of-N 模式：仍有子智能体正在运行。\";case \"BACKGROUND_TASKS_RUNNING\":return\"无法启动 Best-of-N 模式：仍有后台任务正在运行。\""
+  ],
+  [
+    "iconName:\"bug_report\",tooltip:\"Trajectory Debug View\",onClick:q",
+    "iconName:\"bug_report\",tooltip:\"轨迹调试视图\",onClick:q"
+  ],
+  [
+    "{label:g,description:b?\"The voice Jetski speaks with.\":h,",
+    "{label:g,description:b?\"Jetski 说话使用的语音。\":h,"
+  ],
+  [
+    "{label:f,description:c?\"How loud Jetski's voice is.\":n,",
+    "{label:f,description:c?\"Jetski 语音的音量大小。\":n,"
+  ],
+  [
+    ".isAdminDisabled&&!a.isReady)return\"Turned off by your admin\";if(!a.isReady){if(a.signInCount>0)return\"Needs sign-in\";",
+    ".isAdminDisabled&&!a.isReady)return\"已被您的管理员关闭\";if(!a.isReady){if(a.signInCount>0)return\"需要登录\";"
+  ],
+  [
+    "throw new DOMException(\"Microphone blocked\",\"NotAllowedError\")",
+    "throw new DOMException(\"麦克风已被阻止\",\"NotAllowedError\")"
+  ],
+  [
+    "return{accepted:!1,retryError:\"Authorization code sign-in is unavailable in this version.\"}",
+    "return{accepted:!1,retryError:\"此版本不支持授权码登录。\"}"
+  ],
+  [
+    "\"side-question-unavailable\",title:\"This side question isn't available in this conversation.\"",
+    "\"side-question-unavailable\",title:\"此对话中不支持该旁路提问。\""
+  ],
+  [
+    "className:\"text-sm max-w-[220px]\"},\"Google3 projects are being deprecated. Select a CitC workspace instead.\")",
+    "className:\"text-sm max-w-[220px]\"},\"Google3 项目即将弃用，请改选 CitC 工作区。\")"
+  ],
+  [
+    "\"strong\",{style:{fontSize:\"1rem\"}},\"Something went wrong!\")",
+    "\"strong\",{style:{fontSize:\"1rem\"}},\"出错了！\")"
+  ],
+  [
+    "variant:\"secondary\",size:\"sm\",onClick:a},\"Chat anyways\")",
+    "variant:\"secondary\",size:\"sm\",onClick:a},\"仍然对话\")"
+  ],
+  [
+    "screen:\"General\",label:\"Use full VCS clones for Best of N\",",
+    "screen:\"General\",label:\"为 Best of N 使用完整 VCS 克隆\","
+  ],
+  [
+    "description:\"VCS used when creating a new workspace, including workspaces generated based off your initial prompt.\"",
+    "description:\"创建新工作区（包括根据初始提示词生成的工作区）时使用的 VCS。\""
+  ],
+  [
+    "label:\"ELMO Composite\",description:\"Run Jetski Live on the ELMO composite voice actor.\"",
+    "label:\"ELMO 复合语音\",description:\"在 ELMO 复合配音演员上运行 Jetski Live。\""
+  ],
+  [
+    "if(!p)return{ok:!1,error:\"Plugin installation is not available.\"}",
+    "if(!p)return{ok:!1,error:\"插件安装不可用。\"}"
+  ],
+  [
+    "if(!m)return{ok:!1,error:\"Bundle installation is not available.\"}",
+    "if(!m)return{ok:!1,error:\"套件安装不可用。\"}"
+  ],
+  [
+    "if(!m)return{ok:!1,error:\"Bundle membership updates are not available.\"}",
+    "if(!m)return{ok:!1,error:\"套件成员更新不可用。\"}"
+  ],
+  [
+    "default:return b||\"Host microphone capture failed\"",
+    "default:return b||\"主机麦克风采集失败\""
+  ],
+  [
+    "errorCode:\"BROWSER_DISABLED\",errorMessage:\"Browser is disabled by administrator\"}),error:\"Browser is disabled by administrator\",errorCode:\"BROWSER_DISABLED\"",
+    "errorCode:\"BROWSER_DISABLED\",errorMessage:\"管理员已禁用浏览器\"}),error:\"管理员已禁用浏览器\",errorCode:\"BROWSER_DISABLED\""
+  ],
+  [
+    "a.getMediaAttachments().length>=c?(a.showUploadError?.(\"Maximum number of attachments reached\"),null)",
+    "a.getMediaAttachments().length>=c?(a.showUploadError?.(\"已达到附件数量上限\"),null)"
+  ],
+  [
+    "q.getMediaAttachments().length>=d)q.showUploadError?.(\"Maximum number of attachments reached\");",
+    "q.getMediaAttachments().length>=d)q.showUploadError?.(\"已达到附件数量上限\");"
+  ],
+  [
+    "a.buildBindings.liveBrowser.mendelCustomFlag},feature:{engine:\"extension\",newTabLabel:\"New Browser\",paneTitle:\"Browser\",openLinkMenuItem:{id:\"open-in-preview\",label:\"Open in Side Panel\"",
+    "a.buildBindings.liveBrowser.mendelCustomFlag},feature:{engine:\"extension\",newTabLabel:\"新建浏览器\",paneTitle:\"浏览器\",openLinkMenuItem:{id:\"open-in-preview\",label:\"在侧边面板中打开\""
+  ],
+  [
+    "title:k?a?\"Agents\":\"Browser\":\"Computer\"",
+    "title:k?a?\"智能体\":\"浏览器\":\"本机\""
+  ],
+  [
+    "feature:{label:\"Archive Workspace\"}}]},terminalFeature:",
+    "feature:{label:\"归档工作区\"}}]},terminalFeature:"
+  ],
+  [
+    "projectArchiving:{feature:{enabled:!0,label:\"Archive project\"",
+    "projectArchiving:{feature:{enabled:!0,label:\"归档项目\""
+  ],
+  [
+    "projectArchiving:{feature:{enabled:!1,label:\"Archive project\"",
+    "projectArchiving:{feature:{enabled:!1,label:\"归档项目\""
+  ],
+  [
+    "feature:{enabled:!0,label:\"Archive project\"}}]},projectsCustomizations:",
+    "feature:{enabled:!0,label:\"归档项目\"}}]},projectsCustomizations:"
+  ],
+  [
+    "projectArchiving:{feature:{label:\"Archive Workspace\"}},coordinatorAgents:",
+    "projectArchiving:{feature:{label:\"归档工作区\"}},coordinatorAgents:"
+  ],
+  [
+    "insertCodeSearchSelection:{label:\"Open in Code Search\"},artifactStartComment",
+    "insertCodeSearchSelection:{label:\"在代码搜索中打开\"},artifactStartComment"
+  ],
+  [
+    "\"CmdOrCtrl+]\"},codeSearch:{label:\"Code Search\",\nicon:\"code\"},openScheduledTasks",
+    "\"CmdOrCtrl+]\"},codeSearch:{label:\"代码搜索\",\nicon:\"code\"},openScheduledTasks"
+  ],
+  [
+    ".step;if(!a)return{label:\"Input required\",detail:\"Waiting for your input\",canInlineApprove:!1",
+    ".step;if(!a)return{label:\"需要输入\",detail:\"正在等待您的输入\",canInlineApprove:!1"
+  ],
+  [
+    "default:return{label:\"Input required\",detail:a.metadata",
+    "default:return{label:\"需要输入\",detail:a.metadata"
+  ],
+  [
+    "?.toolCall?.name??\"Waiting for your input\",canInlineApprove:!1",
+    "?.toolCall?.name??\"正在等待您的输入\",canInlineApprove:!1"
+  ],
+  [
+    "cription:\"Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).\",placeholder:\"e.g., chromium/chromium/src\",settingType:\"text\",type",
+    "cription:\"根据初始提示创建新的 Cog 工作区时所用的 Git-on-Borg 仓库（例如 chromium/chromium/src 或 android/platform/superproject）。\",placeholder:\"例如 chromium/chromium/src\",settingType:\"text\",type"
+  ],
+  [
+    "cription:\"Optional branch or ref used when creating a new Cog workspace (defaults to main if unset).\",placeholder:\"e.g., main or refs/heads/main\",settingType:\"text\",type",
+    "cription:\"创建新的 Cog 工作区时使用的可选分支或引用。未设置时使用 main。\",placeholder:\"例如 main 或 refs/heads/main\",settingType:\"text\",type"
+  ],
+  [
+    "\"8843287220899326148\"):\"Certificate details\";return{level:\"dangerous\"",
+    "\"8843287220899326148\"):\"证书详情\";return{level:\"dangerous\""
+  ],
+  [
+    "b,...g,\"aria-label\":\"Dismiss\",tabIndex:void 0,style",
+    "b,...g,\"aria-label\":\"忽略\",tabIndex:void 0,style"
+  ],
+  [
+    "assigned:!1,errorMessage:\"Not configured\"})),onSelectLicense:c",
+    "assigned:!1,errorMessage:\"尚未配置\"})),onSelectLicense:c"
+  ],
+  [
+    "value:\"google\",label:\"Google (internal)\"},{value:\"external\",label",
+    "value:\"google\",label:\"Google（内部）\"},{value:\"external\",label"
+  ],
+  [
+    "c.startedAtMs,title:a??\"Live transcript\",icon:\"article\",MainHeader",
+    "c.startedAtMs,title:a??\"实时转写\",icon:\"article\",MainHeader"
+  ],
+  [
+    "className:\"opacity-60 ml-1\"},\"(Specific to this client's truncation and pagination)\")),defaultIsOpen:!1}",
+    "className:\"opacity-60 ml-1\"},\"（受此客户端的截断与分页影响）\")),defaultIsOpen:!1}"
+  ],
+  [
+    "size:t,\"aria-label\":`More actions for ${a}`,\"aria-busy\":m&&n||void",
+    "size:t,\"aria-label\":`${a} 的更多操作`,\"aria-busy\":m&&n||void"
+  ],
+  [
+    "),description:{text:\"Docs, Sheets, Slides, and folders\"}}}async fetchOptions(",
+    "),description:{text:\"文档、表格、幻灯片和文件夹\"}}}async fetchOptions("
+  ],
+  [
+    "\"drive\",categoryLabel:\"Google Drive\",categoryIconUri:\"drive\"",
+    "\"drive\",categoryLabel:\"Google 云端硬盘\",categoryIconUri:\"drive\""
+  ],
+  [
+    "\"agent_edits\",label:\"Agent Edits\",subtitle:\"Files modified by the agent in this conversation\",groups:[{type:\"preset\"",
+    "\"agent_edits\",label:\"智能体编辑\",subtitle:\"智能体在此会话中修改的文件\",groups:[{type:\"preset\""
+  ],
+  [
+    "\"battleManifest\",title:\"Changes\",diffInfoMap:l.data?",
+    "\"battleManifest\",title:\"更改\",diffInfoMap:l.data?"
+  ],
+  [
+    "\"span\",null,a.length,\" subagents\"))),supplementaryView",
+    "\"span\",null,a.length,\"子智能体\"))),supplementaryView"
+  ],
+  [
+    "\"Antigravity Starter Quota\"?\n\"Starter Quota\":b,planSubtitle:g,buttonText",
+    "\"Antigravity Starter Quota\"?\n\"入门配额\":b,planSubtitle:g,buttonText"
+  ],
+  [
+    "environment:4,label:\"CitC Clone\",description:f,icon:\"cloud\"",
+    "environment:4,label:\"CitC 克隆\",description:f,icon:\"cloud\""
+  ],
+  [
+    "\"6883245651255316272\",[b]):c}else c=a?\"Unmute Jetski\":\"Mute Jetski\",b=b?`${c} (${b})`:c",
+    "\"6883245651255316272\",[b]):c}else c=a?\"取消 Jetski 静音\":\"将 Jetski 静音\",b=b?`${c} (${b})`:c"
+  ],
+  [
+    "\"section\",{\"aria-label\":h?\"Live\":k,\"data-testid\":\"live-docked\"",
+    "\"section\",{\"aria-label\":h?\"实时\":k,\"data-testid\":\"live-docked\""
+  ],
+  [
+    "\"align-baseline\",onClick:c},\"learn more\"),\"). \",",
+    "\"align-baseline\",onClick:c},\"了解更多\"),\"). \","
+  ],
+  [
+    ".png\"},{id:2,displayName:\"Light\",previewImageUrl:\"/light",
+    ".png\"},{id:2,displayName:\"浅色\",previewImageUrl:\"/light"
+  ],
+  [
+    ".png\"},{id:3,displayName:\"Dark\",previewImageUrl:\"/dark.png\"",
+    ".png\"},{id:3,displayName:\"深色\",previewImageUrl:\"/dark.png\""
+  ],
+  [
+    "\"radiogroup\",\"aria-label\":\"Icon\",className:\"grid grid-cols-8",
+    "\"radiogroup\",\"aria-label\":\"图标\",className:\"grid grid-cols-8"
+  ],
+  [
+    "\"radiogroup\",\"aria-label\":\"Color\",className:\"grid grid-cols-8",
+    "\"radiogroup\",\"aria-label\":\"颜色\",className:\"grid grid-cols-8"
+  ],
+  [
+    "value:f,placeholder:\"e.g. Release helper\",",
+    "value:f,placeholder:\"例如，发布助手\","
+  ],
+  [
+    "iconName:\"search\",tooltip:\"Code Search\",onClick:p,state:n?\"selected\"",
+    "iconName:\"search\",tooltip:\"代码搜索\",onClick:p,state:n?\"selected\""
+  ],
+  [
+    "\"7421375853290923063\");y=u?\nD?\"Filter workspaces\":\"Filter projects\":y;var E=u?\"rounded-full",
+    "\"7421375853290923063\");y=u?\nD?\"筛选工作区\":\"筛选项目\":y;var E=u?\"rounded-full"
+  ],
+  [
+    "size:\"xs\",\"aria-label\":`Show ${t.name} in sidebar`,\"data-testid\":`new-team-agent-show-$",
+    "size:\"xs\",\"aria-label\":`在侧边栏显示 ${t.name}`,\"data-testid\":`new-team-agent-show-$"
+  ],
+  [
+    "size:\"xs\",\"aria-label\":`Hide ${t.name} from sidebar`,\n\"data-testid\":`new-team-agent-hide-$",
+    "size:\"xs\",\"aria-label\":`在侧边栏隐藏 ${t.name}`,\n\"data-testid\":`new-team-agent-hide-$"
+  ],
+  [
+    "className:\"loading\"},\"Loading...\")):element(\"div\",{className",
+    "className:\"loading\"},\"加载中...\")):element(\"div\",{className"
+  ],
+  [
+    "),f()},\"aria-label\":`Scroll to: ${b} on page ${c}`},element(\"div\",{className",
+    "),f()},\"aria-label\":`滚动到第 ${c} 页的 ${b}`},element(\"div\",{className"
+  ],
+  [
+    "\"none\"},onClick:c},m?\"Cancel\":\"+ Add\")),m&&element(\"form\"",
+    "\"none\"},onClick:c},m?\"取消\":\"+ 添加\")),m&&element(\"form\""
+  ],
+  [
+    ")&&r.trim()&&!u?1:.6}},u?\"Posting...\":\"Post\"))),d.length===0&&!m&&element(\"div\"",
+    ")&&r.trim()&&!u?1:.6}},u?\"正在发布...\":\"发布\"))),d.length===0&&!m&&element(\"div\""
+  ],
+  [
+    "thumbnail-error\",\"aria-label\":`Page ${a} failed to load`},element(\"span\",{className",
+    "thumbnail-error\",\"aria-label\":`无法加载第 ${a} 页`},element(\"span\",{className"
+  ],
+  [
+    "tabIndex:0,\"aria-label\":`Go to page ${k}`,onClick:()=>f(k),onKeyDown",
+    "tabIndex:0,\"aria-label\":`转到第 ${k} 页`,onClick:()=>f(k),onKeyDown"
+  ],
+  [
+    "onClick:b,\"aria-label\":a?\"Hide Thumbnail Sidebar\":\"Show Thumbnail Sidebar\",className:`action-button",
+    "onClick:b,\"aria-label\":a?\"隐藏缩略图侧边栏\":\"显示缩略图侧边栏\",className:`action-button"
+  ],
+  [
+    "onClick:b,\"aria-label\":a?\"Exit Fullscreen\":\"Enter Fullscreen\",className:`action-button",
+    "onClick:b,\"aria-label\":a?\"退出全屏\":\"进入全屏\",className:`action-button"
+  ],
+  [
+    "finally{c()}},\"aria-label\":\"Download PDF\",className:\"acti",
+    "finally{c()}},\"aria-label\":\"下载 PDF\",className:\"acti"
+  ],
+  [
+    "on-button\",title:\"Download PDF\",\"data-testid\":\"toolbar-download-button\"",
+    "on-button\",title:\"下载 PDF\",\"data-testid\":\"toolbar-download-button\""
+  ],
+  [
+    "void 0:b,\"aria-label\":\"Comments\",\"aria-disabled\":c,className",
+    "void 0:b,\"aria-label\":\"评论\",\"aria-disabled\":c,className"
+  ],
+  [
+    "onClick:b,\"aria-label\":a?\"Disable Text Selection\":\"Enable Text Selection\",className:`action-button",
+    "onClick:b,\"aria-label\":a?\"禁用文本选择\":\"启用文本选择\",className:`action-button"
+  ],
+  [
+    "\"aria-label\":g===\"width\"?\"Fit to Width\":\"Fit to Page\",className:\"action-but",
+    "\"aria-label\":g===\"width\"?\"适应宽度\":\"适应页面\",className:\"action-but"
+  ],
+  [
+    "disabled:b===1,\"aria-label\":\"Previous Page\",title:\"Previous Page\",className:\"nav-button",
+    "disabled:b===1,\"aria-label\":\"上一页\",title:\"上一页\",className:\"nav-button"
+  ],
+  [
+    "1,max:c,\"aria-label\":\"Current Page\",className:\"page-input-field\"",
+    "1,max:c,\"aria-label\":\"当前页\",className:\"page-input-field\""
+  ],
+  [
+    "disabled:b===c,\"aria-label\":\"Next Page\",title:\"Next Page\",className:\"nav-button",
+    "disabled:b===c,\"aria-label\":\"下一页\",title:\"下一页\",className:\"nav-button"
+  ],
+  [
+    "v+=\"\\u2026\")}else v=l?\"Searching\\u2026\":\"0 results\";\nreturn element(\"div\"",
+    "v+=\"\\u2026\")}else v=l?\"正在搜索…\":\"0 个结果\";\nreturn element(\"div\""
+  ],
+  [
+    "f.searchPlaceholder,\"aria-label\":\"Search\"}),g&&element(fragment",
+    "f.searchPlaceholder,\"aria-label\":\"搜索\"}),g&&element(fragment"
+  ],
+  [
+    ">a.zoomOut(),\"aria-label\":\"Zoom Out\",\ntitle:\"Zoom Out\",className:\"zoom-button",
+    ">a.zoomOut(),\"aria-label\":\"缩小\",\ntitle:\"缩小\",className:\"zoom-button"
+  ],
+  [
+    "h.currentTarget.value)},\"aria-label\":\"Zoom Level\",className:\"zoom-input-field\"",
+    "h.currentTarget.value)},\"aria-label\":\"缩放级别\",className:\"zoom-input-field\""
+  ],
+  [
+    ">a.zoomIn(),\n\"aria-label\":\"Zoom In\",title:\"Zoom In\",className:\"zoom-button",
+    ">a.zoomIn(),\n\"aria-label\":\"放大\",title:\"放大\",className:\"zoom-button"
+  ],
+  [
+    "\"toolbar-overflow-trigger\",\"aria-label\":\"More toolbar actions\",\"aria-expanded\":b,\"aria",
+    "\"toolbar-overflow-trigger\",\"aria-label\":\"更多工具栏操作\",\"aria-expanded\":b,\"aria"
+  ],
+  [
+    "-haspopup\":\"menu\",title:\"More\",onClick:()=>c(g=>!g",
+    "-haspopup\":\"menu\",title:\"更多\",onClick:()=>c(g=>!g"
+  ],
+  [
+    "\"menu\",\"aria-label\":\"More toolbar actions\"},a.map(g=>element(\"div\"",
+    "\"menu\",\"aria-label\":\"更多工具栏操作\"},a.map(g=>element(\"div\""
+  ],
+  [
+    "feature:{fileTreeTitle:\"Folders\",forkInPlace:{",
+    "feature:{fileTreeTitle:\"文件夹\",forkInPlace:{"
+  ],
+  [
+    "ltip:\"Keeps working in this folder. Nothing is copied.\",historicalTooltip:\"Rewinds the conversation only. Files in this folder stay as they are now.\"}}}},outerShell:{theme",
+    "ltip:\"继续在此文件夹中工作，不复制任何内容。\",historicalTooltip:\"仅回退会话，此文件夹中的文件保持当前状态。\"}}}},outerShell:{theme"
+  ],
+  [
+    "\"ARIZE_API_KEY\",title:\"Arize API Key\",descri",
+    "\"ARIZE_API_KEY\",title:\"Arize API 密钥\",descri"
+  ],
+  [
+    "\"MESHY_API_KEY\",title:\"Meshy API Key\",descri",
+    "\"MESHY_API_KEY\",title:\"Meshy API 密钥\",descri"
+  ],
+  [
+    "key:\"discard\",label:\"Discard\",icon:\"undo\",tooltip",
+    "key:\"discard\",label:\"放弃更改\",icon:\"undo\",tooltip"
+  ],
+  [
+    "case \"denied\":return\"This app is blocked for computer use.\";default:return(a=b?.trim(",
+    "case \"denied\":return\"此应用已禁止用于桌面控制。\";default:return(a=b?.trim("
+  ],
+  [
+    "\"no_user_activation\":return\"Choose again.\";case \"not_focused\":return",
+    "\"no_user_activation\":return\"请重新选择。\";case \"not_focused\":return"
+  ],
+  [
+    "case \"denied\":return\"This app is blocked for computer use.\";case \"full\":return",
+    "case \"denied\":return\"此应用已禁止用于桌面控制。\";case \"full\":return"
+  ],
+  [
+    "fromString:()=>({}),title:\"Computer\",icon:\"computer\",getIcon",
+    "fromString:()=>({}),title:\"电脑\",icon:\"computer\",getIcon"
+  ],
+  [
+    "marginBottom:\"4px\"}},\"No comments yet\"),element(\"div\",{style:{fontSize:\"11px\"}}",
+    "marginBottom:\"4px\"}},\"暂无评论\"),element(\"div\",{style:{fontSize:\"11px\"}}"
+  ],
+  [
+    "`${a} couldn't save this choice. Choose an option below instead.`",
+    "`${a} 无法保存此选择。请改选下方选项。`"
+  ],
+  [
+    "default:return(a=b?.trim())?`${a} couldn't save this change. Try again.`",
+    "default:return(a=b?.trim())?`${a} 无法保存此更改。请重试。`"
+  ]
+]

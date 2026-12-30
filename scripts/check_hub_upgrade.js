@@ -26,7 +26,7 @@ const SUPPLEMENTAL_SCENARIOS = ['plugin-marketplace'];
 
 function expectedScenarios(moduleName) {
     return isI18nNativeModule(moduleName)
-        ? { required: I18N_NATIVE_SCENARIOS, supplemental: ['agy_hub_web_1531', 'agy_hub_web_1532'].includes(moduleName) ? SUPPLEMENTAL_SCENARIOS : [] }
+        ? { required: I18N_NATIVE_SCENARIOS, supplemental: ['agy_hub_web_1531', 'agy_hub_web_1532', 'agy_hub_web_165'].includes(moduleName) ? SUPPLEMENTAL_SCENARIOS : [] }
         : { required: REQUIRED_SCENARIOS, supplemental: SUPPLEMENTAL_SCENARIOS };
 }
 
