@@ -36,4 +36,4 @@ managed_agy_profiles.js / managed_agy.js / dom_fallback.js / title_prompt_patch.
 - **离线单测与治理门禁**：`npm test`（含原版 `2.10.0` 干净样本与官方 `1.6.5` 双语表）、`test_upgrade_regression_script.js`、`npm run governance:check` 全部通过。
 - **1.6.5 前端升级门禁**：`npm run hub:upgrade:check -- agy_hub_web_165 <main.js>` 通过（296/296 规则单次消费、零自由标识符漂移、4/4 必需场景 + 插件市场专项 14/14 检查全绿）。
 - **macOS 实机与 `.app` 临时克隆全链路**：基于真实原版 `/Applications/Antigravity IDE.app` 临时克隆完成 6 步全链路（自带 Electron 安装 50.4s、重签 Electron 运行 `createManagedRuntime().acquire()` 与 `agy --version === 1.6.5`、幂等 11.0s、真实回滚 22.0s、默认离线复装 36.6s 及全阶段严格 `codesign`）；用户已在本机完成实装并实测主界面、侧边栏、悬浮气泡、模型菜单与插件页反馈收口。
-- **尚未验证项**：Windows 端 `1.6.5` 实机安装与真机 GUI 尚未执行；`main` 合并与正式 Git tag 发布尚未执行。
+- **Git 发布与尚未验证项**：已完成 `dev` → `main` fast-forward 合并与 `2.10.0` 附注标签双远端（`origin` / `github`）同步；Windows 端 `1.6.5` 实机安装与真机 GUI 尚未执行。

@@ -44,7 +44,7 @@
 ## 当前交付不变量
 
 - 2.5.2 起只交付脚本补丁；对外提供仓库源码，tag 发布使用平台自动提供的源码归档；历史 VSIX 是归档，不得恢复为当前实现路径。
-- `translations/rules/index.json` 声明五个安装内 bundle 模块及当前活跃官方 i18n 时代 HTTP 前端有序分片（当前为 `agy_hub_web_165`；`1.4.12`–`1.5.32` 历史词典已归档，其只读摘要元组继续保留于 `managed_agy_profiles.js` 以保障旧代离线校验与回退），所列 JSON 分片是精确替换唯一规则源；跨平台共用模块须经原文哈希确认相同，同内容复用同一源，不复制平台词典。`rules_loader.js` 按 `agy_hub_web*` 动态发现现役前端模块，`patch_core.js` / `patch_cli.js` 必须将真实原文哈希与对应规则同时绑定，未知未来前端通过 `dom_fallback.js` 轻量原生 `i18n/zh-CN.json` 解锁器兜底（不依赖 DOM 观察器词典）。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
+- `translations/rules/index.json` 声明五个安装内 bundle 模块及当前活跃官方 i18n 时代 HTTP 前端有序分片（当前为 `agy_hub_web_165`；`1.4.12`–`1.6.2` 历史词典已归档，其只读摘要元组继续保留于 `managed_agy_profiles.js` 以保障旧代离线校验与回退），所列 JSON 分片是精确替换唯一规则源；跨平台共用模块须经原文哈希确认相同，同内容复用同一源，不复制平台词典。`rules_loader.js` 按 `agy_hub_web*` 动态发现现役前端模块，`patch_core.js` / `patch_cli.js` 必须将真实原文哈希与对应规则同时绑定，未知未来前端通过 `dom_fallback.js` 轻量原生 `i18n/zh-CN.json` 解锁器兜底（不依赖 DOM 观察器词典）。内置扩展文案只维护在 `translations/extensions/*.i18n.json`。
 - 保留第三方动态 payload、命令/模型 ID、URL、路径、变量和占位符；禁止短裸词或模糊替换。规则声明数、源码命中数和真实 UI 覆盖率是三种不同证据。
 - `product.json` 只能 JSON 解析后更新已存在的 `checksums` 键并保留其他字段；不得整体覆盖，也不默认屏蔽官方更新。
 - 受管 agy 的准入策略和前端映射由源码维护。Windows/macOS 由可信 CLI 验证固定官方产品来源/摘要和原生 Google 签名，再将实际原件、运行件及前端/缓存摘要内嵌到 IDE；macOS 须区分官方归档与 raw 原件，本地未知原件也须绑定官方产品。generation manifest 只能选择内嵌 tuple，不能扩权。运行时保证已准入字节不变，不将清单自报哈希当作签名证明；未知前端仅保留原文，旧代所需身份和原始备份不就地改写。
